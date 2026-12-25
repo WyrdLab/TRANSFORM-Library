@@ -1,0 +1,37 @@
+<div class="seg" role="group" aria-label="Case"><button type="button" id="mW" aria-pressed="true">Hot wall</button><button type="button" id="mF" aria-pressed="false">Hot water arrives</button></div>
+<svg id="viz" viewBox="0 0 760 330" role="img" aria-label="Pipe divided into volumes, colored by temperature, with the temperature along the pipe below: model and exact solution"></svg>
+<div class="ctl"><label for="n">Volumes <code>nV</code>: <b id="nO"></b><input id="n" type="range" min="1" max="40" value="5"></label><label for="q">Flow: <b id="qO"></b><input id="q" type="range" min="0.05" max="0.4" step="0.05" value="0.1"></label></div>
+<div class="ctl" id="tc" hidden><label for="tt">Time: <b id="ttO"></b><input id="tt" type="range" min="0" max="2" step="0.01" value="0.6"></label><div class="play"><button type="button" id="pp">Play</button></div></div>
+<p class="read" id="read" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const TAU=995.586*Math.PI*1e-3/0.1,CP=4184,L=10;let mode='W',time=0,last=0,run=false;
+const mix=f=>{f=Math.max(0,Math.min(1,f));const c=[[37,99,235],[214,211,209],[220,38,38]],a=f<.5?0:1,g=(f-a*.5)*2;return'rgb('+c[a].map((v,i)=>Math.round(v+(c[a+1][i]-v)*g)).join()+')'};
+const erl=(k,x)=>{if(x<=0)return 0;let s=0,l=-x;for(let j=0;j<k;j++){s+=Math.exp(l);l+=Math.log(x/(j+1))}return 1-s};
+const num=(x,d)=>x.toFixed(d).replace('-','−');
+function draw(){
+ const N=+$('n').value,q=+$('q').value,W=mode==='W',ntu=1000*Math.PI*.02*L/(q*CP),tau=TAU*.1/q,sm=box('viz',330,330),x0=sm?52:56,w=sm?288:660,lo=20,hi=W?80:40;
+ const T=[];for(let i=1;i<=N;i++)T.push(W?80-60/Math.pow(1+ntu/N,i):20+20*erl(i,N*time/tau));
+ const X=z=>x0+w*z,Y=v=>300-190*(v-lo)/(hi-lo),dw=w/N;let s='';
+ if(W)s+=`<rect x="${x0}" y="14" width="${w}" height="7" fill="#dc2626"/><rect x="${x0}" y="63" width="${w}" height="7" fill="#dc2626"/>`;
+ T.forEach((v,i)=>s+=`<rect x="${x0+i*dw}" y="22" width="${dw+.4}" height="40" fill="${mix((v-lo)/(hi-lo))}"/>`);
+ for(let i=0;i<=N;i++)s+=`<line x1="${x0+i*dw}" x2="${x0+i*dw}" y1="22" y2="62" stroke="var(--bg)" stroke-width="${N>25?1:2}"/>`;
+ s+=`<path d="M${sm?14:18} 42h26m-8-6l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ for(let k=0;k<3;k++){const v=lo+(hi-lo)*k/2;s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v} °C</text>`}
+ [0,5,10].forEach(z=>s+=`<text class="m" x="${X(z/L)}" y="${320}" text-anchor="middle">${z} m</text>`);
+ let e;if(W){e='';for(let k=0;k<=80;k++)e+=(k?'L':'M')+X(k/80).toFixed(1)+' '+Y(80-60*Math.exp(-ntu*k/80)).toFixed(1)}else{const f=Math.min(1,time/tau);e=`M${X(0)} ${Y(40)}L${X(f)} ${Y(40)}`+(f<1?`L${X(f)} ${Y(20)}L${X(1)} ${Y(20)}`:'')}
+ s+=`<path d="${e}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><path d="${T.map((v,i)=>(i?'L':'M')+(x0+i*dw).toFixed(1)+' '+Y(v).toFixed(1)+'L'+(x0+(i+1)*dw).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ const g=sm?[190,275]:[500,600];s+=`<line x1="${g[0]}" x2="${g[0]+24}" y1="90" y2="90" stroke="var(--model)" stroke-width="3"/><text x="${g[0]+30}" y="94">model</text><line x1="${g[1]}" x2="${g[1]+24}" y1="90" y2="90" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${g[1]+30}" y="94">exact</text>`;
+ $('viz').innerHTML=s;$('nO').textContent=N;$('qO').textContent=q.toFixed(2)+' kg/s';
+ if(W){const ex=80-60*Math.exp(-ntu),m=T[N-1];$('read').innerHTML=`Water leaves at <b>${num(m,1)} °C</b>. Exact: <b>${num(ex,1)} °C</b>. Error: <b>${num(m-ex,1)} K</b>.`}
+ else{$('read').innerHTML=`The front should reach the outlet at <b>${tau.toFixed(0)} s</b>. At <b>${time.toFixed(0)} s</b> the outlet is at <b>${T[N-1].toFixed(1)} °C</b>.`;$('tt').value=time/tau;$('tt').setAttribute('aria-valuetext',time.toFixed(0)+' seconds');$('ttO').textContent=time.toFixed(0)+' s'}}
+const tau=()=>TAU*.1/+$('q').value;
+function go(on){run=on;$('pp').textContent=on?'Pause':'Play';$('read').setAttribute('aria-live',on?'off':'polite');if(on){last=0;if(time>=2*tau())time=0;requestAnimationFrame(tick)}else draw()}
+function set(m){mode=m;$('mW').setAttribute('aria-pressed',m==='W');$('mF').setAttribute('aria-pressed',m==='F');$('tc').hidden=m==='W';time=.6*tau();go(false)}
+function tick(t){if(!run)return;if(last)time+=(t-last)/1000*tau()/4;last=t;if(time>=2*tau()){time=2*tau();go(false);return}draw();requestAnimationFrame(tick)}
+$('pp').onclick=()=>go(!run);$('tt').oninput=()=>{time=+$('tt').value*tau();run?go(false):draw()};addEventListener('beforeprint',()=>run&&go(false));
+$('mW').onclick=()=>set('W');$('mF').onclick=()=>set('F');$('n').oninput=$('q').oninput=draw;set('W');
+small.addEventListener('change',draw);
+}
+</script>

@@ -1,0 +1,18 @@
+<div class="ctl"><label><input type="checkbox" id="ea" checked> <code>exposeState_a</code></label><label><input type="checkbox" id="eb"> <code>exposeState_b</code></label></div>
+<svg id="ends-svg" viewBox="0 0 760 190" role="img" aria-label="Volumes and the flow calculations between them for the chosen ends"></svg>
+<p class="read" id="endT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+function ends(){
+ const a=$('ea').checked,b=$('eb').checked,n=4,sm=box('ends-svg',190,190),x0=sm?72:130,w=sm?54:125,al=sm?11:20;let s='',c=0;const arrow=(x)=>{c++;return`<path d="M${x-al} 80h${2*al}m-7-6l7 6-7 6" fill="none" stroke="var(--model)" stroke-width="3"/>`};
+ for(let i=0;i<n;i++)s+=`<rect x="${x0+i*w}" y="45" width="${w}" height="70" fill="none" stroke="var(--mute)"/><circle cx="${x0+(i+.5)*w}" cy="80" r="${sm?5:7}" fill="var(--ink)"/><text x="${x0+(i+.5)*w}" y="107" text-anchor="middle">p, T</text>`;
+ for(let i=1;i<n;i++)s+=arrow(x0+i*w);
+ const end=(x,on,name)=>{s+=`<circle cx="${x}" cy="80" r="15" fill="${on?'var(--bg)':'var(--port)'}" stroke="var(--port)" stroke-width="3"/><text x="${sm?(x<180?2:358):x}" y="30" text-anchor="${sm?(x<180?'start':'end'):'middle'}">${name}</text><text class="m" x="${sm?(x<180?2:358):x}" y="145" text-anchor="${sm?(x<180?'start':'end'):'middle'}">gives ${on?'pressure':'flow'}</text>`};
+ if(!a)s+=arrow(sm?55:98);if(!b)s+=arrow(sm?305:662);end(sm?25:50,a,'port_a');end(sm?335:710,b,'port_b');
+ s+=`<text class="m" x="${sm?180:380}" y="176" text-anchor="middle">${c} flow calculations (arrows) for ${n} volumes</text>`;$('ends-svg').innerHTML=s;
+ const t=(on,nm)=>`Connect <code>${nm}</code> to something that gives ${on?'the <b>flow</b>: a flow source, a valve, a resistance, or a pipe end that gives flow':'the <b>pressure</b>: a volume, a tank, a pressure boundary, or a pipe end that gives pressure'}.`;
+ $('endT').innerHTML=t(a,'port_a')+'<br>'+t(b,'port_b')+(a&&b?'<br>This needs at least 2 volumes.':'')}
+$('ea').onchange=$('eb').onchange=ends;ends();small.addEventListener('change',ends);
+}
+</script>

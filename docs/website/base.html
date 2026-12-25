@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ – TRANSFORM</title>
+<style>
+@@CSS@@</style>
+</head>
+<body>
+<header class="top"><div><a href="{ROOT}index.html"><b>TRANSFORM documentation</b></a><a href="{ROOT}guide.html">How to read these pages</a><span>Version @@VERSION@@</span></div></header>
+<div class="lay">
+<nav aria-label="On this page"><details open><summary class="small">On this page</summary>@@NAV@@</details></nav>
+<main>
+@@MAIN@@
+</main>
+</div>
+<script>
+{
+const nav=document.querySelector('nav details'),wide=matchMedia('(min-width:861px)'),fit=()=>nav.open=wide.matches;fit();wide.onchange=fit;
+const links=[...nav.querySelectorAll('a')],mark=()=>{let on=null;for(const a of links){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<140)on=a}links.forEach(a=>{a.classList.toggle('on',a===on);a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+nav.addEventListener('click',e=>{if(e.target.matches('a')&&!wide.matches)nav.open=false});
+let was=[];addEventListener('beforeprint',()=>{was=[...document.querySelectorAll('details')].map(d=>[d,d.open]);was.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>was.forEach(([d,o])=>d.open=o));
+const reach=()=>document.querySelectorAll('.t,.eq,pre').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');let h=e;while(h&&!/^H[123]$/.test(h.tagName))h=h.previousElementSibling||h.parentElement;e.setAttribute('aria-label',(h?h.textContent:'')+(e.matches('pre')?', code':e.matches('.eq')?', equation':', table'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}});reach();addEventListener('resize',reach);
+const pf=document.getElementById('pf');if(pf){const D=[...document.querySelectorAll('main details.pg')],n=document.getElementById('pfn');let open=null;pf.oninput=()=>{const q=pf.value.trim().toLowerCase();if(q&&!open)open=D.map(d=>d.open);let k=0;D.forEach((d,i)=>{let m=0;d.querySelectorAll('tbody tr').forEach(r=>{const hit=!q||(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q);r.hidden=!hit;m+=hit});d.hidden=!m;d.open=q?m>0:open?open[i]:d.open;k+=m});if(!q)open=null;n.textContent=q?k+(k===1?' parameter':' parameters')+' found':''}}
+const cf=document.getElementById('cf');if(cf)cf.oninput=()=>{const q=cf.value.trim().toLowerCase();let k=0;document.querySelectorAll('details.cl').forEach(d=>{d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes(q);k+=!d.hidden});document.getElementById('cfn').textContent=q?k+(k===1?' class':' classes')+' found':''};
+const at=()=>{const d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};at();addEventListener('hashchange',at);
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(()=>b.textContent='Copy',1800)});
+}
+@@JS@@
+</script>
+</body>
+</html>
