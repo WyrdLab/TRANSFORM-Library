@@ -324,7 +324,7 @@ model GenericDistributed_HX_Rwall
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
   parameter Boolean adiabaticDims[2]={false,false}
-    "Not used in this model"
+    "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(tab="Advanced", group="Tube Wall"));
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.CounterFlow counterFlow(
       counterCurrent=counterCurrent, n=geometry.nV) "Pairs the wall with the shell volumes in reverse or the same order" annotation (Placement(
@@ -682,7 +682,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>For fouling or a wall of several layers, set <code>R_tubeWall</code>. It is the resistance of one tube in each volume, not that of all tubes.</li>
-<li>The wall has no balance, so <code>energyDynamics[3]</code> and <code>adiabaticDims</code> have no effect.</li>
+<li>The wall has no balance, so <code>energyDynamics[3]</code> has no effect.</li>
 </ul>
 </html>"));
 end GenericDistributed_HX_Rwall;

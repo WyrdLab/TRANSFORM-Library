@@ -42,7 +42,7 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
     "Heat transfer coefficient at the outside of the tubes"
     annotation (Dialog(group="Inputs Heat Transfer"));
   input SI.CoefficientOfHeatTransfer alphaInt_WInt=16912
-    "Not used: the coefficient inside the tubes comes from a correlation"
+    "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(group="Inputs Heat Transfer"));
   input SI.Acceleration g_n=systemTF.g_n "Gravitational acceleration"
     annotation (Dialog(tab="Advanced", group="Inputs"));
@@ -204,7 +204,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Always set <code>alphaInt_WExt</code>, as in <code>Condenser</code>.</li>
-<li><code>alphaInt_WInt</code> has no effect. The coefficient inside the tubes comes from a correlation for single-phase flow.</li>
+<li>The coefficient inside the tubes comes from a correlation for single-phase flow.</li>
 </ul>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
