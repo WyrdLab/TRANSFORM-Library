@@ -903,6 +903,12 @@ another port on that volume.
     defaultComponentName="pipe",
     Documentation(info="<html>
 <p>Flow through a pipe or channel, split along its length into <code>nV</code> volumes. Each volume has its own pressure and temperature and can exchange heat and trace substances at any number of surfaces.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>One temperature across the flow, and one for liquid and vapor.</li>
+<li>A sudden change of temperature is smeared out on its way through the pipe.</li>
+<li>Where the area changes between two components, the pressure change from the change of velocity is left out.</li>
+</ul>
 <h4>Use</h4>
 <ul>
 <li>More volumes follow the temperature along the pipe more closely. Compare a run with twice as many before you trust one.</li>
@@ -911,13 +917,7 @@ another port on that volume.
 <li><code>iVs</code> adds side ports: <code>{2,5,5}</code> gives one on volume 2 and two on volume 5. They have no resistance of their own; use one connection for each.</li>
 <li>The start values are guesses, unless <code>energyDynamics</code> is <code>FixedInitial</code>.</li>
 </ul>
-<h4>Assumptions and limits</h4>
-<ul>
-<li>One temperature across the flow, and one for liquid and vapor.</li>
-<li>A sudden change of temperature is smeared out on its way through the pipe.</li>
-<li>Where the area changes between two components, the pressure change from the change of velocity is left out.</li>
-</ul>
-<p>More, with interactive figures, equations, an example to copy and the checks behind the model: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/fluid/pipes/pipe.html\">Pipe with heat transfer</a>.</p>
+<p>Equations, interactive figures, an example to copy, verification and validation: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_MultiTransferSurface.html\">Pipe with heat transfer</a>.</p>
 </html>", revisions="<html>
 <ul>
 <li><i>5 Dec 2008</i>
