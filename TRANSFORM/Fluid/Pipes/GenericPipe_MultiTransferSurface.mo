@@ -902,40 +902,22 @@ another port on that volume.
   annotation (
     defaultComponentName="pipe",
     Documentation(info="<html>
-<p>One-dimensional flow through a pipe or channel. The fluid is split into <code>nV</code> volumes along the flow path, each with its own state and with heat and trace substance transfer at any number of surfaces.</p>
-<p>Wall temperature is passed to the flow model as it is needed for some cases. When use_HeatTransfer = false, the wall temperature is assumed to be equal to the medium temperature.</p>
-<h4>Mass and Energy balances</h4>
-<p>The mass and energy balances are inherited from <a href=\"modelica://TRANSFORM.Fluid.Pipes.BaseClasses.PartialDistributedVolume\">BaseClasses.PartialDistributedVolume</a>. One total mass and one energy balance is formed for each volume according to the finite volume approach. Substance mass balances are added if the medium contains more than one component.</p>
-<p>The list <code>iVs</code> gives the pipe side fluid ports: <code>fluidPorts[q]</code> is a port on volume <code>iVs[q]</code> and adds its mass, energy, species and trace flows to the balances of that volume. For example, <code>iVs = {2,5,5}</code> gives one port on volume 2 and two on volume 5; a volume may appear more than once, in any order. With the default, an empty list (<code>fill(1, 0)</code>), the pipe has no side ports. A port carries its volume's state: its pressure is the volume's pressure <code>mediums[iVs[q]].p</code> (at the volume's center, except for an end volume whose state is exposed at <code>port_a</code> or <code>port_b</code>, where it is that port's pressure), and fluid leaving through it has the volume's enthalpy, composition and trace substances. A side port has no resistance of its own; connect one (e.g., a resistance or valve) between the port and a component that also sets a pressure. As at <code>port_a</code> and <code>port_b</code>, the port's flow is that of all <code>nParallel</code> components together.</p>
-<p>Make one connection per side port, and add an entry to <code>iVs</code> for another connection to the same volume. Several connections to one port would form a junction outside the volume, where fluid can pass from one to the other without entering the volume; the model does not translate then. The check sees only connections made to the side port itself, not a further component connected to the port of the one that is connected there. A pipe model that passes the ports on to its own <code>fluidPorts</code> should repeat the check with <code>cardinality(fluidPorts[q]) &lt;= 2</code>: the connection to the inner pipe counts as one, and the inner pipe sees only that one.</p>
-<p>The length of <code>iVs</code> is the number of ports, and the port number is the position in the list, so check the connections when the list changes: with an entry removed or inserted, the later ports belong to other volumes. For an optional port, let a parameter choose between a list and an empty list, and connect the whole array <code>fluidPorts</code>, or a conditional component (its connection goes with it; Dymola then prints a message about indexing an empty matrix, without effect).</p>
-<p>A flow that enters through a side port brings no axial momentum; one that leaves takes the axial momentum of its volume with it. Only with dynamic momentum (<code>momentumDynamics</code> not <code>SteadyState</code>) does this change the pressure along the pipe. The velocities <code>vs</code> are the mean of the flows at the two ends of the volume.</p>
-<p>With <code>useLumpedPressure = true</code> the volumes between two pressure nodes share one pressure, so a side port there has that pressure, not the pressure at its volume's center.</p>
-<p>With <code>allowFlowReversal = false</code> a run stops if the side ports draw more than the pipe receives, that is, if the flow at <code>port_a</code> or <code>port_b</code> reverses while the side ports of a volume together draw. A flow that reverses through a side port, as in a vertical pipe closed at one end, does not stop it. At a volume inside the pipe the flow model's own check stops the run first.</p>
-<h4>Heat conduction in the fluid</h4>
-<p>By default the fluid carries heat from one volume to the next only with the flow. <code>FluidConduction = Conduction</code> adds the heat conduction between neighboring volumes: each pair exchanges heat by its average temperatures over the resistance of the two half volumes between their centers, with the conductivity at each volume's own state and an optional added one, <code>k_add</code>, for, e.g., mixing. The centers count also next to an end volume whose state is exposed at a port. It matters for good conductors, such as liquid metals, in pipes with little or no flow.</p>
-<p>Use it for single-phase fluids. Nothing crosses <code>port_a</code>, <code>port_b</code> or the side fluid ports by conduction, so a standing column must be one pipe. With flow, the upwind discretization spreads temperatures by itself, as a diffusivity <code>v*dz/2</code> would (velocity <code>v</code>, volume length <code>dz</code>), often more than the conduction does.</p>
-<p>For a formula of your own, extend <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.FluidConduction.Models.DistributedVolume_1D.PartialFluidConduction\">PartialFluidConduction</a>: it has the states and sizes of the volumes, the flows between them, their heights and the gravity.</p>
-<h4>Momentum balance</h4>
-<p>The momentum balance is determined by the <code>FlowModel</code>, which can be replaced with any model extended from <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Models.DistributedPipe_1D.PartialDistributedStaggeredFlow\">PartialDistributedStaggeredFlow</a>. This considers</p>
+<p>Flow through a pipe or channel, split along its length into <code>nV</code> volumes. Each volume has its own pressure and temperature and can exchange heat and trace substances at any number of surfaces.</p>
+<h4>Use</h4>
 <ul>
-<li>pressure drop due to friction and other dissipative losses,</li>
-<li>gravity effects for non-horizontal devices, and</li>
-<li>the change of the flow velocity along the flow path, from changes in the cross-sectional area or the fluid density, provided that <code>use_I_flows</code> of the flow model is true. Unless set otherwise, it is true only with dynamic momentum (<code>momentumDynamics</code> not <code>SteadyState</code>).</li>
+<li>More volumes follow the temperature along the pipe more closely. Compare a run with twice as many before you trust one.</li>
+<li>At each end, <code>exposeState_a</code> and <code>exposeState_b</code> choose whether the pipe gives the pressure (true) or the flow (false). Connect an end that gives the pressure to a component that gives the flow, and the other way round.</li>
+<li>For heat transfer, set <code>use_HeatTransfer = true</code> and choose <code>HeatTransfer</code>. With <code>Ideal</code> the wall has the temperature of the fluid.</li>
+<li><code>iVs</code> adds side ports: <code>{2,5,5}</code> gives one on volume 2 and two on volume 5. They have no resistance of their own; use one connection for each.</li>
+<li>The start values are guesses, unless <code>energyDynamics</code> is <code>FixedInitial</code>.</li>
 </ul>
-<h4>Model Structure</h4>
-<p>The momentum balances are formulated across the segment boundaries along the flow path according to the staggered grid approach. <code>exposeState_a</code> and <code>exposeState_b</code> determine what is at the ends:</p>
+<h4>Assumptions and limits</h4>
 <ul>
-<li>one true, the other false: <code>nV</code> momentum balances. The port with <code>true</code> has the pressure of the end volume; between the other end volume and its port there is a momentum balance.</li>
-<li>both true: <code>nV</code>-1 momentum balances, so <code>nV</code> must be above 1. Both ports have the pressure of their end volume.</li>
-<li>both false: <code>nV</code>+1 momentum balances, one between each port and its end volume. Two such ends connected to each other leave an algebraic pressure at the port, which needs good start values.</li>
+<li>One temperature across the flow, and one for liquid and vapor.</li>
+<li>A sudden change of temperature is smeared out on its way through the pipe.</li>
+<li>Where the area changes between two components, the pressure change from the change of velocity is left out.</li>
 </ul>
-<p>Two connected ports that both expose a state give a high-index system for their pressures. Nor may such a port be connected to a boundary with a jumping pressure; set the <code>exposeState</code> of that end to false, which places a momentum balance between the state and the boundary.</p>
-<p>When connecting two components, e.g., two pipes, the momentum balance across the connection point reduces to</p>
-<pre>pipe1.port_b.p = pipe2.port_a.p</pre>
-<p>This is only true if the flow velocity remains the same on each side of the connection. For a change in diameter, a fitting such as <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.SharpEdgedAdaptor\">SharpEdgedAdaptor</a> adds the friction loss, but not the pressure change from the change of velocity.</p>
-<h4>Heat Transfer Structure</h4>
-<p>The <code>HeatTransfer</code> model calculates the heat flow between the fluid and the walls at <code>heatPorts</code>. It can be replaced with any model extended from <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.PartialHeatTransfer_setT\">PartialHeatTransfer_setT</a>; with <code>Ideal</code> the wall has the temperature of the fluid. The heat flow at <code>heatPorts</code> is that of all <code>nParallel</code> components together.</p>
+<p>More, with interactive figures, equations, an example to copy and the checks behind the model: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/fluid/pipes/pipe.html\">Pipe with heat transfer</a>.</p>
 </html>", revisions="<html>
 <ul>
 <li><i>5 Dec 2008</i>
