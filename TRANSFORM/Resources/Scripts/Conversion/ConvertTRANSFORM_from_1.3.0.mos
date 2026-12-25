@@ -121,3 +121,7 @@ convertModifiers({"TRANSFORM.HeatExchangers.EffectivenessNTU_HX"},
                  {"T_1_hot", "T_1_cold", "T_2_hot", "T_2_cold", "m_flow_1", "m_flow_2", "NTU", "epsilon"}, fill("", 0), true);
 // Bar was written anew without this inner block. Use input_Value instead of realExpression.y.
 convertModifiers({"TRANSFORM.Utilities.Visualizers.Outputs.Bar"}, {"realExpression"}, fill("", 0), true);
+// The adsorber beds never used the density of the bed.
+convertModifiers({"TRANSFORM.Fluid.TraceComponents.TraceDecayAdsorberBed",
+                  "TRANSFORM.Fluid.TraceComponents.TraceDecayAdsorberBed_sparseMatrix"},
+                 {"d_adsorber"}, fill("", 0), true);

@@ -37,8 +37,6 @@ extends TRANSFORM.Icons.UnderConstruction;
 //   input SI.PressureDifference dp=1
 //     "Pressure drop across adsorber bed (dp = port_a.p - port_b.p)"
 //     annotation (Dialog(group="Inputs"));
-  input SI.Density d_adsorber=500 "Density of adsorber bed, not used"
-    annotation (Dialog(group="Inputs"));
   input SI.SpecificHeatCapacity cp_adsorber=1000
     "Specific heat capacity of adsorber bed"
     annotation (Dialog(group="Inputs"));
@@ -204,7 +202,6 @@ the decay of daughters matters: with <code>nV = 1</code> the daughters that form
 <p>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</p>
 <p>The decay heat stays in the bed. By default <code>Qs_decay</code> is the near and the far energy per decay of <code>Data_PG</code> and
 <code>Data_ISO</code>. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</p>
-<p><code>d_adsorber</code> has no effect: <code>taus</code> follows from the mass of the bed.</p>
 </html>"), 
     defaultComponentName="adsorberBed",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={
