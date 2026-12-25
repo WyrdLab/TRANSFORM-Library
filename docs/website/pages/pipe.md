@@ -107,6 +107,13 @@ references:
 - {key: Anklam1982, text: "T. M. Anklam, R. J. Miller, M. D. White. *Experimental Investigations of Uncovered-Bundle Heat Transfer and Two-Phase Mixture-Level Swell Under High-Pressure Low-Heat-Flux Conditions.* NUREG/CR-2456, Oak Ridge National Laboratory, 1982."}
 - {key: Bartolomei1982, text: "F. J. Collado, C. Monné, A. Pascau. *A New Heat Balance for Flow Boiling.* University of Zaragoza. Measurements of G. G. Bartolomei and others, Thermal Engineering 29, 132-135, 1982."}
 ---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| A new model | `GenericPipe_MultiTransferSurface` |
+| An older model that already contains it | `GenericPipe`: one heat transfer surface, no side ports and no heat conduction in the fluid. It is to be removed. |
+
 ## Equations
 
 The pipe is a row of `nV` volumes. Volume $i$ has the mass $m_i$, the specific internal energy $u_i$ and the pressure $p_i$. Between two volumes, a flow model gives the mass flow rate $\dot m$. The equations are written here for one pipe without side connections, with $\dot m_i$ the flow into volume $i$.

@@ -1,4 +1,4 @@
-"""evidence.py <run folder> ...: reads the result files of dstf runs and writes evidence.json:
+"""evidence.py <run folder>[,<run folder>...] ...: reads the result files of dstf runs and writes evidence.json:
 for every scored quantity with a limit of its own (metric points or range) the limit and the largest deviation"""
 import json,sys,glob,os,subprocess,datetime
 import numpy as np
@@ -20,26 +20,31 @@ def leaves(n):
     for c in n.get('children',[]): yield from leaves(c)
 git=lambda r,*a: subprocess.run(['git','-C',W+r,*a],capture_output=True,text=True,check=True).stdout.strip()
 out={'runs':[],'tests':{}}
-for D in sys.argv[1:]:
-    v=json.load(open(D+'/verdicts.json')); M=v['metadata']; man=json.load(open(D+'/batch_manifest.json')); folder={x['model_id']:k for k,x in man.items()}
-    r=dict(tool=M['tool_version'],os=M['os'],dstf=M['dstf_version'],libraries=M['library_versions'],date=datetime.date.fromtimestamp(M['generated_at']).isoformat(),
-           library=git('TRANSFORM-Library','rev-parse','HEAD')[:12],tests=git('TRANSFORM-UnitTests','rev-parse','HEAD')[:12],clean=not(git('TRANSFORM-Library','status','--short')+git('TRANSFORM-UnitTests','status','--short')))
-    R=len(out['runs']); out['runs'].append(r)
-    for T in v['tests']:
-        fs=[f for f in glob.glob(f"{D}/{folder[T['model_id']]}/*.mat")]; assert len(fs)==1,(T['model_id'],fs); m=Mat(fs[0]); q={}
-        for l in leaves(T['tree']):
-            if l['metric'] not in('points','range'): continue
-            t,y=m.get(l['variable']); P=l['params']
-            if l['metric']=='points':
-                w=None
-                for p in P['points']:
-                    e=at(t,y,p['time'])-p['value']; rel=p['tolerance_mode']=='rel'; e=abs(e)/abs(p['value']) if rel else abs(e); z=(e/p['tolerance'],e,p['tolerance'],rel,p['time'],p['value'])
-                    w=z if w is None or z>w else w
-                q.setdefault(l['variable'],[]).append(dict(kind='points',n=len(P['points']),error=w[1],limit=w[2],relative=w[3],time=w[4],reference=w[5],passed=l['passed']))
-                assert (w[0]<=1)==bool(l['passed']),(T['model_id'],l['variable'],w)
-            else:
-                a,b=(l['window'] or {}).get('start',-np.inf),(l['window'] or {}).get('end',np.inf); k=(t>=(a if a is not None else -np.inf)-1e-9)&(t<=(b if b is not None else np.inf)+1e-9)
-                q.setdefault(l['variable'],[]).append(dict(kind='range',lo=float(y[k].min()),hi=float(y[k].max()),min=P.get('min_value'),max=P.get('max_value'),window=[a if a not in(None,-np.inf) else None,b if b not in(None,np.inf) else None],passed=l['passed']))
-        out['tests'].setdefault(T['model_id'],{})[str(R)]=dict(status=T['status'],reference=T['ref_id'],quantities=q)
+for A in sys.argv[1:]:                                    # folders of one tool are joined with a comma
+    R=len(out['runs'])
+    for D in A.split(','):
+        v=json.load(open(D+'/verdicts.json')); M=v['metadata']; man=json.load(open(D+'/batch_manifest.json')); folder={x['model_id']:k for k,x in man.items()}
+        r=dict(tool=M['tool_version'],os=M['os'],dstf=M['dstf_version'],libraries=M['library_versions'],date=datetime.date.fromtimestamp(M['generated_at']).isoformat(),
+               library=git('TRANSFORM-Library','rev-parse','HEAD')[:12],tests=git('TRANSFORM-UnitTests','rev-parse','HEAD')[:12],clean=not(git('TRANSFORM-Library','status','--short')+git('TRANSFORM-UnitTests','status','--short')))
+        
+        if len(out['runs'])==R: out['runs'].append(r)
+        assert out['runs'][R]['tool']==r['tool']
+        for T in v['tests']:
+            if T['model_id'] not in folder: continue          # marked for the other tool only
+            fs=[f for f in glob.glob(f"{D}/{folder[T['model_id']]}/*.mat")]; assert len(fs)==1,(T['model_id'],fs); m=Mat(fs[0]); q={}
+            for l in leaves(T['tree']):
+                if l['metric'] not in('points','range'): continue
+                t,y=m.get(l['variable']); P=l['params']
+                if l['metric']=='points':
+                    w=None
+                    for p in P['points']:
+                        e=at(t,y,p['time'])-p['value']; rel=p['tolerance_mode']=='rel'; e=abs(e)/abs(p['value']) if rel else abs(e); z=(e/p['tolerance'],e,p['tolerance'],rel,p['time'],p['value'])
+                        w=z if w is None or z>w else w
+                    q.setdefault(l['variable'],[]).append(dict(kind='points',n=len(P['points']),error=w[1],limit=w[2],relative=w[3],time=w[4],reference=w[5],passed=l['passed']))
+                    assert (w[0]<=1)==bool(l['passed']),(T['model_id'],l['variable'],w)
+                else:
+                    a,b=(l['window'] or {}).get('start',-np.inf),(l['window'] or {}).get('end',np.inf); k=(t>=(a if a is not None else -np.inf)-1e-9)&(t<=(b if b is not None else np.inf)+1e-9)
+                    q.setdefault(l['variable'],[]).append(dict(kind='range',lo=float(y[k].min()),hi=float(y[k].max()),min=P.get('min_value'),max=P.get('max_value'),window=[a if a not in(None,-np.inf) else None,b if b not in(None,np.inf) else None],passed=l['passed']))
+            out['tests'].setdefault(T['model_id'],{})[str(R)]=dict(status=T['status'],reference=T['ref_id'],quantities=q)
 json.dump(out,open(H+'/data/evidence.json','w'),indent=1)
 print(len(out['tests']),'tests',[r['tool']+' '+r['library'] for r in out['runs']])

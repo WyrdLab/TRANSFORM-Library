@@ -9,7 +9,7 @@ import yaml,markdown
 from latex2mathml.converter import convert
 H=os.path.dirname(os.path.abspath(__file__)); OUT=sys.argv[1] if len(sys.argv)>1 else H+'/out'; ONLY=sys.argv[2:]
 sys.path.insert(0,H+'/tools'); import plan
-UT=os.environ.get('TRANSFORM_UNITTESTS') or os.path.abspath(H+'/../../../TRANSFORM-UnitTests'); PLAN,_=plan.pages(); IO=json.load(open(H+'/data/interface.json'))
+UT=os.environ.get('TRANSFORM_UNITTESTS') or os.path.abspath(H+'/../../../TRANSFORM-UnitTests'); PLAN,_=plan.pages(); CURVES=json.load(open(H+'/data/curves.json')) if os.path.exists(H+'/data/curves.json') else {}; IO=json.load(open(H+'/data/interface.json'))
 PAGE_OF={c:f for f,p in PLAN.items() for c in p['classes']}; url_of=lambda c:c.replace('.','/')+'.html'
 esc=lambda s:html.escape(str(s),quote=True)
 # ---- the format -----------------------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ def interface(f):
     if m['ports'] or m['groups']: o+=(f'<p>For <code>{C[0].split(".")[-1]}</code>:</p>' if len(C)>1 else '')+tables(m,True)
     if len(C)>1:
         o+='<h3 id="other-classes">Other classes on this page</h3>'+('<label class="find" for="cf">Find a class <input id="cf" type="search" autocomplete="off"></label><p class="small" id="cfn" aria-live="polite"></p>' if len(C)>12 else '')
-        for c in C[1:]: o+=f'<details class="cl" id="{slug(c)}"><summary>{esc(short(c,C))} <span class="small">{esc(IO[c]["comment"])}</span></summary><p class="cls"><code>{wb("TRANSFORM."+c)}</code></p>{tables(IO[c],False)}</details>'
+        for c in C[1:]: o+=f'<details class="cl" id="{slug(c)}"><summary>{wb(short(c,C))} <span class="small">{esc(IO[c]["comment"])}</span></summary><p class="cls"><code>{wb("TRANSFORM."+c)}</code></p>{tables(IO[c],False)}</details>'
     return o
 wb=lambda c:re.sub(r'([._])',r'\1<wbr>',esc(c))
 def short(c,C):
@@ -144,6 +144,10 @@ def page(f):
     def fill(t):
         def fig(m):
             n=m[1].strip(); s=open(f'{H}/figures/{n}.html').read(); mk,_,js=s.partition('<script>'); figs.append(js.replace('</script>','')); return f'\n\n<figure class="fig" id="fig-{n}">{mk}<figcaption>{cite(mdi(m[2].strip()),refs)}</figcaption></figure>\n\n'
+        def cur(m):                                     # {{curves | caption}}: properties of all materials of the page
+            A=[CURVES[c] for c in C if c in CURVES] or stop(p,'no curves for this page'); mk,_,js=open(H+'/figures/_curves.html').read().partition('<script>'); figs.append(js.replace('</script>','').replace('@@DATA@@',json.dumps(A,ensure_ascii=False,separators=(',',':'))))
+            return f'\x04<figure class="fig" id="fig-curves">{mk}<figcaption>{cite(mdi(m[1].strip()),refs)}</figcaption></figure>\x05'
+        t=re.sub(r'\{\{curves \| (.+?)\}\}',cur,t,flags=re.S)
         t=re.sub(r'\{\{figure ([\w-]+) \| (.+?)\}\}',lambda m:'\x04'+fig(m).strip()+'\x05',t,flags=re.S)
         t=re.sub(r'\{\{code ([\w.-]+)\}\}',lambda m:'\x04<div class="copy"><button type="button">Copy</button><pre><code>'+esc(open(f'{H}/examples/{m[1]}').read().strip())+'</code></pre></div>\x05',t)
         hold=[]

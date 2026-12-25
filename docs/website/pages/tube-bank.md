@@ -32,6 +32,13 @@ references:
 - {key: Grimison1937, text: "E. D. Grimison. *Correlation and Utilization of New Data on Flow Resistance and Heat Transfer for Cross Flow of Gases over Tube Banks.* Transactions of the ASME 59, 583-594, 1937. [doi:10.1115/1.4020557](https://doi.org/10.1115/1.4020557)"}
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Equations 7.60 to 7.63, Tables 7.5 and 7.6."}
 ---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| The Nusselt number alone, or a heat transfer model of your own | `Nu_Grimison_FlowAcrossTubeBanks` |
+| Heat transfer in a pipe model whose fluid flows across the tubes | `FlowAcrossTubeBundles_Grimison`, offered in the list `HeatTransfer` of the pipe |
+
 ## Equations
 
 $$Nu = 1.13\, C_1\, C_2\, Re_{max}^{m}\, Pr^{1/3}$$

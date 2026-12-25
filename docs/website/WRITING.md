@@ -84,6 +84,7 @@ Ports and parameters, Verification and validation, and References are made by th
 - The figure uses the equations of the class. Compare at least three points with the class run in OpenModelica, and say in your report how far they agree.
 - Colors from `style.css`: `var(--model)` for the subject, `var(--port)`, `var(--mute)`, `var(--ink)`, `var(--rule)`; `#dc2626` for heat or a warning. Never color alone: add a label.
 - It works at 340 px and at 760 px: use the `box` helper as in `figures/tube-bank.html`. Every text at least 13 px. Every input has a label with its value and unit. Results go in `<p class="read" aria-live="polite">`.
+- Pages of materials: `{{curves | caption}}` draws density, heat capacity, conductivity and viscosity of every material of the page, evaluated from the library. No own figure is needed.
 - Ids start with letters of their own, so that two figures on one page do not meet. No NaN at the ends of any slider.
 
 ## The help page in the library
