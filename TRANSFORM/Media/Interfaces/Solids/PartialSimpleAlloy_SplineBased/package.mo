@@ -44,7 +44,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_d,
         y_d,
         d_d);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end density;
 
   redeclare function extends specificEnthalpy
@@ -62,6 +62,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_cp,
         y_cp,
         d_cp);
+    // One order more than the curves of density, heat capacity and conductivity: it is the integral of cp
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
@@ -73,7 +74,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_cp,
         y_cp,
         d_cp);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end specificHeatCapacityCp;
 
   redeclare function extends thermalConductivity
@@ -87,7 +88,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_lambda,
         y_lambda,
         d_lambda);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end thermalConductivity;
   annotation (Documentation(info="<html>
 <p>Base of a solid material from tables, with a smooth curve through every row. To make a material, extend it and give <code>mediumName</code>, <code>T_min</code>, <code>T_max</code> and three tables with one row for each temperature in K, at least two, with increasing temperatures:</p>
