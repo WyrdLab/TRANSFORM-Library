@@ -31,7 +31,7 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: vessel-shapes
 - kind: code
-  what: "Lying vessel with tubes inside: level, wetted wall and liquid surface, volume of the vapor at the start, outer area of the tubes"
+  what: "Lying vessel with tubes inside: level, wetted wall and liquid surface, volume of the vapor that belongs to `level_start`, outer area of the tubes"
   reference: Segment of a circle, solved for the level outside Modelica, and hand calculation
   test: TRANSFORMTest.Fluid.Volumes.Geometry_Cylinders
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
@@ -43,6 +43,7 @@ checks:
   vars: ["unitTests.x[9]"]
   page: vessel-shapes
 not_covered: |
+  - The percentage of the level, a `level_0` of your own, and the stops at an empty and at a full vessel.
   - Vessels with round or conical ends.
 references: []
 ---
@@ -76,9 +77,9 @@ $$level\_meas = level - level\_0$$
 
 ## Assumptions and limits
 
-- **Flat ends.** A vessel with dished ends holds more than the cylinder. Choose the length so that the volume is right.
-- **Empty or full:** the run stops with a message when the level reaches the bottom or the liquid fills the vessel.
-- **Tubes inside** do not change the level. It is right as long as the liquid stays below them.
+- **Flat ends.** A vessel with dished ends holds more than the cylinder. A longer cylinder can have the right volume, but the level and the wetted wall are then wrong where the liquid stands in the ends.
+- **Empty or full:** the run stops with a message when the level reaches the bottom or the vessel is too full.
+- **Tubes inside** do not change the level. It is right as long as the liquid stays below them. The space for the vapor is `V_vapor` less `V_internals`.
 - **Level of liquid without bubbles.** The volume of vapor bubbles below the surface is not part of the level.
 
 ## Use
@@ -87,8 +88,8 @@ $$level\_meas = level - level\_0$$
 
 - **Set `length`:** its default is 0. `r_inner` is 1 m by default. The length is the height of an upright vessel.
 - **`orientation`** is `"Vertical"` or `"Horizontal"`.
-- **`level_start` of the vessel model** is counted from the bottom, like `level`. `level_meas` is zero in a vessel that is half full, unless `level_0` is set.
-- **Signal for a controller:** `level_meas_percentage` runs from 0 % at `level_meas_min` to 100 % at `level_meas_max`. By default these are the bottom and the top of the vessel.
+- **`level_start` of the vessel model** is counted from the bottom, like `level`. The vessel begins there with `energyDynamics = FixedInitial`, in `BoilerDrum` with `massDynamics = FixedInitial`. `level_meas` is zero in a vessel that is half full, unless `level_0` is set.
+- **Signal for a controller:** `level_meas_percentage` runs from 0 % at `level_meas_min` to 100 % at `level_meas_max`. By default these are the bottom and the top of the vessel. In a lying vessel this is not the share of the volume: at a quarter of the height it reads 25 %, with 19.6 % of the volume filled.
 - **Wall:** `th_wall` is 0 by default, so the wall stores no heat. The flat ends have the same thickness.
 - **Areas for heat transfer** follow from the level: in a lying vessel the surface of the liquid is largest at half height, and shrinks to nothing at the bottom and the top.
 

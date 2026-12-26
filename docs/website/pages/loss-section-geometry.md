@@ -5,7 +5,7 @@ kind: component
 summary: These parameter sets give the pressure loss model `PipeLoss` its cross section. For rectangles, trapezoids, ellipses, ring gaps, triangles and sectors of a circle they also give the factors by which friction differs from that in a round pipe.
 limit: The turbulent factors depend on the shape only, not on the Reynolds number. For a trapezoid with flat sides the laminar factor is too high.
 scope:
-  code: Friction factor and pressure loss of all eight shapes, laminar and turbulent
+  code: Laminar factors of six shapes, turbulent pressure loss of a slot
   validation: Does not apply to a shape
 not_applicable:
   calculation: The factors are formulas and tables. Nothing is divided in space or time.
@@ -13,38 +13,38 @@ none:
   validation: The tables of the source rest on theory and measurements [Idelchik2007]. No measurement has been compared here.
 checks:
 - kind: code
-  what: "Laminar friction factor of a rectangle, 2 by 1"
+  what: "Laminar factor of a rectangle, 2 by 1"
   reference: Exact solution for laminar flow
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[1]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar friction factor of a triangle with an angle of 88° between the equal sides"
+  what: "Laminar factor of a flat triangle, with `beta` = 88°"
   reference: Numerical solution for laminar flow, finite elements outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[3]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar friction factor of a trapezoid, 40 and 50 mm wide and 10 mm high"
+  what: "Laminar factor of a trapezoid, 40 and 50 mm wide and 10 mm high"
   reference: Numerical solution for laminar flow, finite elements outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[2]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar friction factor of a sector of a circle"
+  what: "Laminar factor of a sector of a circle"
   reference: Exact solution for laminar flow
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_OtherShapes
   vars: ["unitTests.x[1]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar friction factor and pressure loss of an ellipse"
+  what: "Laminar factor and pressure loss of an ellipse"
   reference: Exact solution for laminar flow
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_OtherShapes
   vars: ["unitTests.x[3]", "unitTests.x[6]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar pressure loss of a ring gap whose inner wall is off center"
-  reference: Exact solution for laminar flow
+  what: "Laminar factor of a ring gap with diameters of 10 and 20 mm, the inner wall halfway off center"
+  reference: Numerical solution for laminar flow, finite elements outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[8]"]
   page: fitting-losses
@@ -56,6 +56,7 @@ checks:
   page: fitting-losses
 not_covered: |
   - A ring gap with a thin inner wall, below one tenth of the outer diameter.
+  - The turbulent factors against a second source. The check of the slot takes the factor from the same table.
   - Measurements of any of the shapes.
 references:
 - {key: Idelchik2007, text: "I. E. Idelchik, A. S. Ginevskii. *Handbook of Hydraulic Resistance.* Begell House, 2007. Diagrams 2.6 to 2.8."}
@@ -94,7 +95,7 @@ $\bar{e}$ is the distance between the centers of the two walls, divided by the m
 
 - **Trapezoid:** the flatter the sides, the more the laminar factor is too high: by 13 % for a section about twice as wide as high, and by half for sides that slope by 11°. Give a factor of your own with `Generic` there.
 - **Sector:** the table ends at the half circle. A larger sector takes the factors of the half circle, without a message.
-- **Ring gap off center, turbulent:** the factor does not depend on `d0/d1`. With a thin inner wall, which hardly disturbs the flow, it is too low by up to 30 %.
+- **Ring gap off center, turbulent:** the correction for the distance of the centers does not depend on `d0/d1`. With a thin inner wall, which hardly disturbs the flow, it is too low by up to 30 %.
 - The flow is developed: no allowance is made for the entrance of the pipe.
 
 ## Use
@@ -103,9 +104,10 @@ $\bar{e}$ is the distance between the centers of the two walls, divided by the m
 
 - **Ellipse:** `a0` and `b0` are **half** the axes. Either may be the longer one. The sides of a rectangle, too, may be given in either order.
 - **Triangle:** `beta` is **half** the angle between the equal sides. In `CircleSector`, `theta` is the whole angle.
-- **Annulus:** `d0` and `d1` are diameters. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`.
+- **Trapezoid:** `theta1` and `theta2` are the angles at the long side `a2`. They set the perimeter and must agree with `a1`, `a2` and `h`; there is no check. With equal sides both are $\arctan(2h/(a_2 - a_1))$.
+- **Annulus:** `d0` and `d1` are diameters. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`. `e_abs` must not be larger than the mean gap, $(d_1 - d_0)/2$; there is no check.
 - **Circle with an area and a perimeter:** set `use_Dimension = false`. Both factors stay 1 unless you give them.
-- **Generic:** give `dimension`, `crossArea` and `perimeter`. With `dimension` and `perimeter` alone the area is that of a circle, and a warning says so.
+- **Generic:** give `dimension`, `crossArea` and `perimeter`. Calculate `dimension` as $4A/P$ yourself: it is 10 mm by default and goes into the friction. With `dimension` and `perimeter` alone the area is that of a circle, and a warning says so.
 - `dlength` is the length, `angle` or `dheight` the rise from `port_a` to `port_b`, and `roughness` 0.025 mm by default. The rise adds the weight of the fluid to the pressure difference.
 
 ## Example

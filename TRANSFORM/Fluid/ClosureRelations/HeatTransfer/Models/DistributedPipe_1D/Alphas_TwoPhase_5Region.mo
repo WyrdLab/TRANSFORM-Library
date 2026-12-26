@@ -111,7 +111,7 @@ equation
 <ul>
 <li>Boiling ends at the steam quality <code>x_CHF</code>, within <code>dx_CHF</code>. The default is for water in tubes at a heat flux of <code>q_CHF</code>; the heat flux of the segment does not act on it.</li>
 <li>After dryout the vapor coefficient is too high, so the wall comes out too cold.</li>
-<li>The other limits are those of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_3Region\">the model of the same kind for several surfaces</a>.</li>
+<li>The other limits are those of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_5Region\">the model of the same kind for several surfaces</a>.</li>
 </ul>
 </html>"));
 end Alphas_TwoPhase_5Region;

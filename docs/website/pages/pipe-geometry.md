@@ -3,9 +3,9 @@ title: Shape of a pipe, annulus or duct
 class: TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.StraightPipe
 kind: component
 summary: These parameter sets give a pipe model its shape, cross section, length, wall area and rise. There is one for a straight pipe, one each for an annulus, a duct and a pipe of nominal size, and three for flow paths that change along their length.
-limit: The pipe models know a section that is not round only by its hydraulic diameter. Laminar friction between two parallel plates is then a third too low.
+limit: The pipe models take a section that is not round as a round one with the same hydraulic diameter. Laminar friction between two parallel plates is then a third too low.
 scope:
-  code: Areas, diameters, volumes and heights of six of the seven shapes
+  code: Areas, diameters, volumes and heights of five of the seven shapes
   validation: Does not apply, the shape is given
 not_applicable:
   calculation: The shapes are formulas. Nothing is divided in space or time.
@@ -25,7 +25,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: flow-path-shapes
 - kind: code
-  what: "Ducts with a solid core: fluid volume, wall area, flow area, hydraulic diameter and height"
+  what: "Ducts with a solid core: hydraulic diameter, and two sums in which volume, wall area, flow area and height are added up"
   reference: Hand calculation
   test: TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
@@ -37,6 +37,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: flow-path-shapes
 not_covered: |
+  - `StraightPipe` and `GenericPipe` by themselves. They are part of the tests of the pipe models.
   - The pipe sizes other than NPS 4 schedule 40 and, on the page of pipes with walls, NPS 2 schedule 80.
   - The errors that follow from the use of a hydraulic diameter for a section that is not round.
 references:
@@ -68,9 +69,9 @@ Here $r$ is a radius, $w$ a width and $h$ a height, with $o$ for the outer and $
 
 ## Assumptions and limits
 
-- **A section that is not round** enters friction and heat transfer only through $D_h$. In laminar flow the factor on the friction of the round pipe is 0.89 for a square and 1.5 between parallel plates [Idelchik2007]; the pipe models use 1. In turbulent flow the factor of a rectangle lies between 1 and 1.1.
+- **A section that is not round** has its own flow area and velocity, but friction and heat transfer are calculated with the equations of a round pipe of the diameter $D_h$. In laminar flow the factor on the friction of the round pipe is 0.89 for a square and 1.5 between parallel plates [Idelchik2007]; the pipe models use 1. In turbulent flow the factor of a rectangle lies between 1 and 1.1.
 - **The section is constant within a volume.** With `GenericPipe` it changes in steps from volume to volume. The page of the [pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html) says what this does to the pressure.
-- A flow area or a diameter that is not positive stops the run. So does a volume that rises by more than its length.
+- A hydraulic diameter that is not positive stops the run. So does a volume that rises or falls by more than its length.
 - **`StandardPipe` may change without notice** while it is under construction.
 
 ## Use
@@ -80,11 +81,12 @@ Here $r$ is a radius, $w$ a width and $h$ a height, with $o$ for the outer and $
 - **One pipe:** all values are those of one pipe. The number of equal pipes in parallel is `nParallel` of the pipe model.
 - **Whole length:** `length`, `surfaceArea` and `dheight` of a straight shape are those of the whole pipe. Each volume gets an equal share.
 - **Round pipe:** give `dimension` alone.
-- **Another section:** give `crossArea` with `perimeter`, or `crossArea` with `dimension`. With `dimension` and `perimeter` alone the flow area is that of a circle, and a warning says so.
+- **Another section:** give `crossArea` with `perimeter`, or `crossArea` with `dimension`. With `dimension` and `perimeter` alone the flow area is that of a circle. A warning says so when the two differ from a circle by more than 1 %.
+- **Volumes that differ:** the general shapes take one value for each volume: `dlengths`, `crossAreas`, `perimeters` or `dimensions`, and `surfaceAreas[i,j]` for volume `i` and surface `j`. The length is 1 m **for each volume** by default.
 - **Heated part of the wall:** `surfaceArea` is by default the whole wetted wall. In an annulus that is both walls, in a duct all walls. Give the area that transfers heat if it is less. The perimeter stays: friction acts on the whole wall.
-- **Several heated surfaces:** set `nSurfaces` in the shape, and one area for each in `surfaceArea`. Only the first has an area by default; heat cannot pass through a surface without one.
+- **Several heated surfaces:** set `nSurfaces` in the shape, and one area for each in `surfaceArea`. Only the first has an area by default; with a heat transfer coefficient, no heat passes through a surface without one.
 - **Rise:** a positive `angle` means that `port_b` lies higher than `port_a`. A given `dheight` replaces the rise from length and angle, for example for a coil.
-- **Nominal size:** in `StandardPipe` choose `NPS` by its metric name, such as `NPS_100` for NPS 4. `schedule` is the **position** in the list of that size, not the schedule number: position 4 is schedule 40 for NPS 4, but schedule 30 for NPS 8. The default, 1, is the thinnest wall.
+- **Nominal size:** in `StandardPipe` choose `NPS` by its metric name, such as `NPS_100` for NPS 4. `schedule` is the **position** in the list of that size, not the schedule number: position 4 is schedule 40 for NPS 4, but schedule 30 for NPS 8. The default, 1, is the thinnest wall. It is a parameter of the size: `redeclare model NPS = TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.NPS_100(schedule=4)`.
 - `roughness` is 0.025 mm by default.
 
 ## Example

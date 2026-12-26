@@ -46,7 +46,7 @@ algorithm
 <ul>
 <li><code>shape</code> must be one of the four names, spelled as in the list of choices.</li>
 <li><code>ab</code> may be given as long over short side or the other way round.</li>
-<li>The rectangle and the ellipse are exact [Shah1978]. The triangle is read from a table over <code>theta</code>; its two sides next to <code>theta</code> are equal.</li>
+<li>The rectangle and the ellipse evaluate the exact laminar solutions [Shah1978]. The triangle is read from a table over <code>theta</code>; its two sides next to <code>theta</code> are equal.</li>
 </ul>
 <h4>References</h4>
 <p>[Shah1978] Shah, R. K. and London, A. L. <i>Laminar Flow Forced Convection in Ducts</i>. Academic Press, 1978.</p>

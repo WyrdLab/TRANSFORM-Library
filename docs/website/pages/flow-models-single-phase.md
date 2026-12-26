@@ -8,7 +8,7 @@ scope:
   code: Friction in both directions, given friction factor, Reynolds relation, loss coefficients
   validation: Two natural circulation loops, water and oil
 none:
-  calculation: No refinement of the number of volumes has been recorded for the pressure drop. With constant properties the friction of the segments adds up to that of the pipe, whatever their number. Where density or viscosity change along the pipe, repeat the run with twice the volumes and compare the pressure drop.
+  calculation: No refinement of the number of volumes has been recorded with a limit. In two heated pipes, 5 and 10 volumes differed by at most 20 Pa of 20 kPa. With constant properties the friction of the segments adds up to that of the pipe, whatever their number. Where density or viscosity change along the pipe, repeat the run with twice the volumes and compare the pressure drop.
 checks:
 - kind: code
   what: "Pressure drop by friction with the default flow model: Reynolds numbers 955 and 19 000 in both directions, 6400 and 64 000 forward, 4 and 7 volumes"
@@ -29,10 +29,16 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: pipe-flow-models
 - kind: code
-  what: "The same with the default friction factor, turbulent and laminar"
-  reference: Swamee-Jain or Hagen-Poiseuille and the weight of the salt, by hand
+  what: "The same with the default friction factor, turbulent, 3 volumes"
+  reference: Swamee-Jain and the weight of the salt, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.Friction_GivenFactor
-  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  vars: ["unitTests.x[3]"]
+  page: pipe-flow-models
+- kind: code
+  what: "The same with the default friction factor, laminar, 3 volumes"
+  reference: Hagen-Poiseuille and the weight of the salt, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_GivenFactor
+  vars: ["unitTests.x[4]"]
   page: pipe-flow-models
 - kind: code
   what: "`SinglePhase_ReynoldsRelation_NumStable`: laminar mass flow rate in both directions, 2, 5 and 10 volumes, upstream and mean properties, in % of the largest flow"
@@ -43,7 +49,7 @@ checks:
   unit: "%"
   page: reynolds-relation
 - kind: code
-  what: "The same: turbulent pressure drop with a constant loss, Reynolds numbers up to 11 000, 5 and 10 volumes, in % of the largest pressure drop"
+  what: "The same: turbulent pressure drop with a constant loss, Reynolds numbers up to 11 000, in % of the largest pressure drop. 5 volumes with upstream properties, compared above 10 Pa, and 10 volumes with mean properties."
   reference: Blasius and the loss, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_Pipe
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
@@ -60,7 +66,7 @@ checks:
 - kind: validation
   level: system
   what: "The same: flow of the lower loop"
-  reference: Measured flow [Zou2019]
+  reference: "Measured flow [Zou2019], one state from Table 4 of [Zou2018]"
   test: TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation
   vars: [m_flow_lower]
   page: experiments/coupled-loops
@@ -76,11 +82,12 @@ not_covered: |
   - Friction alone against a measurement. In the two loops, bends, heat losses and buoyancy count as well.
   - `SinglePhase_Turbulent_MSL` and `Nominal_Linear` against a hand calculation. Tests with the first model only record its results.
   - `SinglePhase_Developed_2Region_Simple` with a viscosity that changes along the pipe.
-  - Gases.
+  - Friction of a gas.
 references:
 - {key: Colebrook1939, text: "C. F. Colebrook. *Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws.* Journal of the Institution of Civil Engineers 11, 133-156, 1939."}
 - {key: Swamee1976, text: "P. K. Swamee, A. K. Jain. *Explicit equations for pipe-flow problems.* Journal of the Hydraulics Division, ASCE 102(5), 657-664, 1976."}
 - {key: Zou2019, text: "L. Zou, R. Hu, A. Charpentier. *SAM Code Validation Using the Compact Integral Effects Test (CIET) Experimental Data.* ANL/NSE-19/11, Argonne National Laboratory, 2019. [Report](https://www.osti.gov/servlets/purl/1571236)."}
+- {key: Zou2018, text: "L. Zou, G. Hu, D. O'Grady, R. Hu. *Code Validation of SAM Using Natural-Circulation Experimental Data from the Compact Integral Effects Test (CIET) Facility.*"}
 - {key: BARC2001, text: "P. K. Vijayan and others. *Investigations on the effect of heater and cooler orientation on the steady state, transient and stability behaviour of single-phase natural circulation in a rectangular loop.* BARC/2001/E/034, Bhabha Atomic Research Centre, 2001. [Report](https://www.osti.gov/etdeweb/servlets/purl/20975221)"}
 ---
 ## Choosing
@@ -101,7 +108,7 @@ A pipe is a row of volumes with a flow segment between neighbors. For the segmen
 
 $$p_i - p_{i+1} = \Delta p_f + \rho\, g\, \Delta z + \Delta p_K$$
 
-$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). With a dynamic `momentumDynamics` the inertia of the fluid and the change of its velocity are added.
+$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). A dynamic `momentumDynamics` adds the inertia of the fluid. `use_I_flows = true` adds the change of its velocity; it is the default where `momentumDynamics` is not `SteadyState`.
 
 ### Friction
 
@@ -148,11 +155,11 @@ redeclare model FlowModel =
 
 Set `useUpstreamScheme = false` where the flow is slow or turns around in a pipe that rises or falls. The pressure difference then has no jump at zero flow, at which a solver can stop.
 
-{{figure static-head | Two volumes of water, the upper one 1 m above the lower one, joined by a 20 mm pipe. The lower one is at 20 °C. The figure uses the equations of the default flow model; at the jump the model joins the two lines by a smooth curve.}}
+{{figure static-head | Two volumes of water, the upper one 1 m above the lower one, joined by a 20 mm pipe. The lower one is at 20 °C. The figure uses the equations of the default flow model; at the jump the model joins the two lines by a smooth curve, through the mean of the two static heads at rest.}}
 
 ### Loss per flow segment
 
-`A` and `B` of `SinglePhase_ReynoldsRelation_NumStable` belong to one flow segment, whatever its length. Divide the values of the whole pipe by the number of segments: `nV` for a pipe with one end that gives the pressure (the default), `nV - 1` with two such ends, `nV + 1` with none. Otherwise the loss grows with `nV`, without a message.
+`A` and `B` of `SinglePhase_ReynoldsRelation_NumStable` belong to one flow segment, whatever its length. Divide the values of the whole pipe by the number of segments, `nFM` of the pipe. It is `nV` with the default settings; other choices of `exposeState_a`, `exposeState_b` and `useLumpedPressure` change it. Without the division the loss grows with `nV`, without a message.
 
 ### Your own friction factor
 
@@ -167,10 +174,10 @@ end Blasius;
 
 ### Other settings
 
-- **`Re_turb`** is the start of turbulent flow. **`Re_lam`** acts only in `SinglePhase_Developed_2Region_Simple`; in the others the roughness sets the end of laminar flow.
+- **`Re_turb`** is the start of turbulent flow. **`Re_lam`** acts only in `SinglePhase_Developed_2Region_Simple`; in the default model the roughness sets the end of laminar flow. `SinglePhase_ReynoldsRelation_NumStable` and `Nominal_Linear` read neither.
 - **`Nominal_Linear`:** set `dp_nominal` and `m_flow_nominal`. Their defaults, 1 Pa at 1 kg/s, make friction almost nothing. `dp_nominal` is the friction of the whole pipe without static head.
 - **`use_d_nominal = true`** fixes the density in the static head as well. A loop driven by heat then has no drive.
-- **`m_flow_nominal`** only shapes the first guess for the start. Set it near your flow if a steady start fails.
+- **`m_flow_nominal`** shapes the first guess for the start in all models but `Nominal_Linear`. Set it near your flow if a steady start fails.
 
 ## Example
 
@@ -182,6 +189,6 @@ The pressure drop is 24 676 Pa with the default and 24 787 Pa with Blasius. The 
 
 ## Implementation
 
-- **`from_dp`** chooses whether the flow follows from the pressure difference or the reverse. It is `true` where the momentum balance is steady. In the default model it also chooses the friction equation: Colebrook with `true`, Swamee and Jain with `false`. The two differ by up to about 3 %.
-- **Join at zero flow.** With upstream properties a smooth curve joins the two directions. It covers the pressure differences between the two static heads and `dp_small` divided by the number of segments beyond them, or, with `from_dp = false`, flows below `m_flow_small`. Keep both well below the values that matter.
+- **`from_dp`** chooses whether the flow follows from the pressure difference or the reverse. It is `true` where the momentum balance is steady. In the default model it also chooses the friction equation: Colebrook with `true`, Swamee and Jain with `false`. In turbulent flow the two pressure drops differ by up to about 3 %, between laminar and turbulent flow by more than 10 %.
+- **Join at zero flow.** With upstream properties a smooth curve joins the two directions. It covers the pressure differences between the two static heads and `dp_small` divided by the number of segments beyond them, or, with `from_dp = false`, flows up to `m_flow_small`, and beyond it if the upper fluid is the denser one. Keep both well below the values that matter.
 - **`continuousFlowReversal = true`** leaves this curve out. It is for a constant density and viscosity.

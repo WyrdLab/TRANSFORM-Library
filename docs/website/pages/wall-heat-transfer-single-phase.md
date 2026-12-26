@@ -3,10 +3,10 @@ title: Wall heat transfer of a liquid or a gas in pipes
 class: TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Nus_SinglePhase_2Region
 kind: correlation
 summary: These models calculate the heat transfer between a pipe wall and a liquid or a gas from the Reynolds and Prandtl numbers in each segment. The main one joins a laminar and a turbulent Nusselt number.
-limit: For developed flow in a tube, without boiling or condensation. Steam below a Reynolds number of about 4000 in a hot rod bundle came out 255 to 618 K too hot at the rods with the defaults.
+limit: For developed flow in a tube, without boiling or condensation. In a rod bundle cooled by steam at Reynolds numbers below 2700, the rods come out 255 to 618 K too hot with the defaults.
 scope:
   code: Laminar, turbulent and reversed flow of water and air
-  validation: Steam in a rod bundle, two coupled water loops
+  validation: Rod bundle cooled by steam
 adverse:
   validation: Defaults far off for steam at low flow
 not_applicable:
@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: wall-heat-transfer-models
 - kind: code
-  what: "Nusselt number and heat flow of Dittus-Boelter with a factor and exponents of its own and in the model with a list, water at 20 and 25 bar, warm and cool walls, forward, at rest and backward"
+  what: "Nusselt number and heat flow of Dittus-Boelter with a factor and exponents of its own and in the model with a list, water at 20 and 25 bar, warm and cool walls, forward and backward; the model with a list also at rest"
   reference: The published equation, calculated outside Modelica
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_TurbulentCorrelations
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
@@ -35,6 +35,7 @@ checks:
   reference: The published equations and two resistances in series, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  note: At rest, Dittus-Boelter gives zero within 10⁻⁶ W and the model with Gnielinski the laminar value.
   page: wall-heat-transfer-models
 - kind: code
   what: "Nusselt number and heat flow of McCarthy-Wolf in both models, gas at 300 and 350 K, walls at 320 to 1200 K"
@@ -62,13 +63,13 @@ checks:
   result: "Mean +316 and +498 K, single points +255 to +618 K"
   page: experiments/rod-bundle-steam
 - kind: validation
-  what: "All six states, with the formula at the wall temperature and radiation described under Use"
+  what: "All six states, with the formula at the wall temperature and radiation described under Use, and the steam temperature of the report"
   reference: Measured rod temperatures [Anklam1982]
   test: TRANSFORMTest.Experiments.RodBundle_SteamCooling_WallProperties
   result: "Mean −3 to +66 K, single points −19 to +130 K"
   page: experiments/rod-bundle-steam
 not_covered: |
-  - Laminar flow in a round tube against measurements, and any flow between Reynolds numbers of 2300 and 4000.
+  - Laminar flow in a round tube against measurements, and the joining curve on its own.
   - Water in turbulent flow against measurements.
   - Gas mixtures with Sieder-Tate.
 references:
@@ -101,6 +102,12 @@ In between, a smooth curve joins them:
 
 $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\frac{\pi}{2}\,\frac{Re - 3150}{850}\right)\right)\right]$$
 
+With `Nus_SinglePhase_2Region_modelBased` you pick each of the two. For Gnielinski's choice, with $r$ the larger of $Re$ and 1000 [Lienhard2024]:
+
+$$Nu = \frac{(f/8)\,(r - 1000)\,Pr}{1 + 12.7\sqrt{f/8}\,(Pr^{2/3} - 1)}, \qquad f = (0.79 \ln r - 1.64)^{-2}$$
+
+The choice of Sieder and Tate is $A\,Re^{0.8} Pr^{1/3} (\mu/\mu_w)^{0.14}$, with the viscosity $\mu_w$ at the wall temperature.
+
 The two simple models use one formula at every Reynolds number. The one of McCarthy and Wolf multiplies it by a power of the temperature ratio of wall and fluid:
 
 $$Nu = 0.025\,Re^{0.8} Pr^{0.4} \left(\frac{T_w}{T_f}\right)^{-0.55}$$
@@ -114,7 +121,7 @@ The heat flow follows from $\alpha$ as described for a [given coefficient](Alpha
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Laminar value | Developed flow, round tube, uniform heat flux | 3.66 at a uniform wall temperature [Lienhard2024]. Higher near the inlet. Set `Nus_lam` |
-| Dittus-Boelter | $Re$ above about 10 000, $Pr$ 0.67 to 100, heated fluid [Lienhard2024] | Used from $Re$ 4000 on, without a warning. For a cooled fluid the exponent of $Pr$ is 0.3 |
+| Dittus-Boelter | $Re$ above about 10 000, $Pr$ 0.67 to 100, heated fluid [Lienhard2024] | Used from $Re$ 4000 on, without a warning. For a cooled fluid set the exponent of $Pr$ to 0.3; it does not change by itself |
 | Gnielinski | $Re$ 2300 to 5·10⁶, $Pr$ 0.6 to 10⁵, smooth tube [Lienhard2024] | Used without a warning |
 | McCarthy-Wolf | Hydrogen and helium, $Re$ 4000 to 1.5·10⁶, $T_w/T_f$ 1.6 to 11.1 [McCarthy1960] | Used without a warning |
 | Joining curve | None | It is not a correlation |
@@ -130,7 +137,7 @@ The heat flow follows from $\alpha$ as described for a [given coefficient](Alpha
 - **Your own correlation:** set `Nus_turb`, `Nus_lam` or both, one value for each segment and surface. They are inputs and can be expressions of `Res[i]`, `Prs[i]` and `states_wall[i,j]`.
 - **Model with a list:** `Nus_region1` is used below $Re$ 2300, `Nus_region2` above 4000. Both are calculated at every Reynolds number, also outside their range.
 - **Sieder-Tate:** the default factor is 0.027. The textbook cited here gives 0.023 [Lienhard2024]; set `A` in the choice.
-- **Flow that can stop:** the two simple models give no heat transfer at zero flow. The models with two regions keep the laminar value.
+- **Flow that can stop:** the two simple models give no convection at zero flow. The models with two regions keep the laminar value.
 - **Hot rods or tubes in steam:** the report on the rod bundle recommends properties at the wall temperature, for $Re_w$ of 2000 to 10 000 [Anklam1982]:
 
 $$Nu_w = 0.021\,Re_w^{0.8} Pr_w^{0.4}, \qquad Re_w = \frac{\rho_w\, D\, |v|}{\mu_w}$$

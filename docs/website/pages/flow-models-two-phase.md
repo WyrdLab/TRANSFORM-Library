@@ -18,7 +18,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: pipe-flow-models
 - kind: code
-  what: "Flow from the pressure drop, 10 kPa per meter, same conditions"
+  what: "Flow from a pressure drop of 10 kPa per meter, both directions, quality 0 to 1, same pipe and properties"
   reference: Colebrook with the density and viscosity of the mixture, calculated outside Modelica
   test: TRANSFORMTest.Fluid.ClosureRelations.TwoPhaseFriction_Homogeneous
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
@@ -37,6 +37,7 @@ checks:
   page: pipe-flow-models
 not_covered: |
   - Measured pressure drop of a two-phase flow.
+  - Static head of a mixture; all comparisons are for horizontal pipes.
   - `TwoPhaseFrictionMultiplier` as a function.
   - The pressure drop from the change of velocity while the fluid boils.
   - Two-phase flow that turns around during a run.
@@ -64,31 +65,31 @@ $$\frac{1}{\rho} = \frac{x}{\rho_v} + \frac{1 - x}{\rho_l}, \qquad \frac{1}{\mu}
 
 The density $\rho$ comes from the [void fraction](../../../VoidFraction/Homogeneous_wSlipVelocity.html) and is the one above if both phases have the same velocity, the default. Below boiling and above dryness, $\rho$ and $\mu$ are those of the fluid.
 
-Friction, static head and loss coefficients follow from these two values by the equations of the [single-phase flow model](SinglePhase_Developed_2Region_NumStable.html).
+Friction and static head follow from these two values by the equations of the [single-phase flow model](SinglePhase_Developed_2Region_NumStable.html). The loss coefficients `Ks_ab` and `Ks_ba` use the density that the medium gives, which is that at equal velocities.
 
 **Multiplier.** The same friction can be written as that of the whole flow as liquid times a factor [Collier1996]:
 
 $$\phi^2 = \left( 1 + x\, \frac{\rho_l - \rho_v}{\rho_v} \right) \left( 1 + x\, \frac{\mu_l - \mu_v}{\mu_v} \right)^{-1/4}$$
 
-This holds for turbulent flow in a smooth pipe, with a friction factor in proportion to $Re^{-1/4}$.
+This holds for turbulent flow in a smooth pipe, with a friction factor in proportion to $Re^{-1/4}$, and for $x$ from 0 to 1.
 
 ## Assumptions and limits
 
 - **Same velocity and temperature** of liquid and vapor in the friction. Layers of liquid under vapor, and films on the wall, are not calculated.
 - **Change of velocity.** The fluid speeds up as it boils, and this needs pressure. The model includes it only with `use_I_flows = true`; see [Heated and cooled pipes](#heated-and-cooled-pipes).
 - **Subcooled boiling** is not included. Vapor counts from the enthalpy of boiling liquid on.
-- **Fluid.** The medium must have saturation properties. Above the critical pressure the fluid is taken as a single phase.
+- **Fluid.** The medium must have saturation properties. Above the critical pressure `x_abs` is 1 and density and viscosity are those of the medium. The model still asks the medium for saturation properties there. `Modelica.Media.Water.StandardWater` runs up to 260 bar; try another medium first.
 - **Shape of the duct and transition** from laminar to turbulent flow: as in the single-phase model.
 
 ## Use
 
 Set `FlowModel` of the pipe to `TwoPhase_Developed_2Region_NumStable`. The default of the pipes, the single-phase model, runs with boiling water as well and gives no message, but the viscosity it takes for a mixture has no physical meaning.
 
-{{figure two-phase-friction | Friction of boiling water at 1000 kg/(m²·s) in a tube of 12 mm with a roughness of 25 µm. The figure uses the equations of the functions with saturation properties from the library.}}
+{{figure two-phase-friction | Friction of boiling water at 1000 kg/(m²·s) in a tube of 12 mm with a roughness of 25 µm. Solid is `dp_DP` with the properties of the mixture; dashed is `dp_DP` for the liquid, times the multiplier. Saturation properties are from the library.}}
 
 ### Heated and cooled pipes
 
-Set `use_I_flows = true` (tab Advanced of the flow model) where the quality changes along the pipe. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 17.8 kPa with `use_I_flows = true`.
+Where the quality changes along the pipe, set `use_I_flows = true` in the flow model and `useInnerPortProperties = true` in the pipe (both tab Advanced). Without the second, the density at the outlet follows from the enthalpy that would flow back from the next component, and the result can be far off. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 18.1 kPa with both settings.
 
 ### Multiplier
 
@@ -96,7 +97,7 @@ Multiply friction calculated with the density and viscosity of the **liquid** by
 
 ### Slip
 
-To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction.
+To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction. Loss coefficients do not change.
 
 ### Slow or reversing flow
 
@@ -114,4 +115,5 @@ The pressure drop is 17 147 Pa. The mixture weighs 141 kg/m³, so 2767 Pa of it 
 
 - **Start of boiling and dryness.** Friction has no step there. Its slope changes, which makes the solver take shorter time steps.
 - **Direction of calculation.** `from_dp` chooses between the equations of Colebrook and of Swamee and Jain, as in the single-phase model.
+- **`homogeneousViscosity`** returns its input `mu` at a quality of 0 and 1 and outside this range. Give it the viscosity of the fluid.
 - **Inputs without effect.** The record `dp_IN_var` of the two-phase functions also asks for saturation properties and qualities. The functions do not read them.

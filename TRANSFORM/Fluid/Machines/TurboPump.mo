@@ -32,7 +32,7 @@ model TurboPump "Shaft-driven four-quadrant pump model with Suter curves"
 
   replaceable model NonDimCurve =
       TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.NondimensionalCurves.Radial           constrainedby
-    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.NondimensionalCurves.PartialNonDimCurve                                                                                                        annotation(choicesAllMatching=true);
+    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.NondimensionalCurves.PartialNonDimCurve "Four-quadrant set in the Suter form, by default that of a radial pump" annotation(choicesAllMatching=true);
 
     NonDimCurve nonDimCurve "Four-quadrant set in the Suter form";
 

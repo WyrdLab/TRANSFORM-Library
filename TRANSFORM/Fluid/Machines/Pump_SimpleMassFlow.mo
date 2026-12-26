@@ -67,6 +67,10 @@ equation
           textColor={0,0,0})}),
     Documentation(info="<html>
 <p>An ideal pump that fixes the mass flow rate, in either direction. The fluid passes with its enthalpy unchanged, so neither the pump power nor the heating of the fluid is computed; use <code>Pump</code> where they matter.</p>
+<h4>Use</h4>
+<ul>
+<li>Set <code>m_flow_nominal</code>, which is 0 by default, or give the flow at <code>in_m_flow</code> in kg/s with <code>use_input = true</code>.</li>
+</ul>
 </html>",
         revisions="<html>
 <ul>

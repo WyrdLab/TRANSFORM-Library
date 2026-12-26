@@ -11,8 +11,8 @@ const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="$
 let k='R';const flow='fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"',T={
 R:'<code>StraightPipe</code>: <code>dimension</code> is the diameter. Area and perimeter follow.',
 F:'<code>StraightPipe</code>: <code>crossArea</code> is the shaded area, <code>perimeter</code> its whole outline. <code>dimension</code> follows as four times the area over the perimeter.',
-A:'<code>StraightAnnulus</code>: the fluid is between two round walls. Both walls count as wetted, and by default both transfer heat.',
-D:'<code>StraightDuct</code>: a rectangle, with or without a solid core. All walls count as wetted, and by default all transfer heat.'};
+A:'<code>StraightAnnulus</code>: the fluid is between two round walls. Both walls count as wetted, and by default both count as area for heat transfer.',
+D:'<code>StraightDuct</code>: a rectangle, with or without a solid core. All walls count as wetted, and by default all count as area for heat transfer.'};
 function draw(){const sm=box('psV',300,560),cx=sm?120:150,cy=sm?125:145;let s=tx(sm?10:20,18,'Section','start','m');
  if(k==='R')s+=`<circle cx="${cx}" cy="${cy}" r="78" ${flow}/>`+ar(cx-76,cy,cx+76,cy)+tx(cx,cy-8,'dimension');
  if(k==='F')s+=`<path d="M${cx-85} ${cy-15}q5 -60 70 -55q45 5 90 -8q35 20 8 70q-12 55 -65 60q-75 25 -95 -20q-12 -25 -8 -47z" ${flow}/>`+tx(cx,cy+2,'crossArea')+ln(cx+72,cy-42,cx+92,cy-66,'var(--ink)','')+tx(cx+(sm?96:98),cy-68,'perimeter','start');

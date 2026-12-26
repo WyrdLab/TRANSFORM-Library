@@ -21,7 +21,7 @@ model TurboPump_homologouscurves "Shaft-driven four-quadrant pump model with hom
 
   replaceable model HomoSet =
       TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.Radial                 constrainedby
-    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.PartialHomoSet                                                                                                                  annotation(choicesAllMatching=true);
+    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.PartialHomoSet "Four-quadrant set as homologous curves, by default that of a radial pump" annotation(choicesAllMatching=true);
 
     HomoSet homoSet "Four-quadrant set as homologous curves";
 

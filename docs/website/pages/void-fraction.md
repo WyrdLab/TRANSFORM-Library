@@ -30,8 +30,16 @@ checks:
   test: TRANSFORMTest.Fluid.ClosureRelations.VoidFraction_SlipRatio
   vars: ["unitTests.x[1]"]
   page: pipe-flow-models
+- kind: code
+  what: "Steam share at four heights in each of six heated tubes, 3.0 to 14.7 MPa, slip ratio 1"
+  reference: Heat balance and water properties, by hand
+  test: TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare
+  vars: [p30.alpha, p44.alpha, p68.alpha, p147.alpha, q044.alpha, q170.alpha]
+  unit: "%"
+  scale: 100
+  page: experiments/subcooled-boiling
 - kind: validation
-  what: "Void fraction along seven evenly heated tubes with water at about 1000 kg/(m²·s), 3.0 to 14.7 MPa, slip ratio 1"
+  what: "Void fraction along seven evenly heated tubes with water at about 1000 kg/(m²·s), 3.0 to 14.7 MPa: `alphaV_Homogeneous_wSlipRatio` at slip ratio 1, with the enthalpy that the pipe model gives"
   reference: Measured void fraction, good to 0.04 [Bartolomei1982]
   test: TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare
   result: "Average enthalpy below boiling: 0 where up to 0.36 was measured. Quality 0 to 0.03: up to 0.26 too low. Above: 0.08 root mean square, 0.17 at most."
@@ -55,7 +63,7 @@ references:
 
 $$\alpha = \frac{\rho_l\, x}{S\, \rho_v\, (1 - x) + \rho_l\, x}, \qquad S = \frac{v_v}{v_l}$$
 
-$\alpha$ is the void fraction and $x$ the quality, the share of the vapor in the mass flow rate. $\rho_l$ and $\rho_v$ are the densities of liquid and vapor, $v_l$ and $v_v$ their velocities, and $S$ is the slip ratio (`S`). With $S = 1$ this is the homogeneous model.
+$\alpha$ is the void fraction and $x$ the quality, the share of the vapor in the mass flow rate. $\rho_l$ and $\rho_v$ are the densities of liquid and vapor, $v_l$ and $v_v$ their real velocities, each in the area that the phase fills, and $S$ is the slip ratio (`S`). With $S = 1$ this is the homogeneous model.
 
 The equation follows from the areas that the two mass flows need, $\dot m_l/(\rho_l v_l)$ and $\dot m_v/(\rho_v v_v)$. The density of the mixture is then
 
@@ -67,8 +75,8 @@ In the classes the liquid is called the primary phase (`p`) and the vapor the se
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Quality $x$ | 0 to 1. Pipes limit it themselves. | The function gives values below 0 or above 1, without a message |
-| Slip ratio `S` | Above 0; above 1 where the vapor is faster | At 0 the void fraction is 1 for any quality above 0. No message. |
+| Quality $x$ | 0 to 1. Pipes limit it themselves. | The result has no meaning, without a message |
+| Slip ratio `S` | Above 0; above 1 where the vapor is faster | 0 or a negative value gives a wrong result or stops the run |
 | Liquid velocity in `S_simpleVelocity` | Above 0 | The run stops with a message |
 
 - **No formula for the slip.** `S` does not follow from pressure, flow or direction by itself.
@@ -79,7 +87,8 @@ In the classes the liquid is called the primary phase (`p`) and the vapor the se
 
 {{figure void-fraction | Void fraction of water and steam. The figure uses the equation of the model with densities from the library.}}
 
-- **At low quality and low pressure** the void fraction rises steeply, and the slip ratio matters most.
+- **At low pressure** the void fraction rises steeply with the quality. The slip ratio matters most where both phases fill a large part of the pipe.
+- **`S_simpleVelocity`** needs the real velocities, not the superficial ones that are based on the whole cross section.
 - **In a pipe,** set the slip ratio inside the flow model, as in the example below. A pipe takes $x$ from the enthalpy of each volume.
 - **Slip ratio that depends on the state.** Extend the model and give an equation for `S`. The inputs `rho_p`, `rho_s` and `x_abs` are at hand:
 
@@ -90,7 +99,7 @@ model SlipFromDensities
 end SlipFromDensities;
 ```
 
-This equation is only an example. In a hand calculation for the seven tubes of the validation, it came closer to the measurement than $S = 1$, but only together with a formula for bubbles below boiling. See the [analysis](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/subcooled-boiling/README.md).
+This equation is only an example. Together with formulas for bubbles below boiling it was the closest of four hand calculations for the seven tubes. Alone it has not been compared. See the [analysis](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/subcooled-boiling/README.md).
 
 ## Example
 

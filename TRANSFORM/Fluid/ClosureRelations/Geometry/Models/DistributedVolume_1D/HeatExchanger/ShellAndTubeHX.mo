@@ -33,7 +33,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li><code>D_o_shell</code> is the inner diameter of the shell. <code>D_i_shell</code> is 0 unless the tubes lie around a core.</li>
-<li>Tubes longer than the shell, such as U-tubes, are allowed. Their cross section and perimeter are scaled by <code>length_tube/length_shell</code>.</li>
+<li>Tubes longer than the shell are allowed. Their cross section and perimeter are scaled by <code>length_tube/length_shell</code>.</li>
 </ul>
 </html>"));
 end ShellAndTubeHX;

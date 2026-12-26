@@ -199,6 +199,7 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
+<li><code>p_nominal</code> has one entry more than there are stages: inlet, each tap, outlet. <code>drain_extract[i]</code> is the tap behind stage <code>i</code>.</li>
 <li>Give each stage its own flow in <code>m_flow_nominal</code>: the inlet flow less all extractions before it. With the inlet flow for every stage, the tap pressures settle too low.</li>
 <li>Set <code>T_nominal</code> when the steam stays well superheated: the default assumes an expansion close to saturation. Read the stage inlet temperatures from a first run.</li>
 <li>Every entry of <code>T_nominal</code> must be on the vapor side. One below saturation sizes the stage at liquid density and almost closes it.</li>

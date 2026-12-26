@@ -73,5 +73,10 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Head from a cubic spline through the points of <code>V_flow_curve</code> and <code>head_curve</code>, scaled by the affinity laws. Outside the points it continues as a straight line, so give points over the whole range of flow the pump will see.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The default points are 2, 1 and 0 times the nominal head at 0, 1 and 1.5 times the nominal flow. Only the nominal point follows from your data.</li>
+<li>Below 5 % of the nominal speed the curve is not read at the similar flow. A stopped pump has no resistance; use <code>Quadratic</code> for a pump that may stop.</li>
+</ul>
 </html>"));
 end PerformanceCurve;

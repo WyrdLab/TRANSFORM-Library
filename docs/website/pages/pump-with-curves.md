@@ -39,32 +39,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[6]"]
   unit: "%"
   scale: 100
-- kind: code
-  what: "Volume flow and heat rise with a saturated and a subcooled inlet: deviation from the values with the density at the outlet pressure"
-  reference: Mass and energy balance by hand
-  test: TRANSFORMTest.Fluid.Machines.Pump_OutletDensity
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
-  unit: "%"
-  scale: 100
-- kind: code
-  what: "Heat rise of one pump and of two in parallel: deviation from the pressure rise over density and efficiency"
-  reference: Energy balance by hand
-  test: TRANSFORMTest.Fluid.Machines.Pump_ParallelPower
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
-  unit: "%"
-  scale: 100
-- kind: code
-  what: "Pressure held with controlType = pressure, at the inlet and at the outlet: deviation from the set point"
-  reference: Set point
-  test: TRANSFORMTest.Fluid.Machines.Pump_PressureControl
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
-  unit: "%"
-  scale: 100
-- kind: code
-  what: "Flow with the quadratic head curve, running and stopped, over the nominal flow, nominal and 1.2 times larger impeller"
-  reference: Quadratic curve by hand
-  test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
-  vars: ["unitTests.x[2]", "unitTests.x[5]"]
+  page: pump-power-curves
 - kind: code
   level: system
   what: "Speed, flow and shaft torque of Pump_wShaft started from rest by a constant torque"

@@ -26,7 +26,7 @@ algorithm
 <h4>Use</h4>
 <ul>
 <li>Give the Reynolds number without a sign, and give the pressure loss the sign of the flow.</li>
-<li>Between laminar and turbulent flow the result is a smooth join, not a prediction. The flow models of the library use 3150 for <code>Re_center</code> and 850 for <code>Re_width</code>, which is 2300 to 4000.</li>
+<li>Between laminar and turbulent flow the result is a smooth join, not a prediction. The flow model <code>SinglePhase_Developed_2Region_Simple</code> uses 3150 for <code>Re_center</code> and 850 for <code>Re_width</code>, which is 2300 to 4000. Keep <code>Re_width</code> above 0 and not above <code>Re_center</code>.</li>
 </ul>
 </html>"));
 end fRe2_SinglePhase_2Region;

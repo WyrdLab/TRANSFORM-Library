@@ -3,7 +3,7 @@ title: Shape of a mixed volume
 class: TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.Cylinder
 kind: component
 summary: These parameter sets give a mixed volume its size and the height between its two ports. A second group, for volume and pipe models of your own, describes paths, plates and shells that are divided into nodes.
-limit: The shape sets only the volume and the height. Friction, the areas of walls and the way the fluid mixes are not part of it.
+limit: For a mixed volume the shape sets only the volume and the height. Friction and the areas of walls are not part of it.
 scope:
   code: Volume, height, diameters and areas of eight shapes
   validation: Does not apply, the shape is given
@@ -19,14 +19,14 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   page: lumped-volume-annulus
 - kind: code
-  what: "Temperature of mixed water in such a volume, after a step of the inlet temperature"
+  what: "Temperature of the mixed water in a volume of 2 m between two walls, at 300 K, into which water of 350 K flows"
   reference: Exact solution for a mixed volume
   test: TRANSFORMTest.Fluid.Volumes.Annulus_Volume
   vars: ["unitTests.x[2]"]
   unit: K
   page: lumped-volume-annulus
 - kind: code
-  what: "Cylinder given by its diameter: volume and height"
+  what: "Cylinder given by its diameter, inclined by 30°: sum of volume and height"
   reference: Hand calculation
   test: TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths
   vars: ["unitTests.x[9]"]
@@ -94,7 +94,8 @@ $$p_a = p + \rho g\, \frac{\Delta z}{2}, \qquad p_b = p - \rho g\, \frac{\Delta 
 - **A positive `angle`** places `port_b` higher. A given `dheight` replaces the height from length and angle.
 - **`GenericVolume` has no length,** so `angle` alone does nothing there. Give `dheight`.
 - **Several ports:** `MixingVolume` has all ports of one side at the same height.
-- **Shapes divided into nodes:** for a section that is not round, set `use_Dimension = false` (`use_Dimensions` in the `Generic` classes) and give the area and the perimeter. `nParallel` is part of these shapes: results whose names end in `_total` or `_parallel` are for all paths together.
+- **Shapes divided into nodes:** for a section that is not round, set `use_Dimension = false` in `StraightPipe`, or `use_Dimensions = false` in `Generic`, and give the area and the perimeter. `Flow.Generic` takes `nNodes + 1` sections, `Volume.Generic` takes `nNodes`. `nParallel` is part of these shapes: results whose names end in `_total` or `_parallel` are for all paths together.
+- **Plates:** the heated area is $L\, W\, (2\, nParallel - nAreas\_NoHT)$. `nAreas_NoHT` is 0 by default; set it to 2 when the outer faces of the stack pass no heat.
 
 ## Example
 

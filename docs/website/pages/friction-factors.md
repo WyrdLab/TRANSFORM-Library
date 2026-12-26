@@ -81,7 +81,7 @@ $$f = \left[ A - \frac{(B - A)^2}{C - 2 B + A} \right]^{-2}$$
 
 Both replace the equation of [Colebrook1939], which has to be solved by iteration.
 
-**Join.** `fRe2_SinglePhase_2Region` is laminar below `Re_center - Re_width`, follows Swamee and Jain above `Re_center + Re_width`, and passes smoothly from one to the other in between.
+**Join.** `fRe2_SinglePhase_2Region` is laminar below `Re_center - Re_width`, follows Swamee and Jain above `Re_center + Re_width`, and passes smoothly from one to the other in between. `Re_width` is half the length of the join. Keep it above 0 and not above `Re_center`.
 
 ## Assumptions and limits
 
@@ -90,21 +90,23 @@ Both replace the equation of [Colebrook1939], which has to be solved by iteratio
 | Reynolds number, turbulent functions | Above 4000 | The formulas go on, without a warning. Below 10 (Swamee and Jain) or 20 (Serghides) the result stays constant and does not go to zero with the flow. |
 | Relative roughness $\varepsilon/D$ | 0 to 0.05 | The formulas go on, without a warning |
 | Length of the pipe | Long enough for developed flow | The loss close behind an inlet is higher and is not included |
-| Ratio of the sides `ab` | Above 0, long over short or short over long | |
+| Ratio of the sides `ab` | Above 0, long over short or short over long | 0 stops the run; a negative value gives a wrong result or stops it |
+| Angle `theta` | 0 to 180°, given in radians | The value at the nearest end of the range, without a warning |
 | `shape` | The four names of the list | The run stops with a message |
 
-- **Distance from Colebrook** for Reynolds numbers from 4000 to 100 000 000 and a relative roughness up to 0.05: 3.4 % at most for Swamee and Jain, 0.004 % at most for Serghides.
+- **Distance from Colebrook** for Reynolds numbers from 4000 to 100 000 000 and a relative roughness up to 0.05: 3.4 % at most for Swamee and Jain, 0.004 % at most for Serghides, in a numerical comparison.
 - **Properties** are those of the fluid in the pipe. A correction for a much hotter or colder wall is not included.
 - **Turbulent flow in ducts that are not round** can be estimated with the hydraulic diameter. The library has no check of this.
 
 ## Use
 
-{{figure friction-chart | Friction factor over the Reynolds number, both on logarithmic scales. The join goes from 2300 to 4000 (`Re_center = 3150`, `Re_width = 850`), as in the flow models. The figure uses the equations of the functions.}}
+{{figure friction-chart | Friction factor over the Reynolds number, both on logarithmic scales. The join goes from 2300 to 4000 (`Re_center = 3150`, `Re_width = 850`), as in the flow model `SinglePhase_Developed_2Region_Simple`. The figure uses the equations of the functions.}}
 
 - Give the Reynolds number without a sign, and give the pressure loss the sign of the flow yourself.
 - Give `dimension` and `roughness` in the same unit. Only their ratio counts.
 - **Drawn or steel pipe:** 25 µm is the default roughness of the pipe models of the library.
 - **`shape`** is a text, spelled as in the list: `"Circle"`, `"Rectangle"`, `"Ellipse"` or `"Isosceles Triangle"`. `ab` is read for the rectangle and the ellipse only, `theta` for the triangle only.
+- **`theta`** is in radians: `Modelica.Units.Conversions.from_deg(60)` for a triangle with equal sides.
 
 ## Example
 

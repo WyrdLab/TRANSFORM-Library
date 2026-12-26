@@ -3,7 +3,7 @@ title: Wall heat transfer with a given coefficient
 class: TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas
 kind: correlation
 summary: These models give the heat flow between a wall and the fluid beside it from a heat transfer coefficient or a Nusselt number that you set, or hold the wall at the fluid temperature. You choose one of them in a pipe or in a volume model of your own.
-limit: The coefficient does not follow the flow, the temperature or boiling. With the default of zero in `Alphas`, no heat passes, and there is no message.
+limit: A value that you give does not follow the flow or boiling. With the default of zero in `Alphas`, no heat passes, and there is no message.
 scope:
   code: Pipe, volume, and liquid to vapor
 not_applicable:
@@ -13,7 +13,7 @@ none:
 checks:
 - kind: code
   what: "Heat flow with a given coefficient, air in 3 parallel pipes, flow forward, at rest and backward"
-  reference: Coefficient times area times temperature difference, by hand
+  reference: Coefficient times correction factor, area and temperature difference, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface
   vars: ["unitTests.x[1]"]
   page: wall-heat-transfer-models
@@ -28,6 +28,7 @@ checks:
   reference: Two resistances in series, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow
   vars: ["unitTests.x[1]"]
+  note: At rest the heat flow is zero within 10⁻⁶ W.
   page: wall-heat-transfer-models
 - kind: code
   what: "Heat flow through a plate between fluid and a fixed temperature, wall surface at the fluid temperature, pipe and volume"
@@ -59,7 +60,6 @@ references:
 not_covered: |
   - `Nus` and `Ideal` for pipes with several wall surfaces.
   - `Nus` and `Nus_SinglePhase_2Region` for a volume.
-  - `Nus` with a conductivity of your own (`use_LambdaState = false`).
 ---
 ## Choosing
 
@@ -83,7 +83,7 @@ If the coefficient should follow the flow, use the [single-phase](Nus_SinglePhas
 
 ## Equations
 
-Heat flow into the fluid from one wall surface of area $A$, in one segment of one pipe:
+Heat flow into the fluid from one wall surface of area $A$, in one segment of one pipe. The heat port carries the sum over all parallel pipes:
 
 $$\dot Q = C_F\, \frac{\alpha A}{1 + \alpha A\, R_{add}}\,(T_w - T_f) + \sigma\, \varepsilon\, A\,(T_w^4 - T_f^4)$$
 
@@ -91,7 +91,7 @@ $$\dot Q = C_F\, \frac{\alpha A}{1 + \alpha A\, R_{add}}\,(T_w - T_f) + \sigma\,
 - `Nus`: $\alpha = Nu\, \lambda / L$ with the thermal conductivity $\lambda$ of the fluid and the hydraulic diameter $L$, or with values of your own.
 - `Ideal`: $T_w = T_f$. The heat flow follows from the balances of wall and fluid.
 - `Lumped.Nus_SinglePhase_2Region`: Nusselt number 4.36 for laminar and $0.023\,Re^{0.8} Pr^{0.4}$ for turbulent flow, joined as described for the [pipe](Nus_SinglePhase_2Region.html#equations).
-- `PhaseInterface.Alphas`: $\dot Q = \alpha A\,(T_{liquid} - T_{vapor})$, positive from liquid to vapor.
+- `PhaseInterface.Alphas`: $\dot Q = \alpha A\,(T_{liquid} - T_{vapor})$, positive from liquid to vapor. The temperatures are those of the two heat ports.
 
 $C_F$ is the correction factor `CF`. The added resistance $R_{add}$ (`R_add`, zero unless set) exists only for the pipe with any number of wall surfaces. Radiation with the emissivity $\varepsilon$ is off unless `use_RadHT = true`; it exists there and in `Lumped`.
 
@@ -101,7 +101,7 @@ $C_F$ is the correction factor `CF`. The added resistance $R_{add}$ (`R_add`, ze
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Coefficient | Any value that you justify | Not checked. It stays the same at zero flow, in reverse flow and in a boiling fluid |
+| Given coefficient or Nusselt number | Any value that you justify | Not checked. It stays the same at zero flow, in reverse flow and in a boiling fluid |
 | Added resistance | Zero or more | A negative value can make the heat flow infinite |
 | Radiation | Gas that absorbs, or a wall that sees only surfaces at the fluid temperature | The other side is always the fluid at its mean temperature. Radiation between two walls needs its own model |
 
@@ -111,9 +111,10 @@ $C_F$ is the correction factor `CF`. The added resistance $R_{add}$ (`R_add`, ze
 ## Use
 
 - **In the pipe,** set `use_HeatTransfer = true`, choose the model as `HeatTransfer` and connect `heatPorts[segment, surface]`.
+- **Several wall surfaces:** give the area of each one in the geometry. In `StraightPipe`, `surfaceArea` has one entry for each surface; without your values all but the first have no area and pass no heat.
 - **Set the coefficient.** The default of `alpha0` is zero. The default of `Nus`, 7.54, is for developed laminar flow between wide parallel plates of one temperature. A round tube has 3.66 at a uniform wall temperature and 4.36 at a uniform heat flux [Lienhard2024].
 - **`R_add` belongs to one segment,** not to the whole pipe: divide a fouling factor in m²·K/W by the area of that segment, as the example does.
-- **`Ideal` with a fixed wall temperature:** wall and fluid share one temperature, so only one side can have a start value. Start the fluid at the wall temperature and set `energyDynamics = DynamicFreeInitial` in the pipe.
+- **`Ideal` with a fixed wall temperature:** wall and fluid share one temperature, so its initial value can be prescribed only once. Start the fluid at the wall temperature and set `energyDynamics = DynamicFreeInitial` in the pipe.
 - **Own length or conductivity in `Nus`:** with `use_DefaultDimension = false` also set `dimension0`, and with `use_LambdaState = false` also set `lambda0`. Both are zero by default; a length of zero stops the run.
 
 ## Example

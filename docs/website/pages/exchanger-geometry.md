@@ -5,7 +5,7 @@ kind: component
 summary: These parameter sets describe both sides of a heat exchanger and the wall between them. There are shapes for tubes in a shell, a tube in a tube, flat plates and printed circuits, and general ones for any other design.
 limit: The flow on the shell side is taken along the tubes. For a shell with baffles choose friction and heat transfer models that know the baffles.
 scope:
-  code: Areas and diameters of the tube shapes, heat flow and pressure loss of the plates and printed circuits
+  code: Areas and diameters of the tube shapes, heat flow and laminar pressure loss of plates and printed circuits
   validation: Does not apply, the shape is given
 not_applicable:
   calculation: The shapes are formulas. Nothing is divided in space or time.
@@ -13,7 +13,7 @@ none:
   validation: A shape has no measurement of its own. The page of the heat exchanger model says what has been compared with measurements there.
 checks:
 - kind: code
-  what: "Tubes in a shell: flow area and perimeter of the shell side, area of the tubes"
+  what: "Shell side with a core and 40 tubes that become longer than the shell, `ShellSide_STHX`: flow area, and the sum of perimeter and tube area"
   reference: Hand calculation
   test: TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths
   vars: ["unitTests.x[7]", "unitTests.x[8]"]
@@ -37,13 +37,25 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: plate-heat-exchanger-channels
 - kind: code
-  what: "Printed circuit: heat flow through the metal between the channels"
+  what: "Laminar pressure loss in the channels of flat plates"
+  reference: Hand calculation with the friction factor of a round pipe
+  test: TRANSFORMTest.HeatExchangers.PlateChannels_Layouts
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Laminar pressure loss in the channels of a printed circuit"
+  reference: Hand calculation with the friction factor of a round pipe
+  test: TRANSFORMTest.HeatExchangers.PrintedCircuit_Layouts
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Printed circuit: heat flow through the metal between the channels, plates of 3.2 mm, pitch of 2.5 mm, 10 000 W/(m²·K)"
   reference: Conduction calculated in two dimensions, outside Modelica
   test: TRANSFORMTest.HeatExchangers.PrintedCircuit_Wall
   vars: ["unitTests.x[1]"]
   page: plate-heat-exchanger-channels
 not_covered: |
-  - Printed circuits whose channels nearly touch, beyond the one shape in the table.
+  - Printed circuits with channels that nearly touch, or with plates of different thickness on the two sides, against a calculation of the conduction.
   - Plates with chevrons or other patterns.
 references: []
 ---
@@ -65,7 +77,7 @@ $N$ tubes (`nTubes`) with the outer diameter $d_o$, in a shell with the inner di
 
 $$A_{shell} = \frac{\pi}{4} D_s^2 - N \frac{\pi}{4} d_o^2\, \frac{L_{tube}}{L_{shell}}, \qquad P_{shell} = \pi D_s + N \pi d_o\, \frac{L_{tube}}{L_{shell}}$$
 
-The ratio of the lengths is there for tubes that are longer than the shell, such as U-tubes. The hydraulic diameter is $4 A/P$. The tube in a tube has $N = 1$ and equal lengths by default.
+The ratio of the lengths is there for tubes that are longer than the shell. With a core of the diameter $D_i$ (`D_i_shell`) in the shell, $D_s^2 - D_i^2$ stands for $D_s^2$ and $D_s + D_i$ for $D_s$. The hydraulic diameter is $4 A/P$. The tube in a tube always has $N = 1$ and equal lengths.
 
 A flat plate channel has the area width times height, and the perimeter $2 (\text{width} + \text{height})$. Only the broad faces next to a channel of the other fluid transfer heat. A printed circuit channel is a half circle of radius $r$:
 
@@ -74,8 +86,10 @@ $$A = \frac{\pi}{2} r^2, \qquad P = (\pi + 2)\, r$$
 ## Assumptions and limits
 
 - **Flow along the tubes.** The shell side is one channel with the area above. Across the tubes the velocity is another one: see [shell with baffles](../../BaffledShell_Sizes.html).
+- **One pass:** longer tubes add area and take space, but the two directions of flow in a U-tube are not told apart.
 - **Units of plates:** the shape describes one unit, a group of neighboring channels. No heat passes through its outer faces. The number of units is `nParallel` of the heat exchanger.
-- **Printed circuit:** the whole wall of a channel transfers heat, and the wall between the sides is a flat plate of average thickness. For channels of 1 mm radius at a pitch of 2.5 mm in stainless steel, the heat flow is 0.98 to 1.01 times that of a calculation in two dimensions with the order `Tube-Shell`, and 1.01 to 1.11 times with units of three channels. With channels that touch, it is up to 1.41 times. These numbers are for heat transfer coefficients of 300 to 10 000 W/(m²·K). `CF_th_wall` corrects the thickness of the wall.
+- **Printed circuit:** the whole wall of a channel transfers heat, and the wall between the sides is a flat plate of average thickness. For channels of 1 mm radius at a pitch of 2.5 mm in stainless steel, the heat flow is 0.98 to 1.01 times that of a calculation in two dimensions with the order `Tube-Shell`, and 1.01 to 1.11 times with units of three channels. With channels that touch, it is up to 1.41 times. These numbers are for coefficients of 300 to 10 000 W/(m²·K), equal on both sides, and a conductivity of 16 W/(m·K). `CF_th_wall` corrects the thickness of the wall.
+- **Heat stored in the plates:** the outer plates of a flat unit are left out, and one of the three plates of a printed circuit unit of three channels.
 - Plates are flat. A pattern that enlarges the area is not included.
 
 ## Use
@@ -87,7 +101,7 @@ $$A = \frac{\pi}{2} r^2, \qquad P = (\pi + 2)\, r$$
 - **Tube in a tube:** only the wall of the inner tube is part of the heat exchanger. The outer tube slows the flow but stores no heat.
 - **Stack of plates:** the order `Tube-Shell` with `nPairs` pairs in one unit stands for a stack of $2\,nPairs$ channels. Heat passes through all $2\,nPairs - 1$ plates between them.
 - **Set the width of the plates:** `width` is 0 by default.
-- **Printed circuit:** set `pitch_tube`, `pitch_shell`, `th_tube` and `th_shell`. By default neighboring channels touch each other.
+- **Printed circuit:** set the pitches, the plate thicknesses `th_tube` and `th_shell`, and the radii `r_tube` and `r_shell`. By default a radius is half the plate thickness and the pitch twice the radius, so that neighboring channels touch.
 - `nR` nodes divide the wall across its thickness.
 
 ## Example

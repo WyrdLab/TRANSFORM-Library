@@ -8,6 +8,7 @@ model UprightVessel "Warm water enters a full upright vessel at the bottom"
 
   TRANSFORM.Fluid.Volumes.SimpleVolume vessel(
     redeclare package Medium = Medium,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     p_start=2e5, T_start=293.15,
     redeclare model Geometry =
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.Cylinder (

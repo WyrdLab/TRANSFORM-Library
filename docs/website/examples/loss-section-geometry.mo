@@ -27,4 +27,5 @@ equation
   connect(inlet.ports[1], slot.port_a);
   connect(slot.port_b, tube.port_a);
   connect(tube.port_b, outlet.ports[1]);
+  annotation (experiment(StopTime=1));
 end SlotAndTube;

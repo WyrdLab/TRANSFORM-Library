@@ -1,5 +1,5 @@
 ---
-title: Gas turbine, single phase
+title: Turbine for gases
 class: TRANSFORM.Fluid.Machines.Turbine_SinglePhase_Stodola
 kind: component
 summary: This model calculates flow, outlet enthalpy and shaft power of a turbine with many stages that expands a gas. The flow follows Stodola's law and the outlet enthalpy an isentropic efficiency that you set.
@@ -88,7 +88,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Connections
 
-- Both fluid ports need the pressure from the other side: connect volumes or boundaries, not a resistance alone.
+- The turbine holds no fluid. The pressures at both fluid ports come from the parts next to it, such as volumes or boundaries.
 - `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change flow or efficiency.
 
 ## Example

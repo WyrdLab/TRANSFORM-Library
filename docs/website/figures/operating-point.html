@@ -17,7 +17,7 @@ function draw(){const N=+$('oN').value,hs=+$('oS').value,r=N/1450,p=point(N,hs),
  o+=path(v=>H(v,1),.08,'var(--mute)',2,'stroke-dasharray="5 5"')+path(v=>H(v,r),.08,'var(--model)',3)+path(v=>hs+kL*v*v,.08,'var(--port)',3);
  if(p)o+=`<circle cx="${X(p.v)}" cy="${Y(p.h)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
  const key=[['var(--model)','pump at '+N+' rpm',''],['var(--port)','line','' ],['var(--mute)','pump at 1450 rpm','stroke-dasharray="5 5"']];
- key.forEach((k,i)=>{const x=s?[L,L+160,L][i]:590,y=s?[B+42,B+42,B+60][i]-0:80+i*26;if(s)return;o+=`<line x1="${x}" x2="${x+26}" y1="${y-4}" y2="${y-4}" stroke="${k[0]}" stroke-width="3" ${k[2]}/><text x="${x+34}" y="${y}">${k[1]}</text>`});
+ key.forEach((k,i)=>{if(s)return;const x=590,y=80+i*26;o+=`<line x1="${x}" x2="${x+26}" y1="${y-4}" y2="${y-4}" stroke="${k[0]}" stroke-width="3" ${k[2]}/><text x="${x+34}" y="${y}">${k[1]}</text>`});
  if(s)o+=`<text x="${X(.004)}" y="${Math.min(Y(H(.004,r))-8,B-8)}" >pump</text><text x="${X(.079)}" y="${Y(Math.min(48,hs+kL*.079**2))-8}" text-anchor="end">line</text>`;
  $('ov').innerHTML=o;$('oNO').textContent=N+' rpm';$('oSO').textContent=hs+' m';
  $('oR').innerHTML=p?`Flow <b>${(p.v*1e3).toFixed(1)} l/s</b>, head <b>${p.h.toFixed(1)} m</b>, efficiency <b>${p.e.toFixed(3)}</b>, shaft power <b>${(p.W/1e3).toFixed(1)} kW</b>.`:'The head at zero flow is not above the static head: no forward flow. Without a check valve the flow goes backward.'}

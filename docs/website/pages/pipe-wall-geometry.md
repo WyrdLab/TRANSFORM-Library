@@ -13,13 +13,13 @@ none:
   validation: A shape has no measurement of its own. No measurement of a pipe with walls has been compared here.
 checks:
 - kind: code
-  what: "Bore that changes along the pipe: inner radius, wall volumes and thicknesses, with one and with two walls"
+  what: "Inner radius of the wall, also around a bore of 20 and then 40 mm, and volumes and thicknesses of one and of two walls around a bore of 20 mm"
   reference: Hand calculation
   test: TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[4]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: pipe-wall-geometry
 - kind: code
-  what: "Heat flow through one and through two walls around that bore"
+  what: "Steady heat flow through one and through two walls around a bore of 20 mm"
   reference: Hand calculation of the thermal resistances in series
   test: TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes
   vars: ["unitTests.x[3]", "unitTests.x[5]"]
@@ -37,6 +37,7 @@ checks:
   vars: ["unitTests.x[4]"]
   page: flow-path-shapes
 not_covered: |
+  - The heat flow through a wall around a bore that changes along the pipe.
   - The conduction in a wall that is not round, compared with that in the round wall of the model.
   - Other pipe sizes than NPS 2 schedule 80.
 references:
@@ -65,7 +66,7 @@ For a round bore of constant size this is the radius of the bore. The first wall
 
 ## Assumptions and limits
 
-- **One inner radius** over the whole length, also where the bore changes. The heat flow between fluid and wall uses the wetted area of each volume.
+- **One inner radius** over the whole length, also where the bore changes. The heat flow between fluid and wall uses the area of transfer surface 1 in each volume.
 - **Slot or duct:** the wall is round, with the inner surface of the real wall. Its outer surface is larger than that of a flat wall of the same thickness. The difference is small as long as the wall is thin against the radius.
 - **Annulus:** the wetted perimeter counts both walls. The radius that follows belongs to neither of them.
 
@@ -73,10 +74,11 @@ For a round bore of constant size this is the radius of the bore. The first wall
 
 {{figure pipe-wall-radius | The walls that belong to three flow paths. Dashed lines bound the radial nodes, evenly spaced here.}}
 
-- **Outer wall of an annulus:** set `r_inner` to the radius of that wall, and `surfaceArea` to its inner surface.
-- **Thickness:** set `th_wall`; the default is 10 mm. The second wall is **as thick as the first** unless `th_wall_2` is set.
+- **Outer wall of an annulus** with the radii $r_i$ and $r_o$: set `crossArea` to $\pi (r_o^2 - r_i^2)$, `perimeter` to $2 \pi (r_o + r_i)$, `r_inner` to $r_o$, and `surfaceArea` to the inner surface of that wall, $2 \pi r_o L$.
+- **Thickness:** set `th_wall`; the default is 10 mm. The second wall takes the value of `th_wall` too, unless `th_wall_2` or `dr_2` is set. The general shapes take `ths_wall` and `ths_wall_2`, one value for each volume.
+- **Heat to the outside:** set `use_HeatTransferOuter = true` in the pipe model and connect its `heatPorts`. Without it the outer face is insulated.
 - **Number of nodes:** `nR` is 1 by default. A single node is right for a thin wall that conducts well. The page of the [pipe with walls](../../../../../Pipes/GenericPipe_withWall.html) shows when more are needed.
-- **Nodes of unequal thickness:** give their thicknesses from the inside out in `dr`. In a straight shape the wall is then as thick as their sum. In `GenericPipe` give `drs` **and** `ths_wall`, because the one does not follow from the other.
+- **Nodes of unequal thickness:** give their thicknesses from the inside out in `dr`. In `StraightPipe` the wall is then as thick as their sum. In `StandardPipe` their sum must be the thickness of the pipe size. In `GenericPipe` give `drs` **and** `ths_wall`, because the one does not follow from the other.
 
 ## Example
 

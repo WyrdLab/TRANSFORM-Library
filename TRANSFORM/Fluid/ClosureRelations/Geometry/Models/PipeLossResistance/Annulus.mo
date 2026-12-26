@@ -51,6 +51,6 @@ equation
     Documentation(info="<html>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_Annulus.jpg\"/></p><p>The flow area is <code>0.25*pi*(d1^2 - d0^2)</code>; the figure leaves out the factor 0.25.</p>
 <p>Gap between two round walls, whose centers may lie apart by <code>e_abs</code>, or by the share <code>e_rel</code> of the mean gap: 0 for an even gap, 1 where the walls touch.</p>
-<p>The turbulent factor for an inner tube off center does not depend on <code>d0/d1</code>. For a very thin inner tube, which hardly acts, it is too low by up to 30 %.</p>
+<p>The turbulent correction for an inner tube off center does not depend on <code>d0/d1</code>. For a very thin inner tube, which hardly acts, it is too low by up to 30 %.</p>
 </html>"));
 end Annulus;

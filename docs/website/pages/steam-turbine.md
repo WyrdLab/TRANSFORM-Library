@@ -74,7 +74,7 @@ references:
 | Several groups in series on one shaft, with extraction between them | `MultiStageTurbine` |
 | A volume behind a turbine can push flow back into it, and the turbine should then receive saturated steam instead of water | `ReverseVapourEnthalpy`, between turbine and volume |
 
-For gas use the [single-phase turbine](Turbine_SinglePhase_Stodola.html).
+For gas use the [turbine for gases](Turbine_SinglePhase_Stodola.html).
 
 ## Equations
 
@@ -127,7 +127,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Connections
 
-- Both fluid ports of `SteamTurbine` need the pressure from the other side: connect volumes or boundaries, not a resistance alone.
+- `SteamTurbine` holds no fluid. The pressures at both fluid ports come from the parts next to it, such as volumes or boundaries.
 - `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change flow or efficiency.
 - `ReverseVapourEnthalpy` has the turbine at `port_a` and the volume at `port_b`. In `MultiStageTurbine`, `use_vapourBackflow_b = true` puts it at the outlet.
 

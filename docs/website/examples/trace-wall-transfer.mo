@@ -3,7 +3,7 @@ model DissolvingWall "A substance dissolves from the wall of a tube into water"
   package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater(
     extraPropertiesNames={"Substance"}, C_nominal={1e-6});
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T inlet(redeclare package Medium = Medium,
-    m_flow=0.1, T=293.15, C={0}, nPorts=1);
+    m_flow=0.3, T=293.15, C={0}, nPorts=1);
   TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface pipe(redeclare package Medium = Medium,
     redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.StraightPipe(
       dimension=0.02, length=10, nV=10),

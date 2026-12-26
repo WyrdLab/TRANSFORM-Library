@@ -19,13 +19,6 @@ checks:
   vars: ["unitTests.x[1]"]
   page: pump-flow-curve-check-valve
 - kind: code
-  what: "Volume flow with CombiTableCurve at the points of the table, at nominal and at half speed"
-  reference: Table and affinity laws by hand
-  test: TRANSFORMTest.Fluid.Machines.Pump_CombiTableCurve
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
-  unit: l/s
-  scale: 1000
-- kind: code
   what: "Flow with a check valve: difference to the forward flow of the same pump without one, valve open and closed. Largest flow 18.6 kg/s"
   reference: The same pump without a check valve, and zero flow
   test: TRANSFORMTest.Fluid.Machines.Pump_Controlled_CheckValve
@@ -53,13 +46,7 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   unit: "%"
   scale: 100
-- kind: code
-  what: "Inlet pressure held with controlType = pressure_a: deviation from the set point"
-  reference: Set point
-  test: TRANSFORMTest.Fluid.Machines.Pump_PressureControl
-  vars: ["unitTests.x[3]"]
-  unit: "%"
-  scale: 100
+  page: pump-power-curves
 - kind: code
   what: "Heat, shaft power and enthalpy flows: what is missing in the balance, 20 kW into the heat port, no volume, flow to zero and back"
   reference: Energy balance

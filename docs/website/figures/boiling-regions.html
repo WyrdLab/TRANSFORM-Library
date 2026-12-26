@@ -25,8 +25,8 @@ function draw(){const q=+$('brQ').value*1e3,xc=+$('brX').value,d=+$('brD').value
  o+=`<path d="M${L} ${Y(Tf(-.1)-273.15).toFixed(1)}L${X(0).toFixed(1)} ${Y(Ts-273.15).toFixed(1)}H${W}" fill="none" stroke="var(--port)" stroke-width="2"/><path d="${P(m===4?3:4)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/><path d="${P(m)}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
  o+=`<text x="2" y="16">Temperature in °C</text><text x="${((L+W)/2).toFixed(0)}" y="${H+42}" text-anchor="middle">Quality of the fluid</text>`;
  $('brv').innerHTML=o;$('brQO').textContent=(q/1e3).toFixed(0)+' kW/m²';$('brXO').textContent=xc.toFixed(2);$('brDO').textContent=d.toFixed(2);
- let hi=0,hx=0;for(let i=0;i<=200;i++){const t=wall(i/200,q,m,xc,d);if(t>hi){hi=t;hx=i/200}}
- $('brO').innerHTML=`Hottest wall with ${m} regions (red): <b>${hi.toFixed(0)} °C</b> at a quality of ${hx.toFixed(2)}. Fluid: blue. Dashed: the model with ${m===4?3:4} regions. Gray band: boiling ends.${hi>800?' <b>Above 800 °C the Prandtl number at the wall is held.</b>':''}${hi>900?' <b>The curve is cut at 900 °C.</b>':''}`}
+ let hi=0,hx=0,ho=0;for(let i=0;i<=200;i++){const t=wall(i/200,q,m,xc,d);ho=Math.max(ho,wall(i/200,q,7-m,xc,d));if(t>hi){hi=t;hx=i/200}}
+ $('brO').innerHTML=`Hottest wall with ${m} regions (red): <b>${hi.toFixed(0)} °C</b> at a quality of ${hx.toFixed(2)}. Fluid: blue. Dashed: the model with ${m===4?3:4} regions. Gray band: boiling ends.${hi>800?' <b>Above 800 °C the Prandtl number at the wall is held.</b>':''}${Math.max(hi,ho)>900?' <b>The curves are cut at 900 °C.</b>':''}`}
 const set=x=>{m=x;$('br4').setAttribute('aria-pressed',x===4);$('br3').setAttribute('aria-pressed',x===3);draw()};$('br4').onclick=()=>set(4);$('br3').onclick=()=>set(3);for(const i of['brQ','brX','brD'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

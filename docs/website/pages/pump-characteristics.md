@@ -13,11 +13,12 @@ none:
   validation: The curves pass through the points that you give, and between and beyond these points no measurement has been compared yet. Compare the curves with points of the data sheet that you did not enter.
 checks:
 - kind: code
-  what: "Head from Math.PerformanceCurve over three points, speed from 90 % through zero to a reversed pump, flows also beyond the points"
+  what: "Head from Math.PerformanceCurve over the values 10, 8 and 1 at three points, as a share of 10, speed from 90 % through zero to a reversed pump, flows also beyond the points"
   reference: Cubic and affinity laws, calculated outside Modelica
   test: TRANSFORMTest.Math.RegFun3_PerformanceCurve
   vars: ["unitTests.x[8]"]
-  unit: "of 10.2 at the start"
+  relative_to: 10
+  unit: "%"
   page: mathematical-functions
 - kind: code
   what: "Shaft power of Pump with Head.PerformanceCurve and Power.PerformanceCurve at 80 % speed, flows from 0.1 to 1.4 of the similar flow"
@@ -46,11 +47,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[6]"]
   unit: "%"
   scale: 100
-- kind: code
-  what: "Flow over the nominal flow with Head.Quadratic, running and stopped, nominal and 1.2 times larger impeller"
-  reference: Quadratic curve by hand
-  test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
-  vars: ["unitTests.x[2]", "unitTests.x[5]"]
+  page: pump-power-curves
 - kind: code
   what: "Power with useDensityScaling over the power without it, water from 20 to 80 °C: deviation from the density ratio"
   reference: Density over nominal density
@@ -105,7 +102,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 | Flow, spline curves | First to last point | A straight line with the slope at the end |
 | Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end |
 | Flow, `power_quadraticCurve` | First to last point | The tangent at the end, never below 0 |
-| Speed, spline curves | Above 5 % of nominal | The flow is no longer divided by the true speed. At zero speed the head is 0, so the pump has no resistance |
+| Speed, spline curves | Above 5 % of nominal | The curve is read as if the pump still turned, not at the similar flow. At zero speed the head is 0, so the pump has no resistance |
 | Speed, `Head.Quadratic` | All | At zero speed a resistance in both directions |
 | Impeller trimmed | Small cuts | The law is an approximation. Use the curve for the trimmed diameter |
 

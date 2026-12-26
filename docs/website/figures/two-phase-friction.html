@@ -13,7 +13,7 @@ function draw(){const s=small.matches,W=s?360:760,H=s?290:320,l=s?46:60,r=W-14,t
  for(const q of[0,.2,.4,.6,.8,1])o+=`<text x="${X(q)-(q===1?6:0)}" y="${b+18}" text-anchor="middle">${q}</text>`;
  const line=f=>{let p='';for(let i=0;i<=60;i++)p+=(i?'L':'M')+X(i/60).toFixed(1)+' '+Y(f(i/60)).toFixed(1);return p};
  o+=`<path d="${line(q=>liq*tp(q,k).phi)}" fill="none" stroke="var(--port)" stroke-width="3" stroke-dasharray="8 5"/><path d="${line(q=>tp(q,k).dp)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(x)}" cy="${Y(tp(x,k).dp)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
- o+=`<text x="${l+8}" y="${t+14}">Friction in kPa per meter</text><text x="${(l+r)/2}" y="${H-6}" text-anchor="middle">Steam quality</text><text x="${r-4}" y="${b-28}" text-anchor="end">solid: flow model</text><text x="${r-4}" y="${b-10}" text-anchor="end">dashed: liquid times multiplier</text>`;v.innerHTML=o;
+ o+=`<text x="${l+8}" y="${t+14}">Friction in kPa per meter</text><text x="${(l+r)/2}" y="${H-6}" text-anchor="middle">Steam quality</text><text x="${r-4}" y="${b-28}" text-anchor="end">solid: mixture</text><text x="${r-4}" y="${b-10}" text-anchor="end">dashed: liquid times multiplier</text>`;v.innerHTML=o;
  const c=tp(x,k);$('tfXO').textContent=x.toFixed(2);$('tfO').innerHTML=`Friction <b>${(c.dp/1000).toFixed(1)}\u00a0kPa</b> per meter, <b>${(c.dp/liq).toFixed(1)} times</b> that of the same flow as liquid. Multiplier <b>${c.phi.toFixed(1)}</b>. Density of the mixture ${c.r.toFixed(0)}\u00a0kg/m\u00b3.`;for(let i=0;i<4;i++)$('tf'+i).setAttribute('aria-pressed',i===k)}
 for(let i=0;i<4;i++)$('tf'+i).onclick=()=>{k=i;draw()};$('tfX').oninput=draw;small.addEventListener('change',draw);draw();
 }

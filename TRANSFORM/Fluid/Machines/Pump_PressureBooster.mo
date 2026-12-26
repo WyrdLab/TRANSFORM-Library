@@ -69,6 +69,10 @@ equation
           textString="p")}),
     Documentation(info="<html>
 <p>An ideal pump that fixes the pressure at <code>port_b</code>; the rest of the circuit sets the flow rate. The fluid passes with its enthalpy unchanged, so neither the pump power nor the heating of the fluid is computed; use <code>Pump</code> where they matter.</p>
+<h4>Use</h4>
+<ul>
+<li>The pressure at <code>port_b</code> is <code>p_nominal</code>, or <code>in_p</code> in Pa with <code>use_input = true</code>. Put a resistance or a pipe between this port and a volume.</li>
+</ul>
 </html>",
         revisions="<html>
 <ul>

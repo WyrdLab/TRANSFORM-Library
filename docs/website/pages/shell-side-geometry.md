@@ -48,7 +48,7 @@ references:
 
 All areas are those of [Gaddis2010]. The symbols are the names in the record; $D_B$ stands for `DB`.
 
-**Narrowest gap between two tubes:** $e = s_1 - d_o$, the gap in a row. For staggered tubes with $s_2/d_o < \frac{1}{2}\sqrt{2 s_1/d_o + 1}$ it is the gap to the next row:
+**Gap between two tubes that limits the flow:** $e = s_1 - d_o$, the gap in a row. For staggered tubes with $s_2/d_o < \frac{1}{2}\sqrt{2 s_1/d_o + 1}$, the two gaps to the next row are together narrower than one in the row. Then
 
 $$e = \sqrt{(s_1/2)^2 + s_2^2} - d_o$$
 
@@ -64,7 +64,7 @@ $$A_{window} = \frac{\gamma}{8} D_i^2 - \frac{(D_l - 2H) D_l}{4} \sin\frac{\gamm
 
 $$A_{leak} = \frac{\pi}{4} (D_i^2 - D_l^2) \left(1 - \frac{\gamma}{2\pi}\right) + \left(n_T - \frac{n_W}{2}\right) \frac{\pi}{4} (d_B^2 - d_o^2)$$
 
-Two ratios go into the correction factors of the method: the leakage $R_L = A_{leak}/A_{cross}$, and the bypass around the bundle $R_B = S\, (D_i - D_B - e)/A_{cross}$, which is 0 when the bundle fills the shell.
+Two ratios go into the correction factors of the method: the leakage $R_L = A_{leak}/A_{cross}$, and the bypass around the bundle $R_B = S \max(0,\; D_i - D_B - e)/A_{cross}$.
 
 ## Assumptions and limits
 
@@ -75,7 +75,13 @@ Two ratios go into the correction factors of the method: the leakage $R_L = A_{l
 | Smallest distance of the tube centers over $d_o$ | 1.2 to 2 | Warning |
 | $D_i/d_o$ | Above 10 | Warning |
 | Bypass $R_B$ | At most 0.5 | Warning |
-| Tubes that overlap, holes smaller than the tubes, a bundle or baffle larger than the shell, a cut of half the baffle or more, more tubes than fit | | The run stops with a message |
+| Distance of the tube centers | Above $d_o$ | The run stops |
+| Holes, baffle and bundle | $d_B \ge d_o$. $D_l$, `DB` and `D_BE` at most $D_i$ | The run stops |
+| Baffle cut $H$ | Between 0 and half of $D_l$ | The run stops |
+| Number of tubes | $n_W \le n_T$, $n_T d_o^2 < D_i^2$ | The run stops |
+| `nes`, `n_MR`, `n_MRE`, `S_E_a`, `S_E_b` | Above 0 | The run stops |
+
+The check of the number of tubes compares areas only. Whether the layout fits must be seen in the drawing.
 
 The baffles are single segmental ones: plates with one straight cut, turned by 180° from one to the next.
 
@@ -84,7 +90,7 @@ The baffles are single segmental ones: plates with one straight cut, turned by 1
 {{figure baffled-shell | The sizes of the record along the shell, across it, and at the tubes. The blue line is the path of the flow. In the section, the tubes above the edge of the baffle are those in one window.}}
 
 - **Enter the record once** and give it as `shell` to both `HeatTransfer_shell` and `FlowModel_shell` of the heat exchanger, as in the example.
-- **The geometry of the heat exchanger is entered separately,** and nothing compares it with the record. In `ShellAndTubeHX`, `D_o_shell` is $D_i$, `nTubes` is $n_T$ without blind tubes, and `length_shell` is $S_{E,a} + (n_{Baffles} - 1) S + S_{E,b}$, plus the thickness of the baffles.
+- **The geometry of the heat exchanger is entered separately,** and nothing compares it with the record. In `ShellAndTubeHX`, `D_o_shell` is $D_i$, `nTubes` is $n_T$ without blind tubes, which leaves their volume in the fluid of the shell, and `length_shell` is $S_{E,a} + (n_{Baffles} - 1) S + S_{E,b}$, plus the thickness of the baffles.
 
 Count these from the drawing of the tube layout. An average, such as 15.5, is allowed.
 
@@ -92,7 +98,7 @@ Count these from the drawing of the tube layout. An average, such as 15.5, is al
 | --- | --- |
 | `n_T` | All tubes, with blind and support tubes |
 | `n_W` | Tubes in **both** windows, upper plus lower |
-| `nes` | Gaps between tubes along the center line of the shell. If the narrowest gap is the one to the next row, count along that zigzag line. |
+| `nes` | Gaps between tubes along the center line of the shell. If the gap to the next row limits the flow, count along that zigzag line. |
 | `n_MR` | Rows crossed between the edges of two neighboring baffles |
 | `n_MRE` | Rows crossed between a tube sheet and the next baffle |
 | `n_RW` | Rows in **one** window |
@@ -108,4 +114,6 @@ Hot water flows across 250 tubes in a shell of 0.6 m with eight baffles. Cold wa
 
 {{code shell-side-geometry.mo}}
 
-The narrowest gap is that in a row, 7 mm, because $s_2/d_o$ = 1.108 is above the bound of 0.943. The areas, as in the calculation by hand, are 0.0420 m² across the tubes, 0.0347 m² in a window and 0.0103 m² through the gaps, so $R_L$ = 0.245 and $R_B$ = 0.196. The flow model turns them into a pressure loss of 2.8 kPa from nozzle to nozzle.
+The length of the shell leaves out the thickness of the baffles.
+
+The gap that limits the flow is that in a row, 7 mm, because $s_2/d_o$ = 1.108 is above the bound of 0.943. The areas, as in the calculation by hand, are 0.0420 m² across the tubes, 0.0347 m² in a window and 0.0103 m² through the gaps, so $R_L$ = 0.245 and $R_B$ = 0.196. The flow model turns them into a pressure loss of 2.8 kPa from nozzle to nozzle.

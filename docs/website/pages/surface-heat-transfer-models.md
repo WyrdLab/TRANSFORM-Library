@@ -7,7 +7,7 @@ limit: Made for flow inside round tubes. For flow over a plate or across a tube,
 scope:
   code: Coefficients of water and gas, film temperature, five regions
 not_applicable:
-  calculation: Each segment is a formula. Nothing is divided in time, and the segments do not act on each other.
+  calculation: Each segment is a formula. Nothing is divided in time.
 none:
   validation: No measurement has been compared yet. The page on heat transfer in pipes has comparisons for related correlations.
 checks:
@@ -18,22 +18,40 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[4]"]
   page: heat-transfer-correlations
 - kind: code
-  what: Density and heat capacity of the film, two gas mixtures, moist air and water
+  what: Density of the film of a gas mixture, moist air and water, and heat capacity of the film of the gas mixture
   reference: Ideal gas law and an independent property code
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Composition
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Density of the film where the mean temperature passes saturation, water from 70 to 221 bar and R134a"
+  what: "Density of the film where the mean temperature passes saturation, water at 70 bar and above the critical pressure, and R134a"
   reference: "The rule under Assumptions and limits, calculated outside Modelica"
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
-  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[11]", "unitTests.x[12]", "unitTests.x[14]", "unitTests.x[15]"]
+  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[11]", "unitTests.x[12]", "unitTests.x[15]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Five regions with water at 70 bar and R134a at 10 bar, hot and cold walls, quality 0 to 1.1"
+  what: "The same near the critical pressure, water at 200 to 220.5 bar"
+  reference: "The rule under Assumptions and limits, calculated outside Modelica"
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
+  vars: ["unitTests.x[14]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "Five regions with water at 70 bar, hot and cold walls, quality 0 to 1.1"
   reference: The correlations of the regions and their changes, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
-  vars: ["unitTests.x[8]", "unitTests.x[9]", "unitTests.x[10]", "unitTests.x[13]"]
+  vars: ["unitTests.x[8]", "unitTests.x[9]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "The same at a mass flux of 100 kg/(m²·s)"
+  reference: The correlations of the regions and their changes, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
+  vars: ["unitTests.x[10]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "Five regions with R134a at 10 bar, given boiling coefficient and given quality at dryout"
+  reference: The changes between the regions, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
+  vars: ["unitTests.x[13]"]
   page: heat-transfer-correlations
 - kind: code
   what: "Five regions with given coefficients, quality −0.1 to 1.1"
@@ -80,7 +98,7 @@ $$\dot Q = \alpha\, A\, (T_w - T_f), \qquad \alpha = Nu\, \frac{\lambda}{D}, \qq
 
 The formula for $Re$ is for a round tube; the models use the velocity and the flow area that you give. $\lambda$, $\mu$ and the Prandtl number $Pr$ are those at the **film temperature**, the mean of wall and fluid.
 
-Laminar, at the distance $x$ from the inlet, for a uniform wall temperature [VDI2010]:
+Laminar, at the distance $x$ from the start of heating or cooling, for a uniform wall temperature [VDI2010]:
 
 $$Nu_{lam} = \left[3.66^3 + 0.7^3 + \left(1.077\left(Re\, Pr\, \frac{D}{x}\right)^{1/3} - 0.7\right)^3\right]^{1/3}$$
 
@@ -99,7 +117,7 @@ From a roughness of 0.11 mm on, another equation with the roughness and an inlet
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Laminar equation | $Re$ up to 2300, $Pr$ 0.1 to 1000, round tube [VDI2010] | Between parallel plates the value far from the inlet is 7.54 [Lienhard2024]. Set `Nus_lam` |
-| Turbulent equation | $Re$ 2300 to 10⁶, $Pr$ 0.1 to 1000 | Used without a warning. Not for liquid metals |
+| Turbulent equation, smooth wall | $Re$ 2300 to 10⁶, $Pr$ 0.1 to 1000 | Used without a warning. Not for liquid metals |
 | Roughness | Two equations, divided at 0.09 to 0.11 mm | Below 0.09 mm the roughness has no effect, and in turbulent flow neither has the distance from the inlet |
 
 - **Film near saturation:** if the mean temperature lies on the other side of saturation than the fluid, the film stays liquid or vapor, like the fluid, 0.1 to 1.05 K from saturation. Close to the critical pressure this rule fades out, for water between about 215 and 219 bar, and the coefficient can jump there.
@@ -108,11 +126,11 @@ From a roughness of 0.11 mm on, another equation with the roughness and an inlet
 
 ## Use
 
-- **Give the state and the flow.** The heat ports carry only temperature and heat flow. Set `states`, `m_flows`, `dimensions`, `dlengths` and, for a channel that is not round, `crossAreas` and `surfaceAreas` in `ConvectionMedia`. The default flow is zero, the default dimension 1 m and the default state is at 1 bar.
-- **Order of the segments:** segment 1 is at the inlet when the flow is positive. The distance $x$ is counted from the inlet to the middle of each segment, also for reversed flow.
-- **Your own correlation:** set `Nus_turb` and `Nus_lam` with `Res_film`, `Prs_film` and `xs`. For a correlation with properties of the bulk fluid use `Res` and `Prs`, and set `lambda` to `mediums.lambda`.
-- **`Alphas` and `Nus`:** set `alpha0`, which is zero by default, or `Nu0`. In `Nus`, the length must be the one that the Nusselt number was defined with.
-- **`Ideal`:** wall and fluid share one temperature, so only one of them can have a start value.
+- **Give the state and the flow.** The heat ports carry only temperature and heat flow. Set `states`, `m_flows`, `dimensions`, `dlengths` and, for a channel that is not round, `crossAreas` and `surfaceAreas` in `ConvectionMedia`. The default flow is zero, the default dimension 1 m and the default state is at 1 bar. Give each state the temperature of its `port_b`, the fluid side: the heat flow follows from the ports.
+- **Order of the segments:** segment 1 is at the inlet when the flow is positive. The distance $x$ is counted from the inlet to the middle of each segment, also for reversed flow. Each `ConvectionMedia_singleNode` starts at zero again, so use one `ConvectionMedia` for a continuous tube.
+- **Your own correlation:** set `Nus_turb` and `Nus_lam` with `Res_film`, `Prs_film` and `xs`. For a correlation with properties of the bulk fluid use `Res` and `Prs`, and set `lambda` to `mediums.lambda`. The change from laminar to turbulent still follows `Res_film`.
+- **`Alphas` and `Nus`:** set `alpha0`, which is zero by default, or `Nu0`, whose default 7.54 is for wide parallel plates. In `Nus`, the length must be the one that the Nusselt number was defined with. With `use_DefaultDimension = false` or `use_LambdaState = false`, also give the length or the conductivity; both are zero by default.
+- **`Ideal`:** wall and fluid share one temperature, so its initial value can be prescribed only once.
 
 ## Example
 

@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: pipe-flow-models
 - kind: code
-  what: "Quadratic family: pressure drop without static head, turbulent from a Reynolds number of 2300 on, both directions"
+  what: "Quadratic family: pressure drop without static head at Reynolds numbers 3056 and 3820, `Re_turbulent = 2300`, both directions"
   reference: Quadratic law by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.Friction_SectionShapes
   vars: ["unitTests.x[5]"]
@@ -43,13 +43,27 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: pipe-flow-models
 - kind: code
-  what: "Reynolds relation: rate of change of the Reynolds number with the loss, in flow and at rest"
+  what: "Reynolds relation: rate of change of the Reynolds number with the loss, in flow"
   reference: Roots found numerically
   test: TRANSFORMTest.Fluid.ClosureRelations.Friction_StaticHead
-  vars: ["unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  vars: ["unitTests.x[7]", "unitTests.x[8]"]
   page: pipe-flow-models
+- kind: code
+  what: "The same at rest, laminar"
+  reference: "Limit of the equation, by hand"
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_StaticHead
+  vars: ["unitTests.x[9]"]
+  page: pipe-flow-models
+- kind: code
+  what: "Reynolds relation: flow to pressure drop and back, six sets of coefficients, both directions, level and with static head"
+  reference: The flow at the start. This checks the inverse only.
+  test: TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_RoundTrip
+  vars: ["unitTests.x[1]", "unitTests.x[5]"]
+  scale: 100
+  unit: "%"
+  page: reynolds-relation
 not_covered: |
-  - `dp_DP` of the detailed family as a function on its own.
+  - Detailed family: `dp_DP`, `dp_DP_staticHead` and `dp_MFLOW`, and any static head. The pipe test uses `dp_MFLOW_staticHead` in a level pipe.
   - The range between laminar and turbulent flow.
   - The smooth curve near zero flow, against an outside reference.
   - Measured pressure drop.
@@ -88,7 +102,7 @@ Laminar flow has $f = 64/Re$ up to
 
 $$Re_1 = 745\, \exp \left( \min \left( 1,\; 0.0065\, \frac{D}{\varepsilon} \right) \right)$$
 
-which is 2025 in a smooth pipe. From `Re_turbulent` on, `dp_DP` uses [Swamee1976] and `dp_MFLOW` uses [Colebrook1939], which gives the flow without iteration:
+which is 2025 in a smooth pipe. The functions that give the flow use $Re_1^{0.97}$, 1612 in a smooth pipe. The limit is never above `Re_turbulent`. From `Re_turbulent` on, `dp_DP` uses [Swamee1976] and `dp_MFLOW` uses [Colebrook1939], which gives the flow without iteration:
 
 $$f = \frac{0.25}{\left[ \log_{10} \left( \dfrac{\varepsilon}{3.7\, D} + \dfrac{5.74}{Re^{0.9}} \right) \right]^2}, \qquad Re = -2 \sqrt{\lambda}\, \log_{10} \left( \frac{2.51}{\sqrt{\lambda}} + 0.27\, \frac{\varepsilon}{D} \right), \qquad \lambda = f\,Re^2 = \frac{2\, \rho D^3\, \lvert\Delta p\rvert}{L\, \mu^2}$$
 
@@ -100,7 +114,7 @@ From `Re_turbulent` on, the friction factor is that of an infinite Reynolds numb
 
 $$f = \left[ 2 \log_{10} \left( 3.7\, \frac{D}{\varepsilon} \right) \right]^{-2}$$
 
-Below, a smooth curve leads to the laminar slope at zero flow. The functions with static head are laminar up to $Re_1$.
+Below, a smooth curve leads to the laminar slope at zero flow. There, density and viscosity are the means of the two ends. The functions with static head are laminar up to $Re_1$.
 
 ### Reynolds relation
 
@@ -125,7 +139,7 @@ The product of gravity $g$ and the rise in height is the input `g_times_height_a
 | `A`, `B`, `C` | `A` and `B` not negative and not both 0, `C` below 2 | The run stops with a message |
 
 - **Duct that is not round.** The detailed family keeps the laminar factor 64. The quadratic family does not read the cross section and is wrong for any shape but a round one.
-- **Smooth pipes and the quadratic family with static head.** Its two laws do not meet in a smooth pipe: with `Re_turbulent = 4000` and a relative roughness below 0.00001, the flow jumps while the pressure drop rises. Use the detailed family there.
+- **Quadratic family with static head** between laminar and turbulent flow: in smooth pipes (relative roughness below 0.00007) and in rough ones (above 0.02) flow and pressure drop do not always rise together, and below 0.00001 the flow jumps. Use the detailed family there. The values are for `Re_turbulent = 4000`.
 
 ## Use
 
@@ -133,7 +147,7 @@ The product of gravity $g$ and the rise in height is the input `g_times_height_a
 
 - **Fill the records** with one value for each end. For a pipe of constant size, enter the same value twice. The cross section is that of a round pipe unless you give it.
 - **There and back.** In the Reynolds relation, `dp_MFLOW` is the exact inverse of `dp_DP`. In the detailed family it is so only in laminar flow, because the two use different equations. Use one direction only where the exact value matters.
-- **`m_flow_small` and `dp_small`.** With static head, a smooth curve replaces the law near zero flow: for flows up to `m_flow_small`, or for pressure differences up to `dp_small` beyond the two static heads. Keep them well below the values that matter. Without static head, only the quadratic family reads them.
+- **`m_flow_small` and `dp_small`.** With static head, a smooth curve replaces the law near zero flow: for flows up to `m_flow_small`, or for pressure differences up to `dp_small` beyond the two static heads. If the fluid at the upper end is denser, the curve reaches beyond `m_flow_small`. Keep both well below the values that matter. Without static head, only the quadratic family reads them, and its law starts at the larger of `Re_turbulent` and `m_flow_small` (or `dp_small`).
 
 ## Example
 
