@@ -9,7 +9,7 @@ partial package PartialSimpleMedium_other "Medium model with properties that are
   constant Real cp_h_coef[2]={cp_T_coef[1]/(cp_T_coef[1]*T0 + cp_T_coef[2]),cp_T_coef[1]*T0 + cp_T_coef[2]}
     "Specific heat capacity at constant pressure coefficients as a function of enthalpy, by default the tangent to cp_T at T0";
   constant Real cv_T_coef[2]={0,cv_const}
-    "Specific heat capacity at constant volume coefficients";
+    "Specific heat capacity at constant volume coefficients, equal to cp_T_coef because u = h";
   constant Real d_T_coef[2]={0,d_const} "Density coefficients";
   constant Real eta_T_coef[2]={0,eta_const}
     "Dynamic viscosity capacity coefficients";

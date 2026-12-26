@@ -605,6 +605,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Interfaces.Fluids.PartialLinearFluid`: `isobaricExpansionCoefficient` and `isothermalCompressibility` are relative to the density of the state, as their definitions say, and agree with the derivatives of the density; they were relative to the density at the reference state. `velocityOfSound`, `isentropicExponent` and `specificHeatCapacityCv` use them. For FLiNaK at 1100 K and 200 bar the expansion coefficient was 10 % too low, the velocity of sound 4.5 % and the heat capacity at constant volume 2.6 % too high. At the reference state nothing changes, and no class of the library outside `Obsolete` calls these functions. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_VelocityOfSound`. Upgrade: nothing to change in models.
 
+- `Media.Fluids.Sodium.Sodium_simpleLinear`: the heat capacity at constant volume is equal to that at constant pressure, 1291 J/(kg.K) at 600 K. It was 1076 J/(kg.K), but the internal energy of this medium is its enthalpy. `specificHeatCapacityCv` and `isentropicExponent` (now 1) change, results of models do not. Test: `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties`. Upgrade: nothing to change in models.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
