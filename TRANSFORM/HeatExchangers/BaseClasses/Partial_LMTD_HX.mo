@@ -106,9 +106,11 @@ partial model Partial_LMTD_HX "Base model of the log mean heat exchangers"
     annotation (Dialog(group="Inputs"));
 
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  SI.TemperatureDifference dT_UA=dT_LM "dT_LM for the calculation of Q_flow or UA";
 equation
 
-  Q_flow = UA*dT_LM;
+  Q_flow = UA*dT_UA;
   if counterCurrent then
     dT_LM = TRANSFORM.HeatExchangers.Utilities.Functions.logMean(sensor_T_a1.T -
       sensor_T_b2.T, sensor_T_b1.T - sensor_T_a2.T);
@@ -167,7 +169,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li><code>UA</code> and the specific heat of each fluid are constant along the exchanger. If a fluid starts to boil or condense inside it, the four end temperatures no longer give the right heat flow; use <a href=\"modelica://TRANSFORM.HeatExchangers.GenericDistributed_HX\">GenericDistributed_HX</a> instead.</li>
-<li>Where a temperature difference at an end falls below 1 K, <code>dT_LM</code> can exceed the true log mean; where the fluids cross, it goes to zero. See <a href=\"modelica://TRANSFORM.HeatExchangers.Utilities.Functions.logMean\">logMean</a>.</li>
+<li>Where a temperature difference at an end falls below 0.01 K, <code>dT_LM</code> is a little smaller than the log mean and goes to zero with that difference, so the fluids never cross. See <a href=\"modelica://TRANSFORM.HeatExchangers.Utilities.Functions.logMean\">logMean</a>.</li>
 </ul>
 </html>"));
 end Partial_LMTD_HX;
