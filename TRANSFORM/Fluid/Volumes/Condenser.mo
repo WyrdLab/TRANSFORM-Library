@@ -16,6 +16,7 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
         Modelica.Media.Water.StandardWater
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final level=geometry.level,
+    final saturatedLiquid=not use_VaporMass,
     V_total=geometry.V - geometry.V_internals,
     m(start=geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + (if use_VaporMass then geometry.V_vapor_start*
           Medium.dewDensity(Medium.setSat_p(p_start)) else 0)),

@@ -107,6 +107,8 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
 protected
   parameter Boolean initialize_p=not Medium.singleState
     "= true to set up initial equations for pressure";
+  parameter Boolean saturatedLiquid=false
+    "= true if the volume holds only saturated liquid, whose state follows from the pressure alone";
   final parameter SI.Mass m_start(fixed=false)
     "Mass at the start if mC_scaled can become the state, else 0";
 initial equation
@@ -116,7 +118,10 @@ initial equation
       medium.p = p_start;
     end if;
   elseif massDynamics == Dynamics.SteadyStateInitial then
-    if initialize_p then
+    if saturatedLiquid then
+      // Steady internal energy per mass, and so a steady pressure, from der(U) = Ub and der(m) = mb. Dymola does not find der(medium.p) here
+      Ub = (medium.h - medium.p/medium.d)*mb;
+    elseif initialize_p then
       der(medium.p) = 0;
     end if;
   end if;
@@ -131,7 +136,12 @@ initial equation
       der(medium.h) = 0;
     end if;
     */
-    if Medium.ThermoStates == IndependentVariables.ph or Medium.ThermoStates
+    if saturatedLiquid and massDynamics <> Dynamics.DynamicFreeInitial then
+      // A steady pressure is a steady enthalpy too, and nothing else would tell the amount of liquid
+      level = level_start;
+    elseif saturatedLiquid then
+      Ub = (medium.h - medium.p/medium.d)*mb;
+    elseif Medium.ThermoStates == IndependentVariables.ph or Medium.ThermoStates
          == IndependentVariables.phX then
       der(medium.h) = 0;
     else
@@ -204,6 +214,7 @@ equation
 <li>Set <code>use_VaporMass=true</code> when the pressure during a transient matters. An extending class has to set <code>V_total</code>, the volume of liquid and vapor together; without it the switch has no effect.</li>
 <li>The energy balance is steady only when both <code>energyDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A vessel whose mass can change stores energy also with <code>energyDynamics=SteadyState</code>, which then only leaves the start temperature free. The same holds for <code>traceDynamics</code> and the trace substances.</li>
 <li><code>energyDynamics=FixedInitial</code> fixes the level at <code>level_start</code>, and <code>massDynamics=FixedInitial</code> the pressure at <code>p_start</code>. No option fixes a temperature: <code>T_start</code> and <code>h_start</code> are only guesses for the solver.</li>
+<li><code>SteadyStateInitial</code> starts at the pressure and enthalpy that do not change with the flows and heat of the start. <code>Condenser</code>, <code>Condenser2</code> and <code>Deaerator</code> without the mass of the vapor hold only saturated liquid, so one of the two follows from the other; they start at <code>level_start</code> instead.</li>
 <li>In <code>Condenser</code> and <code>Deaerator</code>, <code>level_start</code> counts from the bottom of the vessel, while <code>geometry.level_meas</code> counts from <code>geometry.level_0</code>.</li>
 </ul>
 </html>"));
