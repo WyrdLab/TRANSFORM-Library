@@ -37,8 +37,8 @@ record SimpleTable
       0.0120107,0.0140067,0.0159994,0.0189984032,0.0201797,0.02298976928,0.024305,
       0.0269815386,0.0280855,0.030973762,0.032065,0.035453,0.039948,0.0390983,0.040078,
       0.044955912,0.047867,0.0509415,0.0519961,0.054938045,0.055845,0.058933195,0.0586934,
-      0.063546,0.065409,0.069723,0.07264,0.0749216,0.07896,0.079904,0.083798,0.0854678,
-      0.08762,0.08890585,0.091224,0.09290638,0.09594,999,0.10107,0.1029055,0.10642,
+      0.063546,0.06538,0.069723,0.07263,0.0749216,0.078971,0.079904,0.083798,0.0854678,
+      0.08762,0.08890585,0.091224,0.09290638,0.09595,999,0.10107,0.1029055,0.10642,
       0.1078682,0.112411,0.114818,0.11871,0.12176,0.1276,0.12690447,0.131293,0.1329054519,
       0.137327,0.13890547,0.140116,0.14090765,0.144242,999,0.15036,0.151964,0.15725,
       0.15892535,0.1625,0.16493032,0.167259,0.16893421,0.17304,0.174967,0.17849,
@@ -48,6 +48,6 @@ record SimpleTable
   annotation (Documentation(info="<html>
 <p style=\"margin-left: 20px;\">Taken from the inside cover of:</p>
 <p style=\"margin-left: 20px;\">Baum EM, Ernesti MC, Knox HD, Miller TR, Watson AM (2009) Chart of the Nuclides: Nuclides and Isotopes 17th Edition, Seventeenth. Bechtel Marine Propulsion Corporation</p>
-<p>Molar masses: standard atomic weights of 2005, Wieser ME (2006) Pure and Applied Chemistry 78:2051-2066.</p>
+<p>Molar masses: standard atomic weights of 2005, Wieser ME (2006) Pure and Applied Chemistry 78:2051-2066. For Zn, Ge, Se and Mo, whose values were revised since by more than their uncertainty: standard atomic weights of 2021, Commission on Isotopic Abundances and Atomic Weights, https://www.ciaaw.org/atomic-weights.htm.</p>
 </html>"));
 end SimpleTable;
