@@ -601,6 +601,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 12 (hydrogen in aluminium): `kS0` is 0.0232 mol of H2 per m3 and Pa^0.5, before 0.046, twice as much, as if atoms were counted. Test: `TRANSFORMTest.Media.SolubilityInMetals`. Upgrade: nothing to change in models; with `iTable = 12` the dissolved amount halves. No model of the library uses this row.
 
+- `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 18 (hydrogen in zirconium): the solubility rose with temperature, but in alpha zirconium it falls. `kS0` and `deltaH` are 0.43 mol/(m3.Pa^0.5) and -49500 J/mol, before 34000 and 35800. The old values gave 0.3 times the solubility at 820 K and 5 times at 1069 K. Test: `TRANSFORMTest.Media.SolubilityInMetals`. Upgrade: nothing to change in models. No model of the library uses this row.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
