@@ -581,6 +581,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids`: `ConstantPropertyLiquidFLiBe`, `ConstantPropertyLiquidNaFNaBF4` and `ConstantPropertyLiquidPbLi` have a default temperature `T_default` inside their range: 950, 813 and 743 K. It was 293.15 K, so a component without a start temperature stopped at once with the message on the range. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart`. Upgrade: nothing to change in models.
 
+- `Media.Fluids.Water.LinearWaterHot_pT`: the compressibility was that of water at 600 K, 5.04e-9 1/Pa. It is now that at the reference state of the medium, 550 K and 15.5 MPa: 1.79e-9 1/Pa (IAPWS-IF97). At 550 K the density at 10 MPa was 1.8 % too low and at 20 MPa 1.5 % too high; the velocity of sound was 522 m/s, now 925 (water has 1090). At 15.5 MPa the density does not change. Test: `TRANSFORMTest.Media.Fluids.HotWater_Properties`. Upgrade: nothing to change in models; pressure transients become faster.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
