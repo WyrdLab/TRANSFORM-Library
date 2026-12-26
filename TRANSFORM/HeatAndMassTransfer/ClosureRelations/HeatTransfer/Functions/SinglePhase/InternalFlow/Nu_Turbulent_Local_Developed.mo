@@ -13,7 +13,7 @@ protected
   SI.NusseltNumber Nu_smooth "Smooth pipe Nusselt number  - S1:Eq. G1-28";
   Real Xi_rough "Friction factor - S2:Eq. 5-65";
   SI.NusseltNumber Nu_rough "Rough pipe Nusselt number  - S2:Eq. 5-84";
-  SI.ReynoldsNumber Re_int = max(2300,Re) "Internal Re to avoid illegal mathematical operations";
+  SI.ReynoldsNumber Re_int = max(2300,abs(Re)) "Internal Re to avoid illegal mathematical operations";
 algorithm
   Xi_smooth := (1.8*Modelica.Math.log10(Re_int) - 1.5)^(-2);
   Nu_smooth := 0.125*Xi_smooth*Re_int*Pr/(1 + 12.7*(0.125*Xi_smooth)^0.5*(Pr^(2/3)

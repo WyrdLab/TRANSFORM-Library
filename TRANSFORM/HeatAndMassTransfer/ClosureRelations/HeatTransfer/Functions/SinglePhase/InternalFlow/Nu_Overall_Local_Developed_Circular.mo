@@ -29,7 +29,7 @@ algorithm
   Nu := TRANSFORM.Math.spliceTanh(
     Nu_turb,
     Nu_lam,
-    Re - 6150,
+    abs(Re) - 6150,
     3850);
   annotation (Documentation(info="<html>
 <p><code>Nu_Laminar_Local_Developed_Circular</code> and <code>Nu_Turbulent_Local_Developed</code>, joined smoothly between Reynolds numbers of 2300 and 10000. Their limits are on their pages.</p>
