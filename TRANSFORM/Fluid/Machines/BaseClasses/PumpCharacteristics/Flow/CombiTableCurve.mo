@@ -13,8 +13,8 @@ model CombiTableCurve "Table | V_flow from head | User specified table"
 
 equation
 
-  V_flow/FlowChar.y[1] = affinityLaw_flow;
-  head/FlowChar.u[1] = affinityLaw_head;
+  V_flow = affinityLaw_flow*FlowChar.y[1];
+  head = affinityLaw_head*FlowChar.u[1];
 
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
