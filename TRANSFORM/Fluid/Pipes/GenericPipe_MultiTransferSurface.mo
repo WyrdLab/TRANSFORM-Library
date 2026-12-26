@@ -10,7 +10,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     T_effective=sum(mediums.T .* ms/sum(ms)),
     T_max=max(mediums.T),
     xpos_norm=summary.xpos/sum(geometry.dlengths),
-    xpos={sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 1:nV})
+    xpos={sum({(if j < i then 1 elseif j == i then 0.5 else 0)*geometry.dlengths[j] for j in 1:nV}) for i in 1:nV})
     "Convenience quantities for analysis and visualization"
     annotation (Placement(transformation(extent={{80,-100},{100,-80}})));
   parameter Boolean allowFlowReversal = true
@@ -493,11 +493,11 @@ another port on that volume.
   // The default area of every surface but the first is zero. With an ideal model a surface needs no area.
   for i in 1:geometry.nSurfaces loop
     if use_HeatTransfer and heatTransfer.flagIdeal == 0 then
-      assert(noEvent(sum(geometry.surfaceAreas[:, i]) > 0), "A heat transfer surface of the pipe has no area, so its heat ports carry no convection or radiation: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+      assert(noEvent(sum({geometry.surfaceAreas[j, i] for j in 1:nV}) > 0), "A heat transfer surface of the pipe has no area, so its heat ports carry no convection or radiation: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
         level=AssertionLevel.warning);
     end if;
     if use_TraceMassTransfer and traceMassTransfer.flagIdeal == 0 then
-      assert(noEvent(sum(geometry.surfaceAreas[:, i]) > 0), "A transfer surface of the pipe has no area, so its massPorts carry no trace substance: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+      assert(noEvent(sum({geometry.surfaceAreas[j, i] for j in 1:nV}) > 0), "A transfer surface of the pipe has no area, so its massPorts carry no trace substance: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
         level=AssertionLevel.warning);
     end if;
   end for;

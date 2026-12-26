@@ -254,7 +254,7 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
 equation
   // An equation, not a binding with an iterator, with which the wall can lose its start temperatures
   for k in 1:geometry.nZ loop
-    rs_inner_wall_2[k] = geometry.r_inner + sum(geometry.drs[:, k]);
+    rs_inner_wall_2[k] = geometry.r_inner + sum({geometry.drs[j, k] for j in 1:geometry.nR});
   end for;
   // Only one connection allowed to a port to avoid unwanted ideal mixing. The connection to the inner pipe
   // counts as one, and the inner pipe's own check sees only that one.
