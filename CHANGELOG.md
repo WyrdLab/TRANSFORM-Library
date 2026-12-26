@@ -561,6 +561,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `HeatAndMassTransfer.Resistances`: a coefficient of 0 stopped the run with a division by zero, while an area of 0 did not. `alpha`, `eta`, `epsilon` and `lambda` of 0 in `Heat.Convection`, `Fin`, `Radiation`, `Plane`, `Cylinder`, `Sphere` and `SemiInfinitePlane`, and `alphaM` or `D_ab` of 0 in `Mass.Convection`, `Plane`, `Cylinder` and `Sphere`, now pass no heat or substance.
   - Who is affected: models whose coefficient is or becomes 0. The others give the same results.
   - Test: `TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer`. Upgrade: nothing to change.
+- `HeatAndMassTransfer.FinEfficiency`: with `use_NonDimensional = true` the seven fins did not translate unless `alpha` and `lambda` were given too, although the dialog closed them together with the sizes. `alpha` and `lambda` can now be left out there, and the sizes stay open, because the surface area needs them. If they are left out with `use_NonDimensional = false`, a message says so.
+  - Test: `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional`. Upgrade: nothing to change.
 
 ## [1.3.0] - 2026-11-18
 

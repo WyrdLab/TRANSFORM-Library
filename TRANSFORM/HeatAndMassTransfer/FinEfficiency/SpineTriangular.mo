@@ -2,13 +2,14 @@ within TRANSFORM.HeatAndMassTransfer.FinEfficiency;
 model SpineTriangular "Conical pin fin efficiency model"
   extends TRANSFORM.HeatAndMassTransfer.FinEfficiency.BaseClasses.PartialFinEfficiency;
   parameter Boolean use_NonDimensional = false "= true to set mL, false to compute it from the inputs";
-  input SI.CoefficientOfHeatTransfer alpha "Average heat transfer coefficient" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.ThermalConductivity lambda "Thermal conductivity" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.Length D "Fin diameter at the base" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.Length L "Fin length" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SItf.NonDim mL = sqrt(4*alpha/(lambda*D))*L "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SI.CoefficientOfHeatTransfer alpha=-1 "Average heat transfer coefficient, has to be given unless use_NonDimensional" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
+  input SI.ThermalConductivity lambda=-1 "Thermal conductivity, has to be given unless use_NonDimensional" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
+  input SI.Length D "Fin diameter at the base" annotation(Dialog(group="Inputs"));
+  input SI.Length L "Fin length" annotation(Dialog(group="Inputs"));
+  input SItf.NonDim mL = sqrt(abs(4*alpha/(lambda*D)))*L "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
   SI.Area surfaceArea= 0.5*Modelica.Constants.pi*D*sqrt(L^2+0.25*D^2) "Fin surface area that eta refers to";
 equation
+  assert(use_NonDimensional or (alpha >= 0 and lambda > 0), "alpha and lambda have to be given, or set use_NonDimensional = true");
   // Near mL = 0 the formula is 0/0: first terms of its series
   eta = noEvent(if mL > 1e-3 then 2*TRANSFORM.Math.besselI(2,2*mL)/(mL*TRANSFORM.Math.besselI(1,2*mL)) else 1 - mL^2/6);
   annotation (defaultComponentName="finEfficiency",Icon(coordinateSystem(preserveAspectRatio=false), graphics={
