@@ -31,16 +31,22 @@ checks:
   vars: ["unitTests.x[7]", "unitTests.x[9]", "unitTests.x[11]"]
   page: fluid-properties
 - kind: code
-  what: "Prandtl number, and with it heat capacity, viscosity and conductivity, of the four FLiBe salts, 800 to 860 K"
+  what: "Prandtl number of the four FLiBe salts, which combines heat capacity, viscosity and conductivity, 800 to 860 K"
   reference: "Relations of the sources [Williams2006a] [Bettis1972] [Compere1975]"
   test: TRANSFORMTest.Media.Fluids.LinearMedia_Sources
   vars: ["unitTests.x[19]", "unitTests.x[20]", "unitTests.x[21]", "unitTests.x[22]"]
   page: fluid-properties
 - kind: code
-  what: "Prandtl number of FLiNaK, KF-ZrF4 and NaF-ZrF4, 800 to 860 K"
+  what: "Prandtl number of FLiNaK, 800 to 860 K"
   reference: "Relations of the sources [Williams2006a] [Williams2006b]"
   test: TRANSFORMTest.Media.Fluids.LinearMedia_Sources
-  vars: ["unitTests.x[23]", "unitTests.x[25]", "unitTests.x[27]"]
+  vars: ["unitTests.x[23]"]
+  page: fluid-properties
+- kind: code
+  what: "Prandtl number of KF-ZrF4 and NaF-ZrF4, 800 to 860 K"
+  reference: "Relations of the sources [Williams2006a] [Williams2006b]"
+  test: TRANSFORMTest.Media.Fluids.LinearMedia_Sources
+  vars: ["unitTests.x[25]", "unitTests.x[27]"]
   page: fluid-properties
 - kind: code
   what: "Enthalpy of NaF-ZrF4, 800 to 1000 K"
@@ -49,26 +55,26 @@ checks:
   vars: ["unitTests.x[1]"]
   page: fluid-properties
 - kind: code
-  what: "Viscosity and conductivity of `ConstantPropertyLiquidNaFNaBF4` at 813 K"
-  reference: "Relation and measured value of the source [Williams2006b]"
+  what: "Constant viscosity and conductivity of `ConstantPropertyLiquidNaFNaBF4`"
+  reference: "Relation of the source at 813 K, and its value measured at 894 K [Williams2006b]"
   test: TRANSFORMTest.Media.Fluids.Salts_Sources
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
 - kind: code
-  what: "Temperature from entropy, and heat capacity at constant volume, of FLiNaK at 50 bar, 600 to 1000 K"
-  reference: "Equations below, by hand"
+  what: "Heat capacity at constant volume of FLiNaK at 50 bar, and its temperature from the entropy, 600 and 1000 K"
+  reference: "Equation below, by hand; for the temperature the one that the entropy was calculated from"
   test: TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: fluid-properties
 - kind: code
-  what: "Molar mass of the two fuel salts and of `ConstantPropertyLiquidFLiBe`"
+  what: "Molar mass of the two fuel salts, that of the experiment with 64-30-5-1 mol %, and of `ConstantPropertyLiquidFLiBe`"
   reference: "Sum over the composition, by hand"
   test: TRANSFORMTest.Media.Fluids.MolarMasses
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
 not_covered: |
   - Measurements.
-  - Temperatures far from 800 K: above 860 K, and below 800 K down to the melting point.
+  - Density and Prandtl number against the sources below 800 K and above 860 K.
   - The compressibility, for which no source is known.
   - Density and heat capacity of `ConstantPropertyLiquidNaFNaBF4`.
   - Change of the properties by fission products, corrosion or a change of the composition.
@@ -84,7 +90,7 @@ Compositions in mol %. Values at 900 K for the linear packages, and the fixed va
 
 | Salt | Class | Density | Heat capacity | Conductivity | Viscosity |
 | --- | --- | --- | --- | --- | --- |
-| FLiBe, LiF-BeF₂ 67-33 | `LinearFLiBe_pT` | 1973 | 2416 | 1.08 | 7.5 |
+| FLiBe, LiF-BeF₂ 67-33, 99.995 % lithium-7 | `LinearFLiBe_pT` | 1973 | 2416 | 1.08 | 7.5 |
 | FLiBe, LiF-BeF₂ 66-34, 99.99 % lithium-7 | `LinearFLiBe_9999Li7_pT` | 1951 | 2386 | 1.00 | 7.5 |
 | Fuel salt of the Molten Salt Reactor Experiment, LiF-BeF₂-ZrF₄-UF₄ 64-30-5-0.8 | `LinearFLiBe_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi` | 2253 | 2386 | 1.00 | 7.5 |
 | Fuel salt with thorium, LiF-BeF₂-ThF₄-UF₄ 71.5-16-12-0.5 | `LinearFLiBe_12Th_05U_pT` | 3352 | 1340 | 1.30 | 10.3 |
@@ -138,10 +144,12 @@ The functions of the salts, with $T$ in kelvin and $\vartheta$ in °C:
 | `ConstantPropertyLiquidFLiBe` | 850 to 1050 K | The run stops with a message |
 | `ConstantPropertyLiquidNaFNaBF4` | 658 to 1600 K | The run stops with a message |
 
+- **The message comes from the components.** A function of a package that you call alone gives a number outside the range, without a message.
 - **Freezing and boiling** are not part of any package. The sources give no upper limit for the density.
 - **Heat capacity.** One value for all temperatures. For `LinearKFZrF4_pT` it is an estimate from the composition, not a measurement [Williams2006b].
 - **Conductivity.** For `LinearFLiBe_pT`, `LinearFLiNaK_pT`, `LinearKFZrF4_pT` and `LinearNaFZrF4_pT` it is a general equation for halide salts, $0.0005\,T + 32/M - 0.34$ with the molar mass $M$ in g/mol. FLiBe: 1.07 at 600 °C, measured 1.0. FLiNaK: 0.82 at 500 °C, measured 0.60. KF-ZrF₄ and NaF-ZrF₄ have no measurement; a second estimate of the same report is about 30 % lower [Williams2006a].
 - **Fuel salt of the experiment.** The source estimates a precision of 1 % for the density, 3 % for the heat capacity, 7 % for the viscosity and 10 % for the conductivity [Compere1975].
+- **Viscosity of `LinearFLiBe_pT` and `LinearKFZrF4_pT`.** The report prints the first factor ten times smaller than in the table above. That would give a tenth of the values which the same report lists for such salts, so the library uses the larger factor [Williams2006a].
 - **Viscosity of `LinearNaFZrF4_pT`** was measured with 57-43 mol % [Williams2006a].
 - **Compressibility.** $\kappa$ = 2.89 · 10⁻¹⁰ 1/Pa is an assumed value, except for the fuel salt of the experiment with 5.51 · 10⁻¹¹ 1/Pa. It sets the velocity of sound and the pressure rise in a volume that is full of salt and closed. Do not rely on either.
 - **Fuel salts** keep the properties of the fresh salt.

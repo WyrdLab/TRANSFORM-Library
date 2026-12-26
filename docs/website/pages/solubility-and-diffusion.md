@@ -5,7 +5,7 @@ kind: correlation
 summary: These models give how much of a gas dissolves in a liquid (Henry's law) or in a metal (Sieverts' law), and how fast it diffuses there, as functions of temperature. They hold published data for hydrogen, tritium and hydrogen fluoride.
 limit: The temperature range of the data is not checked. Two sources of one metal can differ much. The rows for diffusion in austenitic steel differ by a factor of 3 to 5.
 scope:
-  code: All models of Henry's law and the power law of diffusion against their equations
+  code: The models of Henry's law and the power law of diffusion against their equations
   validation: No measurement compared yet
 not_applicable:
   calculation: The models evaluate a formula. Nothing is divided in space or time.
@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: henrys-law
 - kind: code
-  what: "The same model with own coefficients, 700 to 1100 K"
+  what: "The same model with own coefficients, 800 and 1000 K"
   reference: "Equation below, by hand"
   test: TRANSFORMTest.Media.HenrysLaw_InverseTemperature
   vars: ["unitTests.x[3]"]
@@ -50,6 +50,7 @@ checks:
   page: fluid-properties
 not_covered: |
   - Measurements.
+  - `ExponentialTemperature`, in a test of its own. `ExponentialTemperature_withT_reference` has the same equation and is tested.
   - `ArrheniusEquation` of Sieverts' law and of diffusion, with the rows for metals, in a test of their own.
   - The coefficients for metals against a printed copy of their sources.
 references:
@@ -85,13 +86,13 @@ The classes differ in how a coefficient $k$ depends on the temperature $T$ in ke
 
 | Class | Equation | Coefficients |
 | --- | --- | --- |
-| `ArrheniusEquation` | $k = k_0\, e^{-(E/(R T))^{\beta}}$ | $k_0$; $E$ in J/mol, named `Ea` or, for Sieverts' law, `deltaH`; $\beta$ = `beta`, 1 by default |
+| `ArrheniusEquation` | $k = k_0\, e^{-(E/(R T))^{\beta}}$ | $k_0$; $E$ in J/mol, named `Ea` or, for Sieverts' law, `deltaH`; $\beta$ = `beta`, 1 by default; keep it for the rows of data |
 | `ExponentialTemperature` | $k = k_0\, e^{B T}$ | `kH0`, `B` in 1/K |
-| `ExponentialTemperature_withT_reference` | $k = k_0\, e^{B (T - T_{ref})}$ | The same and `T_reference` |
+| `ExponentialTemperature_withT_reference` | $k = k_0\, e^{B (T - T_{ref})}$ | The same and `T_reference`; keep 0 for the rows of data |
 | `ExponentialInverseTemperature` | $k = k_0\, e^{B/T}$ | `kH0`, `B` in K |
 | `PowerLawTemperature` | $D = D_0\, T^n$ | `D_ab0`, `n` |
 
-The data for salts [Stempien2015]:
+The data for salts [Stempien2015]. For hydrogen fluoride in FLiBe set `iTable={2}`; the others are row 1 of their class:
 
 | Substance | $k_0$ | $E$, $B$ or $n$ | Value at 900 K |
 | --- | --- | --- | --- |
@@ -103,7 +104,7 @@ The data for salts [Stempien2015]:
 
 The rows for metals are from [Tanabe1984] and [Causey2012]. The help pages of the two classes with the name `ArrheniusEquation` list them. The product $D\,k_S$ is the permeability. It decides how much gas passes through a wall in the steady state:
 
-{{figure hydrogen-in-metals | Hydrogen in metals, with the rows of the library. Gray: the other materials. Vanadium, zirconium and beryllium are not drawn. The data hold only in the range of the source, which the library does not name.}}
+{{figure hydrogen-in-metals | Hydrogen in metals, with the rows of the library. Gray: the other materials; graphite lies below the lower end of the scale up to about 1000 K, tungsten and gold when they are cold. Vanadium, zirconium and beryllium are not drawn. The data hold only in the range of the source, which the library does not name.}}
 
 ## Assumptions and limits
 
@@ -120,11 +121,12 @@ The rows for metals are from [Tanabe1984] and [Causey2012]. The help pages of th
 
 ## Use
 
-- In a component choose the model as `SievertsLawCoefficient`, `DiffusionCoeff` or a similar name and set the row for each substance: `redeclare model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation(iTable={3})`.
+- **Diffusion:** pipes with trace substances and walls have a choice `DiffusionCoeff`: `redeclare model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation(iTable={3})`.
+- **Solubility:** put a coefficient model into your model and give its result to the component, for example `Kb = sieverts.kSs` and `nb = {2}` in a `SolubilityInterface`. The exponent 2 makes it Sieverts' law; the default 1 is Henry's.
 - **The two tables have different numbers for one metal.** Steel 316 is row 3 for diffusion and row 2 for Sieverts' law. The default is row 1: tritium in FLiBe for diffusion, steel 304 for Sieverts' law.
 - **Several substances:** `nC` is their number, and `iTable` needs one entry for each.
-- **Own coefficients:** set `use_RecordData = false`. In all models except `PowerLawTemperature` the default is `true`, and own coefficients are then not read.
-- **`GenericCoefficient`** starts with 0 for the solubilities and with 2.2 · 10⁻¹⁶ m²/s for the diffusion. Nothing dissolves or moves until you give a value.
+- **Own coefficients:** set `use_RecordData = false`. The default is `true`, except in `PowerLawTemperature`, and own coefficients are then not read.
+- **`GenericCoefficient`** starts with 0 for the solubilities and with 2.2 · 10⁻¹⁶ m²/s for the diffusion. Give a value: an interface divides by the solubility, and the diffusion is so small that almost nothing moves.
 - [Resistances for diffusion](../../../../HeatAndMassTransfer/Resistances/Mass/Plane.html) and [trace transfer at a pipe wall](../../../../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html) use these coefficients.
 
 ## Example

@@ -17,12 +17,12 @@ checks:
   reference: "Industrial formulation of water, 1997 [IF97]"
   test: TRANSFORMTest.Media.Fluids.LinearMedia_Sources
   vars: ["unitTests.x[16]"]
-  note: The error belongs to 580 K, where the straight line has left the curve of the density.
+  note: The error belongs to 580 K, where the straight line has left the curve of the density. The limit at 550 K is 0.5 %.
   page: fluid-properties
 not_covered: |
   - Measurements.
   - Heat capacity, viscosity and conductivity, in a test. The deviations below were calculated outside Modelica.
-  - The medium above 580 K.
+  - The density at other temperatures than 550 and 580 K, the enthalpy, and the effect of the pressure, in a test.
 references:
 - {key: IF97, text: "International Association for the Properties of Water and Steam. *Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam.*"}
 - {key: IAPWS2008, text: "International Association for the Properties of Water and Steam. *Release on the IAPWS Formulation 2008 for the Viscosity of Ordinary Water Substance.*"}
@@ -78,7 +78,7 @@ Viscosity and conductivity of the medium follow the temperature with these funct
 {{figure hot-water-line | Density and heat capacity of the medium against water at 15.5 MPa. The line of the medium goes through the value at `reference_T`, and `beta_const` sets its slope.}}
 
 - **Set `reference_T` to the mean temperature of the process** where you declare the package. Density and heat capacity are then taken there.
-- **Set `beta_const` with it** when the density matters, as for natural circulation. It is the slope of the density divided by the density at `reference_T`. The figure shows the value.
+- **Set `beta_const` with it** when the density matters, as for natural circulation. It is the fall of the density per kelvin over the density, both at `reference_T`. The figure shows the value.
 - **All components of one circuit** need the same package with the same settings. Declare it once and use its name.
 - **Enthalpies** have another zero than those of the full water media. Compare differences only, and do not connect the two media with each other.
 - **Start values:** the default start temperature is 550 K. Set the start pressures, whose default does not belong to a circuit at 15.5 MPa.

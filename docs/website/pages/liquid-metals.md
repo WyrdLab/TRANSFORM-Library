@@ -73,27 +73,27 @@ checks:
   vars: ["unitTests.x[2]"]
   page: fluid-properties
 - kind: code
-  what: "Temperature from entropy, and heat capacity at constant volume, of `LinearSodium_pT` at 50 bar, 600 to 1000 K"
-  reference: "Equations below, by hand"
+  what: "Heat capacity at constant volume of `LinearSodium_pT` at 50 bar, and its temperature from the entropy, 600 and 1000 K"
+  reference: "Equation below, by hand; for the temperature the one that the entropy was calculated from"
   test: TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   page: fluid-properties
 - kind: code
-  what: "Enthalpy, entropy and internal energy of `Sodium_simpleLinear`, and the temperature from them, 400 to 1200 K"
+  what: "Enthalpy, entropy and internal energy of `Sodium_simpleLinear`, and the temperature from the first two, 400 to 1200 K"
   reference: "Integrals of the straight lines, by hand"
   test: TRANSFORMTest.Media.Fluids.SimpleMedium_States
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: fluid-properties
 - kind: code
-  what: "Temperature rise of 1 m³ of `Sodium_simpleLinear` that is heated with 1 W/kg from 600 K"
+  what: "Temperature rise of 1 m³ of `Sodium_simpleLinear` that is heated with 875 W, 1 W/kg, from 600 K"
   reference: "Energy balance, by hand"
   test: TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives
   vars: ["unitTests.x[1]"]
   page: fluid-properties
 not_covered: |
   - Measurements.
-  - The viscosity of the sodium packages alone, in a test of its own. The deviations below were calculated outside Modelica.
-  - `LinearSodium_pT` below 800 K and above 860 K, apart from entropy and heat capacity at constant volume.
+  - The viscosity of the sodium packages against [Fink1995] in a test. The deviations below were calculated outside Modelica.
+  - Density and Prandtl number of `LinearSodium_pT` against a source below 800 K and above 860 K.
   - Density, heat capacity and viscosity of lead-lithium: no source is known.
   - The compressibility of `LinearSodium_pT` and `LinearNaK_22_78_pT`, for which no source is known.
 references:
@@ -134,7 +134,7 @@ $$\rho = \rho_0 \left[1 - \beta (T - T_0) + \kappa (p - p_0)\right]$$
 
 $$h = h_0 + c_p (T - T_0) + \frac{1 - \beta T_0}{\rho_0}(p - p_0), \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
 
-$T_0$ is `reference_T`, 800 K for sodium and 550 K for NaK, and $p_0$ = 1 bar is `reference_p`. $\rho_0$ and $c_p$ are taken from the functions of the liquid at $T_0$. $\beta$ is `beta_const`, the thermal expansion, and $\kappa$ is `kappa_const`, the compressibility. The functions, with $T$ in kelvin:
+$T_0$ is `reference_T`, 800 K for sodium and 550 K for NaK, and $p_0$ = 1 bar is `reference_p`. $\rho_0$ and $c_p$ are taken from the functions of the liquid at $T_0$. $\beta$ is `beta_const`, the thermal expansion, and $\kappa$ is `kappa_const`, the compressibility. $h_0$ is $c_p (T_0 - 273.15\,\mathrm{K})$, for sodium with 74 650 J/kg added. The functions, with $T$ in kelvin:
 
 | Property | Sodium | NaK, fitted to [IAEA2008] |
 | --- | --- | --- |
@@ -164,8 +164,9 @@ The origin of the coefficients for sodium is not known. They were compared with 
 | `ConstantPropertyLiquidSodium` | Values fit about 640 K | The run stops below 273.15 K and above 1400 K |
 | `ConstantPropertyLiquidPbLi` | Values at 743 K | The run stops below 508 K and above 1000 K |
 
+- **The message comes from the components.** A function of a package that you call alone gives a number outside the range, without a message.
 - **Freezing and boiling** are not part of any package. Sodium melts at 371 K, and no package gives a message there.
-- **Sodium against [Fink1995], 500 to 1200 K:** density within 0.5 %, heat capacity within 3.5 %, conductivity within 4 %. The viscosity is within 3 % in `LinearSodium_pT`.
+- **Functions of sodium against [Fink1995], 500 to 1200 K:** density within 0.5 %, heat capacity within 3.5 %, conductivity within 4 %. The viscosity is within 3 %. The straight line of the density in `LinearSodium_pT` is within 0.4 % of the function.
 - **Viscosity of `Sodium_simpleLinear`:** a straight line cannot follow it. It is 9 % low at 510 K and 23 % high at 840 K.
 - **`ConstantPropertyLiquidSodium` at 800 K:** density 4 %, viscosity 33 % and conductivity 13 % too high.
 - **NaK:** the viscosity is up to 10 % off to 783 K, 16 % high at 973 K and 30 % high at 1200 K. The heat capacity stays at 892 J/(kg·K), whereas that of the function lies between 871 and 973 from 273 to 1100 K.

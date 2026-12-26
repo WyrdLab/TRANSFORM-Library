@@ -12,7 +12,7 @@ summary: This group holds functions for your own equations, and small components
 | Case | Take | Reason |
 | --- | --- | --- |
 | Change from one law to another | [`spliceTanh`](../Math/spliceTanh.html) | No jump for the solver |
-| Larger or smaller one of two values | [`smoothMax_exponential`](../Math/spliceTanh.html) and others | No corner |
+| Larger or smaller one of two values | [`smoothMax_exponential`](../Math/spliceTanh.html) and others | No corner; near equal values slightly above the larger |
 | Flow from a pressure difference around zero | [`regRoot_cinterp`](../Math/spliceTanh.html) | The slope of the root stays finite |
 | Smooth step with a choice of shapes | [`Sine.easeInOut`](../Math/Easing/Sine/easeInOut.html) | Nine families of shapes |
 | Smooth curve through data points | [`cspline`](../Math/cubicHermiteSpline.html) | Slopes from `splineDerivatives` |
@@ -23,7 +23,7 @@ summary: This group holds functions for your own equations, and small components
 | Reynolds number, time constant of a wall | [`ReynoldsNumber`](../Utilities/CharacteristicNumbers/ReynoldsNumber.html) and others | Definitions, without checks |
 | Psi, °F or gpm | [Unit conversions](../Units/Conversions/Functions/Temperature_K/to_degC.html) | One package for each quantity |
 | Molar mass from a formula | [`CalculateMolarMass`](../PeriodicTable/CalculateMolarMass.html) | For natural elements |
-| Stop a run when two values differ | [`AssertEquality`](../Utilities/Diagnostics/AssertEquality.html) | `UnitTests` for several values |
+| Stop a run when two values differ | [`AssertEquality`](../Utilities/Diagnostics/AssertEquality.html) | `UnitTests` only records the errors of several values |
 | Show a value in the diagram | [`displayReal`](../Utilities/Visualizers/DynamicGraph.html), `DynamicGraph` | A number; a graph costs run time |
 
 ### What fits together

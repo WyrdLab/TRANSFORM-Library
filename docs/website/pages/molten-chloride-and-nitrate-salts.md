@@ -5,7 +5,7 @@ kind: material
 summary: Density, heat capacity, viscosity, conductivity and enthalpy of solar salt and of two chloride salts. Fluid models take one of these packages as their `Medium`.
 limit: Nothing gives a message outside the range of the data. Solar salt decomposes and the chlorides freeze in reality, while the model goes on with the straight lines.
 scope:
-  code: Density, viscosity, conductivity and Prandtl number against the published relations
+  code: Density, conductivity and Prandtl number against the published relations
   validation: No measurement compared yet
 not_applicable:
   calculation: The properties are formulas. Nothing is divided in space or time.
@@ -23,6 +23,7 @@ checks:
   reference: "Relations of the source, whose viscosity is a polynomial [Zavoico2001]"
   test: TRANSFORMTest.Media.Fluids.LinearMedia_Sources
   vars: ["unitTests.x[29]"]
+  note: The limit is 5.5 % at 450 °C, 3 % at 480 °C and 2.5 % at 510 °C, because the viscosity of the library is a fit.
   page: fluid-properties
 - kind: code
   what: "Density of KCl-MgCl₂, 1030 to 1090 K"
@@ -37,16 +38,16 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: fluid-properties
 - kind: code
-  what: "Prandtl number of KCl-MgCl₂, 500 to 800 °C"
+  what: "Prandtl number of KCl-MgCl₂ at 500, 650 and 800 °C, partly beyond the range of the data"
   reference: "Relations of the sources, by hand [Sohal2010] [Williams2006b]"
   test: TRANSFORMTest.Media.Fluids.KClMgCl2_Conductivity
   vars: ["unitTests.x[3]"]
   page: fluid-properties
 - kind: code
-  what: "Density of NaCl-KCl-MgCl₂, older data, 420 to 610 °C"
+  what: "Density of `LinearNaClKClMgCl2_30_20_50_pT`, older data, 420 to 610 °C"
   reference: "Relation of the source [Raseman1960]"
   test: TRANSFORMTest.Media.Fluids.Salts_Sources
-  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  vars: ["unitTests.x[6]"]
   page: fluid-properties
 - kind: code
   what: "Density of NaCl-KCl-MgCl₂, newer data, 800 to 860 K"
@@ -90,7 +91,7 @@ Density in kg/m³, heat capacity in J/(kg·K), conductivity in W/(m·K), viscosi
 | NaCl-KCl-MgCl₂, 30-20-50 mol %, older data | `LinearNaClKClMgCl2_30_20_50_pT` | 550 °C | 1798 | 1005 | 0.39 | 2.08 |
 | NaCl-KCl-MgCl₂, 21.6-40.9-37.5 mol %, newer data | `LinearNaClKClMgCl2_30_20_50_pT_option2` | 550 °C | 1651 | 1046 | 0.44 | 3.05 |
 
-- **The two packages of NaCl-KCl-MgCl₂ are two different salts.** The name of the second one says 30-20-50, but its data were measured with 21.6-40.9-37.5 mol % [Zhao2020]. Take the one whose composition is nearer to yours.
+- **The two packages of NaCl-KCl-MgCl₂ are two different salts.** The name of the second one says 30-20-50, but its data were measured with 21.6-40.9-37.5 mol % [Zhao2020]. Take the one whose composition is nearer to yours. The molar mass of the second one is still that of 30-20-50 mol %, 1.5 % too high for its salt.
 - The functions `d_T`, `cp_T`, `eta_T` and `lambda_T` in the `Utilities` packages give one property from the temperature alone. Those of NaCl-KCl-MgCl₂ choose the data with `option`, 1 for the older and 2 for the newer.
 
 ## Equations
@@ -112,7 +113,7 @@ The functions, with $T$ in kelvin and $\vartheta$ in °C:
 | `LinearNaClKClMgCl2_30_20_50_pT` [Raseman1960] | $2226 - 0.778\,\vartheta$ | 1005 [Petroski2009] | $e^{3040/T - 2.96}$ | 0.39 [Petroski2009] |
 | `LinearNaClKClMgCl2_30_20_50_pT_option2` [Zhao2020] | $1974 - 0.5878\,\vartheta$ | $1661 - 1.843\,\vartheta + 1.284 \cdot 10^{-3}\,\vartheta^2$ | $0.689\,e^{1224.73/T}$ | $0.811 - 1.066 \cdot 10^{-3}\,\vartheta + 7.151 \cdot 10^{-7}\,\vartheta^2$ |
 
-{{curves | Properties of the salts of this page, calculated with the library. The packages keep the heat capacity at one value, also where the function of the salt changes with temperature.}}
+{{curves | Properties of the salts of this page, calculated with the library. For KCl-MgCl₂ the range drawn, 900 to 1140 K, is that of density and viscosity together; each of them is extrapolated in a part of it. The packages keep the heat capacity at one value, also where the function of the salt changes with temperature.}}
 
 ## Assumptions and limits
 
@@ -121,22 +122,22 @@ The functions, with $T$ in kelvin and $\vartheta$ in °C:
 | `LinearNaNO3KNO3_6040mass_pT` | 300 to 600 °C | The formulas go on, without a message |
 | `LinearKClMgCl2_67_33_pT` | Density 1030 to 1140 K, viscosity 900 to 1030 K | The same |
 | `LinearNaClKClMgCl2_30_20_50_pT` | Density 420 to 610 °C, viscosity 400 to 550 °C | The same |
-| `LinearNaClKClMgCl2_30_20_50_pT_option2` | 450 to 700 °C | The same |
+| `LinearNaClKClMgCl2_30_20_50_pT_option2` | 450 to 700 °C; the heat capacity was measured from 475 to 625 °C | The same |
 
 - **Freezing and decomposition** are not part of any package.
 - **Heat capacity of solar salt** at 450 °C is within 2 % of the function from 300 to 600 °C.
 - **Heat capacity of the newer NaCl-KCl-MgCl₂** falls from 1092 at 450 °C to 1000 J/(kg·K) at 700 °C. The package keeps 1046.
 - **Viscosity of solar salt** is a fit of the polynomial in the source: 8 % lower at 300 °C, 6 % higher near 420 °C, 5 % lower at 550 °C.
-- **Conductivity of KCl-MgCl₂** is an estimate from the values of the pure salts [Williams2006b]. Older measurements between 730 and 760 K gave 0.61 to 0.63 W/(m·K), with an uncertainty of 20 % [Sohal2010]. A heat transfer coefficient carries this uncertainty with it.
+- **Conductivity of KCl-MgCl₂** is an estimate from the values of the pure salts [Williams2006b]. Older measurements between 730 and 760 K gave 0.61 to 0.63 W/(m·K), with an uncertainty of 20 % [Sohal2010]. The uncertainty of the estimate is not known.
 - **Compressibility.** $\kappa$ = 2.89 · 10⁻¹⁰ 1/Pa is an assumed value. It sets the velocity of sound and the pressure rise in a volume that is full of salt and closed. Do not rely on either.
 
 ## Use
 
 - Redeclare the medium of every component of a circuit with the same package.
-- **Start values:** set the start temperatures of the components. The defaults are the reference temperatures.
+- **Start values:** set the start temperatures of the components. The defaults are the reference temperatures. That of KCl-MgCl₂, 1150 K, is above the range of its data.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. Between 290 and 565 °C solar salt expands by 10 %.
-- **Another temperature range:** set `reference_T` to the mean temperature, for example `LinearNaClKClMgCl2_30_20_50_pT_option2(reference_T=923.15)`. The heat capacity is then taken there. The density keeps its line only if `beta_const` is changed as well: it is the slope of the density divided by the density at `reference_T`.
-- **Storage tanks:** calculate the stored heat from the enthalpy, not from a heat capacity at one end. A tank of constant volume holds different masses when it is cold and hot, as the example shows.
+- **Another temperature range:** set `reference_T` to the mean temperature, for example `LinearNaClKClMgCl2_30_20_50_pT_option2(reference_T=923.15)`. The heat capacity is then taken there. The density keeps its line only if `beta_const` is changed as well: it is the fall of the density per kelvin over the density at `reference_T`, here 0.5878/1591.9 = 3.692 · 10⁻⁴ 1/K.
+- **Storage tanks:** the same mass of salt needs a larger tank when it is hot, as the example shows. The stored heat follows from one heat capacity; it is within 2 % of the source for solar salt.
 
 ## Example
 
@@ -144,4 +145,4 @@ Two tanks store heat with 1000 t of solar salt between 290 and 565 °C.
 
 {{code molten-chloride-and-nitrate-salts.mo}}
 
-The salt stores 116.1 MWh. The integral of the heat capacity of the source over the same range gives 115.8 MWh. The salt fills 525 m³ when it is cold and 578 m³ when it is hot.
+The salt stores 116.1 MWh. The integral of the heat capacity of the source over the same range gives 115.8 MWh. The cold tank is 10 K below the range of the source. The salt fills 525 m³ when it is cold and 578 m³ when it is hot.

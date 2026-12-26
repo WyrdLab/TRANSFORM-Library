@@ -5,12 +5,12 @@ kind: material
 summary: A mixture of helium and xenon of any composition as an ideal gas, and carbon dioxide, helium, hydrogen, parahydrogen and nitrogen as real fluids from the property program CoolProp. Fluid models take one of these packages as their `Medium`.
 limit: The default composition of `HeXe` is 50 % of each gas by mass, which is 7.8 g/mol. Set `reference_X` for your mixture. The five real fluids need the extra library ExternalMedia.
 scope:
-  code: Conductivity and viscosity of helium-xenon against published tables
+  code: Conductivity of helium-xenon against published tables, and its viscosity against a hand calculation
   validation: No measurement compared yet
 not_applicable:
   calculation: The properties are formulas. Nothing is divided in space or time.
 none:
-  validation: The conductivity lies within 5 % of a published correlation of measurements [Kestin1984], compared outside Modelica. No measurement has been compared directly yet.
+  validation: The conductivity of the mixtures lies within 5 % of a published correlation of measurements from 300 to 1273 K, that of the pure gases within 7 % [Kestin1984]. This was compared outside Modelica. No measurement has been compared directly yet.
 checks:
 - kind: code
   what: "Conductivity of helium-xenon of 20.2, 39.9 and 83.8 g/mol, 400 to 1200 K"
@@ -48,7 +48,7 @@ references:
 | The conductivity of such a mixture alone | `thermalConductivity_HeXe` in `IdealGases.Common.Functions` |
 | Carbon dioxide, also liquid and above the critical point | `CarbonDioxide` |
 | Helium with the behavior of a real gas, or liquid | `Helium` |
-| Hydrogen at room temperature and above, liquid or gas | `Hydrogen` |
+| Hydrogen as a gas at room temperature and above | `Hydrogen` |
 | Hydrogen from a storage tank for the liquid | `ParaHydrogen` |
 | Nitrogen, liquid or gas | `Nitrogen` |
 
@@ -61,11 +61,11 @@ references:
 
 $$\rho = \frac{p M}{R T}, \qquad c_p = \frac{5}{2}\,\frac{R}{M}, \qquad \frac{1}{M} = \frac{X_{He}}{M_{He}} + \frac{1 - X_{He}}{M_{Xe}}$$
 
-$X_{He}$ is the mass fraction of helium, the first number of `reference_X`. $M_{He}$ = 4.0026 and $M_{Xe}$ = 131.29 g/mol. For a wanted molar mass $M$:
+$X_{He}$ is the mass fraction of helium, the first number of `reference_X`. $M_{He}$ = 4.0026 and $M_{Xe}$ = 131.29 g/mol. Put $M$ in kg/mol into the first two equations. For a wanted molar mass $M$:
 
 $$X_{He} = \frac{M_{He}}{M}\,\frac{M_{Xe} - M}{M_{Xe} - M_{He}}$$
 
-The conductivity follows from the kinetic theory of a mixture of two gases of single atoms, with a factor $f$ for the higher orders [Johnson2006]. $x_1$ and $x_2$ are the mole fractions of helium and xenon:
+The conductivity in W/(m·K) follows, with $M$ in g/mol and $\sigma$ in Å, from the kinetic theory of a mixture of two gases of single atoms, with a factor $f$ for the higher orders [Johnson2006]. $x_1$ and $x_2$ are the mole fractions of helium and xenon:
 
 $$\lambda = f\, \frac{1 + Z}{X + Y}, \qquad X = \frac{x_1^2}{\lambda_1} + \frac{2 x_1 x_2}{\lambda_{12}} + \frac{x_2^2}{\lambda_2}, \qquad \lambda_i = 0.083224\, \frac{\sqrt{T/M_i}}{\sigma_i^2\, \Omega(T/\varepsilon_i)}$$
 
@@ -86,21 +86,22 @@ The index 12 is the pair of unlike atoms. $\sigma$ is the diameter for collision
 
 - **Prandtl number.** That of helium-xenon of 40 g/mol is about 0.23, far below the 0.7 of air. Many heat transfer correlations are not made for it; look at their range.
 - **`ParaHydrogen`** uses the surface tension constants of normal hydrogen, whose critical temperature is 0.2 K higher. Near the critical point the surface tension is too large.
+- **The message comes from the components.** A function of a package that you call alone gives a number outside these ranges, without a message.
 - **`CarbonDioxide` near the critical point** has properties that change fast. Take short volumes there.
 
 ## Use
 
 **`HeXe`**
 
-- Set the composition where you declare the package, in mass fractions of helium and xenon: `HeXe(reference_X={0.0718,0.9282})` has 40 g/mol. The figure gives the numbers for other mixtures.
-- The composition is fixed. With `fixedX = false` it becomes a variable of the model, for a circuit where the two gases mix.
+- Set the composition where you declare the package, in mass fractions of helium and xenon: `HeXe(reference_X={0.0718,0.9282})` has 40 g/mol. The figure gives the numbers for other mixtures. The function `thermalConductivity_HeXe` alone takes the mole fraction of helium, 0.717 for this mixture.
+- The composition is fixed. Do not give another one to a function such as `setState_pTX`: the density would follow it, but not the enthalpy. With `fixedX = false` it becomes a variable of the model, for a circuit where the two gases mix.
 
 **The media of CoolProp**
 
 1. Install the Modelica library [ExternalMedia](https://github.com/modelica-3rdparty/ExternalMedia), version 4.0.0. It brings CoolProp with it as a compiled program for your operating system and compiler.
 2. Load it before you translate the model. TRANSFORM itself loads without it. A model that uses one of the five media then stops with the message that the class `ExternalMedia` is not found.
 3. Try `TRANSFORM.Media.ExternalMedia.Examples.CoolProp.CarbonDioxide` first. If it runs, the installation is complete.
-4. The state variables are pressure and enthalpy. Set the start pressure and the start temperature of every component; the state may lie on either side of the boiling line.
+4. The state variables are pressure and enthalpy. Set the start pressure and the start temperature of every component; the state may lie on either side of the boiling line. For a mixture of liquid and vapor set `use_T_start = false` and the start enthalpy instead.
 
 ## Example
 

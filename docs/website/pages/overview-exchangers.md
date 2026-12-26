@@ -13,12 +13,12 @@ summary: These models pass heat between two fluids. They differ in what you have
 | --- | --- | --- | --- |
 | Geometry | Temperatures in time, wall included | [`GenericDistributed_HX`](../HeatExchangers/GenericDistributed_HX.html) | Both fluids and the wall in volumes |
 | Geometry, fouling as a resistance | The same, thin wall | [`GenericDistributed_HX_Rwall`](../HeatExchangers/GenericDistributed_HX.html) | The wall stores no heat |
-| Geometry, tritium in one fluid | What passes through the wall | [`GenericDistributed_HX_withMass`](../HeatExchangers/GenericDistributed_HX.html) | Heat and diffusion in the wall |
+| Geometry, tritium defined in both fluids | What passes through the wall | [`GenericDistributed_HX_withMass`](../HeatExchangers/GenericDistributed_HX.html) | Diffusion in the wall, off by default |
 | Conductance, volume of the fluids | Temperatures in time | [`Simple_HX`](../HeatExchangers/Simple_HX.html) | Stored heat without a geometry |
 | Conductance | Steady heat flow | [`EffectivenessNTU_HX`](../HeatExchangers/EffectivenessNTU_HX.html) | Also cross flow and several passes |
 | Heat flow | Conductance | [`LMTD_HX_UA`](../HeatExchangers/LMTD_HX_UA.html) | From the four end temperatures |
 | Heat flow, both coefficients | Area | [`LMTD_HX_A`](../HeatExchangers/LMTD_HX_UA.html) | The same method |
-| Four temperatures, no circuit | Area and one flow | [`Sizing_EffectivenessNTU`](../HeatExchangers/EffectivenessNTU_HX.html) | A calculation beside the model |
+| Four temperatures, one flow, `U` | Area and the other flow | [`Sizing_EffectivenessNTU`](../HeatExchangers/EffectivenessNTU_HX.html) | Choose `Option2`; no circuit needed |
 
 If a fluid boils or condenses in a part of the exchanger, take `GenericDistributed_HX`. If it does so everywhere, `EffectivenessNTU_HX` works too, with a large heat capacity for that fluid.
 
@@ -29,10 +29,10 @@ If a fluid boils or condenses in a part of the exchanger, take `GenericDistribut
 | Water to water, shell with baffles | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html) | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) for heat, and [the same name](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) for pressure |
 | Steam generator, boiling in the tubes | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) with [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) | `Nus_SinglePhase_2Region` |
 
-- **Always choose both heat transfer models.** The default has no resistance, and the heat flow comes out too high.
-- **Shape:** [`ShellAndTubeHX`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html), `ConcentricTubeHX`, `CompactPlateHX` or `PrintedCircuitHX`, with `nR` of 2 or more.
+- **Always choose** both media, `Material_tubeWall` and both heat transfer models. The default of these models has no resistance, and the heat flow comes out too high.
+- **Shape:** [`ShellAndTubeHX`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html), `ConcentricTubeHX`, `CompactPlateHX` or `PrintedCircuitHX`, with `nR` of 2 or more. The two Bell-Delaware models also need the same `BaffledShell` record.
 - **Ports:** `port_a` gives a pressure and `port_b` a flow on both sides, as in a [pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html).
-- **Heat loss of the shell:** [`WallAndInsulationHX`](../HeatExchangers/Components/WallAndInsulationHX.html) at `heatPorts_addShell`.
+- **Heat loss of the shell:** [`WallAndInsulationHX`](../HeatExchangers/Components/WallAndInsulationHX.html) at `heatPorts_addShell[:,1]`, with `nSurfaces_shell = 2` and an area for the second surface.
 
 ### Not in this group
 

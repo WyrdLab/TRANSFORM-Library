@@ -14,12 +14,14 @@ summary: A closure model is a part that you choose inside a pipe, a volume or a 
 | Liquid or gas in round tubes | [`StraightPipe`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html) | [Default](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_Developed_2Region_NumStable.html) | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html) |
 | Boiling in tubes | [`StraightPipe`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html) | [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) |
 | The same, flow slow or at rest | The same | The same | [`Alphas_TwoPhase_5Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) |
-| Between two round walls | [`StraightAnnulus`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html) | Default | `Nus_SinglePhase_2Region` |
+| Between two round walls | [`StraightAnnulus`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html) | Default | `Nus_SinglePhase_2Region`; `surfaceArea` of the heated wall only |
 | Along rods, or another section | `StraightPipe` with `crossArea` and `perimeter` | Default; `Ks_ab` for the grids | `Nus_SinglePhase_2Region`, not for slow steam |
 | Liquid metal | By the channel | Default | `Nus_SinglePhase_2Region` with a [formula for liquid metals](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_Borishanskii.html) |
-| Gas across a bank of tubes | `StraightDuct` with the area of the tubes | Default; `Ks_ab` for the bank | [`FlowAcrossTubeBundles_Grimison`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_Grimison_FlowAcrossTubeBanks.html) |
-| Packed bed, loss known over the Reynolds number | By the channel | [`SinglePhase_ReynoldsRelation_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_Developed_2Region_NumStable.html) | [`Nus`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas.html) or `Alphas` |
+| Gas across a bank of tubes | `StraightDuct`, with the outside of the tubes as `surfaceArea` | Default; `Ks_ab` for the bank | [`FlowAcrossTubeBundles_Grimison`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_Grimison_FlowAcrossTubeBanks.html) |
+| Packed bed, loss known over the Reynolds number | By the channel | [`SinglePhase_ReynoldsRelation_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_Developed_2Region_NumStable.html), coefficients of one segment | [`Nus`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas.html) or `Alphas` |
 | Shell with baffles, in a heat exchanger | [`ShellAndTubeHX`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html) | [`BaffledShell_BellDelaware`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) |
+
+The default Nusselt numbers are for heated round tubes; for another section or for cooling give your own. For boiling set `x_CHF`, the quality at dryout.
 
 ### Other parts of a pipe
 
@@ -29,7 +31,7 @@ By default the first three are off, and vapor is as fast as liquid. Heat made in
 
 | Component | Shapes |
 | --- | --- |
-| Pipe; pipe with walls | [Pipe, annulus, duct](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html); [the same with walls](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wall/StraightPipe.html) |
+| Pipe; pipe with walls | [Pipe, annulus, duct](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html); [round wall, any flow section](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wall/StraightPipe.html) |
 | `SimpleVolume`, `MixingVolume` | [Shapes of a mixed volume](../Fluid/ClosureRelations/Geometry/Models/LumpedVolume/Cylinder.html) |
 | `BoilerDrum`, `Deaerator`, `Condenser` | [Vessel with a level](../Fluid/ClosureRelations/Geometry/Models/TwoVolume_withLevel/Cylinder.html) |
 | Heat exchanger divided along its length | [Both sides and the wall](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html) |

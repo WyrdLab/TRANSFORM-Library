@@ -13,10 +13,16 @@ none:
   validation: The base packages have no data of their own. Lithium is compared with published values that are fitted to measurements.
 checks:
 - kind: code
-  what: "`BaseProperties1Phase` for water at 150 bar, 320 to 520 K: enthalpy, density, heat capacity, viscosity, conductivity"
-  reference: "Equations of state and transport of CoolProp"
+  what: "`BaseProperties1Phase` for water at 150 bar, 320 to 520 K: enthalpy, density, heat capacity"
+  reference: "Equation of state of CoolProp"
   test: TRANSFORMTest.Media.BaseProperties_Water
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: fluid-properties
+- kind: code
+  what: "`BaseProperties1Phase` for the same water: viscosity, conductivity"
+  reference: "Equations of transport of CoolProp"
+  test: TRANSFORMTest.Media.BaseProperties_Water
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: fluid-properties
 - kind: code
   what: "`BaseProperties2Phase` for water at 70 bar from liquid to steam, slip ratio 2.5: quality, void fraction, density"
@@ -25,10 +31,16 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: fluid-properties
 - kind: code
-  what: "Saturated states of `BaseProperties2Phase`, water, 5 to 125 bar"
-  reference: "Equations of state and transport of CoolProp"
+  what: "Saturated states of `BaseProperties2Phase`, water, 5 to 125 bar: heat of vaporization, sum of the densities, surface tension, both heat capacities"
+  reference: "Equation of state of CoolProp"
   test: TRANSFORMTest.Media.Saturation_PowerLaw
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: fluid-properties
+- kind: code
+  what: "The same states: sum of the viscosities and sum of the conductivities of liquid and vapor"
+  reference: "Equations of transport of CoolProp"
+  test: TRANSFORMTest.Media.Saturation_PowerLaw
+  vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: fluid-properties
 - kind: code
   what: "`PartialLinearFluid`: temperature from enthalpy and from entropy, for sodium and FLiNaK at 50 bar"
@@ -74,7 +86,7 @@ checks:
   unit: " "
   page: solid-properties
 - kind: code
-  what: "Density, heat capacity, viscosity and conductivity of lithium, 523 and 723 K"
+  what: "Density, heat capacity, viscosity and conductivity of the functions of lithium, 523 and 723 K"
   reference: "Published table of a second source [IAEA2008]"
   test: TRANSFORMTest.Media.Fluids.LiquidMetals_Sources
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
@@ -99,7 +111,7 @@ references:
 | Case | Class |
 | --- | --- |
 | Several properties of one fluid in a model of your own | `BaseProperties1Phase` |
-| The same for a fluid that boils or condenses, with the saturated liquid and vapor | `BaseProperties2Phase` |
+| The same for a fluid that boils or condenses, with the saturated liquid and vapor. It gives the heat capacity of these two only | `BaseProperties2Phase` |
 | The same seven quantities as a record, without equations | `MediaProps1Phase` |
 | A liquid of your own, with constant heat capacity and a density that falls with temperature | Extend `Interfaces.Fluids.PartialLinearFluid` |
 | A liquid of your own from tables | Extend `Interfaces.Fluids.TableBased` |
@@ -127,7 +139,7 @@ $a$ is the velocity of sound. The temperature follows from enthalpy or entropy w
 
 $$x = \frac{h - h_l}{h_v - h_l}, \qquad \rho = \alpha \rho_v + (1 - \alpha) \rho_l, \qquad \alpha = \frac{x\,\rho_l}{x\,\rho_l + S\,(1 - x)\,\rho_v}$$
 
-`x_th` is $x$, and `x_abs` is $x$ held between 0 and 1. The void fraction $\alpha$ (`alphaV`) comes from the model `VoidFraction`; the equation is that of the default, with the slip ratio $S$, the velocity of the vapor over that of the liquid.
+The equation for $\rho$ holds between the saturated liquid and vapor; outside, `d` is the density of the medium. `x_th` is $x$, and `x_abs` is $x$ held between 0 and 1. The void fraction uses `x_abs`. The void fraction $\alpha$ (`alphaV`) comes from the model `VoidFraction`; the equation is that of the default. $S$, 1 by default, is the slip ratio, the velocity of the vapor over that of the liquid.
 
 **Lithium**, with $T$ in kelvin [Zinkle1998]:
 
@@ -138,7 +150,7 @@ $$x = \frac{h - h_l}{h_v - h_l}, \qquad \rho = \alpha \rho_v + (1 - \alpha) \rho
 | $\eta$ in Pa·s | $e^{-4.164 - 0.6374 \ln T + 292.1/T}$ | 3.88 · 10⁻⁴ |
 | $\lambda$ in W/(m·K) | $22.28 + 0.05\,T - 1.243 \cdot 10^{-5}\,T^2$ | 55.9 |
 
-The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompressible` fits straight lines to a table of these functions.
+The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompressible` fits straight lines to a table of these functions, and for the viscosity a line for $\ln \eta$ over $1/T$.
 
 ## Assumptions and limits
 
@@ -150,7 +162,8 @@ The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompress
 | `Lithium_Incompressible` | 455 to 1600 K; the table ends at 1500 K | The run stops with a message |
 | Functions of lithium | 455 to 1500 K | They go on without a message |
 
-- **`BaseProperties2Phase` above the critical pressure** has no saturated states. `x_abs` is 1 there.
+- **`BaseProperties2Phase` above the critical pressure** has no saturated states. `x_abs` is 1 there. Do not use `x_th` and the saturated values, and check that your medium runs at such a pressure.
+- **The message comes from the components.** A function of a package that you call alone gives a number outside the range, without a message.
 - **Mixture of liquid and vapor:** `mu` and `lambda` are what the medium returns for that state, which is not a property of a real mixture. Use the values of the saturated states.
 - **Slip:** when the vapor is faster than the liquid, `d` is larger than the density that the medium gives for the same state.
 - **`PartialSimpleMedium_other` and natural circulation:** the density follows the temperature, so there is a driving pressure. It does not follow the pressure.
@@ -163,10 +176,12 @@ The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompress
 2. Give the constants of the reference state, in the middle of your range of temperature, and the functions `dynamicViscosity` and `thermalConductivity`. Without them a pipe does not translate; the message says that the function is partial.
 3. Take $\beta$ from your data: $\beta = -(d\rho/dT)/\rho_0$. It sets the driving pressure of natural circulation.
 4. Take $\kappa$ from the velocity of sound of your liquid: $\kappa = \left(1/a^2 + \beta^2 T_0/c_p\right)/\rho_0$. Too small a value makes $c_v$ too small, even negative, and then a volume that is full of liquid and closed gives a wrong pressure rise.
-5. Set `T_default` inside your range. Components start there when you set no start temperature.
+5. Set `T_default` inside your range. It is the default of the start temperature of components.
 6. Compare the properties with your data, as in the example, before you use the liquid in a circuit.
 
-**`TableBased`.** Give `tableDensity`, `tableHeatCapacity`, `tableViscosity` and `tableConductivity` as columns of temperature and value, with `TinK = false` for degrees Celsius. A polynomial of low degree can miss a table that bends, above all that of the viscosity. Compare it with the table.
+**`TableBased`.** Give `tableDensity`, `tableHeatCapacity`, `tableViscosity` and `tableConductivity` as columns of temperature and value. `TinK` is `true` for tables in kelvin and `false` for degrees Celsius. Also give `T_min` and `T_max` in kelvin, the molar mass `MM_const`, and `tableVaporPressure = fill(0.0, 0, 2)` when you have no such table. A polynomial of low degree can miss a table that bends, above all that of the viscosity. Compare it with the table.
+
+**Temperature from enthalpy:** call `T_ph(p=p, h=h)` with the names of the inputs. Their order is not the same in `PartialLinearFluid` and `TableBased`.
 
 **`BaseProperties1Phase` and `BaseProperties2Phase`** have one input, `state`. Set it with a function of the medium, as in the example.
 
@@ -180,6 +195,6 @@ The density is 1158.9 kg/m³, the enthalpy 132.29 kJ/kg and the Prandtl number 4
 
 ## Implementation
 
-- `PartialLinearFluid` prefers pressure and temperature as state variables. A model of a volume needs no iteration to find the temperature.
-- `constantJacobian = true` takes the derivatives of the density and the enthalpy at the reference state. All liquids of the library use `false`.
+- The state of `PartialLinearFluid` is pressure and temperature. A volume that takes them as state variables needs no iteration to find the temperature.
+- `constantJacobian = true` takes the derivatives of the density, and the temperature in $c_v$, at the reference state. All liquids of the library use `false`.
 - `TableBased` fits its polynomials once and not during the run.
