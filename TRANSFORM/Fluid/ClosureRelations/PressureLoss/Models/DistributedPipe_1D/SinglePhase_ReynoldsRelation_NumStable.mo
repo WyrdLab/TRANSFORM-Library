@@ -134,24 +134,40 @@ equation
       end for;
     end if;
   elseif continuousFlowReversal then
-    // simple regularization
+    // simple regularization: the static head changes with the flow direction within m_flow_small. Where the lighter fluid is below,
+    // the pressure drop would then fall across zero flow and have several flows, so these segments take the functions with static head.
     if from_dp then
-      // and not dp_is_zero then
-      m_flows =homotopy(actual=
-        TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_MFLOW(
-        IN_con,
-        IN_var,
-        dps_fg - {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM},
-        dp_small/(nFM)), simplified=m_flow_nominal/max(abs(dp_nominal), dp_small)*(dps_fg - g_n*
-        dheights*d_nominal));
+      for i in 1:nFM loop
+        m_flows[i] = homotopy(actual=if noEvent(dheights[i]*(ds_b[i] - ds_a[i]) > 0) then
+          TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_MFLOW_staticHead(
+          IN_con[i],
+          IN_var[i],
+          dps_fg[i],
+          dp_small/(nFM),
+          g_n*dheights[i]) else
+          TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_MFLOW(
+          IN_con[i],
+          IN_var[i],
+          dps_fg[i] - g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]),
+          dp_small/(nFM)), simplified=m_flow_nominal/max(abs(dp_nominal), dp_small)*(dps_fg[i] - g_n*
+          dheights[i]*d_nominal));
+      end for;
     else
-      dps_fg =homotopy(actual=
-        TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_DP(
-        IN_con,
-        IN_var,
-        m_flows,
-        m_flow_small) + {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM}, simplified=
-        max(abs(dp_nominal), dp_small)/m_flow_nominal*m_flows + g_n*dheights*d_nominal);
+      for i in 1:nFM loop
+        dps_fg[i] = homotopy(actual=if noEvent(dheights[i]*(ds_b[i] - ds_a[i]) > 0) then
+          TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_DP_staticHead(
+          IN_con[i],
+          IN_var[i],
+          m_flows[i],
+          m_flow_small,
+          g_n*dheights[i]) else
+          TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_DP(
+          IN_con[i],
+          IN_var[i],
+          m_flows[i],
+          m_flow_small) + g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]), simplified=
+          max(abs(dp_nominal), dp_small)/m_flow_nominal*m_flows[i] + g_n*dheights[i]*d_nominal);
+      end for;
     end if;
   else
     // regularization for discontinuous flow reversal and static head
