@@ -40,6 +40,9 @@ annotation (Dialog(tab="Internal Interface", group="Inputs"));
     "Far-field decay power in each volume";
 
 equation
+  assert(noEvent(abs(sum(SF_Q_fission) - 1) < 1e-3),
+    "The shares in SF_Q_fission add up to " + String(sum(SF_Q_fission)) + ", not to 1: the volumes together get another power than Q_fission.",
+    AssertionLevel.warning);
   for i in 1:nV loop
     phis_Q[i] = SF_Q_fission[i]/TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Functions.fissileAmount(sum(data.w_f[k]*data.sigmasF[k]*mCs[i,
       data.actinideIndex[k]] for k in 1:data.nA)+sum(data.w_c[k]*data.sigmasA[k]*mCs[i,k] for k in 1:data.nC));

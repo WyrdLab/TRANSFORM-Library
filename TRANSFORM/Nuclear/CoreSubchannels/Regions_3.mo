@@ -74,10 +74,10 @@ model Regions_3
     annotation (Dialog(tab="Kinetics",group="Neutron Kinetics"));
   parameter Boolean use_history=false "= true to start precursors and decay heat from a power history"
                                                                       annotation (Dialog(tab="Kinetics",group="Decay-Heat"));
-  parameter SI.Power history[:,2]=fill(
+  parameter Real history[:,2]=fill(
       0,
       0,
-      2) "Power history up to the start of the run, rows of {time, power}" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
+      2) "Power history up to the start of the run, rows of {time in s, power in W}" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
   parameter Boolean includeDH=false
     "= true if the power history includes decay heat" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
   parameter SI.Power Q_fission_start=Q_nominal/(1 + sum(kinetics.efs_dh_start))
@@ -163,9 +163,9 @@ model Regions_3
   // Fuel Initialization
   parameter SI.Temperature T_start_1=Material_1.T_default "Fuel temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
-  parameter SI.Temperature T_start_2=Material_1.T_default "Gap temperature"
+  parameter SI.Temperature T_start_2=Material_2.T_default "Gap temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
-  parameter SI.Temperature T_start_3=Material_1.T_default
+  parameter SI.Temperature T_start_3=Material_3.T_default
     "Cladding temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
   parameter SI.Temperature Ts_start_1[geometry.nRs[1],geometry.nV]=fill(
@@ -255,7 +255,7 @@ model Regions_3
   parameter SI.MassFraction X_b_start[Medium.nX]=X_a_start
     "Mass fraction at port b" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Species Mass Fraction"));
-  parameter SI.MassFraction Cs_start[geometry.nV,Medium.nC]=
+  parameter SItf.ExtraProperty Cs_start[geometry.nV,Medium.nC]=
       linspaceRepeat_1D(
       C_a_start,
       C_b_start,
@@ -263,10 +263,10 @@ model Regions_3
       tab="Coolant Initialization",
       group="Start Value: Trace Substances Mass Fraction",
       enable=Medium.nC > 0));
-  parameter SI.MassFraction C_a_start[Medium.nC]=fill(0, Medium.nC)
+  parameter SItf.ExtraProperty C_a_start[Medium.nC]=fill(0, Medium.nC)
     "Mass-specific value at port a" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Trace Substances Mass Fraction"));
-  parameter SI.MassFraction C_b_start[Medium.nC]=C_a_start
+  parameter SItf.ExtraProperty C_b_start[Medium.nC]=C_a_start
     "Mass-specific value at port b" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Trace Substances Mass Fraction"));
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start=linspace(

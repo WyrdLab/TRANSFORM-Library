@@ -73,7 +73,7 @@ NTU = U*surfaceArea/C_min
 <li>If the temperatures do not fit <code>hotStream1</code>, the run stops at the start. The message names <code>hotStream1</code>, unless the relation fails first: then it is about a nonlinear system without a solution or the logarithm of a negative number. Check <code>hotStream1</code> and the given temperatures then.</li>
 <li>If only two temperatures are given and <code>epsilon*(1 + C_min/C_max)</code> is above 1, so that the outlet temperatures cross, both settings have a solution and the run does not stop. An example is <code>Option1</code> with <code>T_2_cold</code> below <code>T_1_hot</code>. The same holds at any effectiveness if both temperatures of one stream are given and none of the other. Check yourself there which stream is the hotter one.</li>
 <li><code>CalcType</code> decides which quantities are given. For another combination, copy <code>Option1</code> or <code>Option2</code> and make each given quantity a parameter.</li>
-<li><code>EffectivenessNTU</code> sets the flow arrangement.</li>
+<li><code>EffectivenessNTU</code> sets the flow arrangement. The default is parallel flow, where the cold stream cannot leave hotter than the hot stream. For such outlet temperatures, as those <code>Option2</code> starts with, choose counter flow (<code>counterflow = true</code>) or cross flow.</li>
 </ul>
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>

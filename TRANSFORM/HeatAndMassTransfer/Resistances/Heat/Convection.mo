@@ -4,7 +4,7 @@ model Convection "Convective heat transfer resistance model"
   input SI.Area surfaceArea "Heat transfer surface area" annotation(Dialog(group="Inputs"));
   input SI.CoefficientOfHeatTransfer alpha "Convection heat transfer coefficient" annotation(Dialog(group="Inputs"));
 equation
-  R = 1/(alpha*max(Modelica.Constants.eps,surfaceArea));
+  R = 1/max(Modelica.Constants.eps, alpha*surfaceArea);
   annotation (defaultComponentName="convection",
   Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={{
               -40,-100},{40,-30}}, fileName=

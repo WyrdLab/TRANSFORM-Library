@@ -5,7 +5,7 @@ function EPRI_flux "EPRI | Critical heat flux | Rod bundles"
   input Real x_th "Local thermodynamic quality";
   input SItf.MassFlux G "Mass flux";
   input Real x_th_in "Thermodynamic quality at inlet";
-  input SI.Pressure P_red "Reduced pressure (i.e., P/P_crit)";
+  input SItf.NonDim P_red "Reduced pressure (i.e., P/P_crit)";
   input SItf.NonDim K_g=1.0 "Grid spacer pressure loss coefficient, 1 for no correction";
   input Boolean cwall=false "= true to use the cold wall correction factor";
   input Boolean nu=false "= true to use the nonuniform heat flux correction factor";
@@ -13,7 +13,7 @@ function EPRI_flux "EPRI | Critical heat flux | Rod bundles"
 protected
   Real P[8]={0.5328,0.1212,1.6151,1.4066,-0.3040,0.4843,-0.3285,-2.0749} "EPRI Regressed Constants";
   // Convert from SI to English Units
-  Real G_en=abs(G)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
+  Real G_en=max(abs(G), 1)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
   // EPRI Defined Variables, for heat flux in MBtu/(ft^2.hr): 1 W/m^2 = 3.169983306e-7 MBtu/(ft^2.hr)
   Real A=P[1]*P_red^(P[2])*G_en^(P[5] + P[7]*P_red);
   Real C=P[3]*P_red^(P[4])*G_en^(P[6] + P[8]*P_red);
@@ -38,6 +38,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The local quality must not be below the inlet quality; below it, the correlation can give negative or very large values.</li>
+<li>The direction of the flow does not matter. Below 1 kg/(m2.s) the result stays constant.</li>
 <li>Flow and quality are those of one subchannel of the bundle. The correlation was made for these ranges [Cheng2003, p. 26-27]:</li>
 </ul>
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">

@@ -24,7 +24,7 @@ model GenericDistributed_HX
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.StraightPipeHX
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.GenericHX
     "Shape and dimensions" annotation (choicesAllMatching=true);
-  Geometry geometry "Shape and dimensions"
+  Geometry geometry(counterCurrent=counterCurrent) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-98,82},{-82,98}})));
   replaceable package Medium_shell =
       Modelica.Media.Interfaces.PartialMedium
@@ -353,6 +353,7 @@ model GenericDistributed_HX
     energyDynamics=energyDynamics[1],
     massDynamics=massDynamics[1],
     traceDynamics=traceDynamics[1],
+    allowFlowReversal=allowFlowReversal_shell,
     exposeState_a=exposeState_a_shell,
     exposeState_b=exposeState_b_shell,
     momentumDynamics=momentumDynamics[1],
@@ -408,6 +409,7 @@ model GenericDistributed_HX
     energyDynamics=energyDynamics[2],
     massDynamics=massDynamics[2],
     traceDynamics=traceDynamics[2],
+    allowFlowReversal=allowFlowReversal_tube,
     exposeState_a=exposeState_a_tube,
     exposeState_b=exposeState_b_tube,
     momentumDynamics=momentumDynamics[2],
@@ -445,7 +447,8 @@ model GenericDistributed_HX
   TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_2D tubeWall(
     nParallel=tube.nParallel,
     energyDynamics=energyDynamics[3],
-    adiabaticDims=adiabaticDims,
+    // One node along the tube has no conduction to turn off, and the shut form needs a temperature at both ends
+    adiabaticDims={adiabaticDims[1],adiabaticDims[2] and geometry.nV > 1},
     redeclare package Material = Material_tubeWall,
     T_a1_start=sum(Ts_wall_start_tubeSide)/size(Ts_wall_start_tubeSide, 1),
     T_b1_start=sum(Ts_wall_start_shellSide)/size(Ts_wall_start_shellSide, 1),
@@ -454,10 +457,12 @@ model GenericDistributed_HX
     T_b2_start=(Ts_wall_start_tubeSide[end] + (if counterCurrent then
         Ts_wall_start_shellSide[1] else Ts_wall_start_shellSide[end]))/2,
     Ts_start=Ts_wall_start,
-    exposeState_a1=if tube.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_b1=if shell.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_a2=exposeState_a_tube,
-    exposeState_b2=exposeState_b_tube,
+    // With one radial node and no ideal side, neither face can hold the state: it is in the middle of the wall
+    exposeState_a1=tube.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or shell.heatTransfer.flagIdeal == 1),
+    exposeState_b1=shell.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or tube.heatTransfer.flagIdeal == 1),
+    // Without conduction along the tube, only an end that holds the state of its volume has a temperature
+    exposeState_a2=exposeState_a_tube or adiabaticDims[2] and geometry.nV > 1,
+    exposeState_b2=exposeState_b_tube or adiabaticDims[2] and geometry.nV > 1,
     redeclare model Geometry =
         TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_2D_r_z (
         r_inner=geometry.r_inner_wall,

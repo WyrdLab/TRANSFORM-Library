@@ -42,7 +42,7 @@ package AlloyN "AlloyN: Material properties for Alloy-N (R)"
 <li>Above 800 &deg;C both curves rise steeply and are extrapolated. The alloy melts from 1300 to 1400 &deg;C, below <code>T_max</code>.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 </ul>
-<p><a href=\"modelica://TRANSFORM.Media.Solids.Hastelloy_N_Haynes\">Hastelloy_N_Haynes</a> is the same alloy with a constant heat capacity.</p>
+<p><a href=\"modelica://TRANSFORM.Media.Solids.Hastelloy_N_Haynes\">Hastelloy_N_Haynes</a> is the same alloy with the heat capacity of the supplier, which has a step near 570 &deg;C.</p>
 <h4>References</h4>
 <p>[Haynes] Haynes International. <i>HASTELLOY N alloy</i>. Brochure H-2052.</p>
 <p>[GeorgiaTech] Georgia Institute of Technology. <i>Thermophysical Properties Database of Gen3 CSP Materials: Hastelloy N</i>.</p>

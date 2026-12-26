@@ -45,7 +45,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Quadratic head curve through the shut-off head and the nominal point, signed in flow and speed. Use it when the pump may stop: at zero speed it is a flow resistance in either direction, while with <code>PerformanceCurve</code> a stopped pump has no resistance.</p>
+<p>Quadratic head curve through the shut-off head and the nominal point, signed in flow and speed. At zero speed it is a flow resistance in either direction. It needs only the shut-off head, not the points of a curve.</p>
 <h4>Equations</h4>
 <pre>head = head_shutoff*r_N*|r_N|*r_D^2 - k_res*V_flow*|V_flow|/r_D^(2*n_D - 2)</pre>
 <p>Here <code>r_N = N/N_nominal</code>, <code>r_D = diameter/diameter_nominal</code>, and <code>n_D</code> is 3 for a similar pump and 1 for a trimmed impeller.</p>

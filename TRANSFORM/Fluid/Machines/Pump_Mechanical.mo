@@ -22,9 +22,8 @@ equation
 
   // Mechanical shaft power
   W = Q_mech;
-  // Q_mech = omega*tau in normal running; below omega_small the torque falls to 0 with the speed, as in
-  // Pump_wShaft
-  tau = noEvent(if abs(omega) > omega_small then Q_mech/omega else Q_mech*omega/omega_small^2);
+  // Q_mech = omega*tau; below omega_small the torque falls to 0 with the speed, as in Pump_wShaft
+  tau = noEvent(if abs(omega) > omega_small then Q_mech/omega else W_curve*omega/omega_small^2);
 
   // Mechanical boundary conditions
   tau = shaft.tau;

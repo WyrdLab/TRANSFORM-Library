@@ -24,7 +24,7 @@ algorithm
 
   result := j;
 
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (Documentation(info="<html>
 <p>Position of a value in a list that increases: the number of elements of <code>v</code> that are not larger than <code>e</code>. The value then lies between the elements <code>result</code> and <code>result + 1</code>, or is equal to the element <code>result</code>.</p>
 <p>For <code>v = {1,3,7,9,11}</code>:</p>
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">

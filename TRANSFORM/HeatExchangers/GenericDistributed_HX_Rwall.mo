@@ -24,7 +24,7 @@ model GenericDistributed_HX_Rwall
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.StraightPipeHX
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.GenericHX
     "Shape and dimensions" annotation (choicesAllMatching=true);
-  Geometry geometry "Shape and dimensions"
+  Geometry geometry(counterCurrent=counterCurrent) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-98,82},{-82,98}})));
   replaceable package Medium_shell =
       Modelica.Media.Interfaces.PartialMedium
@@ -353,6 +353,7 @@ model GenericDistributed_HX_Rwall
     energyDynamics=energyDynamics[1],
     massDynamics=massDynamics[1],
     traceDynamics=traceDynamics[1],
+    allowFlowReversal=allowFlowReversal_shell,
     exposeState_a=exposeState_a_shell,
     exposeState_b=exposeState_b_shell,
     momentumDynamics=momentumDynamics[1],
@@ -408,6 +409,7 @@ model GenericDistributed_HX_Rwall
     energyDynamics=energyDynamics[2],
     massDynamics=massDynamics[2],
     traceDynamics=traceDynamics[2],
+    allowFlowReversal=allowFlowReversal_tube,
     exposeState_a=exposeState_a_tube,
     exposeState_b=exposeState_b_tube,
     momentumDynamics=momentumDynamics[2],

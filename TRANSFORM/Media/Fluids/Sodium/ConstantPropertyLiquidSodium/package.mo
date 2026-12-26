@@ -11,10 +11,11 @@ Properties have been calculated based on a weighted average basis between T_min 
     each iupacName="sodium",
     each molarMass=0.02298976928);
 
+  // The density is constant, so cv = cp: with another cv_const the internal energy, cv_const*(T - T0), does not match the enthalpy
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidSodium",
     cp_const=1251,
-    cv_const=1076,
+    cv_const=cp_const,
     d_const=863,
     eta_const=2.9957e-4,
     lambda_const=71.016,

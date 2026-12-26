@@ -17,7 +17,7 @@ Properties have been calculated based on a weighted average basis between T_min 
     extends Modelica.Media.Interfaces.PartialSimpleMedium(
       mediumName="SimpleLiquidLithium",
       cp_const=4207,
-      cv_const=4207,
+      cv_const=cp_const,
       d_const=467.356,
       eta_const=3.879e-4,
       lambda_const=55.885,

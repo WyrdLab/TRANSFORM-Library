@@ -35,7 +35,7 @@ algorithm
   end if;
   t_lim := max(min(t, 1), 0);
   y := (1 - t_lim)*pos + t_lim*neg;
-  annotation (smoothOrder=4, Documentation(info="<html>
+  annotation (smoothOrder=1, Documentation(info="<html>
 <p>Smooth change from <code>neg</code> to <code>pos</code> while <code>x</code> goes from <code>-deltax/2</code> to <code>deltax/2</code>. Outside, the result is <code>neg</code> or <code>pos</code>. Both may depend on <code>x</code>, so two laws can be joined.</p>
 <h4>Equations</h4>
 <p>The slope of the change follows <code>cos(pi*x/deltax)^n</code>:</p>
@@ -44,7 +44,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li><code>n</code> is 1, 2, 3 or 4. Another value stops the run.</li>
-<li>The first <code>n</code> derivatives are continuous. The function lets a tool differentiate it four times, whatever <code>n</code>: do not use a derivative above the <code>n</code>-th.</li>
+<li>The first <code>n</code> derivatives are continuous. The function declares one, which holds for every <code>n</code>.</li>
 <li><code>deltax</code> is the whole width of the step and must be greater than zero.</li>
 </ul>
 </html>"));

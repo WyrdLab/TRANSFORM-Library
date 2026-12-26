@@ -54,7 +54,7 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Temperature at the outer face of the wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Temperature at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Temperature at the port_b end of the wall"
@@ -159,7 +159,8 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
     exposeState_a2=exposeState_a,
     exposeState_b2=exposeState_b,
     exposeState_a1=if pipe.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_b1=not idealContact) "Inner wall"                       annotation (
+    // With one radial node the state is at one face only: that of the pipe, unless its heat transfer is ideal
+    exposeState_b1=not idealContact and (geometry.nR > 1 or pipe.heatTransfer.flagIdeal == 1)) "Inner wall"                       annotation (
       Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=90,

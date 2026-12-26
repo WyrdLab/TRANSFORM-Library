@@ -37,15 +37,21 @@ protected
       Medium.density(Medium.setState_phX(p_inlet_nominal, Medium.specificEnthalpy_pTX(p_inlet_nominal,
       T_nominal, X_start), X_start)) else Medium.density_phX(
       p_inlet_nominal, h_a_start, X_start) "Inlet density at T_nominal, or at h_a_start";
+  // 0 where it is not below 1, so that the message below comes and not a division by zero
+  final parameter Real p_ratio_nominal=if p_outlet_nominal < p_inlet_nominal then p_outlet_nominal/
+      p_inlet_nominal else 0 "Nominal outlet to inlet pressure ratio";
 initial equation
-  if use_NominalInlet then
+  assert(p_outlet_nominal < p_inlet_nominal or not (use_Stodola and use_NominalInlet),
+    "The nominal outlet pressure p_outlet_nominal = " + String(p_outlet_nominal) + " Pa must be below the nominal inlet "
+      + "pressure p_inlet_nominal = " + String(p_inlet_nominal) + " Pa. By default they are the start pressures "
+      + "p_b_start and p_a_start: set p_b_start, or p_outlet_nominal.");
+  if use_NominalInlet and use_Stodola then
     if use_T_nominal then
-      Kt = m_flow_nominal/(partialArc_nominal*sqrt(p_inlet_nominal*d_inlet_T_nominal)*Modelica.Fluid.Utilities.regRoot(1 - (
-        p_outlet_nominal/p_inlet_nominal)^2));
+      Kt = m_flow_nominal/(partialArc_nominal*sqrt(p_inlet_nominal*d_inlet_T_nominal)*Modelica.Fluid.Utilities.regRoot(1 -
+        p_ratio_nominal^2));
     else
       Kt = m_flow_nominal/(partialArc_nominal*sqrt(p_inlet_nominal*d_nominal)*
-        Modelica.Fluid.Utilities.regRoot(1 - (p_outlet_nominal/p_inlet_nominal)
-        ^2));
+        Modelica.Fluid.Utilities.regRoot(1 - p_ratio_nominal^2));
     end if;
   else
     Kt = Kt_constant;
@@ -72,6 +78,8 @@ equation
 <ul>
 <li><code>Kt</code> is sized with the inlet density at <code>T_a_start</code>, or with <code>use_T_start = false</code> at <code>h_a_start</code>. For another nominal point set <code>T_nominal</code>, or <code>d_nominal</code> with <code>use_T_nominal = false</code>. A <code>T_nominal</code> on the liquid side makes <code>Kt</code>, and so the flow, far too small. With <code>use_T_start = false</code>, a <code>T_nominal</code> within 0.05 K of the temperature at <code>h_a_start</code> counts as that point, and <code>h_a_start</code> sets the density.</li>
 <li><code>m_flow_nominal</code> is the flow at the nominal pressures and the admission <code>partialArc_nominal</code>.</li>
+<li>The nominal pressures are the start pressures by default, so set <code>p_b_start</code> below <code>p_a_start</code>.</li>
+<li>For a start from rest set <code>omega_small</code> (Advanced tab) to the rated speed: the torque then falls in a straight line from twice the rated torque at rest, as in an ideal impulse stage. The default only keeps the torque finite, and it is then very large near rest.</li>
 </ul>
 <h4>References</h4>
 <p>[Cooke1985] Cooke, D. H. <i>On Prediction of Off-Design Multistage Turbine Pressures by Stodola's Ellipse</i>. Journal of Engineering for Gas Turbines and Power, 107(3), 596-606, 1985. doi:10.1115/1.3239778</p>

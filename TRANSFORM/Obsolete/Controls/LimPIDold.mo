@@ -70,6 +70,7 @@ block LimPIDold
   Modelica.Blocks.Math.Gain P(k=1) "Proportional part"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
   Modelica.Blocks.Continuous.Integrator I(
+    y(start=xi_start),
     k=unitTime/Ti,
     y_start=xi_start,
     initType=if initType == InitPID.SteadyState then Init.SteadyState else
