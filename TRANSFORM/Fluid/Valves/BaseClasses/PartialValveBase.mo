@@ -28,8 +28,9 @@ model PartialValveBase "Flow coefficient parameters of a valve, for control func
     constrainedby Modelica.Fluid.Valves.BaseClasses.ValveCharacteristics.baseFun
     "Inherent flow characteristic"
     annotation(choicesAllMatching=true);
-    constant Real Kv2Av = sqrt(998.56)/3600/sqrt(1e5) "Conversion factor";
-    constant Real Cv2Av = sqrt(998.56)*3.7854/1000/60/sqrt(1e5/14.5037) "Conversion factor";
+    // The factors of PartialValve and of Modelica.Fluid, so that an opening found here fits the valve
+    constant Real Kv2Av = 27.7e-6 "Conversion factor";
+    constant Real Cv2Av = 24.0e-6 "Conversion factor";
 protected
     parameter SI.Area Av_internal(fixed=false,start=0)
     "Av (metric) flow coefficient";
@@ -37,11 +38,9 @@ initial equation
   if  CvData == CvTypes.Av then
     Av_internal = Av;
   elseif CvData == CvTypes.Kv then
-    Av_internal = Kv2Av*Kv
-      "Conversion includes s/h & sqrt(water density * bar/Pa)";
+    Av_internal = Kv2Av*Kv;
   elseif CvData == CvTypes.Cv then
-    Av_internal = Cv2Av*Cv
-      "Conversion w. gal/m3/min & sqrt(psi/Pa)";
+    Av_internal = Cv2Av*Cv;
   elseif CvData == CvTypes.OpPoint then
     Av_internal = m_flow_nom/sqrt(d_nom*dp_nom);
   end if;
@@ -55,6 +54,7 @@ initial equation
 Av_internal = Kv2Av*Kv
 Av_internal = Cv2Av*Cv
 Av_internal = m_flow_nom/sqrt(d_nom*dp_nom)</pre>
+<p>with <code>Kv2Av = 27.7e-6</code> and <code>Cv2Av = 24.0e-6</code>, as in the valves.</p>
 <h4>Use</h4>
 <ul>
 <li>Set the value that belongs to <code>CvData</code>. The defaults of <code>Av</code>, <code>Kv</code>, <code>Cv</code> and <code>m_flow_nom</code> are 0, a valve that passes nothing.</li>
