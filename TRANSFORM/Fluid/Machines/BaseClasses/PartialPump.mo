@@ -59,7 +59,7 @@ partial model PartialPump "Base model for centrifugal pumps"
   SI.Power W_total=nParallel*W
     "Shaft power of all nParallel pumps";
   SI.Power W_ideal "Hydraulic power of one pump";
-  SI.Efficiency eta "Efficiency";
+  SItf.NonDim eta "Efficiency, negative where hydraulic and shaft power differ in sign";
   parameter SI.MassFlowRate m_flow_small(min=0)=0.01*m_flow_nominal
     "Without storage (V = 0) the balances are regularized where |m_flow| is below this value"
     annotation (Dialog(tab="Advanced"));
