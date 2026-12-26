@@ -93,8 +93,8 @@ $Re$ and $Pr$ are the Reynolds and Prandtl numbers, $\mu$ is the viscosity and $
 
 ## Example
 
-Water at 300 K in a tube with a wall at 400 K, and hydrogen at 300 K in a tube with a wall at 900 K. Each is calculated without and with the correction for the wall.
+Water at 300 K in a tube with a wall at 400 K, and helium at 300 K in a tube with a wall at 900 K. Each is calculated without and with the correction for the wall.
 
 {{code nusselt-turbulent.mo}}
 
-For the water, at a Reynolds number of 37 287, the Nusselt number is 211.6 without and 227.6 with the correction. For the hydrogen, at 156 735, it is 291.3 without and 173.1 with the correction.
+For the water, at a Reynolds number of 37 287, Dittus-Boelter gives a Nusselt number of 211.6. Sieder-Tate gives 188.1 without and 227.6 with the correction. For the helium, at 159 155, McCarthy-Wolf gives 307.1 without and 167.8 with the correction.

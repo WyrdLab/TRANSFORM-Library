@@ -1,6 +1,6 @@
 <div class="seg" role="group" aria-label="Fluid"><button type="button" id="cuN" aria-pressed="true">Sodium</button><button type="button" id="cuW" aria-pressed="false">Water</button></div>
 <svg id="cuv" viewBox="0 0 760 330" role="img" aria-label="Temperature along a pipe whose last volume is held hot while cold fluid flows toward it: model and exact solution"></svg>
-<div class="ctl"><label for="cus">Velocity of the fluid: <b id="cusO"></b><input id="cus" type="range" min="-2" max="1" step="0.05" value="-0.5"></label><label for="cun">Volumes <code>nV</code>: <b id="cunO"></b><input id="cun" type="range" min="2" max="40" value="10"></label></div>
+<div class="ctl"><label for="cus">Velocity of the fluid: <b id="cusO"></b><input id="cus" type="range" min="-1" max="1" step="0.05" value="-0.5"></label><label for="cun">Volumes <code>nV</code>: <b id="cunO"></b><input id="cun" type="range" min="2" max="40" value="10"></label></div>
 <p class="read" id="cuR" aria-live="polite"></p>
 <script>
 {
@@ -10,9 +10,9 @@ const AL={N:71.016/(863*1251),W:.598/(995.586*4184)},prof=(f,v,n)=>{const P=v*(1
 const fm=x=>x>=.1?x.toFixed(2)+' m':x>=1e-3?(x*1e3).toFixed(x<.01?1:0)+' mm':(x*1e3).toPrecision(2)+' mm';
 function draw(){const v=Number((10**+$('cus').value).toPrecision(2))/1e3,n=+$('cun').value,s=box('cuv',320,330),x0=s?52:60,x1=s?345:740,yb=258,yt=78,w=x1-x0,X=x=>x0+x*w,Y=t=>yb-t*(yb-yt),p=prof(F,v,n);
  const mix=f=>{const c=[[37,99,235],[214,211,209],[220,38,38]],a=f<.5?0:1,g=(f-a*.5)*2;return'rgb('+c[a].map((q,i)=>Math.round(q+(c[a+1][i]-q)*g)).join()+')'};
- let o=p.map((t,i)=>`<rect x="${X(i/n)}" y="20" width="${w/n+.4}" height="32" fill="${mix(t)}"/>`).join('');for(let i=0;i<=n;i++)o+=`<line x1="${X(i/n)}" x2="${X(i/n)}" y1="20" y2="52" stroke="var(--bg)" stroke-width="${n>25?1:2}"/>`;
- o+=`<path d="M${s?12:16} 36h28m-8-6l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="2"/>`+T(X(1),14,'held hot','end','m')+T(x0,14,'cold fluid','start','m');
- for(const t of[0,.5,1])o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/>`+T(x0-8,Y(t)+5,t*100+' %','end','m');for(const z of[0,.5,1])o+=T(X(z),yb+22,z+' m',z===1?'end':'middle','m');
+ let o=p.map((t,i)=>`<rect x="${X(i/n)}" y="22" width="${w/n+.4}" height="32" fill="${mix(t)}"/>`).join('');for(let i=0;i<=n;i++)o+=`<line x1="${X(i/n)}" x2="${X(i/n)}" y1="22" y2="54" stroke="var(--bg)" stroke-width="${n>25?1:2}"/>`;
+ o+=`<path d="M${s?12:16} 38h28m-8-6l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="2"/>`+T(X(1),16,'held hot','end','m')+T(x0,16,'cold fluid','start','m');
+ for(const t of[0,.5,1])o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/>`+T(x0-8,Y(t)+5,t*100+' %','end','m');for(const z of[0,.5,1])o+=T(X(z),yb+22,z+' m',z===1?'end':z===0?'start':'middle','m');
  const c=1-.5/n;let d='';for(let i=0;i<=150;i++){const z=c*(1-(1-i/150)**3);d+=(i?'L':'M')+X(z).toFixed(1)+' '+Y(Math.exp(-v*(c-z)/AL[F])).toFixed(1)}
  o+=`<path d="${p.map((t,i)=>(i?'L':'M')+X(i/n).toFixed(1)+' '+Y(t).toFixed(1)+'L'+X((i+1)/n).toFixed(1)+' '+Y(t).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
  const q=s?[60,180]:[260,400];o+=`<line x1="${q[0]}" x2="${q[0]+24}" y1="305" y2="305" stroke="var(--model)" stroke-width="3"/>`+T(q[0]+30,310,'model','start')+`<line x1="${q[1]}" x2="${q[1]+24}" y1="305" y2="305" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`+T(q[1]+30,310,'exact','start');

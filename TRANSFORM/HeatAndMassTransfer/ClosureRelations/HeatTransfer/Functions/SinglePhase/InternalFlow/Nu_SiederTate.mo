@@ -19,6 +19,7 @@ Nu = A*Re^alpha*Pr^beta*R_mu^delta
 </pre>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>For Reynolds numbers above about 10000. There is no message below.</li>
 <li><code>Re</code> and <code>Pr</code> are taken at the bulk temperature. Only the wall viscosity in <code>R_mu</code> is at the wall temperature.</li>
 <li>The default factor <code>A</code> of 0.027 is that of [Rohsenow1998]. Other books give 0.023 [Lienhard2024, Eq. 7.40]. The equation is named after Sieder and Tate; the documentation of <code>ht</code> reports that it is not in their paper of 1936.</li>
 </ul>

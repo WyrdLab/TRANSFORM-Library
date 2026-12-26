@@ -25,6 +25,7 @@ Sh = alphaM*dimension/D_ab
 </pre>
 <h4>Use</h4>
 <ul>
+<li>Set <code>alphaM0</code> or <code>alphasM0</code>: the default 0 lets nothing pass.</li>
 <li>Set the diffusion coefficients of the substances in the fluid, <code>Ds_ab</code> [m2/s], in the redeclaration: the medium does not provide them. Here they only affect the reported Sherwood and Schmidt numbers.</li>
 </ul>
 </html>"));

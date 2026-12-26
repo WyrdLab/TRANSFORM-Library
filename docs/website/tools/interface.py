@@ -36,6 +36,7 @@ def walk(d,out):
         if e['$kind']=='extends':
             for k,v in (e.get('modifiers') or {}).items() if isinstance(e.get('modifiers'),dict) else []:
                 fin=isinstance(v,dict) and v.get('final'); v=v.get('$value') if isinstance(v,dict) else v
+                if isinstance(v,dict) and isinstance(v.get('$value'),dict): v=v['$value']
                 if isinstance(v,str): MOD.setdefault(k,(re.sub(r'^\s*(redeclare|replaceable|each|final)\s+','',v),fin))
                 elif isinstance(v,dict) and v.get('$kind')=='class': MOD.setdefault(k,(str(v.get('baseClass')),fin))
             if isinstance(e['baseClass'],dict): walk(e['baseClass'],out)
@@ -60,7 +61,7 @@ def one(d):
         elif d['restriction']=='function' and p.get('direction')=='input': ins.append(r)
         elif d['restriction']=='function' and p.get('direction')=='output': outs.append(r)
         elif p.get('variability')=='parameter' or p.get('direction')=='input' or (p.get('replaceable') and e['$kind']=='class'):
-            if e['$kind']=='class': r['default']=(t.get('name') if isinstance(t,dict) else '') or str((e.get('baseClass') or ''))
+            if e['$kind']=='class': r['default']=re.sub(r'^SItf\.','TRANSFORM.Units.',MOD[n][0]) if n in MOD else (t.get('name') if isinstance(t,dict) else '') or str((e.get('baseClass') or ''))
             tab=dl.get('tab') or 'General'; g=dl.get('group') or 'Parameters'; G.setdefault((tab,g),[]).append(r)
         elif 'record' in str(d['restriction']) and e['$kind']=='component': fields.append(r)
     o=dict(ports=[],groups=[dict(title=(g if t=='General' else f'{t}: {g}' if g!='Parameters' else t),rows=x) for (t,g),x in G.items()])

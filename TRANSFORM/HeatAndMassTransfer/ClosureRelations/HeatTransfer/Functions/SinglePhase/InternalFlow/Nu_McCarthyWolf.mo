@@ -16,7 +16,8 @@ algorithm
 <p>Nusselt number of turbulent gas flow in a tube whose wall is much hotter than the gas [McCarthy1960]. The form is equation 12 of the report WANL-TME-2697.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The effect of the inlet is the constant factor <code>B</code>. The default 1.06 is its value 10 diameters from the inlet and is used at every distance.</li>
+<li>For hydrogen and helium at Reynolds numbers of 4000 to 1500000, with a wall at 1.6 to 11.1 times the temperature of the gas [McCarthy1960]. For a wall colder than the gas, set <code>TemperatureRatio = 1</code>.</li>
+<li>The effect of the inlet is the constant factor <code>B</code>. The default 1.06 is its value 10 diameters from the inlet and is used at every distance. For developed flow set <code>B = 1</code>.</li>
 </ul>
 <h4>References</h4>
 <p>[McCarthy1960] McCarthy, J. R. and Wolf, H. <i>The Heat Transfer Characteristics of Gaseous Hydrogen and Helium</i>. Report RR-60-12, 1960. https://www.osti.gov/biblio/4842792</p>

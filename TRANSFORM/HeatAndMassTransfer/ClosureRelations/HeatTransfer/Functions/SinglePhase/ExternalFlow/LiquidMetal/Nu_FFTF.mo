@@ -19,6 +19,7 @@ Nu = 4 + 0.16*PDratio^5 + 0.33*PDratio^3.8*(Pe/100)^0.86
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For Peclet numbers of 10 to 5000 and pitch-to-diameter ratios of 1.1 to 1.4 [Pfrang2007, p. 5].</li>
+<li>The length in <code>Re</code> and <code>Nu</code> is the hydraulic diameter of the channel between the rods.</li>
 </ul>
 <h4>References</h4>
 <p>[Waltar2012] Waltar, A. E., Todd, D. R. and Tsvetkov, P. V. <i>Fast Spectrum Reactors</i>. Springer, 2012.</p>

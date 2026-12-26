@@ -14,6 +14,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For Peclet numbers of 150 to 4000 and pitch-to-diameter ratios of 1.2 to 2.0 [Pfrang2007, p. 4].</li>
+<li>The length in <code>Re</code> and <code>Nu</code> is the hydraulic diameter of the channel between the rods.</li>
 </ul>
 <h4>References</h4>
 <p>[Waltar2012] Waltar, A. E., Todd, D. R. and Tsvetkov, P. V. <i>Fast Spectrum Reactors</i>. Springer, 2012.</p>

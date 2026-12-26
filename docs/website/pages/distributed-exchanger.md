@@ -1,0 +1,175 @@
+---
+title: Heat exchanger divided along its length
+class: TRANSFORM.HeatExchangers.GenericDistributed_HX
+kind: component
+summary: This model calculates pressure, flow and temperature of two fluids on both sides of a wall, and the temperature of the wall, in volumes along the flow. The two fluids flow in the same or in opposite directions. It is made for a known geometry, in steady state and in transients.
+limit: Choose a heat transfer model for both sides. By default each side of the wall is as hot as the fluid, and the heat flow is then too high without a message.
+scope:
+  code: Heat flow, heat stored in the wall, plates and round tubes
+  calculation: No refinement of the volumes recorded
+  validation: No measurement of a heat exchanger compared yet
+none:
+  calculation: No refinement of the volumes has been recorded as a test. The first figure shows the error for constant coefficients. For your own case, run it with `nV` and `2*nV` and compare the heat flow.
+  validation: "No measurement of a heat exchanger has been compared yet. The model is part of a [circuit of two oil loops](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/coupled-loops/README.md) that was compared with measured flows; these do not confirm its heat transfer."
+checks:
+- kind: code
+  what: "Heat flow between plate channels, 3 volumes in counter flow, two exchangers in parallel: `GenericDistributed_HX` and `GenericDistributed_HX_withMass`"
+  reference: Heat balance of the same volumes, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Exchangers
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "The same: `GenericDistributed_HX_Rwall`"
+  reference: Heat balance of the same volumes, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Exchangers
+  vars: ["unitTests.x[3]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "The same: heat that the wall has taken up since the start, `GenericDistributed_HX` and `GenericDistributed_HX_withMass`"
+  reference: Mass, heat capacity and steady temperatures of the wall, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Exchangers
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Heat flow of `GenericDistributed_HX` with four round tubes and volumes of different length"
+  reference: Heat balance of the same volumes, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Layouts
+  vars: ["unitTests.x[3]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "The same: heat that the tubes have taken up since the start"
+  reference: Mass, heat capacity and steady temperatures of the tubes, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Layouts
+  vars: ["unitTests.x[6]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Heat flow of `GenericDistributed_HX_Rwall` in parallel flow, plates"
+  reference: Heat balance of the same volumes, by hand
+  test: TRANSFORMTest.HeatExchangers.PlateWall_Layouts
+  vars: ["unitTests.x[1]"]
+  page: plate-heat-exchanger-channels
+not_covered: |
+  - Measurements of a heat exchanger, steady or in a transient.
+  - The course of a transient. The tests compare steady states, and the heat stored on the way to them.
+  - Trace substances that pass through the wall of `GenericDistributed_HX_withMass`.
+  - Boiling or condensing on either side.
+references:
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
+---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| The wall stores heat, or its temperature matters | `GenericDistributed_HX` |
+| The wall is thin, or fouling and layers are given as a thermal resistance | `GenericDistributed_HX_Rwall` |
+| Trace substances also pass through the wall | `GenericDistributed_HX_withMass` |
+
+If the geometry is not known, take a [heat exchanger with a given conductance](Simple_HX.html), or a steady one with [effectiveness](EffectivenessNTU_HX.html) or [log mean temperature difference](LMTD_HX_UA.html).
+
+## Equations
+
+"Tube" and "shell" are the names of the two sides. Either one may be the hot side. Each side is a [pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html) with the same number of volumes, `nV`. Its page has the equations for mass, energy and pressure.
+
+Volume $i$ of the tube side faces volume $j$ of the shell side:
+
+$$j = n_V + 1 - i \quad \text{(counter flow)}, \qquad j = i \quad \text{(parallel flow)}$$
+
+All $N$ tubes are alike. In a steady state, the heat flow from tube volume $i$ to shell volume $j$ passes three resistances:
+
+$$Q_i = \frac{T_{tube,i} - T_{shell,j}}{R_{tube} + R_{wall} + R_{shell}}$$
+
+$$R_{tube} = \frac{1}{N\, \alpha_{tube}\, A_{tube}}, \qquad R_{wall} = \frac{\ln(r_o/r_i)}{2 \pi \lambda L N}, \qquad R_{shell} = \frac{1}{\alpha_{shell}\, A_{shell}}$$
+
+The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed temperature of a volume and $L$ the length of the tube in it. $\alpha$ is the heat transfer coefficient of the chosen model, $A_{tube}$ the inner area of one tube in the volume and $A_{shell}$ the outer area of all tubes. $r_i$ and $r_o$ are the radii of the tube and $\lambda$ its thermal conductivity. For plates, $R_{wall}$ is that of a flat wall.
+
+- `GenericDistributed_HX` divides the wall into `nR` nodes across its thickness. Each node stores heat and passes it to its neighbors, also along the tube, as in a [pipe with a wall](../Fluid/Pipes/GenericPipe_withWall.html).
+- `GenericDistributed_HX_Rwall` uses the equation above at all times. $\lambda$ is taken at the mean temperature of the two fluids.
+- `GenericDistributed_HX_withMass` adds diffusion of trace substances through the wall.
+
+## Assumptions and limits
+
+- **Mixed volumes.** A volume gives off heat at the temperature with which the fluid leaves it. The model therefore transfers less heat than the real exchanger; more volumes reduce the difference (see [Number of volumes](#number-of-volumes)).
+- **Counter or parallel flow only.** Baffles and flow across the tubes change the coefficients, not the arrangement. For several shells in series, connect several exchangers.
+- **One shell and equal tubes.** The model has no inlet and outlet chambers and no uneven split of the flow.
+- **No heat loss.** The wall of the shell is not included; [add it](#shell-wall-and-heat-loss) if it matters.
+- **Round wall:** the radii are averages over all volumes. For channels that are not round, set `use_flatWall = true` in the geometry. The [shapes](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html) for plates do this.
+
+## Use
+
+### Choices to make
+
+1. **Geometry:** choose a [shape](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html). Nothing checks that the two sides fit together.
+2. **Heat transfer on both sides:** the default, `Ideal`, has no resistance between fluid and wall. In the example below it gives 2.3 times the heat flow.
+3. **Nodes of the wall:** set `nR` to 2 or more in the geometry. With the default, 1, and coefficients on both sides, the model is not translated; the message speaks of `nVs[1]` of the wall. With 2 nodes the wall conducts 0.4 % too well if it is a quarter of the inner radius thick, and 4 % if it is as thick as the radius. More nodes reduce this.
+
+| Side | Heat transfer | Flow model |
+| --- | --- | --- |
+| Coefficient known | `Alphas` | Default |
+| One phase, flow in or along the tubes | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html) | Default |
+| Shell with baffles | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) | [The same name](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) |
+| Boiling | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) | [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) |
+
+- The turbulent formula of `Nus_SinglePhase_2Region` is for a fluid that is heated. One of the two fluids is cooled: set `Nus_turb` there.
+- Losses at the inlet and outlet of the tubes are 0 by default. Give them as `Ks_ab` in `FlowModel_tube`, one value for each flow segment.
+
+### Number of volumes
+
+{{figure exchanger-volumes | Steady heat exchanger with constant properties and coefficients. The figure solves the balances of the volumes in the browser. Exact: the same exchanger without division.}}
+
+In counter flow with equal $\dot m c_p$ on both sides, the heat flow is too low by:
+
+| Volumes | $UA/(\dot m c_p)$ = 1 | 2 | 5 |
+| --- | --- | --- | --- |
+| 5 | 9 % | 12 % | 14 % |
+| 10 | 5 % | 6 % | 8 % |
+| 20 | 2 % | 3 % | 4 % |
+| 40 | 1 % | 2 % | 2 % |
+
+$UA$ is the conductance of the whole exchanger, the inverse of the sum of the three resistances of all volumes in `summary`. Twice the volumes halve the error.
+
+### Flow direction
+
+- `counterCurrent = true` (default) is counter flow when both sides flow from `port_a` to `port_b`. If one side flows backward, it becomes parallel flow.
+- Values for each volume, such as the lengths in `GenericHX` or `heatPorts_addShell`, count from `port_a` of their own side. In counter flow, list the lengths of the shell in the opposite order of those of the tubes.
+- By default `port_a` gives a pressure and `port_b` a flow, on both sides. The [page of the pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html#connections) says what to connect to them.
+
+### Start
+
+- Set `p_a_start`, `T_a_start` and `m_flow_a_start` of both sides. The start temperature of the wall follows from those of the fluids.
+- By default the start temperatures are only a proposal to the solver. Set `energyDynamics = fill(Dynamics.FixedInitial, 3)` to hold them; the three entries are shell, tube and wall.
+- To begin at steady state, let the model run until the temperatures settle. A start with `SteadyStateInitial` did not converge for the example below in OpenModelica.
+
+### Several exchangers
+
+`nParallel` equal exchangers are calculated as one. The flows at the ports are those of all together, the geometry is that of one, with its `nTubes` tubes.
+
+### Shell wall and heat loss
+
+Set `nSurfaces_shell = 2` and the area of both surfaces in the geometry: that of the tubes and that of the shell. Connect a [wall with insulation](Components/WallAndInsulationHX.html) to `heatPorts_addShell[:,1]`. The heat transfer model of the shell side acts on both surfaces.
+
+### Trace substances
+
+In `GenericDistributed_HX_withMass`, nothing passes to the wall until `use_TraceMassTransfer_shell` and `use_TraceMassTransfer_tube` are true and `nC` is the number of substances. Then set:
+
+- the list `iC` in both transfer models: which substances pass, in the same order on both sides,
+- `MMs` in both transfer models, because the wall counts in moles,
+- the diffusion coefficient `DiffusionCoeff_wall`,
+- `Ka`, `Kb` and `nb` of each side if the concentration jumps at the surface of the wall. By default it does not.
+
+The [models of trace transfer](../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html) explain the choices. The wall parameters are named `Material_wall` and `Ts_start_wall` here, not `Material_tubeWall` and `Ts_wall_start`.
+
+## Example
+
+Cold water flows through 30 tubes, hot water around them in the opposite direction. After 500 s the hot water arrives 20 K hotter.
+
+{{code distributed-exchanger.mo}}
+
+| | Hot water leaves at | Cold water leaves at |
+| --- | --- | --- |
+| Before the step | 318.07 K | 304.46 K |
+| 20 s after it | 320.08 K | 307.73 K |
+| At the end | 330.52 K | 310.12 K |
+
+By hand, the three resistances give $UA$ = 7440 W/K, and the balances of 10 volumes on each side 318.07 K and 304.46 K, and 330.53 K and 310.12 K. Without division the hot water would leave at 317.56 K and 329.76 K. The heat flow of the model is 3 % too low.
+
+With `GenericDistributed_HX_Rwall` the end is the same within 0.01 K, but the change is faster: 20 s after the step the cold water leaves at 308.15 K.
