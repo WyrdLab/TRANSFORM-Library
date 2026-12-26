@@ -3,7 +3,7 @@ title: Pipe entrance and pipe exit
 class: TRANSFORM.Fluid.FittingsAndResistances.Entrance
 kind: component
 summary: These two models calculate the pressure loss where a pipe starts at a large vessel and where it ends in one. You give the loss coefficient and the diameter of the pipe.
-limit: The same coefficient holds for both directions of flow. At reversed flow an entrance becomes an exit, whose loss is about twice as large, unless you make the coefficient depend on the direction.
+limit: The same coefficient holds for both directions of flow. At reversed flow an entrance becomes an exit, which has a larger loss. The models do not change the coefficient by themselves.
 scope:
   code: Loss at 1 kg/s of water in both directions
   validation: No measurement compared yet
@@ -50,8 +50,8 @@ $\Delta p$ is the pressure at `port_a` minus the pressure at `port_b`, $\dot m$ 
 
 ## Assumptions and limits
 
-- **Constant coefficient.** `K` does not change with the Reynolds number. At slow laminar flow the real coefficient differs.
-- **The port pressure is not a gauge pressure.** The models subtract only the loss. The fluid also speeds up at the entrance, which lowers the static pressure in the pipe by about $\rho v^2/2$ more, with the velocity $v$ in the pipe. In the exit this part is lost, so $K = 1$.
+- **Constant coefficient.** `K` does not follow the Reynolds number by itself. At slow laminar flow the real coefficient differs.
+- **The port pressure is not the static pressure.** The models subtract only the loss. The fluid also speeds up at the entrance. For an even velocity $v$ in the pipe this lowers the static pressure there, which a gauge in the wall reads, by another $\rho v^2/2$. In the exit this part is lost, so $K = 1$.
 
 {{figure duct-pressure | Water flows through a short duct of 50 mm between two vessels that differ by 1500 Pa. Friction is left out, and the exit has a coefficient of 1.}}
 
@@ -72,9 +72,9 @@ $\Delta p$ is the pressure at `port_a` minus the pressure at `port_b`, $\dot m$ 
 | Pipe reaches into the vessel | 0.78 to 1.0 |
 
 - **Coefficient of the exit.** The default 1 means that all kinetic energy of an even flow is lost. A turbulent velocity profile makes it slightly larger, and a developed laminar profile makes it 2.
-- **Flow in both directions.** Let the coefficient follow the direction of the flow. For a component with the name `entrance`, write `K = if entrance.m_flow >= 0 then 0.5 else 1.0`.
+- **Flow in both directions.** Let the coefficient follow the direction of the flow. For a component with the name `entrance`, write `K = if entrance.m_flow >= 0 then 0.5 else 1.0`, and for `exit` at the other end `K = if exit.m_flow >= 0 then 1.0 else 0.5`. Put the value for your edge in place of 0.5.
 
-- **Do not count a loss twice.** A pipe model can hold the loss of its ends in its own coefficients (`Ks_ab` and `Ks_ba` of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html)). Use these or the separate models.
+- **Do not count a loss twice.** A pipe model can hold the loss of its ends in its own coefficients (`Ks_ab` and `Ks_ba` of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html)). Use these or the separate models. They are arrays along the pipe: set the first and the last element, not all.
 - **Not a check valve.** `allowFlowReversal = false` tells the solver that the flow does not reverse. It does not stop a reversed flow.
 
 ## Example
@@ -88,4 +88,4 @@ The flow is 2.77 kg/s with 1.42 m/s in the duct. The entrance loses 500 Pa and t
 ## Implementation
 
 - **Properties.** The density is that of the fluid at the port with the higher pressure. Within `dp_smooth` around equal pressures the two sides are blended.
-- **Reversal.** The sign of the loss changes without an event, so the solver does not stop at zero flow. A coefficient with `if`, as shown above, adds an event.
+- **Reversal.** The sign of the loss changes without an event at zero flow. A coefficient with `if`, as shown above, adds an event.

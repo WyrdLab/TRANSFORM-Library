@@ -1,5 +1,6 @@
 model TwoBends "Water flows through a smooth bend and then through a sharp miter joint"
   package Medium = Modelica.Media.Water.StandardWater;
+  inner TRANSFORM.Fluid.System system;
 
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T inlet(
     redeclare package Medium = Medium,

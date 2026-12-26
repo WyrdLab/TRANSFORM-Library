@@ -26,7 +26,7 @@ checks:
   page: fitting-losses
 - kind: code
   what: "Loss coefficients of a sudden expansion and a sudden contraction at an area ratio of 0.5, Reynolds numbers of 1 to 1000"
-  reference: Table of the source and 30/Re, by hand [Idelchik2007]
+  reference: Table of the source, 30/Re and the join between them, by hand [Idelchik2007]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Limits
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: fitting-losses
@@ -44,7 +44,8 @@ checks:
   page: fitting-losses
 not_covered: |
   - Measurements of an expansion or a contraction.
-  - A sudden change of area in turbulent flow.
+  - A sudden change of area in turbulent flow, and the change from the tables to the equations.
+  - Data for area ratios above 0.6 at a sudden change.
   - Cones in laminar flow.
   - Two fittings close to each other.
 references:
@@ -70,7 +71,7 @@ All coefficients $K$ refer to the velocity in the **smaller** area $A_0$, whiche
 
 $$\Delta p = K\, \frac{\dot m\, |\dot m|}{2\, \rho\, A_0^2}$$
 
-The two components choose expansion or contraction by the direction of the flow. The Reynolds number $Re$ is that in the smaller area.
+The two components choose expansion or contraction by the direction of the flow. The Reynolds number $Re$ is that in the smaller area. The variable `K` in the results carries the sign of the flow.
 
 **Sudden change** to or from the larger area $A_1$, in turbulent flow [Idelchik2007]:
 
@@ -90,13 +91,13 @@ $$\lambda = 1 + 0.622 \left(\frac{\alpha}{\pi}\right)^{0.8} (1 - 0.215\, \beta^2
 
 $$K = 8.30 \tan^{1.75}\frac{\alpha}{2}\, (1 - \beta^2)^2 + \frac{f (1 - \beta^4)}{8 \sin(\alpha/2)}$$
 
-- Wider, $\alpha$ from 20° to 60°, with $\alpha$ in degrees:
+- Wider, $\alpha$ from 20° to 60°, with $\theta = 180\, \alpha/\pi$, the same angle in degrees:
 
-$$K = \left(1.366 \sqrt{\sin\frac{2 \pi (\alpha - 15)}{180}} - 0.170 - B \sqrt{\frac{\alpha - 20}{40}}\right) (1 - \beta^2)^2 + \frac{f (1 - \beta^4)}{8 \sin(\alpha/2)}$$
+$$K = \left(1.366 \sqrt{\sin\frac{2 \pi (\theta - 15)}{180}} - 0.170 - B \sqrt{\frac{\theta - 20}{40}}\right) (1 - \beta^2)^2 + \frac{f (1 - \beta^4)}{8 \sin(\alpha/2)}$$
 
 - Wider, $\alpha$ above 60°:
 
-$$K = \left(1.205 - B - C \sqrt{\frac{\alpha - 60}{120}}\right) (1 - \beta^2)^2$$
+$$K = \left(1.205 - B - C \sqrt{\frac{\theta - 60}{120}}\right) (1 - \beta^2)^2$$
 
 For $\beta$ below 0.5, $B = 3.28\, (0.0625 - \beta^4)$ and $C = 12.8\, \beta^6$. From 0.5 on, $B = 0$ and $C = 0.20$.
 
@@ -108,10 +109,10 @@ For $\beta$ below 0.5, $B = 3.28\, (0.0625 - \beta^4)$ and $C = 12.8\, \beta^6$.
 | Reynolds number, sudden expansion | All; the turbulent equation takes over at 3300 | |
 | Reynolds number, sudden contraction | Table up to 10 000; equation from 35 000 | The equation is already used from 10 000. At an area ratio of 0.5 it gives 0.297, and the table ends with 0.25. |
 | Velocity in front of a sudden expansion | The same over the whole section | A developed profile, laminar above all, gives a larger loss. No warning. |
-| Reynolds number, cones | Turbulent flow | The laminar friction factor goes into the same formula, without a warning |
+| Reynolds number, cones | Turbulent flow | The laminar friction factor goes into the same formula, without a warning. A widening with a half angle above 30° does not depend on the Reynolds number. |
 | Shape of a cone | Round | Cannot be entered |
 
-- **Static pressure.** In a real widening the fluid slows down and its static pressure rises. The port pressures do not show this rise. Add it by hand where you compare with a pressure gauge:
+- **Static pressure.** In a real widening the fluid slows down, and its static pressure rises unless the loss is larger. The port pressures do not show this rise. Add it by hand where you compare with a pressure gauge, here for an even velocity in both pipes:
 
 $$p_b - p_a = \frac{\dot m^2}{2 \rho} \left(\frac{1}{A_a^2} - \frac{1}{A_b^2}\right) - \Delta p$$
 
@@ -122,8 +123,8 @@ $$p_b - p_a = \frac{\dot m^2}{2 \rho} \left(\frac{1}{A_a^2} - \frac{1}{A_b^2}\ri
 
 {{figure area-change | Cone (drawn to scale) and sudden change between the same round pipes, turbulent flow, smooth wall. The figure uses the equations of the functions.}}
 
-- **Angle.** `angle` of `SmoothAdaptor` is the **half** angle, between axis and wall. The functions `K_conicalDiffuser` and `K_conicalConfuser` take the **total** angle.
-- **When a cone is worth it.** For a widening, the loss is lowest at a half angle of about 3 to 4°. With a diameter ratio of 0.67 the cone loses more than the sudden change from about 20° on, with a ratio of 0.33 from about 30° on. For a narrowing, the lowest loss is near 7°, and a cone of 30° still loses less than a third of the sudden change (diameter ratio of 0.67, Reynolds number of 100 000).
+- **Angle.** `angle` of `SmoothAdaptor` is the **half** angle, between axis and wall. The functions `K_conicalDiffuser` and `K_conicalConfuser` take the **total** angle. It must be above 0; at 0 the formula divides by zero.
+- **When a cone is worth it.** At a diameter ratio of 0.67, a Reynolds number of 100 000 and a smooth wall, a widening has its lowest loss at a half angle of about 3.5°, and from 19° on it loses more than the sudden change. A narrowing has its lowest loss near 7°, and at 30° it still loses less than a third of the sudden change. The figure shows other cases.
 - **Friction in the cone.** The coefficient of the cone holds it, so leave the cone out of the length of the neighboring pipes. Its length is $|d_b - d_a|/(2 \tan(\mathtt{angle}))$.
 - **Sections that are not round.** In `SharpEdgedAdaptor` set `use_Dimension = false` and give `crossAreas_ab` and `perimeters_ab`. With `use_Dimension = true` the areas are those of circles, also when `dimensions_ab` holds hydraulic diameters of other shapes.
 - **Direction.** Either port can be the larger one, and the flow can reverse. The coefficient changes between expansion and contraction with the direction.
@@ -139,6 +140,6 @@ The sudden change has a coefficient of 0.309 and loses 309 Pa. The cone has 0.05
 
 ## Implementation
 
-- **Change from the tables to the equations.** The two do not meet. For a sudden expansion the coefficient changes at Reynolds numbers between 3100 and 3500, for a sudden contraction between 9800 and 10 200.
+- **Change from the tables to the equations.** The two do not meet. For a sudden expansion the coefficient changes at Reynolds numbers between 3100 and 3500, for a sudden contraction between 9800 and 10 200. There the pressure loss can fall while the flow rises. If the flow follows from given pressures, up to three flows can fit, and the start value `m_flow_start` decides which one the solver finds.
 - **Slow flow.** Below a Reynolds number of 5 the loss of a sudden change is proportional to the flow. Between 5 and 10 the coefficient of a contraction passes through a dip: at an area ratio of 0.5 it falls from 6 to 4.5 and rises again to 5.
 - **Nearly equal areas.** Within 1 % of equal areas, expansion and contraction are blended, so the areas can change during a run.

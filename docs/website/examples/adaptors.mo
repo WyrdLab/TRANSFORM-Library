@@ -1,5 +1,6 @@
 model Widening "A pipe widens from 30 to 45 mm, suddenly and in a cone"
   package Medium = Modelica.Media.Water.StandardWater;
+  inner TRANSFORM.Fluid.System system;
 
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T inlet[2](
     redeclare package Medium = Medium,

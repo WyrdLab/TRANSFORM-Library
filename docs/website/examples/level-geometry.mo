@@ -22,13 +22,18 @@ model LyingVessel "A lying vessel fills with saturated water"
     redeclare package Medium = Medium,
     p=2e5, h=2706e3, nPorts=1);
 
+  TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance vent(
+    redeclare package Medium = Medium,
+    R=100);
+
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_h drain(
     redeclare package Medium = Medium,
     m_flow=0, h=504.7e3, nPorts=1);
 
 equation
   connect(feed.ports[1], vessel.feed);
-  connect(vessel.steam, steam.ports[1]);
+  connect(vessel.steam, vent.port_a);
+  connect(vent.port_b, steam.ports[1]);
   connect(vessel.drain, drain.ports[1]);
   annotation (experiment(StopTime=1200));
 end LyingVessel;

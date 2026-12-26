@@ -1,5 +1,6 @@
 model ShortDuct "Water flows from one vessel to another through a short duct"
   package Medium = Modelica.Media.Water.StandardWater;
+  inner TRANSFORM.Fluid.System system;
 
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT upperVessel(
     redeclare package Medium = Medium,

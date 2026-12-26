@@ -46,7 +46,7 @@ equation
     Documentation(info="<html>
 <p>Loss of a smooth round pipe bend in turbulent flow. <code>K</code> includes the wall friction along the bend, so leave the bend out of the length of the neighboring pipes.</p>
 <h4>Equations</h4>
-<p><code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a> is the correlation of [Rennels2012] for wall friction, turning and secondary flow.</p>
+<p><code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a> is the correlation of [Rennels2012] for wall friction, turning and secondary flow.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>

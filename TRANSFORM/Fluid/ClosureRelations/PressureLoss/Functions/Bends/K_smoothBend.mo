@@ -35,13 +35,13 @@ algorithm
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a smooth circular pipe bend (elbow) per Rennels &amp; Hudson (2012).
 The coefficient is referenced to the velocity head in the pipe cross-section (constant diameter through the bend),
-i.e. it is used as <code>dp = K*m_flow^2/(2*rho*A^2)</code> with <code>A</code> the pipe cross-sectional area.</p>
+i.e. it is used as <code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code> with <code>A</code> the pipe cross-sectional area.</p>
 <p>The correlation combines an arc-friction term, the primary turning loss, and a secondary-flow (Dean-vortex) term.
 It includes the friction along the arc, so the arc is not part of the length of the neighboring pipes.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
-<li>For a tight bend at a low Reynolds number the result can exceed that of a sharp joint, <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_miterBend\">K_miterBend</a>, and is then not usable.</li>
+<li>For a tight bend at a low Reynolds number the result can exceed that of a sharp joint, <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_miterBend\">K_miterBend</a>, which has not been compared with data.</li>
 </ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>

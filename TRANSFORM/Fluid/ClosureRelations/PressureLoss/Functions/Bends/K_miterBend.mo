@@ -14,7 +14,7 @@ algorithm
   annotation (smoothOrder=2, Documentation(info="<html>
 <p>Resistance coefficient for a single-joint <b>mitered (sharp) pipe bend</b> per Rennels &amp; Hudson (2012):</p>
 <blockquote><code>K = 0.42 sin(&alpha;/2) + 2.56 sin&sup3;(&alpha;/2)</code></blockquote>
-<p>referenced to the pipe velocity head. From 90&deg; on it is several times the loss of a smooth bend (<a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a>); for small angles the two are similar.</p>
+<p>referenced to the pipe velocity head. At 90&deg; it is about five times the loss of a smooth-walled bend with a radius of 1.5 diameters (<a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a>).</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For turbulent flow and angles up to about 150&deg;.</li>

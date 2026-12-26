@@ -29,7 +29,7 @@ equation
           fillPattern=FillPattern.Solid)}),
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Loss where fluid enters a pipe from a large vessel, with <code>port_a</code> on the vessel side. <code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. Typical values of <code>K</code>:</p>
+<p>Loss where fluid enters a pipe from a large vessel, with <code>port_a</code> on the vessel side. <code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. Typical values of <code>K</code>:</p>
 <ul>
 <li>sharp-edged (flush): 0.5 [Idelchik], 0.57 [Rennels2012];</li>
 <li>slightly rounded: 0.2 to 0.25; well rounded or bellmouth: 0.03 to 0.05;</li>
@@ -39,7 +39,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The same <code>K</code> is used at reversed flow. The fluid then leaves the pipe, which usually has the higher loss of an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Exit\">Exit</a>. To follow the direction, write <code>K = if entrance.m_flow &gt;= 0 then 0.5 else 1.0</code> for a component with the name <code>entrance</code>.</li>
-<li>The pressure at the port on the pipe side includes the kinetic energy of the flow: a gauge in the pipe reads about <code>rho*v^2/2</code> less.</li>
+<li>The pressure at the port on the pipe side includes the kinetic energy of the flow: the static pressure in the pipe is about <code>rho*v^2/2</code> lower.</li>
 </ul>
 <h4>References</h4>
 <p>[Idelchik] Idelchik, I. E. <i>Handbook of Hydraulic Resistance</i>. Begell House.</p>

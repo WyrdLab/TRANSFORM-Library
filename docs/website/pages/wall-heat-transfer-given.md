@@ -5,8 +5,9 @@ kind: correlation
 summary: These models give the heat flow between a wall and the fluid beside it from a heat transfer coefficient or a Nusselt number that you set, or hold the wall at the fluid temperature. You choose one of them in a pipe or in a volume model of your own.
 limit: The coefficient does not follow the flow, the temperature or boiling. With the default of zero in `Alphas`, no heat passes, and there is no message.
 scope:
-  code: Pipes with one surface, volumes, liquid to vapor
-  calculation: Hot wall in a pipe, 5 to 40 volumes
+  code: Pipe, volume, and liquid to vapor
+not_applicable:
+  calculation: Each segment is a formula. The error from dividing a pipe into volumes is shown on the page of the pipe.
 none:
   validation: The coefficient is an input. Compare the model you build with it to your own measurements.
 checks:
@@ -40,9 +41,9 @@ checks:
   test: TRANSFORMTest.Fluid.ClosureRelations.PhaseInterface_Transfer
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: phase-separation
-- kind: calculation
+- kind: code
   what: "Outlet temperature of a pipe with a hot wall and a given coefficient, 5, 10, 20 and 40 volumes"
-  reference: Exact solution of the same row of well-mixed volumes
+  reference: Exact solution of the same number of fully mixed volumes in a row
   test: TRANSFORMTest.Fluid.Pipes.Refinement_HotWall
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   unit: K
