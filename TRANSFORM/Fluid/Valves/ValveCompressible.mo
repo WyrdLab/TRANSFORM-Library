@@ -21,7 +21,7 @@ model ValveCompressible
   parameter Boolean use_Re = false
     "= true, if turbulent region is defined by Re, otherwise by m_flow_small"
     annotation(Dialog(tab="Advanced"), Evaluate=true);
-  SI.AbsolutePressure dp_turbulent = if not use_Re then dp_small else
+  SI.AbsolutePressure dp_turbulent = if not use_Re or noEvent(abs(Av) <= Modelica.Constants.small) then dp_small else
     max(dp_small, (Medium.dynamicViscosity(state_a) + Medium.dynamicViscosity(state_b))^2*pi/8*Re_turbulent^2
                   /(max(valveCharacteristic(opening_actual),0.001)*Av*Y*(Medium.density(state_a) + Medium.density(state_b)))) "Pressure drop below which the flow curve is regularized";
 protected
