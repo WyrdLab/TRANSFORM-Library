@@ -8,7 +8,7 @@ function K_miterBend
   input SI.Angle angle "Bend deflection (turning) angle";
   output SItf.NonDim K "Resistance coefficient";
 protected
-  Real s=sin(0.5*angle) "sin(angle/2)";
+  Real s=sin(0.5*abs(angle)) "sin(angle/2)";
 algorithm
   K := 0.42*s + 2.56*s^3;
   annotation (smoothOrder=2, Documentation(info="<html>

@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model Buoyancy_specifyFriction "Buoyancy-driven flow model, user specified friction factor"
   // The density difference drives the flow, not dp
-  extends BaseClasses.PartialResistancenew(x_flow=g_n*dheight*d_delta);
+  extends BaseClasses.PartialResistancenew(x_flow=g_n*dheight*d_delta,
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   input SI.Length dimension = 1 "Characteristic dimension" annotation(Dialog(group="Inputs"));
   input SI.Length length = 1 "Characteristic length" annotation(Dialog(group="Inputs"));

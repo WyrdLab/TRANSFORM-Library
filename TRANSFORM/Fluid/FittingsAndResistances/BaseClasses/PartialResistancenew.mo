@@ -7,7 +7,7 @@ partial model PartialResistancenew "Base class for flow resistances with the ups
     h_outflow(start=Medium.h_default)));
 
   parameter Boolean allowFlowReversal=true
-    "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
+    "= false tells the solver that fluid flows only from port_a to port_b; it does not stop a reversed flow"
     annotation (Dialog(tab="Assumptions"), Evaluate=true);
   parameter Boolean showName=true "= true to show the component name on the icon"
     annotation (Dialog(tab="Visualization"));

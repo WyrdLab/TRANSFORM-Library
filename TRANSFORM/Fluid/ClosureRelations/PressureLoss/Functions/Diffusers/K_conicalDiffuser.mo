@@ -36,7 +36,8 @@ protected
   SItf.NonDim Kfr=f*(1.0 - beta4)/(8.0*sin(a_half)) "Wall friction term";
 algorithm
   // Rennels (2012) gradual-expansion correlation, piecewise in the total cone angle.
-  // Branches are continuous in value at the 20 deg / 60 deg breakpoints and at beta = 0.5.
+  // The source has no friction term above 60 deg, so K steps down there by that term (0.0014 at Re = 1e5,
+  // 0.024 at Re = 500); at 20 deg it steps by about 0.0003. The angle is a parameter: no run crosses a step.
   if a_deg <= 20.0 then
     K := 8.30*tan(a_half)^1.75*(1.0 - beta2)^2 + Kfr;
   elseif a_deg <= 60.0 then
