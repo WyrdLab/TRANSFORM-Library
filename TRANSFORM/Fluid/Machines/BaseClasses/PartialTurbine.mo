@@ -108,10 +108,12 @@ partial model PartialTurbine "Base model for turbines"
 
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
 protected
-  // 1/omega above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
-  // a shaft at rest starts. A shaft that turns the other way at more than omega_small keeps 1/omega
-  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/omega else (2 - (if omega > 0
-       then 1 else -3)*omega/omega_small)/omega_small) "Torque of the turbine over its full power";
+  // 1/abs(omega) above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
+  // a shaft at rest starts. Turning backward it stays positive, so that the turbine brakes, and meets 1/abs(omega)
+  // at -omega_small with the same slope
+  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/abs(omega) else (2 - omega/omega_small
+       - (if omega < 0 then (omega/omega_small)^2*(4 + 2*omega/omega_small) else 0))/omega_small)
+    "Torque of the turbine over its full power";
 equation
   // Port states
   state_a = Medium.setState_phX(
@@ -198,7 +200,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true, showName))}),
     Documentation(info="<html>
-<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. Below the shaft speed <code>omega_small</code> the efficiency falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
+<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. Below the shaft speed <code>omega_small</code> the efficiency falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. A shaft that turns backward is braked, and its power heats the fluid. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
 </html>", revisions="<html>
 <ul>
 <li><i>20 Apr 2005</i>

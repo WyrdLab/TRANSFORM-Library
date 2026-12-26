@@ -119,10 +119,12 @@ partial model SteamTurbineBase "Base model for steam turbines"
         iconTransformation(extent={{-60,-50},{-40,-30}})));
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
 protected
-  // 1/omega above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
-  // a shaft at rest starts. A shaft that turns the other way at more than omega_small keeps 1/omega
-  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/omega else (2 - (if omega > 0
-       then 1 else -3)*omega/omega_small)/omega_small) "Torque of the turbine over its full power";
+  // 1/abs(omega) above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
+  // a shaft at rest starts. Turning backward it stays positive, so that the turbine brakes, and meets 1/abs(omega)
+  // at -omega_small with the same slope
+  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/abs(omega) else (2 - omega/omega_small
+       - (if omega < 0 then (omega/omega_small)^2*(4 + 2*omega/omega_small) else 0))/omega_small)
+    "Torque of the turbine over its full power";
 initial equation
   if energyDynamics == Dynamics.FixedInitial then
     Q_units = Q_units_start;
@@ -227,7 +229,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true,showName))}),
     Documentation(info="<html>
-<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>. Below the shaft speed <code>omega_small</code> it falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest.</p>
+<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>. Below the shaft speed <code>omega_small</code> it falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. A shaft that turns backward is braked, and its power heats the fluid.</p>
 </html>",
       revisions="<html>
 <ul>
