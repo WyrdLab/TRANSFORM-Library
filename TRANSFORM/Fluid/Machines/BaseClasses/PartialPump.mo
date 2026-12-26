@@ -61,7 +61,7 @@ partial model PartialPump "Base model for centrifugal pumps"
   SI.Power W_ideal "Hydraulic power of one pump";
   SI.Efficiency eta "Efficiency";
   parameter SI.MassFlowRate m_flow_small(min=0)=0.01*m_flow_nominal
-    "Without storage (V = 0) the balances are regularized where |m_flow| is below this value"
+    "Without storage (V = 0) the balances are regularized where |m_flow| is below this value. With an efficiency, for any V, the shaft power changes sign at -m_flow_small"
     annotation (Dialog(tab="Advanced"));
   parameter SI.Power W_small(min=0)=1e-6*W_nominal
     "With use_powerCharacteristic = true, eta is reported as 0 where |W| is at most this value"
