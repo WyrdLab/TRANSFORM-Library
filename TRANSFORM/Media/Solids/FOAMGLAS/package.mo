@@ -1,7 +1,7 @@
 within TRANSFORM.Media.Solids;
 package FOAMGLAS "FOAMGLAS One"
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy(
-    mediumName="FiberGlassGeneric",
+    mediumName="FOAMGLAS",
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
