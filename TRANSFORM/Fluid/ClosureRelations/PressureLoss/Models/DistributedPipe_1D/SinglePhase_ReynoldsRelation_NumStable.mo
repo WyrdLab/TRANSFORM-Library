@@ -87,6 +87,8 @@ protected
 initial equation
   dp_nominal = dp_fric_nominal + g_n*sum(dheights)*d_nominal;
 equation
+  assert(A >= 0 and B >= 0, "Reynolds relation fL/D+K = A + B*Re^(-C) with a negative A or B: the loss coefficient is negative at some Reynolds numbers, where the run stops. With from_dp = true it always stops.",
+    level=AssertionLevel.warning);
   for i in 1:nFM loop
     ds[i] = TRANSFORM.Math.spliceTanh(
       ds_a[i],

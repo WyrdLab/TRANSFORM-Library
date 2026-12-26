@@ -24,6 +24,7 @@ protected
   Real dfLDplusK_Re2_dm_flow "d/dm_flow";
   Real aux1;
 algorithm
+  assert(IN_con.C < 2, "Reynolds relation fL/D+K = A + B*Re^(-C): C must be below 2, otherwise the loss grows without limit as the flow stops");
   // Determine upstream density and upstream viscosity
   if m_flow >= 0 then
     rho := IN_var.rho_a;
@@ -36,6 +37,7 @@ algorithm
   Re := abs(m_flow)*diameter/(crossArea*mu);
   aux1 := diameter/(crossArea*mu);
   fLDplusK_Re2 :=IN_con.A*Re^2 + IN_con.B*Re^(2 - IN_con.C);
+  assert(fLDplusK_Re2 >= 0, "Reynolds relation fL/D+K = A + B*Re^(-C): the loss coefficient is negative at this Reynolds number; check the signs of A and B");
   dfLDplusK_Re2_dm_flow := 2*IN_con.A*aux1^2*abs(m_flow) + (2-IN_con.C)*IN_con.B*aux1^(2-IN_con.C)*abs(m_flow)^(1-IN_con.C);
   // Compute pressure drop from lambda2
   dp_fric :=mu*mu/(2*rho*diameter*diameter)*

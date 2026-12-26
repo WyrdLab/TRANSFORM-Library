@@ -23,12 +23,14 @@ protected
   SI.ReynoldsNumber Re "Reynolds number";
   Real fLDplusK_Re2 "Modified loss coefficient";
 algorithm
+  assert(IN_con.C < 2, "Reynolds relation fL/D+K = A + B*Re^(-C): C must be below 2, otherwise the loss grows without limit as the flow stops");
   // Determine upstream density and upstream viscosity
   rho     :=if m_flow >= 0 then IN_var.rho_a else IN_var.rho_b;
   mu      :=if m_flow >= 0 then IN_var.mu_a else IN_var.mu_b;
   // Determine Re, lambda2 and pressure drop
   Re := diameter*abs(m_flow)/(crossArea*mu);
   fLDplusK_Re2 :=IN_con.A*Re^2 + IN_con.B*Re^(2 - IN_con.C);
+  assert(fLDplusK_Re2 >= 0, "Reynolds relation fL/D+K = A + B*Re^(-C): the loss coefficient is negative at this Reynolds number; check the signs of A and B");
   DP :=mu*mu/(2*rho*diameter*diameter)*
        (if m_flow >= 0 then fLDplusK_Re2 else -fLDplusK_Re2);
           annotation (smoothOrder=1, Documentation(info="<html>
