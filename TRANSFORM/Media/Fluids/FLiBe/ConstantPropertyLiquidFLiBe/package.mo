@@ -24,6 +24,7 @@ Properties have been calculated based on a weighted average basis between T_min 
     T_max=1050,
     T0=298.15,
     MM_const=0.033,
+    T_default=950,
     fluidConstants=simpleFLiBeConstants);
 
   annotation (Documentation(info="<html>

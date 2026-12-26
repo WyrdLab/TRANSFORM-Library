@@ -579,6 +579,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Who is affected: transients with these four liquids, which were too fast. Steady states do not change; `specificInternalEnergy`, `specificEntropy`, `specificHeatCapacityCv` and `isentropicExponent` (now 1) do. In the library: the start-up of the examples in `Fluid.Pipes.Examples.FluidConduction`, `Fluid.Examples.TritiumExamples.HumTest`, and the examples in `Examples.SodiumFastReactor`.
   - Upgrade: nothing to change in models. A `cp_const` of your own now sets `cv_const` too, unless you give both. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat`.
 
+- `Media.Fluids`: `ConstantPropertyLiquidFLiBe`, `ConstantPropertyLiquidNaFNaBF4` and `ConstantPropertyLiquidPbLi` have a default temperature `T_default` inside their range: 950, 813 and 743 K. It was 293.15 K, so a component without a start temperature stopped at once with the message on the range. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart`. Upgrade: nothing to change in models.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
