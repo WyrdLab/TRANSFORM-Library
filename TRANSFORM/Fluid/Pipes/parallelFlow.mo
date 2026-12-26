@@ -11,7 +11,7 @@ model parallelFlow
         Medium) "Port with the flow of one of the parallel streams" annotation (Placement(
         transformation(extent={{110,-10},{90,10}}, rotation=0),
         iconTransformation(extent={{110,-10},{90,10}})));
-  parameter Real nParallel = 1 "# of parallel streams, port_1.m_flow/port_n.m_flow";
+  parameter Real nParallel = 1 "# of parallel streams, total flow over the flow of one";
 equation
   // mass balance
   0 =port_1.m_flow + port_n.m_flow*nParallel;
@@ -32,5 +32,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Place one at each end of a component to model one of several equal parallel streams: <code>port_1</code> takes the total flow, <code>port_n</code> one stream. Heat at the component between them is then that of one stream. <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> needs no such pair: it has <code>nParallel</code> itself.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/parallelFlow.html\">Link to one of several equal streams</a> (web page).</p>
 </html>"));
 end parallelFlow;

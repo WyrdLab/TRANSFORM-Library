@@ -9,7 +9,7 @@ model Winding "Heated winding cooled at its inner and top surfaces, evenly space
     use_q_ppp=true,
     Tref(displayUnit="K") = 320,
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     rs=linspace(
             Winding.r_inner,
             Winding.r_outer,

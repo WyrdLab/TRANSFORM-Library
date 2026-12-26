@@ -1,5 +1,5 @@
 within TRANSFORM.Media;
-model BaseProperties2Phase
+model BaseProperties2Phase "Properties of a fluid that boils or condenses, from its state"
   replaceable package Medium = Modelica.Media.Water.StandardWater
    constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium
                                                     "Medium in component"
@@ -7,6 +7,7 @@ model BaseProperties2Phase
   replaceable model VoidFraction =
       TRANSFORM.Fluid.ClosureRelations.VoidFraction.Homogeneous_wSlipVelocity
     constrainedby TRANSFORM.Fluid.ClosureRelations.VoidFraction.PartialVoidFraction
+    "Void fraction from the quality and the densities of the saturated states"
     annotation (choicesAllMatching=true);
   VoidFraction voidFraction(
     x_abs=x_abs,
@@ -97,6 +98,7 @@ d = alphaV*rho_vsat + (1 - alphaV)*rho_lsat   between the saturated states</pre>
 <li><code>mu</code> and <code>lambda</code> of a mixture are what the medium returns for that state, which is not a property of a real mixture; use the values of the saturated states.</li>
 <li>The saturated states exist only below the critical pressure. Above it <code>x_abs</code> is 1.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/BaseProperties2Phase.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Ellipse(
           extent={{-100,100},{100,-100}},

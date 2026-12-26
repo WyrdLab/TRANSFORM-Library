@@ -23,5 +23,6 @@ algorithm
   ddp := -dp/rho*drho + (2*dp - m_flow*ddp_dm_flow - dp_mu_w)/mu*dmu + dp_mu_w/mu_w*dmu_w;
   annotation (Documentation(info="<html>
 <p>The two parts of the derivative of <code>dp_of_m_flow</code>: <code>ddp</code>, the change of the pressure loss with the density and the two viscosities while the flow is held, and <code>ddp_dm_flow</code>, the slope against the mass flow rate. Used inside <code>dp_of_m_flow_der</code> and <code>m_flow_of_dp_der</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/dp_properties_der.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end dp_properties_der;

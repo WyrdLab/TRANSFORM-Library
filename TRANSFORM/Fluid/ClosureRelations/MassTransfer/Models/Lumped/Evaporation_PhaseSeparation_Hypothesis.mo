@@ -13,6 +13,8 @@ model Evaporation_PhaseSeparation_Hypothesis "Phase separation | Bubbles at the 
         medium.rho_vsat,
         medium.mu_lsat) "Bubble terminal velocity";
 equation
+  assert(noEvent(medium.rho_lsat*v_bub*d_e/medium.mu_lsat < 1),
+    "The bubble diameter d_e is too large for Stokes' law (Reynolds number above 1): the bubbles rise too fast.", AssertionLevel.warning);
   m_flow = noEvent(
              if medium.h > medium.h_lsat and medium.h < medium.h_vsat then
                v_bub*min(1.9*medium.alphaV, 0.9 + 0.1*medium.alphaV)*medium.rho_vsat*Ac
@@ -30,10 +32,11 @@ c = 0.9 + 0.1*alphaV        for alphaV &gt; 0.5</pre>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Only a boiling region releases steam: the flow is zero for liquid below saturation and for pure steam.</li>
-<li>Stokes' law holds for creeping flow, <code>rho_lsat*v_bub*d_e/mu_lsat &lt; 1</code>. The default bubble diameter of 1 mm is outside this range and gives too high a velocity.</li>
+<li>Stokes' law holds for creeping flow, <code>rho_lsat*v_bub*d_e/mu_lsat &lt; 1</code>. The default bubble diameter of 1 mm is outside this range and gives too high a velocity and a warning.</li>
 <li>The values in <code>c</code> are those of the source for tanks, with a distribution parameter of 0.9.</li>
 </ul>
 <h4>References</h4>
 <p>[NUREG/CR-4449] Smith, O. L. et al. <i>A PWR Hybrid Computer Model for Assessing the Safety Implications of Control Systems</i>. NUREG/CR-4449, ORNL/TM-9868, 1986. https://www.osti.gov/servlets/purl/5832266</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/Evaporation_PhaseSeparation_Hypothesis.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end Evaporation_PhaseSeparation_Hypothesis;

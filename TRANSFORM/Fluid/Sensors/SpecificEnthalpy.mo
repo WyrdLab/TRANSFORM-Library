@@ -20,5 +20,6 @@ equation
         Line(points={{0,-26},{0,-100}}, color={0,127,255})}),
                              Documentation(info="<html>
 <p>Specific enthalpy of the fluid that arrives at a connection. It is a one port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/SpecificEnthalpy.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end SpecificEnthalpy;

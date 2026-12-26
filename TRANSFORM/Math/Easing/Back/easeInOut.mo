@@ -27,5 +27,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Easings] A. Sitnik and I. Solovev, <i>Easing Functions Cheat Sheet</i>, https://easings.net.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/Easing/Back/easeInOut.html\">Smooth steps of different shapes (easing)</a> (web page).</p>
 </html>"));
 end easeInOut;

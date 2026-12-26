@@ -37,5 +37,6 @@ algorithm
 <pre>level = V_liquid/(pi*r_1^2)
 surfaceArea_WL = 2*pi*r_1*level
 surfaceArea_VL = pi*r_1^2</pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/SimpleCylinder.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end SimpleCylinder;

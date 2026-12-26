@@ -39,5 +39,6 @@ dheights = dheight/nNodes</pre>
 <ul>
 <li>For a round pipe give <code>dimension</code>, the diameter. For another section set <code>use_Dimension = false</code> and give <code>crossArea</code> and <code>perimeter</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Flow/StraightPipe.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end StraightPipe;

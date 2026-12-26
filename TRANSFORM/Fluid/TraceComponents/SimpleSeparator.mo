@@ -4,12 +4,11 @@ model SimpleSeparator "Separator model that removes trace substances from the fl
     Modelica.Media.Interfaces.PartialMedium "Medium properties" annotation (
       choicesAllMatching=true);
 
-  Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium, m_flow(
-        min=0)) "Fluid port a (design inlet)"
+  // No limits of m_flow: a tool may take them as a fact and leave a reversed flow out of the mixing
+  Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium) "Fluid port a (design inlet)"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}}),
         iconTransformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium, m_flow(
-        max=0)) "Fluid port b (design outlet)"
+  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b (design outlet)"
     annotation (Placement(transformation(extent={{90,-10},{110,10}}),
         iconTransformation(extent={{90,-10},{110,10}})));
 
@@ -26,12 +25,15 @@ model SimpleSeparator "Separator model that removes trace substances from the fl
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
 
 equation
+  assert(min(eta) >= -1e-6 and max(eta) <= 1 + 1e-6, "Each fraction eta that the separator removes must be between 0 and 1");
+  assert(noEvent(port_a.m_flow >= -1e-9), "The flow through the separator is reversed. It only separates for flow from port_a to port_b",
+    AssertionLevel.warning);
   mC_flows = port_a.m_flow*actualStream(port_a.C_outflow);
 //   for i in 1:Medium.nC loop
 //   mC_flows_notSep[i] = (1.0-eta[i])* mC_flows[i];
 //   end for;
   mC_flows_notSep + mC_flows_sep = mC_flows;
-  mC_flows_sep = eta .* mC_flows;
+  mC_flows_sep = eta .* (noEvent(max(port_a.m_flow, 0))*inStream(port_a.C_outflow));
   // From the concentration, not from the flow rates: with these it would be 0/0 without flow.
   Cs_notSep = (fill(1, Medium.nC) - eta) .* inStream(port_a.C_outflow);
 
@@ -84,7 +86,8 @@ equation
 <p>Removes the fraction <code>eta</code> of each trace substance from the fluid that passes; the fluid's flow, enthalpy and pressure do not change. The removed substances leave the model: <code>mC_flows_sep</code> gives their flow rates. <a href=\"modelica://TRANSFORM.Fluid.TraceComponents.TraceSeparator\">TraceSeparator</a> passes them to a second fluid.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The flow must go from <code>port_a</code> to <code>port_b</code>. It may be zero: then nothing is removed.</li>
+<li>It only separates for flow from <code>port_a</code> to <code>port_b</code>. A reversed flow passes with all its substances, with a warning. The flow may be zero: then nothing is removed.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/SimpleSeparator.html\">Separators for trace substances</a> (web page).</p>
 </html>"));
 end SimpleSeparator;

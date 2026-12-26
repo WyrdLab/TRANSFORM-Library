@@ -14,6 +14,8 @@ model AxVolCentered_1DRadial
 equation
   assert(min(dz) > 0,
     "zs must be the centers of the axial volumes, the first at half a volume height above the bottom. The default of zs, nodes from 0 to length, does not fit this method.");
+  assert(abs(sum(dz) - length) <= 1e-2*length,
+    "The axial volumes around the centers zs must add up to length");
   /* 
 
   Energy Equations with Boundary Conditions specified externally.
@@ -276,5 +278,6 @@ d*cp*V*der(T) = lambda*A_a*(T_inside - T)/dr_a + lambda*A_b*(T_outside - T)/dr_b
 </pre>
 <p>The conductivity between two nodes is the mean of the two.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/NonPowerPoint/FiniteDifference/FD_AxVolCentered_2DCyl.PNG\" alt=\"Finite-difference stencil for a 2-D cylinder, volume-centered in the axial direction\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/AxVolCentered_1DRadial.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end AxVolCentered_1DRadial;

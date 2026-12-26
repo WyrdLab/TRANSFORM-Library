@@ -36,5 +36,6 @@ block DataTable
             100,100}})),
     Documentation(info="<html>
 <p>Table of numbers entered in the parameter window, for other components to read as <code>data.table</code> when the block is named <code>data</code>. It does not interpolate. <a href=\"modelica://TRANSFORM.Blocks.DataTable_Inputs\">DataTable_Inputs</a> takes values that change during a run, <a href=\"modelica://TRANSFORM.Blocks.IntegerTable\">IntegerTable</a> and <a href=\"modelica://TRANSFORM.Blocks.StringTable\">StringTable</a> hold other types.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/DataTable.html\">Tables of values</a> (web page).</p>
 </html>"));
 end DataTable;

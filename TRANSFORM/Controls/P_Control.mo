@@ -14,5 +14,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Proportional controller whose output has no limits; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> limits it. <a href=\"modelica://TRANSFORM.Controls.P_Control2\">P_Control2</a> gives the same output and is built from blocks.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/P_Control.html\">P and PI controllers without limits, and on-off control of a tank</a> (web page).</p>
 </html>"));
 end P_Control;

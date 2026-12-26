@@ -1,0 +1,27 @@
+<div class="seg" role="group" aria-label="Direction of flow"><button type="button" id="acX" aria-pressed="true">Expansion</button><button type="button" id="acC" aria-pressed="false">Contraction</button></div>
+<svg id="acv" viewBox="0 0 760 300" role="img" aria-label="Left: the cone to scale. Right: loss coefficient of the cone against its half angle, and that of the sudden change"></svg>
+<div class="ctl"><label for="aca">Half angle of the cone, <code>angle</code>: <b id="acaO"></b><input id="aca" type="range" min="2" max="90" step="1" value="4"></label><label for="acb">Small over large diameter: <b id="acbO"></b><input id="acb" type="range" min="0.2" max="0.95" step="0.01" value="0.67"></label><label for="ace">Reynolds number, small end: <b id="aceO"></b><input id="ace" type="range" min="4.3" max="6" step="0.1" value="4.6"></label></div>
+<p class="read" id="acR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const rad=Math.PI/180,fr=Re=>.25/Math.log10(5.74/Math.pow(Re,.9))**2,Kf=(h,b,Re)=>fr(Re)*(1-b**4)/(8*Math.sin(h*rad));
+const wide=(h,b,Re)=>{const t=2*h,q=(1-b*b)**2,w=3.28*(.0625-b**4);if(t<=20)return 8.3*Math.pow(Math.tan(h*rad),1.75)*q+Kf(h,b,Re);if(t<=60)return(1.366*Math.sqrt(Math.sin(2*(t-15)*rad))-.17-(b<.5?w*Math.sqrt((t-20)/40):0))*q+Kf(h,b,Re);return(b<.5?1.205-w-12.8*b**6*Math.sqrt((t-60)/120):1.205-.2*Math.sqrt((t-60)/120))*q};
+const narrow=(h,b,Re)=>{const l=1+.622*Math.pow(h/90,.8)*(1-.215*b*b-.785*b**5);return Kf(h,b,Re)+.0696*Math.sin(h*rad)*(1-b**5)*l*l+(l-1)**2};
+const sudden=(x,b)=>x?(1-b*b)**2:.5*Math.pow(1-b*b,.75);window.areaK=(x,h,b,Re)=>[x?wide(h,b,Re):narrow(h,b,Re),sudden(x,b)];
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`,nn=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');let X=true;
+function draw(){const h=+$('aca').value,b=+$('acb').value,Re=Number((10**+$('ace').value).toPrecision(2)),s=box('acv',300,470),K=X?wide:narrow,k=K(h,b,Re),q=sudden(X,b),len=(1/b-1)/2/Math.tan(h*rad);
+ // the cone, to scale
+ const W=s?330:270,x0=s?15:5,cy=s?75:125,z=Math.min(s?115:140,(W-90)/Math.max(len*b,.01)),r1=z*b/2,r2=z/2,cl=len*b*z,p=(W-cl)/2,a=x0+p,e=a+cl,L=X?r1:r2,R=X?r2:r1,o0=y=>`M${x0} ${cy+y*L}H${a}L${e} ${cy+y*R}H${x0+W}`;
+ let o=`<path d="${o0(-1)}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${o0(1)}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="M${x0+4} ${cy}h34m-9-6l9 6-9 6" fill="none" stroke="var(--mute)" stroke-width="2"/>`;
+ const c0=s?44:340,c1=s?345:740,yb=s?410:245,yt=s?190:24,Q=v=>yb-v/1.2*(yb-yt),A=g=>c0+g/90*(c1-c0);
+ for(const v of[0,.4,.8,1.2])o+=`<line x1="${c0}" x2="${c1}" y1="${Q(v)}" y2="${Q(v)}" stroke="var(--rule)"/>`+T(c0-8,Q(v)+5,v,'end','m');
+ for(const g of[0,30,60,90])o+=T(A(g),yb+22,g+'°','middle','m');o+=T((c0+c1)/2,yb+44,'half angle of the cone','middle','m')+T(c0+6,yt-8,'loss coefficient K','start','m');
+ let d='';for(let g=2;g<=90;g+=.5)d+=(d?'L':'M')+A(g).toFixed(1)+' '+Q(K(g,b,Re)).toFixed(1);
+ const m=K(75,b,Re),up=q>m;o+=`<line x1="${c0}" x2="${c1}" y1="${Q(q)}" y2="${Q(q)}" stroke="var(--port)" stroke-width="3" stroke-dasharray="8 4"/><path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/>`+T(c1,Q(up?Math.max(q,m):Math.min(q,m))+(up?-9:20),'sudden change','end')+T(c1,Q(up?Math.min(q,m):K(90,b,Re))+(up?20:-9),'cone','end');
+ o+=`<circle cx="${A(h)}" cy="${Q(k)}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;$('acv').innerHTML=o;
+ $('acaO').textContent=h+'°';$('acbO').textContent=b.toFixed(2);$('aceO').textContent=nn(Re);$('aca').setAttribute('aria-valuetext',h+' degrees');$('ace').setAttribute('aria-valuetext',nn(Re));
+ $('acR').innerHTML=`Cone <b>${k.toFixed(3)}</b>, sudden change <b>${q.toFixed(3)}</b>. ${h<90?`The cone is <b>${len<10?len.toFixed(1):len.toFixed(0)}</b> small diameters long.`:'At 90° the cone has no length.'}`}
+const set=x=>{X=x;$('acX').setAttribute('aria-pressed',x);$('acC').setAttribute('aria-pressed',!x);draw()};$('acX').onclick=()=>set(true);$('acC').onclick=()=>set(false);for(const i of['aca','acb','ace'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

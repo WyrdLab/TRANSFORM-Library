@@ -14,5 +14,6 @@ algorithm
     Documentation(info="<html>
 <p>Value of the polynomial <code>p[1]*u^(n-1) + ... + p[n-1]*u + p[n]</code>, where <code>n</code> is the number of coefficients.</p>
 <p>A time derivative of the result holds the coefficients constant.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/evaluate.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end evaluate;

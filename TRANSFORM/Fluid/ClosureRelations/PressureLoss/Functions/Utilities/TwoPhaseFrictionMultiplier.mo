@@ -13,5 +13,6 @@ algorithm
 annotation(Inline=true,
     Documentation(info="<html>
 <p>Factor between the friction of a two-phase flow and that of the same total mass flow as saturated liquid, from the homogeneous model [Collier1996, Table 2-1]. Multiply friction found with the liquid density and viscosity by it, not friction found with those of the mixture.</p><h4>References</h4><p>[Collier1996] Collier, J. G. and Thome, J. R. <i>Convective Boiling and Condensation</i>, 3rd edition, 1996.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Utilities/TwoPhaseFrictionMultiplier.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end TwoPhaseFrictionMultiplier;

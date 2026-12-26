@@ -1,0 +1,23 @@
+<svg id="sfv" viewBox="0 0 760 330" role="img" aria-label="Left: a warm room below a cold one, joined by a shaft. Right: flow through the shaft against the temperature difference"></svg>
+<div class="ctl"><label for="sft">Lower room warmer by: <b id="sftO"></b><input id="sft" type="range" min="0" max="60" step="1" value="20"></label><label for="sfh">Height and length of the shaft: <b id="sfhO"></b><input id="sfh" type="range" min="1" max="20" step="1" value="3"></label><label for="sfk">Loss coefficient <code>K</code>: <b id="sfkO"></b><input id="sfk" type="range" min="0.5" max="10" step="0.5" value="1.5"></label></div>
+<p class="read" id="sfR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// Buoyancy_specifyFriction, air at 1 bar on both sides, shaft of 0.3 m, friction factor 0.025
+const D=.3,f=.025,A=Math.PI*D*D/4,g=9.80665,Tc=293.15,rho=T=>1e5/(287.0512*T),flow=(dT,h,K)=>{const d=rho(Tc)-rho(Tc+dT),r=rho(Tc+dT);return{m:A*Math.sqrt(2*r*g*h*d/(f*h/D+K)),dp:g*h*d,r}};window.shaftFlow=flow;
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`;
+function draw(){const dT=+$('sft').value,h=+$('sfh').value,K=+$('sfk').value,s=box('sfv',330,540),r=flow(dT,h,K);
+ const x0=s?60:20,w=s?240:220,y0=10,H=s?235:290,b=52,m=x0+w/2;
+ let o=`<rect x="${x0}" y="${y0}" width="${w}" height="${b}" fill="none" stroke="var(--port)" stroke-width="3"/><rect x="${x0}" y="${y0+H-b}" width="${w}" height="${b}" fill="none" stroke="#dc2626" stroke-width="3"/><path d="M${m-14} ${y0+b}V${y0+H-b}M${m+14} ${y0+b}V${y0+H-b}" stroke="var(--ink)" stroke-width="2"/><path d="M${m-13} ${y0+b}h26M${m-13} ${y0+H-b}h26" stroke="var(--bg)" stroke-width="5"/>`+T(m,y0+31,'20 °C, port_b')+T(m,y0+H-21,(20+dT)+' °C, port_a')+T(m+24,y0+H/2+5,h+' m','start','m');
+ if(dT)o+=`<path d="M${m} ${y0+H/2+32}v-60m-7 12l7-12 7 12" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ const c0=s?50:330,c1=s?345:740,yb=s?478:268,yt=s?285:26,top=flow(60,h,K).m,st=[.05,.1,.2,.5].find(v=>top/v<=5)||.5,ym=Math.ceil(top/st)*st,X=x=>c0+x/60*(c1-c0),Y=v=>yb-v/ym*(yb-yt);
+ for(let v=0;v<=ym+1e-9;v+=st)o+=`<line x1="${c0}" x2="${c1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`+T(c0-8,Y(v)+5,+v.toFixed(2),'end','m');
+ for(const x of[0,20,40,60])o+=T(X(x),yb+22,x,x===60?'end':'middle','m');o+=T((c0+c1)/2,yb+46,'temperature difference in K','middle','m')+T(c0+4,yt-10,'mass flow in kg/s','start','m');
+ let p='';for(let j=0;j<=120;j++){const x=60*(j/120)**2;p+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(flow(x,h,K).m).toFixed(1)}
+ o+=`<path d="${p}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(dT)}" cy="${Y(r.m)}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;$('sfv').innerHTML=o;
+ $('sftO').textContent=dT+' K';$('sfhO').textContent=h+' m';$('sfkO').textContent=K.toFixed(1);
+ $('sfR').innerHTML=`The density difference drives with <b>${r.dp.toFixed(2)}\u00a0Pa</b>. The flow is <b>${r.m.toFixed(3)}\u00a0kg/s</b> at <b>${(r.m/r.r/A).toFixed(2)}\u00a0m/s</b>.`}
+for(const i of['sft','sfh','sfk'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

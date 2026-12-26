@@ -1,0 +1,29 @@
+<div class="seg" role="group" aria-label="Block"><button type="button" id="bqP" aria-pressed="true">PRBS</button><button type="button" id="bqT" aria-pressed="false">PRTS</button><button type="button" id="bqM" aria-pressed="false">MFBS</button></div>
+<svg id="bqv" viewBox="0 0 760 380" role="img" aria-label="One period of the signal, and the amplitudes of its harmonics"></svg>
+<div class="ctl"><label for="bqN" id="bqL">Length of the register: <b id="bqO">5</b><input id="bqN" type="range" min="3" max="7" step="1" value="5"></label></div>
+<p class="read" id="bqR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const H=[1,2,4,8,16,32,64],SET=[[1,1,1,1,1,1,1],[1,-1,1,-1,1,-1,1],[.5,1,1,1.2,1.8,1.8,2]],GEN={3:[1,1,0,1],4:[1,1,0,0,1],5:[1,0,1,0,0,1],6:[1,1,0,0,0,0,1],7:[1,1,0,0,0,0,0,1]},TER={3:[1,2,2],4:[2,1,1,1]};
+// Each sequence as [end of the level as a fraction of the period, level]
+const prbs=n=>{const g=parseInt(GEN[n].join(''),2),N=2**n-1,o=[];let s=2**(n-1)+1;for(let i=1;i<=N;i++){o.push([i/N,s&1]);s<<=1;if(s>>n&1)s^=g}return o};
+const prts=n=>{const N=3**n-1,o=[];let s=[-1,...Array(n-2).fill(1),0];for(let i=1;i<=N;i++){let y=s.reduce((a,v,j)=>a+v*TER[n][j],0);y=((y%3)+3)%3;if(y===2)y=-1;s=[y,...s.slice(0,-1)];o.push([i/N,y])}return o};
+const mfbs=k=>{const f=t=>H.reduce((a,h,j)=>a+SET[k-1][j]*Math.cos(2*Math.PI*h*t),0),o=[],n=40000;let up=1;for(let i=1;i<=n;i++){let a=(i-1)/n,b=i/n;if((f(b)>0?1:0)!==up){for(let q=0;q<40;q++){const m=(a+b)/2;(f(m)>0?1:0)===up?a=m:b=m}o.push([(a+b)/2,up]);up=1-up}}o.push([1,up]);return o};
+const amp=(L,k)=>{let c=0,s=0,a=0;const w=2*Math.PI*k;for(const[b,y]of L){c+=y*(Math.sin(w*b)-Math.sin(w*a))/w;s+=y*(Math.cos(w*a)-Math.cos(w*b))/w;a=b}return 2*Math.hypot(c,s)};
+const mean=L=>{let a=0,m=0;for(const[b,y]of L){m+=y*(b-a);a=b}return m};window.binSeq={prbs,prts,mfbs,amp,mean};
+let kind='P';const R={P:[3,7,5],T:[3,4,3],M:[1,3,1]},val={P:5,T:3,M:1};
+function draw(){const v=+$('bqN').value;val[kind]=v;const L=kind==='P'?prbs(v):kind==='T'?prts(v):mfbs(v),sm=box('bqv',380,400),X=sm?34:52,E=sm?352:748,lo=kind==='T'?-1:0,yT=34,yB=126,py=y=>yB-(y-lo)/(1-lo)*(yB-yT),px=t=>X+t*(E-X);
+ let o=`<text x="${X}" y="16">Signal in one period</text>`,d=`M${X} ${py(L[0][1])}`,p=L[0][1];let a=0;for(const[b,y]of L){if(y!==p)d+=`V${py(y).toFixed(1)}`;d+=`H${px(b).toFixed(2)}`;p=y}
+ for(const y of kind==='T'?[-1,0,1]:[0,1])o+=`<line x1="${X}" x2="${E}" y1="${py(y)}" y2="${py(y)}" stroke="var(--rule)"/><text class="m" x="${X-8}" y="${py(y)+5}" text-anchor="end">${y<0?'−1':y}</text>`;
+ o+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="${sm?1.5:2}"/><text class="m" x="${X}" y="150">0</text><text class="m" x="${E}" y="150" text-anchor="end">1 period</text>`;
+ const z=sm?372:352,q0=196,mx=.65,qy=y=>z-y/mx*(z-q0),kx=k=>X+14+Math.log2(k)/7*(E-X-28);
+ o+=`<text x="${X}" y="180">Amplitude of each harmonic</text>`;for(const y of[0,.2,.4,.6])o+=`<line x1="${X}" x2="${E}" y1="${qy(y)}" y2="${qy(y)}" stroke="var(--rule)"/><text class="m" x="${X-8}" y="${qy(y)+5}" text-anchor="end">${y}</text>`;
+ let n=0;for(let k=1;k<=128;k++){const A=amp(L,k);if(A<.002)continue;n++;const own=kind!=='M'||H.includes(k);o+=`<line x1="${kx(k).toFixed(1)}" x2="${kx(k).toFixed(1)}" y1="${z}" y2="${qy(A).toFixed(1)}" stroke="${own?'var(--model)':'var(--mute)'}" stroke-width="${own?(kind==='M'?5:3):1}"/>`}
+ for(const k of sm?[1,4,16,64]:[1,2,4,8,16,32,64,128])o+=`<text class="m" x="${kx(k)}" y="${z+20}" text-anchor="middle">${k}</text>`;
+ $('bqv').innerHTML=o;$('bqO').textContent=v;$('bqL').firstChild.textContent=kind==='M'?'Set of weights: ':'Length of the register: ';
+ const N=kind==='P'?2**v-1:3**v-1,f=x=>x.toFixed(3);
+ $('bqR').innerHTML=kind==='M'?`The seven chosen harmonics (thick) have amplitudes of <b>${f(Math.min(...H.map(h=>amp(L,h))))}</b> to <b>${f(Math.max(...H.map(h=>amp(L,h))))}</b>. ${L.length-1} changes in a period; mean level <b>${f(mean(L))}</b>.`:`<b>${N}</b> steps in a period. Harmonic 1 has an amplitude of <b>${f(amp(L,1))}</b>, harmonic ${kind==='P'?`${Math.round(.443*N)} one of <b>${f(amp(L,Math.round(.443*N)))}</b>`:`${2*Math.round(.443*N/2)+1} one of <b>${f(amp(L,2*Math.round(.443*N/2)+1))}</b>; the even ones are missing`}. Mean level <b>${f(Math.abs(mean(L))<5e-4?0:mean(L))}</b>.`}
+const set=k=>{kind=k;for(const i of'PTM')$('bq'+i).setAttribute('aria-pressed',i===k);const n=$('bqN');n.min=R[k][0];n.max=R[k][1];n.value=val[k];draw()};for(const i of'PTM')$('bq'+i).onclick=()=>set(i);$('bqN').oninput=draw;small.addEventListener('change',draw);set('P');
+}
+</script>

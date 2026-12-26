@@ -10,5 +10,6 @@ algorithm
     derivative=specificHeatCapacityCp_T_der,
     Documentation(info="<html>
 <p>Specific heat capacity at constant pressure in J/(kg.K) as a straight line in temperature: <code>cp_T_coef[1]*T + cp_T_coef[2]</code>. The medium supplies the two coefficients <code>cp_T_coef</code>. Without them the value is the constant <code>cp_const</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/PartialSimpleMedium_other/specificHeatCapacityCp_T.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end specificHeatCapacityCp_T;

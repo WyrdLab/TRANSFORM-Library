@@ -14,5 +14,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Dow] Dow Chemical Company. <i>DOWTHERM A Heat Transfer Fluid</i>. Technical data sheet, form 176-01472.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/DOWTHERM/Utilities_DOWTHERM_A/cp_T.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end cp_T;

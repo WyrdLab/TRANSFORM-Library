@@ -9,7 +9,9 @@ model PowerSensor "Sensor for the power from port_a to port_b"
   TRANSFORM.Electrical.Interfaces.ElectricalPowerPort_Flow port_b "Port where positive power leaves" annotation (
       Placement(transformation(extent={{90,-10},{110,10}},rotation=0),
         iconTransformation(extent={{90,-10},{110,10}})));
-  Modelica.Blocks.Interfaces.RealOutput W
+  Modelica.Blocks.Interfaces.RealOutput W(
+    quantity="Power",
+    unit="W")
     "Power flowing from port_a to port_b" annotation (Placement(
         transformation(
         origin={0,110},
@@ -25,6 +27,7 @@ equation
   annotation (defaultComponentName="sensorW",
                      Documentation(info="<html>
 <p>Power that flows from <code>port_a</code> to <code>port_b</code>, without loss; it is negative when it flows the other way. The frequency is the same at both ports.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Sensors/PowerSensor.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"),
     Icon(graphics={
         Text(

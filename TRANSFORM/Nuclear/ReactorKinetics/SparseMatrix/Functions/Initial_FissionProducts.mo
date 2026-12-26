@@ -5,23 +5,23 @@ extends TRANSFORM.Icons.UnderConstruction;
 
   input Integer nC "# of isotopes";
   input SItf.NeutronFlux phi "Neutron flux";
-  input SItf.InverseTime[nC] lambdas "Decay constants for each fission product";
-  input Integer l_lambdas_col[:];
-  input Integer l_lambdas_count[nC];
+  input SItf.InverseTime[nC] lambdas "Decay constant of each isotope";
+  input Integer l_lambdas_col[:] "Index of the parent isotope of each l_lambdas entry";
+  input Integer l_lambdas_count[nC] "# of l_lambdas entries of each daughter isotope";
   input Real l_lambdas[size(l_lambdas_col, 1)]=fill(0, size(l_lambdas_col, 1))
-    "need to correct uni - Matrix of parent sources (e.g., sum(column) = 0, 1, or 2)*lambdas for each fission product 'daughter'. Row is daughter, Column is parent.";
+    "Decay constant of the parent times daughters per decay, in 1/s";
 
   input SI.Area sigmasA[nC]=fill(0, nC)
     "Microscopic absorption cross-section";
-  input Integer f_sigmasA_col[:];
-  input Integer f_sigmasA_count[nC];
+  input Integer f_sigmasA_col[:] "Index of the parent isotope of each f_sigmasA entry";
+  input Integer f_sigmasA_count[nC] "# of f_sigmasA entries of each daughter isotope";
   input Real f_sigmasA[size(f_sigmasA_col, 1)]=fill(0, size(f_sigmasA_col, 1))
-    "need to correct units";
+    "Cross-section of the parent times daughters per reaction, in m2";
 
   input SItf.ExtraPropertyExtrinsic mCs_guess[nC]
-    "Number of fission product atoms per group per volume";
+    "Guess values, and the amounts of the isotopes in i_noGen";
 
-  input Integer i_noGen[:]={0};
+  input Integer i_noGen[:]={0} "Indices of the isotopes that keep their value of mCs_guess";
 
   output SItf.ExtraPropertyExtrinsic mCs[nC]
     "0 for an isotope that neither decays nor absorbs neutrons, as it has no equilibrium";
@@ -30,7 +30,7 @@ protected
   SItf.ExtraPropertyExtrinsic mCs_start[nC]=mCs_guess;
   Real loss "Decay and absorption per atom";
   Real it=0;
-  Real itmax=max(10, nC + 1) "One pass per isotope of a chain, and one that confirms";
+  Real itmax=max(1000, nC + 1) "A chain needs one pass per isotope and one that confirms, a loop in the data more";
   Real error=100;
   Real error_min=1e-10;
   Integer iL "# of l_lambdas entries of the isotopes before j";
@@ -77,7 +77,9 @@ algorithm
     mCs_start := mCs;
     it := it + 1;
   end while;
+  assert(error <= error_min, "The equilibrium amounts of the isotopes were not found in " + String(itmax) + " passes. Check the parents in the data, or give mCs_start.", AssertionLevel.warning);
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Functions/Initial_FissionProducts.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Initial_FissionProducts;

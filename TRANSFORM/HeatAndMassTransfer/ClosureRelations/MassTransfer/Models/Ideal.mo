@@ -12,5 +12,6 @@ equation
 <ul>
 <li>The mass transfer coefficients and the Sherwood numbers are reported as infinite, and the Schmidt numbers have no meaning. Do not use them in other equations.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/MassTransfer/Models/Ideal.html\">Sherwood numbers and mass transfer coefficients</a> (web page).</p>
 </html>"));
 end Ideal;

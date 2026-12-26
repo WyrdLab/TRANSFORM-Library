@@ -1,0 +1,33 @@
+<div class="seg" role="group" aria-label="Kind of heat exchanger"><button type="button" id="xsS" aria-pressed="true">Shell and tube</button><button type="button" id="xsC" aria-pressed="false">Tube in tube</button><button type="button" id="xsP" aria-pressed="false">Plates</button><button type="button" id="xsK" aria-pressed="false">Printed circuit</button></div>
+<svg id="xsV" viewBox="0 0 760 300" role="img" aria-label="Section across the flow of a heat exchanger, with the names of the sizes"></svg>
+<p class="read" id="xsO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+let k='S';const A='fill="var(--port)" fill-opacity=".35" stroke="none"',B='fill="var(--model)" fill-opacity=".18" stroke="none"',W='#dc2626',T={
+S:'<code>ShellAndTubeHX</code>: heat passes through the round tubes. <code>D_i_shell</code> is 0 unless the bundle sits around a core.',
+C:'<code>ConcentricTubeHX</code>: heat passes through the inner tube only. <code>D_o_shell</code> is the inner diameter of the outer tube.',
+P:'<code>CompactPlateHX</code>, order <code>Tube-Shell</code> with <code>nPairs</code> = 2: heat passes through the three plates between channels, not through the outer faces.',
+K:'<code>PrintedCircuitHX</code>, order <code>Tube-Shell</code>: one unit is one tube channel and one shell channel. With the default sizes neighboring channels touch, so give the real pitch.'};
+function draw(){const sm=box('xsV',300,380),cx=sm?160:260,cy=sm?150:150;let s='';const lead=(x,y,X,Y,t,an='start')=>`<circle cx="${f(x)}" cy="${f(y)}" r="3" fill="var(--ink)"/>`+ln(x,y,X,Y,'var(--ink)','')+tx(X+(an==='start'?5:an==='end'?-5:0),Y+(an==='middle'?16:4),t,an);
+ if(k==='S'||k==='C'){const R=k==='S'?110:100;s+=`<circle cx="${cx}" cy="${cy}" r="${R}" ${B}/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  const tube=(x,y,r,t)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r+t/2}" fill="var(--bg)" stroke="${W}" stroke-width="${t}"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" ${A}/>`;
+  if(k==='S'){for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++){const x=i*38+(j%2?19:0),y=j*33;if(Math.hypot(x,y)<92)s+=tube(cx+x,cy+y,9,4)}}else s+=tube(cx,cy,44,8);
+  s+=ar(cx-R,cy+R+14,cx+R,cy+R+14)+tx(cx,cy+R+32,'D_o_shell');
+  const q=k==='S'?[76,0,9]:[0,0,44],lx=sm?cx+R-12:cx+R+50;
+  s+=k==='S'?(sm?lead(cx+76,cy-3,322,26,'dimension_tube','end').replace(/x="[^"]*" y="[^"]*" text-anchor="end"/,'x="352" y="16" text-anchor="end"')+lead(cx+76,cy+11,300,330,'th_wall','middle')+lead(cx-57,cy+33,60,330,'nTubes = 27','middle').replace('27',String((s.match(/stroke="#dc2626"/g)||[]).length)):lead(cx+76,cy-3,lx,cy-50,'dimension_tube, inner diameter')+lead(cx+76,cy+11,lx,cy,'th_wall')+lead(cx+57,cy+33,lx,cy+50,'nTubes = '+(s.match(/stroke="#dc2626"/g)||[]).length))
+   :ar(cx-43,cy,cx+43,cy)+(sm?tx(cx,cy-60,'dimension_tube')+lead(cx+34,cy+34,300,330,'th_wall','middle'):tx(cx,cy-8,'dimension_')+tx(cx,cy+18,'tube')+lead(cx+34,cy+34,lx,cy+60,'th_wall'));
+ }
+ if(k==='P'){const w=sm?170:240,x=sm?24:120,h=40,t=7,y0=40;let y=y0;for(let i=0;i<4;i++){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${i%2?B:A}/>`+tx(x+w/2,y+h/2+5,i%2?'shell':'tube');if(i<3)s+=`<rect x="${x}" y="${y+h}" width="${w}" height="${t}" fill="${W}"/>`;y+=h+t}
+  s+=ln(x,y0,x+w,y0,'var(--ink)','',3)+ln(x,y-t,x+w,y-t,'var(--ink)','',3)+ar(x,y+14,x+w,y+14)+tx(x+w/2,y+32,'width')+ar(x+w+12,y0,x+w+12,y0+h)+tx(x+w+20,y0+25,'height_tube','start')+ar(x+w+12,y0+h+t,x+w+12,y0+2*h+t)+tx(x+w+20,y0+h+t+25,'height_shell','start')+lead(x+w-10,y0+2*h+1.5*t,x+w+28,y0+2*h+1.5*t+24,'th_wall');}
+ if(k==='K'){const p=sm?76:96,r=sm?27:34,t=sm?52:62,x=sm?20:90,y0=45,n=3,w=p*n;for(let i=0;i<4;i++){const y=y0+i*t;s+=`<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="var(--mute)" fill-opacity=".35" stroke="var(--ink)" stroke-width="1.5"/>`;for(let j=0;j<n;j++)s+=`<path d="M${x+p*(j+.5)-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0z" fill="var(--bg)" stroke="none"/><path d="M${x+p*(j+.5)-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0z" ${i%2?B:A}/>`+(j===0?tx(x+p*(j+.5),y+16,i%2?'shell':'tube'):'')}
+  s+=ar(x+p*1.5,y0-10,x+p*2.5,y0-10)+tx(x+p*2,y0-18,'pitch_tube')+ar(x+w+12,y0,x+w+12,y0+t)+tx(x+w+20,y0+t/2+5,'th_tube','start')+ar(x+w+12,y0+t,x+w+12,y0+2*t)+tx(x+w+20,y0+1.5*t+5,'th_shell','start')+ar(x+p*2.5,y0+2*t,x+p*2.5+r*.72,y0+2*t+r*.68)+(sm?lead(x+p*2.5+10,y0+2*t+8,x+w+8,y0+2.5*t+8,'r_tube'):lead(x+p*2.5+12,y0+2*t+11,x+w+22,y0+2.5*t+5,'r_tube'));}
+ const lg=sm?374:285,lx=sm?10:500;if(sm){s+=`<rect x="${lx}" y="${lg-12}" width="14" height="14" ${A}/>`+tx(lx+20,lg,'tube side','start')+`<rect x="${lx+115}" y="${lg-12}" width="14" height="14" ${B}/>`+tx(lx+135,lg,'shell side','start')}else{s+=`<rect x="${lx}" y="${lg-12}" width="14" height="14" ${A}/>`+tx(lx+20,lg,'tube side','start')+`<rect x="${lx+110}" y="${lg-12}" width="14" height="14" ${B}/>`+tx(lx+130,lg,'shell side','start')}
+ $('xsV').innerHTML=s;$('xsO').innerHTML=T[k]}
+for(const i of 'SCPK')$('xs'+i).onclick=()=>{k=i;for(const j of 'SCPK')$('xs'+j).setAttribute('aria-pressed',i===j);draw()};small.addEventListener('change',draw);draw();
+}
+</script>

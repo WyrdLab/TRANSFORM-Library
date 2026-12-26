@@ -19,7 +19,7 @@ algorithm
   end if;
   y := pos*y_int + (1 - y_int)*neg;
 
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Smooth step from <code>neg</code> to <code>pos</code> in the shape of a cubic that first runs back, which starts gently and ends abruptly: <code>f(s) = 4*s^3 - 3*s^2</code>. <a href=\"modelica://TRANSFORM.Math.Easing.PartialEasing\">PartialEasing</a> gives the meaning of <code>s</code> and how <code>easeIn</code> uses <code>f(s)</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
@@ -27,5 +27,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Easings] A. Sitnik and I. Solovev, <i>Easing Functions Cheat Sheet</i>, https://easings.net.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/Easing/Back/easeIn.html\">Smooth steps of different shapes (easing)</a> (web page).</p>
 </html>"));
 end easeIn;

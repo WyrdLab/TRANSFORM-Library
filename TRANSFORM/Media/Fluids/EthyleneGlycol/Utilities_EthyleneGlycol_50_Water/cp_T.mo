@@ -15,5 +15,6 @@ algorithm
 <h4>References</h4>
 <p>[MEGlobal] MEGlobal. <i>Ethylene Glycol Product Guide</i>.</p>
 <p>[Dow2008] Dow Chemical Company. <i>Engineering and Operating Guide for DOWTHERM SR-1 and DOWTHERM 4000 Inhibited Ethylene Glycol-based Heat Transfer Fluids</i>. Form 180-01190, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/EthyleneGlycol/Utilities_EthyleneGlycol_50_Water/cp_T.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end cp_T;

@@ -26,6 +26,10 @@ model ArrheniusEquation "Mass diffusion | Arrhenius | D_ab0*exp(-(Ea/(R*T))^beta
                       "Coefficients, column 1 = D_ab0, column 2 = Ea [J/mol]"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
+  assert(
+    nC == 0 or use_RecordData or sum(D_abs0) > 0,
+    "The diffusion coefficient is 0 for every substance, so nothing diffuses. Enter D_ab0 or D_abs0, or set use_RecordData = true for the rows of data",
+    AssertionLevel.warning);
   if use_RecordData then
     for i in 1:nC loop
       D_abs[i] = data.table[iTable[i], 1]*exp(-(data.table[iTable[i], 2]/(R*T))^
@@ -76,5 +80,6 @@ equation
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
 <p>[Tanabe1984] Tanabe, T., Yamanishi, Y., Sawada, K. and Imoto, S. <i>Hydrogen Transport in Stainless Steels</i>. Journal of Nuclear Materials 122 &amp; 123, 1568-1572, 1984.</p>
 <p>[Causey2012] Causey, R. A., Karnesky, R. A. and San Marchi, C. <i>Tritium Barriers and Tritium Diffusion in Fusion Reactors</i>. In: Konings, R. J. M. (Ed.), Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/MassDiffusionCoefficient/Models/ArrheniusEquation.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ArrheniusEquation;

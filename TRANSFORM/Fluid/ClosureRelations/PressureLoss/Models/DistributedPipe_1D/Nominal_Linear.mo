@@ -15,6 +15,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Friction proportional to the mass flow rate, through one point given by <code>dp_nominal</code> and <code>m_flow_nominal</code>, with static head. <code>dp_nominal</code> does not include static head, and each flow segment gets the same share of it, whatever its length.</p>
+<p>Friction proportional to the mass flow rate, through one point given by <code>dp_nominal</code> and <code>m_flow_nominal</code>, with static head. <code>dp_nominal</code> does not include static head, and each flow segment gets the same share of it, whatever its length. Set both values: with the defaults, 1 Pa at 1 kg/s, there is almost no friction.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/Nominal_Linear.html\">Pressure drop in pipe models, single phase</a> (web page).</p>
 </html>"));
 end Nominal_Linear;

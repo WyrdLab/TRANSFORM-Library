@@ -1,7 +1,7 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
 model Adiabatic "Adiabatic boundary condition"
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.HeatPort_Flow port annotation (Placement(transformation(extent={{
+  Interfaces.HeatPort_Flow port "Heat port without heat flow" annotation (Placement(transformation(extent={{
             90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,10}})));
 equation
   port.Q_flow = 0;
@@ -31,7 +31,8 @@ equation
           textColor={0,0,255},
           visible=showName)}),
     Documentation(info="<html>
-<p>This model defines an adiabatic boundary condition (Q_flow = 0) for all nodes.</p>
+<p>Closed boundary: no heat flows through its port (<code>Q_flow</code> = 0). A heat port that is left open passes no heat either; this component shows the intention.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/Adiabatic.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end Adiabatic;

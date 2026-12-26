@@ -13,7 +13,7 @@ record Isotopes_TeIXeU
     extraPropertiesNames={"te135","i135","xe135","u235"},
     SIZZZAAA= fill(0, nC),
     C_nominal=fill(1e26, nC),
-    molarMass={0.1276,0.135918,0.13490723,0.23504393},
+    molarMass={0.13491656,0.13491006,0.13490723,0.23504393},
     actinideIndex = {4},
     lambdas={log(2)/19,log(2)/23760,log(2)/32760,0},
     sigmasA=1e-28*{0,0,2.6e6,686.8},
@@ -47,5 +47,6 @@ record Isotopes_TeIXeU
 </ul>
 <h4>References</h4>
 <p>[ENDF] Brown, D. A., et al. <i>ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library</i>. Nuclear Data Sheets 148, 1, 2018.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Data/Isotopes/Isotopes_TeIXeU.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_TeIXeU;

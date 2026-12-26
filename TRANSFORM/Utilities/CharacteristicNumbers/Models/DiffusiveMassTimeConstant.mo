@@ -26,5 +26,6 @@ algorithm
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Approximate time for a change in concentration to penetrate the distance <code>L</code> by diffusion, <code>tau = L^2/(4*D_ab)</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/Models/DiffusiveMassTimeConstant.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end DiffusiveMassTimeConstant;

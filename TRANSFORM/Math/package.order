@@ -5,6 +5,7 @@ cubicRoots_Real
 cubicRoots_SingleReal
 spliceSigmoid
 sigmoid
+sigmoid_der
 spliceTanh
 spliceTanh_der
 spliceCosN
@@ -22,7 +23,9 @@ logspace
 logspace_dx
 besselJ
 besselI
+besselI_der
 besselK
+besselK_der
 besselY
 gamma_Lanczos
 factorial
@@ -52,6 +55,8 @@ arrheniusEquation
 cumulativeSum
 mean
 cspline
+csplineIntegral
+csplineIntegral_der
 cubicHermiteSpline
 cubicHermiteSplineLinearExtrapolation
 splineDerivatives

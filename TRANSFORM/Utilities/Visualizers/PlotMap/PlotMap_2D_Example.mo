@@ -11,5 +11,6 @@ model PlotMap_2D_Example "PlotMap_2D with an image of the library"
            {1,1})),
     Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Utilities.Visualizers.PlotMap.PlotMap_2D\">PlotMap_2D</a> set up for an image that is part of the library, as a pattern for a map of your own: extend <a href=\"modelica://TRANSFORM.Utilities.Visualizers.PlotMap.PlotMap_2D\">PlotMap_2D</a> the same way with your image, the values of its axes and the corners.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/PlotMap/PlotMap_2D_Example.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PlotMap_2D_Example;

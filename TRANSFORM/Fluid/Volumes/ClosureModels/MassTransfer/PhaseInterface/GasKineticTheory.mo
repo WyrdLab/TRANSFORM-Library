@@ -13,5 +13,6 @@ equation
 <ul>
 <li><code>f</code> is the fraction of the striking molecules that enter the liquid. The default 1 gives the largest possible rate.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/PhaseInterface/GasKineticTheory.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end GasKineticTheory;

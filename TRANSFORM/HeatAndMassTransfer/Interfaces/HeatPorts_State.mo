@@ -2,7 +2,11 @@ within TRANSFORM.HeatAndMassTransfer.Interfaces;
 connector HeatPorts_State
   "Heat port array that sets T; add its size after dragging"
   extends HeatPort;
-  annotation (defaultComponentName="heatPorts",
+  annotation (Documentation(info="<html>
+<p>Array form of <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Interfaces.HeatPort_State\">HeatPort_State</a>, with a tall icon that gives room for several connections.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/HeatPorts_State.html\">Connectors</a> (web page).</p>
+</html>"),
+    defaultComponentName="heatPorts",
        Icon(coordinateSystem(
         preserveAspectRatio=false,
         extent={{-50,-200},{50,200}}), graphics={

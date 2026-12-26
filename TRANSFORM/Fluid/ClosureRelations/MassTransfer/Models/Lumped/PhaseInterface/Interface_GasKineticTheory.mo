@@ -14,5 +14,6 @@ equation
 <ul>
 <li>Evaporation uses the same <code>f</code> and the vapor temperature as well.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/PhaseInterface/Interface_GasKineticTheory.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end Interface_GasKineticTheory;

@@ -7,7 +7,7 @@ record Ts "Start temperatures of nodes between two ports"
          linspace(T_a_start,T_b_start,n)
       else
         {(T_a_start+T_b_start)/2} "Start temperature of each node, from port_a to port_b"
-    annotation(Evaluate=true, Dialog(tab = "Initialization",group="Start Value: Temperature"));
+    annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>

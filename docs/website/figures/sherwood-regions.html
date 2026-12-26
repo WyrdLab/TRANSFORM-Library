@@ -1,0 +1,20 @@
+<svg id="shv" viewBox="0 0 760 300" role="img" aria-label="Sherwood number against Reynolds number, both axes logarithmic"></svg>
+<div class="ctl"><label for="shR">Reynolds number: <b id="shRO"></b><input id="shR" type="range" min="1" max="5" step="0.01" value="3"></label><label for="shS">Schmidt number: <b id="shSO"></b><input id="shS" type="range" min="0" max="3.5" step="0.01" value="2.83"></label><label for="shL">Pipe length over diameter: <b id="shLO"></b><input id="shL" type="range" min="1" max="4" step="0.01" value="2.7"></label></div>
+<p class="read" id="shO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const spl=(p,n,x,d)=>x>=d?p:x<=-d?n:n+(p-n)*(1+Math.tanh(Math.tan(Math.PI/2*x/d)))/2;
+const lam=(R,S,l)=>Math.max(1.86*Math.cbrt(R*S/l),3.66),tur=(R,S)=>.023*R**.8*S**.4,sh=(R,S,l)=>spl(tur(R,S),lam(R,S,l),R-3150,850);window.sherwood=sh;
+const n3=x=>x<100?x.toPrecision(2):Math.round(+x.toPrecision(3)).toString().replace(/\B(?=(\d{3})+$)/g,x>=10000?'\u00a0':'');
+function draw(){const R=10**+$('shR').value,S=10**+$('shS').value,l=10**+$('shL').value,s=box('shv',300,290),W=s?352:748,H=s?238:250,L=s?48:60,X=r=>L+(Math.log10(r)-1)/4*(W-L),Y=v=>H-(Math.log10(v)-.3)/3.7*(H-26);
+ let o=`<rect x="${X(2300).toFixed(1)}" y="26" width="${(X(4000)-X(2300)).toFixed(1)}" height="${H-26}" fill="var(--rule)" opacity=".6"/>`;
+ for(const r of[10,100,1000,10000,100000])if(!(s&&r==10000))o+=`<path d="M${X(r).toFixed(1)} ${H}V26" stroke="var(--rule)"/><text x="${X(r).toFixed(1)}" y="${H+20}" text-anchor="${r==100000?'end':'middle'}">${n3(r)}</text>`;
+ for(const v of[10,100,1000])o+=`<path d="M${L} ${Y(v).toFixed(1)}H${W}" stroke="var(--rule)"/><text x="${L-6}" y="${(Y(v)+5).toFixed(1)}" text-anchor="end">${v}</text>`;
+ let d='';for(let i=0;i<=320;i++){const r=10**(1+4*i/320);d+=(d?'L':'M')+X(r).toFixed(1)+' '+Y(sh(r,S,l)).toFixed(1)}
+ const v=sh(R,S,l);o+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(R).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="6" fill="var(--port)"/><text x="${L+4}" y="16">Sherwood number</text><text x="${((L+W)/2).toFixed(0)}" y="${H+42}" text-anchor="middle">Reynolds number</text>`;
+ $('shv').innerHTML=o;$('shRO').textContent=n3(R);$('shSO').textContent=n3(S);$('shLO').textContent=n3(l);
+ $('shO').innerHTML=`Sherwood number <b>${v<100?v.toPrecision(3):v.toFixed(0)}</b>: ${R<=2300?(1.86*Math.cbrt(R*S/l)>3.66?'laminar, still developing over the length of the pipe':'laminar, lower limit of a long pipe'):R<4000?'joining curve':'turbulent formula'+(R<10000?', below its own range (above 10 000)':'')}.`}
+for(const i of['shR','shS','shL'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

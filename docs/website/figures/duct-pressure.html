@@ -1,0 +1,20 @@
+<svg id="dpv" viewBox="0 0 760 330" role="img" aria-label="Two vessels joined by a short duct, and below it the pressure along the way: at the ports of the models and at a gauge in the wall"></svg>
+<div class="ctl"><label for="dpk">Loss coefficient of the entrance: <b id="dpkO"></b><input id="dpk" type="range" min="0.05" max="1" step="0.05" value="0.5"></label></div>
+<p class="read" id="dpR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const P=1500,rho=998.25,S=Math.PI/4*.05**2,duct=(a,b)=>{const q=P/(a+b),v=Math.sqrt(2*q/rho);return{q,v,m:rho*S*v}};window.ductFlow=(a,b)=>duct(a,b).m;
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`;
+function draw(){const a=+$('dpk').value,b=1,d=duct(a,b),s=box('dpv',330,340),x0=s?48:70,x1=s?350:745,e1=x0+(x1-x0)*.28,e2=x0+(x1-x0)*.72,mid=(e1+e2)/2;
+ let o=`<path d="M${x0} 12H${e1}V44H${e2}V12H${x1}M${x0} 100H${e1}V68H${e2}V100H${x1}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M${mid-30} 56h60m-10-7l10 7-10 7" fill="none" stroke="var(--model)" stroke-width="3"/>`+T((x0+e1)/2,61,'vessel')+T((x1+e2)/2,61,'vessel');
+ const yb=s?300:290,yt=150,Q=p=>yb-(p+500)/2000*(yb-yt),in1=P-a*d.q,g=in1-d.q;
+ for(const p of[-500,0,500,1000,1500])o+=`<line x1="${x0}" x2="${x1}" y1="${Q(p)}" y2="${Q(p)}" stroke="var(--rule)"/>`+T(x0-6,Q(p)+5,String(p).replace('-','−'),'end','m');
+ o+=T(x0-6,134,'Pa','end','m')+`<path d="M${e1} 104V${yb}M${e2} 104V${yb}" stroke="var(--mute)" stroke-dasharray="3 4" fill="none"/>`;
+ const L=(p,c,w)=>`<path d="M${x0} ${Q(P)}H${e1-8}L${e1+8} ${Q(p)}H${e2-8}L${e2+8} ${Q(0)}H${x1}" fill="none" stroke="${c}" stroke-width="3"${w}/>`;
+ o+=L(g,'var(--port)',' stroke-dasharray="8 4"')+L(in1,'var(--model)','')+T(mid,Q(in1)-9,'port of the models')+T(mid,Q(g)-9,s?'gauge in the wall':'gauge in the wall of the duct')+T((x0+x1)/2,yb+26,'pressure above the second vessel','middle','m');
+ $('dpv').innerHTML=o;$('dpkO').textContent=a.toFixed(2);
+ $('dpR').innerHTML=`Flow <b>${d.m.toFixed(2)} kg/s</b> at ${d.v.toFixed(2)} m/s. The entrance loses <b>${(a*d.q).toFixed(0)} Pa</b> and the exit <b>${(b*d.q).toFixed(0)} Pa</b>. A gauge in the duct reads ${d.q.toFixed(0)} Pa less than the ports of the models show.`}
+$('dpk').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

@@ -84,6 +84,7 @@ input SI.CoefficientOfHeatTransfer alphas_ambient[pipe.geometry.nV] = fill(10,pi
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb) "Fluid in the pipe"
@@ -286,5 +287,6 @@ another port on that volume.
 <li>The wall is a cylinder whose inside has the area of the first heat transfer surface. For a channel that is not round, choose the thicknesses so that the wall has the right mass.</li>
 <li>With <code>nParallel</code> above 1, wall and insulation stand for those of all pipes together: their <code>length</code> is <code>nParallel</code> times that of the pipe, and <code>Q_gen</code> is the heat of all walls.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_withWallAndInsulation.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"));
 end GenericPipe_withWallAndInsulation;

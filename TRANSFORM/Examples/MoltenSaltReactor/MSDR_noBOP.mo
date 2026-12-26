@@ -921,7 +921,6 @@ parameter SI.MoleFraction Li6_molefrac = 1.0-Li7_molefrac
   TRANSFORM.Fluid.TraceComponents.TraceDecayAdsorberBed adsorberBed(
     nV=10,
     redeclare package Medium = Medium_OffGas,
-    d_adsorber=data_OFFGAS.d_carbon,
     cp_adsorber=data_OFFGAS.cp_carbon,
     tau_res=data_OFFGAS.delay_charcoalBed,
     R=data_OFFGAS.dp_carbon/data_OFFGAS.m_flow_He_adsorber,

@@ -14,6 +14,7 @@ annotation (
 defaultComponentName="check",
 Documentation(info="<html>
 <p>Shows by how much two signals differ: the output is 0 where <code>abs(u1 - u2) &lt; threshold</code>, otherwise <code>u2 - u1</code>. To stop the simulation instead, use <a href=\"modelica://TRANSFORM.Utilities.Diagnostics.AssertEquality\">AssertEquality</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Diagnostics/CheckEquality.html\">Checks, errors and text output</a> (web page).</p>
 </html>",
 revisions="<html>
 </html>"),

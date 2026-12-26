@@ -4,10 +4,11 @@ model Cylinder_2D_r_z "Cylinder | 2D | Divided in r and z"
       final ns={nR,nZ}, final figure=2);
   parameter Integer nR(min=1) = 1 "# of nodes in r-direction";
   parameter Integer nZ(min=1) = 1 "# of nodes in z-direction";
-
-  //todo: make r_inner rs_inner? allow cylinder of different geoemtry on inner surface. Already permitted on outer surface... Do for all cylinder and sphere geometries.. 1D and 3D as well?
   input SI.Length r_inner=0
     "Inner radius"
+    annotation (Dialog(group="Inputs"));
+  input SI.Length rs_inner[nZ]=fill(r_inner, nZ)
+    "Inner radius at each axial position, if it differs along z"
     annotation (Dialog(group="Inputs"));
   input SI.Length r_outer=1 "Specify outer radius or drs in r-dimension"
     annotation (Dialog(group="Inputs"));
@@ -18,10 +19,11 @@ model Cylinder_2D_r_z "Cylinder | 2D | Divided in r and z"
     annotation (Dialog(group="Inputs"));
   input SI.Length length_z=1 "Specify overall length or dzs in z-dimension"
     annotation (Dialog(group="Inputs"));
+  // A product of matrices, not an array comprehension, with which the wall can lose its start temperature
   input SI.Length drs[nR,nZ](each min=0) = fill(
-    (r_outer - r_inner)/nR,
+    1,
     nR,
-    nZ) "Unit volume lengths of r-dimension"
+    1)*transpose(matrix((fill(r_outer, nZ) - rs_inner)/nR)) "Unit volume lengths of r-dimension"
     annotation (Dialog(group="Inputs"));
   input SI.Angle dthetas[nR,nZ](each min=0) = fill(
     angle_theta,
@@ -40,13 +42,14 @@ initial equation
   closedDim_1 = fill(false,nZ);
   closedDim_2 = fill(false,nR);
 equation
+  assert(noEvent(max(thetas + 0.5*dthetas) < 2*Modelica.Constants.pi*1.01), "The angle around the axis is larger than a full circle: angles are in radians.");
   // Equations, not an algorithm section: a tool must be able to differentiate Vs.
   // With an algorithm section, OpenModelica (and Dymola in some models) could not
   // keep materials.T as the conduction states and ignored Ts_start.
   for k in 1:nZ loop
-    rs[1, k] = r_inner + 0.5*drs[1, k];
+    rs[1, k] = rs_inner[k] + 0.5*drs[1, k];
     for i in 2:nR loop
-      rs[i, k] = r_inner + sum(drs[1:i - 1, k]) + 0.5*drs[i, k];
+      rs[i, k] = rs_inner[k] + sum(drs[1:i - 1, k]) + 0.5*drs[i, k];
     end for;
   end for;
   for i in 1:nR loop
@@ -124,5 +127,6 @@ A_z = 1/2*(r_b^2 - r_a^2)*dtheta              at constant z
 <li>In a body without a hole (<code>r_inner</code> = 0) the face at <code>port_a1</code> has no area. Hide the state there (<code>exposeState_a1 = false</code>) and use <code>ParabolicFlux</code>, for trace substances <code>ParabolicFluxMass</code>: it finds the value at the axis itself and is exact for steady, uniform heating at constant conductivity. With <code>ForwardDifference_1O</code> or <code>ForwardDifferenceMass_1O</code> expose the state, because otherwise nothing sets the value at the port. That costs accuracy: the innermost volume then has the value of its axis.</li>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Cylinder_2D_r_z.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Cylinder_2D_r_z;

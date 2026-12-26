@@ -1,6 +1,8 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model SharpEdgedAdaptor "Sudden change between two flow areas (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   parameter Boolean use_Dimension=true
     "= true to use dimensions_ab, false crossAreas_ab and perimeters_ab"
     annotation (Evaluate=true);
@@ -14,7 +16,7 @@ model SharpEdgedAdaptor "Sudden change between two flow areas (minor loss)"
     "Wetted perimeter at {port_a,port_b}"
     annotation (Dialog(group="Inputs", enable=not use_Dimension));
   input SItf.NonDim CFs[4]={1.0,1.0,1.0,1.0}
-    "Expansion correction factors: {Laminar expansion, Turbulent expansion, Laminar contraction, Turbulent contraction}"
+    "Correction factors of the loss coefficient: {Laminar expansion, Turbulent expansion, Laminar contraction, Turbulent contraction}"
     annotation (Dialog(group="Inputs"));
   SI.ReynoldsNumber Re "Reynolds number in the smaller area";
   SItf.NonDim K_ab "Minor loss coefficient if flow a->b";
@@ -75,5 +77,10 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Loss at a sudden change between two flow areas: an expansion for flow toward the larger one, a contraction for flow toward the smaller one, in either direction. <code>K</code> refers to the velocity in the smaller area. What <code>dp</code> leaves out at a change of area is on <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew\">BaseClasses.PartialResistancenew</a>.</p>
+<h4>Use</h4>
+<ul>
+<li>For areas that are not round set <code>use_Dimension = false</code> and give <code>crossAreas_ab</code> and <code>perimeters_ab</code>. Otherwise the areas are those of circles, also when <code>dimensions_ab</code> holds hydraulic diameters.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/SharpEdgedAdaptor.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end SharpEdgedAdaptor;

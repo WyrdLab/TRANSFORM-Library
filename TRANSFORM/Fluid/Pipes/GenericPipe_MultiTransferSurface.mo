@@ -10,12 +10,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     T_effective=sum(mediums.T .* ms/sum(ms)),
     T_max=max(mediums.T),
     xpos_norm=summary.xpos/sum(geometry.dlengths),
-    xpos=cat(
-        1,
-        {0.5*geometry.dlengths[1]},
-        {sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 2:
-          nV - 1},
-        {sum(geometry.dlengths) - 0.5*geometry.dlengths[nV]}))
+    xpos={sum({(if j < i then 1 elseif j == i then 0.5 else 0)*geometry.dlengths[j] for j in 1:nV}) for i in 1:nV})
     "Convenience quantities for analysis and visualization"
     annotation (Placement(transformation(extent={{80,-100},{100,-80}})));
   parameter Boolean allowFlowReversal = true
@@ -30,6 +25,8 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
   parameter Real nParallel=1 "# of parallel components";
   //extends TRANSFORM.Fluid.Pipes.ClosureModels.Geometry.PipeIcons(final figure=geometry.figure);
   extends BaseClasses.PartialDistributedVolume(
+    final ds_slip=flowModel.ds_slip,
+    final us_slip=flowModel.us_slip,
     final Vs=geometry.Vs,
     final nV= geometry.nV,
     ps_start=linspace_1D(
@@ -98,7 +95,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
   parameter SI.MassFlowRate[nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Initialization", group=
+      nV + 1) "Mass flow rates" annotation (Dialog(tab="Initialization", group=
          "Start Value: Mass Flow Rate"));
   // Geometry Model
   replaceable model Geometry =
@@ -126,6 +123,11 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     final dheights=dheightsFM,
     final states=statesFM,
     final vs=vsFM,
+    final ds_flux=dsFM_flux,
+    final nHeld=if use_slipMass then nV else 0,
+    final ps_held={mediums[i].p for i in 1:(if use_slipMass then nV else 0)},
+    final hs_held={mediums[i].h for i in 1:(if use_slipMass then nV else 0)},
+    final ds_held={mediums[i].d for i in 1:(if use_slipMass then nV else 0)},
     final Fs_side=Fs_sideFM,
     final dps_start=dps_start,
     final m_flows_start=m_flowsFM_start,
@@ -302,36 +304,26 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
       exposeState_a and exposeState_b then {m_flows_start[i] for i in 1:nV}/nParallel elseif
       exposeState_a and not exposeState_b then {m_flows_start[i] for i in 2:nV + 1}/nParallel
        else {m_flows_start[i] for i in 2:nV}/nParallel "Start mass flow rate of each flow segment, one pipe";
+  // Each wall temperature starts at the value of the volume that it equals: a tool may take the start of either
+  final parameter SI.Temperature[nV] Ts_wall_start=if use_Ts_start then Ts_start else {Medium.temperature_phX(
+      ps_start[i],
+      hs_start[i],
+      Xs_start[i, 1:Medium.nXi]) for i in 1:nV} "Start wall temperatures";
   final parameter SI.Temperature[nFM + 1] Ts_wallFM_start=if useLumpedPressure then if not
-      exposeState_a and not exposeState_b then cat(
+      exposeState_a and not exposeState_b then {Ts_wall_start[1],Ts_wall_start[iLumped],Ts_wall_start[nV]}
+       elseif exposeState_a and exposeState_b then {Ts_wall_start[1],Ts_wall_start[nV]} elseif
+      exposeState_a then {Ts_wall_start[iLumped],Ts_wall_start[nV]} else {Ts_wall_start[1],Ts_wall_start[iLumped]}
+       else if not exposeState_a and not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) elseif not exposeState_a then cat(
       1,
-      {T_a_start},
-      {T_b_start}) else if not exposeState_a and not exposeState_b then if nV == 1 then cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start) elseif not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) elseif not exposeState_a and exposeState_b then if nV == 1 then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV}) elseif exposeState_a and not exposeState_b then if nV == 1
-       then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) else {Ts_start[i] for i in 1:nV} "Start wall temperatures for flowModel";
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) else Ts_wall_start "Start wall temperatures for flowModel";
   Medium.ThermodynamicState state_a "State defined by the volume outside port_a";
   Medium.ThermodynamicState state_b "State defined by the volume outside port_b";
   // Flow quantities
@@ -343,7 +335,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     "Trace substance flow rates across segment boundaries";
   SI.Velocity[nV] vs={0.5*(m_flows[i] + m_flows[i + 1])/mediums[i].d/geometry.crossAreas[i]
       for i in 1:nV} "Mean velocity in each volume";
-  SI.Temperature[nV,geometry.nSurfaces] Ts_wall(start=transpose(TRANSFORM.Math.fillArray_1D(Ts_start,geometry.nSurfaces)))
+  SI.Temperature[nV,geometry.nSurfaces] Ts_wall(start=transpose(TRANSFORM.Math.fillArray_1D(Ts_wall_start,geometry.nSurfaces)))
     "Wall temperature, or fluid temperature without heat transfer";
   SI.Power[nV] Wb_flows "Mechanical power, p*der(V) etc.";
   HeatAndMassTransfer.Interfaces.HeatPort_Flow heatPorts[nV,geometry.nSurfaces]
@@ -396,6 +388,16 @@ protected
   SI.Temperature[nFM + 1] Ts_wallFM(start=Ts_wallFM_start)
     "Mean wall temperatures of heat transfer surface";
   SI.Velocity[nFM + 1] vsFM "Mean velocities in flow segments";
+  // An open end takes the density of the fluid that crosses it: what enters has the enthalpy and composition behind the port, what
+  // leaves those of the end volume. state_a and state_b, for friction, do not tell: useInnerPortProperties sets which of the two they are.
+  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(Medium.setState_phX(
+      port_a.p, inStream(port_a.h_outflow), inStream(port_a.Xi_outflow))) else Medium.density(Medium.setState_phX(
+      port_a.p, mediums[1].h, mediums[1].Xi))) "Density of the fluid that crosses port_a";
+  SI.Density d_flux_b=noEvent(if m_flows[nV + 1] >= 0 then Medium.density(Medium.setState_phX(
+      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(Medium.setState_phX(
+      port_b.p, inStream(port_b.h_outflow), inStream(port_b.Xi_outflow)))) "Density of the fluid that crosses port_b";
+  SI.Density[nFM + 1] dsFM_flux={if i == 1 and not exposeState_a then d_flux_a elseif i == nFM + 1 and not exposeState_b
+       then d_flux_b else Medium.density(statesFM[i]) for i in 1:nFM + 1} "Densities for the momentum flows";
   final parameter Integer iVs_lim[nFluidPorts]={max(1, min(nV, iVs[q])) for q in 1:nFluidPorts}
     "iVs limited to 1:nV, so that the check below, not the subscript, reports an entry outside" annotation (Evaluate=true);
   SI.Force[nFM] Fs_sideFM "Axial momentum flow rates of the side flows in flow segments";
@@ -486,6 +488,17 @@ another port on that volume.
          + (if i + iF <= nV then (if i + iF == nV and exposeState_b then 1 else 0.5)*Fs_V[min(i + iF, nV)] else 0);
     end for;
   end if;
+  // The default area of every surface but the first is zero. With an ideal model a surface needs no area.
+  for i in 1:geometry.nSurfaces loop
+    if use_HeatTransfer and heatTransfer.flagIdeal == 0 then
+      assert(noEvent(sum({geometry.surfaceAreas[j, i] for j in 1:nV}) > 0), "A heat transfer surface of the pipe has no area, so its heat ports carry no convection or radiation: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+        level=AssertionLevel.warning);
+    end if;
+    if use_TraceMassTransfer and traceMassTransfer.flagIdeal == 0 then
+      assert(noEvent(sum({geometry.surfaceAreas[j, i] for j in 1:nV}) > 0), "A transfer surface of the pipe has no area, so its massPorts carry no trace substance: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+        level=AssertionLevel.warning);
+    end if;
+  end for;
   // Heat Transfer connections
   connect(heatPorts_int,heatTransfer.heatPorts);
   connect(heatTransfer.heatPorts, heatPorts)
@@ -582,7 +595,7 @@ another port on that volume.
   // solves the pipe, and a sudden pressure step then failed even without loss coefficients.
   if calc_Wb then
    if nV == 1 or useLumpedPressure then
-     Wb_flows = geometry.dxs*((vs*geometry.dxs)*(geometry.crossAreas*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
+     Wb_flows = geometry.dxs*(((vs .* geometry.crossAreas)*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
    else
      if exposeState_a and exposeState_b or exposeState_a and not exposeState_b then
        Wb_flows[2:nV - 1] = {vs[i]*geometry.crossAreas[i]*((mediums[i + 1].p - mediums[i - 1].p)/2 + ((flowModel.dps_fg[i - 1] + flowModel.dps_K[i - 1]) + (flowModel.dps_fg[i] + flowModel.dps_K[i]))/2 - g_n*geometry.dheights[i]*mediums[i].d) for i in 2:nV - 1};
@@ -650,7 +663,7 @@ another port on that volume.
       statesFM[1] = mediums[iLumped].state;
       statesFM[2] = state_b;
       vsFM[1] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[2] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[2] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
       Ts_wallFM[2] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
     elseif not exposeState_a and exposeState_b then
@@ -658,7 +671,7 @@ another port on that volume.
       port_b.p = mediums[nV].p;
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       Ts_wallFM[2] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
@@ -668,9 +681,9 @@ another port on that volume.
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
       statesFM[3] = state_b;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[3] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[3] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       Ts_wallFM[2] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
       Ts_wallFM[3] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
@@ -780,7 +793,7 @@ another port on that volume.
         Ts_wallFM[i] = sum(Ts_wall[i,:])/geometry.nSurfaces;
       end for;
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nFM + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nFM + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
       /* Geometry Variables */
       for i in 1:nFM loop
@@ -819,7 +832,7 @@ another port on that volume.
       port_b.p = mediums[nV].p;
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       for i in 2:nFM + 1 loop
         statesFM[i] = mediums[i - 1].state;
@@ -862,7 +875,7 @@ another port on that volume.
       // Right Boundary - set by connecting model
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       for i in 2:nFM loop
         statesFM[i] = mediums[i - 1].state;
@@ -870,7 +883,7 @@ another port on that volume.
         Ts_wallFM[i] = sum(Ts_wall[i - 1,:])/geometry.nSurfaces;
       end for;
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nFM]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nFM]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
       /* Geometry Variables */
       crossAreasFM[1] = geometry.crossAreas[1];
@@ -902,40 +915,24 @@ another port on that volume.
   annotation (
     defaultComponentName="pipe",
     Documentation(info="<html>
-<p>One-dimensional flow through a pipe or channel. The fluid is split into <code>nV</code> volumes along the flow path, each with its own state and with heat and trace substance transfer at any number of surfaces.</p>
-<p>Wall temperature is passed to the flow model as it is needed for some cases. When use_HeatTransfer = false, the wall temperature is assumed to be equal to the medium temperature.</p>
-<h4>Mass and Energy balances</h4>
-<p>The mass and energy balances are inherited from <a href=\"modelica://TRANSFORM.Fluid.Pipes.BaseClasses.PartialDistributedVolume\">BaseClasses.PartialDistributedVolume</a>. One total mass and one energy balance is formed for each volume according to the finite volume approach. Substance mass balances are added if the medium contains more than one component.</p>
-<p>The list <code>iVs</code> gives the pipe side fluid ports: <code>fluidPorts[q]</code> is a port on volume <code>iVs[q]</code> and adds its mass, energy, species and trace flows to the balances of that volume. For example, <code>iVs = {2,5,5}</code> gives one port on volume 2 and two on volume 5; a volume may appear more than once, in any order. With the default, an empty list (<code>fill(1, 0)</code>), the pipe has no side ports. A port carries its volume's state: its pressure is the volume's pressure <code>mediums[iVs[q]].p</code> (at the volume's center, except for an end volume whose state is exposed at <code>port_a</code> or <code>port_b</code>, where it is that port's pressure), and fluid leaving through it has the volume's enthalpy, composition and trace substances. A side port has no resistance of its own; connect one (e.g., a resistance or valve) between the port and a component that also sets a pressure. As at <code>port_a</code> and <code>port_b</code>, the port's flow is that of all <code>nParallel</code> components together.</p>
-<p>Make one connection per side port, and add an entry to <code>iVs</code> for another connection to the same volume. Several connections to one port would form a junction outside the volume, where fluid can pass from one to the other without entering the volume; the model does not translate then. The check sees only connections made to the side port itself, not a further component connected to the port of the one that is connected there. A pipe model that passes the ports on to its own <code>fluidPorts</code> should repeat the check with <code>cardinality(fluidPorts[q]) &lt;= 2</code>: the connection to the inner pipe counts as one, and the inner pipe sees only that one.</p>
-<p>The length of <code>iVs</code> is the number of ports, and the port number is the position in the list, so check the connections when the list changes: with an entry removed or inserted, the later ports belong to other volumes. For an optional port, let a parameter choose between a list and an empty list, and connect the whole array <code>fluidPorts</code>, or a conditional component (its connection goes with it; Dymola then prints a message about indexing an empty matrix, without effect).</p>
-<p>A flow that enters through a side port brings no axial momentum; one that leaves takes the axial momentum of its volume with it. Only with dynamic momentum (<code>momentumDynamics</code> not <code>SteadyState</code>) does this change the pressure along the pipe. The velocities <code>vs</code> are the mean of the flows at the two ends of the volume.</p>
-<p>With <code>useLumpedPressure = true</code> the volumes between two pressure nodes share one pressure, so a side port there has that pressure, not the pressure at its volume's center.</p>
-<p>With <code>allowFlowReversal = false</code> a run stops if the side ports draw more than the pipe receives, that is, if the flow at <code>port_a</code> or <code>port_b</code> reverses while the side ports of a volume together draw. A flow that reverses through a side port, as in a vertical pipe closed at one end, does not stop it. At a volume inside the pipe the flow model's own check stops the run first.</p>
-<h4>Heat conduction in the fluid</h4>
-<p>By default the fluid carries heat from one volume to the next only with the flow. <code>FluidConduction = Conduction</code> adds the heat conduction between neighboring volumes: each pair exchanges heat by its average temperatures over the resistance of the two half volumes between their centers, with the conductivity at each volume's own state and an optional added one, <code>k_add</code>, for, e.g., mixing. The centers count also next to an end volume whose state is exposed at a port. It matters for good conductors, such as liquid metals, in pipes with little or no flow.</p>
-<p>Use it for single-phase fluids. Nothing crosses <code>port_a</code>, <code>port_b</code> or the side fluid ports by conduction, so a standing column must be one pipe. With flow, the upwind discretization spreads temperatures by itself, as a diffusivity <code>v*dz/2</code> would (velocity <code>v</code>, volume length <code>dz</code>), often more than the conduction does.</p>
-<p>For a formula of your own, extend <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.FluidConduction.Models.DistributedVolume_1D.PartialFluidConduction\">PartialFluidConduction</a>: it has the states and sizes of the volumes, the flows between them, their heights and the gravity.</p>
-<h4>Momentum balance</h4>
-<p>The momentum balance is determined by the <code>FlowModel</code>, which can be replaced with any model extended from <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Models.DistributedPipe_1D.PartialDistributedStaggeredFlow\">PartialDistributedStaggeredFlow</a>. This considers</p>
+<p>Flow through a pipe or channel, split along its length into <code>nV</code> volumes. Each volume has its own pressure and temperature and can exchange heat and trace substances at any number of surfaces.</p>
+<h4>Assumptions and limits</h4>
 <ul>
-<li>pressure drop due to friction and other dissipative losses,</li>
-<li>gravity effects for non-horizontal devices, and</li>
-<li>the change of the flow velocity along the flow path, from changes in the cross-sectional area or the fluid density, provided that <code>use_I_flows</code> of the flow model is true. Unless set otherwise, it is true only with dynamic momentum (<code>momentumDynamics</code> not <code>SteadyState</code>).</li>
+<li>One temperature across the flow, and one for liquid and vapor.</li>
+<li>A sudden change of temperature is smeared out on its way through the pipe.</li>
+<li>Where the area changes between two components, the pressure change from the change of velocity is left out.</li>
 </ul>
-<h4>Model Structure</h4>
-<p>The momentum balances are formulated across the segment boundaries along the flow path according to the staggered grid approach. <code>exposeState_a</code> and <code>exposeState_b</code> determine what is at the ends:</p>
+<h4>Use</h4>
 <ul>
-<li>one true, the other false: <code>nV</code> momentum balances. The port with <code>true</code> has the pressure of the end volume; between the other end volume and its port there is a momentum balance.</li>
-<li>both true: <code>nV</code>-1 momentum balances, so <code>nV</code> must be above 1. Both ports have the pressure of their end volume.</li>
-<li>both false: <code>nV</code>+1 momentum balances, one between each port and its end volume. Two such ends connected to each other leave an algebraic pressure at the port, which needs good start values.</li>
+<li>More volumes follow the temperature along the pipe more closely. Compare a run with twice as many before you trust one.</li>
+<li>At each end, <code>exposeState_a</code> and <code>exposeState_b</code> choose whether the pipe gives the pressure (true) or the flow (false). Connect an end that gives the pressure to a component that gives the flow, and the other way round.</li>
+<li>For heat transfer, set <code>use_HeatTransfer = true</code> and choose <code>HeatTransfer</code>. With <code>Ideal</code> the wall has the temperature of the fluid.</li>
+<li>With more than one surface, set the area of each in <code>Geometry</code>. By default only the first has an area, and the others carry no heat unless the model is <code>Ideal</code>.</li>
+<li><code>FluidConduction</code> adds heat conduction along the fluid, for example for a liquid metal at rest. It ends at the ports of the pipe.</li>
+<li><code>iVs</code> adds side ports: <code>{2,5,5}</code> gives one on volume 2 and two on volume 5. They have no resistance of their own; use one connection for each. Check the connections after a change of the list, because the ports are numbered in its order.</li>
+<li>The start values are guesses. <code>FixedInitial</code> fixes them: <code>energyDynamics</code> the temperatures, <code>massDynamics</code> the pressures.</li>
 </ul>
-<p>Two connected ports that both expose a state give a high-index system for their pressures. Nor may such a port be connected to a boundary with a jumping pressure; set the <code>exposeState</code> of that end to false, which places a momentum balance between the state and the boundary.</p>
-<p>When connecting two components, e.g., two pipes, the momentum balance across the connection point reduces to</p>
-<pre>pipe1.port_b.p = pipe2.port_a.p</pre>
-<p>This is only true if the flow velocity remains the same on each side of the connection. For a change in diameter, a fitting such as <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.SharpEdgedAdaptor\">SharpEdgedAdaptor</a> adds the friction loss, but not the pressure change from the change of velocity.</p>
-<h4>Heat Transfer Structure</h4>
-<p>The <code>HeatTransfer</code> model calculates the heat flow between the fluid and the walls at <code>heatPorts</code>. It can be replaced with any model extended from <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.PartialHeatTransfer_setT\">PartialHeatTransfer_setT</a>; with <code>Ideal</code> the wall has the temperature of the fluid. The heat flow at <code>heatPorts</code> is that of all <code>nParallel</code> components together.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_MultiTransferSurface.html\">Pipe with heat transfer</a> (web page).</p>
 </html>", revisions="<html>
 <ul>
 <li><i>5 Dec 2008</i>

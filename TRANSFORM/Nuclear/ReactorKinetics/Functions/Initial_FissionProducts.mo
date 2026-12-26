@@ -39,15 +39,15 @@ function Initial_FissionProducts "Equilibrium fission product atoms at a constan
     output SItf.ExtraPropertyExtrinsic mCs[nC] "# of atoms of each fission product in the fuel volume at equilibrium; 0 for a product that neither decays nor absorbs neutrons, as it has none";
 protected
   SItf.ExtraPropertyExtrinsic mCs_start[nC] = mCs_guess;
-  Real loss "Decay and absorption per atom";
+  Real loss "Decay and absorption per atom, less the atoms of the same product that a decay gives";
   Real it = 0;
-  Real itmax = max(10, nC + 1) "One pass per product of a chain, and one that confirms";
+  Real itmax=max(1000, nC + 1) "A chain needs one pass per product and one that confirms, a loop in the data more";
   Real error = 100;
   Real error_min = 1e-10;
 algorithm
   while it<itmax and error > error_min loop
  for j in 1:nC loop
- loss :=lambdas_start[j] + sigmasA_start[j]*Qs_fission_start/(w_f_start*SigmaF_start)/Vs_start;
+ loss :=lambdas_start[j]*(1 - parents[j, j]) + sigmasA_start[j]*Qs_fission_start/(w_f_start*SigmaF_start)/Vs_start;
  // Statements, not one expression: Dymola cannot translate an if-expression around these sums
  if loss > 0 then
  mCs[j] :=(Qs_fission_start/w_f_start*sum({fissionSources_start[k]*sum({
@@ -69,17 +69,19 @@ algorithm
  mCs_start := mCs;
       it :=it + 1;
  end while;
+  assert(error <= error_min, "The equilibrium amounts of the products were not found in " + String(itmax) + " passes. Check the parents in the data, or give mCs_start.", AssertionLevel.warning);
   annotation (Documentation(info="<html>
 <p>Amounts of fission products after long operation at constant power, when each product is lost as fast as it is made. The kinetics models use it for their default start values.</p>
 <h4>Equations</h4>
 <pre>F = Qs_fission_start/w_f_start
 phi = F/(SigmaF_start*Vs_start)
-mCs[j] = (F*yield[j] + sum(lambda[i]*parents[j,i]*mCs[i]))/(lambda[j] + sigmaA[j]*phi)</pre>
+mCs[j] = (F*yield[j] + sum(lambda[i]*parents[j,i]*mCs[i], i &lt;&gt; j))/(lambda[j]*(1 - parents[j,j]) + sigmaA[j]*phi)</pre>
 <p>with the fission rate <code>F</code>, the neutron flux <code>phi</code>, the atoms <code>yield</code> made per fission over all fissile sources and types, the decay constant <code>lambda</code> and the absorption cross-section <code>sigmaA</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>A product that neither decays nor absorbs neutrons has no equilibrium: the result is 0.</li>
 <li>Atoms lost by absorption do not become another product.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Functions/Initial_FissionProducts.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end Initial_FissionProducts;

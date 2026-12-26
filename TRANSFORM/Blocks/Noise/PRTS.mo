@@ -65,5 +65,10 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Pseudo random ternary sequence: like <a href=\"modelica://TRANSFORM.Blocks.Noise.PRBS\">PRBS</a>, but with the three levels -1, 0 and 1, to each of which <code>bias</code> is added before it is multiplied by <code>amplitude</code>. The sequence repeats after <code>(3^nBits - 1)/freqHz</code>.</p>
+<ul>
+<li>There are generators for <code>nBits</code> from 3 to 8. With them the second half of the sequence is the first with the opposite sign, so the signal has no even harmonics. Another generator can repeat sooner.</li>
+<li><code>startTime</code> may lie before the start of the run. The run then begins at the step that belongs to this time.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Noise/PRTS.html\">Test signals with two or three levels</a> (web page).</p>
 </html>"));
 end PRTS;

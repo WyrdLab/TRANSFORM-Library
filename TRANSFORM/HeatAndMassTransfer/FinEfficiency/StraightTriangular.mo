@@ -2,14 +2,15 @@ within TRANSFORM.HeatAndMassTransfer.FinEfficiency;
 model StraightTriangular "Triangular straight fin efficiency model"
   extends TRANSFORM.HeatAndMassTransfer.FinEfficiency.BaseClasses.PartialFinEfficiency;
   parameter Boolean use_NonDimensional = false "= true to set mL, false to compute it from the inputs";
-  input SI.CoefficientOfHeatTransfer alpha "Average heat transfer coefficient" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.ThermalConductivity lambda "Thermal conductivity" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.Length th "Fin thickness at the base" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.Length L "Fin length" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SI.Length W "Fin width along the wall" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
-  input SItf.NonDim mL = sqrt(2*alpha/(lambda*th))*L "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SI.CoefficientOfHeatTransfer alpha=-1 "Average heat transfer coefficient, has to be given unless use_NonDimensional" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
+  input SI.ThermalConductivity lambda=-1 "Thermal conductivity, has to be given unless use_NonDimensional" annotation(Dialog(group="Inputs",enable=not use_NonDimensional));
+  input SI.Length th "Fin thickness at the base" annotation(Dialog(group="Inputs"));
+  input SI.Length L "Fin length" annotation(Dialog(group="Inputs"));
+  input SI.Length W "Fin width along the wall" annotation(Dialog(group="Inputs"));
+  input SItf.NonDim mL = noEvent(if alpha >= -1e-6 and lambda > 0 then sqrt(abs(2*alpha/(lambda*th)))*L else -1) "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
   SI.Area surfaceArea = 2*W*sqrt(L^2 + (0.5*th)^2) "Fin surface area that eta refers to";
 equation
+  assert(mL >= -1e-6, "alpha and lambda have to be given, or mL with use_NonDimensional = true");
   // Near mL = 0 the formula is 0/0: first terms of its series
   eta = noEvent(if mL > 1e-3 then TRANSFORM.Math.besselI(1,2*mL)/(mL*TRANSFORM.Math.besselI(0,2*mL)) else 1 - mL^2/2);
   annotation (defaultComponentName="finEfficiency",Icon(coordinateSystem(preserveAspectRatio=false), graphics={
@@ -29,5 +30,6 @@ surfaceArea = 2*W*sqrt(L^2 + (th/2)^2)</pre>
 <li>The temperature is uniform over each cross section, which holds for a thin fin with <code>alpha*th/lambda</code> much smaller than 1.</li>
 <li>The narrow side edges are not in <code>surfaceArea</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/StraightTriangular.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end StraightTriangular;

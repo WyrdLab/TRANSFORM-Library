@@ -114,5 +114,6 @@ equation
 <li>A coefficient of your own for vapor also acts after dryout, below a quality of 1: <code>Res_vapor</code>, <code>Prs_vapor</code> and <code>lambdas_vapor</code> are the values for both. One for liquid also acts at the start of boiling if you change <code>HT_smooth</code>: use <code>Res_liquid</code>, <code>Prs_liquid</code> and <code>lambdas_liquid</code>. <code>Res</code> and <code>Prs</code> of a mixture are not those of a real one.</li>
 <li>Only the first elements of <code>HT_smooth</code> and <code>HT_width</code> have an effect. The others are kept so that models still translate, and go in 2.0.0.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_3Region.html\">Wall heat transfer of a boiling fluid in pipes</a> (web page).</p>
 </html>"));
 end Alphas_TwoPhase_3Region;

@@ -2,7 +2,10 @@ within TRANSFORM.HeatAndMassTransfer.Interfaces;
 connector HeatPorts_Flow
   "Heat port array that sets Q_flow; add its size after dragging"
   extends HeatPort;
-  annotation (
+  annotation (Documentation(info="<html>
+<p>Array form of <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Interfaces.HeatPort_Flow\">HeatPort_Flow</a>, with a tall icon that gives room for several connections.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/HeatPorts_Flow.html\">Connectors</a> (web page).</p>
+</html>"),
     defaultComponentName="heatPorts",
     Icon(coordinateSystem(
         preserveAspectRatio=false,

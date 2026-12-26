@@ -27,12 +27,12 @@ model Conduction_3D "Discretized 3-D heat conduction model"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Start temperature of volumes [end,:,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Start temperature of volumes [:,1,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Start temperature of volumes [:,end,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a3_start=Material.T_reference
+  parameter SI.Temperature T_a3_start=0.5*(T_a1_start + T_b1_start)
     "Start temperature of volumes [:,:,1]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b3_start=T_a3_start "Start temperature of volumes [:,:,end]"
@@ -770,5 +770,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Heat conduction in three dimensions of a solid that is divided into a grid of volumes. Unlike <code>Conduction_2D</code>, there is no external port: heat enters or leaves only through the boundary ports and <code>InternalHeatModel</code>. It does not yet support moving material. Behavior shared by the discretized models is in <code>UsersGuide.DiscretizedModels</code>. The replaceable <code>ConductionModel</code> sets how heat flows between volumes; the choices are described there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/Conduction_3D.html\">Heat conduction in a solid</a> (web page).</p>
 </html>"));
 end Conduction_3D;

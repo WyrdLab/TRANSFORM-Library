@@ -237,6 +237,13 @@ equation
           fillPattern=FillPattern.Solid,
           pattern=LinePattern.None)}),
     Documentation(info="<html>
-<p>For what <code>Power_in</code> and the heat ports count, and for the limits of the model, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
+<p>Temperatures along the radius and the length of a cylindrical rod of fuel (region 1), gap (region 2) and cladding (region 3). The heat is made in the fuel only and leaves through the outer surface. The gap is a solid layer of constant size that only conducts, so give it a material with the effective conductivity of the gap.</p>
+<h4>Use</h4>
+<ul>
+<li><code>Power_in</code> is the power in W of each axial volume of all <code>nParallel</code> rods together; so is the heat flow at <code>heatPorts_b</code>.</li>
+<li>The average fuel temperature needs more nodes than the default of 3. In steady solid fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 1 % with 8.</li>
+</ul>
+<p>For hollow fuel, volumes of unequal height, start values and the border between two regions, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/FuelModels/Regions_3_FD2DCyl.html\">Fuel rod with one to three layers</a> (web page).</p>
 </html>"));
 end Regions_3_FD2DCyl;

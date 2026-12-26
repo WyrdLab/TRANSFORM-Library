@@ -56,5 +56,6 @@ alpha = Nu*lambda/L
 <li>The length <code>L</code> has to be the one the Nusselt number was defined with. It is the dimension of the geometry, for a channel its hydraulic diameter, unless <code>use_DefaultDimension = false</code>.</li>
 <li><code>lambda</code> is the conductivity of the fluid at the film temperature, unless <code>use_LambdaState = false</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Nus.html\">Heat transfer models for a convection resistance</a> (web page).</p>
 </html>"));
 end Nus;

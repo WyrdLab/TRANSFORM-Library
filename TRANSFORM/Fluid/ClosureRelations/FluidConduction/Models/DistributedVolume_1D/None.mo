@@ -7,5 +7,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>No heat conduction in the fluid from one volume to the next (default).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/FluidConduction/Models/DistributedVolume_1D/None.html\">Heat conduction along the fluid in a pipe</a> (web page).</p>
 </html>"));
 end None;

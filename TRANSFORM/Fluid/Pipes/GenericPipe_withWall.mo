@@ -51,7 +51,7 @@ model GenericPipe_withWall "Pipe model with one cylindrical wall, 2-D conduction
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Temperature at the outer face of the wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Temperature at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Temperature at the port_b end of the wall"
@@ -102,6 +102,7 @@ model GenericPipe_withWall "Pipe model with one cylindrical wall, 2-D conduction
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb,
@@ -222,9 +223,12 @@ another port on that volume.
 <h4>Use</h4>
 <ul>
 <li>The <code>heatPorts</code> are on the outer face of the wall, and their heat flow is that of all <code>nParallel</code> pipes together.</li>
-<li>The start temperatures of the wall do not follow those of the fluid: set them too. With one radial node in a wall of several volumes, only the values at the two ends, <code>T_a2_start</code> and <code>T_b2_start</code>, are used.</li>
+<li>The start temperatures of the wall do not follow those of the fluid: set <code>T_a1_start</code>, or the wall starts from the reference temperature of its material. The other values follow it unless you set them. With one radial node in a wall of several volumes, only the values at the two ends, <code>T_a2_start</code> and <code>T_b2_start</code>, are used.</li>
+<li><code>nR</code> of <code>Geometry</code> is the number of radial nodes. Give a thick wall several: with one, the default, its steady heat flow is wrong.</li>
+<li><code>HeatTransfer</code> is <code>Ideal</code> by default, with the inner face as hot as the fluid.</li>
 <li>The two ends of the wall are adiabatic: no heat flows along the wall into the next pipe.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_withWall.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"),
   Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Ellipse(

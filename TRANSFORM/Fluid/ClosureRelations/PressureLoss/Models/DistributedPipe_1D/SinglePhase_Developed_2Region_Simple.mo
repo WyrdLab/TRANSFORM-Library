@@ -14,7 +14,6 @@ model SinglePhase_Developed_2Region_Simple
   SI.Pressure[nFM] dps_f "Frictional pressure drop";
   SI.Pressure[nFM] dps_g "Gravitational pressure drop";
 protected
-  SI.DynamicViscosity mus[nFM];
   SI.DynamicViscosity mus_a[nFM]=mediaProps[1:nFM].mu;
   SI.DynamicViscosity mus_b[nFM]=mediaProps[2:nFM + 1].mu;
   SI.Density ds[nFM];
@@ -25,7 +24,8 @@ protected
 equation
   dps_fg = dps_f+dps_g;
   for i in 1:nFM loop
-    dps_f[i] = 0.5*fRe2[i]*dlengths[i]*mus[i]^2/(dimensionsAvg[i]*dimensionsAvg[
+    // The viscosity of Res, to which fRe2 belongs
+    dps_f[i] = 0.5*fRe2[i]*dlengths[i]*(0.5*(mus_a[i] + mus_b[i]))^2/(dimensionsAvg[i]*dimensionsAvg[
       i]*dimensionsAvg[i]*ds[i])*noEvent(if m_flows[i] >= 0 then +1 else -1);
     dps_g[i] = g_n*dheights[i]*0.5*(Medium.density(states[i]) + Medium.density(
       states[i + 1]));
@@ -38,15 +38,11 @@ equation
       ds_b[i],
       m_flows[i],
       m_flow_small);
-    mus[i] = TRANSFORM.Math.spliceTanh(
-      mus_a[i],
-      mus_b[i],
-      m_flows[i],
-      m_flow_small);
   end for;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Same flow regimes as <code>SinglePhase_Developed_2Region_NumStable</code>, but the friction factor is an input: give <code>fRe2</code>, the friction factor times Re^2, to use another correlation. The pressure drop always follows from the mass flow rate, so <code>from_dp</code> has no effect.</p>
+<p>Same flow regimes as <code>SinglePhase_Developed_2Region_NumStable</code>, but the friction factor is an input: give <code>fRe2</code>, the friction factor times Re^2, to use another correlation. It belongs to <code>Res</code>, which has the mean viscosity of the two neighboring volumes; the density for friction is that of the upstream volume. The pressure drop always follows from the mass flow rate, so <code>from_dp</code> has no effect.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_Developed_2Region_Simple.html\">Pressure drop in pipe models, single phase</a> (web page).</p>
 </html>"));
 end SinglePhase_Developed_2Region_Simple;

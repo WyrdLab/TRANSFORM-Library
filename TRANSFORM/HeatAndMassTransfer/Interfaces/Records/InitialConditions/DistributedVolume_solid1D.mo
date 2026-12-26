@@ -7,5 +7,6 @@ record DistributedVolume_solid1D "Material and start temperatures of a 1-D discr
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Material and start temperatures of a solid divided in one direction. The port temperatures are <code>T_reference</code> of the material by default, and every volume starts at their mean.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/Records/InitialConditions/DistributedVolume_solid1D.html\">Connectors</a> (web page).</p>
 </html>"));
 end DistributedVolume_solid1D;

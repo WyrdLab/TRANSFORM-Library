@@ -21,5 +21,6 @@ model PolyLine "Curve through a row of points"
 <li>If both ends of an axis are equal, all points are drawn at its low end.</li>
 <li>Before a run an example curve is shown in the default color; the values and <code>color</code> appear with a result.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Outputs/PolyLine.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PolyLine;

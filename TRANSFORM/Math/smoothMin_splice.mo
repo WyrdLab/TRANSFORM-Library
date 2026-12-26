@@ -17,5 +17,6 @@ Documentation(info="<html>
 <li>In the band the result is a mean of both values, so it lies above the smaller one; where both are equal it is exact.</li>
 </ul>
 <p>Adapted from the Buildings library.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/smoothMin_splice.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end smoothMin_splice;

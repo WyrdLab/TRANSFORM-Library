@@ -5,5 +5,6 @@ algorithm
   y := u*0.453592;
   annotation (Documentation(info="<html>
 <p>Converts a mass from pounds to kilograms: <code>y = u*0.453592</code>. The pound is the avoirdupois pound of 0.45359237 kg, rounded here to 0.453592 kg.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Mass_kg/from_lbm.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end from_lbm;

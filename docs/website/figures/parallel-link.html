@@ -1,0 +1,17 @@
+<svg id="plV" viewBox="0 0 760 250" role="img" aria-label="Left: four equal valves between two headers. Right: the model, one valve between two links"></svg>
+<div class="ctl"><label for="plN">Equal streams <code>nParallel</code>: <b id="plNO"></b><input id="plN" type="range" min="1" max="6" value="4"></label></div>
+<p class="read" id="plO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const valve=(x,y)=>`<path d="M${x-13} ${y-9}L${x+13} ${y+9}V${y-9}L${x-13} ${y+9}Z" fill="var(--bg)" stroke="var(--model)" stroke-width="2.5"/>`,line=(d,w)=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${w}"/>`;
+const num=x=>+x.toFixed(2);   // valve of the example: 5 kg/s at 1 bar, square law
+function draw(){const n=+$('plN').value,sm=box('plV',250,470),q=num(12/n);let s=`<text x="${sm?10:20}" y="20">Plant: 12 kg/s in all</text>`;
+ {const a=sm?100:110,b=sm?260:270,c=122,h=n>1?80:0;s+=line(`M${a-70} ${c}H${a}`,5)+line(`M${b} ${c}H${b+70}`,5);if(n>1)s+=line(`M${a} ${c-h}V${c+h}`,5)+line(`M${b} ${c-h}V${c+h}`,5);for(let i=0;i<n;i++){const y=n>1?c-h+2*h*i/(n-1):c;s+=line(`M${a} ${y}H${b}`,2)+valve((a+b)/2,y)}}
+ {const x=sm?0:390,y=sm?240:0,c=y+122;s+=`<text x="${x+(sm?10:0)}" y="${y+20}">Model: one stream of ${q} kg/s</text>`;const L=x+85,R=x+(sm?275:285);s+=line(`M${x+(sm?10:0)} ${c}H${L}`,5)+line(`M${L} ${c}H${R}`,2)+line(`M${R} ${c}H${R+(sm?75:85)}`,5)+valve((L+R)/2,c);
+ for(const [z,t] of [[L,'split'],[R,'join']])s+=`<rect x="${z-18}" y="${c-30}" width="36" height="60" fill="var(--bg)" stroke="var(--port)" stroke-width="2.5"/><text x="${z}" y="${c+4}" text-anchor="middle">${n}:1</text><text x="${z}" y="${c-42}" text-anchor="middle">${t}</text>`;
+ s+=`<text class="m" x="${L-22}" y="${c+54}" text-anchor="end">port_1</text><text class="m" x="${L+22}" y="${c+54}">port_n</text><text class="m" x="${R-22}" y="${c+54}" text-anchor="end">port_n</text><text class="m" x="${R+22}" y="${c+54}">port_1</text>`}
+ $('plV').innerHTML=s;$('plNO').textContent=n;$('plO').innerHTML=`Between the links flows <b>${q} kg/s</b>, outside them 12 kg/s. The pressure drop of the example is <b>${num((12/n/5)**2)} bar</b>.`}
+$('plN').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

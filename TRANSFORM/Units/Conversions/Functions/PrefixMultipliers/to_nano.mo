@@ -5,5 +5,6 @@ algorithm
   y := u/1e-9;
   annotation (Documentation(info="<html>
 <p>Converts a value to the unit with the prefix nano (n, 1e-9): <code>y = u*1e9</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/PrefixMultipliers/to_nano.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_nano;

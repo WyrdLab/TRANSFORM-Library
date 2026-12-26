@@ -16,7 +16,7 @@ model CircleSector "Circle sector"
 protected
    Real data_deg[8]=Modelica.Units.Conversions.from_deg(  {0,10,20,30,40,60,80,90});
    Real data_lam[size(data_deg, 1)]={0.75,0.82,0.86,0.89,0.92,0.95,0.98,1.0} "Re < 2000";
-   Real data_turb[size(data_deg, 1)]={0.75,0.84,0.89,0.93,0.96,0.98,0.90,1.0};
+   Real data_turb[size(data_deg, 1)]={0.75,0.84,0.89,0.93,0.96,0.98,0.99,1.0};
 equation
   ks[1] = Math.interpolate_wLimit(
      data_deg,
@@ -37,5 +37,6 @@ equation
 <li>The table ends at <code>beta</code> = 90 deg, a half circle. A larger sector takes the factors of the half circle.</li>
 </ul>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_CircleSector.jpg\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/CircleSector.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end CircleSector;

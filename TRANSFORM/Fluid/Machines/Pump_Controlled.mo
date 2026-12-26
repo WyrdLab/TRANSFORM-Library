@@ -83,5 +83,6 @@ equation
 <li>With <code>use_powerCharacteristic = true</code>, choose a <code>PowerChar</code> too: the default draws no power.</li>
 <li>When the flow can stop or reverse, use a power characteristic, or an efficiency that stays above zero: by default the quadratic efficiency curves give zero at zero flow, which stops the run.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_Controlled.html\">Pump with curves, flow from head</a> (web page).</p>
 </html>"));
 end Pump_Controlled;

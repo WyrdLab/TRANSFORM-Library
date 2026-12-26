@@ -26,5 +26,6 @@ package ParaHydrogen "ParaHydrogen | Two Phase | Cool Prop"
 <p>The surface tension is calculated here from the equation of [Mulero2012] with the constants of normal hydrogen, whose critical temperature is 0.2 K higher. Near the critical point it is therefore too large.</p>
 <h4>References</h4>
 <p>[Mulero2012] Mulero, A., Cachadi&ntilde;a, I. and Parra, M. I. <i>Recommended Correlations for the Surface Tension of Common Fluids</i>. J. Phys. Chem. Ref. Data 41, 043105, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ExternalMedia/CoolProp/ParaHydrogen.html\">Helium-xenon mixture and gases of CoolProp</a> (web page).</p>
 </html>"));
 end ParaHydrogen;

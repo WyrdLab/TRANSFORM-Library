@@ -5,6 +5,7 @@ algorithm
   y := u*5/9;
   annotation (Documentation(info="<html>
 <p>Converts a temperature difference from degrees Fahrenheit or Rankine to kelvins: <code>y = u*5/9</code>. A difference has no offset; for a temperature use <a href=\"modelica://TRANSFORM.Units.Conversions.Functions.Temperature_K\">Temperature_K</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/TemperatureDifference_dK/from_degForR_diff.html\">Unit conversions</a> (web page).</p>
 </html>"),
     Inline=true,Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,
             -100},{100,100}})));

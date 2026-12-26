@@ -124,7 +124,7 @@ model PointKinetics_L1_atomBased_external_sparseMatrix "Point kinetics model wit
 
   SItf.ExtraPropertyFlowRate[nV,nC] mC_gens
     "Net generation rate of each precursor group";
-  SItf.ExtraPropertyExtrinsic[nV,nC + reactivity.nC] mC_gens_all=cat(
+  SItf.ExtraPropertyFlowRate[nV,nC + reactivity.nC] mC_gens_all=cat(
       2,
       mC_gens,
       reactivity.mC_gens) "Net generation rate, precursors first, then isotopes";
@@ -144,6 +144,9 @@ initial equation
       Q_fission = Q_fission_start;
     elseif energyDynamics == Dynamics.SteadyStateInitial then
       der(Q_fission) = 0;
+      assert(noEvent(Q_fission > (if N_external > 0 then 0 else 1e-6*Q_nominal)),
+        "The reactor starts without power (Q_fission = " + String(Q_fission) + " W). SteadyStateInitial searches a steady power: without a neutron source (N_external) and without precursors at the start this is zero, and with a source it is positive only for a negative reactivity. To start at Q_fission_start set energyDynamics = FixedInitial.",
+        AssertionLevel.warning);
     end if;
   end if;
 equation
@@ -392,5 +395,6 @@ mC_gens[i,j] = betas[j]*Q_fission*SF_Q_fission[i]/ws_f_nu_bar[i] - lambdas[j]*mC
 <li>The atoms of the fissile isotopes come from the fluid, so set them in its start values; <code>mCs_start</code> here is only a guess value. Without fissile atoms in every volume the run stops with a message.</li>
 <li>Decay heat needs both <code>includeDH</code> and the <code>Reactivity</code> model with decay heat.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/PointKinetics_L1_atomBased_external_sparseMatrix.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end PointKinetics_L1_atomBased_external_sparseMatrix;

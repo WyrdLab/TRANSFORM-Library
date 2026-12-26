@@ -160,6 +160,9 @@ protected
   Modelica.Blocks.Interfaces.RealOutput crossAreas_3FM[nVs[1],nVs[2],nFM_3];
   Modelica.Blocks.Interfaces.RealOutput lengths_3FM[nVs[1],nVs[2],nFM_3];
 equation
+  // Only a warning: such runs went on before. noEvent: no search for the time of crossing. initial(): the
+  // iterations of the start may pass values outside. 0.1 K: the error of the solver at a limit.
+  assert(initial() or use_Density and use_HeatCapacity and use_Lambda or noEvent(min(unitCell.T) >= Material.T_lowest - 0.1 and max(unitCell.T) <= Material.T_highest + 0.1), "The temperature in the solid leaves the range of its material " + Material.mediumName + ", " + String(Material.T_lowest) + " to " + String(Material.T_highest) + " K. Outside it the properties are extrapolated.", AssertionLevel.warning);
   // Dimension-1 Section
   if exposeState_a1 and exposeState_b1 then
     assert(nVs[1] > 1, "nVs[1] must be > 1 if exposeState_a1 and exposeState_b1 = true");
@@ -181,7 +184,12 @@ equation
         for i in 1:nFM_1 loop
           crossAreas_1FM[i, j, k] = geometry.crossAreas_1[i + 1, j, k];
         end for;
-        if nFM_1 == 1 then
+        if geometry.hasPoles_1 and geometry.closedDim_1[j, k] then
+          // No heat passes a pole: the end volumes count from their centers
+          for i in 1:nFM_1 loop
+            lengths_1FM[i, j, k] = 0.5*(geometry.dlengths_1[i, j, k] + geometry.dlengths_1[i + 1, j, k]);
+          end for;
+        elseif nFM_1 == 1 then
           lengths_1FM[1, j, k] = geometry.dlengths_1[1, j, k] + geometry.dlengths_1
             [2, j, k];
         else
@@ -211,6 +219,12 @@ equation
         end for;
         if nFM_1 == 1 then
           lengths_1FM[1, j, k] = geometry.dlengths_1[1, j, k];
+        elseif geometry.closedDim_1[j, k] then
+          // A ring: the step across the seam is as long as the others
+          for i in 1:nFM_1 - 1 loop
+            lengths_1FM[i, j, k] = 0.5*(geometry.dlengths_1[i, j, k] + geometry.dlengths_1[i + 1, j, k]);
+          end for;
+          lengths_1FM[nFM_1, j, k] = 0.5*(geometry.dlengths_1[nFM_1, j, k] + geometry.dlengths_1[1, j, k]);
         else
           lengths_1FM[1, j, k] = geometry.dlengths_1[1, j, k] + 0.5*
             geometry.dlengths_1[2, j, k];
@@ -237,6 +251,12 @@ equation
         end for;
         if nFM_1 == 1 then
           lengths_1FM[1, j, k] = geometry.dlengths_1[1, j, k];
+        elseif geometry.closedDim_1[j, k] then
+          // A ring: the step across the seam is as long as the others
+          lengths_1FM[1, j, k] = 0.5*(geometry.dlengths_1[nFM_1, j, k] + geometry.dlengths_1[1, j, k]);
+          for i in 2:nFM_1 loop
+            lengths_1FM[i, j, k] = 0.5*(geometry.dlengths_1[i - 1, j, k] + geometry.dlengths_1[i, j, k]);
+          end for;
         else
           lengths_1FM[1, j, k] = 0.5*geometry.dlengths_1[1, j, k];
           for i in 2:nFM_1 - 1 loop
@@ -294,7 +314,12 @@ equation
         for j in 1:nFM_2 loop
           crossAreas_2FM[i, j, k] = geometry.crossAreas_2[i, j+1, k];
         end for;
-        if nFM_2 == 1 then
+        if geometry.hasPoles_2 and geometry.closedDim_2[i, k] then
+          // No heat passes a pole: the end volumes count from their centers
+          for j in 1:nFM_2 loop
+            lengths_2FM[i, j, k] = 0.5*(geometry.dlengths_2[i, j, k] + geometry.dlengths_2[i, j + 1, k]);
+          end for;
+        elseif nFM_2 == 1 then
           lengths_2FM[i, 1, k] = geometry.dlengths_2[i, 1, k] + geometry.dlengths_2
             [i, 2, k];
         else
@@ -324,6 +349,12 @@ equation
         end for;
         if nFM_2 == 1 then
           lengths_2FM[i, 1, k] = geometry.dlengths_2[i, 1, k];
+        elseif geometry.closedDim_2[i, k] then
+          // A ring: the step across the seam is as long as the others
+          for j in 1:nFM_2 - 1 loop
+            lengths_2FM[i, j, k] = 0.5*(geometry.dlengths_2[i, j, k] + geometry.dlengths_2[i, j + 1, k]);
+          end for;
+          lengths_2FM[i, nFM_2, k] = 0.5*(geometry.dlengths_2[i, nFM_2, k] + geometry.dlengths_2[i, 1, k]);
         else
           lengths_2FM[i, 1, k] = geometry.dlengths_2[i, 1, k] + 0.5*
             geometry.dlengths_2[i, 2, k];
@@ -350,6 +381,12 @@ equation
         end for;
         if nFM_2 == 1 then
           lengths_2FM[i, 1, k] = geometry.dlengths_2[i, 1, k];
+        elseif geometry.closedDim_2[i, k] then
+          // A ring: the step across the seam is as long as the others
+          lengths_2FM[i, 1, k] = 0.5*(geometry.dlengths_2[i, nFM_2, k] + geometry.dlengths_2[i, 1, k]);
+          for j in 2:nFM_2 loop
+            lengths_2FM[i, j, k] = 0.5*(geometry.dlengths_2[i, j - 1, k] + geometry.dlengths_2[i, j, k]);
+          end for;
         else
           lengths_2FM[i, 1, k] = 0.5*geometry.dlengths_2[i, 1, k];
           for j in 2:nFM_2 - 1 loop
@@ -407,7 +444,12 @@ equation
         for k in 1:nFM_3 loop
           crossAreas_3FM[i, j, k] = geometry.crossAreas_3[i, j, k+1];
         end for;
-        if nFM_3 == 1 then
+        if geometry.hasPoles_3 and geometry.closedDim_3[i, j] then
+          // No heat passes a pole: the end volumes count from their centers
+          for k in 1:nFM_3 loop
+            lengths_3FM[i, j, k] = 0.5*(geometry.dlengths_3[i, j, k] + geometry.dlengths_3[i, j, k + 1]);
+          end for;
+        elseif nFM_3 == 1 then
           lengths_3FM[i, j, 1] = geometry.dlengths_3[i, j, 1] + geometry.dlengths_3
             [i, j, 2];
         else
@@ -437,6 +479,12 @@ equation
         end for;
         if nFM_3 == 1 then
           lengths_3FM[i, j, 1] = geometry.dlengths_3[i, j, 1];
+        elseif geometry.closedDim_3[i, j] then
+          // A ring: the step across the seam is as long as the others
+          for k in 1:nFM_3 - 1 loop
+            lengths_3FM[i, j, k] = 0.5*(geometry.dlengths_3[i, j, k] + geometry.dlengths_3[i, j, k + 1]);
+          end for;
+          lengths_3FM[i, j, nFM_3] = 0.5*(geometry.dlengths_3[i, j, nFM_3] + geometry.dlengths_3[i, j, 1]);
         else
           lengths_3FM[i, j, 1] = geometry.dlengths_3[i, j, 1] + 0.5*
             geometry.dlengths_3[i, j, 2];
@@ -463,6 +511,12 @@ equation
         end for;
         if nFM_3 == 1 then
           lengths_3FM[i, j, 1] = geometry.dlengths_3[i, j, 1];
+        elseif geometry.closedDim_3[i, j] then
+          // A ring: the step across the seam is as long as the others
+          lengths_3FM[i, j, 1] = 0.5*(geometry.dlengths_3[i, j, nFM_3] + geometry.dlengths_3[i, j, 1]);
+          for k in 2:nFM_3 loop
+            lengths_3FM[i, j, k] = 0.5*(geometry.dlengths_3[i, j, k - 1] + geometry.dlengths_3[i, j, k]);
+          end for;
         else
           lengths_3FM[i, j, 1] = 0.5*geometry.dlengths_3[i, j, 1];
           for k in 2:nFM_3 - 1 loop
@@ -571,11 +625,13 @@ Q_flow = lambda*A*(T_a - T_b)/l
 <ul>
 <li>In steady state it is exact for a flat wall with constant conductivity and no heat source, and approaches the exact result in other bodies as the number of volumes grows.</li>
 <li>Stored energy: as in <code>ModelicaMethod.Conduction_1D</code>.</li>
+<li>Outside the range of the material, <code>Material.T_lowest</code> to <code>Material.T_highest</code>, the run goes on with a warning and extrapolated properties. <code>DiscritizedModels.Conduction_3D</code> stops there.</li>
 </ul>
 <h4>Use</h4>
 <ul>
 <li><code>use_dim1</code>, <code>use_dim2</code> and <code>use_dim3</code> choose the dimensions along which heat flows. Without one, the volumes that lie side by side in that dimension exchange no heat and have no ports there.</li>
 <li><code>Q_gen</code> is the heat generated in each volume, for all parallel components together.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ModelicaMethod/Conduction_123D.html\">Heat conduction built from volumes and resistances (older models)</a> (web page).</p>
 </html>"));
 end Conduction_123D;

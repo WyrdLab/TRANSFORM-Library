@@ -12,5 +12,6 @@ algorithm
 <p>Viscosity <code>1/(x/mu_v + (1 - x)/mu_l)</code> of the homogeneous model [Collier1996, Chapter 2]. With the density of the mixture, a single-phase friction relation then gives the friction of the two-phase flow, and joins that of the liquid and of the vapor without a step. Do not also multiply by <code>TwoPhaseFrictionMultiplier</code>, which is the same model in terms of all-liquid friction.</p>
 <h4>References</h4>
 <p>[Collier1996] Collier, J. G. and Thome, J. R. <i>Convective Boiling and Condensation</i>, 3rd edition, 1996.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Utilities/homogeneousViscosity.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end homogeneousViscosity;

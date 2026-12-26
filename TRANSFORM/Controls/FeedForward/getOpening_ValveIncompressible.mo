@@ -27,7 +27,8 @@ f(inputs)")}),
 Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Opening at which a <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveIncompressible\">ValveIncompressible</a> passes the flow <code>m_flow_ref</code> at the pressure drop <code>dp</code>, for use as a feed forward signal. It solves</p>
-<pre>m_flow_ref = valveCharacteristic(y)*Av*sqrt(d*dp)</pre>
-<p>It is approximate: where <code>dp</code> is much smaller than <code>dp_nom</code> the opening is too large; set <code>b</code> smaller there. Give it the flow coefficient and the characteristic of that valve. The output is not limited to 0 ... 1.</p>
+<pre>m_flow_ref = valveCharacteristic(y)*Av*sqrt(d*dp_nom)*z/sqrt(abs(z) + b),  z = dp/dp_nom</pre>
+<p>which is close to <code>valveCharacteristic(y)*Av*sqrt(d*dp)</code>. Where <code>dp</code> is much smaller than <code>dp_nom</code> the opening is too large; set <code>b</code> smaller there. Give it the flow coefficient and the characteristic of that valve; <code>m_flow_nom</code> is the flow of the fully open valve. The output is not limited to 0 ... 1.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/FeedForward/getOpening_ValveIncompressible.html\">Pump speed and valve opening for a wanted flow</a> (web page).</p>
 </html>"));
 end getOpening_ValveIncompressible;

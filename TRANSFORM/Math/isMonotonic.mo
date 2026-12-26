@@ -50,5 +50,6 @@ monotonic increasing or decreasing, and <code>false</code> otherwise.
 If <code>strict=true</code>, then strict monotonicity is tested,
 otherwise weak monotonicity is tested.
 </p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/isMonotonic.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end isMonotonic;

@@ -7,19 +7,19 @@ package HT9 "HT9: Material properties for HT9 a series 400 type stainless steel"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 460*(state.T - T_reference);
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 7470;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // Eq. 6 holds below 1027 K (ferrite), Eq. 7 above 1050 K (austenite); joined smoothly in between.
@@ -33,7 +33,7 @@ package HT9 "HT9: Material properties for HT9 a series 400 type stainless steel"
       11.5);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 460;
@@ -55,5 +55,6 @@ package HT9 "HT9: Material properties for HT9 a series 400 type stainless steel"
 </ul>
 <h4>References</h4>
 <p>[Leibowitz1988] Leibowitz, L., Blomquist, R. A. <i>Thermal Conductivity and Thermal Expansion of Stainless Steels D9 and HT9</i>. International Journal of Thermophysics 9, 873, 1988.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/HT9.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end HT9;

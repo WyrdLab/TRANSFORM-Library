@@ -54,6 +54,8 @@ initial equation
     end if;
   end for;
 equation
+  assert(noEvent(max(thetas + 0.5*dthetas) < 2*Modelica.Constants.pi*1.01), "The angle around the axis is larger than a full circle: angles are in radians.");
+  assert(noEvent(max(phis + 0.5*dphis) < Modelica.Constants.pi*1.01), "The angle from the pole is larger than half a circle: angles are in radians.");
   // Equations, not an algorithm section: a tool must be able to differentiate Vs.
   // With an algorithm section, OpenModelica (and Dymola in some models) could not
   // keep materials.T as the conduction states and ignored Ts_start.
@@ -157,5 +159,6 @@ l_phi = r_m*dphi
 <li>In a whole circle, connect <code>port_a1</code> to <code>port_b1</code>, volume by volume. With these ports open, no heat flows between the last sector and the first.</li>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Sphere_2D_theta_phi.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Sphere_2D_theta_phi;

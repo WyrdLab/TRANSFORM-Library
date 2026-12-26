@@ -13,5 +13,6 @@ equation
 <ul>
 <li>The flow follows from the balances of wall and fluid. <code>alphasM</code> and <code>Shs</code> are only a very large number.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D/Ideal.html\">Transfer of trace substances between a pipe wall and the fluid</a> (web page).</p>
 </html>"));
 end Ideal;

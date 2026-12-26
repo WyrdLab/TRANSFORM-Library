@@ -1,0 +1,23 @@
+<div class="seg" role="group" aria-label="Quantity" id="hmQ"></div>
+<div class="ctl"><label for="hmM">Material <select id="hmM"></select></label><label for="hmT">Temperature: <b id="hmTO"></b><input id="hmT" type="range" min="500" max="1300" step="10" value="900"></label></div>
+<svg id="hmS" viewBox="0 0 760 330" role="img" aria-label="Diffusion coefficient, solubility or permeability over temperature, the chosen material in color and the others in gray"></svg>
+<p class="read" id="hmO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const A=[['Steel 304',2,8.25e-7,49700,1,.758,15700],['Steel 316',3,6.32e-7,47800,2,.427,13900],['YUS170',4,1.7e-7,37600,3,7.59,26700],['Inconel 600',5,1.36e-7,37700,4,1.98,28500],['Inconel X',6,4.62e-8,36800,5,.517,17500],['Nichrom',7,1.11e-7,37200,6,1.98,23100],['Monel',8,1.43e-7,34400,7,1.84,17200],['Copper [Tanabe]',9,2.26e-7,29300,8,.137,31200],['Nickel [Tanabe, Yamanishi]',10,7.43e-7,44100,9,.953,10700],['Gamma iron',11,6.63e-7,44900,10,.955,26700],['Graphite',12,9e-5,27e4,11,.019,-19200],['Aluminum',13,2e-8,16e3,12,.0232,39700],['RAFM steels',15,1e-7,13200,14,.436,28600],['Austenitic steel [Causey]',16,2e-7,49300,15,.266,6900],['Nickel [Causey]',17,7e-7,39500,16,.564,15800],['Copper [Causey]',18,1e-6,38500,17,.792,38900],['Molybdenum',20,4e-8,22300,19,3.3,37400],['Silver',21,9e-7,30100,20,.258,56700],['Tungsten',22,6e-4,103e3,21,1.49,101e3],['Platinum',23,6e-7,24700,22,.207,46e3],['Gold',24,5.6e-8,23600,23,77.9,99400]];
+const Rg=8.314462618,D=(a,T)=>a[2]*Math.exp(-a[3]/Rg/T),S=(a,T)=>a[5]*Math.exp(-a[6]/Rg/T);
+const Q=[['Diffusion',D,'Diffusion coefficient in m²/s'],['Solubility',S,'Sieverts coefficient in mol/(m³·Pa^½)'],['Permeability',(a,T)=>D(a,T)*S(a,T),'Permeability in mol/(m·s·Pa^½)']];let q=Q[2];
+Q.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed',i===2);b.onclick=()=>{q=x;[...$('hmQ').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};$('hmQ').append(b)});
+A.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a[0];$('hmM').append(o)});$('hmM').value=1;
+const up=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??'⁻'),e3=x=>{const[a,b]=x.toExponential(2).split('e');return`${a}·10<sup>${+b<0?'−':''}${Math.abs(b)}</sup>`};
+function draw(){const s=small.matches,W=s?360:760,H=s?300:330,L=s?50:60,R=W-14,Tp=28,Bt=H-44,T=+$('hmT').value,a=A[$('hmM').value],lim=q===Q[0]?[-15,-7]:q===Q[1]?[-7,2]:[-19,-8];$('hmS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('hmS').style.setProperty('--fs',s?'14px':'13px');
+ const X=t=>L+(t-500)/800*(R-L),Y=v=>Bt-(Math.log10(v)-lim[0])/(lim[1]-lim[0])*(Bt-Tp);let o=`<defs><clipPath id="hmc"><rect x="${L}" y="${Tp}" width="${R-L}" height="${Bt-Tp}"/></clipPath></defs>`;
+ for(let k=lim[0];k<=lim[1];k+=2)o+=`<line x1="${L}" x2="${R}" y1="${Y(10**k)}" y2="${Y(10**k)}" stroke="var(--rule)"/><text class="m" x="${L-7}" y="${Y(10**k)+4}" text-anchor="end">10${up(k)}</text>`;
+ for(const t of s?[500,900,1300]:[500,700,900,1100,1300])o+=`<text class="m" x="${X(t)}" y="${Bt+20}" text-anchor="${t===1300?'end':'middle'}">${t}</text>`;
+ const P=b=>Array.from({length:41},(_,i)=>{const t=500+20*i;return(i?'L':'M')+X(t).toFixed(1)+' '+Y(q[1](b,t)).toFixed(1)}).join('');o+='<g clip-path="url(#hmc)">';for(const b of A)if(b!==a)o+=`<path d="${P(b)}" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.5"><title>${b[0]}</title></path>`;
+ o+=`<path d="${P(a)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(T)}" cy="${Y(q[1](a,T))}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/></g><text class="m" x="4" y="14">${q[2]}</text><text class="m" x="${R}" y="${Bt+38}" text-anchor="end">Temperature in K</text>`;
+ $('hmS').innerHTML=o;$('hmTO').textContent=T+' K';$('hmO').innerHTML=`<b>${a[0]}</b> at ${T} K: diffusion coefficient <b>${e3(D(a,T))}</b> m²/s (<code>iTable</code> ${a[1]}), Sieverts coefficient <b>${e3(S(a,T))}</b> mol/(m³·Pa<sup>½</sup>) (<code>iTable</code> ${a[4]}), permeability <b>${e3(D(a,T)*S(a,T))}</b> mol/(m·s·Pa<sup>½</sup>).`}
+$('hmM').onchange=draw;$('hmT').oninput=draw;small.onchange=draw;draw();
+}
+</script>

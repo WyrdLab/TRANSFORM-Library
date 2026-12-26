@@ -26,5 +26,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>On-off control that drains a tank: the output changes to <code>drainRate_active</code> when the level rises above <code>level_max</code> and back to <code>drainRate_nonActive</code> when it falls below <code>level_min</code>. If the run starts with the level between the two, the drain is not active.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/TankLevelControl.html\">P and PI controllers without limits, and on-off control of a tank</a> (web page).</p>
 </html>"));
 end TankLevelControl;

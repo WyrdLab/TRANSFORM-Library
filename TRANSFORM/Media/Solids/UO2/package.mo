@@ -23,14 +23,14 @@ h => pg 18 eq 4.1
   constant SI.Density d_273=10970 "Density of 100% UO2";
   constant SItf.NonDim porosity = 0.05 "Fuel porosity (d_TD - d)/d_td";
 
-  redeclare function extends specificEnthalpy "Specific enthalpy"
+  redeclare replaceable function extends specificEnthalpy "Specific enthalpy"
   algorithm
       h := h_reference + c1*theta*(1/(exp(theta/state.T)-1)-1/(exp(theta/298)-1))
             +c2*(state.T^2-298^2)+c3*exp(-Ea/state.T);
     annotation (smoothOrder=1);
   end specificEnthalpy;
 
-  redeclare function extends density "Density"
+  redeclare replaceable function extends density "Density"
   protected
      Temperature T = if use_constantDensity then T_density else state.T;
   algorithm
@@ -44,7 +44,7 @@ h => pg 18 eq 4.1
         annotation(smoothOrder=1);
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
     /*
   Units.nonDim B  burnupin at. % (1 at. % = 9.375 MWd/kgU)
@@ -61,7 +61,7 @@ h => pg 18 eq 4.1
         annotation(smoothOrder=1);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := c1*(theta/state.T)^2*exp(theta/state.T)/(exp(theta/state.T) - 1)^2 + 2
@@ -85,5 +85,6 @@ h => pg 18 eq 4.1
 </ul>
 <h4>References</h4>
 <p>[Popov2000] Popov, S. G., Carbajo, J. J., Ivanov, V. K. and Yoder, G. L. <i>Thermophysical Properties of MOX and UO2 Fuels Including the Effects of Irradiation</i>. ORNL/TM-2000/351, 2000.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/UO2.html\">Nuclear fuels, cladding and zirconium hydride</a> (web page).</p>
 </html>"));
 end UO2;

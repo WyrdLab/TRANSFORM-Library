@@ -94,15 +94,15 @@ protected
     output SI.PrandtlNumber Pr "Prandtl number";
   protected
     Real s "0 at 1.01 K and 1 at 2 K above saturation";
+    SI.PrandtlNumber Pr_wall "Prandtl number at the wall temperature";
   algorithm
     // Media do not give a state for a pressure and a temperature close to saturation, and none outside their range:
     // it is calculated only where it is used, more than 1 K above saturation.
     s := (min(T, T_max) - T_sat - 1.01)/0.99;
     if inside > 0 and s > 0 then
-      Pr := Medium.prandtlNumber(Medium.setState_pTX(p, min(T, T_max), Medium.X_default));
-      if s < 1 then
-        Pr := Pr_sat + s^2*(3 - 2*s)*(Pr - Pr_sat);
-      end if;
+      Pr_wall := Medium.prandtlNumber(Medium.setState_pTX(p, min(T, T_max), Medium.X_default));
+      // Two variables: OpenModelica 1.27 differentiates y := f(y) with the new y
+      Pr := if s < 1 then Pr_sat + s^2*(3 - 2*s)*(Pr_wall - Pr_sat) else Pr_wall;
     else
       Pr := Pr_sat;
     end if;
@@ -150,9 +150,10 @@ equation
 <p>As <code>Alphas_TwoPhase_3Region</code>, with a post-CHF coefficient for the fluid between boiling and vapor. What is said there about liquid below saturation and the start of boiling holds here too.</p>
 <h4>Use</h4>
 <ul>
-<li>The change to the post-CHF coefficient is at the steam quality <code>x_CHF</code>, with the default and the limits given there, also for a cooled wall. The change to vapor is at a quality of 0.95, within 0.05.</li>
+<li>The change to the post-CHF coefficient is at the steam quality <code>x_CHF</code>, with the default and its limits given there. On a wall that is 2 K or more colder than the fluid it is at 0.9 or <code>x_CHF</code>, the larger: vapor that condenses keeps the wall wet. The change to vapor is at a quality of 0.95, within 0.05.</li>
 <li>The correlation of the post-CHF coefficient is for 34 to 215 bar. Below that range it is an extrapolation, and below about 10 bar one of its factors is held: set <code>alphas_PostCHF</code> there.</li>
 <li>Only the first elements of <code>HT_smooth</code> and <code>HT_width</code> have an effect. The others are kept so that models still translate, and go in 2.0.0.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html\">Wall heat transfer of a boiling fluid in pipes</a> (web page).</p>
 </html>"));
 end Alphas_TwoPhase_4Region;

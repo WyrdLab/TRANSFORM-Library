@@ -1,0 +1,24 @@
+<svg id="cpv" viewBox="0 0 760 320" role="img" aria-label="Boiling coefficient and its two parts against the steam quality"></svg>
+<div class="ctl"><label for="cpP">Pressure: <b id="cpPO"></b><input id="cpP" type="range" min="0" max="5" value="3"></label><label for="cpG">Mass flux: <b id="cpGO"></b><input id="cpG" type="range" min="200" max="4000" step="50" value="1000"></label><label for="cpT">Wall above saturation: <b id="cpTO"></b><input id="cpT" type="range" min="0" max="25" step="0.5" value="11"></label><label for="cpX">Quality: <b id="cpXO"></b><input id="cpX" type="range" min="0.01" max="0.7" step="0.01" value="0.3"></label></div>
+<p class="read" id="cpO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia("(max-width:600px)");const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute("viewBox",s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty("--fs",s?"15px":"13px");return s};
+const W0=[[10,453.036,887.127,5.14539,1.50239e-4,1.50216e-5,.674657,4405.19,.0422157,2014440],[20,485.535,849.798,10.0421,1.261e-4,1.61444e-5,.654444,4562.32,.0348304,1889760],[50,537.093,777.36,25.3509,1.00003e-4,1.80322e-5,.600463,5031.87,.0227609,1639720],[70,558.98,739.724,36.5236,9.12487e-5,1.89601e-5,.568731,5400.32,.017633,1505130],[100,584.149,688.411,55.4521,8.17934e-5,2.02667e-5,.524542,6128.62,.0118641,1317600],[155,617.942,594.358,101.925,6.83247e-5,2.31083e-5,.449627,8960.24,.00466908,966366]];
+const n=[0,1167.0521452767,-724213.16703206,-17.073846940092,12020.82470247,-3232555.0322333,14.91510861353,-4823.2657361591,405113.40542057,-.23855557567849,650.17534844798];
+const ps=T=>{const t=T+n[9]/(T-n[10]),A=t*t+n[1]*t+n[2],B=n[3]*t*t+n[4]*t+n[5],C=n[6]*t*t+n[7]*t+n[8];return 1e6*(2*C/(-B+Math.sqrt(B*B-4*A*C)))**4};
+const sig=(a,b,x)=>b+(a-b)/(1+Math.exp(-100*x));
+const chen=(w,G,D,x,dT)=>{const [p,Ts,rl,rg,ml,mg,ll,cl,sg,hf]=w,Re=G*(1-x)*D/ml,xl=sig(.98,x,x-.96),X=(xl/(1-xl))**.9*(rl/rg)**.5*(mg/ml)**.1,F=sig(2.35*(X+.213)**.736,1,X-.1),S=1/(1+2.53e-6*(Re*F**1.25)**1.17);return{F,S,cb:F*.023*Re**.8*(cl*ml/ll)**.4*ll/D,nb:S*.00122*ll**.79*cl**.45*rl**.49/(sg**.5*ml**.29*hf**.24*rg**.24)*dT**.24*Math.max(0,ps(Ts+dT)-ps(Ts))**.75}};window.chenParts={chen,W0};
+const D=.012;
+function draw(){const w=W0[+$('cpP').value],G=+$('cpG').value,dT=+$('cpT').value,x=+$('cpX').value,s=box('cpv',320,310),W=s?350:745,H=s?250:265,x0=s?42:52,R=[];for(let i=0;i<=100;i++)R.push([.7*i/100,chen(w,G,D,.7*i/100,dT)]);
+ const top=Math.max(...R.map(r=>r[1].cb+r[1].nb))/1e3,st=[5,10,20,50,100].find(a=>top/a<=5)||200,M=Math.ceil(top/st)*st,X=v=>x0+v/.7*(W-x0),Y=v=>H-v/1e3/M*(H-30);
+ let o='';for(let t=0;t<=M;t+=st)o+=`<path d="M${x0} ${Y(t*1e3).toFixed(1)}H${W}" stroke="var(--rule)"/><text x="${x0-6}" y="${(Y(t*1e3)+5).toFixed(1)}" text-anchor="end">${t}</text>`;
+ for(const v of[0,.1,.2,.3,.4,.5,.6,.7])o+=`<text x="${X(v).toFixed(1)}" y="${H+20}" text-anchor="${v===.7?'end':'middle'}">${v}</text>`;
+ const up=f=>R.map((r,i)=>(i?'L':'M')+X(r[0]).toFixed(1)+' '+Y(f(r[1])).toFixed(1)).join(''),dn=R.slice().reverse().map(r=>'L'+X(r[0]).toFixed(1)+' '+Y(r[1].cb).toFixed(1)).join('');
+ o+=`<path d="${up(r=>r.cb)}L${W} ${H}L${x0} ${H}Z" fill="var(--model)" opacity=".25"/><path d="${up(r=>r.cb+r.nb)}${dn}Z" fill="#dc2626" opacity=".25"/><path d="${up(r=>r.cb)}" fill="none" stroke="var(--model)" stroke-width="2"/><path d="${up(r=>r.cb+r.nb)}" fill="none" stroke="#dc2626" stroke-width="3"/><path d="M${X(x).toFixed(1)} 30V${H}" stroke="var(--mute)"/>`;
+ const c=chen(w,G,D,x,dT),a=c.cb+c.nb;o+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="5" fill="#dc2626"/><text x="2" y="16">Coefficient in kW/(m²·K)</text><text x="${W}" y="${H-12}" text-anchor="end">Convection</text><text x="${((x0+W)/2).toFixed(0)}" y="${H+42}" text-anchor="middle">Steam quality</text>`;
+ $('cpv').innerHTML=o;$('cpPO').textContent=w[0]+' bar';$('cpGO').textContent=G+' kg/(m²·s)';$('cpTO').textContent=dT.toFixed(1)+' K';$('cpXO').textContent=x.toFixed(2);
+ $('cpO').innerHTML=`Coefficient <b>${(a/1e3).toFixed(1)} kW/(m²·K)</b>: convection ${(c.cb/1e3).toFixed(1)} (blue), bubbles ${(c.nb/1e3).toFixed(1)} (red, on top). Heat flux <b>${(a*dT/1e3).toFixed(0)} kW/m²</b>. F = ${c.F.toFixed(2)}, S = ${c.S.toFixed(3)}.`}
+for(const i of['cpP','cpG','cpT','cpX'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

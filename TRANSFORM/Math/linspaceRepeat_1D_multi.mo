@@ -20,5 +20,6 @@ algorithm
   end for;
   annotation (Documentation(info="<html>
 <p>As <a href=\"modelica://TRANSFORM.Math.linspaceRepeat_1D\">linspaceRepeat_1D</a> for matrices: <code>y[:,j,k]</code> goes evenly from <code>x1[j,k]</code> to <code>x2[j,k]</code>. With <code>n = 1</code> it is the mean.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspaceRepeat_1D_multi.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspaceRepeat_1D_multi;

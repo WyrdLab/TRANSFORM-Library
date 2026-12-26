@@ -36,7 +36,7 @@ model PumpingSystem "Model of a pumping system for drinking water"
     redeclare model FlowChar =
         TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Head.PerformanceCurve (
          V_flow_curve={0,0.25,0.5}, head_curve={100,60,0}),
-    V(displayUnit="l") = 1e-05,
+    V(displayUnit="l") = 0.01,
     exposeState_a=false,
     exposeState_b=true,
     N_input=PT1.y,
@@ -164,5 +164,5 @@ If using Dymola, turn off \"Equidistant time grid\" to avoid numerical errors.
     experiment(
       StopTime=2000,
       Interval=0.4,
-      Tolerance=1e-006));
+      Tolerance=1e-008));
 end PumpingSystem;

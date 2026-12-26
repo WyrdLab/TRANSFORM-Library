@@ -26,9 +26,9 @@ partial model PartialHeatTransfer
   input SI.Height roughnesses[nHT] "Average height of surface asperities"
     annotation (Dialog(tab="Internal Interface", group="Inputs"));
    parameter SI.ReynoldsNumber Re_lam(max=Re_turb) = 2300
-     "Laminar transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Laminar transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
    parameter SI.ReynoldsNumber Re_turb(min=Re_lam) = 4000
-     "Turbulent transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Turbulent transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
   SI.Temperature Ts_film[nHT]=0.5*(Ts_wall + Ts_fluid) "Film temperature";
   Medium.ThermodynamicState states_film[nHT]=states_film_default
     "Film state, by default with the pressure and composition of the fluid";
@@ -69,6 +69,8 @@ protected
     Medium.ThermodynamicState state_a;
     Medium.ThermodynamicState state_b;
     SI.TemperatureDifference d "Distance of the film to saturation";
+    SI.Temperature T_lim "Film temperature with the full limit";
+    SI.Temperature T_fade "Film temperature with the limit faded out";
     Real w "Weight of the limit: 1 for a density ratio of liquid to vapor of 2.4 or more, 0 for 2.2 or less";
     Integer n=0;
   algorithm
@@ -100,11 +102,12 @@ protected
         // Past saturation the film goes back on the fluid's side as far as the mean is on the other side: no step, and no state closer to
         // saturation than the mean itself. At least 0.1 K, because the media are not exact to a few hundredths of a kelvin there
         d := min(dT, max(0.1, abs(T_mean - T_a)));
-        T_film := if h - h_a < x_film*(h_b - h_a) then min(T_mean, T_a - d) else max(T_mean, T_a + d);
+        T_lim := if h - h_a < x_film*(h_b - h_a) then min(T_mean, T_a - d) else max(T_mean, T_a + d);
         // Towards the critical pressure liquid and vapor become alike and the mixture is hard to find: the limit fades out
         w := max(0, min(1, 5*(Medium.density(state_a)/Medium.density(state_b) - 2.2)));
-        T_film := T_mean + w^2*(3 - 2*w)*(T_film - T_mean);
-        T_film := if T_film < T_a then min(T_film, T_a - d) else max(T_film, T_a + d);
+        // Three variables: OpenModelica 1.27 differentiates y := f(y) with the new y
+        T_fade := T_mean + w^2*(3 - 2*w)*(T_lim - T_mean);
+        T_film := if T_fade < T_a then min(T_fade, T_a - d) else max(T_fade, T_a + d);
       end if;
     end if;
     annotation (Inline=false, LateInline=false);
@@ -158,7 +161,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The single phase correlations of this package use properties at the film temperature, the mean of wall and fluid temperature: <code>Res_film</code>, <code>Prs_film</code> and <code>mediums_film</code>. For a correlation made for properties of the bulk fluid, pass <code>Res</code>, <code>Prs</code> and <code>mediums</code> instead.</li>
-<li>If the wall is on the other side of the saturation temperature than the fluid, the film stays liquid or vapor, like the fluid: its temperature is then up to 1.05 K on the fluid's side of saturation. Against a film at saturation the coefficient is too low, for water by up to 2 % at 70 bar, 5 % at 150 bar and 20 % at 200 bar. A mixture of liquid and vapor counts as vapor from a quality of 0.5.</li>
+<li>If the mean of wall and fluid temperature is on the other side of the saturation temperature than the fluid, the film stays liquid or vapor, like the fluid: its temperature is then up to 1.05 K on the fluid's side of saturation. Against a film at saturation the coefficient is too low, for water by up to 2 % at 70 bar, 5 % at 150 bar and 20 % at 200 bar. A mixture of liquid and vapor counts as vapor from a quality of 0.5, in <code>Alphas_TwoPhase_5Region</code> from the quality at which the change from boiling to vapor begins.</li>
 <li>Near the critical pressure this limit fades out, for water between about 215 and 219 bar. While it fades out the properties of the film, and so the coefficient, still jump, at a wall temperature that rises or falls with the pressure. From there to the critical pressure the film takes the mean temperature, and the jump is where that passes saturation. This also holds for a start-up to supercritical pressure while it passes this range.</li>
 <li>Some media, such as R134a, give no state for a pressure and a temperature within 1 K of saturation. With them the mean of wall and fluid temperature must stay out of this range.</li>
 </ul>

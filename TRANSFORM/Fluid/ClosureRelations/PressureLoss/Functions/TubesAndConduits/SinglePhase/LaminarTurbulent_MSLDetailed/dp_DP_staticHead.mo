@@ -101,5 +101,6 @@ algorithm
 <li>For flows up to <code>m_flow_small</code> in either direction a smooth curve replaces the law, also with equal densities and no height. The two agree if the static heads of the two directions are equal and the loss there is proportional to the flow, as in laminar flow; if the loss rises faster than the flow, the curve gives a larger loss near zero flow. Keep <code>m_flow_small</code> well below the flows that matter. At zero flow the result is the mean of the static heads of the two directions. With the denser fluid at the upper port the curve reaches further: <code>m_flow_small</code> beyond the flow whose friction equals the difference of the two heads.</li>
 <li>There it is in general not the inverse of <code>dp_MFLOW_staticHead</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_MSLDetailed/dp_DP_staticHead.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_DP_staticHead;

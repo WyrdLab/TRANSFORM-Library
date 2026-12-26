@@ -1,0 +1,25 @@
+<svg id="xeS" viewBox="0 0 760 320" role="img" aria-label="Reactivity of xenon over time after a change of power"></svg>
+<div class="ctl"><label for="xeP">Power after the change: <b id="xePo"></b><input id="xeP" type="range" min="0" max="100" step="5" value="50"></label><label for="xeF">Neutron flux at full power: <b id="xeFo"></b><input id="xeF" type="range" min="16" max="18.4" step="0.1" value="17.5"></label></div>
+<p class="read" id="xeO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const lT=Math.LN2/19,lI=Math.LN2/23760,lX=Math.LN2/32760,sg=2.6e-22,yT=.061,yX=.003,nu=2.4;
+/* atoms per unit of SigmaF*V at the flux f; reactivity = -sg*X/nu */
+const eq=f=>({T:yT*f/lT,I:yT*f/lI,X:(yT+yX)*f/(lX+sg*f)});
+const xe=(f0,f1)=>{const a=eq(f0),b=eq(f1),m=lX+sg*f1,cT=a.T-b.T,kT=lT*cT/(lI-lT),cI=a.I-b.I-kT;let d=m-lI;if(Math.abs(d)<1e-10)d=1e-10;const kXT=lI*kT/(m-lT),kXI=lI*cI/d,cX=a.X-b.X-kXT-kXI;
+ return t=>-sg/nu*(b.X+cX*Math.exp(-m*t)+kXI*Math.exp(-lI*t)+kXT*Math.exp(-lT*t))};window.xenon=xe;
+const sup=k=>String(k).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),flux=f=>{const k=Math.floor(Math.log10(f)+1e-9);return (f/10**k).toFixed(1)+'·10'+sup(k)};
+function draw(){const p=+$('xeP').value/100,f0=Math.pow(10,+$('xeF').value),r=xe(f0,p*f0),s0=box('xeS',320,320),x0=s0?62:72,w=s0?284:660,X=t=>x0+w*(t+6)/78,N=432,v=[];let m=0,tm=0;
+ for(let i=0;i<=N;i++){const z=-1e5*r(72*3600*i/N);v.push(z);if(z>m){m=z;tm=72*i/N}}
+ const e0=v[0],raw=m*1.05/4,g=[100,200,250,500,1000,2000,2500,5000,10000].find(x=>x>=raw)||20000,Y=z=>40+230*z/(4*g);let s='';
+ for(let k=0;k<=4;k++)s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(k*g)}" y2="${Y(k*g)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(k*g)+4}" text-anchor="end">${k?'−'+k*g:0}</text>`;
+ for(let k=0;k<=3;k++)s+=`<text class="m" x="${X(24*k)}" y="298" text-anchor="${k===3?'end':'middle'}">${24*k}${k===3?' h':''}</text>`;
+ s+=`<text class="m" x="${x0}" y="22">Reactivity of Xe-135, pcm</text>`;
+ let d=`M${X(-6)} ${Y(e0).toFixed(1)}`;for(let i=0;i<=N;i++)d+=`L${X(72*i/N).toFixed(1)} ${Y(v[i]).toFixed(1)}`;
+ s+=`<line x1="${X(0)}" x2="${X(0)}" y1="40" y2="270" stroke="var(--mute)" stroke-width="2" stroke-dasharray="3 4"/><path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ $('xeS').innerHTML=s;$('xePo').textContent=Math.round(100*p)+' %';$('xeFo').textContent=flux(f0)+' 1/(m²·s)';const n=z=>(z<.5?'0':'−'+z.toFixed(0))+' pcm';
+ $('xeO').innerHTML=`Before the change <b>${n(e0)}</b>. `+(tm>0?`Largest effect <b>${n(m)}</b> after <b>${tm.toFixed(1)} h</b>. `:'')+`After 72 h <b>${n(v[N])}</b>.`}
+$('xeP').oninput=$('xeF').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

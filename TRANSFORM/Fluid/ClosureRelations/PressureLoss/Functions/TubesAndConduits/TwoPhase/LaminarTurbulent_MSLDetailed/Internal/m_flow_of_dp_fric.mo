@@ -14,7 +14,7 @@ function m_flow_of_dp_fric
     "Boundary between transition and turbulent regime";
   input Real Delta "Relative roughness";
   //Outputs
-  output SI.MassFlowRate m_flow;
+  output SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
   output Real dm_flow_ddp_fric "Derivative of mass flow rate with dp_fric";
 protected
   function interpolateInRegion2_withDerivative
@@ -76,6 +76,8 @@ protected
   SI.DynamicViscosity mu "Upstream viscosity of the mixture";
   SI.Density rho "Upstream density of the mixture";
   Real lambda2 "Modified friction coefficient (= lambda*Re^2)";
+  Real lambda2_2=0.25*(Re2/Modelica.Math.log10(Delta/3.7 + 5.74/Re2^0.9))^2
+    "lambda2 where the transition ends, as in the interpolation";
   SI.ReynoldsNumber Re "Reynolds number";
   Real dRe_ddp "dRe/ddp";
   Real aux1;
@@ -102,7 +104,7 @@ algorithm
       "Colebrook-White";
     aux2 := sqrt(aux1*abs(dp_fric));
     dRe_ddp := 1/log(10)*(-2*log(2.51/aux2+0.27*Delta)*aux1/(2*aux2)+2*2.51/(2*abs(dp_fric)*(2.51/aux2+0.27*Delta)));
-    if Re < Re2 then
+    if lambda2 < lambda2_2 then
       (Re, dRe_ddp) := interpolateInRegion2_withDerivative(lambda2, Re1, Re2, Delta, dp_fric);
     end if;
   end if;
@@ -112,5 +114,6 @@ algorithm
   dm_flow_ddp_fric := crossArea/diameter*mu*dRe_ddp;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Mass flow rate of the mixture by the equations of <code>dp_MFLOW</code> and its derivative with respect to the friction pressure loss: the inside of <code>dp_MFLOW_staticHead</code>, which needs the slope where it joins the two flow directions.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/TwoPhase/LaminarTurbulent_MSLDetailed/Internal/m_flow_of_dp_fric.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end m_flow_of_dp_fric;

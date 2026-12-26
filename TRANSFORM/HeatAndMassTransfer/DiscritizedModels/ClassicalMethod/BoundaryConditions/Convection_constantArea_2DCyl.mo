@@ -42,6 +42,7 @@ Modelica.Fluid.Interfaces.HeatPorts_b port_b[nNodes] "Heat port of each node on 
         rotation=-90,
         origin={110,0})));
 equation
+  assert(isAxial or r_outer > r_inner, "r_outer must be greater than r_inner: the end face would have no area");
   if isAxial then
     // Calculate the area for convection of each node based on axial condition
     if isInner then
@@ -146,5 +147,6 @@ equation
         Line(points={{54,34},{74,24}}, color={191,0,0})}),
     Documentation(info="<html>
 <p>Convection at one face of a cylinder, with the area of each node calculated from the dimensions. The nodes have to be evenly spaced; for other spacings use <code>Convection_FD</code> with the area of each node.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/BoundaryConditions/Convection_constantArea_2DCyl.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end Convection_constantArea_2DCyl;

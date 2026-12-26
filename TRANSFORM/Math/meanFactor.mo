@@ -30,5 +30,6 @@ algorithm
 <p>Compares two divisions of the same area, as <a href=\"modelica://TRANSFORM.Math.variableFactor\">variableFactor</a> does, which also gives <code>f</code>. <code>fA[i,j]</code> is the overlap of <code>variable[i]</code> and <code>fixed[j]</code>, divided by <code>variable[i]</code>. Each row adds up to 1, so it gives the mean temperature of a variable area:</p>
 <p><code>T_variable[i] = fA[i,:]*T_fixed</code></p>
 <p>The same factors share the heat of the variable areas out to the fixed ones: <code>Q_flows_fixed[j] = -fA[:,j]*Q_flows_variable</code>. The row of a variable area of size 0 is 0.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/meanFactor.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end meanFactor;

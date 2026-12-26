@@ -16,13 +16,13 @@ cp => pg 56
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 5193*(state.T - T_reference);
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -30,7 +30,7 @@ cp => pg 56
     d := 48.13/T;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): below 0 K this fit reaches zero at -75 K, where a solver searching for a start
@@ -39,7 +39,7 @@ cp => pg 56
     lambda := 0.0333 + 4.356e-4*max(state.T, 0) - 1.286e-7*max(state.T, 0)^2 + 1.924e-11*max(state.T, 0)^3;
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 5193;
@@ -61,5 +61,6 @@ cp => pg 56
 </ul>
 <h4>References</h4>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Helium.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end Helium;

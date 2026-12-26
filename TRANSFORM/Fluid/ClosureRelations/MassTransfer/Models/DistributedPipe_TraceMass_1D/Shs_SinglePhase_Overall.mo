@@ -43,5 +43,6 @@ alphasM = Shs*D_abs/L_char</pre>
 <ul>
 <li>Choose a <code>DiffusionCoeff</code>: with the default, practically nothing passes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D/Shs_SinglePhase_Overall.html\">Transfer of trace substances between a pipe wall and the fluid</a> (web page).</p>
 </html>"));
 end Shs_SinglePhase_Overall;

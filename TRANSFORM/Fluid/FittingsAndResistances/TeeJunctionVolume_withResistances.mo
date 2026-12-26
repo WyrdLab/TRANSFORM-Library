@@ -23,7 +23,7 @@ model TeeJunctionVolume_withResistances
   parameter Boolean use_T_start=true "= true to start from T_start, false from h_start"
     annotation (Evaluate=true, Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));
@@ -100,6 +100,7 @@ equation
 <li>Any resistance of this package can be chosen, for example a <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.SmoothAdaptor\">SmoothAdaptor</a> for a leg with a smaller pipe.</li>
 <li>The volume is at <code>port_b</code> of <code>resistance_1</code>, but at <code>port_a</code> of <code>resistance_2</code> and <code>resistance_3</code>. Give values such as <code>dimensions_ab</code> in that order.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/TeeJunctionVolume_withResistances.html\">Tees and wyes</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),
         graphics={

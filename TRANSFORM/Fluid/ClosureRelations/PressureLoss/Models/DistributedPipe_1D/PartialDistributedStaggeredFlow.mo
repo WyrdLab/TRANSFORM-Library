@@ -21,6 +21,9 @@ partial model PartialDistributedStaggeredFlow "Base model of the flow between vo
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
   input SI.Velocity[nFM + 1] vs "Mean velocities of fluid flow"
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
+  input SI.Density[nFM + 1] ds_flux=Medium.density(states)
+    "Densities that go with vs in the momentum flows; at an open end that of the fluid that crosses it"
+    annotation (Dialog(group="Inputs", tab="Internal Interface"));
   input SI.Temperature[nFM + 1] Ts_wall
     "Mean wall temperatures of heat transfer surface"
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
@@ -58,6 +61,18 @@ partial model PartialDistributedStaggeredFlow "Base model of the flow between vo
     "Within regularization if |dp| < dp_small (may be wider for large discontinuities in static head)"
     annotation (Dialog(tab="Advanced",enable=from_dp));
 //   parameter Boolean use_Ts_film = false "=true for Ts_film = 0.5*(Ts_wall + Ts_fluid) else Ts_fluid" annotation(Dialog(tab="Advanced"));
+  // Fluid held in the volumes of the pipe, if it differs from the flowing mixture
+  parameter Integer nHeld=0 "# of volumes to give ds_slip and us_slip for"
+    annotation (Dialog(tab="Internal Interface"), Evaluate=true);
+  input SI.Pressure ps_held[nHeld] "Pressure of each volume"
+    annotation (Dialog(group="Inputs", tab="Internal Interface"));
+  input SI.SpecificEnthalpy hs_held[nHeld] "Enthalpy of the flowing mixture in each volume"
+    annotation (Dialog(group="Inputs", tab="Internal Interface"));
+  input SI.Density ds_held[nHeld] "Density of the medium in each volume"
+    annotation (Dialog(group="Inputs", tab="Internal Interface"));
+  SI.Density ds_slip[nHeld](each min=-Modelica.Constants.inf)=zeros(nHeld) "Density of the held fluid less that of the medium";
+  SI.EnergyDensity us_slip[nHeld]=zeros(nHeld)
+    "Internal energy per volume of the held fluid less that of the same mass of the medium";
   // Variables defined by model
   SI.MassFlowRate m_flows[nFM](start=m_flows_start, each stateSelect=if
         momentumDynamics == Dynamics.SteadyState then StateSelect.default else

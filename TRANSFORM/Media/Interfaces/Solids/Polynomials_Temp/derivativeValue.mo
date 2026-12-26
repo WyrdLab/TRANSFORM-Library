@@ -16,5 +16,6 @@ algorithm
   annotation (derivative(zeroDerivative=p) = derivativeValue_der,
     Documentation(info="<html>
 <p>Slope, with respect to <code>u</code>, of the polynomial <code>p[1]*u^(n-1) + ... + p[n-1]*u + p[n]</code>, where <code>n</code> is the number of coefficients. The polynomial needs at least two coefficients.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/derivativeValue.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end derivativeValue;

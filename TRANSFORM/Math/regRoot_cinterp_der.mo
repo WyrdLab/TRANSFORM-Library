@@ -36,5 +36,6 @@ algorithm
 <ul>
 <li><code>deltax</code> must be constant in time.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regRoot_cinterp_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regRoot_cinterp_der;

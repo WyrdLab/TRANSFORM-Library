@@ -34,48 +34,39 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
       y=y_lambda,
       ensureMonotonicity=false);
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Return density as a function of the thermodynamic state record"
-  protected
-    Temperature T=if use_constantDensity then T_density else state.T;
   algorithm
+    // The choice stands in the call: with a protected variable for it Dymola 2026x returned d = 0 without a
+    // warning for a constant state (test: TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy in TRANSFORM-UnitTests).
     d := TRANSFORM.Math.cspline(
-        T,
+        if use_constantDensity then T_density else state.T,
         x_d,
         y_d,
         d_d);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end density;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
-  protected
-    Integer iPlace=TRANSFORM.Math.findPlace(state.T, x_cp);
-    Real integral "Trapezoidal integral of cp over T";
-    SI.Temperature T_lo "Lower temperature of the current interval";
-    SI.SpecificHeatCapacity cp_lo "cp at T_lo";
   algorithm
-    // Trapezoidal rule over T = {T_reference, x_cp[1:iPlace], state.T}, same arithmetic as
-    // TRANSFORM.Math.integral_TrapezoidalRule. Keep it a loop. The earlier form built these
-    // arrays with cat() and slices (y_cp[1:iPlace]) and called that function: Dymola 2026x then
-    // returned h = 0 without a warning when T was a fixed value (test:
-    // TRANSFORMTest.Media.Solids.AlloyEnthalpy_FixedT in TRANSFORM-UnitTests), and
-    // OpenModelica 1.27.1 generated C that did not compile. Copying the tables or using
-    // {x_cp[i] for i in 1:iPlace} instead of the slice fixes OpenModelica but not Dymola.
-    integral := 0;
-    T_lo := T_reference;
-    cp_lo := specificHeatCapacityCp(setState_T(T_reference));
-    for i in 1:iPlace loop
-      integral := integral + 0.5*(x_cp[i] - T_lo)*(y_cp[i] + cp_lo);
-      T_lo := x_cp[i];
-      cp_lo := y_cp[i];
-    end for;
-    integral := integral + 0.5*(state.T - T_lo)*(specificHeatCapacityCp(state) + cp_lo);
-    h := h_reference + integral;
+    // Written with functions that take the whole tables, never slices such as y_cp[1:i]: for a fixed T
+    // Dymola 2026x returned h = 0 without a warning for the slices, and OpenModelica 1.27.1 generated C
+    // that did not compile (test: TRANSFORMTest.Media.Solids.AlloyEnthalpy_FixedT in TRANSFORM-UnitTests).
+    h := h_reference + TRANSFORM.Math.csplineIntegral(
+        state.T,
+        x_cp,
+        y_cp,
+        d_cp) - TRANSFORM.Math.csplineIntegral(
+        T_reference,
+        x_cp,
+        y_cp,
+        d_cp);
+    // One order more than the curves of density, heat capacity and conductivity: it is the integral of cp
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity at constant volume (or pressure) of medium"
   algorithm
     cp := TRANSFORM.Math.cspline(
@@ -83,10 +74,10 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_cp,
         y_cp,
         d_cp);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end specificHeatCapacityCp;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Return thermal conductivity as a function of the thermodynamic state record"
   algorithm
     // max(state.T, 0): below 0 K this fit is extrapolated (Molybdenum and Tungsten tables start at 0 W/(m.K) at 0 K and go negative), where a solver searching for a start
@@ -97,43 +88,20 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
         x_lambda,
         y_lambda,
         d_lambda);
-    annotation (Inline=true, smoothOrder=2);
+    annotation (Inline=true, smoothOrder=1);
   end thermalConductivity;
   annotation (Documentation(info="<html>
-<p>
-This is the base package for medium models of incompressible fluids based on
-tables. The minimal data to provide for a useful medium description is tables
-of density and heat capacity as functions of temperature.
-</p>
-
-<p>It should be noted that incompressible media only have 1 state per control volume (usually T),
-but have both T and p as inputs for fully correct properties. The error of using only T-dependent
-properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true, the
-enumeration Choices.independentVariables  is set to  Choices.independentVariables.T otherwise
-it is set to Choices.independentVariables.pT.</p>
-
-<h4>Using the package TableBased</h4>
-<p>
-To implement a new medium model, create a package that <b>extends</b> TableBased
-and provides one or more of the constant tables:
-</p>
-
-<pre>
-tableDensity        = [T, d];
-tableHeatCapacity   = [T, Cp];
-tableConductivity   = [T, lam];
-tableViscosity      = [T, eta];
-tableVaporPressure  = [T, pVap];
-</pre>
-
-<p>
-The table data is used to fit constant polynomials of order <b>npol</b>, the
-temperature data points do not need to be same for different properties. Properties
-like enthalpy, inner energy and entropy are calculated consistently from integrals
-and derivatives of d(T) and Cp(T). The minimal
-data for a useful medium model is thus density and heat capacity. Transport
-properties and vapor pressure are optional, if the data tables are empty the corresponding
-function calls can not be used.
-</p>
+<p>Base of a solid material from tables, with a smooth curve through every row. To make a material, extend it and give <code>mediumName</code>, <code>T_min</code>, <code>T_max</code> and three tables with one row for each temperature in K, at least two, with increasing temperatures:</p>
+<ul>
+<li><code>tableDensity = [T, d]</code></li>
+<li><code>tableHeatCapacity = [T, cp]</code></li>
+<li><code>tableConductivity = [T, lambda]</code></li>
+</ul>
+<p>The curves are cubic splines (<a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a>). The enthalpy is the integral of the curve of the heat capacity from <code>T_reference</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Outside the rows the curves go on as straight lines, down to 0 K for the conductivity.</li>
+<li>Rows with scatter give a curve with waves; <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_TableBased\">PartialSimpleAlloy_TableBased</a> smooths them with a polynomial.</li>
+</ul>
 </html>"));
 end PartialSimpleAlloy_SplineBased;

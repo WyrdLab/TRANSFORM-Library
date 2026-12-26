@@ -56,5 +56,6 @@ connector FluidPorts_Flow
           fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
 <p>Array form of <a href=\"modelica://TRANSFORM.Fluid.Interfaces.FluidPort_Flow\">FluidPort_Flow</a>, with a tall icon that gives room for several connections.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Interfaces/FluidPorts_Flow.html\">Connectors</a> (web page).</p>
 </html>"));
 end FluidPorts_Flow;

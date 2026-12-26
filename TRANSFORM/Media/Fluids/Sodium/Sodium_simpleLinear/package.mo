@@ -19,7 +19,7 @@ Properties have been calculated based on a weighted average basis between T_min 
     lambda_T_coef={-0.043096,99.3504},
     a_T_coef={-0.54835,2.7331e3},
     cp_const=1251,
-    cv_const=1076,
+    cv_const=cp_const,
     d_const=863,
     eta_const=2.9957e-4,
     lambda_const=71.016,
@@ -48,5 +48,6 @@ Properties have been calculated based on a weighted average basis between T_min 
 </ul>
 <h4>References</h4>
 <p>[Fink1995] Fink, J. K. and Leibowitz, L. <i>Thermodynamic and Transport Properties of Sodium Liquid and Vapor</i>. ANL/RE-95/2, 1995.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Sodium/Sodium_simpleLinear.html\">Liquid sodium, sodium-potassium and lead-lithium</a> (web page).</p>
 </html>"));
 end Sodium_simpleLinear;

@@ -41,5 +41,6 @@ end thermalConductivity;
 </ul>
 <h4>References</h4>
 <p>[Fink1995] Fink, J. K. and Leibowitz, L. <i>Thermodynamic and Transport Properties of Sodium Liquid and Vapor</i>. ANL/RE-95/2, 1995.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Sodium/LinearSodium_pT.html\">Liquid sodium, sodium-potassium and lead-lithium</a> (web page).</p>
 </html>"));
 end LinearSodium_pT;

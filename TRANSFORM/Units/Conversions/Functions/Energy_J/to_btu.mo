@@ -5,5 +5,6 @@ algorithm
   y := u*1/1055.0558526;
   annotation (Documentation(info="<html>
 <p>Converts an energy from joules to British thermal units: <code>y = u/1055.0558526</code>. The Btu is that of the International Table, 1055.05585262 J.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Energy_J/to_btu.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_btu;

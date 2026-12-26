@@ -3,7 +3,7 @@ function smoothing_cosN "Smoothing using a*cos(x)^n base function"
   input Real x "Value of interest (i.e. x - x_t)";
   input Real deltax "Transition width";
   input Integer n=2 "Power of the cosine, 1 to 4";
-  output Real y "Sigmoid result";
+  output Real y "Share of the value before the step, 1 to 0";
 protected
   Real phi=max(-0.5, min(0.5, x/deltax))*Modelica.Constants.pi "Angle, limited to the step";
   Real a;
@@ -42,5 +42,6 @@ y = 1/2 - a*(integral of cos(phi)^n from 0 to phi)</pre>
 </ul>
 <h4>References</h4>
 <p>[Richter2008] Richter, C. <i>Proposal of New Object-Oriented Equation-Based Model Libraries for Thermodynamic Systems</i>, dissertation, Technical University of Braunschweig, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/smoothing_cosN.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end smoothing_cosN;

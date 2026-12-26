@@ -30,7 +30,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
       tableConductivity[:, 2],
       npolConductivity) else zeros(npolConductivity + 1);
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Return density as a function of the thermodynamic state record"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -39,7 +39,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
     annotation (Inline=true, smoothOrder=2);
   end density;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
   algorithm
     h := h_reference + Poly.integralValue(
@@ -49,7 +49,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity at constant volume (or pressure) of medium"
   algorithm
     cp := Poly.evaluate(poly_cp, state.T);
@@ -59,47 +59,24 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
   redeclare replaceable function extends thermalConductivity
     "Return thermal conductivity as a function of the thermodynamic state record"
   algorithm
-    // max(state.T, 0): below 0 K this fit can reach zero (Inconel690 at -338 K, Inconel625 at
-    // -183 K), where a solver searching for a start can find a false steady state with no
+    // max(state.T, 0): below 0 K this fit can reach zero (Inconel690 at -312 K, Inconel625 at
+    // -666 K), where a solver searching for a start can find a false steady state with no
     // conduction (see Solids.SS316). No value at a real temperature changes.
     lambda := Poly.evaluate(poly_lambda, max(state.T, 0));
     annotation (Inline=true, smoothOrder=2);
   end thermalConductivity;
   annotation (Documentation(info="<html>
-<p>
-This is the base package for medium models of incompressible fluids based on
-tables. The minimal data to provide for a useful medium description is tables
-of density and heat capacity as functions of temperature.
-</p>
-
-<p>It should be noted that incompressible media only have 1 state per control volume (usually T),
-but have both T and p as inputs for fully correct properties. The error of using only T-dependent
-properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true, the
-enumeration Choices.independentVariables  is set to  Choices.independentVariables.T otherwise
-it is set to Choices.independentVariables.pT.</p>
-
-<h4>Using the package TableBased</h4>
-<p>
-To implement a new medium model, create a package that <b>extends</b> TableBased
-and provides one or more of the constant tables:
-</p>
-
-<pre>
-tableDensity        = [T, d];
-tableHeatCapacity   = [T, Cp];
-tableConductivity   = [T, lam];
-tableViscosity      = [T, eta];
-tableVaporPressure  = [T, pVap];
-</pre>
-
-<p>
-The table data is used to fit constant polynomials of order <b>npol</b>, the
-temperature data points do not need to be same for different properties. Properties
-like enthalpy, inner energy and entropy are calculated consistently from integrals
-and derivatives of d(T) and Cp(T). The minimal
-data for a useful medium model is thus density and heat capacity. Transport
-properties and vapor pressure are optional, if the data tables are empty the corresponding
-function calls can not be used.
-</p>
+<p>Base of a solid material from tables, each fitted by a polynomial in temperature. To make a material, extend it and give <code>mediumName</code>, <code>T_min</code>, <code>T_max</code> and three tables with one row for each temperature in K:</p>
+<ul>
+<li><code>tableDensity = [T, d]</code></li>
+<li><code>tableHeatCapacity = [T, cp]</code></li>
+<li><code>tableConductivity = [T, lambda]</code></li>
+</ul>
+<p>The polynomials have degree <code>npol</code>, 2 by default; <code>npolDensity</code>, <code>npolHeatCapacity</code> and <code>npolConductivity</code> set them one by one. A table needs more rows than the degree: for a constant, one row and degree 0. The enthalpy is the integral of the polynomial of the heat capacity from <code>T_reference</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>A polynomial does not pass through the rows: compare it with the table. For a curve through every row use <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_SplineBased\">PartialSimpleAlloy_SplineBased</a>.</li>
+<li>Outside the rows the polynomials are extrapolated, down to 0 K for the conductivity.</li>
+</ul>
 </html>"));
 end PartialSimpleAlloy_TableBased;

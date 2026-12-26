@@ -24,7 +24,7 @@ algorithm
     y2=y[i + 1],
     y1d=d[i],
     y2d=d[i + 1]);
-  annotation(smoothOrder=3, Documentation(info="<html>
+  annotation(smoothOrder=1, Documentation(info="<html>
 <p>Smooth curve through any number of points with given slopes: a cubic between two neighboring points, a straight line outside the first and the last one.</p>
 <h4>Assumptions and limits</h4>
 <ul>
@@ -32,5 +32,6 @@ algorithm
 <li><a href=\"modelica://TRANSFORM.Math.splineDerivatives\">splineDerivatives</a> calculates slopes <code>d</code> from the points. Calculate them once, as a parameter.</li>
 <li>The slope is continuous, the curvature is not.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cspline.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end cspline;

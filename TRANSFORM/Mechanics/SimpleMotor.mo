@@ -3,7 +3,7 @@ model SimpleMotor
   "DC motor model (based on DriveLib model)"
   parameter Modelica.Units.SI.Resistance Rm=10 "Armature resistance";
   parameter Modelica.Units.SI.Inductance Lm=1 "Armature inductance";
-  parameter Real kT=1 "Torque constant [N.m/A]";
+  parameter Real kT(unit="N.m/A")=1 "Torque constant, also the back voltage per speed in V.s/rad";
   parameter Modelica.Units.SI.Inertia Jm=10 "Rotor inertia";
   parameter Real dm(
     final unit="N.m.s/rad",
@@ -22,7 +22,7 @@ model SimpleMotor
         transformation(extent={{-20,30},{0,50}}, rotation=0)));
   Modelica.Electrical.Analog.Basic.RotationalEMF emf(k=kT) "Conversion of current to torque" annotation (
       Placement(transformation(extent={{0,-10},{20,10}}, rotation=0)));
-  Modelica.Blocks.Interfaces.RealInput inPort "Armature voltage [V]" annotation (Placement(
+  Modelica.Blocks.Interfaces.RealInput inPort(unit="V") "Armature voltage" annotation (Placement(
         transformation(extent={{-108,-10},{-90,10}}, rotation=0)));
   Modelica.Mechanics.Rotational.Components.Inertia J(J=Jm) "Rotor inertia" annotation (
       Placement(transformation(extent={{48,-10},{68,10}}, rotation=0)));
@@ -73,6 +73,8 @@ equation
               fillColor={0,0,0})}),
     Documentation(info="<html>
 <p>DC motor with the resistance and inductance of its armature, the inertia of its rotor and viscous damping. <code>inPort</code> is the armature voltage, not a speed: the speed settles where the torque of the motor and the load balance. For a shaft at a set speed, use <a href=\"modelica://TRANSFORM.Mechanics.Rotational.Sources.VariableSpeed\">VariableSpeed</a>.</p>
+<p>The starting current is limited by the resistance and inductance only. There are no parameters for the start: set the start values of <code>J.phi</code>, <code>J.w</code> and <code>L.i</code> with modifiers.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Mechanics/SimpleMotor.html\">DC motor and speed source</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(
         preserveAspectRatio=false,

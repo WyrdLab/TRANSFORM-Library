@@ -1,12 +1,12 @@
 within TRANSFORM.Fluid;
-model TemporaryBlock_Fluid
+model TemporaryBlock_Fluid "Placeholder for a fluid component that is not chosen yet"
   replaceable package Medium = Modelica.Media.Interfaces.PartialMedium
     "Medium in the component" annotation (choicesAllMatching=true);
 
-  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium)
+  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium) "Fluid port a, joined to port_b"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}}),
         iconTransformation(extent={{-80,-10},{-60,10}})));
-  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium)
+  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b, joined to port_a"
     annotation (Placement(transformation(extent={{60,-10},{80,10}}),
         iconTransformation(extent={{60,-10},{80,10}})));
 
@@ -51,5 +51,6 @@ equation
 <ul>
 <li>It joins the pressures on both sides. Between two components that both define a pressure, such as volumes, use a flow resistance instead.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TemporaryBlock_Fluid.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end TemporaryBlock_Fluid;

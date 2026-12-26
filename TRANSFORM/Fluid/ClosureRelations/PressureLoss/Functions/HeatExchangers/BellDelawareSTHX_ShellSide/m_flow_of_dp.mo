@@ -37,5 +37,6 @@ algorithm
 <ul>
 <li>For a viscosity ratio <code>mu_w/mu</code> of up to about 30, if the tube pitches are at least 1.2 tube diameters. Outside this range, for a Reynolds number of about 100 and below, there can be several flows with the same loss: the function then returns one of them, or stops with a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/m_flow_of_dp.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end m_flow_of_dp;

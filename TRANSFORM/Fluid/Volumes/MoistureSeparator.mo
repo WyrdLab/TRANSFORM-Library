@@ -48,7 +48,7 @@ equation
   port_b.h_outflow = (medium.h-(1-x_abs)*eta_sep*h_lsat)/(1-(1-x_abs)*eta_sep);
   // port_b.h_outflow = h_lsat + eta_sep*(h_vsat - h_lsat); // <- old simple version
   port_b.Xi_outflow = medium.Xi;
-  port_b.p = medium.p;
+  port_b.p = medium.p - medium.d*g_n*0.5*geometry.dheight;
   port_b.C_outflow = C;
 
   port_a.p = medium.p + medium.d*g_n*0.5*geometry.dheight;
@@ -63,7 +63,9 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Let the steam enter at <code>port_a</code> and leave at <code>port_b</code>: fluid that flows out of <code>port_a</code> is not dried.</li>
+<li>Start from wet or dry steam: set <code>p_start</code>, <code>use_T_start=false</code> and <code>h_start</code>. The default start is cold liquid, which stops the run.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/MoistureSeparator.html\">Steam separators</a> (web page).</p>
 </html>", revisions="<html>
 <p>2020-04 | Daniel Mikkelson</p>
 </html>"));

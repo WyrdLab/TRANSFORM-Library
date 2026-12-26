@@ -26,7 +26,7 @@ partial model PartialVolume
     annotation (Evaluate=true, Dialog(tab="Initialization", group=
           "Start Value: Temperature"));
   parameter SI.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));
@@ -160,6 +160,7 @@ equation
   assert(not (energyDynamics <> Dynamics.SteadyState and massDynamics ==
     Dynamics.SteadyState) or Medium.singleState, "If 'massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState', then it is
          required that 'energyDynamics==Modelica.Fluid.Types.Dynamics.SteadyState' or Medium not conserving mass if volume is fixed.");
+  assert(V >= 0, "Negative volume: check the sizes given to the geometry of this volume.");
   // Total Quantities
   m = V*medium.d;
   U = m*medium.u;
@@ -176,8 +177,8 @@ equation
     0 = Ub;
   else
     // Also with a steady energy balance: a volume whose mass changes stores energy.
-    // Work of a volume that changes. A medium with singleState leaves p/d out of its energies.
-    der(U) = Ub - (if Medium.singleState then 0 else medium.p*der(V));
+    // Work of a volume that changes, d*(h - u)*der(V): p*der(V), but with singleState u does not follow p.
+    der(U) = Ub - (if Medium.singleState then medium.d*(medium.h - medium.u) else medium.p)*der(V);
   end if;
   // Species Balance
   if substanceDynamics == Dynamics.SteadyState then
@@ -207,7 +208,7 @@ equation
 <p>Base of the lumped fluid volumes: one well-mixed fluid state in the volume <code>V</code>, with storage of mass, energy, species and trace substances. An extending class sets <code>V</code>, the port equations and the net flow rates <code>mb</code>, <code>Ub</code>, <code>mXib</code> and <code>mCb</code>; one that it leaves out is zero.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>A <code>V</code> that changes during a run exchanges the work <code>p*der(V)</code> with its surroundings, except with a medium that has <code>singleState=true</code>.</li>
+<li>A <code>V</code> that changes during a run exchanges the work <code>p*der(V)</code> with its surroundings. With a medium that has <code>singleState=true</code> it is <code>d*(h - u)*der(V)</code>, so that liquid which enters at the temperature of the volume does not change it.</li>
 </ul>
 <h4>Use</h4>
 <ul>

@@ -7,14 +7,19 @@ model CheckValve "Check valve model with linear resistance"
   SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
 protected
   SI.Pressure dp;
-  Real s(start=m_flow_start);
+  constant SItf.HydraulicResistance R_closed=1e5 "Scale of s while closed, for the solver";
+  Real s(start=m_flow_start) "Mass flow rate while open, dp/R_closed while closed";
 equation
+  // Path parameter s, as in Modelica.Electrical.Analog.Ideal.IdealDiode: s stays of the size of a flow when dp is
+  // large and R is close to 0. Written with m_flow and not as "dp = if s > 0 then s*R else s*R_closed": OpenModelica
+  // solves that for s with the branch of the last s, which gave the flow of the closed valve to an open one
   if checkValve then
     m_flow = homotopy(noEvent(if s > 0 then s else 0), s);
+    dp = m_flow*R + noEvent(min(s, 0))*R_closed;
   else
     m_flow = s;
+    dp = s*R;
   end if;
-  s*R = dp;
   port_a.m_flow + port_b.m_flow = 0;
   port_a.m_flow = m_flow;
   port_a.p - port_b.p = dp;
@@ -45,5 +50,14 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Lets fluid pass only from <code>port_a</code> to <code>port_b</code>, with the linear resistance <code>R</code> while open and no leakage while closed. For a check valve with the loss of a real valve, use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveIncompressible\">ValveIncompressible</a> or another valve with a flow coefficient and set its <code>checkValve</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The valve opens and closes at once when the pressure difference changes its sign. The slam of a valve that closes late is not calculated.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li>Set <code>R</code>, or put another resistance in the same path. The default is practically zero, so between two given pressures the flow would be absurdly large.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/CheckValve.html\">Check valve</a> (web page).</p>
 </html>"));
 end CheckValve;

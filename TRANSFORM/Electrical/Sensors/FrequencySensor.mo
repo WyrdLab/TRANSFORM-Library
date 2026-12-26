@@ -19,6 +19,7 @@ equation
   f = port.f;
   annotation (Documentation(info="<html>
 <p>Frequency at an electrical port. The sensor takes no power and does not set the frequency: another component connected to the port must do so.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Sensors/FrequencySensor.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"),
     Icon(graphics={
         Line(points={{70,0},{100,0}}, color={0,0,127}),

@@ -37,5 +37,6 @@ record BaffledShell "Shell side of a shell-and-tube heat exchanger with single-s
 <li>For staggered tubes with <code>s2/d_o &lt; 0.5*sqrt(2*s1/d_o + 1)</code>, the narrowest gap is the one to the next row: <code>nes</code> counts the gaps along that zigzag line.</li>
 <li>The geometry of the heat exchanger is a separate entry. With <code>ShellAndTubeHX</code>, <code>D_o_shell</code> is <code>D_i</code>, <code>nTubes</code> is <code>n_T</code> without the blind tubes, and <code>length_shell</code> is <code>S_E_a + (nBaffles - 1)*S + S_E_b</code> plus the thickness of the baffles.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Records/BaffledShell.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end BaffledShell;

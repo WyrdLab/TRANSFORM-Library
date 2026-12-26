@@ -3,7 +3,7 @@ model AdiabaticMass_multi "Boundary condition without mass flow for multiple con
   parameter Integer nPorts=1 "# of ports";
   parameter Integer nC = 1 "# of substances";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.MolePort_Flow port[nPorts](each nC=nC) annotation (Placement(transformation(
+  Interfaces.MolePort_Flow port[nPorts](each nC=nC) "Mole ports without flow" annotation (Placement(transformation(
           extent={{90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,
             10}})));
 equation
@@ -37,6 +37,7 @@ equation
           visible=showName)}),
     Documentation(info="<html>
 <p>Closed boundary with several ports: no trace substance flows through any of them (<code>n_flow</code> = 0 for each).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/AdiabaticMass_multi.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end AdiabaticMass_multi;

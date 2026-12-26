@@ -25,9 +25,7 @@ annotation (
         Line(points={{0,100},{0,70}}, color={0,0,127}),
         Line(points={{-100,0},{-70,0}}, color={191,0,0})}),
   Documentation(info="<html>
-<p>
-Heat flow rate from <code>port_a</code> to <code>port_b</code>, negative when heat flows the other way.
-The sensor is ideal, i.e., it does not influence the flow.
-</p>
+<p>Ideal sensor for the heat flow rate from <code>port_a</code> to <code>port_b</code>, in W, negative when the heat flows the other way. Connect it into the path of the heat. It does not change the flow, and both ports have the same temperature.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Sensors/HeatFlowRate.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end HeatFlowRate;

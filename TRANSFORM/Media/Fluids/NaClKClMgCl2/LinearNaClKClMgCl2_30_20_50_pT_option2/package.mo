@@ -1,5 +1,5 @@
 within TRANSFORM.Media.Fluids.NaClKClMgCl2;
-package LinearNaClKClMgCl2_30_20_50_pT_option2 "NaClKClMgCl2 | NaCl-KCl-MgCl2 30%-20%-50% | Linear compressibility"
+package LinearNaClKClMgCl2_30_20_50_pT_option2 "NaClKClMgCl2 | NaCl-KCl-MgCl2 21.6%-40.9%-37.5% | Linear compressibility"
   import elem = TRANSFORM.PeriodicTable.Elements;
 // beta_const adjusted till density matched. kappa left alone
 // references are based on 800K
@@ -15,8 +15,8 @@ extends TRANSFORM.Media.Interfaces.Fluids.PartialLinearFluid(
   beta_const=3.531775e-4,
   kappa_const=2.89e-10,
   cp_const=Utilities_30_20_50.cp_T(reference_T,option=2),
-  MM_const=0.3*(elem.Na.MM + elem.Cl.MM) + 0.2*(elem.K.MM + elem.Cl.MM) + 0.5*(
-      elem.Mg.MM + 2*elem.Cl.MM),
+  MM_const=0.216*(elem.Na.MM + elem.Cl.MM) + 0.409*(elem.K.MM + elem.Cl.MM) +
+      0.375*(elem.Mg.MM + 2*elem.Cl.MM),
   T_default=800);
 
 redeclare function extends dynamicViscosity "Dynamic viscosity"
@@ -39,9 +39,10 @@ annotation (Documentation(info="<html>
 <li>From 450 to 700 &deg;C.</li>
 <li>Heat capacity: 1046 J/(kg.K). From 450 to 700 &deg;C the function falls from 1092 to 1000.</li>
 <li>Density: agrees with the function of <a href=\"modelica://TRANSFORM.Media.Fluids.NaClKClMgCl2.Utilities_30_20_50\">Utilities_30_20_50</a> over its range.</li>
-<li>The data were measured with 21.6-40.9-37.5 mol %. The name and the molar mass are for 30-20-50 mol %.</li>
+<li>The data were measured with 21.6-40.9-37.5 mol %, and the molar mass is that of this mixture. Only the name says 30-20-50.</li>
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaClKClMgCl2/LinearNaClKClMgCl2_30_20_50_pT_option2.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end LinearNaClKClMgCl2_30_20_50_pT_option2;

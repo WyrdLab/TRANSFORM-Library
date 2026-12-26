@@ -39,5 +39,6 @@ algorithm
 <ul>
 <li>Give one row of <code>R</code> per section and fill shorter rows with zeros. In a parallel section a zero is skipped, so it stands for no path, not for a path without resistance.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Utilities/Functions/UA.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end UA;

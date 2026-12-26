@@ -30,5 +30,6 @@ used:</p>
 <p>Rehme, K. <i>Pressure Drop Correlations for Fuel Element Spacers</i>, Nuclear Technology <b>17</b> (1973) 15&ndash;23.</p>
 <p>Schikorr, M., Bubelis, E., Mansani, L. &amp; Litfin, K. <i>Proposal for pressure drop prediction for a fuel bundle with
 grid spacers using Rehme pressure drop correlations</i>, Nucl. Eng. Des. <b>240</b> (2010) 1830&ndash;1842.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/SpacerGrids/K_spacerGrid_Rehme.html\">Spacer grid of a rod bundle</a> (web page).</p>
 </html>"));
 end K_spacerGrid_Rehme;

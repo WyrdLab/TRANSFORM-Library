@@ -10,6 +10,7 @@ protected
   Real alpha;
   Real C_1;
 algorithm
+  assert(rho_lsat > rho_vsat or G <= -400 or G >= 0 or x_abs <= 0, "Factor 8 needs the densities of saturated liquid and vapor: give rho_lsat and rho_vsat, with rho_lsat > rho_vsat");
   alpha := x_abs*rho_lsat/(x_abs*rho_lsat + (1 - x_abs)*rho_vsat);
   if alpha < 0.8 then
     C_1 := 1.0;
@@ -34,5 +35,6 @@ C_1 = (0.8 + 0.2*rho_lsat/rho_vsat)/(alpha + (1 - alpha)*rho_lsat/rho_vsat)     
 </ul>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Utilities/Internal/GroeneveldCorrectionFactors/K_8.html\">Critical heat flux from the 2006 look-up table</a> (web page).</p>
 </html>"));
 end K_8;

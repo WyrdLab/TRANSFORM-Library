@@ -10,7 +10,7 @@ model LimPID_Hysteresis
          SimpleController.PID "Type of controller";
   parameter Boolean derMeas = true "= true for the derivative of u_m only, false with wd*u_s" annotation(Evaluate=true,Dialog(enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
-  parameter Real k = 1 "Gain, negative if a larger y lowers the measurement" annotation(Dialog(group="Parameters: Tuning Controls"));
+  parameter Real k = 1 "Gain; for a device that lowers the measurement keep it positive and set directActing = false" annotation(Dialog(group="Parameters: Tuning Controls"));
   parameter SI.Time Ti(min=Modelica.Constants.small)=0.5
     "Integral time" annotation (Dialog(group="Parameters: Tuning Controls",enable=
           controllerType == SimpleController.PI or
@@ -46,7 +46,7 @@ model LimPID_Hysteresis
                 enable=controllerType==SimpleController.PI or
                        controllerType==SimpleController.PID));
   parameter Real xd_start=0
-    "Start or guess value of the state of the derivative part"
+    "Start value of the state of the derivative part; with NoInit, 0 = start without a derivative part"
     annotation (Dialog(tab="Initialization",
                          enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
@@ -84,7 +84,8 @@ model LimPID_Hysteresis
     final strict=strict,
     derMeas=derMeas,
     yb=yb,
-    k_s=k_s,
+    // With k_s = 0 no set point could make up for u_m while off: a factor of 1 and gain_on instead
+    k_s=if abs(k_s) > 0 then k_s else 1,
     k_m=k_m) "Controller used while on"
     annotation (Placement(transformation(extent={{-30,-2},{-10,18}})));
   Modelica.Blocks.Logical.Hysteresis hys(
@@ -102,6 +103,12 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Sources.Constant zer(final k=0) "Zero signal"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
+  Modelica.Blocks.Math.Gain gain_on(final k=if abs(k_s) > 0 then 1 else 0)
+    "Set point while on, 0 for k_s = 0"
+    annotation (Placement(transformation(extent={{12,62},{24,74}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else k_m)
+    "Set point while off, which gives the inner controller no control error"
+    annotation (Placement(transformation(extent={{12,46},{24,58}})));
   Modelica.Blocks.Logical.Switch swi1 "Set point, or the measurement while off"
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
 equation
@@ -134,15 +141,21 @@ equation
   connect(sigErr.y, hys.u) annotation (Line(
       points={{-33.4,60},{-32,60}},
       color={0,0,127}));
-  connect(u_s, swi1.u1) annotation (Line(
-      points={{-120,1.11022e-15},{-80,1.11022e-15},{-80,80},{20,80},{20,68},{38,
+  connect(u_s, gain_on.u) annotation (Line(
+      points={{-120,1.11022e-15},{-80,1.11022e-15},{-80,80},{4,80},{4,68},{10.8,
           68}},
+      color={0,0,127}));
+  connect(gain_on.y, swi1.u1) annotation (Line(
+      points={{24.6,68},{38,68}},
       color={0,0,127}));
   connect(hys.y, swi1.u2) annotation (Line(
       points={{-9,60},{38,60}},
       color={255,0,255}));
-  connect(u_m, swi1.u3) annotation (Line(
-      points={{-1.11022e-15,-120},{-1.11022e-15,52},{38,52}},
+  connect(u_m, gain_off.u) annotation (Line(
+      points={{-1.11022e-15,-120},{-1.11022e-15,52},{10.8,52}},
+      color={0,0,127}));
+  connect(gain_off.y, swi1.u3) annotation (Line(
+      points={{24.6,52},{38,52}},
       color={0,0,127}));
   connect(swi1.y, PID.u_s) annotation (Line(
       points={{61,60},{70,60},{70,30},{-50,30},{-50,8},{-32,8}},
@@ -177,10 +190,12 @@ Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> that switches itself on and off: on when <code>u_s - u_m</code> rises above <code>eOn</code>, off when it falls below <code>eOff</code>. While it is off the output is zero, also when <code>yMin</code> is larger, as for a device that runs between 0.3 and 1 or not at all.</p>
 <h4>Use</h4>
 <ul>
+<li><code>eOn</code> and <code>eOff</code> are in the unit of the measurement: the factors <code>k_s</code> and <code>k_m</code> do not act on them.</li>
 <li>For a device that lowers the measurement, such as a cooler, set <code>directActing = false</code> and keep <code>k</code> and the limits positive. The controller then is on while the measurement is above the set point: <code>eOn</code> and <code>eOff</code> are values of <code>u_m - u_s</code>.</li>
 <li>The switching does not depend on the sign of <code>k</code>. With a negative <code>k</code> and <code>directActing = true</code> the controller still switches on only below the set point, where its output is negative, as for a heater whose heat counts as negative.</li>
-<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before.</li>
+<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before. While the controller is off, the integral moves only while the output it gives is outside <code>yMin</code> ... <code>yMax</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID_Hysteresis.html\">PID controller with hysteresis</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

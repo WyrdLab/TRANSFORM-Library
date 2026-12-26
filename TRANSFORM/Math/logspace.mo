@@ -30,5 +30,6 @@ algorithm
 <li><code>start</code> and <code>stop</code> are the end values themselves, not their exponents, and must have the same sign.</li>
 <li>With <code>n = 1</code> the result is <code>stop</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/logspace.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end logspace;

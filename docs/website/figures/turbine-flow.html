@@ -1,0 +1,19 @@
+<svg id="uv" viewBox="0 0 760 320" role="img" aria-label="Flow of the turbine against its outlet pressure"></svg>
+<div class="ctl"><label for="uO">Outlet pressure: <b id="uOO"></b><input id="uO" type="range" min="0" max="1.2" step="0.02" value="0.4"></label><label for="uP">Inlet pressure: <b id="uPO"></b><input id="uP" type="range" min="0.3" max="1.2" step="0.05" value="1"></label><label for="uT">Inlet temperature: <b id="uTO"></b><input id="uT" type="range" min="0.6" max="1.2" step="0.05" value="1"></label></div>
+<p class="read" id="uR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const root=x=>x/(x*x+1e-4)**.25,flow=(p,t,o)=>p/Math.sqrt(t)*root(1-(o/p)**2)/root(1-.16);window.turbineFlow=flow;const pc=x=>(Math.round(x*100)+' %').replace('-','−');
+function draw(){const q=+$('uO').value,p=+$('uP').value,t=+$('uT').value,m=flow(p,t,q),s=box('uv',320,320),L=s?62:74,R=s?346:740,T=28,B=s?258:264,X=x=>L+x/1.2*(R-L),Y=y=>B-y/1.7*(B-T);let o='';
+ for(const y of[0,.5,1,1.5])o+=`<line x1="${L}" x2="${R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y?'var(--rule)':'var(--mute)'}"/><text class="m" x="${L-8}" y="${Y(y)+5}" text-anchor="end">${pc(y)}</text>`;
+ for(const x of[0,.2,.4,.6,.8,1,1.2])o+=`<text class="m" x="${X(x)}" y="${B+20}" text-anchor="middle">${s?Math.round(x*100):pc(x)}</text>`;
+ o+=`<text class="m" x="${L}" y="16">flow, % of nominal</text><text class="m" x="${R}" y="${B+42}" text-anchor="end">outlet pressure, % of nominal inlet pressure</text>`;
+ const P=(p,t)=>{let d='';for(let i=0;i<=200;i++){const a=p*Math.sin(Math.PI/2*i/200);d+=(i?'L':'M')+X(a).toFixed(1)+' '+Y(flow(p,t,a)).toFixed(1)}return d};
+ o+=`<path d="${P(1,1)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/><path d="${P(p,t)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(.4)}" cy="${Y(1)}" r="6" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/>`;
+ if(m>=0)o+=`<circle cx="${X(q)}" cy="${Y(m)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;o+=`<text class="m" x="${X(.41)}" y="${Y(1.08)}">nominal</text>`;
+ $('uv').innerHTML=o;$('uOO').textContent=pc(q);$('uPO').textContent=pc(p);$('uTO').textContent=pc(t);
+ $('uR').innerHTML=q>p?'The outlet pressure is above the inlet pressure: the flow goes backward.':`Flow <b>${pc(m)}</b> of the nominal flow, at a pressure ratio of <b>${(q/p).toFixed(2)}</b>.`}
+for(const i of['uO','uP','uT'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

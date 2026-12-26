@@ -16,6 +16,7 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
         Modelica.Media.Water.StandardWater
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final level=geometry.level,
+    final saturatedLiquid=not use_VaporMass,
     V_total=geometry.V - geometry.V_internals,
     m(start=geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + (if use_VaporMass then geometry.V_vapor_start*
           Medium.dewDensity(Medium.setSat_p(p_start)) else 0)),
@@ -24,7 +25,10 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
           Medium.setSat_p(p_start)) - p_start) else 0)),
     level_start=geometry.level_0,
     T_start=Medium.saturationTemperature(p_start),
-    h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
+    h_start=if use_VaporMass then (geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start))*Medium.bubbleEnthalpy(
+        Medium.setSat_p(p_start)) + geometry.V_vapor_start*Medium.dewDensity(Medium.setSat_p(p_start))*Medium.dewEnthalpy(
+        Medium.setSat_p(p_start)))/(geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + geometry.V_vapor_start*
+        Medium.dewDensity(Medium.setSat_p(p_start))) else Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
     medium(phase(start=if (h_start < Medium.bubbleEnthalpy(Medium.setSat_p(
             p_start)) or h_start > Medium.dewEnthalpy(Medium.setSat_p(p_start))
              or p_start > Medium.fluidConstants[1].criticalPressure) then 1
@@ -124,6 +128,11 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
     T_start=T_start_coolant,
     X_start=X_start_coolant,
     C_start=C_start_coolant,
+    // For a tool that takes the mass and energy as states
+    m(start=geometry.nTubes*pi*geometry.r_tube_inner^2*geometry.length_tube*Medium_coolant.density_pTX(p_start_coolant, T_start_coolant,
+          X_start_coolant)),
+    U(start=geometry.nTubes*pi*geometry.r_tube_inner^2*geometry.length_tube*Medium_coolant.density_pTX(p_start_coolant, T_start_coolant,
+          X_start_coolant)*Medium_coolant.specificInternalEnergy(Medium_coolant.setState_pTX(p_start_coolant, T_start_coolant, X_start_coolant))),
     redeclare model Geometry =
         ClosureRelations.Geometry.Models.LumpedVolume.Cylinder (length=geometry.length_tube,
           crossArea=geometry.nTubes*pi*geometry.r_tube_inner^2),
@@ -158,7 +167,13 @@ equation
       portFluidDrain.m_flow*actualStream(portFluidDrain.C_outflow[i]);
   end for;
   // Total liquid volume
-  V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  if use_VaporMass then
+    V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  else
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it.
+    // Written this way, a tool that is given the pressure does not look for m in it.
+    medium.d = mediaProps.rho_lsat;
+  end if;
   // Boundary Conditions
   portSteamFeed.p = medium.p;
   // steamSpaceOutflow (opt-in): reverse flow out of the steam
@@ -276,15 +291,16 @@ equation
 <ul>
 <li>The vapor above the liquid holds no mass or energy unless <code>use_VaporMass=true</code>. Without it, steady states are right, but with little liquid the pressure changes too fast.</li>
 <li>With <code>use_VaporMass=true</code> the tubes are taken as above the liquid: their volume is not filled with vapor. The level does not depend on them.</li>
-<li>The coolant in the tubes is one mixed volume: its outlet temperature drives the heat transfer, not a log mean temperature difference. This gives too little heat transfer when the coolant warms up much.</li>
+<li>The coolant in the tubes is one mixed volume: its outlet temperature drives the heat transfer, not a log mean temperature difference. This gives too little heat transfer, and so too high a pressure, when the coolant warms up much. <code>Condenser2</code> is closer in a steady state.</li>
 </ul>
 <h4>Use</h4>
 <ul>
 <li>Always set <code>alphaInt_WExt</code>. No correlation computes it, and its default is only a placeholder that lets almost nothing condense.</li>
-<li>Set <code>steamSpaceOutflow=true</code> if the flow at <code>portSteamFeed</code> can reverse, as after a turbine trip. Otherwise the fluid drawn there has the enthalpy of saturated liquid.</li>
+<li>Set <code>steamSpaceOutflow=true</code> if the flow at <code>portSteamFeed</code> can reverse, as after a turbine trip. Otherwise the fluid drawn there has the mean enthalpy of the vessel, close to that of the liquid.</li>
 <li>Give the coolant outlet a realistic flow resistance, with <code>R_b_coolant</code> or in the pipe that follows. The default is next to none: the coolant pressure then follows every change at once, and OpenModelica can take thousands of extra steps.</li>
 <li><code>BaseClasses.PartialVolume_wlevel</code> says what the start options fix.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Condenser.html\">Condenser with coolant tubes</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}})));

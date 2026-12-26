@@ -1,0 +1,21 @@
+<div class="seg" role="group" aria-label="Position of the channel"><button type="button" id="lcC" aria-pressed="true">Center</button><button type="button" id="lcE" aria-pressed="false">Edge</button><button type="button" id="lcK" aria-pressed="false">Corner</button></div>
+<svg id="lcv" viewBox="0 0 760 320" role="img" aria-label="Corner of a box with pins in a square lattice; the chosen channel is shaded"></svg>
+<div class="ctl"><label for="lcP">Pitch <code>pitch</code>: <b id="lcPO"></b><input id="lcP" type="range" min="10" max="16" step="0.1" value="12.6"></label><label for="lcG">Pin center to wall <code>gap_PW</code>: <b id="lcGO"></b><input id="lcG" type="range" min="5" max="12" step="0.1" value="6.3"></label></div>
+<p class="read" id="lcO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const R=4.75,chan=(k,p,g,r)=>{const A=k==='C'?p*p-Math.PI*r*r:k==='E'?g*p-.5*Math.PI*r*r:g*g-.25*Math.PI*r*r,U=k==='C'?2*Math.PI*r:k==='E'?p+Math.PI*r:2*g+.5*Math.PI*r;return{A,U,D:4*A/U,n:k==='C'?1:k==='E'?.5:.25}};window.latticeChannel=chan;
+let k='C';
+function draw(){const p=+$('lcP').value,g=+$('lcG').value,sm=box('lcv',330,330),W=sm?360:760,H=330,s=sm?6.6:7,x0=(sm?22:220)+g*s,y0=H-34-g*s,X=x=>x0+x*s,Y=y=>y0-y*s,wl=X(-g),wb=Y(-g),xr=sm?W-4:X(3*16),q={C:[0,0,p,p],E:[p,-g,p,g],K:[-g,-g,g,g]}[k];
+ let o=`<defs><clipPath id="lcc"><rect x="${wl}" y="6" width="${xr-wl}" height="${wb-6}"/></clipPath></defs><g clip-path="url(#lcc)"><rect x="${X(q[0])}" y="${Y(q[1]+q[3])}" width="${q[2]*s}" height="${q[3]*s}" fill="var(--model)" opacity=".35"/>`;
+ for(let i=0;i<6;i++)for(let j=0;j<5;j++)o+=`<circle cx="${X(i*p)}" cy="${Y(j*p)}" r="${R*s}" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/>`;
+ o+=`<rect x="${X(q[0])}" y="${Y(q[1]+q[3])}" width="${q[2]*s}" height="${q[3]*s}" fill="none" stroke="var(--model)" stroke-width="2.5" stroke-dasharray="6 4"/></g>`;
+ o+=`<path d="M${wl} 6V${wb}H${xr}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+ const dim=(x1,x2,y,t)=>`<path d="M${x1} ${y}H${x2}M${x1} ${y-5}v10M${x2} ${y-5}v10" stroke="var(--ink)" stroke-width="1.5"/><text x="${(x1+x2)/2}" y="${y+18}" text-anchor="middle">${t}</text>`;
+ o+=dim(wl,X(0),wb+10,'gap')+dim(X(0),X(p),wb+10,'pitch');
+ $('lcv').innerHTML=o;$('lcPO').textContent=p.toFixed(1)+' mm';$('lcGO').textContent=g.toFixed(1)+' mm'+(k==='C'?' (not used)':'');
+ const c=chan(k,p,g,R);$('lcO').innerHTML=`Pins of 9.5 mm. Flow area <b>${c.A.toFixed(1)} mm²</b>, wetted perimeter <b>${c.U.toFixed(1)} mm</b>, hydraulic diameter <b>${c.D.toFixed(1)} mm</b>, heated by <b>${c.n}</b> pin${c.n===1?'':'s'}.`}
+const B={C:'lcC',E:'lcE',K:'lcK'};for(const i in B)$(B[i]).onclick=()=>{k=i;for(const j in B)$(B[j]).setAttribute('aria-pressed',j===k);draw()};$('lcP').oninput=$('lcG').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

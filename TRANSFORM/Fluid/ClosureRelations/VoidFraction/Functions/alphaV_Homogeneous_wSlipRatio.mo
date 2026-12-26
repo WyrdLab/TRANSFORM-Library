@@ -11,5 +11,6 @@ algorithm
   alphaV := rho_p*x_abs/(S*rho_s*(1 - x_abs) + rho_p*x_abs);
   annotation (Documentation(info="<html>
 <p>Void fraction from the mass quality <code>x_abs</code> and the slip ratio <code>S</code>, the velocity of the secondary phase (e.g., vapor) over that of the primary phase (e.g., liquid):</p><pre>alphaV = rho_p*x_abs/(S*rho_s*(1 - x_abs) + rho_p*x_abs)</pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/VoidFraction/Functions/alphaV_Homogeneous_wSlipRatio.html\">Void fraction</a> (web page).</p>
 </html>"));
 end alphaV_Homogeneous_wSlipRatio;

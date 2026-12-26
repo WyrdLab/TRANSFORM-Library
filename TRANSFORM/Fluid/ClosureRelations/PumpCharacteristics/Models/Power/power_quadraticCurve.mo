@@ -15,8 +15,8 @@ algorithm
         "Wrong pump curve -- W_curve must be monotonically increasing with increasing V_flow_curve",
         level=AssertionLevel.warning);
    // Quadratic through the three points; outside them, its tangent at the end V_flow leaves
-   W := TRANSFORM.Math.quadraticCurve(V_flow, V_flow_curve, W_curve);
-   W := max(0.0, W);
+   // One assignment: OpenModelica 1.27 differentiates y := f(y) with the new y
+   W := max(0.0, TRANSFORM.Math.quadraticCurve(V_flow, V_flow_curve, W_curve));
    cs := c;
   annotation(Documentation(info="<html>
 <p>Shaft power of one pump from the quadratic through three points.</p>
@@ -28,6 +28,7 @@ algorithm
 <li>The function holds for one speed, impeller diameter and density; scale the flow and the power outside it.</li>
 <li>Two of the three flows must not be equal. A warning appears if the power falls over the whole range.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Power/power_quadraticCurve.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>", revisions="<html>
 </html>"));
 end power_quadraticCurve;

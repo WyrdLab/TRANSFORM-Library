@@ -1,0 +1,21 @@
+<svg id="rfS" viewBox="0 0 760 310" role="img" aria-label="Radiated heat over the temperature of the surface, exact and with the mean temperature"></svg>
+<div class="ctl"><label for="rfA">Surface: <b id="rfAo"></b><input id="rfA" type="range" min="250" max="1500" step="10" value="900"></label><label for="rfB">Surroundings: <b id="rfBo"></b><input id="rfB" type="range" min="250" max="1500" step="10" value="300"></label></div>
+<p class="read" id="rfT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const sg=5.670374419e-8,ex=(a,b)=>.8*sg*(a**4-b**4),ap=(a,b)=>.8*sg*4*((a+b)/2)**3*(a-b);window.radiationForms={ex,ap};
+const f=v=>{const t=Math.abs(v).toFixed(Math.abs(v)<10?2:Math.abs(v)<100?1:0).replace(/(\d\d)(\d{3})$/,'$1\u00a0$2');return(v<0?'−':'')+t};
+function draw(){const a=+$('rfA').value,b=+$('rfB').value,s=box('rfS',310,310),x0=s?50:62,w=s?292:672,H=262,T=t=>x0+w*(t-250)/1250,lo=ex(250,b)/1000,hi=ex(1500,b)/1000;
+ const Y=v=>H-(H-30)*(v-Math.min(lo,0))/Math.max(hi-Math.min(lo,0),1);let o='';const span=hi-Math.min(lo,0),st=[20,50,100].find(q=>span/q<=6);
+ for(let v=st*Math.ceil(Math.min(lo,0)/st);v<=hi+1e-9;v+=st)o+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v<0?'−':''}${Math.abs(v)}</text>`;
+ for(const t of[250,500,750,1000,1250,1500])if(!s||t%500===0||t===250)o+=`<text class="m" x="${T(t)}" y="${H+20}" text-anchor="middle">${t}</text>`;
+ o+=`<text class="m" x="${x0+w/2}" y="${H+41}" text-anchor="middle">Temperature of the surface in K</text><text class="m" x="4" y="14">Heat in kW/m²</text>`;
+ const P=g=>[...Array(126)].map((_,i)=>(i?'L':'M')+T(250+10*i).toFixed(1)+' '+Y(g(250+10*i,b)/1000).toFixed(1)).join('');
+ o+=`<path d="${P(ex)}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${P(ap)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ o+=`<line x1="${x0+12}" x2="${x0+36}" y1="42" y2="42" stroke="var(--model)" stroke-width="3"/><text x="${x0+42}" y="46">useExact = true</text><line x1="${x0+12}" x2="${x0+36}" y1="64" y2="64" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${x0+42}" y="68">useExact = false</text><circle cx="${T(a)}" cy="${Y(ex(a,b)/1000)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ $('rfS').innerHTML=o;$('rfAo').textContent=a+' K';$('rfBo').textContent=b+' K';const E=ex(a,b),A=ap(a,b),h=.8*sg*(a*a+b*b)*(a+b);
+ $('rfT').innerHTML=`Exact: <b>${f(E)} W/m²</b>. With the mean temperature: <b>${f(A)} W/m²</b>${a===b?'':`, <b>${(100*(1-A/E)).toFixed(1)} %</b> too small`}. The radiation acts like a heat transfer coefficient of <b>${h.toFixed(1)} W/(m² K)</b>.`}
+$('rfA').oninput=$('rfB').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

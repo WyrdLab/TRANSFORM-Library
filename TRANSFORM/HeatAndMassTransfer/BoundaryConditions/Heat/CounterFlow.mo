@@ -5,10 +5,8 @@ model CounterFlow
   parameter Boolean counterCurrent=false
     "Swap temperature and flux vector order";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.HeatPort_Flow port_a[n]
-    annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.HeatPort_Flow port_b[n]
-    annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+  Interfaces.HeatPort_Flow port_a[n] "Heat ports in the order of the first component" annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
+  Interfaces.HeatPort_Flow port_b[n] "Heat ports in the same or in reversed order" annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
   if not counterCurrent then
     for i in 1:n loop
@@ -50,5 +48,6 @@ port_a[n + 1 - i] joined to port_b[i]       counterCurrent = true
 <ul>
 <li>Set <code>n</code> to the number of volumes; it does not follow from the connections.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/CounterFlow.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end CounterFlow;

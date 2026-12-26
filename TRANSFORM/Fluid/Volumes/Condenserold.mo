@@ -5,6 +5,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
         Modelica.Media.Water.WaterIF97_ph
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final V=V_hotwell + length*pi*diameter^2/4,
+    level(min=level_min),
+    level_start(min=level_min),
     use_T_start=false,
     T_start=Medium.saturationTemperature(p_start),
     h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)));
@@ -56,11 +58,7 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     annotation (Dialog(tab="Advanced", group="Inputs"));
   parameter SI.Temperature Twall_start=300 "Tube wall temperature start value"
     annotation (Dialog(tab="Initialization"));
-  CoolMedium.ThermodynamicState state_coolingwater(h(start=
-          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
-          2e5,
-          Twall_start - 5,
-          CoolMedium.X_default)))) "Coolant state at drain_cool";
+  CoolMedium.ThermodynamicState state_coolingwater "Coolant state at drain_cool";
   SI.Volume V_liquid(start=V_hotwell + level_start*Aunit) "Liquid volume";
   SI.Power Q_cool "Heat flow rate to the coolant";
   SI.MassFlowRate m_flow "Steam mass flow rate into the shell";
@@ -81,7 +79,11 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
   Interfaces.FluidPort_State feed(redeclare package Medium = Medium)
     "Steam inlet port at the shell pressure" annotation (Placement(transformation(extent={{-80,60},{-60,80}}),
         iconTransformation(extent={{-80,60},{-60,80}})));
-  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium)
+  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium, h_outflow(start=
+          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
+          2e5,
+          Twall_start - 5,
+          CoolMedium.X_default))))
     "Coolant outlet port" annotation (Placement(transformation(extent={{100,-30},{120,
             -10}}),iconTransformation(extent={{100,-30},{120,-10}})));
   Interfaces.FluidPort_Flow feed_cool(redeclare package Medium = CoolMedium)
@@ -111,8 +113,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     redeclare model HeatTransferCoeff =
         HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region,
     redeclare package Medium = CoolMedium,
-    states=heatRes_inner.Medium.setState_pTX(fill(feed_cool.p, 1),
-        heatRes_inner.port_b.T),
+    states={CoolMedium.setState_pTX(feed_cool.p,
+        Tcool_state - 0.01, actualStream(drain_cool.Xi_outflow))},
     m_flows={feed_cool.m_flow/N_tubes},
     dlengths={tubelength},
     surfaceAreas={surfaceArea_inner}) "Convection from the tubes to the coolant"
@@ -121,6 +123,21 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
       state=medium.state) "Two-phase properties of the shell fluid"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  SI.SpecificEnthalpy h_cool_inlet "Enthalpy of the coolant that flows in";
+  SI.Temperature Tcool_inlet "Temperature of the coolant that flows in";
+  SI.TemperatureDifference dT_cool "Wall temperature minus that of the coolant that flows in";
+  SI.SpecificHeatCapacity cp_cool_in "Specific heat capacity of the coolant that flows in";
+  SI.SpecificHeatCapacity cp_cool "Specific heat capacity midway between the coolant inlet and outlet";
+  Real UA_m(unit="J/(kg.K)") "Conductance between the middle of the wall and the coolant, over the coolant flow";
+  SI.Temperature Tcool_reach "Temperature that the coolant reaches, at most its boiling point";
+  SI.Temperature Tcool_state "Mean coolant temperature, for the heat transfer coefficient";
+  SI.Temperature Tcool_limit "Boiling point of the coolant if the wall is past it, else a temperature past that of the wall";
+  SI.Temperature Tcool_first "Temperature of the coolant with the heat that takes liquid to the wall temperature";
+  Real NTU_cool(unit="1") "Number of transfer units";
+  Real r_cool(unit="1") "Smallest distance to the wall temperature over that at the inlet";
+  SI.SpecificEnthalpy dh_cool_area "Enthalpy rise that the area of the tubes allows";
+  SI.SpecificEnthalpy dh_cool "Enthalpy rise of the coolant on its way through the tubes";
 equation
   assert(medium.p > 1000, "Condenser pressure is too low, check liquid level.");
   assert(level < 0.99*level_max, "Condenser is full of liquid, invalid condition.");
@@ -135,10 +152,9 @@ equation
     mCb[i] = feed.m_flow*actualStream(feed.C_outflow[i]) + drain.m_flow*
       actualStream(drain.C_outflow[i]);
   end for;
-  level = noEvent(if V_liquid < V_hotwell then (V_liquid - V_hotwell)/A_hotwell
-     else if DrumOrientation == 0 then (V_liquid - V_hotwell - length*diameter^2
-    /4*acos((diameter - 2*level)/diameter))/sqrt(diameter*level - level^2)/
-    length + diameter/2 else (V_liquid - V_hotwell)/(pi*diameter^2/4));
+  // Hotwell below level zero, above it the shell: a segment of the circle if it lies
+  V_liquid - V_hotwell = noEvent(if level <= 0 then A_hotwell*level else if DrumOrientation == 0 then length*(diameter^2/4*
+    acos(max(-1, 1 - 2*level/diameter)) - (diameter/2 - level)*sqrt(max(0, level*(diameter - level)))) else pi*diameter^2/4*level);
   V_liquid =(1 - mediaProps.x_abs)*m/mediaProps.rho_lsat
                                                       "Liquid volume";
   // Boundary Conditions
@@ -156,22 +172,51 @@ equation
   drain.Xi_outflow = medium.Xi;
   drain.C_outflow = C;
   /* Coolant Equations */
+  // The wall has one temperature, so the log mean equation has a solution in closed form: the distance to the wall falls by
+  // the factor exp(-NTU), without iteration for the outlet and also for a coolant that stands. If the coolant reaches its
+  // boiling point on the way, the factor stays at the value it has there, r_cool, and the rest of the area works at that distance.
+  h_cool_inlet = if feed_cool.m_flow >= 0 then inStream(feed_cool.h_outflow) else inStream(drain_cool.h_outflow);
+  Tcool_inlet = CoolMedium.temperature(CoolMedium.setState_phX(feed_cool.p, h_cool_inlet, if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  dT_cool = tubeWall.material.T - Tcool_inlet;
+  cp_cool_in = CoolMedium.specificHeatCapacityCp(CoolMedium.setState_pTX(feed_cool.p, Tcool_inlet, if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  UA_m = 1/((heatRes_inner.R[1] + tubeWall.R/2)*noEvent(max(abs(feed_cool.m_flow), Modelica.Constants.eps)));
+  Tcool_reach = CoolMedium.temperature(CoolMedium.setState_phX(feed_cool.p, h_cool_inlet + cp_cool_in*dT_cool*(1 - exp(-UA_m/cp_cool_in)), if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  // The boiling point, if the wall is past it: first the heat that liquid needs to get to the wall temperature, then, from where that
+  // leads, 1.2 times what is missing. Liquid gets past the wall temperature if its specific heat capacity rises by less than 20 % on the
+  // way, and only by a little, so that a wall near a temperature limit of the medium is no trouble. Boiling coolant stays where it is.
+  Tcool_first = CoolMedium.temperature(CoolMedium.setState_phX(feed_cool.p, h_cool_inlet + cp_cool_in*dT_cool, if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  Tcool_limit = CoolMedium.temperature(CoolMedium.setState_phX(feed_cool.p, h_cool_inlet + cp_cool_in*(dT_cool + 1.2*noEvent(if dT_cool >= 0 then max(0,
+    tubeWall.material.T - Tcool_first) else min(0, tubeWall.material.T - Tcool_first))), if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  // Between inlet and outlet, so that it is never that of the vapor while the coolant is liquid
+  cp_cool = CoolMedium.specificHeatCapacityCp(CoolMedium.setState_pTX(feed_cool.p, (Tcool_inlet + Tcool_reach)/2, if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  NTU_cool = UA_m/cp_cool;
+  r_cool = noEvent(max(exp(-min(NTU_cool, 100)), if abs(dT_cool) > 1e-3 then (tubeWall.material.T - Tcool_limit)/dT_cool else 0));
+  dh_cool_area = cp_cool*dT_cool*(1 - r_cool + (NTU_cool + log(r_cool))*r_cool);
+  // Coolant that boils dry goes no further than to the wall temperature. Some media give no state within 1 K of the boiling point,
+  // so the enthalpy is taken at least 1.05 K past it, which is little against the heat of evaporation.
+  dh_cool = noEvent(if (tubeWall.material.T - Tcool_limit)*dT_cool <= 0 then dh_cool_area elseif dT_cool > 0 then min(dh_cool_area,
+    CoolMedium.specificEnthalpy_pTX(feed_cool.p, max(tubeWall.material.T, Tcool_limit + 1.05), if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)) - h_cool_inlet) else max(dh_cool_area,
+    CoolMedium.specificEnthalpy_pTX(feed_cool.p, min(tubeWall.material.T, Tcool_limit - 1.05), if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)) - h_cool_inlet));
+  // For the heat transfer coefficient, where it chooses the phase only: that in which the coolant flows in. Midway to the outlet or before
+  // it, which keeps it away from the boiling point. It stays there only for wet coolant, and the 0.01 K less, where the state is used, make
+  // that liquid whatever the rounding (the functions of the steam tables agree to a few mK).
+  Tcool_state = noEvent(if dT_cool >= 0 then min(tubeWall.material.T - dT_lm, (Tcool_inlet + Tcool_reach)/2) else max(tubeWall.material.T
+     - dT_lm, (Tcool_inlet + Tcool_reach)/2));
+  dT_lm = noEvent(if NTU_cool > 1e-4 then dh_cool/UA_m else dT_cool);
   state_coolingwater = CoolMedium.setState_phX(
     drain_cool.p,
-    actualStream(drain_cool.h_outflow),
-    CoolMedium.X_default);
+    if feed_cool.m_flow >= 0 then drain_cool.h_outflow else inStream(drain_cool.h_outflow),
+    if feed_cool.m_flow >= 0 then drain_cool.Xi_outflow else inStream(drain_cool.Xi_outflow));
   // Boundary Conditions
   feed_cool.p = drain_cool.p;
   Tcool_in = CoolMedium.temperature(CoolMedium.setState_phX(
     feed_cool.p,
-    actualStream(feed_cool.h_outflow),
-    CoolMedium.X_default));
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.h_outflow) else feed_cool.h_outflow,
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else feed_cool.Xi_outflow));
   Tcool_out = CoolMedium.temperature(state_coolingwater);
-  dT_lm =TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
-     - Tcool_in, tubeWall.material.T - Tcool_out);
   Q_cool = heatRes_inner.Q_flows[1];
-  drain_cool.h_outflow = inStream(feed_cool.h_outflow) + Q_cool/feed_cool.m_flow;
-  feed_cool.h_outflow = inStream(drain_cool.h_outflow) - Q_cool/feed_cool.m_flow;
+  drain_cool.h_outflow = inStream(feed_cool.h_outflow) + dh_cool;
+  feed_cool.h_outflow = inStream(drain_cool.h_outflow) + dh_cool;
   feed_cool.m_flow + drain_cool.m_flow = 0;
   drain_cool.Xi_outflow = inStream(feed_cool.Xi_outflow);
   feed_cool.Xi_outflow = inStream(drain_cool.Xi_outflow);
@@ -207,15 +252,17 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The state fills the whole vessel: the vapor above the liquid holds mass and energy. The volume of the tubes is not subtracted.</li>
-<li>The coolant stores nothing and drives the heat transfer with its logarithmic mean temperature difference to the tube wall. The model needs a coolant flow at all times, in either direction.</li>
-<li>As the liquid level goes to zero, the drain enthalpy will approach the mixed volume enthalpy. This will most often result in too low pressure, and is protected with an assert(p&GT;1000 Pa).</li>
-<li>The drum liquid level should not be too large, an assert is triggered when the condenser gets full.</li>
+<li>The coolant stores nothing and drives the heat transfer with its logarithmic mean temperature difference to the tube wall. It may flow in either direction. When it stands it takes up no heat.</li>
+<li>Coolant that reaches its boiling point in the tubes boils at that temperature on the rest of the area, with the coefficient of single-phase flow (of liquid, if it flows in wet), which is too low for boiling. Once dry, it leaves at the wall temperature.</li>
+<li>When the vessel holds more vapor than liquid by mass, the drain takes some of the vapor too: its enthalpy goes over from that of the liquid to the mean of the vessel. The run stops at a pressure below 1000 Pa. There is no message for an empty vessel.</li>
+<li>The run stops when the level reaches 99 % of the height of the shell.</li>
 </ul>
 <h4>Use</h4>
 <ul>
 <li>Set <code>alpha</code>, the heat transfer coefficient at the outside of the tubes: its default is only a placeholder.</li>
 <li><code>level</code> and <code>level_start</code> count from the bottom of the cylinder and are negative while the liquid stays in the hotwell.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Condenserold.html\">Condenser with coolant tubes</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(
         preserveAspectRatio=false,

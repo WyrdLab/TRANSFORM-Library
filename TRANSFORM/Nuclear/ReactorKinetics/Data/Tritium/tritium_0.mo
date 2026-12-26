@@ -15,5 +15,6 @@ record tritium_0 "No tritium contributors"
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>No substances that form tritium: all arrays have size zero.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/Tritium/tritium_0.html\">Fission products and tritium in flowing salt</a> (web page).</p>
 </html>"));
 end tritium_0;

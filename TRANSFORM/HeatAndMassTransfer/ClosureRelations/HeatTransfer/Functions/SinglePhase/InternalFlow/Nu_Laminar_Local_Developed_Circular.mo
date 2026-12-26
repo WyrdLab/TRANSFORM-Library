@@ -19,9 +19,9 @@ protected
   SI.NusseltNumber Nu_H
     "Constant heat flux Nusselt number  - S1:Eq. G1-16";
 algorithm
-  Nu_T2 := 1.077*(Re*Pr*dimension/x)^(1/3);
+  Nu_T2 := 1.077*(abs(Re)*Pr*dimension/x)^(1/3);
   Nu_T := (Nu_T1^3 + 0.7^3 + (Nu_T2 - 0.7)^3)^(1/3);
-  Nu_H2 := 1.302*(Re*Pr*dimension/x)^(1/3);
+  Nu_H2 := 1.302*(abs(Re)*Pr*dimension/x)^(1/3);
   Nu_H := (Nu_H1^3 + 1 + (Nu_H2 - 1)^3)^(1/3);
   if constantTwall then
     Nu := Nu_T;
@@ -38,5 +38,6 @@ algorithm
 <h4>References</h4>
 <p>[VDI2010] <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
 <p>[Lienhard2024] Lienhard, J. H. V and Lienhard, J. H. IV. <i>A Heat Transfer Textbook</i>, 6th edition. Phlogiston Press, 2024. https://ahtt.mit.edu</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Laminar_Local_Developed_Circular.html\">Laminar Nusselt numbers for pipes and rectangular ducts</a> (web page).</p>
 </html>"));
 end Nu_Laminar_Local_Developed_Circular;

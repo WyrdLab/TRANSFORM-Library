@@ -26,13 +26,14 @@ package EngineOilUnused "Engine Oil: Generic | Unused"
     Xi := fill(0,0);
   end massFraction;
     annotation (Documentation(info="<html>
-<p>Table units:</p>
-<p>Temperature: K</p>
-<p>Density: kg/m^2</p>
-<p>Constant Pressure Specific Heat Capacity: J/(kg-K)</p>
-<p>Dynamic Viscosity: N-s/m^2</p>
-<p>Thermal Conductivity: W/(m-K)</p>
-<p>The oil is a mixture without a set composition, so it has no molar mass: a component that calls <code>molarMass</code> cannot use it.</p>
+<p>Unused engine oil, from 260 to 400 K. The medium fits polynomials of second degree to tables; the enthalpy is the integral of the heat capacity.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The polynomials are within 0.3 % of the tables, that of the viscosity within 8 %.</li>
+<li>Below 260 K and above 400 K the run stops with a message.</li>
+<li>The oil is a mixture without a set composition, so it has no molar mass: a component that calls <code>molarMass</code> cannot use it.</li>
+</ul>
+<p>Units of the tables: K, kg/m3, J/(kg.K), Pa.s, W/(m.K).</p>
 <p><br><br>Source:</p>
 <p>Thermal-Fluids Central: Engine Oil, Unused</p>
 <p>URL:https://www.thermalfluidscentral.org/encyclopedia/index.php/Thermophysical_Properties:_Engine_Oil,_Unused</p>
@@ -41,5 +42,6 @@ package EngineOilUnused "Engine Oil: Generic | Unused"
 <li><span style=\"font-family: sans-serif; background-color: #ffffff;\">Bejan, A., 2004, Convection Heat Transfer, 3rd ed., John Wiley &AMP; Sons, New York, NY.</span></li>
 <li><span style=\"font-family: sans-serif; background-color: #ffffff;\">Faghri Amir , Zhang Yuwen , Howell John, 2010, Advanced Heat and Mass Transfer, Global Digital Press, Columbia, MO</span></li>
 </ol>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Incompressible/EngineOilUnused.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end EngineOilUnused;

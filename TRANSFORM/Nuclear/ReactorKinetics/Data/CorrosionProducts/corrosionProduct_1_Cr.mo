@@ -8,5 +8,6 @@ record corrosionProduct_1_Cr "Chromium"
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Dissolved chromium as one stable substance: it is carried by the coolant and does not decay. The record has no data on how fast chromium dissolves or deposits; a mass transfer model supplies that.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/CorrosionProducts/corrosionProduct_1_Cr.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end corrosionProduct_1_Cr;

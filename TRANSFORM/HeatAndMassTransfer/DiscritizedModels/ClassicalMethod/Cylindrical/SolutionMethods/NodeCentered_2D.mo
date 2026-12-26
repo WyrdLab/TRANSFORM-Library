@@ -11,6 +11,8 @@ model NodeCentered_2D
   Real beta_max = max(dr)/min(dz) "Maximum skewness of dr/dz";
   Real beta_min = min(dr)/max(dz) "Minimum skewness of dr/dz";
 equation
+  assert(abs(zs[1]) <= 1e-2*length and abs(zs[end] - length) <= 1e-2*length,
+    "zs must run from 0 to length: the nodes at its ends are on the bottom and top faces");
   /* 
 
   Energy Equations with Boundary Conditions specified externally.
@@ -334,7 +336,8 @@ end if;
 <h4>Use</h4>
 <ul>
 <li>The nodes of a surface are not at the centers of the volumes of a pipe, and there is one more of them; connect the two through <code>ClassicalMethod.Interfaces.NodeToVolumeHeatPort</code>, or use <code>AxVolCentered_2D</code>.</li>
-<li><code>zs</code> has to run from 0 to <code>length</code>. The volumes of the nodes follow from the distances between them, and nothing reports a part of the cylinder that they leave out.</li>
+<li><code>zs</code> has to run from 0 to <code>length</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/NodeCentered_2D.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end NodeCentered_2D;

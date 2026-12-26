@@ -15,5 +15,6 @@ algorithm
 <ul>
 <li>The law holds for creeping flow, <code>rho_l*v*d_e/mu_l &lt; 1</code>. A larger bubble rises more slowly than the law gives.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/Evaporation/Functions/v_Stokes.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end v_Stokes;

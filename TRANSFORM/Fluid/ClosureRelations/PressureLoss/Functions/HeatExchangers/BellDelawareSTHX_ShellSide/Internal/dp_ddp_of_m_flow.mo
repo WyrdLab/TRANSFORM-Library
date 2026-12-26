@@ -56,5 +56,6 @@ algorithm
   ddp_dm_flow := mu^2/(2*rho*shell.d_o^2)*sum_dfRe2;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Sum of the parts of the shell side loss, used by <code>dp_of_m_flow</code>, <code>m_flow_of_dp</code> and their derivatives. The equation is on the page of <code>dp_of_m_flow</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/dp_ddp_of_m_flow.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end dp_ddp_of_m_flow;

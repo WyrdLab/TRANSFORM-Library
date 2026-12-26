@@ -13,5 +13,6 @@ algorithm
     Documentation(info="<html>
 <p>Specific enthalpy as a function of temperature only: <code>h0</code> plus the integral of the heat capacity from <code>T0</code> to <code>T</code>. The heat capacity is the polynomial <code>poly_Cp</code> that <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased\">TableBased</a> fits to <code>tableHeatCapacity</code> of the medium. <code>TinK</code> tells whether the tables, and so the polynomials, are in K or in degrees Celsius; <code>T</code> here is always in K.</p>
 <p>The effect of pressure, about <code>(p - reference_p)/d</code>, is left out. <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased.h_pT\">h_pT</a> includes it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/h_T.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end h_T;

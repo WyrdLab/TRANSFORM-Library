@@ -2,7 +2,11 @@ within TRANSFORM.HeatAndMassTransfer.Interfaces;
 connector MolePorts_State
   "Mole port array that sets C; add its size after dragging"
   extends MolePort;
-  annotation (defaultComponentName="molePorts_b",
+  annotation (Documentation(info="<html>
+<p>Array form of <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Interfaces.MolePort_State\">MolePort_State</a>, with a tall icon that gives room for several connections.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/MolePorts_State.html\">Connectors</a> (web page).</p>
+</html>"),
+    defaultComponentName="molePorts_b",
        Icon(coordinateSystem(
         preserveAspectRatio=false,
         extent={{-50,-200},{50,200}}), graphics={

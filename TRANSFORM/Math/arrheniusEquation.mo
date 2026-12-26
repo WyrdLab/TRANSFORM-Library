@@ -19,5 +19,6 @@ algorithm
 <li><code>Ea</code> and <code>R</code> must refer to the same amount: per mole with the default <code>R</code>.</li>
 <li>With a <code>beta</code> that is not a whole number <code>Ea</code> must not be negative.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/arrheniusEquation.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end arrheniusEquation;

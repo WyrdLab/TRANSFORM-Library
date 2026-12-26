@@ -10,5 +10,6 @@ record decayHeat_0 "No decay heat groups"
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>No decay heat groups: all arrays have size zero, and all heat comes directly from fission.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/DecayHeat/decayHeat_0.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end decayHeat_0;

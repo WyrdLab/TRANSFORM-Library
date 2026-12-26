@@ -11,10 +11,11 @@ Properties have been calculated based on a weighted average basis between T_min 
     each iupacName="sodium",
     each molarMass=0.02298976928);
 
+  // The density is constant, so cv = cp: with another cv_const the internal energy, cv_const*(T - T0), does not match the enthalpy
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidSodium",
     cp_const=1251,
-    cv_const=1076,
+    cv_const=cp_const,
     d_const=863,
     eta_const=2.9957e-4,
     lambda_const=71.016,
@@ -36,5 +37,6 @@ Properties have been calculated based on a weighted average basis between T_min 
 </ul>
 <h4>References</h4>
 <p>[Fink1995] Fink, J. K. and Leibowitz, L. <i>Thermodynamic and Transport Properties of Sodium Liquid and Vapor</i>. ANL/RE-95/2, 1995.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Sodium/ConstantPropertyLiquidSodium.html\">Liquid sodium, sodium-potassium and lead-lithium</a> (web page).</p>
 </html>"));
 end ConstantPropertyLiquidSodium;

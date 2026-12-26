@@ -1,8 +1,8 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass;
-model Concentration_multi "Mass concentration boundary condition"
+model Concentration_multi "Concentration boundary condition for trace substances with several ports"
   parameter Integer nPorts = 1 "# of ports";
   parameter Integer nC = 1 "# of substances";
-  parameter Boolean use_port=false "=true then use input port"
+  parameter Boolean use_port=false "= true to take the value from the input port"
     annotation (
     Evaluate=true,
     HideResult=true,
@@ -10,10 +10,9 @@ model Concentration_multi "Mass concentration boundary condition"
   parameter SI.Concentration C[nPorts,nC]=zeros(nPorts,nC) "Fixed concentration at port"
     annotation (Dialog(enable=not use_port));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Modelica.Blocks.Interfaces.RealInput C_ext[nPorts,nC](each unit="mol/m3") if use_port
-    annotation (Placement(transformation(extent={{-60,-20},{-20,20}}),
+  Modelica.Blocks.Interfaces.RealInput C_ext[nPorts,nC](each unit="mol/m3") if use_port "Concentration of each substance at each port" annotation (Placement(transformation(extent={{-60,-20},{-20,20}}),
         iconTransformation(extent={{-60,-20},{-20,20}})));
-  Interfaces.MolePort_State port[nPorts](each nC=nC) annotation (Placement(transformation(
+  Interfaces.MolePort_State port[nPorts](each nC=nC) "Mole ports with the given concentrations" annotation (Placement(transformation(
           extent={{90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,
             10}})));
 protected
@@ -65,7 +64,10 @@ equation
 <ul>
 <li>Row <code>i</code> of the values belongs to port <code>i</code>, column <code>ic</code> to substance <code>ic</code>.</li>
 <li>Element <code>i</code> has to be the same substance here and in the connected component.</li>
+<li>Do not connect it directly to a volume with a fixed start concentration. Put a resistance between them.</li>
+<li>With <code>use_port = true</code> the values come from the input <code>C_ext</code>, and the parameter is ignored.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/Concentration_multi.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}})));

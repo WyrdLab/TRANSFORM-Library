@@ -79,5 +79,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>One unit of the heat exchanger, a stack of channels in the order of <code>plateStructure</code>; the number of units is <code>nParallel</code> of the heat exchanger. Heat passes between the channels of a unit only, not through its outer faces to the next unit.</p><p>For a stack of alternating channels, use Tube-Shell with <code>nPairs</code> pairs in one unit: heat then passes through all <code>2*nPairs - 1</code> plates between channels.</p><p>The wall is flat, with the area of the plates between the channels. The outer plates of a unit are not included.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/CompactPlateHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end CompactPlateHX;

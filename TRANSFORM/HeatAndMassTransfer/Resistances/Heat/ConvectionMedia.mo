@@ -103,7 +103,9 @@ equation
 <ul>
 <li>The heat ports carry only a temperature and a heat flow rate: the fluid's pressure and flow reach the heat transfer model only through the inputs, not from the volume the port is connected to.</li>
 <li>The segments are in series along the flow, segment 1 at the inlet when <code>m_flows</code> is positive: a correlation that depends on the distance from the inlet takes it at the middle of each segment, the <code>dlengths</code> upstream plus half of its own.</li>
+<li>The defaults are 1 bar and no flow, without a message. For water above 100 &deg;C the pressure has to be given: at 1 bar the fluid is steam.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/ConvectionMedia.html\">Convection between a surface and a fluid</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={

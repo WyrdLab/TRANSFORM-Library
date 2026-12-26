@@ -13,5 +13,6 @@ algorithm
 <ul>
 <li><code>Ja = cp*abs(T_s - T_sat)/h_fg</code>, positive for boiling and for condensation</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/JakobNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end JakobNumber;

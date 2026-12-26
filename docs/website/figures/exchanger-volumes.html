@@ -1,0 +1,25 @@
+<div class="seg" role="group" aria-label="Flow arrangement"><button type="button" id="evC" aria-pressed="true">Counter flow</button><button type="button" id="evP" aria-pressed="false">Parallel flow</button></div>
+<svg id="evv" viewBox="0 0 760 300" role="img" aria-label="Temperature of both fluids along the exchanger, in volumes and exact"></svg>
+<div class="ctl"><label for="evN">Volumes <code>nV</code>: <b id="evNO"></b><input id="evN" type="range" min="1" max="40" step="1" value="5"></label><label for="evU"><math><mi>U</mi><mi>A</mi></math> over the smaller <math><mover><mi>m</mi><mo>˙</mo></mover><msub><mi>c</mi><mi>p</mi></msub></math>: <b id="evUO"></b><input id="evU" type="range" min="0.2" max="5" step="0.1" value="2"></label><label for="evR"><math><mover><mi>m</mi><mo>˙</mo></mover><msub><mi>c</mi><mi>p</mi></msub></math> of the hot over that of the cold fluid: <b id="evRO"></b><input id="evR" type="range" min="0.2" max="5" step="0.05" value="0.75"></label></div>
+<p class="read" id="evO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// hot inlet 1, cold inlet 0; a = UA/(m cp) of the hot, b of the cold fluid
+const rates=(N,r)=>r<=1?[N,N*r]:[N/r,N];
+const vols=(N,r,n,cf)=>{const[a,b]=rates(N,r),m=2*n,A=[...Array(m)].map(()=>new Float64Array(m+1));for(let i=0;i<n;i++){const j=cf?n-1-i:i;A[i][i]=1+a/n;A[i][n+j]=-a/n;if(i)A[i][i-1]=-1;else A[i][m]=1;const q=n+j;A[q][q]=1+b/n;A[q][i]=-b/n;if(j)A[q][q-1]=-1}
+ for(let c=0;c<m;c++){let p=c;for(let i=c+1;i<m;i++)if(Math.abs(A[i][c])>Math.abs(A[p][c]))p=i;[A[c],A[p]]=[A[p],A[c]];for(let i=c+1;i<m;i++){const f=A[i][c]/A[c][c];if(f)for(let k=c;k<=m;k++)A[i][k]-=f*A[c][k]}}
+ const x=new Float64Array(m);for(let i=m-1;i>=0;i--){let s=A[i][m];for(let k=i+1;k<m;k++)s-=A[i][k]*x[k];x[i]=s/A[i][i]}return{h:[...x.slice(0,n)],c:[...x.slice(n)]}};
+const exact=(N,r,cf)=>{const[a,b]=rates(N,r),k=cf?a-b:a+b,E=s=>Math.abs(k)<1e-7?s:(1-Math.exp(-k*s))/k,d0=cf?1/(1+b*E(1)):1;return{h:s=>1-a*d0*E(s),c:s=>cf?b*d0*(E(1)-E(s)):b*d0*E(s)}};
+window.exchangerVolumes=(N,r,n,cf)=>{const v=vols(N,r,n,cf),e=exact(N,r,cf);return{hot:v.h[n-1],cold:v.c[n-1],hotExact:e.h(1),coldExact:e.c(cf?0:1),share:(1-v.h[n-1])/(1-e.h(1))}};
+let cf=true;
+function draw(){const n=+$('evN').value,N=+$('evU').value,r=+$('evR').value,s=box('evv',300,290),W=s?360:760,H=s?236:250,L=s?48:58,R=W-(s?10:16),X=x=>(L+x*(R-L)).toFixed(1),Y=t=>(H-t*(H-26)).toFixed(1),v=vols(N,r,n,cf),e=exact(N,r,cf);
+ let o='';for(const t of[0,.25,.5,.75,1])o+=`<path d="M${L} ${Y(t)}H${R}" stroke="var(--rule)"/><text x="${L-6}" y="${+Y(t)+5}" text-anchor="end">${t*100}</text>`;
+ const st=(T,rev)=>{let d='';for(let i=0;i<n;i++){const t=T[rev?n-1-i:i];d+=(i?'L':'M')+X(i/n)+' '+Y(t)+'H'+X((i+1)/n)}return d},cu=f=>{let d='';for(let i=0;i<=80;i++)d+=(i?'L':'M')+X(i/80)+' '+Y(f(i/80));return d};
+ o+=`<path d="${cu(e.h)}" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/><path d="${cu(e.c)}" fill="none" stroke="var(--model)" stroke-width="1.5" stroke-dasharray="6 4"/><path d="${st(v.h)}" fill="none" stroke="#dc2626" stroke-width="3"/><path d="${st(v.c,cf)}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ o+=`<text x="${L}" y="14">Temperature, 0 = cold inlet, 100 = hot inlet</text><text x="${L}" y="${H+20}">Hot fluid enters →</text><text x="${R}" y="${H+20}" text-anchor="end">${cf?'← Cold fluid enters':''}</text>${cf?'':`<text x="${L}" y="${H+40}">Cold fluid enters →</text>`}`;
+ $('evv').innerHTML=o;$('evNO').textContent=n;$('evUO').textContent=N.toFixed(1);$('evRO').textContent=r.toFixed(2);const q=window.exchangerVolumes(N,r,n,cf);
+ $('evO').innerHTML=`Red: hot fluid. Blue: cold fluid. With ${n} volume${n>1?'s':''} on each side the heat flow is <b>${(q.share*100).toFixed(1)} %</b> of the exact one (dashed). The hot fluid leaves at <b>${(q.hot*100).toFixed(1)}</b>, exact ${(q.hotExact*100).toFixed(1)}.`}
+const set=x=>{cf=x;$('evC').setAttribute('aria-pressed',x);$('evP').setAttribute('aria-pressed',!x);draw()};$('evC').onclick=()=>set(true);$('evP').onclick=()=>set(false);for(const i of['evN','evU','evR'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

@@ -1,0 +1,20 @@
+<div class="ctl"><label for="plK">Kind of connection<select id="plK"><option value="0">Fluid</option><option value="1">Heat</option><option value="2">Trace substance</option><option value="3">Electrical power</option></select></label><label for="plA">Component on the left sets<select id="plA"><option value="1"></option><option value="0"></option></select></label><label for="plB">Component on the right sets<select id="plB"><option value="1"></option><option value="0" selected></option></select></label></div>
+<svg id="plV" viewBox="0 0 760 170" role="img" aria-label="Two components with their ports joined by a line"></svg>
+<p class="read" id="plO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const K=[{st:'pressure',fl:'mass flow',c:'#007fff',r:1,s:'FluidPort',S:['Volume','Tank'],F:['Resistance','Valve'],n:'FluidPort'},{st:'temperature',fl:'heat flow',c:'#bf0000',r:0,S:['Fluid volume','Wall node'],F:['Heat resistance','Heater'],n:'HeatPort'},{st:'concentration',fl:'molar flow',c:'#008c48',r:0,S:['Fluid volume','Wall node'],F:['Resistance','Mass source'],n:'MolePort'},{st:'frequency',fl:'power',c:'#ff0000',r:1,S:['Grid','Grid'],F:['Load','Load'],n:'ElectricalPowerPort'}];
+function draw(){const k=K[+$('plK').value];for(const i of['plA','plB']){$(i).options[0].textContent='the '+k.st;$(i).options[1].textContent='the '+k.fl}
+ const a=+$('plA').value,b=+$('plB').value,s=box('plV',170,170),w=s?120:190,xa=s?10:120,xb=s?230:450,y=50,h=70;let o='';
+ const comp=(x,on,i)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x+w/2}" y="${y+40}" text-anchor="middle">${on?k.S[i]:k.F[i]}</text>`;
+ const port=(x,on)=>k.r?`<circle cx="${x}" cy="${y+h/2}" r="11" fill="${on?'#fff':k.c}" stroke="${k.c}" stroke-width="3"/>`:`<rect x="${x-10}" y="${y+h/2-10}" width="20" height="20" fill="${on?'#fff':k.c}" stroke="${k.c}" stroke-width="3"/>`;
+ o+=`<line x1="${xa+w}" y1="${y+h/2}" x2="${xb}" y2="${y+h/2}" stroke="${k.c}" stroke-width="3"/>`+comp(xa,a,0)+comp(xb,b,1)+port(xa+w,a)+port(xb,b);
+ o+=`<text class="m" x="${xa+(s?0:w/2)}" y="${y-18}" text-anchor="${s?'start':'middle'}">${k.n}${s?'':'_'+(a?'State':'Flow')}</text><text class="m" x="${xb+(s?w:w/2)}" y="${y-18}" text-anchor="${s?'end':'middle'}">${s?'':k.n}_${b?'State':'Flow'}</text>`;
+ if(s)o=o.replace(`>${k.n}</text>`,`>_${a?'State':'Flow'}</text>`);
+ o+=`<text class="m" x="${xa+(s?0:w/2)}" y="${y+h+26}" text-anchor="${s?'start':'middle'}">${a?'white center':'filled'}</text><text class="m" x="${xb+(s?w:w/2)}" y="${y+h+26}" text-anchor="${s?'end':'middle'}">${b?'white center':'filled'}</text>`;
+ $('plV').innerHTML=o;
+ $('plO').innerHTML=a!==b?`<b>Recommended.</b> One side sets the ${k.st}, the other the ${k.fl}.`:a?`<b>Avoid.</b> Both sides set the ${k.st}. If both values are fixed, the model does not translate. ${k.r&&k.n!=='FluidPort'?'':'If both are calculated from a storage, the two share one value: different fixed start values stop the run, and with free ones the tool drops one. Put a resistance in between.'}`:k.n==='ElectricalPowerPort'?'<b>Check.</b> Two loads do not translate, because nothing determines the frequency. A generator also has a filled port: it can supply a load alone, because its shaft determines the frequency.':`<b>Possible.</b> No side sets the ${k.st}. The tool calculates it so that the flows balance${k.n==='FluidPort'?', which can need an iteration and a good start value. A small volume of compressible fluid in between avoids this':''}. If both flows are fixed, the model does not translate.`}
+for(const i of['plK','plA','plB'])$(i).onchange=draw;draw();small.addEventListener('change',draw);
+}
+</script>

@@ -25,7 +25,7 @@ model Conduction_2D "Discretized 2-D heat conduction model"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Start temperature of volumes [end,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Start temperature of volumes [:,1]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Start temperature of volumes [:,end]"
@@ -546,5 +546,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Heat conduction in two dimensions of a solid that is divided into a grid of volumes. Unlike <code>Conduction_1D</code>, it does not yet support moving material: there is no <code>velocity_1</code>. Behavior shared by the discretized models is in <code>UsersGuide.DiscretizedModels</code>. The replaceable <code>ConductionModel</code> sets how heat flows between volumes; the choices are described there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/Conduction_2D.html\">Heat conduction in a solid</a> (web page).</p>
 </html>"));
 end Conduction_2D;

@@ -2,7 +2,7 @@ within TRANSFORM.Fluid.Machines;
 model Pump_wShaft
   "Shaft-driven centrifugal pump model with a pressure state"
   extends TRANSFORM.Fluid.Machines.BaseClasses.PartialPump(final torqueFromEfficiency=not
-        use_powerCharacteristic);
+        use_powerCharacteristic, N_shaft=Modelica.Units.Conversions.to_rpm(omega));
   SI.Angle phi(start=0) "Shaft angle";
   SI.AngularVelocity omega "Shaft angular velocity";
   Modelica.Mechanics.Rotational.Interfaces.Flange_a shaft "Shaft driving one pump"
@@ -15,10 +15,10 @@ equation
   phi = shaft.phi;
   omega = der(phi);
   N =max(1e-3, Modelica.Units.Conversions.to_rpm(omega));
-  // W = omega*tau in normal running. Below omega_small the torque falls to 0 with the speed, so that a shaft
-  // can start from rest. A much smaller omega_small would not do: W/omega would then hold or throw the shaft
+  // W = omega*tau. Below omega_small the torque falls to 0 with the speed, so that a shaft can start from
+  // rest. A much smaller omega_small would not do: W/omega would then hold or throw the shaft
   // near zero speed whenever fluid flows, and a stiff solver can stay at the balance point there
-  shaft.tau = noEvent(if abs(omega) > omega_small then W/omega else W*omega/omega_small^2);
+  shaft.tau = noEvent(if abs(omega) > omega_small then W/omega else W_curve*omega/omega_small^2);
   annotation (defaultComponentName="pump",
     Icon(coordinateSystem(preserveAspectRatio=true,  extent={{-100,-100},{100,
             100}}), graphics={
@@ -36,5 +36,6 @@ equation
 <li>Set <code>d_nominal</code>: by default it is the density of the start values, so a new start value would change the pump.</li>
 <li>The pump is for normal running, see the page of <a href=\"modelica://TRANSFORM.Fluid.Machines\">Fluid.Machines</a>. For a start from rest or a trip use <code>Pump_FourQuadrant</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_wShaft.html\">Pump with curves, head from flow</a> (web page).</p>
 </html>"));
 end Pump_wShaft;

@@ -3,7 +3,7 @@ function regExponent_cinterp_der "Derivative of regExponent_cinterp"
   extends TRANSFORM.Icons.Function;
   input Real x "Base of the power";
   input Real deltax=0.01 "Interpolation interval near 0";
-  input Real z(max=3) = 0.5 "Exponent";
+  input Real z=0.5 "Exponent";
   input Real dx "Derivative of x";
   output Real dy "Derivative of the power";
 protected
@@ -13,16 +13,17 @@ protected
 algorithm
   // the derivative function here assumes that delta_x is constant
   deltax_abs := abs(deltax);
-  if (x > deltax_abs) then
+  if x > deltax_abs or z > 3 and x > 0 then
     dy := z.*x^(z-1)*dx;
-  elseif (x < -deltax_abs) then
+  elseif x < -deltax_abs or z > 3 and x < 0 then
     dy := z.*(-x)^(z-1)*dx;
   else
-    C1 := deltax_abs^(z - 1)*(3 - z)/2;
+    C1 := deltax_abs^(z - 1)*max(0, 3 - z)/2;
     C3 := deltax_abs^(z - 3)*(z - 1)/2;
     dy := dx*(C1 + 3*C3*x*x);
   end if;
   annotation (Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Math.regExponent_cinterp\">regExponent_cinterp</a> for a constant <code>deltax</code> and <code>z</code>. A tool uses it by itself where it needs the derivative.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regExponent_cinterp_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regExponent_cinterp_der;

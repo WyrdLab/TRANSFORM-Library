@@ -9,5 +9,6 @@ algorithm
   tau := R*C;
   annotation (Documentation(info="<html>
 <p>Time constant of a body with one temperature and the thermal capacitance <code>C</code> that exchanges heat through the resistance <code>R</code>: <code>tau = R*C</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/LumpedHeatTimeConstant.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end LumpedHeatTimeConstant;

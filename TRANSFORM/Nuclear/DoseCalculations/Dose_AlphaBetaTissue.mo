@@ -15,5 +15,6 @@ equation
 <p>with the activity per mass <code>A</code> and the mean energy per decay <code>E_bar</code>.</p>
 <h4>Assumptions and limits</h4>
 <p>All energy of the particles is absorbed in the tissue that contains the emitter, so do not use it for gamma rays or for beta particles that leave the tissue. <code>D</code> is the dose accumulated over time; the dose rate is <code>der(D)</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/DoseCalculations/Dose_AlphaBetaTissue.html\">Absorbed dose from a source, an emitter in tissue or a beam</a> (web page).</p>
 </html>"));
 end Dose_AlphaBetaTissue;

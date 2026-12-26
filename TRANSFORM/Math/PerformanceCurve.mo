@@ -1,6 +1,6 @@
 within TRANSFORM.Math;
-function PerformanceCurve
-  input Real x "Value of interest";
+function PerformanceCurve "Smooth curve through points, read at x divided by a relative speed"
+  input Real x "Value of interest, at the relative speed r_N";
   input Real x_curve[:] "Abcissa";
   input Real y_curve[size(x_curve, 1)] "Ordinate";
   input Real d[size(x_curve, 1)]=TRANSFORM.Math.splineDerivatives(
@@ -72,35 +72,23 @@ annotation(
     zeroDerivative=d,
     zeroDerivative=delta) = PerformanceCurve_der,
   Documentation(info="<html>
-<p>Evaluates a pump performance curve <code>y = f(x, r_N)</code> using monotone cubic Hermite
-interpolation between the support points <code>(x_curve[i], y_curve[i])</code>, with linear
-extrapolation outside the data range and a smooth blending of the relative speed
-<code>r_N = N/N_nominal</code> near zero.</p>
-
-<p>The function is used by the pump head, flow, and power characteristic models to apply pump
-affinity-law scaling: the abscissa is normalised by the relative-speed factor
-(<code>ratio = x/r_R</code>) before the curve lookup, where <code>r_R</code> is <code>r_N</code>
-itself for <code>r_N &gt; delta</code> and a cubic Hermite blend down to <code>0.5*delta</code> for
-<code>r_N &le; delta</code> (clamped to <code>0.5*delta</code> for negative <code>r_N</code>).
-This avoids division-by-zero singularities when the pump is stopped or near stopped.</p>
-
-<h4>Arguments</h4>
+<p>Curve through points <code>(x_curve, y_curve)</code>, read at the abscissa <code>x/r_N</code>. The pump models use it for curves of head and power that are given at the nominal speed: <code>x</code> is the flow and <code>r_N</code> the speed over the nominal one. The curve is that of <a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a>, with straight lines outside the points.</p>
+<h4>Equations</h4>
+<pre>y = f(x/r_R)
+r_R = r_N                               for r_N &gt; delta
+    = delta/2*(1 + (r_N/delta)^2)       for 0 &lt;= r_N &lt;= delta
+    = delta/2                           for r_N &lt; 0</pre>
+<h4>Assumptions and limits</h4>
 <ul>
-<li><code>x</code>, <code>r_N</code> — time-varying inputs.</li>
-<li><code>x_curve</code>, <code>y_curve</code>, <code>delta</code> — parameters that fix the curve shape.</li>
-<li><code>d</code> — spline tangents at the support points. Defaults to
-<code>splineDerivatives(x_curve, y_curve, isMonotonic(y_curve, false))</code>; pass it explicitly
-(computed once as a <code>final parameter</code> in the calling model) so the symbolic engine
-does not re-evaluate it on every call.</li>
+<li>Only the abscissa is scaled. Multiply the result by <code>r_N^2</code> for a head and by <code>r_N^3</code> for a power.</li>
+<li><code>r_R</code> keeps the division finite when the pump stops. Below <code>delta</code> the similarity law therefore does not hold.</li>
+<li><code>x_curve</code> must be strictly increasing.</li>
+<li><code>x_curve</code>, <code>y_curve</code>, <code>d</code> and <code>delta</code> must be constant in time.</li>
 </ul>
-
-<h4>Differentiation</h4>
-<p><code>smoothOrder = 1</code> declares the result is C&sup1; in <code>x</code> and <code>r_N</code>.
-The <code>derivative</code> annotation provides
-<a href=\"modelica://TRANSFORM.Math.PerformanceCurve_der\">PerformanceCurve_der</a> as the analytic
-time derivative, with <code>x_curve</code>, <code>y_curve</code>, <code>d</code> and
-<code>delta</code> declared <code>zeroDerivative</code>. This lets Dymola build analytic
-Jacobians for systems containing pump curves &mdash; previously the chain rule descended into
-<code>splineDerivatives</code> and failed.</p>
+<h4>Use</h4>
+<ul>
+<li>Calculate the slopes <code>d</code> once, as a <code>final parameter</code> with <a href=\"modelica://TRANSFORM.Math.splineDerivatives\">splineDerivatives</a>. The default calculates them in every call.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/PerformanceCurve.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end PerformanceCurve;

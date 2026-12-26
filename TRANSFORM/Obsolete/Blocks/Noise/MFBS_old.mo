@@ -8,14 +8,14 @@ model MFBS_old
   extends Modelica.Blocks.Interfaces.SO;
   parameter Integer weights[:]={1,1,1,1,1,1,1};
   parameter Integer harmonics[size(weights, 1)]={1,2,4,8,16,32,64};
-  final parameter Real mls[integer(max(harmonics)^2)]=
+  final parameter Real mls[integer(max(abs(harmonics))^2)]=
       TRANSFORM.Math.max_len_seq_sine(weights, harmonics);
 protected
   Real dy;
   Real i(start=1);
 algorithm
   when sample(startTime, period/size(mls,1)) then
-    i := if i + 1 > integer(max(harmonics)^2) then 1 else i + 1;
+    i := if i + 1 > integer(max(abs(harmonics))^2) then 1 else i + 1;
     dy := amplitude*mls[integer(i)];
   end when;
 equation

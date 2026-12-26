@@ -96,15 +96,17 @@ package TableBased "Incompressible medium properties based on tables"
     R_s = Modelica.Constants.R/MM_const;
     cp = Polynomials.evaluate(poly_Cp,if TinK then T else T_degC);
     h = specificEnthalpyOfT(p,T,densityOfT);
-    u = h - (if singleState then reference_p/d else state.p/d);
+    // singleState = true promises the volumes an energy without pressure, so h enters at reference_p. Not h - p/d there:
+    // without compressibility the pressure of a volume is then unstable, and ordinary pipes stop at the start
+    u = (if singleState and not enthalpyOfT then specificEnthalpyOfT(reference_p, T, densityOfT) else h) - (if singleState then reference_p/d else state.p/d);
     d = Polynomials.evaluate(poly_rho,if TinK then T else T_degC);
     state.T = T;
     state.p = p;
     MM = MM_const;
     annotation(Documentation(info="<html>
 <p>
-Note that the inner energy neglects the pressure dependence, which is only
-true for an incompressible medium with d = constant. The neglected term is
+With enthalpyOfT = true, the default, enthalpy and inner energy neglect the pressure dependence, which is only
+true for an incompressible medium with d = constant. The neglected term of the inner energy is
 (p-reference_p)/rho*(T/rho)*(&part;rho /&part;T). This is very small for
 liquids due to proportionality to 1/d^2, but can be problematic for gases that are
 modeled incompressible.
@@ -115,7 +117,7 @@ properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true,
 enumeration Choices.IndependentVariables is set to Choices.IndependentVariables.T otherwise
 it is set to Choices.IndependentVariables.pT.</p>
 <p>
-Enthalpy is never a function of T only (h = h(T) + (p-reference_p)/d), but the
+Enthalpy is never a function of T only (h = h(T) + (p-reference_p)/d*(1 + T/d*&part;d/&part;T)), but the
 error is also small and non-linear systems can be avoided. In particular,
 non-linear systems are small and local as opposed to large and over all volumes.
 </p>
@@ -252,14 +254,14 @@ which is only exactly true for a fluid with constant density d=d0.
   redeclare function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
   algorithm
-    h := specificEnthalpyOfT(state.p, state.T);
+    h := specificEnthalpyOfT(state.p, state.T, densityOfT);
    annotation(Inline=true,smoothOrder=2);
   end specificEnthalpy;
 
   redeclare function extends specificInternalEnergy
     "Return specific internal energy as a function of the thermodynamic state record"
   algorithm
-    u := specificEnthalpyOfT(state.p,state.T) - (if singleState then reference_p else state.p)/density(state);
+    u := specificEnthalpyOfT(if singleState then reference_p else state.p, state.T, densityOfT) - (if singleState then reference_p else state.p)/density(state);
    annotation(Inline=true,smoothOrder=2);
   end specificInternalEnergy;
 
@@ -300,6 +302,9 @@ but have both T and p as inputs for fully correct properties. The error of using
 properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true, the
 enumeration Choices.IndependentVariables is set to Choices.IndependentVariables.T otherwise
 it is set to Choices.IndependentVariables.pT.</p>
+<p>With singleState = true, the default, the inner energy is that at reference_p and depends on the temperature alone, also with enthalpyOfT = false. Heating by
+compression is then left out. With singleState = false it is h - p/d; use this only to calculate properties, because the density does not depend on the pressure and
+the pressure of a volume is then unstable.</p>
 
 <h4>Using the package TableBased</h4>
 <p>

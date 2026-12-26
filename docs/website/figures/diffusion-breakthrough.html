@@ -1,0 +1,22 @@
+<svg id="dbS" viewBox="0 0 760 330" role="img" aria-label="Outflow of hydrogen from a steel wall over time, model and exact"></svg>
+<div class="ctl"><label for="dbN">Volumes <code>nX</code>: <b id="dbNo"></b><input id="dbN" type="range" min="1" max="20" value="3"></label><label for="dbT">Wall temperature: <b id="dbTo"></b><input id="dbT" type="range" min="400" max="900" step="25" value="600"></label></div>
+<p class="read" id="dbR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const L=.002,E=7200;
+const ex=f=>{if(f<=1e-4)return 0;let s=1;for(let k=1;k<200;k++){const a=2*(k%2?-1:1)*Math.exp(-k*k*Math.PI*Math.PI*f);s+=a;if(Math.abs(a)<1e-9)break}return Math.max(0,s)};
+function run(n,fe){const P=240,h=1/n,m=Math.max(1,Math.ceil(fe/P*n*n/.005+fe/P/.0002)),dt=fe/P/m,C=new Float64Array(n),J=new Float64Array(n+1),o=[0];
+ for(let p=1;p<=P;p++){for(let j=0;j<m;j++){J[0]=(1-C[0])/(h/2);for(let i=1;i<n;i++)J[i]=(C[i-1]-C[i])/h;J[n]=C[n-1]/(h/2);for(let i=0;i<n;i++)C[i]+=dt*(J[i]-J[i+1])/h}o.push(C[n-1]/(h/2))}return o}
+function draw(){
+ const n=+$('dbN').value,t=+$('dbT').value,D=6.32e-7*Math.exp(-47800/(8.314462618*(t+273.15))),fe=E*D/L/L,s0=box('dbS',330,330),x0=s0?52:62,w=s0?294:670,X=x=>x0+w*x,Y=v=>285-245*v,R=run(n,fe);let s='';
+ for(let k=0;k<=4;k++)s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(k/4)}" y2="${Y(k/4)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(k/4)+4}" text-anchor="end">${25*k} %</text>`;
+ for(let k=0;k<=4;k++)s+=`<text class="m" x="${X(k/4)}" y="308" text-anchor="${k===4?'end':'middle'}">${30*k}${k===4?' min':''}</text>`;
+ const P=f=>{let d='';for(let i=0;i<=240;i++)d+=(i?'L':'M')+X(i/240).toFixed(1)+' '+Y(f(i)).toFixed(1);return d};
+ s+=`<path d="${P(i=>R[i])}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${P(i=>ex(fe*i/240))}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ const lx=x0+w-(s0?110:120);s+=`<line x1="${lx}" x2="${lx+24}" y1="240" y2="240" stroke="var(--model)" stroke-width="3"/><text x="${lx+30}" y="244">model</text><line x1="${lx}" x2="${lx+24}" y1="262" y2="262" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${lx+30}" y="266">exact</text>`;
+ $('dbS').innerHTML=s;$('dbNo').textContent=n;$('dbTo').textContent=t+' °C';
+ $('dbR').innerHTML=`Time lag <i>L</i>²/(6<i>D</i>): <b>${(L*L/6/D/60).toFixed(1)} min</b>. After 15 min the outflow is at <b>${(100*R[30]).toFixed(1)} %</b> of its final value. Exact: <b>${(100*ex(fe/8)).toFixed(1)} %</b>.`}
+$('dbN').oninput=$('dbT').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

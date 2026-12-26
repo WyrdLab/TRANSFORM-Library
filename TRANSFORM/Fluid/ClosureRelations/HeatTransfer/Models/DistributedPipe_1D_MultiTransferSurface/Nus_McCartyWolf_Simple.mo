@@ -49,5 +49,6 @@ equation
 <p>The experiments were made with hydrogen and helium in smooth heated tubes, at bulk Reynolds numbers from 4000 to 1500000 and temperature ratios from 1.6 to 11.1 [McCarthy1960, abstract].</p>
 <h4>References</h4>
 <p>[McCarthy1960] McCarthy, J. R. and Wolf, H. <i>The Heat Transfer Characteristics of Gaseous Hydrogen and Helium</i>. Report RR-60-12, 1960. https://www.osti.gov/biblio/4842792</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_McCartyWolf_Simple.html\">Wall heat transfer of a liquid or a gas in pipes</a> (web page).</p>
 </html>"));
 end Nus_McCartyWolf_Simple;

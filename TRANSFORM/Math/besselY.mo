@@ -56,5 +56,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Returns the Bessel function of the second kind, Y_n(x), for integer order n &ge; 0 and x &gt; 0. Y_0 and Y_1 come from the polynomial approximations of Abramowitz and Stegun, Handbook of Mathematical Functions, chapter 9, equations 9.4.1, 9.4.2, 9.4.4 and 9.4.5 for x &le; 3 and 9.4.3 and 9.4.6 for x &gt; 3, and higher orders from the upward recurrence Y_(n+1) = 2n/x Y_n - Y_(n-1).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/besselY.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end besselY;

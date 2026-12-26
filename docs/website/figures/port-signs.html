@@ -1,0 +1,21 @@
+<svg id="psV" viewBox="0 0 760 200" role="img" aria-label="Two components joined at a port, with the flow and the temperatures on both sides"></svg>
+<div class="ctl"><label for="psM">Flow from left to right: <b id="psMO"></b><input id="psM" type="range" min="-2" max="2" step="0.5" value="1"></label></div>
+<div class="t"><table><thead><tr><th scope="col">At the port</th><th scope="col"><code>left.port_b</code></th><th scope="col"><code>right.port_a</code></th></tr></thead><tbody id="psT"></tbody></table></div>
+<p class="read" id="psO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const L=80,R=20,f=x=>(x>0?'+':'')+x.toFixed(1).replace('-','\u2212'),t=x=>x+' °C';
+// flow is positive into each component; the stream variables carry the fluid that would leave through the port
+const ports=m=>({ml:-m||0,mr:m,out:[L,R],inn:[R,L],act:m>0?[L,L]:m<0?[R,R]:[L,R]});window.portSigns=ports;
+function draw(){const m=+$('psM').value,p=ports(m),s=box('psV',150,150),w=s?130:230,xa=s?5:110,xb=s?225:420,y=30,h=80;let o='';
+ const c=(x,n,T)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x+w/2}" y="${y+30}" text-anchor="middle">${n}</text><text x="${x+w/2}" y="${y+54}" text-anchor="middle">gives off ${T} °C</text>`;
+ o+=`<line x1="${xa+w}" y1="${y+h/2}" x2="${xb}" y2="${y+h/2}" stroke="var(--port)" stroke-width="4"/>`+c(xa,'left',L)+c(xb,'right',R)+`<circle cx="${xa+w}" cy="${y+h/2}" r="9" fill="var(--port)"/><circle cx="${xb}" cy="${y+h/2}" r="9" fill="var(--port)"/>`;
+ const X=(xa+w+xb)/2;o+=m?`<path d="M-16 0h32m-10-8l10 8-10 8" transform="translate(${X} ${y+h/2+30})rotate(${m<0?180:0})" fill="none" stroke="var(--model)" stroke-width="3"/>`:`<text class="m" x="${X}" y="${y+h/2+34}" text-anchor="middle">no flow</text>`;
+ $('psV').innerHTML=o;$('psMO').textContent=f(m).replace('+','')+' kg/s';
+ const row=(n,a,b)=>`<tr><td>${n}</td><td>${a}</td><td>${b}</td></tr>`;
+ $('psT').innerHTML=row('<code>m_flow</code>',f(p.ml)+' kg/s',f(p.mr)+' kg/s')+row('<code>h_outflow</code> belongs to',t(p.out[0]),t(p.out[1]))+row('<code>inStream(h_outflow)</code> belongs to',t(p.inn[0]),t(p.inn[1]))+row('<code>actualStream(h_outflow)</code> belongs to',t(p.act[0]),t(p.act[1]));
+ $('psO').innerHTML=m?`The fluid in the connection has <b>${m>0?L:R} °C</b>. Only <code>actualStream</code> gives this on both sides.`:'At rest no fluid passes. <code>actualStream</code> then returns the fluid of the port itself, so the two sides differ.'}
+$('psM').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

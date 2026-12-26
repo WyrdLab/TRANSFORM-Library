@@ -15,7 +15,7 @@ function K_smoothBend
   output SItf.NonDim K "Resistance coefficient";
 protected
   Real rcd=radius/dimension "Relative bend radius rc/D";
-  SI.Angle a_half=0.5*angle "Half of the deflection angle";
+  SI.Angle a_half=0.5*abs(angle) "Half of the deflection angle";
   SI.ReynoldsNumber Re_center=0.5*(Re_lam + Re_turb) "Re smoothing transition center";
   SI.ReynoldsNumber Re_width=Re_turb - 0.5*(Re_lam + Re_turb) "Re smoothing transition width";
   SItf.NonDim fRe2=
@@ -30,16 +30,21 @@ algorithm
   // Rennels (2012): K = f*(angle)*(rc/D) [arc friction]
   //               + (0.10 + 2.4*f)*sin(angle/2) [primary turning loss]
   //               + 6.6*f*(sqrt(sin(angle/2)) + sin(angle/2))/(rc/D)^(4*angle/pi) [secondary-flow loss]
-  K := f*angle*rcd + (0.10 + 2.4*f)*sin(a_half) + 6.6*f*(sqrt(sin(a_half)) +
-    sin(a_half))/rcd^(4*angle/Modelica.Constants.pi);
-  annotation (smoothOrder=1, Documentation(info="<html>
+  K := f*abs(angle)*rcd + (0.10 + 2.4*f)*sin(a_half) + 6.6*f*(sqrt(sin(a_half)) +
+    sin(a_half))/rcd^(4*abs(angle)/Modelica.Constants.pi);
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a smooth circular pipe bend (elbow) per Rennels &amp; Hudson (2012).
 The coefficient is referenced to the velocity head in the pipe cross-section (constant diameter through the bend),
-i.e. it is used as <code>dp = K*m_flow^2/(2*rho*A^2)</code> with <code>A</code> the pipe cross-sectional area.</p>
+i.e. it is used as <code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code> with <code>A</code> the pipe cross-sectional area.</p>
 <p>The correlation combines an arc-friction term, the primary turning loss, and a secondary-flow (Dean-vortex) term.
-It reduces toward the straight-pipe friction loss as the deflection angle approaches zero and is valid for
-arbitrary turning angle and relative bend radius <code>rc/D</code>.</p>
+It includes the friction along the arc, so the arc is not part of the length of the neighboring pipes.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+<li>For a tight bend at a low Reynolds number the result can exceed that of a sharp joint, <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_miterBend\">K_miterBend</a>, which has not been compared with data.</li>
+</ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Bends/K_smoothBend.html\">Pipe bends</a> (web page).</p>
 </html>"));
 end K_smoothBend;

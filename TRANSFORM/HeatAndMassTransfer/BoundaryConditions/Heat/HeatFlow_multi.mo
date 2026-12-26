@@ -1,19 +1,18 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
-model HeatFlow_multi "Heat flow boundary condition"
+model HeatFlow_multi "Heat flow boundary condition with several ports"
   parameter Integer nPorts=1 "# of ports";
-  parameter Boolean use_port=false "=true then use input port"
+  parameter Boolean use_port=false "= true to take the value from the input port"
   annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter SI.HeatFlowRate Q_flow[nPorts]=fill(0,nPorts) "Heat flow rate at port"             annotation(Dialog(                        enable=not
           use_port));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Modelica.Blocks.Interfaces.RealInput Q_flow_ext[nPorts](each unit="W") if use_port
-                                                                         annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput Q_flow_ext[nPorts](each unit="W") if use_port "Heat flow rates into the connected components" annotation (Placement(transformation(
           extent={{-60,-20},{-20,20}}), iconTransformation(extent={{-60,-20},{
             -20,20}})));
 protected
     Modelica.Blocks.Interfaces.RealInput Q_flow_int[nPorts](each unit="W");
 public
-  Interfaces.HeatPort_Flow port[nPorts] annotation (Placement(transformation(extent={{
+  Interfaces.HeatPort_Flow port[nPorts] "Heat ports with the given heat flow rates" annotation (Placement(transformation(extent={{
             90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,10}})));
 equation
   connect(Q_flow_int,Q_flow_ext);
@@ -46,16 +45,12 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},
             {100,100}})),
     Documentation(info="<html>
-<p>
-This model allows a specified amount of heat flow rate to be \"injected\"
-into a thermal system at a given port.  The constant amount of heat
-flow rate Q_flow is given as a parameter. The heat flows into the
-component to which the component FixedHeatFlow is connected,
-if parameter Q_flow is positive.
-</p>
-<p>
-If parameter alpha is &lt;&gt; 0, the heat flow is multiplied by (1 + alpha*(port.T - T_ref))
-in order to simulate temperature dependent losses (which are given with respect to reference temperature T_ref).
-</p>
+<p>Sets the heat flow rate at each of <code>nPorts</code> ports, from a parameter or from an input signal. The temperatures at the ports follow from the connected components.</p>
+<h4>Use</h4>
+<ul>
+<li>A positive value flows out of the boundary, into the connected component.</li>
+<li>With <code>use_port = true</code> the value comes from the input <code>Q_flow_ext</code> in W, and the parameter is ignored.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/HeatFlow_multi.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end HeatFlow_multi;

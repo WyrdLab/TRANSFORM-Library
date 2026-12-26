@@ -21,6 +21,10 @@ model ArrheniusEquation "Henry's law | Arrhenius | kH0*exp(-(Ea/(R*T))^beta)"
     "Coefficients, column 1 = kH0, column 2 = Ea [J/mol]"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
+  assert(
+    nC == 0 or use_RecordData or sum(kHs0) > 0,
+    "The Henry's law coefficient is 0 for every substance, so nothing dissolves. Enter kH0 or kHs0, or set use_RecordData = true for the rows of data",
+    AssertionLevel.warning);
   if use_RecordData then
     for i in 1:nC loop
       kHs[i] = data.table[iTable[i], 1]*exp(-(data.table[iTable[i], 2]/(R*T))^
@@ -42,5 +46,6 @@ equation
 </table>
 <h4>References</h4>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/HenrysLawCoefficient/Models/ArrheniusEquation.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ArrheniusEquation;

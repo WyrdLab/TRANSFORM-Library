@@ -36,7 +36,8 @@ protected
   SItf.NonDim Kfr=f*(1.0 - beta4)/(8.0*sin(a_half)) "Wall friction term";
 algorithm
   // Rennels (2012) gradual-expansion correlation, piecewise in the total cone angle.
-  // Branches are continuous in value at the 20 deg / 60 deg breakpoints and at beta = 0.5.
+  // The source has no friction term above 60 deg, so K steps down there by that term (0.0014 at Re = 1e5,
+  // 0.024 at Re = 500); at 20 deg it steps by about 0.0003. The angle is a parameter: no run crosses a step.
   if a_deg <= 20.0 then
     K := 8.30*tan(a_half)^1.75*(1.0 - beta2)^2 + Kfr;
   elseif a_deg <= 60.0 then
@@ -56,12 +57,18 @@ algorithm
       K := (1.205 - 0.20*sqrt((a_deg - 60.0)/120.0))*(1.0 - beta2)^2;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a gradual expansion (conical diffuser) per Rennels &amp; Hudson (2012),
 referenced to the velocity head in the smaller (inlet) cross-section, i.e. used as
 <code>dp = K*m_flow^2/(2*rho*min(A)^2)</code>.</p>
 <p>The input <code>angle</code> is the <b>total included cone (divergence) angle</b>. The correlation is piecewise in this angle and the diameter ratio <code>beta = d_small/d_large</code>. At <code>angle = 180&deg;</code> it is close to the Borda-Carnot value of a sudden expansion, <code>K = (1 - beta^2)^2</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+<li>The function does not know the direction of the flow. For flow from the larger to the smaller area, use <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Diffusers.K_conicalConfuser\">K_conicalConfuser</a>.</li>
+</ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Diffusers/K_conicalDiffuser.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end K_conicalDiffuser;

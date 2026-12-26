@@ -10,7 +10,7 @@ model LimPID_HysteresisTimer
          SimpleController.PID "Type of controller";
   parameter Boolean derMeas = true "= true for the derivative of u_m only, false with wd*u_s" annotation(Evaluate=true,Dialog(enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
-  parameter Real k = 1 "Gain, negative if a larger y lowers the measurement" annotation(Dialog(group="Parameters: Tuning Controls"));
+  parameter Real k = 1 "Gain; for a device that lowers the measurement keep it positive and set directActing = false" annotation(Dialog(group="Parameters: Tuning Controls"));
   parameter SI.Time Ti(min=Modelica.Constants.small)=0.5
     "Integral time" annotation (Dialog(group="Parameters: Tuning Controls",enable=
           controllerType == SimpleController.PI or
@@ -46,7 +46,7 @@ model LimPID_HysteresisTimer
                 enable=controllerType==SimpleController.PI or
                        controllerType==SimpleController.PID));
   parameter Real xd_start=0
-    "Start or guess value of the state of the derivative part"
+    "Start value of the state of the derivative part; with NoInit, 0 = start without a derivative part"
     annotation (Dialog(tab="Initialization",
                          enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
@@ -56,7 +56,7 @@ model LimPID_HysteresisTimer
   parameter Boolean strict=false "= true, if strict limits with noEvent(..)"
     annotation (Evaluate=true, choices(checkBox=true), Dialog(tab="Advanced"));
   parameter Real minOffTime=600
-    "Minimum time off before the controller can turn on"
+    "Minimum time off before the controller can turn on [s]"
       annotation (Dialog(group="Hysteresis"));
   parameter Boolean directActing=true
     "= true for y to rise with u_s - u_m, false for y to fall: on while the measurement is above the set point, as for a cooler"
@@ -91,7 +91,8 @@ model LimPID_HysteresisTimer
     final strict=strict,
     derMeas=derMeas,
     yb=yb,
-    k_s=k_s,
+    // With k_s = 0 no set point could make up for u_m while off: a factor of 1 and gain_on instead
+    k_s=if abs(k_s) > 0 then k_s else 1,
     k_m=k_m)             "Controller used while on"
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
   TRANSFORM.Blocks.OffTimer offHys "Time since the control error fell below eOff"
@@ -125,6 +126,12 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Logical.Not not1
     annotation (Placement(transformation(extent={{-20,30},{0,50}})));
+  Modelica.Blocks.Math.Gain gain_on(final k=if abs(k_s) > 0 then 1 else 0)
+    "Set point while on, 0 for k_s = 0"
+    annotation (Placement(transformation(extent={{-66,-48},{-54,-36}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else k_m)
+    "Set point while off, which gives the inner controller no control error"
+    annotation (Placement(transformation(extent={{-66,-64},{-54,-52}})));
   Modelica.Blocks.Logical.Switch switch1
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
 equation
@@ -175,12 +182,18 @@ equation
       points={{81,6.10623e-16},{90,6.10623e-16},{90,-20},{-60,-20},{-60,-50},{
           -42,-50}},
       color={255,0,255}));
-  connect(u_s, switch1.u1) annotation (Line(
-      points={{-120,1.11022e-15},{-92,1.11022e-15},{-92,-42},{-42,-42}},
+  connect(u_s, gain_on.u) annotation (Line(
+      points={{-120,1.11022e-15},{-92,1.11022e-15},{-92,-42},{-67.2,-42}},
       color={0,0,127}));
-  connect(u_m, switch1.u3) annotation (Line(
-      points={{-1.11022e-15,-120},{-1.11022e-15,-90},{-80,-90},{-80,-58},{-42,
+  connect(gain_on.y, switch1.u1) annotation (Line(
+      points={{-53.4,-42},{-42,-42}},
+      color={0,0,127}));
+  connect(u_m, gain_off.u) annotation (Line(
+      points={{-1.11022e-15,-120},{-1.11022e-15,-90},{-80,-90},{-80,-58},{-67.2,
           -58}},
+      color={0,0,127}));
+  connect(gain_off.y, switch1.u3) annotation (Line(
+      points={{-53.4,-58},{-42,-58}},
       color={0,0,127}));
   connect(switch1.y,PID. u_s) annotation (Line(
       points={{-19,-50},{-12,-50}},
@@ -226,6 +239,7 @@ info="<html>
 <ul>
 <li>The time also counts from the start of the simulation: the controller cannot switch on during the first <code>minOffTime</code> of a run, also with <code>pre_y_start = true</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID_HysteresisTimer.html\">PID controller with hysteresis</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

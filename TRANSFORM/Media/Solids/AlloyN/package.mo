@@ -5,25 +5,25 @@ package AlloyN "AlloyN: Material properties for Alloy-N (R)"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 4.614019521e-4*(state.T^3 - T_reference^3)/3 - 0.3402230706309*(state.T^2 - T_reference^2)/2 + 488.9450478878976*(state.T - T_reference);
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 8860;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     lambda := 1.4642857143e-5*state.T^2 - 3.20821428571e-4*state.T + 9.766543865178583;
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 4.614019521e-4*state.T^2 - 0.3402230706309*state.T + 488.9450478878976;
@@ -42,9 +42,10 @@ package AlloyN "AlloyN: Material properties for Alloy-N (R)"
 <li>Above 800 &deg;C both curves rise steeply and are extrapolated. The alloy melts from 1300 to 1400 &deg;C, below <code>T_max</code>.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 </ul>
-<p><a href=\"modelica://TRANSFORM.Media.Solids.Hastelloy_N_Haynes\">Hastelloy_N_Haynes</a> is the same alloy with a constant heat capacity.</p>
+<p><a href=\"modelica://TRANSFORM.Media.Solids.Hastelloy_N_Haynes\">Hastelloy_N_Haynes</a> is the same alloy with the heat capacity of the supplier, which has a step near 570 &deg;C.</p>
 <h4>References</h4>
 <p>[Haynes] Haynes International. <i>HASTELLOY N alloy</i>. Brochure H-2052.</p>
 <p>[GeorgiaTech] Georgia Institute of Technology. <i>Thermophysical Properties Database of Gen3 CSP Materials: Hastelloy N</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/AlloyN.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end AlloyN;

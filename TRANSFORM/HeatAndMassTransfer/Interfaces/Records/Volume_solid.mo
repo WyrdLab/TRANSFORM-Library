@@ -1,5 +1,5 @@
 within TRANSFORM.HeatAndMassTransfer.Interfaces.Records;
-record Volume_solid
+record Volume_solid "Material choice and start temperature of a solid component"
   replaceable package Material =
       TRANSFORM.Media.Solids.SS316                     constrainedby TRANSFORM.Media.Interfaces.Solids.PartialAlloy
     "Material in the component"

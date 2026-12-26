@@ -41,6 +41,11 @@ model TraceSubstances
     annotation (Dialog(tab="Outputs", enable=false));
   output SItf.NonDim rhos[nV,nC] "Reactivity of each substance if the whole core were like the volume"
     annotation (Dialog(tab="Outputs", enable=false));
+initial equation
+  // 1e20 1/(m2.s) is above the flux of any reactor in steady operation
+  assert(max(cat(1, {0}, sigmasA_start)) <= 0 or noEvent(max(phi) < 1e20),
+    "The neutron flux at the start is " + String(max(phi)) + " 1/(m2.s), more than any reactor has in steady operation. It is the fission power over w_f*SigmaF*Vs: check SigmaF_start and Vs, whose defaults are for no particular reactor.",
+    AssertionLevel.warning);
 equation
   // Additional substances from another source
   for i in 1:nV loop
@@ -63,5 +68,6 @@ equation
     Documentation(info="<html>
 <p>Absorption and reactivity of substances carried by a fluid, such as boron, in volumes where the fission power is given. Their amounts do not change here: add <code>mC_gens</code>, the loss by absorption, to the fluid volumes. <code>rhos</code> of a volume is the reactivity if the whole core were like it: weight it by the share of the volume in the fission power before adding up the volumes.</p>
 <p>The substances get the neutron flux of the fissile material, <code>Qs_fission/(w_f*SigmaF*Vs)</code>, so <code>Vs</code> is the volume to which <code>SigmaF</code> belongs: the fluid itself if it carries the fuel, or the fuel beside each fluid volume if the fuel is solid.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Reactivity/TraceSubstances.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end TraceSubstances;

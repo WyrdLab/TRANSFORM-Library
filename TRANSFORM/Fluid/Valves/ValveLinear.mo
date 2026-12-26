@@ -47,6 +47,12 @@ annotation (
               50}}, lineColor={0,0,0})}),
   Documentation(info="<html>
 <p>This very simple model has a mass flow rate in proportion to the pressure drop and to the <code>opening</code> input, without computing any fluid property. It can be used for testing, or where a simple variable resistance is enough. The medium does not affect the pressure drop, but it must match that of the connected components.</p>
+<h4>Use</h4>
+<ul>
+<li>Take <code>m_flow_nominal</code> and <code>dp_nominal</code> from the open valve, near the pressure drop in operation: a real valve has a flow in proportion to the root of the pressure drop, so the two agree only there.</li>
+<li>Keep <code>opening</code> between 0 and 1. The model does not limit it.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveLinear.html\">Simple valves: linear, on-off and stop</a> (web page).</p>
 </html>",
     revisions="<html>
 <ul>

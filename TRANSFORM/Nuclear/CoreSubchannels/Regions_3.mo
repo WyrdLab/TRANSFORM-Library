@@ -74,10 +74,10 @@ model Regions_3
     annotation (Dialog(tab="Kinetics",group="Neutron Kinetics"));
   parameter Boolean use_history=false "= true to start precursors and decay heat from a power history"
                                                                       annotation (Dialog(tab="Kinetics",group="Decay-Heat"));
-  parameter SI.Power history[:,2]=fill(
+  parameter Real history[:,2]=fill(
       0,
       0,
-      2) "Power history up to the start of the run, rows of {time, power}" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
+      2) "Power history up to the start of the run, rows of {time in s, power in W}" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
   parameter Boolean includeDH=false
     "= true if the power history includes decay heat" annotation (Dialog(tab="Kinetics",group="Decay-Heat",enable = use_history));
   parameter SI.Power Q_fission_start=Q_nominal/(1 + sum(kinetics.efs_dh_start))
@@ -163,9 +163,9 @@ model Regions_3
   // Fuel Initialization
   parameter SI.Temperature T_start_1=Material_1.T_default "Fuel temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
-  parameter SI.Temperature T_start_2=Material_1.T_default "Gap temperature"
+  parameter SI.Temperature T_start_2=Material_2.T_default "Gap temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
-  parameter SI.Temperature T_start_3=Material_1.T_default
+  parameter SI.Temperature T_start_3=Material_3.T_default
     "Cladding temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
   parameter SI.Temperature Ts_start_1[geometry.nRs[1],geometry.nV]=fill(
@@ -201,7 +201,7 @@ model Regions_3
   parameter SI.Temperature Ts_start[geometry.nV]=linspace_1D(
       T_a_start,
       T_b_start,
-      geometry.nV) "Temperature in each volume" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature in each volume" annotation (Dialog(
       tab="Coolant Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start));
@@ -255,7 +255,7 @@ model Regions_3
   parameter SI.MassFraction X_b_start[Medium.nX]=X_a_start
     "Mass fraction at port b" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Species Mass Fraction"));
-  parameter SI.MassFraction Cs_start[geometry.nV,Medium.nC]=
+  parameter SItf.ExtraProperty Cs_start[geometry.nV,Medium.nC]=
       linspaceRepeat_1D(
       C_a_start,
       C_b_start,
@@ -263,16 +263,16 @@ model Regions_3
       tab="Coolant Initialization",
       group="Start Value: Trace Substances Mass Fraction",
       enable=Medium.nC > 0));
-  parameter SI.MassFraction C_a_start[Medium.nC]=fill(0, Medium.nC)
+  parameter SItf.ExtraProperty C_a_start[Medium.nC]=fill(0, Medium.nC)
     "Mass-specific value at port a" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Trace Substances Mass Fraction"));
-  parameter SI.MassFraction C_b_start[Medium.nC]=C_a_start
+  parameter SItf.ExtraProperty C_b_start[Medium.nC]=C_a_start
     "Mass-specific value at port b" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Trace Substances Mass Fraction"));
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      geometry.nV + 1) "Mass flow rate at each volume boundary" annotation (Evaluate=true, Dialog(tab="Coolant Initialization",
+      geometry.nV + 1) "Mass flow rate at each volume boundary" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Coolant Initialization", group="Start Value: Mass Flow Rate"));
@@ -321,6 +321,9 @@ model Regions_3
       enable=if useLumpedPressure and not exposeState_a and not exposeState_b then true else false), Evaluate=true);
   parameter Boolean useInnerPortProperties=false
     "= true to take port properties for flow models from the volumes"
+    annotation (Dialog(tab="Advanced", group="Coolant"), Evaluate=true);
+  parameter Boolean use_slipMass=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
     annotation (Dialog(tab="Advanced", group="Coolant"), Evaluate=true);
   // Visualization
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
@@ -395,6 +398,7 @@ model Regions_3
     redeclare model FlowModel = FlowModel,
     redeclare model HeatTransfer = HeatTransfer,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     useInnerPortProperties=useInnerPortProperties,
     use_Ts_start=use_Ts_start,
@@ -553,6 +557,13 @@ Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
           smooth=Smooth.None,
           visible=DynamicSelect(true,showDesignFlowDirection))}),
     Documentation(info="<html>
-<p>Region 1 is the fuel, region 2 the gap and region 3 the cladding. The gap is a solid layer that only conducts, so give it a material with the effective conductivity of the gap. For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</p>
+<p>Region 1 is the fuel, region 2 the gap and region 3 the cladding. The gap is a solid layer that only conducts, so give it a material with the effective conductivity of the gap. </p>
+<h4>Use</h4>
+<ul>
+<li>Choose <code>HeatTransfer</code>: with the default, <code>Ideal</code>, the surface of the pin has the temperature of the coolant.</li>
+<li>Set the nodes <code>nRs</code> of the geometry: the average fuel temperature for the feedback needs more than the default of 3 in the fuel. In steady fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 2 % with 6.</li>
+<li>For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/CoreSubchannels/Regions_3.html\">Reactor core channel with fuel rods and kinetics</a> (web page).</p>
 </html>"));
 end Regions_3;

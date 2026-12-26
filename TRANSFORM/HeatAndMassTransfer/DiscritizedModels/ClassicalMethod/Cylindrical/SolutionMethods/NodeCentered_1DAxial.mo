@@ -11,6 +11,8 @@ model NodeCentered_1DAxial
   Real beta_max = max(dr)/min(dz) "Maximum skewness of dr/dz";
   Real beta_min = min(dr)/max(dz) "Minimum skewness of dr/dz";
 equation
+  assert(abs(zs[1]) <= 1e-2*length and abs(zs[end] - length) <= 1e-2*length,
+    "zs must run from 0 to length: the nodes at its ends are on the bottom and top faces");
   /* 
 
   Energy Equations with Boundary Conditions specified externally.
@@ -289,5 +291,6 @@ d*cp*V*der(T) = lambda*A*(T_below - T)/dz_a + lambda*A*(T_above - T)/dz_b + q_pp
 </pre>
 <p>The conductivity between two nodes is the mean of the two.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/NonPowerPoint/FiniteDifference/FD_NodeCentered_2DCyl.PNG\" alt=\"Finite-difference stencil for a 2-D cylinder, node-centered\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/NodeCentered_1DAxial.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end NodeCentered_1DAxial;

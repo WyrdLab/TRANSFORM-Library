@@ -8,7 +8,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   replaceable package Medium_2 = Modelica.Media.Interfaces.PartialMedium "Fluid 2 medium"
     annotation (choicesAllMatching=true);
 
-    parameter Integer nV = 1 "# of fluid volumes on each side";
+    parameter Integer nV = 1 "Number of fluid volumes on each side";
 
   parameter Boolean counterCurrent=true
     "= true for counter flow, false for parallel flow; inlets at port a"
@@ -47,7 +47,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_1[nV]=linspace_1D(
       T_a_start_1,
       T_b_start_1,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 1",
       group="Start Value: Temperature",
       enable=use_Ts_start_1));
@@ -136,7 +136,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_2[nV]=linspace_1D(
       T_a_start_2,
       T_b_start_2,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 2",
       group="Start Value: Temperature",
       enable=use_Ts_start_2));
@@ -352,5 +352,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>A <a href=\"modelica://TRANSFORM.HeatExchangers.Simple_HX\">Simple_HX</a> with <code>UA</code> calculated from the area and a heat transfer coefficient for each fluid. Its notes on <code>nV</code> and on the pressure drop hold here too. Both coefficients refer to the same <code>surfaceArea</code>, and the resistance of the wall and of fouling is not included.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Simple_HX_A.html\">Heat exchanger with given conductance and stored heat</a> (web page).</p>
 </html>"));
 end Simple_HX_A;

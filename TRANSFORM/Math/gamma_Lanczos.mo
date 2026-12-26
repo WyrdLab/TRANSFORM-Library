@@ -7,12 +7,22 @@ function gamma_Lanczos
 protected
   Real t;
   Real x;
+  Real h "Square root of t^(z-0.5)*exp(-t), or of its reciprocal";
   Integer plen = 8;
   Real[plen] p = {676.5203681218851, -1259.1392167224028, 771.32342877765313,
                -176.61502916214059, 12.507343278686905, -0.13857109526572012,
                9.9843695780195716e-6, 1.5056327351493116e-7};
 algorithm
-  if z < 0.5 then
+  if z < -140 then
+    // As below, with the reciprocal of gamma(1 - z), which itself would overflow
+    x :=0.99999999999980993;
+    for i in 1:plen loop
+      x :=x + p[i]/(i - z);
+    end for;
+    t :=plen - 0.5 - z;
+    h := exp(0.5*(t - (0.5 - z)*log(t)));
+    gamma := sqrt(0.5*pi)/(sin(pi*z)*x) * h * h;
+  elseif z < 0.5 then
     gamma :=pi/(sin(pi*z)*gamma_Lanczos(1.0 - z));
   else
     x :=0.99999999999980993;
@@ -23,8 +33,9 @@ algorithm
     if z <= 140 then
       gamma := sqrt(2.0*pi) * t^(z-0.5) * exp(-t) * x;
     else
-      // t^(z-0.5) alone overflows from about z = 142
-      gamma := sqrt(2.0*pi) * t^(0.5*z-0.25) * exp(-t) * t^(0.5*z-0.25) * x;
+      // t^(z-0.5) alone overflows from about z = 142, and Dymola limits exp to about 1e300
+      h := exp(0.5*((z-0.5)*log(t) - t));
+      gamma := sqrt(2.0*pi) * h * x * h;
     end if;
   end if;
   annotation (Documentation(info="<html>
@@ -32,11 +43,12 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>At 0 and at negative whole numbers the gamma function has no value; do not call it there.</li>
-<li>The largest <code>z</code> is about 171.6: beyond it the gamma function is larger than the largest number of a computer. Below about -170 the result is 0, and below about -250 the run stops.</li>
+<li>The largest <code>z</code> is about 171.6: beyond it the gamma function is larger than the largest number of a computer. Below about -170 the result is 0.</li>
 </ul>
 <h4>Implementation</h4>
 <p>Below 0.5 the function uses the reflection <code>gamma(z)*gamma(1 - z) = pi/sin(pi*z)</code>.</p>
 <h4>References</h4>
 <p>[WikipediaLanczos] Wikipedia, <i>Lanczos approximation</i>, https://en.wikipedia.org/wiki/Lanczos_approximation.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/gamma_Lanczos.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end gamma_Lanczos;

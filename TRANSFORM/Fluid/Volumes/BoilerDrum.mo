@@ -8,7 +8,7 @@ model BoilerDrum "Boiler drum model with separate liquid and vapor states"
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.Cylinder
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.GenericVolume
     "Shape and dimensions" annotation (Dialog(group="Geometry"), choicesAllMatching=true);
-  Geometry geometry(V_liquid=V_liquid) "Shape and dimensions"
+  Geometry geometry(V_liquid=V_liquid, level_start=level_start) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-78,82},{-62,98}})));
   extends BaseClasses.PartialTwoVolume_wlevel(
   redeclare replaceable package Medium =
@@ -20,14 +20,23 @@ model BoilerDrum "Boiler drum model with separate liquid and vapor states"
     p_liquid_start=p_vapor_start,
     T_liquid_start=Medium.saturationTemperature(p_liquid_start),
     T_vapor_start=Medium.saturationTemperature(p_vapor_start),
-    h_liquid_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_liquid_start)),
-    h_vapor_start=Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)),
-    medium_liquid(phase(start=if (h_liquid_start < Medium.bubbleEnthalpy(
+    h_liquid_start=if T_liquid_start < Medium.saturationTemperature(p_liquid_start) - 1e-3 then Medium.specificEnthalpy_pTX(
+        p_liquid_start, T_liquid_start, X_liquid_start) else Medium.bubbleEnthalpy(Medium.setSat_p(p_liquid_start)),
+    h_vapor_start=if T_vapor_start > Medium.saturationTemperature(p_vapor_start) + 1e-3 then Medium.specificEnthalpy_pTX(
+        p_vapor_start, T_vapor_start, X_vapor_start) else Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)),
+    // From the enthalpies: at the boiling point the temperature does not say whether a region holds liquid or vapor
+    medium_liquid(
+      h(start=h_liquid_start),
+      d(start=Medium.density_phX(p_liquid_start, h_liquid_start, X_liquid_start)),
+      phase(start=if (h_liquid_start < Medium.bubbleEnthalpy(
             Medium.setSat_p(p_liquid_start)) or h_liquid_start >
             Medium.dewEnthalpy(Medium.setSat_p(p_liquid_start)) or
             p_liquid_start > Medium.fluidConstants[1].criticalPressure) then 1
              else 2)),
-    medium_vapor(phase(start=if (h_vapor_start < Medium.bubbleEnthalpy(
+    medium_vapor(
+      h(start=h_vapor_start),
+      d(start=Medium.density_phX(p_vapor_start, h_vapor_start, X_vapor_start)),
+      phase(start=if (h_vapor_start < Medium.bubbleEnthalpy(
             Medium.setSat_p(p_vapor_start)) or h_vapor_start >
             Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)) or p_vapor_start >
             Medium.fluidConstants[1].criticalPressure) then 1 else 2)));
@@ -163,6 +172,7 @@ equation
     Q_external_liquid = 0;
   end if;
   //Wall energy balance
+  assert(energyDynamics <> Dynamics.FixedInitial or Cwall > 0 or alpha_WL + alpha_WV + alpha_external <= 0, "The wall has no heat capacity: give its density d_wall, its specific heat capacity cp_wall and the wall thickness of the geometry (th_wall).");
   if energyDynamics == Dynamics.SteadyState then
     0 = -Q_flow_WL - Q_flow_WV - Q_flow_WExt;
   else
@@ -189,13 +199,13 @@ equation
   end for;
   // Trace substance moves with the mass between the regions: vapor that condenses, in the bulk or at
   // the surface, takes C_vapor to the liquid, as in the mass balance above.
-  mCb_vapor = m_flow_riser_vapor*actualStream(riserPort.C_outflow) +
-    m_flow_eBulk*C_liquid + steamPort.m_flow*actualStream(steamPort.C_outflow) -
+  mCb_vapor = m_flow_riser_vapor*noEvent(actualStream(riserPort.C_outflow)) +
+    m_flow_eBulk*C_liquid + steamPort.m_flow*noEvent(actualStream(steamPort.C_outflow)) -
     (m_flow_cBulk + m_flow_cSurface)*C_vapor;
-  mCb_liquid = feedwaterPort.m_flow*actualStream(feedwaterPort.C_outflow) +
-    m_flow_riser_liquid*actualStream(riserPort.C_outflow) + (m_flow_cBulk +
-    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*actualStream(downcomerPort.C_outflow)
-     + blowdownPort.m_flow*actualStream(blowdownPort.C_outflow) - m_flow_eBulk*
+  mCb_liquid = feedwaterPort.m_flow*noEvent(actualStream(feedwaterPort.C_outflow)) +
+    m_flow_riser_liquid*noEvent(actualStream(riserPort.C_outflow)) + (m_flow_cBulk +
+    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*noEvent(actualStream(downcomerPort.C_outflow))
+     + blowdownPort.m_flow*noEvent(actualStream(blowdownPort.C_outflow)) - m_flow_eBulk*
     C_liquid;
   m_flow_eBulk = mediaProps_liquid.x_abs*medium_liquid.d*V_liquid/tau_eBulk;
   m_flow_cBulk = (1 - mediaProps_vapor.x_abs)*medium_vapor.d*V_vapor/tau_cBulk;
@@ -207,18 +217,19 @@ equation
     mediaProps_vapor.sat.Tsat);
   h_riserSepVap = mediaProps_vapor.h_lsat + x_abs_riserSep*(mediaProps_vapor.h_vsat
      - mediaProps_vapor.h_lsat);
-  x_abs_riserSep = 1 - (medium_vapor.d/medium_liquid.d)^eta_sep;
-  h_riser = actualStream(riserPort.h_outflow);
-  x_abs_riser = smooth(0, if m_flow_riser >= 0 then (if h_riser >
+  // Not drier than the riser flow itself. The limit above 0 is for eta_sep = 0 with a riser flow without steam.
+  x_abs_riserSep = smooth(0, noEvent(max(1 - (medium_vapor.d/medium_liquid.d)^eta_sep, max(x_abs_riser, Modelica.Constants.eps))));
+  h_riser = noEvent(actualStream(riserPort.h_outflow));
+  x_abs_riser = noEvent(if m_flow_riser >= 0 then (if h_riser >
     mediaProps_vapor.h_lsat then (h_riser - mediaProps_vapor.h_lsat)/(
     mediaProps_vapor.h_vsat - mediaProps_vapor.h_lsat) else 0) else
     mediaProps_liquid.x_abs);
-  h_riserSepLiq = smooth(0, if m_flow_riser >= 0 then (if h_riser >
+  h_riserSepLiq = noEvent(if m_flow_riser >= 0 then (if h_riser >
     mediaProps_vapor.h_lsat then mediaProps_vapor.h_lsat else h_riser) else
     medium_liquid.h);
   m_flow_riser = riserPort.m_flow;
-  m_flow_riser_vapor = smooth(0, if m_flow_riser >= 0 then x_abs_riser*
-    m_flow_riser/x_abs_riserSep else 0);
+  m_flow_riser_vapor = smooth(0, noEvent(if m_flow_riser >= 0 then x_abs_riser*
+    m_flow_riser/x_abs_riserSep else 0));
   m_flow_riser_liquid = m_flow_riser - m_flow_riser_vapor;
   // Boundary conditions
   medium_vapor.p = medium_liquid.p;
@@ -264,14 +275,16 @@ equation
 <p>Boiler drum with a liquid and a vapor region that share one pressure but not one temperature. Wet steam separated from the riser flow joins the vapor, and the rest of that flow joins the liquid. <code>Pressurizer</code> is the two-region vessel with a surge line and spray.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The riser flow has to be wetter than the steam separated from it. If it is drier, more steam joins the vapor than the risers bring, and the difference is taken from the liquid.</li>
+<li>The steam separated from the riser flow has the quality <code>1 - (d_vapor/d_liquid)^eta_sep</code>. A riser flow drier than that joins the vapor as a whole.</li>
 <li>Species carried through the ports are ignored, so the medium has to be a single species.</li>
 <li>Trace substances move with the mass between the regions, also by evaporation and with the steam separated from the riser flow: a substance that stays in the liquid, such as boron, is carried into the vapor too.</li>
 <li><code>feedwaterPort</code> and <code>blowdownPort</code> are at the vapor pressure: the liquid head is not added there.</li>
 </ul>
 <h4>Use</h4>
 <ul>
-<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none; the start then fails, unless <code>energyDynamics=SteadyState</code> with another <code>massDynamics</code> leaves only the wall without storage.</li>
+<li>The drum starts at <code>level_start</code> with saturated liquid and saturated vapor, unless <code>T_liquid_start</code> is below or <code>T_vapor_start</code> above the boiling point, or the start enthalpies are given.</li>
+<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none. The run then stops at the start with <code>energyDynamics=FixedInitial</code>; with a free start the wall has the temperature at which its heat flows balance, which not every tool can start.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/BoilerDrum.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end BoilerDrum;

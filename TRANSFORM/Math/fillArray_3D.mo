@@ -1,12 +1,12 @@
 within TRANSFORM.Math;
 function fillArray_3D
-  "create a matrix from an array of values (i.e., fill(val[:],n1,n2,n3)) for 3 dimensions"
+  "Array that repeats a vector along three new dimensions"
   extends TRANSFORM.Icons.Function;
-  input Real val[:] "Array of values for use in fill";
-  input Integer n1 "Array size (i.e., fill(val[i],n1,n2,n3))";
-  input Integer n2 "Array size (i.e., fill(val[i],n1,n2,n3))";
-  input Integer n3 "Array size (i.e., fill(val[i],n1,n2,n3))";
-  output Real y[n1,n2,n3,size(val, 1)] "Matrix";
+  input Real val[:] "Vector to repeat";
+  input Integer n1 "Size of dimension 1";
+  input Integer n2 "Size of dimension 2";
+  input Integer n3 "Size of dimension 3";
+  output Real y[n1,n2,n3,size(val, 1)] "Array, val along the last dimension";
 protected
   Integer m=size(val, 1);
 algorithm
@@ -18,21 +18,7 @@ algorithm
       n3);
   end for;
   annotation (Documentation(info="<html>
-<p>For example:</p>
-<p>For n1=3, n2=2, n3=4, and val={-1,2,3,10}.</p>
-<p>The returned matrix is y[3,2,4,4] where y[1,1,:,:] is:</p>
-<table cellspacing=\"2\" cellpadding=\"0\" border=\"0\"><tr>
-<td><p align=\"right\">-1</p></td>
-<td><p align=\"right\">2</p></td>
-<td><p align=\"right\">3</p></td>
-<td><p align=\"right\">10</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-1</p></td>
-<td><p align=\"right\">2</p></td>
-<td><p align=\"right\">3</p></td>
-<td><p align=\"right\">10</p></td>
-</tr>
-</table>
+<p>Array in which the vector <code>val</code> is repeated at every place <code>[i,j,k]</code>: <code>y[i,j,k,:] = val</code>, for example the same start mass fractions in every node of a grid of three dimensions. <a href=\"modelica://TRANSFORM.Math.fillArray_1D\">fillArray_1D</a> does it along one dimension.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/fillArray_3D.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end fillArray_3D;

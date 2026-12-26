@@ -20,5 +20,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Swamee1976] Swamee, P. K. and Jain, A. K. <i>Explicit equations for pipe-flow problems</i>. Journal of the Hydraulics Division, ASCE 102(5), 657-664, 1976.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/fRe2_Turbulent_Local_Developed_SwameeJain.html\">Friction factors of pipes and ducts</a> (web page).</p>
 </html>"));
 end fRe2_Turbulent_Local_Developed_SwameeJain;

@@ -1,0 +1,26 @@
+<svg id="ebv" viewBox="0 0 760 320" role="img" aria-label="Left: the smooth bend to scale. Right: loss coefficient of the smooth bend and of the miter joint against the angle"></svg>
+<div class="ctl"><label for="eba">Angle: <b id="ebaO"></b><input id="eba" type="range" min="5" max="150" step="5" value="90"></label><label for="ebr">Bend radius <math><mi>R</mi><mo>/</mo><mi>D</mi></math>: <b id="ebrO"></b><input id="ebr" type="range" min="0.5" max="6" step="0.1" value="1.5"></label><label for="ebe">Reynolds number: <b id="ebeO"></b><input id="ebe" type="range" min="3.7" max="6" step="0.1" value="5"></label></div>
+<p class="read" id="ebR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const fr=Re=>.25/Math.log10(5.74/Math.pow(Re,.9))**2;
+const smooth=(a,r,Re)=>{const f=fr(Re),s=Math.sin(a/2);return{arc:f*a*r,turn:(.1+2.4*f)*s,swirl:6.6*f*(Math.sqrt(s)+s)/Math.pow(r,4*a/Math.PI)}},sum=k=>k.arc+k.turn+k.swirl,miter=a=>{const s=Math.sin(a/2);return .42*s+2.56*s**3};window.bendK=(d,r,Re)=>[sum(smooth(d*Math.PI/180,r,Re)),miter(d*Math.PI/180)];
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`,nn=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+function draw(){const d=+$('eba').value,r=+$('ebr').value,Re=Number((10**+$('ebe').value).toPrecision(2)),a=d*Math.PI/180,s=box('ebv',320,520);
+ // the bend, to scale
+ const G=s?.72:1,D=Math.min(44,92/r)*G,R=r*D,L=34*G,cx=s?120:95,y0=s?190:285,P=t=>[cx+R*Math.sin(t),y0-R*(1-Math.cos(t))],E=P(a),X=[E[0]+L*Math.cos(a),E[1]-L*Math.sin(a)],p=`M${cx-L-16} ${y0}H${cx}A${R} ${R} 0 0 0 ${E[0].toFixed(1)} ${E[1].toFixed(1)}L${X[0].toFixed(1)} ${X[1].toFixed(1)}`;
+ let o=`<path d="${p}" fill="none" stroke="var(--model)" stroke-width="${D+4}"/><path d="${p}" fill="none" stroke="var(--panel)" stroke-width="${D}"/><path d="${p}" fill="none" stroke="var(--mute)" stroke-dasharray="8 4"/>`;
+ // the chart
+ const x0=s?40:330,x1=s?345:740,yb=s?460:270,yt=s?250:24,Q=k=>yb-k/3*(yb-yt),A=g=>x0+g/150*(x1-x0);
+ for(const k of[0,1,2,3])o+=`<line x1="${x0}" x2="${x1}" y1="${Q(k)}" y2="${Q(k)}" stroke="var(--rule)"/>`+T(x0-8,Q(k)+5,k,'end','m');
+ for(const g of[0,30,60,90,120,150])o+=T(A(g),yb+22,g+'°','middle','m');o+=T((x0+x1)/2,yb+44,'angle of the bend','middle','m')+T(x0+6,yt-8,'loss coefficient K','start','m');
+ const C=(f,c,w)=>{let q='';for(let g=1;g<=150;g++){const k=f(g*Math.PI/180);if(k>3)break;q+=(q?'L':'M')+A(g).toFixed(1)+' '+Q(k).toFixed(1)}return`<path d="${q}" fill="none" stroke="${c}" stroke-width="3"${w}/>`};
+ const K=smooth(a,r,Re),k=sum(K),m=miter(a);
+ o+=C(miter,'var(--port)',' stroke-dasharray="8 4"')+C(g=>sum(smooth(g,r,Re)),'var(--model)','')+T(A(s?88:96),Q(2),'miter joint','end')+T(A(149),Math.max(yt+16,Q(sum(smooth(149*Math.PI/180,r,Re)))-10),'smooth bend','end');
+ o+=`<line x1="${A(d)}" x2="${A(d)}" y1="${yb}" y2="${yt}" stroke="var(--mute)" stroke-dasharray="3 4"/><circle cx="${A(d)}" cy="${Q(Math.min(k,3))}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/><circle cx="${A(d)}" cy="${Q(m)}" r="7" fill="var(--port)" stroke="var(--bg)" stroke-width="2"/>`;
+ $('ebv').innerHTML=o;$('ebaO').textContent=d+'°';$('ebrO').textContent=r.toFixed(1);$('ebeO').textContent=nn(Re);$('eba').setAttribute('aria-valuetext',d+' degrees');$('ebe').setAttribute('aria-valuetext',nn(Re));
+ $('ebR').innerHTML=`Smooth bend <b>${k.toFixed(3)}</b>: friction along the arc ${K.arc.toFixed(3)}, turning ${K.turn.toFixed(3)}, secondary flow ${K.swirl.toFixed(3)}. Miter joint <b>${m.toFixed(3)}</b>.${k>3?' The smooth bend is above the top of the chart.':''}`}
+for(const i of['eba','ebr','ebe'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

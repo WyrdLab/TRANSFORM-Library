@@ -23,6 +23,8 @@ model BOP3 "Steam cycle without steam generator, with ports to connect one"
       redeclare package Medium = Medium_BOP)
     annotation (Placement(transformation(extent={{-30,-50},{-50,-30}})));
   Fluid.Volumes.MixingVolume FWH(
+    energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
+    massDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     use_HeatPort=true,
     nPorts_b=1,
     nPorts_a=1,
@@ -111,6 +113,5 @@ equation
   connect(steamMixer.port_a[1], port_b) annotation (Line(points={{-56,30},{-80,30},
           {-80,20},{-100,20}}, color={0,127,255}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
-        coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=5000, __Dymola_NumberOfIntervals=5000));
+        coordinateSystem(preserveAspectRatio=false)));
 end BOP3;

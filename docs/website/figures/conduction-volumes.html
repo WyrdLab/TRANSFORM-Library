@@ -1,0 +1,29 @@
+<div class="seg" role="group" aria-label="Setting"><button type="button" id="cvA" aria-pressed="true">Default</button><button type="button" id="cvB" aria-pressed="false">No exposed state</button><button type="button" id="cvC" aria-pressed="false">ParabolicFlux</button></div>
+<svg id="cvS" viewBox="0 0 760 330" role="img" aria-label="Temperature over the thickness of a heated wall: volumes of the model and exact curve"></svg>
+<div class="ctl"><label for="cvN">Volumes <code>nX</code>: <b id="cvNo"></b><input id="cvN" type="range" min="1" max="15" value="4"></label></div>
+<p class="read" id="cvR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const q=5e7,k=20,L=.01,Tb=350,ex=x=>Tb+q/(2*k)*(L*L-x*x);let mode='A';
+function solve(n){const h=L/n,T=[],X=[];
+ if(mode==='C'){for(let i=0;i<n;i++){const a=i*h,b=a+h;T.push(Tb+q/(2*k)*(L*L-(b*b+a*b+a*a)/3));X.push(a+h/2)}return{T,X,peak:ex(0)}}
+ for(let i=0;i<n;i++)X.push(mode==='A'&&i===0?0:(i+.5)*h);
+ let t=Tb;for(let i=n-1;i>=0;i--){t+=q*(i+1)*h/k*((i===n-1?L:X[i+1])-X[i]);T[i]=t}return{T,X,peak:T[0]}}
+function draw(){
+ const lo=mode==='C'?3:1;$('cvN').min=lo;const n=Math.max(lo,+$('cvN').value),s0=box('cvS',330,330),x0=s0?60:70,w=s0?285:650,R=solve(n),top=n===1?625:n===2?525:500,Y=v=>290-250*(v-Tb)/(top-Tb),X=x=>x0+w*x/L;let s='';
+ for(let v=350;v<=top;v+=50)if(top<600||v%100===50||v===600)s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v} K</text>`;
+ for(let i=0;i<=n;i++)s+=`<line x1="${X(i*L/n)}" x2="${X(i*L/n)}" y1="${Y(top)}" y2="${Y(Tb)}" stroke="var(--rule)" stroke-dasharray="3 4"/>`;
+ let e='';for(let i=0;i<=60;i++)e+=(i?'L':'M')+X(L*i/60).toFixed(1)+' '+Y(ex(L*i/60)).toFixed(1);
+ s+=`<path d="${R.T.map((v,i)=>`M${X(i*L/n).toFixed(1)} ${Y(v).toFixed(1)}L${X((i+1)*L/n).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${e}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ R.X.forEach((x,i)=>{if(mode!=='C')s+=`<circle cx="${X(x)}" cy="${Y(R.T[i])}" r="5" fill="var(--model)"/>`});
+ if(mode==='C')s+=`<rect x="${X(0)-5}" y="${Y(R.peak)-5}" width="10" height="10" fill="var(--port)"/>`;
+ s+=`<text class="m" x="${x0}" y="314">0</text><text class="m" x="${x0+w}" y="314" text-anchor="end">10 mm</text>`;
+ const lx=x0+14;s+=`<line x1="${lx}" x2="${lx+24}" y1="246" y2="246" stroke="var(--model)" stroke-width="3"/><text x="${lx+30}" y="250">${mode==='C'?'average of a volume':s0?'volume, dot: its node':'temperature of a volume, dot: its node'}</text><line x1="${lx}" x2="${lx+24}" y1="268" y2="268" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${lx+30}" y="272">exact</text>`;
+ if(mode==='C')s+=`<rect x="${lx+94}" y="263" width="10" height="10" fill="var(--port)"/><text x="${lx+110}" y="272">port_a1</text>`;
+ $('cvS').innerHTML=s;$('cvNo').textContent=n;const er=R.peak-ex(0);
+ $('cvR').innerHTML=`Peak temperature: <b>${R.peak.toFixed(1)} K</b>${mode==='C'?' at the port':''}. Exact: <b>475.0 K</b>. ${Math.abs(er)<.05?'No error.':`The rise is <b>${(100*er/125).toFixed(1)} %</b> too high.`}`}
+[['cvA','A'],['cvB','B'],['cvC','C']].forEach(([b,m])=>$(b).onclick=()=>{mode=m;['cvA','cvB','cvC'].forEach(x=>$(x).setAttribute('aria-pressed',x===b));draw()});
+$('cvN').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

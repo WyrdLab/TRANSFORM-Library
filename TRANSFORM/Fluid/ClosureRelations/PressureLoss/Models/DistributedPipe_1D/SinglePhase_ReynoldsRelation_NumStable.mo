@@ -87,6 +87,8 @@ protected
 initial equation
   dp_nominal = dp_fric_nominal + g_n*sum(dheights)*d_nominal;
 equation
+  assert(A >= 0 and B >= 0, "Reynolds relation fL/D+K = A + B*Re^(-C) with a negative A or B: the loss coefficient is negative at some Reynolds numbers, where the run stops. With from_dp = true it always stops.",
+    level=AssertionLevel.warning);
   for i in 1:nFM loop
     ds[i] = TRANSFORM.Math.spliceTanh(
       ds_a[i],
@@ -132,14 +134,17 @@ equation
       end for;
     end if;
   elseif continuousFlowReversal then
-    // simple regularization
+    // simple regularization: the density of the static head changes with the flow direction within m_flow_small. With the lighter
+    // fluid below, the pressure drop falls there, as the upstream density demands (an unstable column). Do not take the functions
+    // with static head for this case: they smooth over all flows whose friction is smaller than the difference of the two heads,
+    // which gives slow flow that never reverses a wrong head and stops simulations.
     if from_dp then
       // and not dp_is_zero then
       m_flows =homotopy(actual=
         TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.dp_MFLOW(
         IN_con,
         IN_var,
-        dps_fg - {g_n*dheights[i]*ds_a[i] for i in 1:nFM},
+        dps_fg - {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM},
         dp_small/(nFM)), simplified=m_flow_nominal/max(abs(dp_nominal), dp_small)*(dps_fg - g_n*
         dheights*d_nominal));
     else
@@ -148,7 +153,7 @@ equation
         IN_con,
         IN_var,
         m_flows,
-        m_flow_small) + {g_n*dheights[i]*ds_a[i] for i in 1:nFM}, simplified=
+        m_flow_small) + {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM}, simplified=
         max(abs(dp_nominal), dp_small)/m_flow_nominal*m_flows + g_n*dheights*d_nominal);
     end if;
   else
@@ -178,6 +183,7 @@ equation
               Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Friction and form loss from a loss coefficient <code>fL/D + K = A + B*Re^(-C)</code> that you give, with static head. The coefficient is that of one flow segment, its length included: the length and roughness of the geometry are not used, so the loss of the pipe grows with the number of flow segments.</p><p>By default (useUpstreamScheme = true) friction and static head use the properties of the upstream volume. With useUpstreamScheme = false they use the mean density and viscosity of the two neighbouring volumes, so the pressure drop stays smooth through zero flow; use it for natural circulation and for low or reversing flow with a static head. The name and description are those of Modelica.Fluid's pipe flow models, but here allowFlowReversal = false does not override it.</p>
+<p>Friction and form loss from a loss coefficient <code>fL/D + K = A + B*Re^(-C)</code> that you give, with static head. The coefficient is that of one flow segment, its length included: the length and roughness of the geometry are not used, so the loss of the pipe grows with the number of flow segments.</p><p>With <code>continuousFlowReversal = true</code> the density of the static head changes from one volume to the other within <code>m_flow_small</code>. With the lighter fluid below, the pressure drop falls across zero flow there, so that several flows can belong to one pressure drop. The default smooths this over all flows whose friction is smaller than the difference of the two heads, and gives them another static head than the upstream density.</p><p>By default (useUpstreamScheme = true) friction and static head use the properties of the upstream volume. With useUpstreamScheme = false they use the mean density and viscosity of the two neighbouring volumes, so the pressure drop stays smooth through zero flow; use it for natural circulation and for low or reversing flow with a static head. The name and description are those of Modelica.Fluid's pipe flow models, but here allowFlowReversal = false does not override it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_ReynoldsRelation_NumStable.html\">Pressure drop in pipe models, single phase</a> (web page).</p>
 </html>"));
 end SinglePhase_ReynoldsRelation_NumStable;

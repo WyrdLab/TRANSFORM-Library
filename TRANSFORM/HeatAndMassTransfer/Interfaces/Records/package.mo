@@ -1,3 +1,3 @@
 within TRANSFORM.HeatAndMassTransfer.Interfaces;
-package Records
+package Records "Records that solid components extend"
 end Records;

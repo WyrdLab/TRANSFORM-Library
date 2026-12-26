@@ -17,5 +17,6 @@ algorithm
 <p>Temperature at which the medium has the specific entropy <code>s</code>, the inverse of its entropy</p>
 <p><code>s = cp_T_coef[1]*(T - T0) + cp_T_coef[2]*log(T/T0)</code>,</p>
 <p>which is the integral of <code>cp/T</code> from <code>T0</code>. It is found by iteration; with a constant heat capacity the first step is exact. The pressure has no effect.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/PartialSimpleMedium_other/temperature_s.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end temperature_s;

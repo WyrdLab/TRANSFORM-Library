@@ -31,8 +31,11 @@ partial model SteamTurbineBase "Base model for steam turbines"
   parameter Integer nUnits = 1 "# of turbine units, e.g., high pressure and low pressure" annotation(Dialog(tab="Advanced"));
   parameter Dynamics energyDynamics = Dynamics.SteadyState "Formulation of the unit power balances" annotation(Dialog(tab="Advanced"));
   parameter SI.Time taus[nUnits] = fill(1,nUnits) "Time constant of each unit's power" annotation(Dialog(tab="Advanced"));
-  parameter SItf.NonDim Q_fracs[nUnits] = fill(1/nUnits,nUnits) "Fraction of the total power from each unit" annotation(Dialog(tab="Advanced"));
+  parameter SItf.NonDim Q_fracs[nUnits] = fill(1/nUnits,nUnits) "Fraction of the total power from each unit, 1 in sum" annotation(Dialog(tab="Advanced"));
   parameter SI.Power Q_units_start[nUnits] = fill(m_flow_start*(h_a_start - h_b_start)/nUnits,nUnits) "Start power of each unit" annotation(Dialog(tab="Initialization"));
+  parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small)=1
+    "Shaft speed below which the efficiency falls to 0 with the speed, so that the torque stays finite at rest"
+    annotation (Dialog(tab="Advanced"));
   // Efficiency
   parameter Real eta_mech=1.0 "Mechanical efficiency" annotation(Dialog(group="Efficiency"));
   replaceable model Eta_wetSteam =
@@ -89,7 +92,7 @@ partial model SteamTurbineBase "Base model for steam turbines"
   Medium.AbsolutePressure p_in(start=p_a_start) "Inlet pressure";
   Medium.AbsolutePressure p_out(start=p_b_start) "Outlet pressure";
   SI.Power Q_mech "Total mechanical power";
-  SI.Power Q_units[nUnits](start=Q_units_start) "Mechanical power per unit";
+  SI.Power Q_units[nUnits](start=Q_units_start) "Mechanical power per unit, below omega_small without its reduction";
   SI.Power Qbs[nUnits] "Power balance";
   SI.Efficiency eta_is "Isentropic efficiency";
   constant SI.Pressure p_crit = Medium.fluidConstants[1].criticalPressure "Medium critical pressure";
@@ -115,6 +118,13 @@ partial model SteamTurbineBase "Base model for steam turbines"
         transformation(extent={{-60,-50},{-40,-30}}, rotation=0),
         iconTransformation(extent={{-60,-50},{-40,-30}})));
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  // 1/abs(omega) above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
+  // a shaft at rest starts. Turning backward it stays positive, so that the turbine brakes, and meets 1/abs(omega)
+  // at -omega_small with the same slope
+  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/abs(omega) else (2 - omega/omega_small
+       - (if omega < 0 then (omega/omega_small)^2*(4 + 2*omega/omega_small) else 0))/omega_small)
+    "Torque of the turbine over its full power";
 initial equation
   if energyDynamics == Dynamics.FixedInitial then
     Q_units = Q_units_start;
@@ -134,11 +144,13 @@ equation
   end if;
   h_is = Medium.isentropicEnthalpy(portLP.p, state_a) "Isentropic enthalpy";
   eta_is = eta_wetSteam.eta;
-  h_in - h_out = eta_is*(h_in - h_is) "Computation of outlet enthalpy";
+  h_in - h_out = eta_is*(h_in - h_is)*omega*perSpeed "Computation of outlet enthalpy";
   Q_mech = eta_mech*m_flow*(h_in - h_out)  "Mechanical power from the steam";
-  sum(Q_units) = -omega*tau "Mechanical power balance";
+  tau = -sum(Q_units)*perSpeed "Mechanical power balance";
+  assert(abs(sum(Q_fracs) - 1) < 1e-6, "The shares Q_fracs of the units add up to " + String(sum(Q_fracs))
+    + ", not to 1: the shaft gets only this share of the turbine's power.", AssertionLevel.warning);
   // Mechanical shaft power output per unit
-  Qbs = Q_mech*Q_fracs - Q_units;
+  Qbs = eta_mech*m_flow*eta_is*(h_in - h_is)*Q_fracs - Q_units;
   if energyDynamics == Dynamics.SteadyState then
     for i in 1:nUnits loop
       0 = Qbs[i];
@@ -217,7 +229,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true,showName))}),
     Documentation(info="<html>
-<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>.</p>
+<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>. Below the shaft speed <code>omega_small</code> it falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. With forward flow, a shaft that turns backward is braked, and its power heats the fluid.</p>
 </html>",
       revisions="<html>
 <ul>

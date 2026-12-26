@@ -24,5 +24,6 @@ record fissionProducts_0 "No fission products"
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>No fission products: all arrays have size zero.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/FissionProducts/fissionProducts_0.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end fissionProducts_0;

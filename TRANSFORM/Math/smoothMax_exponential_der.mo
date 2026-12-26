@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMax_exponential_der
+function smoothMax_exponential_der "Derivative of smoothMax_exponential"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math.exp;
   import Modelica.Math.log;
@@ -7,9 +7,9 @@ function smoothMax_exponential_der
   input Real x2 "Second argument of smooth max operator";
   input Real dx
   "Approximate difference between x1 and x2, below which regularization starts";
-  input Real dx1;
-  input Real dx2;
-  input Real ddx;
+  input Real dx1 "Derivative of x1";
+  input Real dx2 "Derivative of x2";
+  input Real ddx "Derivative of dx";
   output Real dy "Derivative of smooth max operator";
 algorithm
   dy := (if x1 > x2 then dx1 else dx2) + 0.25*(((4*(dx1 - (if x1 > x2
@@ -20,5 +20,6 @@ algorithm
      - max(x1, x2))/dx) + exp(4*(x2 - max(x1, x2))/dx))*ddx);
   annotation (Documentation(info="<html>
 <p>Derivative of <a href=\"modelica://TRANSFORM.Math.smoothMax_exponential\">smoothMax_exponential</a> for the derivatives <code>dx1</code> and <code>dx2</code> of the two values and <code>ddx</code> of the width of the transition. Each value counts with its share of the sum of the two exponential functions.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/smoothMax_exponential_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end smoothMax_exponential_der;

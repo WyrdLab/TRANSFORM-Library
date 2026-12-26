@@ -1,12 +1,12 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass;
 model ParallelFlow "Scale flow variables for nParallel streams"
   parameter Integer nC = 1 "# of substances";
-  parameter Real nParallel = 1 "Flow variable is divided by nParallel";
+  parameter Real nParallel = 1 "Number of equal parts";
   TRANSFORM.HeatAndMassTransfer.Interfaces.MolePort_Flow port_1(nC=nC)
-    "Connector single flow" annotation (Placement(transformation(extent={{-110,
+    "Mole port with the flow of all nParallel parts" annotation (Placement(transformation(extent={{-110,
             -10},{-90,10}}, rotation=0)));
   TRANSFORM.HeatAndMassTransfer.Interfaces.MolePort_Flow port_n(nC=nC)
-    "Connector for nParallel flows" annotation (Placement(transformation(
+    "Mole port with the flow of one part" annotation (Placement(transformation(
           extent={{110,-10},{90,10}}, rotation=0), iconTransformation(extent={
             {110,-10},{90,10}})));
 equation
@@ -30,5 +30,6 @@ port_1.C = port_n.C
 <ul>
 <li>A component whose own <code>nParallel</code> has the same value belongs at <code>port_1</code>, because its ports carry the flow of all, and never at <code>port_n</code>, where that flow would be multiplied by <code>nParallel</code> again.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/ParallelFlow.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"));
 end ParallelFlow;

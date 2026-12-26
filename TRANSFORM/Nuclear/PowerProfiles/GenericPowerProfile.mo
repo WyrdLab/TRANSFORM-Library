@@ -10,6 +10,8 @@ model GenericPowerProfile
     "Power of each volume"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 equation
+  assert(abs(sum(Q_shape) - 1) < 1e-3, "The shares Q_shape add up to " + String(sum(Q_shape)) + ", not to 1: the volumes together get another power than Q_total.",
+    AssertionLevel.warning);
   Q_totalshaped = Q_total*Q_shape;
   annotation (defaultComponentName = "powerProfile",
   Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -45,7 +47,8 @@ equation
 <p>Splits a total power over volumes by constant shares: volume <code>i</code> gets <code>Q_shape[i]*Q_total</code>.</p>
 <h4>Use</h4>
 <ul>
-<li>The shares must add up to 1. The model does not check it: with another sum the volumes together make more or less than the total power.</li>
+<li>The shares must add up to 1. With another sum the volumes together make more or less than the total power. A warning says so from a difference of 0.001 on.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/PowerProfiles/GenericPowerProfile.html\">Power profile from given shares</a> (web page).</p>
 </html>"));
 end GenericPowerProfile;

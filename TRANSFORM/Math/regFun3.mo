@@ -30,8 +30,6 @@ protected
   Real const3 "Integration constant of right cubic";
   Real aux01;
   Real aux02;
-  Boolean useSingleCubicPolynomial=false
-    "Indicate to override further logic and use single cubic";
 algorithm
   // Check arguments: Data point position
   assert(x1 <x2,  "regFun3(): Data points not sorted appropriately (x0 = " +
@@ -70,14 +68,8 @@ algorithm
     aux01 := 0.25*sign(Delta0)*min(abs(omega), abs(Delta0))
       "Slope c if not using plain cubic S0";
     if abs(y1d -y2d)  <= 100*Modelica.Constants.eps then
-      // y0 == y1 (value and sign equal) -> resolve indefinite 0/0
-      aux02 :=y1d;
-      if y2 >y1  +y1d *(x2 -x1) then
-        // If y1 is above the linear extension through (x0/y0)
-        // with slope y0d (when slopes are identical)
-        //  -> then always used single cubic polynomial
-        useSingleCubicPolynomial := true;
-      end if;
+      // Equal slopes: the limit of the expression below, in which 2*(y1d - Delta0) cancels
+      aux02 := (3*Delta0 - y1d)/2;
     elseif abs(y2d +y1d  - 2*Delta0) < 100*Modelica.Constants.eps then
       // (y1d+y0d-2*Delta0) approximately 0 -> avoid division by 0
       aux02 := (6*Delta0*(y2d +y1d  - 3/2*Delta0) -y2d *y1d -y2d ^2 -y1d ^2)*(
@@ -104,8 +96,7 @@ algorithm
     //       (c < Delta0 / 10)
     //
     if (((mu > 0) and (eta < h0) and (Delta0*omega <= 0)) or (abs(aux01) < abs(
-        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) and
-        not useSingleCubicPolynomial then
+        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) then
       // NOT monotonic using plain cubic S0, use piecewise function S0 tilde instead
       c := aux01;
       // Avoid saddle points that are co-monotonic but lead to integrator contraction
@@ -116,26 +107,33 @@ algorithm
         c := 0.1*Delta0;
       end if;
       theta0 := (y1d*mu +y2d *eta)/h0;
-      if abs(theta0 - c) < 1e-6 then
+      if abs(theta0 - c) < 1e-6*abs(c) then
         // Slightly reduce c in order to avoid ill-posed problem
         c := (1 - 1e-6)*theta0;
       end if;
-      rho := 3*(Delta0 - c)/(theta0 - c);
-      mu_tilde := rho*mu;
-      eta_tilde := rho*eta;
-      xi1 :=x1  + mu_tilde;
-      xi2 :=x2  - eta_tilde;
-      a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
-      a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
-      const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
-      const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
-      // Do actual interpolation
-      if (x < xi1) then
-        y := a1/3*(x - xi1)^3 + c*x + const12;
-      elseif (x < xi2) then
-        y := c*x + const12;
+      if mu <= 0 or eta <= 0 then
+        // Inflection point outside the interval: the slope of S0 goes steadily from y1d to y2d, so that S0 is
+        // monotonic, and the piecewise function would not reach both points
+        y :=y1  + (x-x1)*(y1d + (x-x1)/h0*( (-2*y1d-y2d+3*Delta0) + (x-x1)*(y1d+y2d-2*Delta0)/h0));
       else
-        y := a2/3*(x - xi2)^3 + c*x + const3;
+        rho := 3*(Delta0 - c)/(theta0 - c);
+        mu_tilde := rho*mu;
+        eta_tilde := rho*eta;
+        xi1 :=x1  + mu_tilde;
+        xi2 :=x2  - eta_tilde;
+        // The floor avoids a division by zero. On a short interval it follows the length, else it would break the curve
+        a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps*min(1, h0^2));
+        a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps*min(1, h0^2));
+        const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
+        const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
+        // Do actual interpolation
+        if (x < xi1) then
+          y := a1/3*(x - xi1)^3 + c*x + const12;
+        elseif (x < xi2) then
+          y := c*x + const12;
+        else
+          y := a2/3*(x - xi2)^3 + c*x + const3;
+        end if;
       end if;
     else
       // Cubic S0 is monotonic, use it as is
@@ -146,28 +144,23 @@ algorithm
          +y1d;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(revisions="<html>
+  // Inline=false: with constant points OpenModelica 1.27 otherwise evaluates the output c alone and then builds a
+  // time derivative of y that does not compile (test: TRANSFORMTest.Math.RegFun3_PerformanceCurve in TRANSFORM-UnitTests)
+  annotation (Inline=false, smoothOrder=1, Documentation(info="<html>
+<p>Curve between two points with given values and slopes that only rises or only falls, unlike <a href=\"modelica://TRANSFORM.Math.cubicHermiteSpline\">cubicHermiteSpline</a>, which can go beyond the two values. Where one cubic would do that, the curve is a cubic, a straight line and a second cubic [Gasparo1991].</p>
+<h4>Assumptions and limits</h4>
 <ul>
-<li><i>May 2008</i> by Michael Sielemann:<br/>Designed and implemented.</li>
-<li><i>February 2011</i> by Michael Sielemann:<br/>If the inflection point of the cubic S0 was at +/- infinity, the test criteria of <i>[Gasparo and Morandi, 1991]</i> result in division by zero. This case is handled properly now.</li>
-<li><i>March 2013</i> by Michael Sielemann:<br/>If the arguments prescribed a degenerate case with points <code>(x0,y0)</code> and <code>(x1,y1)</code> on horizontal line, then return value <code>c</code> was undefined. This was corrected. Furthermore, an additional term was included for the computation of <code>y</code> in this case to assist automatic differentiation.</li>
+<li><code>x1</code> must be smaller than <code>x2</code>, and the two slopes must not have opposite signs. Otherwise the run stops with a message.</li>
+<li>The slopes must point the way the curve goes: with a slope against the direction from <code>y1</code> to <code>y2</code> no such curve exists, and the function does not check it.</li>
+<li>With <code>y1 = y2</code> the result is this value, whatever the slopes.</li>
+<li>The function is for <code>x</code> between the two points only.</li>
+<li>The second output, <code>c</code>, is the slope of the straight line. It has a meaning only where there is one.</li>
 </ul>
-</html>", info="<html>
-<p>Approximates a function in a region between <span style=\"font-family: Courier New;\">x1</span> and <span style=\"font-family: Courier New;\">x2</span> such that </p>
-<ul>
-<li>The overall function is continuous with a continuous first derivative everywhere.</li>
-<li>The function is co-monotone with the given data points.</li>
-</ul>
-<p>In this region, a continuation is constructed from the given points <span style=\"font-family: Courier New;\">(x1, y1)</span>, <span style=\"font-family: Courier New;\">(x2, y2)</span> and the respective derivatives. For this purpose, a single polynomial of third order or two cubic polynomials with a linear section in between are used <i>[Gasparo and Morandi, 1991]</i>. This algorithm was extended with two additional conditions to avoid saddle points with zero/infinite derivative that lead to integrator step size reduction to zero. </p>
-<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs.</p>
-<p>This function was developed for pressure loss correlations properly addressing the static head on top of the established requirements for monotonicity and smoothness. In this case, the present function allows to implement the exact solution in the limit of <span style=\"font-family: Courier New;\">x2-x1 -&gt; 0</span> or <span style=\"font-family: Courier New;\">y2-y1 -&gt; 0</span>. </p>
-<p>Typical screenshots for two different configurations are shown below. The first one illustrates five different settings of <span style=\"font-family: Courier New;\">xi</span> and <span style=\"font-family: Courier New;\">yid</span>: </p>
-<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"regFun3_a.png\"/> </p>
-<p>The second graph shows the continuous derivative of this regularization function: </p>
-<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_b.png\" alt=\"regFun3_a.png\"/> </p>
-<p><b>Literature</b> </p>
-<dl><dt>Gasparo M. G. and Morandi R. (1991):</dt>
-<dd><b>Piecewise cubic monotone interpolation with assigned slopes</b>. Computing, Vol. 46, Issue 4, December 1991, pp. 355 - 365.</dd>
-<dd>Adapted from buildingspy. See also cubicHermiteSpline as similar function.<br></dd>
-</dl></html>"));
+<p>The figure shows five choices of points and slopes.</p>
+<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"Five curves between two points with different slopes\"/></p>
+<h4>References</h4>
+<p>[Gasparo1991] Gasparo, M. G. and Morandi, R. <i>Piecewise cubic monotone interpolation with assigned slopes</i>. Computing 46 (1991) 355-365.</p>
+<p>Adapted from <code>Modelica.Fluid.Utilities.regFun3</code>, designed by Michael Sielemann.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regFun3.html\">Smooth transitions, limits and powers</a> (web page).</p>
+</html>"));
 end regFun3;

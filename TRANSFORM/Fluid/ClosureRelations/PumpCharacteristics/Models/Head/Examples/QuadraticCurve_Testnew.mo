@@ -60,7 +60,7 @@ model QuadraticCurve_Testnew "Spline head curve with flow from a constant hydrau
     annotation (Placement(transformation(extent={{40,40},{60,60}})));
     SI.MassFlowRate m_flow;
     SI.Density rho = Medium.density(state);
-    parameter SI.Power W_total = 1e3;
+    parameter SI.Power W_total = 5 "Hydraulic power, small enough that the pump stays on its curve at the lowest speed and diameter";
 equation
   W_total = m_flow/rho*dp.y;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(

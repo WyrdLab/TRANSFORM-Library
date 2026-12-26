@@ -2,8 +2,8 @@ within TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D;
 model StandardPipe "StandardPipe | Uses NPS Schedules"
   replaceable model NPS =
       TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.NPS_6
-  constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.PartialNPSrecord     annotation(Dialog(group="Geometry"),choicesAllMatching=true);
-  NPS nps;
+  constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.PartialNPSrecord "Nominal pipe size, by its metric name"     annotation(Dialog(group="Geometry"),choicesAllMatching=true);
+  NPS nps "Diameters and wall thickness of the pipe size";
 
   input SI.Length length = 1.0 "Pipe length"
     annotation (Dialog(group="Inputs"));
@@ -45,6 +45,7 @@ perimeters = pi*dimensions</pre>
 </ul>
 <h4>References</h4>
 <p>ASME B36.10M, <i>Welded and Seamless Wrought Steel Pipe</i>; ASME B36.19M, <i>Stainless Steel Pipe</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StandardPipe.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)));
 end StandardPipe;

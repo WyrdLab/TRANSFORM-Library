@@ -44,5 +44,6 @@ equation
         Line(points={{50,0},{100,0}}, color={0,128,255})}),
     Documentation(info="<html>
 <p>Mass fraction of one substance in the fluid that passes. Which substances can be chosen is on <a href=\"modelica://TRANSFORM.Fluid.Sensors.MassFractions\">MassFractions</a>. It is a two port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/MassFractionsTwoPort.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end MassFractionsTwoPort;

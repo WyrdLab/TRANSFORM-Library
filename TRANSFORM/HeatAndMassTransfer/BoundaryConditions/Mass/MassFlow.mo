@@ -1,7 +1,7 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass;
-model MassFlow "Mass flow boundary condition"
+model MassFlow "Molar flow boundary condition for trace substances"
   parameter Integer nC = 1 "# of substances";
-  parameter Boolean use_port=false "=true then use input port"
+  parameter Boolean use_port=false "= true to take the value from the input port"
     annotation (
     Evaluate=true,
     HideResult=true,
@@ -9,10 +9,9 @@ model MassFlow "Mass flow boundary condition"
   parameter SI.MolarFlowRate n_flow[nC]=zeros(nC) "Molar flow rate at port"
     annotation (Dialog(enable=not use_port));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Modelica.Blocks.Interfaces.RealInput n_flow_ext[nC](each unit="mol/s") if use_port
-                  annotation (Placement(transformation(extent={{-60,-20},{-20,
+  Modelica.Blocks.Interfaces.RealInput n_flow_ext[nC](each unit="mol/s") if use_port "Molar flow rate of each substance into the connected component" annotation (Placement(transformation(extent={{-60,-20},{-20,
             20}}), iconTransformation(extent={{-60,-20},{-20,20}})));
-  Interfaces.MolePort_Flow port(nC=nC) annotation (Placement(transformation(
+  Interfaces.MolePort_Flow port(nC=nC) "Mole port with the given molar flow rates" annotation (Placement(transformation(
           extent={{90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,
             10}})));
 protected
@@ -54,6 +53,8 @@ equation
 <ul>
 <li>A positive value flows out of the boundary, into the connected component. The rate is in mol/s, not kg/s.</li>
 <li>Element <code>i</code> has to be the same substance here and in the connected component.</li>
+<li>With <code>use_port = true</code> the values come from the input <code>n_flow_ext</code>, and the parameter is ignored.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/MassFlow.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"));
 end MassFlow;

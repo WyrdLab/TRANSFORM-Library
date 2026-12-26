@@ -8,7 +8,7 @@ function interpolate2D "Interpolate a 2D data table"
   input Real yi "Desired y-abscissa value";
   input Boolean useBound = false "= true then value outside bounds are constant";
   output Real val "Ordinate value corresponding to (xi,yi)";
-output Real[size(x,1)] temp;
+output Real[size(x,1)] temp "Values at yi for each x of the table";
 protected
     Integer N = size(x,1);
     Real data_red[N] "Reduced data set after first interpolation";
@@ -35,5 +35,6 @@ algorithm
 <li>Outside the table the result goes on along the straight line of the last interval. With <code>useBound = true</code> it keeps the value at the edge.</li>
 <li>The second output, <code>temp</code>, holds the values at <code>yi</code> for each <code>x</code> of the table.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/interpolate2D.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end interpolate2D;

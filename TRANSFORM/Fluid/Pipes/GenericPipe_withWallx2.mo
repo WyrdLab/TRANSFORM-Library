@@ -54,7 +54,7 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Temperature at the outer face of the wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Temperature at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Temperature at the port_b end of the wall"
@@ -76,7 +76,8 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start_2=T_a1_start_2 "Temperature at the outer face of the second wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start_2=T_a2_start
+  // As in the first wall once a temperature of the second is given; without one it follows the first wall
+  parameter SI.Temperature T_a2_start_2=if abs(T_a1_start_2 - T_a1_start) + abs(T_b1_start_2 - T_a1_start) > 0 then 0.5*(T_a1_start_2 + T_b1_start_2) else T_a2_start
     "Temperature at the port_a end of the second wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start_2=T_a2_start_2 "Temperature at the port_b end of the second wall"
@@ -133,6 +134,7 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb) "Fluid in the pipe"
@@ -159,7 +161,9 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
     exposeState_a2=exposeState_a,
     exposeState_b2=exposeState_b,
     exposeState_a1=if pipe.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_b1=not idealContact) "Inner wall"                       annotation (
+    // No state between walls that touch in some volume. With one radial node the state is at one face only: that of the pipe,
+    // unless its heat transfer is ideal
+    exposeState_b1=not idealContact and min(Rc_pps) > Modelica.Constants.eps and (geometry.nR > 1 or pipe.heatTransfer.flagIdeal == 1)) "Inner wall"                       annotation (
       Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=90,
@@ -217,7 +221,8 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         r_outer=wall_2.geometry.r_inner + sum(geometry.drs_2)/geometry.nZ,
         drs=geometry.drs_2,
         dzs=geometry.dzs_2,
-        r_inner=wall.geometry.r_outer),
+        r_inner=wall.geometry.r_outer,
+        rs_inner=rs_inner_wall_2),
     redeclare model InternalHeatModel = InternalHeatModel_wall_2,
     redeclare package Material = Material_2,
     exposeState_a1=true) "Second (outer) wall"
@@ -245,11 +250,16 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
     "Contact resistance between the walls, per area" annotation(Dialog(tab="Advanced"));
   input SI.ThermalInsulance dRc_pps[geometry.nZ]=zeros(geometry.nZ) "Change in Rc_pps" annotation(Dialog(group="Inputs",tab="Advanced"));
   final parameter Boolean idealContact = if sum(Rc_pps) < Modelica.Constants.eps then true else false "= true if the walls touch without contact resistance";
+  SI.Length rs_inner_wall_2[geometry.nZ] "Inner radii of the second wall, the outer ones of the first";
   Interfaces.FluidPort_State fluidPorts[size(iVs, 1)](redeclare each package Medium = Medium)
     "Side fluid ports at the volume states"
     annotation (Placement(visible=size(iVs, 1) > 0, transformation(extent={{-6,-110},{14,-90}}),
         iconTransformation(extent={{30,40},{50,60}})));
 equation
+  // An equation, not a binding with an iterator, with which the wall can lose its start temperatures
+  for k in 1:geometry.nZ loop
+    rs_inner_wall_2[k] = geometry.r_inner + sum({geometry.drs[j, k] for j in 1:geometry.nR});
+  end for;
   // Only one connection allowed to a port to avoid unwanted ideal mixing. The connection to the inner pipe
   // counts as one, and the inner pipe's own check sees only that one.
   for q in 1:size(iVs, 1) loop
@@ -404,8 +414,10 @@ another port on that volume.
 <p>A <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> inside two cylindrical walls, one around the other, such as a pipe with cladding or insulation. Both walls conduct heat radially and axially. The notes on <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_withWall\">GenericPipe_withWall</a> on the outer heat ports, the start temperatures and the ends hold here too; <code>heatPorts</code> are on the outer face of the second wall.</p>
 <h4>Use</h4>
 <ul>
-<li>The walls touch without resistance unless <code>Rc_pps</code> is above zero. Its change during a run, <code>dRc_pps</code>, has an effect only then, so give <code>Rc_pps</code> a small value for a gap that opens later.</li>
+<li>Give a thick second wall, such as insulation, several radial nodes: <code>nR_2</code> of <code>Geometry</code>.</li>
+<li>The walls touch without resistance where <code>Rc_pps</code> is zero. The change of <code>Rc_pps</code> during a run, <code>dRc_pps</code>, has an effect only if at least one value of <code>Rc_pps</code> is above zero, so give it a small value for a gap that opens later.</li>
 <li><code>heatPorts_addWall</code> are on the outer face of the inner wall, inside the contact resistance.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_withWallx2.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"));
 end GenericPipe_withWallx2;

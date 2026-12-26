@@ -8,7 +8,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   replaceable package Medium_2 = Modelica.Media.Interfaces.PartialMedium "Fluid 2 medium"
     annotation (choicesAllMatching=true);
 
-    parameter Integer nV = 1 "# of fluid volumes on each side";
+    parameter Integer nV = 1 "Number of fluid volumes on each side";
 
   parameter Boolean counterCurrent=true
     "= true for counter flow, false for parallel flow; inlets at port a"
@@ -42,7 +42,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_1[nV]=linspace_1D(
       T_a_start_1,
       T_b_start_1,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 1",
       group="Start Value: Temperature",
       enable=use_Ts_start_1));
@@ -131,7 +131,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_2[nV]=linspace_1D(
       T_a_start_2,
       T_b_start_2,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 2",
       group="Start Value: Temperature",
       enable=use_Ts_start_2));
@@ -354,5 +354,6 @@ equation
 <ul>
 <li>Unless <code>R_1</code> and <code>R_2</code> are set, the start values also fix the pressure drop for the whole run: each resistance is the start pressure difference over the start flow. With a start flow of zero it is that of the default pressure difference at 1 kg/s; set <code>R_1</code> and <code>R_2</code> then.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Simple_HX.html\">Heat exchanger with given conductance and stored heat</a> (web page).</p>
 </html>"));
 end Simple_HX;

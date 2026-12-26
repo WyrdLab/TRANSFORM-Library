@@ -17,6 +17,10 @@ model PowerLawTemperature "Mass diffusion | Power law | D_ab0*T^n"
     "Coefficients, column 1 = D_ab0, column 2 = n"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
+  assert(
+    nC == 0 or use_RecordData or sum(D_abs0) > 0,
+    "The diffusion coefficient is 0 for every substance, so nothing diffuses. Enter D_ab0 or D_abs0, or set use_RecordData = true for the rows of data",
+    AssertionLevel.warning);
   if use_RecordData then
     for i in 1:nC loop
       D_abs[i] = data.table[iTable[i], 1]*T^data.table[iTable[i], 2];
@@ -37,5 +41,6 @@ equation
 </table>
 <h4>References</h4>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/MassDiffusionCoefficient/Models/PowerLawTemperature.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end PowerLawTemperature;

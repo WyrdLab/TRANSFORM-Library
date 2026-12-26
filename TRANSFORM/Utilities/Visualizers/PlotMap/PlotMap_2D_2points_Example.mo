@@ -11,5 +11,6 @@ model PlotMap_2D_2points_Example "PlotMap_2D_2points with an image of the librar
            {1,1})),
     Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Utilities.Visualizers.PlotMap.PlotMap_2D_2points\">PlotMap_2D_2points</a> set up for an image that is part of the library, as a pattern for a map of your own with two dots.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/PlotMap/PlotMap_2D_2points_Example.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PlotMap_2D_2points_Example;

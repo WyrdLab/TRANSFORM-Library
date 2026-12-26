@@ -96,5 +96,6 @@ algorithm
 <li>For pressure differences between the static heads of the two directions, and up to <code>dp_small</code> beyond them, a smooth curve replaces the law, also with equal densities and no height. The two agree if the static heads of the two directions are equal and the loss there is proportional to the flow, as in laminar flow; if the loss rises faster than the flow, the curve gives a smaller flow near zero. Keep <code>dp_small</code> well below the losses that matter. The flow is zero at the mean of the two heads.</li>
 <li>There it is in general not the inverse of <code>dp_DP_staticHead</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/TwoPhase/LaminarTurbulent_MSLDetailed/dp_MFLOW_staticHead.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end dp_MFLOW_staticHead;

@@ -1,0 +1,27 @@
+<svg id="bdV" viewBox="0 0 760 440" role="img" aria-label="Wanted and actual power of a battery and its stored energy over 14 hours"></svg>
+<div class="ctl"><label for="bdC">Capacity <code>capacity_max</code>: <b id="bdCO"></b><input id="bdC" type="range" min="40" max="200" step="5" value="100"></label><label for="bdM">Both maximum powers: <b id="bdMO"></b><input id="bdM" type="range" min="10" max="50" step="1" value="25"></label><label for="bdN">Both minimum powers: <b id="bdNO"></b><input id="bdN" type="range" min="0" max="8" step="1" value="0"></label></div>
+<p class="read" id="bdR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// SimpleBattery with capacity_min = 0 and capacityFrac_start = 0.2; hours, MW, MWh. Each step of the wanted power: start, end, value
+const S=[[0,5,30],[5,7,4.5],[7,12,-40],[12,14,-4.5]];
+const run=(C,M,N)=>{let E=.2*C;const e=[[0,E]],w=[];let full=null,empty=null,miss=0;
+ for(const[a,b,s]of S){const m=Math.abs(s),P=m>N?Math.sign(s)*Math.min(m,M):0,room=P>0?(C-E)/P:P<0?E/-P:1e9,d=Math.min(room,b-a);
+  if(d>0)w.push([a,a+d,P]);if(d<b-a)w.push([a+d,b,0]);E+=P*d;e.push([a+d,E],[b,E]);if(P>0&&room<=b-a&&full===null)full=a+d;if(P<0&&room<=b-a&&empty===null)empty=a+d;if(s<0)miss+=(-s*(b-a))+P*d}
+ return{e,w,full,empty,miss}};window.batteryDay=run;
+const f1=x=>x.toFixed(1);
+function draw(){const C=+$('bdC').value,M=+$('bdM').value,N=+$('bdN').value,r=run(C,M,N),s=box('bdV',440,450),L=s?44:60,R=s?346:742,X=t=>L+t/14*(R-L),T1=30,B1=s?215:220,T2=275,B2=s?405:400,Y=v=>B1-(v+55)/110*(B1-T1),U=v=>B2-v/(C*1.1)*(B2-T2);
+ let o=`<text x="${L}" y="16">Power into the battery, MW</text><text x="${L}" y="${T2-14}">Stored energy E, MWh</text>`;
+ for(const v of[-50,-25,0,25,50])o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v?'rule':'mute'})"/><text class="m" x="${L-8}" y="${Y(v)+5}" text-anchor="end">${String(v).replace('-','−')}</text>`;
+ for(const v of[0,C/2,C])o+=`<line x1="${L}" x2="${R}" y1="${U(v)}" y2="${U(v)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${U(v)+5}" text-anchor="end">${+v.toFixed(1)}</text>`;
+ for(const t of[0,2,4,6,8,10,12,14])o+=`<text class="m" x="${X(t)}" y="${B2+22}" text-anchor="${t===0?'start':t===14?'end':'middle'}">${t}${t===14?' h':''}</text>`;
+ const st=(a)=>a.map((q,i)=>`${i?'L':'M'}${X(q[0]).toFixed(1)} ${Y(q[2]).toFixed(1)}H${X(q[1]).toFixed(1)}`).join('');
+ o+=`<path d="${st(S)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="7 5"/><path d="${st(r.w)}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ o+=`<text x="${R}" y="${Y(39)}" text-anchor="end">dashed: wanted</text><text x="${R}" y="${Y(39)+20}" text-anchor="end" style="fill:var(--model)">line: actual</text>`;
+ o+=`<path d="${r.e.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+U(q[1]).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ $('bdV').innerHTML=o;$('bdCO').textContent=C+' MWh';$('bdMO').textContent=M+' MW';$('bdNO').textContent=N+' MW';
+ $('bdR').innerHTML=(r.full===null?'The battery never gets full.':`Full after <b>${f1(r.full)} h</b>.`)+' '+(r.empty===null?'It is not empty at the end.':`Empty after <b>${f1(r.empty)} h</b>.`)+` Of the 209 MWh wanted back it does not deliver <b>${r.miss.toFixed(0)} MWh</b>.`+(N>=5?' <b>The wanted 4.5 MW is not above the minimum, so the power is 0 and not the minimum.</b>':'')}
+for(const i of['bdC','bdM','bdN'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

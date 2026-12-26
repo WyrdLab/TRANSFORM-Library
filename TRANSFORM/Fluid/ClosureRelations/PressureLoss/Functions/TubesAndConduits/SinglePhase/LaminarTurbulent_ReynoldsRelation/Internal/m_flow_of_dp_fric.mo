@@ -10,7 +10,7 @@ function m_flow_of_dp_fric
   input SI.Pressure dp_fric
     "Pressure loss due to friction (dp = port_a.p - port_b.p)";
   //Outputs
-  output SI.MassFlowRate m_flow;
+  output SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
   output Real dm_flow_ddp_fric "Derivative of mass flow rate with dp_fric";
 protected
   Real diameter = 0.5*(IN_con.diameter_a+IN_con.diameter_b) "Average diameter";
@@ -43,5 +43,6 @@ algorithm
   dm_flow_ddp_fric := crossArea/diameter*mu*dRe_ddp;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Mass flow rate by the inverse of <code>dp_fric_of_m_flow</code> and its derivative with respect to the pressure loss: the inside of <code>dp_MFLOW_staticHead</code>, which needs the slope where it joins the two flow directions. The Reynolds number comes from <code>Re_of_fLDplusK_Re2</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/Internal/m_flow_of_dp_fric.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end m_flow_of_dp_fric;

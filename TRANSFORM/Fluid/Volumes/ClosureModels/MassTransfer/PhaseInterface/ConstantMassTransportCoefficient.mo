@@ -18,5 +18,6 @@ equation
 <ul>
 <li>The saturation temperature does not appear: vapor above the temperature of the liquid condenses at any pressure.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/PhaseInterface/ConstantMassTransportCoefficient.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end ConstantMassTransportCoefficient;

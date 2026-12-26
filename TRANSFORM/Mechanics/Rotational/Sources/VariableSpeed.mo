@@ -31,5 +31,7 @@ equation
           Text(extent={{-116.0,-40.0},{128.0,-16.0}}, textString="%w_fixed")}),
       Documentation(info="<html>
 <p>Turns the flange at a set speed, whatever torque that takes. For a motor whose speed depends on the load, use <a href=\"modelica://TRANSFORM.Mechanics.SimpleMotor\">SimpleMotor</a>.</p>
+<p>With an inertia on the shaft <code>w_ext</code> must not jump, because the torque would be infinite: use a ramp or a filter.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Mechanics/Rotational/Sources/VariableSpeed.html\">DC motor and speed source</a> (web page).</p>
 </html>"));
 end VariableSpeed;

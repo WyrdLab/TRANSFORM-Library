@@ -25,7 +25,7 @@ model GenericDistributed_HX_withMass
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.StraightPipeHX
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.GenericHX
     "Shape and dimensions" annotation (choicesAllMatching=true);
-  Geometry geometry "Shape and dimensions"
+  Geometry geometry(counterCurrent=counterCurrent) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-98,82},{-82,98}})));
   replaceable package Medium_shell =
       Modelica.Media.Interfaces.PartialMedium
@@ -96,7 +96,7 @@ model GenericDistributed_HX_withMass
   parameter SI.Temperature Ts_start_shell[geometry.nV]=linspace_1D(
       T_a_start_shell,
       T_b_start_shell,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Shell Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_shell));
@@ -169,7 +169,7 @@ model GenericDistributed_HX_withMass
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_shell=linspace(
       m_flow_a_start_shell,
       -m_flow_b_start_shell,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Shell Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Shell Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_shell=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Shell Initialization", group="Start Value: Mass Flow Rate"));
@@ -194,7 +194,7 @@ model GenericDistributed_HX_withMass
   parameter SI.Temperature Ts_start_tube[geometry.nV]=linspace_1D(
       T_a_start_tube,
       T_b_start_tube,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Tube Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_tube));
@@ -265,7 +265,7 @@ model GenericDistributed_HX_withMass
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_tube=linspace(
       m_flow_a_start_tube,
       -m_flow_b_start_tube,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Tube Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Tube Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_tube=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Tube Initialization", group="Start Value: Mass Flow Rate"));
@@ -326,6 +326,9 @@ model GenericDistributed_HX_withMass
   parameter Boolean useInnerPortProperties_shell=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
+  parameter Boolean use_slipMass_shell=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
   parameter Boolean allowFlowReversal_tube=true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced", group="Tube Side"));
@@ -345,6 +348,9 @@ model GenericDistributed_HX_withMass
       enable=if useLumpedPressure_tube and exposeState_a_tube and not exposeState_b_tube then true else false), Evaluate=true);
   parameter Boolean useInnerPortProperties_tube=false
     "= true to take port properties for flow models from the volumes"
+    annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
+  parameter Boolean use_slipMass_tube=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
     annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
   parameter Boolean adiabaticDims[2]={false,false}
     "= true to turn off wall conduction in direction {radial, axial}"
@@ -369,11 +375,13 @@ model GenericDistributed_HX_withMass
     energyDynamics=energyDynamics[1],
     massDynamics=massDynamics[1],
     traceDynamics=traceDynamics[1],
+    allowFlowReversal=allowFlowReversal_shell,
     exposeState_a=exposeState_a_shell,
     exposeState_b=exposeState_b_shell,
     momentumDynamics=momentumDynamics[1],
     useInnerPortProperties=useInnerPortProperties_shell,
     useLumpedPressure=useLumpedPressure_shell,
+    use_slipMass=use_slipMass_shell,
     lumpPressureAt=lumpPressureAt_shell,
     m_flow_a_start=m_flow_a_start_shell,
     m_flow_b_start=m_flow_b_start_shell,
@@ -426,11 +434,13 @@ model GenericDistributed_HX_withMass
     energyDynamics=energyDynamics[2],
     massDynamics=massDynamics[2],
     traceDynamics=traceDynamics[2],
+    allowFlowReversal=allowFlowReversal_tube,
     exposeState_a=exposeState_a_tube,
     exposeState_b=exposeState_b_tube,
     momentumDynamics=momentumDynamics[2],
     useInnerPortProperties=useInnerPortProperties_tube,
     useLumpedPressure=useLumpedPressure_tube,
+    use_slipMass=use_slipMass_tube,
     lumpPressureAt=lumpPressureAt_tube,
     m_flow_a_start=m_flow_a_start_tube,
     m_flow_b_start=m_flow_b_start_tube,
@@ -466,7 +476,8 @@ model GenericDistributed_HX_withMass
   HeatAndMassTransfer.DiscritizedModels.HMTransfer_2D tubeWall(
     nParallel=tube.nParallel,
     energyDynamics=energyDynamics[3],
-    adiabaticDims=adiabaticDims,
+    // One node along the tube has no conduction to turn off, and the shut form needs a temperature at both ends
+    adiabaticDims={adiabaticDims[1],adiabaticDims[2] and geometry.nV > 1},
     redeclare package Material = Material_wall,
     T_a1_start=sum(Ts_start_wall_tubeSide)/size(Ts_start_wall_tubeSide, 1),
     T_b1_start=sum(Ts_start_wall_shellSide)/size(Ts_start_wall_shellSide, 1),
@@ -475,10 +486,12 @@ model GenericDistributed_HX_withMass
     T_b2_start=(Ts_start_wall_tubeSide[end] + (if counterCurrent then Ts_start_wall_shellSide[1]
          else Ts_start_wall_shellSide[end]))/2,
     Ts_start=Ts_start_wall,
-    exposeState_a1=if tube.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_b1=if shell.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_a2=exposeState_a_tube,
-    exposeState_b2=exposeState_b_tube,
+    // With one radial node and no ideal side, neither face can hold the state: it is in the middle of the wall
+    exposeState_a1=tube.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or shell.heatTransfer.flagIdeal == 1),
+    exposeState_b1=shell.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or tube.heatTransfer.flagIdeal == 1),
+    // Without conduction along the tube, only an end that holds the state of its volume has a temperature
+    exposeState_a2=exposeState_a_tube or (adiabaticDims[2] or adiabaticDimsMT[2]) and geometry.nV > 1,
+    exposeState_b2=exposeState_b_tube or (adiabaticDims[2] or adiabaticDimsMT[2]) and geometry.nV > 1,
     redeclare model Geometry =
         TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_2D_r_z (
         r_inner=geometry.r_inner_wall,
@@ -502,7 +515,7 @@ model GenericDistributed_HX_withMass
     nC=nC,
     redeclare model DiffusionCoeff = DiffusionCoeff_wall,
     redeclare model InternalMassModel = InternalMassModel_wall,
-    adiabaticDimsMT=adiabaticDimsMT,
+    adiabaticDimsMT={adiabaticDimsMT[1],adiabaticDimsMT[2] and geometry.nV > 1},
     redeclare model InternalHeatModel = InternalHeatModel_wall,
     ds_reference=ds_reference,
     use_nCs_scaled=use_nCs_scaled,
@@ -686,13 +699,13 @@ model GenericDistributed_HX_withMass
         transformation(extent={{-10,-110},{10,-90}}), iconTransformation(extent
           ={{-10,-10},{10,10}})));
   HeatAndMassTransfer.Interfaces.MolePort_Flow massPorts_addTube1[geometry.nV,
-    geometry.nSurfaces_tube - 1]
+    geometry.nSurfaces_tube - 1](each nC=nC)
     if geometry.nSurfaces_tube > 1 and use_TraceMassTransfer_tube
     "Trace substance ports of the further tube side surfaces" annotation (Placement(
         transformation(extent={{-40,-110},{-20,-90}}), iconTransformation(
           extent={{-10,-10},{10,10}})));
   HeatAndMassTransfer.Interfaces.MolePort_Flow massPorts_addShell1[geometry.nV,
-    geometry.nSurfaces_shell - 1]
+    geometry.nSurfaces_shell - 1](each nC=nC)
     if geometry.nSurfaces_shell > 1 and use_TraceMassTransfer_shell
     "Trace substance ports of the further shell side surfaces" annotation (Placement(
         transformation(extent={{20,70},{40,90}}), iconTransformation(extent={{
@@ -914,5 +927,6 @@ equation
 <li>The wall counts a substance in moles, the fluids carry it per mass of fluid. Set <code>MMs</code> in both transfer models to convert between them.</li>
 <li><code>Ka</code>, <code>Kb</code> and <code>nb</code> of each side set the step in concentration between fluid and wall, as explained on <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface\">SolubilityInterface</a>. Without them the concentration is the same on both sides.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/GenericDistributed_HX_withMass.html\">Heat exchanger divided along its length</a> (web page).</p>
 </html>"));
 end GenericDistributed_HX_withMass;

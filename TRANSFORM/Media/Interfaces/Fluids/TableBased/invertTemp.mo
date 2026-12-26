@@ -13,5 +13,6 @@ algorithm
     Documentation(info="<html>
 <p>One divided by the absolute temperature, for each value of a table. <code>Tink</code> tells whether the table is in K (<code>true</code>) or in degrees Celsius (<code>false</code>).</p>
 <p>The viscosity of a liquid is fitted as a function of this inverse. <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased\">TableBased</a> calculates it by itself; this function is for the user of a table.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/invertTemp.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end invertTemp;

@@ -7,5 +7,6 @@ record DistributedVolume_solid "Material and start temperatures of a solid with 
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Material and start temperatures of a solid with <code>n</code> nodes in a row. The start temperature is <code>T_reference</code> of the material by default.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/Records/InitialConditions/DistributedVolume_solid.html\">Connectors</a> (web page).</p>
 </html>"));
 end DistributedVolume_solid;

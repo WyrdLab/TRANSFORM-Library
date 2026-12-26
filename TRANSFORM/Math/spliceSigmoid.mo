@@ -27,5 +27,6 @@ algorithm
 <li>The change goes from 10 % to 90 % between <code>x = -2.2/k</code> and <code>x = 2.2/k</code>. From <code>abs(x) = 20.7/k</code> on the result is exactly <code>neg</code> or <code>pos</code>.</li>
 <li><code>k</code> has the inverse unit of <code>x</code>: set it for the size of <code>x</code>. For a step with a given width, use <a href=\"modelica://TRANSFORM.Math.spliceTanh\">spliceTanh</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/spliceSigmoid.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end spliceSigmoid;

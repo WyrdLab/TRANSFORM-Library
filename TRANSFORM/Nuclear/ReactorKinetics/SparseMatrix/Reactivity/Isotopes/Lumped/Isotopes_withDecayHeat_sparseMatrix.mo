@@ -41,5 +41,6 @@ Q_far = sum(w_far_decay*lambdas*mCs)</pre>
 <li>The kinetics model does not add this heat to its power: add <code>Q_near</code> and <code>Q_far</code> to the energy balances where they are absorbed.</li>
 <li>Leave the decay energy of the isotopes out of <code>w_f</code> of the data, or it counts twice.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Reactivity/Isotopes/Lumped/Isotopes_withDecayHeat_sparseMatrix.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_withDecayHeat_sparseMatrix;

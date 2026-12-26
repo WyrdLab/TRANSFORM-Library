@@ -21,7 +21,7 @@ model TeeJunctionVolumeLoss
   parameter SI.MassFlowRate m_flow_reg=1e-4
     "Mass flow rate width for smoothing the dividing<->combining transition"
     annotation (Dialog(tab="Advanced"));
-  parameter Real Rnom(unit="Pa.s/kg") = 1e5
+  parameter Real Rnom(unit="Pa.s/kg") = 1e3
     "Nominal linear resistance used only for homotopy initialization"
     annotation (Dialog(tab="Advanced"));
 
@@ -57,6 +57,9 @@ equation
   assert(cardinality(port_1) <= 1, "port_1 can at most be connected to one component.");
   assert(cardinality(port_2) <= 1, "port_2 can at most be connected to one component.");
   assert(cardinality(port_3) <= 1, "port_3 can at most be connected to one component.");
+  // noEvent: the limit is passed where the combined flow reverses, and a restart of the solver there can stop the run
+  assert(noEvent(abs(port_1.m_flow) >= 0.99*max(abs(port_2.m_flow), abs(port_3.m_flow)) - m_flow_reg), "TeeJunctionVolumeLoss: port_1 does not carry the sum of the flows of the other two ports, so the loss coefficients do not hold. Connect the leg with the largest flow to port_1.",
+    AssertionLevel.warning);
 
   // Reported (direction-selected) coefficients
   K_run = TRANSFORM.Math.spliceTanh(Kr_div, Kr_conv, port_1.m_flow, m_flow_reg);
@@ -111,11 +114,17 @@ equation
 <p>The run and the branch loss are <code>K*rho*w^2/2</code>, where <code>w</code> is the velocity in the combined leg <code>port_1</code>. <code>K</code> is that of [Crane2009] for dividing flow while <code>port_1.m_flow</code> is positive, and for combining flow while it is negative. A loss can be slightly negative: the leg then gains pressure.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong.</li>
+<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong, and a warning says so.</li>
 <li>The combined and the straight leg have the same diameter; only the branch may differ.</li>
 <li>The coefficients for combining flow are tabulated for branch angles of 30&deg; to 90&deg;.</li>
 </ul>
+<h4>Use</h4>
+<ul>
+<li><code>angle</code> is the angle between the branch <code>port_3</code> and the straight leg <code>port_2</code>.</li>
+<li>Connect each leg to a component that sets its flow. With a given pressure directly at <code>port_2</code> or <code>port_3</code> the start may have no solution.</li>
+</ul>
 <h4>References</h4>
 <p>[Crane2009] Crane Co. <i>Flow of Fluids Through Valves, Fittings, and Pipe</i>. Technical Paper No. 410, 2009.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/TeeJunctionVolumeLoss.html\">Tees and wyes</a> (web page).</p>
 </html>"));
 end TeeJunctionVolumeLoss;

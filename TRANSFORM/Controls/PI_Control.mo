@@ -36,11 +36,12 @@ equation
   annotation (
     defaultComponentName="PI",
     Documentation(info="<html>
-<p>PI controller without limits on the output and without anti-windup compensation; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> has both. <a href=\"modelica://TRANSFORM.Controls.PI_Control2\">PI_Control2</a> is the same controller built from blocks.</p>
+<p>PI controller without limits on the output and without anti-windup compensation; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> has both. Use that one if the device behind the controller can reach a limit: here the integral part would go on growing. <a href=\"modelica://TRANSFORM.Controls.PI_Control2\">PI_Control2</a> is the same controller built from blocks.</p>
 <ul>
 <li>The state <code>x</code> is the plain time integral of the control error, while that of <code>PI_Control2</code> is already divided by <code>Ti</code>: <code>xi_start</code> there corresponds to <code>x_start/Ti</code> here.</li>
 <li>A steady state start needs a control error of zero at the start, which other start values can contradict; see <a href=\"modelica://Modelica.Blocks.Continuous\">Modelica.Blocks.Continuous</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/PI_Control.html\">P and PI controllers without limits, and on-off control of a tank</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={

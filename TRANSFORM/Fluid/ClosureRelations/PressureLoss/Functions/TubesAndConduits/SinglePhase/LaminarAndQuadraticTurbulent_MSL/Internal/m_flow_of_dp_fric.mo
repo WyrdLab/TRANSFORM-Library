@@ -14,7 +14,7 @@ function m_flow_of_dp_fric
     "Boundary between transition and turbulent regime";
   input Real Delta "Relative roughness";
   //Outputs
-  output SI.MassFlowRate m_flow;
+  output SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
   output Real dm_flow_ddp_fric "Derivative of mass flow rate with dp_fric";
 protected
   Real diameter = 0.5*(IN_con.diameter_a+IN_con.diameter_b) "Average diameter";
@@ -89,11 +89,12 @@ Laminar region:
         dp_fric_turbulent))^(-0.5) else Modelica.Constants.inf);
   end if;
   annotation (smoothOrder=1, Documentation(info="<html>
-<p>Mass flow rate of a circular pipe and its derivative with respect to the friction pressure loss: the inside of <code>dp_MFLOW_staticHead</code>. It is laminar below <code>Re1</code> and quadratic above <code>Re2</code>. A cubic polynomial joins the two, except in very smooth pipes. In the transition it is not the inverse of <code>dp_fric_of_m_flow</code>.</p>
+<p>Mass flow rate of a circular pipe and its derivative with respect to the friction pressure loss: the inside of <code>dp_MFLOW_staticHead</code>. It is laminar below <code>Re1</code> and quadratic above <code>Re2</code>. A cubic polynomial joins the two. In the transition it is not the inverse of <code>dp_fric_of_m_flow</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>In very smooth pipes the flow jumps. The quadratic loss at <code>Re2</code> is there smaller than the loss at the end of laminar flow, so nothing joins the two: at that loss the flow changes at once from the laminar to the quadratic value. This happens below a relative roughness of about 1e-5 with <code>Re2 = 4000</code> and of about 2.5e-4 with 3000.</li>
+<li>In very smooth pipes the flow jumps if <code>Re2</code> is so small that the quadratic loss there is below the loss at the end of laminar flow. With <code>Re2</code> from <code>Re_quadratic</code> this does not happen.</li>
 <li>In very rough pipes the flow falls over a part of the transition while the pressure loss rises: above a relative roughness of about 0.02 with <code>Re2 = 4000</code>, and in smoother pipes if <code>Re2</code> is higher.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/Internal/m_flow_of_dp_fric.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end m_flow_of_dp_fric;

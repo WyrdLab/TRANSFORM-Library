@@ -51,7 +51,7 @@ protected
   SI.ReynoldsNumber[nHT] Res_Dmax "Reynolds number at the maximum velocity, based on tube diameter";
 equation
   // Where the pitches are wrong, A is 1 so that the run reaches this message
-  assert(S_T > D and (tubesAligned or S_D > D), "The tubes of the bank touch or overlap: set S_T and S_L so that the pitches are larger than the tube diameter D.");
+  assert(S_T > D and (tubesAligned or S_D > D and (nRows < 3 or 2*S_L > D)), "The tubes of the bank touch or overlap: S_T must be larger than the tube diameter D. In a staggered bank the diagonal distance sqrt(S_L^2 + (S_T/2)^2) must be larger than D too and, with three rows or more, also 2*S_L, because tubes two rows apart stand behind each other.");
   assert(not tubesAligned or S_L > D, "The aligned tubes of the bank touch in the direction of flow: the correlation is used at the edge of its table, S_L = 1.25*D. Set S_L.",
     level=AssertionLevel.warning);
   if tubesAligned or S_D >= 0.5*(S_T+D) then
@@ -106,5 +106,6 @@ equation
 <li>Set the tube diameter <code>D</code> and the pitches <code>S_T</code> and <code>S_L</code>; they have no default.</li>
 <li>The flow area of the geometry has to be the frontal area without tubes: the model scales the velocity up to the gap between the tubes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D/FlowAcrossTubeBundles_Grimison.html\">Heat transfer across a tube bank (Grimison)</a> (web page).</p>
 </html>"));
 end FlowAcrossTubeBundles_Grimison;

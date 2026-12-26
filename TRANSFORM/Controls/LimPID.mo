@@ -51,7 +51,7 @@ block LimPID
                 enable=controllerType==SimpleController.PI or
                        controllerType==SimpleController.PID));
   parameter Real xd_start=0
-    "Start or guess value of the state of the derivative part"
+    "Start value of the state of the derivative part; with NoInit, 0 = start without a derivative part"
     annotation (Dialog(tab="Initialization",
                          enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
@@ -93,7 +93,8 @@ block LimPID
         TRANSFORM.Types.Reset.Input,
     y_reset=y_reset) if with_I "Integral part"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
-  Modelica.Blocks.Continuous.Derivative D(
+  DerivativeFromInput D(
+    startAtInput=initType == InitPID.NoInit,
     k=if derMeas then -Td/unitTime else Td/unitTime,
     T=max([Td/Nd,1.e-14]),
     x_start=xd_start,
@@ -151,6 +152,16 @@ block LimPID
   Modelica.Blocks.Sources.Constant null_bias(k=yb) "Output bias"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
 protected
+  block DerivativeFromInput "Derivative whose filter can start at its input, with an output of 0"
+    extends Modelica.Blocks.Continuous.Derivative;
+    parameter Boolean startAtInput=false "= true for x = u at the start, unless x_start is given"
+      annotation (Evaluate=true);
+  initial equation
+    // x = u and not der(x) = 0, which says nothing without a derivative time
+    if startAtInput then
+      x = if abs(x_start) > 0 then x_start else u;
+    end if;
+  end DerivativeFromInput;
   constant SI.Time unitTime=1  annotation(HideResult=true);
   parameter Boolean with_I = controllerType==SimpleController.PI or
                              controllerType==SimpleController.PID annotation(Evaluate=true, HideResult=true);
@@ -284,12 +295,17 @@ equation
 P = wp*k_s*u_s - k_m*u_m</pre>
 <h4>Use</h4>
 <ul>
+<li>Set <code>k</code>, <code>Ti</code> and <code>Td</code> for your plant, and <code>yMin</code> and <code>yMax</code> for your device: by default there are no limits.</li>
+<li>With a derivative part, use <code>initType = InitialOutput</code>, or <code>InitialState</code> with <code>xd_start</code> equal to the start value of <code>k_m*u_m</code>, or of <code>wd*k_s*u_s - k_m*u_m</code> with <code>derMeas = false</code>. Otherwise the output starts with a jump, of <code>-k*Nd*k_m*u_m</code> before the limits with <code>derMeas = true</code>, which also shifts the integral part at a limit.</li>
+<li><code>InitialOutput</code> needs a PI or PID controller.</li>
 <li>Where a larger output lowers the measurement, as with a cooling flow, <code>k</code> must be negative.</li>
 <li>With <code>derMeas = true</code> the derivative part uses <code>-k_m*u_m</code> only and <code>wd</code> has no effect. With <code>derMeas = false</code> it uses <code>wd*k_s*u_s - k_m*u_m</code>: for the derivative of the control error also set <code>wd = 1</code>.</li>
+<li>With <code>initType = NoInit</code> the derivative part is 0 at the start, unless <code>xd_start</code> is given.</li>
 <li>A reset changes the integrator so that <code>k*(P + I + D)</code> takes the reset value; <code>yb</code> and the feed forward are added to it. It needs a PI or PID controller: with P or PD it does nothing.</li>
 </ul>
 <h4>References</h4>
 <p>[Astrom1995] &Aring;str&ouml;m, K. J. and H&auml;gglund, T. <i>PID Controllers: Theory, Design, and Tuning</i>. Instrument Society of America, 2nd edition, 1995.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID.html\">PID controller</a> (web page).</p>
 </html>"),
     Diagram(graphics={         Text(
           extent={{-98,106},{-158,96}},

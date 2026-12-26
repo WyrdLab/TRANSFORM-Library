@@ -17,5 +17,6 @@ algorithm
 <li>Take the properties of the fluid at the mean of surface and fluid temperature.</li>
 <li>With <code>Gr/Re^2</code> much below 1 natural convection can be neglected, much above 1 forced convection; near 1 both count.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/GrashofNumber_buoyancy.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end GrashofNumber_buoyancy;

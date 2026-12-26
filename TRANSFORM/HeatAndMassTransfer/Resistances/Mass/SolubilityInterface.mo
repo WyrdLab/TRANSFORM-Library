@@ -2,12 +2,12 @@ within TRANSFORM.HeatAndMassTransfer.Resistances.Mass;
 model SolubilityInterface "Solubility equilibrium model at a phase interface"
   parameter Integer nC=1 "# of substances";
   parameter Real nb[nC](each max=3)=fill(1, nC)
-    "Exponent on port_b.C/Kb, e.g. 2 for Sievert's law";
+    "Exponent on port_b.C/Kb, e.g. 2 for Sieverts' law";
   input Real Ka[nC]=fill(1, nC)
     "Solubility coefficient at port_a, e.g. Henry's law"
     annotation (Dialog(group="Inputs"));
   input Real Kb[nC]=fill(1, nC)
-    "Solubility coefficient at port_b, e.g. Sievert's law"
+    "Solubility coefficient at port_b, e.g. Sieverts' law"
     annotation (Dialog(group="Inputs"));
   Interfaces.MolePort_State port_a(nC=nC) "Mole port on one side of the interface" annotation (Placement(transformation(
           extent={{-80,-10},{-60,10}}), iconTransformation(extent={{-80,-10},{-60,
@@ -43,6 +43,9 @@ equation
 <p>Equilibrium of a dissolved substance across the interface between two phases, such as a fluid and a wall, where the concentration jumps instead of being the same on both sides. For each substance, <code>port_a.C/Ka = (port_b.C/Kb)^nb</code>.</p>
 <ul>
 <li>With <code>Ka</code> a Henry's law coefficient and <code>Kb</code> a Sievert's law coefficient, both sides of the equation are the substance's partial pressure when <code>nb = 2</code>, so <code>port_b</code> is the side that follows Sievert's law.</li>
+<li>The laws are Henry's law <code>C = k*p</code> with <code>nb = 1</code> and Sieverts' law <code>C = k*sqrt(p)</code> with <code>nb = 2</code>. For an ideal gas at <code>port_a</code>, <code>Ka = 1/(R*T)</code>.</li>
+<li>The interface is always in equilibrium. On thin metal at low pressure the uptake can be slower than the diffusion, and the flow is then smaller than calculated.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/SolubilityInterface.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end SolubilityInterface;

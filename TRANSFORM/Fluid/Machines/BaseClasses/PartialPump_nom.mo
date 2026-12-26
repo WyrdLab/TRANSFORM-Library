@@ -102,7 +102,7 @@ partial model PartialPump_nom "Base model for centrifugal pumps with flow from h
       /d_start "Start head";
 
   parameter SI.MassFlowRate m_flow_small(min=0)=0.01*m_flow_nominal
-    "Without storage (V = 0) and with use_powerCharacteristic = true the enthalpy rise is regularized where |m_flow| is below this value, and with V = 0 the heat and trace substances of the optional ports; 0 for none (dh is then singular at zero flow)"
+    "Without storage (V = 0) and with use_powerCharacteristic = true the enthalpy rise is regularized where |m_flow| is below this value, and with V = 0 the heat and trace substances of the optional ports; 0 for none (dh is then singular at zero flow). With an efficiency, for any V, the shaft power changes sign at -m_flow_small"
     annotation (Dialog(tab="Advanced"));
 
   NonSI.AngularVelocity_rpm N(start=N_nominal) "Shaft rotational speed";
@@ -119,6 +119,12 @@ protected
   parameter Boolean torqueFromEfficiency=false
     "= true where the shaft torque comes from an efficiency; the shaft-driven classes set it";
   NonSI.AngularVelocity_rpm N_curves=N "Speed at which the characteristics are read";
+  SI.Power W_curve "Shaft power from the characteristics";
+  // A pump at rest has no shaft power, whatever its characteristics give, and the fluid takes no more than the
+  // shaft gives. Below 5 % of N_nominal the power falls with the square of the speed; see the shaft torque in
+  // Pump_Mechanical
+  Real r_W=noEvent(if abs(N) >= 0.05*N_nominal then 1 else (N/(0.05*N_nominal))^2)
+    "Part of W_curve that the pump takes, 1 in normal running";
 
 equation
 
@@ -134,7 +140,7 @@ equation
     AssertionLevel.warning);
 
   if use_powerCharacteristic then
-    W = powerChar.W;
+    W_curve = powerChar.W;
     // 1 % and the power of 0 W as in PartialPump
     assert(noEvent(not (N >= 0.05*N_nominal and m_flow > m_flow_small and dp > 0 and abs(W) >
       dh_small*m_flow and W_ideal > 1.01*W)),
@@ -157,15 +163,16 @@ equation
       + String(eta_is) + ", for example at zero or reverse flow), and the shaft power follows from it. "
       + "Use a power characteristic (use_powerCharacteristic = true) or an efficiency curve with "
       + "positive values at these flows, or the pump Fluid.Machines.Pump_FourQuadrant.");
-    if V > 0 then
-      // Shaft power from the efficiency, positive in both flow directions as without storage
-      W*eta_is = abs(m_flow)*dh_ideal;
-    else
-      // The enthalpy rise follows from the efficiency, and the energy balance gives W
-      dh*eta_is = dh_ideal;
-      0 = Ub;
+    // The sign changes at -m_flow_small, not at zero flow, so that a pump on a shaft stays at zero flow after a
+    // trip; see PartialPump
+    W_curve*eta_is = W_ideal*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
+    if not V > 0 then
+      // abs(m_flow)*dh = W at any flow: in reverse flow the rise has the sign of the shaft power
+      dh*eta_is = r_W*dh_ideal*noEvent(if m_flow >= 0 then 1 else -Modelica.Fluid.Utilities.regStep(m_flow +
+        m_flow_small, 1, -1, m_flow_small));
     end if;
   end if;
+  W = r_W*W_curve;
 
   V_flow=m_flow/d_inlet;
 

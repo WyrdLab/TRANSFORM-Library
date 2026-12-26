@@ -8,10 +8,11 @@ model Generator_Basic "Generator that holds a shaft at a fixed speed"
   SI.AngularAcceleration a
     "Angular acceleration of the shaft, 0";
   parameter Real efficiency=0.99 "Power given out per power taken in, in both directions; with 0 there is no electrical power";
-  parameter SI.AngularVelocity omega_nominal=50*2*3.14
-    "Fixed speed of the shaft";
+  parameter SI.AngularVelocity omega_nominal=50*2*Modelica.Constants.pi
+    "Fixed speed of the shaft, by default 3000 rpm";
   Modelica.Units.SI.Power power "Electrical power generated, negative if taken";
 equation
+  assert(efficiency >= 0 and efficiency <= 1, "The efficiency of the generator is " + String(efficiency) + ". Set it from 0 to 1.");
   // Assumes that the rotational inertia rotates with a fixed speed, i.e. the acceleration is 0
   power = smooth(0, noEvent(if shaft.tau*omega_m >= 0 or efficiency <= 0 then shaft.tau*omega_m*efficiency else shaft.tau*omega_m/efficiency));
   phi =shaft.phi;
@@ -36,5 +37,6 @@ equation
               textString="G")}),
     Documentation(info="<html>
 <p>Holds a shaft at the fixed speed <code>omega_nominal</code> and calculates the electrical power from the torque of the shaft. It has no electrical port; <a href=\"modelica://TRANSFORM.Electrical.PowerConverters.Generator\">Generator</a> has one.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/PowerConverters/Generator_Basic.html\">Generator</a> (web page).</p>
 </html>"));
 end Generator_Basic;

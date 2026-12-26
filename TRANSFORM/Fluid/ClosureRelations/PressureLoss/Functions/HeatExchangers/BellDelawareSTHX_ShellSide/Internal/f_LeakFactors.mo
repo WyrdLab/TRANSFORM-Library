@@ -21,5 +21,6 @@ algorithm
   df_zt_dm_flow :=0;
   annotation (Documentation(info="<html>
 <p>Correction factors for the viscosity at the wall, <code>f_zL</code> for the laminar and <code>f_zt</code> for the turbulent part of the drag, and their derivatives with respect to the mass flow rate. In spite of its name, the function has nothing to do with leakage, which is in <code>f_L_baffact</code>. The equations are on the page of <code>BellDelawareSTHX_ShellSide</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/f_LeakFactors.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end f_LeakFactors;

@@ -146,5 +146,6 @@ R_ambient = 1/(alpha_ambient*2*pi*r_3*L)
 <li>It is the wall of one exchanger. With <code>nParallel</code> above one, put a <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.ParallelFlow\">ParallelFlow</a> between the two.</li>
 <li><code>T_wall_start</code> does not follow the start temperatures of the exchanger: set it too.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Components/WallAndInsulationHX.html\">Shell wall with insulation</a> (web page).</p>
 </html>"));
 end WallAndInsulationHX;

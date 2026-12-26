@@ -1,6 +1,7 @@
 within TRANSFORM.Fluid.Volumes;
 model Pressurizer
   "Pressurizer model with separate liquid and vapor states"
+  import Modelica.Fluid.Types.Dynamics;
   extends TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.PartialDrum2Phase(V_total=drumType.V_total_parameter);
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   input SI.Acceleration g_n=systemTF.g_n "Gravitational acceleration"
@@ -52,6 +53,19 @@ model Pressurizer
   HeatTransfer_WV heatTransfer_WV(
     redeclare final package Medium = Medium,
     state=state_vapor) "Heat transfer from wall to vapor";
+  /* Trace substances */
+  parameter SItf.ExtraProperty C_liquid_start[Medium.nC]=fill(0, Medium.nC)
+    "Liquid mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
+  parameter SItf.ExtraProperty C_vapor_start[Medium.nC]=fill(0, Medium.nC)
+    "Vapor mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
+  SItf.ExtraProperty C_liquid[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_liquid_start)
+    "Trace substances of the liquid, mass-specific";
+  SItf.ExtraProperty C_vapor[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_vapor_start)
+    "Trace substances of the vapor, mass-specific";
+  SItf.ExtraPropertyFlowRate mCb_liquid[Medium.nC] "Net trace substance flow rates into the liquid";
+  SItf.ExtraPropertyFlowRate mCb_vapor[Medium.nC] "Net trace substance flow rates into the vapor";
   /* Redefiniation of Port Parameters */
   SI.MassFlowRate W_surge "Mass flow rate at surgePort";
   SI.SpecificEnthalpy h_surge "Specific enthalpy of surgePort";
@@ -96,8 +110,7 @@ model Pressurizer
   SI.QualityFactor x_abs_vapor "Absolute quality of vapor region";
   Interfaces.FluidPort_State            surgePort(
     p(start=p_start),
-    redeclare package Medium = Medium,
-    m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0)) "Surge line port at the vessel bottom"
+    redeclare package Medium = Medium) "Surge line port at the vessel bottom"
     annotation (Placement(transformation(extent={{-18,-116},{16,-82}},rotation=0)));
   Interfaces.FluidPort_State            sprayPort(
     p(start=p_start),
@@ -117,6 +130,12 @@ model Pressurizer
     annotation (Placement(transformation(extent={{90,30},{110,50}})));
   Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_a heatPort_WL "Heat port at the wall in contact with liquid"
     annotation (Placement(transformation(extent={{90,-50},{110,-30}})));
+initial equation
+  // A steady content would be undetermined in a closed vessel
+  if massDynamics == Dynamics.FixedInitial or massDynamics == Dynamics.SteadyStateInitial then
+    C_liquid = C_liquid_start;
+    C_vapor = C_vapor_start;
+  end if;
 equation
   assert(abs(V_total - drumType.V_total) < 0.001, "Total volumes don't equate, check that V_total is equal to the volume calculated from the drum type geometry parameters");
   /* Mass Conservation Equations */
@@ -124,6 +143,19 @@ equation
   mb_flow_liquid = W_cBulk - W_eBulk + W_surge + W_liqSpray + W_cSpray + W_vl;
   // === Vapor ===
   mb_flow_vapor = W_eBulk - W_cBulk + W_steam - W_cSpray + W_vapSpray - W_vl;
+  /* Trace Substance Equations: what passes between the regions carries the content of the region it leaves */
+  mCb_liquid = W_surge*noEvent(actualStream(surgePort.C_outflow)) + W_liqSpray*noEvent(actualStream(sprayPort.C_outflow))
+    + (W_cBulk + W_cSpray)*C_vapor - W_eBulk*C_liquid + W_vl*noEvent(if W_vl > 0 then C_vapor else C_liquid);
+  mCb_vapor = W_steam*noEvent(actualStream(steamPort.C_outflow)) + W_vapSpray*noEvent(actualStream(sprayPort.C_outflow))
+    - (W_cBulk + W_cSpray)*C_vapor + W_eBulk*C_liquid - W_vl*noEvent(if W_vl > 0 then C_vapor else C_liquid);
+  if massDynamics == Dynamics.SteadyState then
+    zeros(Medium.nC) = mCb_liquid;
+    zeros(Medium.nC) = mCb_vapor;
+  else
+    // der(m*C) with der(m) from the mass balance
+    m_liquid*der(C_liquid) + C_liquid*mb_flow_liquid = mCb_liquid;
+    m_vapor*der(C_vapor) + C_vapor*mb_flow_vapor = mCb_vapor;
+  end if;
   /* Energy Conservation Equations */
   // === Liquid ===
   Hb_flow_liquid = W_cBulk*h_fsat
@@ -186,20 +218,20 @@ equation
   surgePort.p = p + rho_liquid*g_n*level;
   surgePort.m_flow = W_surge;
   surgePort.h_outflow = h_liquid;
-  h_surge = homotopy(if not allowFlowReversal then inStream(surgePort.h_outflow)
-     else noEvent(actualStream(surgePort.h_outflow)), inStream(surgePort.h_outflow));
+  surgePort.C_outflow = C_liquid;
+  h_surge = homotopy(noEvent(actualStream(surgePort.h_outflow)), inStream(surgePort.h_outflow));
   // Spray Port
   sprayPort.p = p;
   sprayPort.m_flow = W_spray;
   sprayPort.h_outflow = h_vapor;
-  h_spray = homotopy(if not allowFlowReversal then inStream(sprayPort.h_outflow)
-     else noEvent(actualStream(sprayPort.h_outflow)), inStream(sprayPort.h_outflow));
+  sprayPort.C_outflow = C_vapor;
+  h_spray = homotopy(noEvent(actualStream(sprayPort.h_outflow)), inStream(sprayPort.h_outflow));
   // Steam Port
   steamPort.p = p;
   steamPort.m_flow = W_steam;
   steamPort.h_outflow = h_vapor;
-  h_steam = homotopy(if not allowFlowReversal then inStream(steamPort.h_outflow)
-     else noEvent(actualStream(steamPort.h_outflow)), inStream(steamPort.h_outflow));
+  steamPort.C_outflow = C_vapor;
+  h_steam = homotopy(noEvent(actualStream(steamPort.h_outflow)), if allowFlowReversal then inStream(steamPort.h_outflow) else steamPort.h_outflow);
   // Heat Ports
   liquidHeater.T = T_liquid;
   vaporHeater.T = T_vapor;
@@ -322,13 +354,16 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Spray reaches saturation as it enters: there is no delay for the fall of the droplets. Subcooled spray takes the heat for this from vapor, which condenses and joins the liquid with it.</li>
-<li>The medium has to be without species or trace substances, as the model has no balance for them.</li>
+<li>The liquid has one temperature. Cold water that enters at the bottom counts as mixed with the hot water at the surface. Where it stays below the hot water, leave the coefficients at the vapor-liquid surface at zero.</li>
+<li>Steam and droplets that pass between the regions carry the trace substances of the region they leave: no substance stays behind in evaporating liquid.</li>
+<li>The medium has to be without species, as the model has no balance for them.</li>
 </ul>
 <h4>Use</h4>
 <ul>
 <li>The closure models with a constant coefficient exchange nothing until that coefficient is given a value.</li>
 <li>Connect <code>heatPort_WL</code> and <code>heatPort_WV</code> when their heat transfer coefficient is zero. Left open, the wall temperature there is undetermined and the run fails.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Pressurizer.html\">Pressurizer</a> (web page).</p>
 </html>",
         revisions="<htm_liquid>
 <ul>

@@ -117,6 +117,8 @@ protected
   SI.MassFraction Xi_in_2[Medium_2.nXi] "Side 2 mass fractions of the arriving fluid";
   Medium_1.ThermodynamicState state_1 "Side 1 state of the arriving fluid";
   Medium_2.ThermodynamicState state_2 "Side 2 state of the arriving fluid";
+  SI.Temperature T_iso_1 "Side 1 temperature of the leaving fluid without the pressure loss, to check the heat capacity";
+  SI.Temperature T_iso_2 "Side 2 temperature of the leaving fluid without the pressure loss, to check the heat capacity";
   SI.SpecificEnthalpy dh_1 "Side 1 enthalpy given off";
   SI.SpecificEnthalpy dh_2 "Side 2 enthalpy taken up";
 
@@ -147,14 +149,16 @@ equation
   // Q_flow/abs(m_flow), written without a division for the stream with the smaller rate, which may be at rest
   dh_1 = noEvent(if C_1 <= C_2 then epsilon*cp_1*(T_in_1 - T_in_2) else epsilon*C_2/abs(m_flow_1)*(T_in_1 - T_in_2));
   dh_2 = noEvent(if C_2 <= C_1 then epsilon*cp_2*(T_in_1 - T_in_2) else epsilon*C_1/abs(m_flow_2)*(T_in_1 - T_in_2));
-  T_out_1 = Medium_1.temperature(Medium_1.setState_phX(p_in_1, h_in_1 - dh_1, Xi_in_1));
-  T_out_2 = Medium_2.temperature(Medium_2.setState_phX(p_in_2, h_in_2 + dh_2, Xi_in_2));
+  T_iso_1 = Medium_1.temperature(Medium_1.setState_phX(p_in_1, h_in_1 - dh_1, Xi_in_1));
+  T_out_1 = Medium_1.temperature(Medium_1.setState_phX(if forward_1 then port_b1.p else port_a1.p, h_in_1 - dh_1, Xi_in_1));
+  T_iso_2 = Medium_2.temperature(Medium_2.setState_phX(p_in_2, h_in_2 + dh_2, Xi_in_2));
+  T_out_2 = Medium_2.temperature(Medium_2.setState_phX(if forward_2 then port_b2.p else port_a2.p, h_in_2 + dh_2, Xi_in_2));
 
   assert(cp_1 > 0 and cp_2 > 0, "The medium of side 1 or side 2 has no heat capacity at the inlet, as in some two-phase states. If the fluid boils or condenses in the whole exchanger, set its cp_1 or cp_2 to a very large value; otherwise use a discretized exchanger such as GenericDistributed_HX.");
   // The mean heat capacity between inlet and outlet is at most a factor of 2 from the one used; 1 K of margin.
-  assert(abs(dh_1) <= 2*cp_1*(abs(T_out_1 - T_in_1) + 1) and abs(dh_1) >= 0.5*cp_1*(abs(T_out_1 - T_in_1) - 1), "The heat capacity of side 1 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_1 to a very large value.",
+  assert(noEvent(abs(dh_1) <= 2*cp_1*(abs(T_iso_1 - T_in_1) + 1) and abs(dh_1) >= 0.5*cp_1*(abs(T_iso_1 - T_in_1) - 1)), "The heat capacity of side 1 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_1 to a very large value.",
     AssertionLevel.warning);
-  assert(abs(dh_2) <= 2*cp_2*(abs(T_out_2 - T_in_2) + 1) and abs(dh_2) >= 0.5*cp_2*(abs(T_out_2 - T_in_2) - 1), "The heat capacity of side 2 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_2 to a very large value.",
+  assert(noEvent(abs(dh_2) <= 2*cp_2*(abs(T_iso_2 - T_in_2) + 1) and abs(dh_2) >= 0.5*cp_2*(abs(T_iso_2 - T_in_2) - 1)), "The heat capacity of side 2 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_2 to a very large value.",
     AssertionLevel.warning);
 
   // Side 1 port definitions
@@ -219,5 +223,6 @@ Q_flow = epsilon*C_min*(T_in_1 - T_in_2)
 <li><code>Crossflow</code> asks whether the stream with the smaller or the larger heat capacity rate is mixed, not which side. Set it for the rates of your case; it does not follow if the rates change places.</li>
 <li>Give either <code>UA</code>, or <code>U</code> and <code>surfaceArea</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/EffectivenessNTU_HX.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end EffectivenessNTU_HX;

@@ -16,6 +16,7 @@ model Cylinder_1D_z "Cylinder | 1D | Divided in z"
 initial equation
   closedDim_1 = false;
 equation
+  assert(noEvent(max(thetas + 0.5*dthetas) < 2*Modelica.Constants.pi*1.01), "The angle around the axis is larger than a full circle: angles are in radians.");
   // Equations, not an algorithm section: a tool must be able to differentiate Vs.
   // With an algorithm section, OpenModelica (and Dymola in some models) could not
   // keep materials.T as the conduction states and ignored Ts_start.
@@ -75,5 +76,6 @@ A_z = 1/2*(r_b^2 - r_a^2)*dtheta              at constant z
 <ul>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Cylinder_1D_z.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Cylinder_1D_z;

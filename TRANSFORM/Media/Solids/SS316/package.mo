@@ -6,19 +6,19 @@ package SS316 "SS316: Stainless steel 316"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 500*(state.T - T_reference);
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 7990;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): this straight-line fit reaches zero at -873 K. The wall conduction models
@@ -33,7 +33,7 @@ package SS316 "SS316: Stainless steel 316"
     lambda := 11.34905 + 0.013*max(state.T, 0);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 500;
@@ -55,5 +55,6 @@ package SS316 "SS316: Stainless steel 316"
 <h4>References</h4>
 <p>[AKSteel] AK Steel. <i>316/316L Stainless Steel</i>. Product data bulletin.</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/SS316.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end SS316;

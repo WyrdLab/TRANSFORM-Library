@@ -1,0 +1,20 @@
+<div class="seg" role="group" aria-label="Shape of the fin"><button type="button" id="fhA" aria-pressed="true">Rectangular</button><button type="button" id="fhB" aria-pressed="false">Triangular</button><button type="button" id="fhC" aria-pressed="false">Parabolic</button></div>
+<svg id="fhS" viewBox="0 0 760 310" role="img" aria-label="Efficiency and heat of a straight fin over its length"></svg>
+<div class="ctl"><label for="fhL">Length: <b id="fhLo"></b><input id="fhL" type="range" min="2" max="150" step="1" value="40"></label><label for="fhD">Thickness at the base: <b id="fhDo"></b><input id="fhD" type="range" min="0.5" max="6" step="0.1" value="2"></label><label for="fhH">Heat transfer coefficient: <b id="fhHo"></b><input id="fhH" type="range" min="1" max="3" step="0.05" value="2"></label><label for="fhK">Material: <select id="fhK"><option value="400">Copper, 400 W/(m K)</option><option value="200" selected>Aluminum, 200 W/(m K)</option><option value="16">Stainless steel, 16 W/(m K)</option></select></label></div>
+<p class="read" id="fhT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+let sh=0;const I=(n,x)=>{let t=1,y;for(let j=1;j<=n;j++)t*=x/2/j;y=t;for(let k=1;k<800&&Math.abs(t)>1e-17*Math.abs(y);k++){t*=(x/2)**2/(k*(k+n));y+=t}return y};
+const fin=(q,L,t,h,k)=>{const x=Math.sqrt(2*h/(k*t))*L,c=Math.sqrt(1+(t/L)**2);return{x,eta:q===0?Math.tanh(x)/x:q===1?I(1,2*x)/(x*I(0,2*x)):2/(Math.sqrt(4*x*x+1)+1),A:q===0?2*L:q===1?2*Math.hypot(L,t/2):c*L+L*L/t*Math.log(t/L+c)}};window.finHeat=fin;
+function draw(){const L=+$('fhL').value/1000,t=+$('fhD').value/1000,h=Math.round(10**+$('fhH').value/5)*5,k=+$('fhK').value,s=box('fhS',310,310),x0=s?46:56,w=s?300:690,H=258,X=v=>x0+w*v/.15,Y=v=>H-(H-26)*v,n=148,F=[...Array(n+1)].map((_,i)=>{const l=.002+.148*i/n;return[l,fin(sh,l,t,h,k)]}),m=Math.max(...F.map(q=>q[1].eta*q[1].A));let o='';
+ for(let v=0;v<=1.001;v+=.25)o+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${(100*v).toFixed(0)}</text>`;
+ for(let v=0;v<=150;v+=50)o+=`<text class="m" x="${X(v/1000)}" y="${H+20}" text-anchor="${v===150?'end':'middle'}">${v}</text>`;
+ o+=`<text class="m" x="${x0+w/2}" y="${H+42}" text-anchor="middle">Length of the fin in mm</text><text class="m" x="${x0-8}" y="14">%</text>`;
+ const P=g=>F.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(g(q[1])).toFixed(1)).join('');o+=`<path d="${P(q=>q.eta)}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${P(q=>q.eta*q.A/m)}" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>`;
+ const r=fin(sh,L,t,h,k);o+=`<circle cx="${X(L)}" cy="${Y(r.eta)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(L)}" cy="${Y(r.eta*r.A/m)}" r="6" fill="#dc2626" stroke="var(--bg)" stroke-width="2"/>`;
+ $('fhS').innerHTML=o;$('fhLo').textContent=$('fhL').value+' mm';$('fhDo').textContent=(+$('fhD').value).toFixed(1)+' mm';$('fhHo').textContent=h+' W/(m² K)';['A','B','C'].forEach((c,i)=>$('fh'+c).setAttribute('aria-pressed',i===sh));
+ $('fhT').innerHTML=`Solid blue: efficiency, <b>${(100*r.eta).toFixed(1)} %</b> at mL = ${r.x.toFixed(2)}. Dashed red: heat, <b>${(100*r.eta*r.A/m).toFixed(0)} %</b> of the most in this range. The fin gives off <b>${(r.eta*r.A/t).toFixed(1)} times</b> the heat of the bare wall it stands on.`}
+['A','B','C'].forEach((c,i)=>$('fh'+c).onclick=()=>{sh=i;draw()});for(const i of['fhL','fhD','fhH','fhK'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

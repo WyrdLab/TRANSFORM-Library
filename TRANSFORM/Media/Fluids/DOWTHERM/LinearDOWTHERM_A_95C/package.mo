@@ -39,5 +39,6 @@ end thermalConductivity;
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/DOWTHERM/LinearDOWTHERM_A_95C.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end LinearDOWTHERM_A_95C;

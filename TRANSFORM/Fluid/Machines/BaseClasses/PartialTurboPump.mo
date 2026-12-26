@@ -9,8 +9,9 @@ partial model PartialTurboPump "Base model for shaft-driven four-quadrant pumps"
   parameter SI.AngularVelocity omega_nominal=Modelica.Units.Conversions.from_rpm(1500)
     "Pump speed"
     annotation (Dialog(group="Nominal Conditions: Single pump basis"));
-  parameter SI.Length diameter_nominal=0.1524 "Impeller diameter"
-    annotation (Dialog(group="Nominal Conditions: Single pump basis"));
+  parameter SI.Length diameter_nominal=0.1524
+    "Deprecated: not used, removed in 2.0.0; the rated point already holds for the impeller"
+    annotation (Dialog(tab="Advanced", group="Deprecated"));
   parameter SI.PressureDifference dp_nominal=p_b_start - p_a_start
     "Pressure increase"
     annotation (Dialog(group="Nominal Conditions: Single pump basis"));

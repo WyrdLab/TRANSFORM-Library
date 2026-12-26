@@ -169,5 +169,6 @@ equation
 <li>By default the ramp starts and ends at the given times and the straight part is steeper than <code>height/duration</code>; with <code>use_RampSlope = true</code> it has that slope, and the ramp starts before <code>startTime</code> and ends later by the same time.</li>
 <li>The arcs are circles in the plain numbers of output and seconds, with a radius of at most half of <code>duration</code> where <code>height</code> is the larger number. For a <code>height</code> much larger than <code>duration</code> the corners are therefore sharp again and the straight part is up to <code>1/(1 - curvature)</code> times as steep as <code>height/duration</code>. Make a ramp of height 1 and multiply it by the height wanted.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Sources/EasingRamp.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end EasingRamp;

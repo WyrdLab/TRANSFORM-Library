@@ -142,7 +142,8 @@ equation
 <ul>
 <li>The curve has a point every <code>dt</code>. Values below <code>y_min</code> or above <code>y_max</code> are drawn at the edge.</li>
 <li><code>tau</code> is the time constant of a filter on the curve, which adds a state. With <code>tau = 0</code> the curve shows the variable itself.</li>
-<li>The solver stops at every point, so it takes more steps than without the graph, and results of the model change slightly, within its tolerance. For a run whose results count, leave the graph out or choose a larger <code>dt</code>.</li>
+<li>The solver stops at every point, and keeps this interval after <code>t_end</code>, so it takes more steps than without the graph, and results of the model can change slightly. For a run whose results count, leave the graph out or choose a larger <code>dt</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/DynamicGraph.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end DynamicGraph;

@@ -18,5 +18,6 @@ equation
 <li><code>Q_gen</code> is the heat of one volume: the pipe gets <code>Q_gen</code> times the number of volumes, so its total changes with the number of volumes. <code>Q_gens</code> gives each volume its own value.</li>
 <li><code>UsersGuide.nParallel</code> has the rule for parallel components.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/InternalVolumeHeatGeneration/Models/DistributedVolume_1D/GenericHeatGeneration.html\">Heat and trace substances that form in the fluid</a> (web page).</p>
 </html>"));
 end GenericHeatGeneration;

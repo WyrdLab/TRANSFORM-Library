@@ -43,5 +43,6 @@ algorithm
 <p>Inverse of the Reynolds relation of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation\">LaminarTurbulent_ReynoldsRelation</a>: returns the Reynolds number Re &ge; 0 that solves</p>
 <p>(fL/D+K)&middot;Re<sup>2</sup> = A&middot;Re<sup>2</sup> + B&middot;Re<sup>2-C</sup></p>
 <p>The right side rises monotonically from zero with Re for A &ge; 0, B &ge; 0, A + B &gt; 0 and C &lt; 2; other values stop the simulation with a message. With A = 0 or B = 0 the solution is explicit. Otherwise it is found by Newton's method on the logarithm of Re, which converges from the start used here for every value in that range.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/Internal/Re_of_fLDplusK_Re2.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end Re_of_fLDplusK_Re2;

@@ -21,7 +21,7 @@ model ValveCompressible
   parameter Boolean use_Re = false
     "= true, if turbulent region is defined by Re, otherwise by m_flow_small"
     annotation(Dialog(tab="Advanced"), Evaluate=true);
-  SI.AbsolutePressure dp_turbulent = if not use_Re then dp_small else
+  SI.AbsolutePressure dp_turbulent = if not use_Re or noEvent(abs(Av) <= Modelica.Constants.small) then dp_small else
     max(dp_small, (Medium.dynamicViscosity(state_a) + Medium.dynamicViscosity(state_b))^2*pi/8*Re_turbulent^2
                   /(max(valveCharacteristic(opening_actual),0.001)*Av*Y*(Medium.density(state_a) + Medium.density(state_b)))) "Pressure drop below which the flow curve is regularized";
 protected
@@ -33,7 +33,7 @@ protected
 initial equation
   if CvData == CvTypes.OpPoint then
     // Determination of Av by the nominal operating point conditions
-    Fxt_nominal = Fxt_full*xtCharacteristic(opening_nominal);
+    Fxt_nominal = Fxt_full*max(xtCharacteristic(opening_nominal), 0.001);
     x_nominal = dp_nominal/p_nominal;
     xs_nominal = smooth(0, if x_nominal > Fxt_nominal then Fxt_nominal else x_nominal);
     Y_nominal = 1 - abs(xs_nominal)/(3*Fxt_nominal);
@@ -48,8 +48,11 @@ initial equation
     Y_nominal = 0;
   end if;
 equation
+  // Not among the initial equations: there it makes a tool solve the flow for the start, which can fail at zero flow
+  assert(noEvent(not use_Re or CvData <> CvTypes.OpPoint or dp_turbulent*Y*max(valveCharacteristic(opening_actual), 0.001) <= 0.2*p_nominal*xs_nominal*Y_nominal*valveCharacteristic(opening_nominal)), "The flow at the nominal operating point is not turbulent (use_Re = true), so the valve passes less than m_flow_nominal there. Give Av, Kv or Cv instead, or set use_Re = false.",
+    AssertionLevel.warning);
   p = max(port_a.p, port_b.p);
-  Fxt = Fxt_full*xtCharacteristic(opening_actual);
+  Fxt = Fxt_full*max(xtCharacteristic(opening_actual), 0.001);
   x = dp/p;
   xs = max(-Fxt, min(x, Fxt));
   //xs = smooth(0, if x < -Fxt then -Fxt else if x > Fxt then Fxt else x);
@@ -88,6 +91,12 @@ equation
 <p>Valve model according to the IEC 534/ISA S.75 standards for valve sizing, compressible fluid, no phase change, also covering choked-flow conditions. This model can be used with gases and vapors, with arbitrary pressure ratio between inlet and outlet. <a href=\"modelica://TRANSFORM.Fluid.Valves.BaseClasses.PartialValve\">BaseClasses.PartialValve</a> explains the flow coefficients, the opening and the check valve option.</p>
 <h4>Equations</h4>
 <p>The flow is choked when <code>dp/p</code>, with the inlet pressure <code>p</code>, exceeds the product <code>Fk*xt</code> of the standard. It is <code>Fxt_full</code> for the open valve; <code>xtCharacteristic</code> makes it depend on the opening. Reversed flow follows the same curve, including the choking.</p>
+<h4>Use</h4>
+<ul>
+<li>With an operating point (<code>CvData = OpPoint</code>) set <code>rho_nominal</code> to the density at the inlet. Its default belongs to the default state of the medium, for water a cold liquid, and gives a valve of the wrong size.</li>
+<li>With the ratio <code>x_T</code> of a data sheet, <code>Fxt_full</code> is <code>x_T</code> times the isentropic exponent of the gas over 1.4.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveCompressible.html\">Control valves with a flow coefficient</a> (web page).</p>
 </html>",
     revisions="<html>
 <ul>

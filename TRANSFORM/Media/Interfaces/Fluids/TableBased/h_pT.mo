@@ -20,5 +20,6 @@ algorithm
 <p>Specific enthalpy as a function of pressure and temperature: <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased.h_T\">h_T</a> plus the effect of pressure on a liquid,</p>
 <p><code>(p - reference_p)/d*(1 + T/d*dd_dT)</code>, with the density <code>d</code> at <code>T</code> and its slope <code>dd_dT</code>.</p>
 <p>The bracket is left out, that is, set to 1, unless <code>densityOfT = true</code>. The medium must supply the tables of density and heat capacity.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/h_pT.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end h_pT;

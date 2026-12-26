@@ -19,11 +19,13 @@ Nu = A*Re^alpha*Pr^beta*R_mu^delta
 </pre>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>For Reynolds numbers above about 10000. There is no message below.</li>
 <li><code>Re</code> and <code>Pr</code> are taken at the bulk temperature. Only the wall viscosity in <code>R_mu</code> is at the wall temperature.</li>
 <li>The default factor <code>A</code> of 0.027 is that of [Rohsenow1998]. Other books give 0.023 [Lienhard2024, Eq. 7.40]. The equation is named after Sieder and Tate; the documentation of <code>ht</code> reports that it is not in their paper of 1936.</li>
 </ul>
 <h4>References</h4>
 <p>[Lienhard2024] Lienhard, J. H. V and Lienhard, J. H. IV. <i>A Heat Transfer Textbook</i>, 6th edition. Phlogiston Press, 2024. https://ahtt.mit.edu</p>
 <p>[Rohsenow1998] Rohsenow, W. M., Hartnett, J. P. and Cho, Y. I. <i>Handbook of Heat Transfer</i>, 3rd edition. McGraw-Hill, 1998, as quoted by the Python library <code>ht</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_SiederTate.html\">Turbulent Nusselt numbers for tubes</a> (web page).</p>
 </html>"));
 end Nu_SiederTate;

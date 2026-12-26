@@ -9,6 +9,8 @@ protected
   Real K_m "K of order j-1";
   Real K_j "K of order j";
   Real K_p "K of order j+1";
+  constant Real big=2.0^800 "Scale that keeps the values in the range of numbers";
+  Real e=0 "K_m and K_j are the values times exp(-e)";
 algorithm
   assert(n >= 0, "besselK: the order n must be >= 0");
   assert(x > 0, "besselK: the argument x must be > 0");
@@ -23,9 +25,10 @@ algorithm
        + t*(-0.00004686)))))));
   else
     t := 2/x;
-    K_m := exp(-x)/sqrt(x)*(1.25331414 + t*(-0.07832358 + t*(0.02189568 + t
+    e := -x;
+    K_m := 1/sqrt(x)*(1.25331414 + t*(-0.07832358 + t*(0.02189568 + t
       *(-0.01062446 + t*(0.00587872 + t*(-0.00251540 + t*0.00053208))))));
-    K_j := exp(-x)/sqrt(x)*(1.25331414 + t*(0.23498619 + t*(-0.03655620 + t
+    K_j := 1/sqrt(x)*(1.25331414 + t*(0.23498619 + t*(-0.03655620 + t
       *(0.01504268 + t*(-0.00780353 + t*(0.00325614 + t*(-0.00068245)))))));
   end if;
   // Upward recurrence K_(j+1) = K_(j-1) + 2*j/x*K_j
@@ -36,10 +39,18 @@ algorithm
       K_p := K_m + 2*j/x*K_j;
       K_m := K_j;
       K_j := K_p;
+      if K_j > big and e < 0 then
+        K_m := K_m/big;
+        K_j := K_j/big;
+        e := e + log(big);
+      end if;
     end for;
     y := K_j;
   end if;
-  annotation (Documentation(info="<html>
+  // exp(e) alone would be 0 for a large argument
+  y := if e > -600 then exp(e)*y else exp(e + log(y));
+  annotation (derivative=besselK_der, Documentation(info="<html>
 <p>Returns the modified Bessel function of the second kind, K_n(x), for integer order n &ge; 0 and x &gt; 0. K_0 and K_1 come from the polynomial approximations of Abramowitz and Stegun, Handbook of Mathematical Functions, chapter 9, equations 9.8.5 to 9.8.8 (with I_0 and I_1 from <code>besselI</code>), and higher orders from the upward recurrence K_(n+1) = K_(n-1) + 2n/x K_n.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/besselK.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end besselK;

@@ -1,12 +1,12 @@
 within TRANSFORM.HeatExchangers.ClosureRelations.Models.EffectivenessNTU_Relations;
 model ShellAndTube "Shell and tube | n shell passes"
   extends PartialMethod;
-  parameter Real n=1 "# of shell passes";
+  parameter Real n=1 "Number of shell passes";
 protected
-  SItf.NonDim E;
-  SItf.NonDim epsilon_1;
-  SItf.NonDim F;
-  SItf.NonDim NTU_1;
+  SItf.NonDim E "Auxiliary quantity of the formula for NTU";
+  SItf.NonDim epsilon_1 "Effectiveness of one shell pass";
+  SItf.NonDim F "Auxiliary quantity of the formula for NTU of n shell passes";
+  SItf.NonDim NTU_1 "Number of transfer units of one shell pass";
 equation
   assert(n < 1.5 or not reversed, "One stream flows against its design direction: several shell passes have no relation for this, so that of the design direction is used.",
     AssertionLevel.warning);
@@ -52,5 +52,6 @@ epsilon = n*epsilon_1/(1 + (n - 1)*epsilon_1)        C_r = 1
 </ul>
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/ClosureRelations/Models/EffectivenessNTU_Relations/ShellAndTube.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end ShellAndTube;

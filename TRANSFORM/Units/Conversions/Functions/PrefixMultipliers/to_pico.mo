@@ -5,5 +5,6 @@ algorithm
   y := u/1e-12;
   annotation (Documentation(info="<html>
 <p>Converts a value to the unit with the prefix pico (p, 1e-12): <code>y = u*1e12</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/PrefixMultipliers/to_pico.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_pico;

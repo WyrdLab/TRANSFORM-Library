@@ -37,5 +37,6 @@ Icon(coordinateSystem(preserveAspectRatio=false), graphics={
 <li>Both resistances must belong to the same area.</li>
 <li>With <code>use_R_cond_int = true</code> set <code>R_cond_int</code>. The inputs <code>L</code>, <code>lambda</code> and <code>surfaceArea</code> still need a value, which is not used.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/Models/BiotNumber_general.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end BiotNumber_general;

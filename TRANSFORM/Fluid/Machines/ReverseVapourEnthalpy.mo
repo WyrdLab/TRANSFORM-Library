@@ -42,5 +42,6 @@ equation
 <li>Put <code>port_a</code> at the exhaust of the machine and <code>port_b</code> at a lumped two-phase volume that can push flow back. Such a volume usually gives its bulk mixture, in a condenser mostly liquid, where a real exhaust draws steam.</li>
 <li>Where possible, change the outflow of the volume itself, for example with <code>steamSpaceOutflow</code> of <code>Volumes.Condenser</code>; that conserves energy.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/ReverseVapourEnthalpy.html\">Steam turbine</a> (web page).</p>
 </html>"));
 end ReverseVapourEnthalpy;

@@ -21,5 +21,6 @@ algorithm
   dfRe2_dm_flow := 2*Re*(4/pi)/(d_N*mu)*C_InOut*A_NF^(1.14)*(d_N/D_i)*(D_BE/d_N)^(2.4);
   annotation (Documentation(info="<html>
 <p>Friction of one nozzle of the shell, by the Bell-Delaware method in the form of the VDI Heat Atlas. The equations, their range and the meaning of the dimensions are on the page of the package.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/fRe2_Nozzle.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end fRe2_Nozzle;

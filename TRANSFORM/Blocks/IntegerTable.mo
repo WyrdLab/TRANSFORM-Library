@@ -35,5 +35,6 @@ block IntegerTable "Table of integer parameters for use by other components"
             100,100}})),
     Documentation(info="<html>
 <p>Table of integers entered in the parameter window, for example indices or numbers of components, for other components to read as <code>data.table</code> when the block is named <code>data</code>. The values are parameters and do not change during a run. <a href=\"modelica://TRANSFORM.Blocks.DataTable\">DataTable</a> is the same for real numbers.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/IntegerTable.html\">Tables of values</a> (web page).</p>
 </html>"));
 end IntegerTable;

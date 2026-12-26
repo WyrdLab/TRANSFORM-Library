@@ -24,5 +24,6 @@ block RealExpression
           textColor={0,0,255})}),
     Documentation(info="<html>
 <p>Takes a signal from a connector into the variable <code>y</code>, so that the value of an input can refer to it by name. It is the reverse of <a href=\"modelica://Modelica.Blocks.Sources.RealExpression\">Modelica.Blocks.Sources.RealExpression</a>, which brings an expression to a connector.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/RealExpression.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end RealExpression;

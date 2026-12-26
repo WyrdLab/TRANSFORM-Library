@@ -44,5 +44,6 @@ algorithm
 <li>Where <code>abs(x_2[i]) &lt;= tolerance</code>, the relative error is simply <code>x_1[i]</code>.</li>
 <li><code>passedTest</code> uses the absolute errors, so elements with large numbers, such as a pressure in Pa, decide the result.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/ErrorAnalysis/AbsRelRMS.html\">Checks, errors and text output</a> (web page).</p>
 </html>"));
 end AbsRelRMS;

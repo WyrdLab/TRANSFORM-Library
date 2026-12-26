@@ -29,5 +29,6 @@ algorithm
 <li>In the full sequence the second half is the first with the opposite sign, and the values without bias add up to zero.</li>
 <li><code>seed[1]</code> is the latest of the values before the first one. At least one digit of the seed must not be zero.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/max_len_seq_ternary.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end max_len_seq_ternary;

@@ -29,6 +29,8 @@ protected
     SI.Density rho "Upstream density";
     SI.ReynoldsNumber Re "Reynolds number";
     Real lambda2 "Modified friction coefficient (= lambda*Re^2)";
+    Real lambda2_2=0.25*(Re2/Math.log10(Delta/3.7 + 5.74/Re2^0.9))^2
+      "lambda2 where the transition ends, as in the interpolation";
     function interpolateInRegion2
        input Real Re_turbulent;
        input SI.ReynoldsNumber Re1;
@@ -73,7 +75,7 @@ algorithm
     // Modify Re, if turbulent flow
     if Re > Re1 then
        Re :=-2*sqrt(lambda2)*Math.log10(2.51/sqrt(lambda2) + 0.27*Delta);
-       if Re < Re2 then
+       if lambda2 < lambda2_2 then
           Re := interpolateInRegion2(Re, Re1, Re2, Delta, lambda2);
        end if;
     end if;
@@ -86,7 +88,7 @@ algorithm
 Re = lambda2/64                                                        laminar
 Re = -2*sqrt(lambda2)*log10(2.51/sqrt(lambda2) + 0.27*roughness/D)     turbulent [Colebrook1939]
 M_FLOW = A*mu/D*Re, with the sign of dp</pre>
-<p><code>rho</code> and <code>mu</code> are the density and viscosity at the port the fluid comes from. Below <code>Re_turbulent</code> a cubic polynomial in the logarithms joins the two.</p>
+<p><code>rho</code> and <code>mu</code> are the density and viscosity at the port the fluid comes from. Below the loss that <code>dp_DP</code> gives at <code>Re_turbulent</code> a cubic polynomial in the logarithms joins the two.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>It inverts <code>dp_DP</code> exactly in laminar flow only. The two use different equations for turbulent flow and different joins, so the flow differs by about 1 to 2 % in turbulent flow and by several percent near the transition.</li>
@@ -94,5 +96,6 @@ M_FLOW = A*mu/D*Re, with the sign of dp</pre>
 </ul>
 <h4>References</h4>
 <p>[Colebrook1939] Colebrook, C. F. <i>Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws</i>. Journal of the Institution of Civil Engineers 11, 133-156, 1939.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_MSLDetailed/dp_MFLOW.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_MFLOW;

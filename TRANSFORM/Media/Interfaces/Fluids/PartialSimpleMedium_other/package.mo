@@ -8,8 +8,8 @@ partial package PartialSimpleMedium_other "Medium model with properties that are
     "Specific heat capacity at constant pressure coefficients";
   constant Real cp_h_coef[2]={cp_T_coef[1]/(cp_T_coef[1]*T0 + cp_T_coef[2]),cp_T_coef[1]*T0 + cp_T_coef[2]}
     "Specific heat capacity at constant pressure coefficients as a function of enthalpy, by default the tangent to cp_T at T0";
-  constant Real cv_T_coef[2]={0,cv_const}
-    "Specific heat capacity at constant volume coefficients";
+  constant Real cv_T_coef[2]=cp_T_coef
+    "Specific heat capacity at constant volume coefficients, equal to cp_T_coef because u = h";
   constant Real d_T_coef[2]={0,d_const} "Density coefficients";
   constant Real eta_T_coef[2]={0,eta_const}
     "Dynamic viscosity capacity coefficients";
@@ -19,7 +19,7 @@ partial package PartialSimpleMedium_other "Medium model with properties that are
   constant SpecificHeatCapacity cp_const
     "Constant specific heat capacity at constant pressure";
   constant SpecificHeatCapacity cv_const
-    "Constant specific heat capacity at constant volume";
+    "Deprecated: not used, because u = h (see cv_T_coef), removed in 2.0.0";
   constant Density d_const "Constant density";
   constant DynamicViscosity eta_const "Constant dynamic viscosity";
   constant ThermalConductivity lambda_const "Constant thermal conductivity";
@@ -66,8 +66,8 @@ required from medium model \"" + mediumName + "\".
     //       p,
     //       T,
     //       Region);
-    // Without - p/d: the volumes leave out the work p*der(V) for media with singleState = true,
-    // so filling at equal temperature keeps the temperature only if u = h.
+    // Without - p/d, as singleState = true promises an energy without pressure. The volumes take the work
+    // of a change of size as d*(h - u)*der(V), so filling at equal temperature keeps the temperature.
     u = h;
     annotation (Documentation(info="<html>
 <p>
@@ -314,7 +314,7 @@ enthalpy and the term p/d of the internal energy are neglected.
   redeclare function extends isobaricExpansionCoefficient
     "Returns overall the isobaric expansion coefficient beta"
   algorithm
-    beta := 0.0;
+    beta := -d_T_coef[1]/density_T(state.T);
     annotation (Inline=true);
   end isobaricExpansionCoefficient;
 

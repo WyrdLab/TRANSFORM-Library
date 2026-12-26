@@ -20,8 +20,11 @@ equation
   end if;
   abs(Q_flow) = U*surfaceArea*dT_lm;
   UA = U*surfaceArea;
-  // Equal end differences give 0/0 in the log mean; its limit is their mean.
-  dT_lm = noEvent(if abs(dTs[2] - dTs[1]) <= 1e-4 then 0.5*(dTs[1] + dTs[2])
+  assert(noEvent(dTs[1]*dTs[2] > 0), "The temperatures of the hot and the cold side cross or meet, so there is no log mean temperature difference: Ts_h - Ts_c is "
+     + String(dTs[1]) + " K at the hot inlet end and " + String(dTs[2]) + " K at the hot outlet end. Check Ts_h, Ts_c and counterCurrent.");
+  // Equal end differences give 0/0 in the log mean; its limit is their mean. For crossed temperatures 1 K only lets the message above appear.
+  dT_lm = noEvent(if dTs[1]*dTs[2] <= 0 then 1
+     elseif abs(dTs[2] - dTs[1]) <= 1e-6*abs(dTs[1]) then 0.5*(dTs[1] + dTs[2])
      else (dTs[2] - dTs[1])/log(dTs[2]/dTs[1]));
   if counterCurrent then
     dTs[1] = Ts_h[1] - Ts_c[2];
@@ -47,5 +50,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Log mean calculation from four given temperatures and a given heat flow, without fluid ports: it gives the overall coefficient of a known area, or the area for a known coefficient. The temperatures and the heat flow are not checked against each other. For an exchanger in a fluid loop, use <a href=\"modelica://TRANSFORM.HeatExchangers.LMTD_HX_A\">LMTD_HX_A</a> or <a href=\"modelica://TRANSFORM.HeatExchangers.LMTD_HX_UA\">LMTD_HX_UA</a>; for cross flow or several shells, <a href=\"modelica://TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU\">Sizing_EffectivenessNTU</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/UAdT_lm.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end UAdT_lm;

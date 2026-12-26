@@ -25,5 +25,6 @@ connector ElectricalPowerPort_State
         fillPattern=FillPattern.Solid)}),
   Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Electrical.Interfaces.ElectricalPowerPort_Flow\">ElectricalPowerPort_Flow</a> with the look of a component that sets the frequency. The sign of the power and the rule for connections are described there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Interfaces/ElectricalPowerPort_State.html\">Connectors</a> (web page).</p>
 </html>"));
 end ElectricalPowerPort_State;

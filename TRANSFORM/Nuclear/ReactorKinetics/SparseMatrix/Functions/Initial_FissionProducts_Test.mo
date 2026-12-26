@@ -4,7 +4,7 @@ model Initial_FissionProducts_Test "Test of Initial_FissionProducts, under const
 
   // Fission products
   replaceable record Data =
-      TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.Isotopes_null
+      TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.Isotopes_TeIXeU
                                                           constrainedby
     TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.PartialIsotopes
     "Fission product data" annotation (choicesAllMatching=true);
@@ -33,6 +33,7 @@ model Initial_FissionProducts_Test "Test of Initial_FissionProducts, under const
     parameter SItf.ExtraPropertyExtrinsic mCs_start[nC]=zeros(nC) "Initial # of atoms of each fission product in the fuel volume"
       annotation (Dialog(tab="Initialization"));
 
+   // The fuel has 0.1 m3: 1.7027e24 atoms of U-235 times 587.3 b are SigmaF_start times this volume
    parameter SItf.ExtraPropertyExtrinsic mCs_start2[nC]=
        Functions.Initial_FissionProducts(
        nC=nC,
@@ -45,8 +46,8 @@ model Initial_FissionProducts_Test "Test of Initial_FissionProducts, under const
        f_sigmasA_col=data.f_sigmasA_col,
        f_sigmasA_count=data.f_sigmasA_count,
        f_sigmasA=data.f_sigmasA,
-       mCs_guess=cat(1,fill(1e10,nC),{1.42e24}),
-       i_noGen={4}) "Number of fission product atoms per group"
+       mCs_guess={if TRANSFORM.Math.exists(j, data.actinideIndex) then 1.7027e24 else 1e10 for j in 1:nC},
+       i_noGen=data.actinideIndex) "Number of fission product atoms per group"
      annotation (Dialog(tab="Initialization"));
 
 Real a[nC];
@@ -55,6 +56,7 @@ equation
 
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Functions/Initial_FissionProducts_Test.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"), defaultComponentName="fissionProducts", Icon(coordinateSystem(
           preserveAspectRatio=false, extent={{-100,-100},{100,100}}), graphics={
           Bitmap(extent={{-100,-100},{100,100}}, fileName="modelica://TRANSFORM/Resources/Images/Icons/BatemanEquations.jpg")}));

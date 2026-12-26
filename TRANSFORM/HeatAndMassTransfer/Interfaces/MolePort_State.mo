@@ -5,6 +5,7 @@ connector MolePort_State
   annotation(defaultComponentName = "port_b",
     Documentation(info="<html>
 <p>Place it in a component that sets <code>C</code> at the port; <code>MolePort_Flow</code> is for one that sets <code>n_flow</code>. The two have the same variables and differ only in the icon, which is a guide for the user of the component and not a check; <code>UsersGuide.Connectors</code> shows how to connect them. <code>MolePort_Flow</code> describes the order of the substances and connections across an interface.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/MolePort_State.html\">Connectors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
             {100,100}}), graphics={Rectangle(
           extent={{-40,40},{40,-40}},

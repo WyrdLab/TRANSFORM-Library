@@ -9,7 +9,7 @@ partial model PartialFlowSource
       "Medium model within the source"
      annotation (choicesAllMatching=true);
   Medium.BaseProperties medium "Fluid that leaves the boundary";
-  Modelica.Fluid.Interfaces.FluidPort_b ports[nPorts](redeclare each package Medium =
+  TRANSFORM.Fluid.Interfaces.FluidPort_Flow ports[nPorts](redeclare each package Medium =
                Medium, m_flow(each max=if flowDirection == Modelica.Fluid.Types.PortFlowDirection.Leaving
            then 0 else +Constants.inf, each min=if flowDirection == Modelica.Fluid.Types.PortFlowDirection.Entering
            then 0 else -Constants.inf)) "Fluid ports"

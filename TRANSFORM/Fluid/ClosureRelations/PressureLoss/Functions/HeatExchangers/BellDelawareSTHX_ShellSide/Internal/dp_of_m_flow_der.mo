@@ -18,5 +18,6 @@ algorithm
   ddp := ddp + ddp_dm_flow*dm_flow;
   annotation (Documentation(info="<html>
 <p>Total derivative of <code>dp_of_m_flow</code>, for example with respect to time, from the derivatives of the density, the two viscosities and the mass flow rate. A tool calls it when it has to differentiate <code>dp_of_m_flow</code>. The dimensions in <code>shell</code> are taken as constant.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/dp_of_m_flow_der.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end dp_of_m_flow_der;

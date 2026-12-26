@@ -79,5 +79,6 @@ lambda = 1/(2*log10(3.7*D/roughness))^2</pre>
 <li>Below <code>Re_turbulent</code>, and below <code>m_flow_small</code> if that is the larger flow, only the slope at zero flow is that of laminar flow, with the mean density and viscosity of the two ports. A polynomial leads from there to the quadratic law.</li>
 <li>For circular pipes only: friction follows from the diameter, and the cross-sectional areas in <code>IN_con</code> are not used.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/dp_DP.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_DP;

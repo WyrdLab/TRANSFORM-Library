@@ -19,5 +19,13 @@ partial model GenericVolume "Base vessel model with liquid level"
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-100,-100},{100,100}}, fileName="modelica://TRANSFORM/Resources/Images/Icons/Geometry_genericVolume.jpg")}),
                                                                  Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>Base of the vessels with a liquid level: from the liquid volume, a class that extends this one finds the level and the surfaces that the liquid shares with the wall and the vapor.</p>
+<h4>Use</h4>
+<ul>
+<li>A class that extends this one gives the relation between <code>V_liquid</code> and <code>level</code>, the volumes <code>V</code> and <code>V_wall</code>, and all the surface areas.</li>
+<li><code>level</code> is counted from the bottom of the vessel, <code>level_meas</code> from <code>level_0</code>.</li>
+</ul>
+</html>"));
 end GenericVolume;

@@ -1,0 +1,19 @@
+<svg id="ilv" viewBox="0 0 760 290" role="img" aria-label="Heat loss per meter of shell against the thickness of the insulation"></svg>
+<div class="ctl"><label for="ilS">Insulation: <b id="ilSO"></b><input id="ilS" type="range" min="0" max="300" step="5" value="100"></label><label for="ilK">Its conductivity: <b id="ilKO"></b><input id="ilK" type="range" min="0.03" max="1" step="0.01" value="0.05"></label><label for="ilR">Outer radius of the wall: <b id="ilRO"></b><input id="ilR" type="range" min="10" max="1000" step="10" value="160"></label><label for="ilA">Coefficient to the ambient: <b id="ilAO"></b><input id="ilA" type="range" min="2" max="50" step="1" value="10"></label></div>
+<p class="read" id="ilO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// wall 500 K, ambient 293.15 K; lengths in m, result in W/m
+const loss=(s,k,r,a,T=500,Ta=293.15)=>{const Ri=Math.log((r+s)/r)/(2*Math.PI*k),Ra=1/(a*2*Math.PI*(r+s)),q=(T-Ta)/(Ri+Ra);return{q,Ts:Ta+q*Ra}};window.insulationLoss=loss;
+function draw(){const s=+$('ilS').value,k=+$('ilK').value,r=+$('ilR').value,a=+$('ilA').value,m=box('ilv',290,285),W=m?360:760,H=m?232:240,L=m?58:66,R=W-(m?14:20),f=x=>loss(x/1000,k,r/1000,a).q;
+ let top=0;for(let i=0;i<=60;i++)top=Math.max(top,f(i*5));const p=10**Math.floor(Math.log10(top)),st=[.2,.5,1,2].map(v=>v*p).find(v=>top/v<=5),mx=Math.ceil(top/st)*st,X=x=>(L+x/300*(R-L)).toFixed(1),Y=q=>(H-q/mx*(H-28)).toFixed(1);
+ let o='';for(let v=0;v<=mx+st/2;v+=st)o+=`<path d="M${L} ${Y(v)}H${R}" stroke="var(--rule)"/><text x="${L-6}" y="${+Y(v)+5}" text-anchor="end">${+v.toPrecision(3)}</text>`;
+ for(const x of[0,100,200,300])o+=`<text x="${X(x)}" y="${H+20}" text-anchor="${x==300?'end':'middle'}">${x}</text>`;
+ let d='';for(let i=0;i<=100;i++)d+=(i?'L':'M')+X(i*3)+' '+Y(f(i*3));const q=loss(s/1000,k,r/1000,a);
+ o+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(s)}" cy="${Y(q.q)}" r="6" fill="var(--port)"/><text x="${L}" y="14">Heat loss in W per meter of shell</text><text x="${((L+R)/2).toFixed(0)}" y="${H+41}" text-anchor="middle">Thickness of the insulation in mm</text>`;
+ $('ilv').innerHTML=o;$('ilSO').textContent=s+' mm';$('ilKO').textContent=k.toFixed(2)+' W/(m·K)';$('ilRO').textContent=r+' mm';$('ilAO').textContent=a+' W/(m²·K)';
+ $('ilO').innerHTML=`Loss <b>${q.q.toFixed(0)} W/m</b>, bare wall ${f(0).toFixed(0)} W/m. The surface has <b>${q.Ts.toFixed(0)} K</b>.`+(k/a>r/1000?` The shell is so thin that some insulation raises the loss: the surface grows faster than the resistance up to a radius of ${(k/a*1000).toFixed(0)} mm.`:'')}
+for(const i of['ilS','ilK','ilR','ilA'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

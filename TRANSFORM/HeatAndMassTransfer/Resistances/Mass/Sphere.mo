@@ -5,7 +5,11 @@ model Sphere "Radial sphere diffusion resistance model"
   input SI.Length r_out "Outer radius" annotation(Dialog(group="Inputs"));
   input SI.DiffusionCoefficient D_ab[nC] "Diffusion coefficient" annotation(Dialog(group="Inputs"));
 equation
-  R = if r_in > 0 then 1.0./(4*pi*D_ab)*(1/max(r_in, Modelica.Constants.small) - 1/r_out) else 1.0./(8*pi*r_out*D_ab);
+  assert(r_in >= -1e-6*r_out and r_out >= (1 - 1e-6)*r_in, "r_in must not be negative and r_out not smaller than r_in: the resistance would be wrong or negative");
+  // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
+  for i in 1:nC loop
+    R[i] = if r_in > 0 then 1/max(Modelica.Constants.eps^2, 4*pi*D_ab[i])*(1/max(r_in, Modelica.Constants.small) - 1/max(r_out, r_in)) else 1/max(Modelica.Constants.eps^2, 8*pi*r_out*D_ab[i]);
+  end for;
   annotation (defaultComponentName="sphere",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(
             extent={{-40,-100},{40,-30}}, fileName=
@@ -16,5 +20,6 @@ equation
 <ul>
 <li>With <code>r_in = 0</code> the sphere is solid, and <code>R</code> joins its center concentration to its surface concentration for a substance generated uniformly inside it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Sphere.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Sphere;

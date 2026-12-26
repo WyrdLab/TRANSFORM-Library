@@ -5,16 +5,16 @@ record Ts3D "Start temperatures of a 3-D discretized solid"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Start temperature at port_b1, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start = 273.15 "Start temperature at port_a2, averaged into Ts_start"
+  parameter SI.Temperature T_a2_start = 0.5*(T_a1_start + T_b1_start) "Start temperature at port_a2, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Start temperature at port_b2, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
-  parameter SI.Temperature T_a3_start = 273.15 "Start temperature at port_a3, averaged into Ts_start"
+  parameter SI.Temperature T_a3_start = 0.5*(T_a1_start + T_b1_start) "Start temperature at port_a3, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   parameter SI.Temperature T_b3_start=T_a3_start "Start temperature at port_b3, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   parameter SI.Temperature Ts_start[ns[1],ns[2],ns[3]]= fill((T_a1_start+T_b1_start+T_a2_start+T_b2_start+T_a3_start+T_b3_start)/6,ns[1],ns[2],ns[3]) "Start temperature of each volume"
-    annotation(Evaluate=true, Dialog(tab = "Initialization",group="Start Value: Temperature"));
+    annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>

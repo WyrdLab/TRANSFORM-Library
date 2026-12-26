@@ -36,5 +36,6 @@ Shs_turb = 0.023*Re^0.8*Sc^0.4</pre>
 <li><code>length</code> is the length of the whole pipe, not the distance from the inlet: the first segments do not get a higher value.</li>
 <li>In a long pipe, at low flow and at rest the laminar value is 3.66, that of a round pipe with a uniform concentration at the wall. Set <code>Shs_lam</code> for other cases.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/MassTransfer/Models/Shs_SinglePhase_Overall.html\">Sherwood numbers and mass transfer coefficients</a> (web page).</p>
 </html>"));
 end Shs_SinglePhase_Overall;

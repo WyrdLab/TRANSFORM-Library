@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model Exit
   "Pipe exit loss from a pipe into a large plenum/reservoir (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   input SI.Length dimension=0.05 "Pipe inner diameter"
     annotation (Dialog(group="Inputs"));
   input SItf.NonDim K=1.0 "Exit loss coefficient (ref. pipe velocity)"
@@ -29,13 +31,15 @@ equation
           fillPattern=FillPattern.Solid)}),
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Loss where a pipe ends in a large vessel, with <code>port_a</code> on the pipe side. <code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. All kinetic energy of the flow is lost in the vessel, which is <code>K = 1</code>; it is slightly higher for a turbulent velocity profile and about 2 for a laminar one.</p>
+<p>Loss where a pipe ends in a large vessel, with <code>port_a</code> on the pipe side. <code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. All kinetic energy of the flow is lost in the vessel, which is <code>K = 1</code>; it is slightly higher for a turbulent velocity profile and about 2 for a laminar one.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The same <code>K</code> is used at reversed flow. The fluid then enters the pipe, which usually has the lower loss of an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Entrance\">Entrance</a>.</li>
+<li>The same <code>K</code> is used at reversed flow. The fluid then enters the pipe, which usually has the lower loss of an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Entrance\">Entrance</a>. To follow the direction, write <code>K = if exit.m_flow &gt;= 0 then 1.0 else 0.5</code> for a component with the name <code>exit</code>.</li>
+<li>The pressure at the port on the pipe side includes the kinetic energy of the flow: the static pressure in the pipe is about <code>rho*v^2/2</code> lower.</li>
 </ul>
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
 <p>Idelchik, I. E. <i>Handbook of Hydraulic Resistance</i>. Begell House.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Exit.html\">Pipe entrance and pipe exit</a> (web page).</p>
 </html>"));
 end Exit;

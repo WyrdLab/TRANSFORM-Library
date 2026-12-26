@@ -33,5 +33,6 @@ diameter ratio and flow ratio <code>Qr = Q_branch/Q_comb</code>. Can be slightly
 Validated against Crane Example 7-36 (<code>K_runDiverging_Crane(0.146,0.146,0.02525,0.01583,45&deg;) = -0.0681</code>).</p>
 <h4>References</h4>
 <p>Crane Co. <i>Flow of Fluids Through Valves, Fittings, and Pipe</i> (Technical Paper No. 410), 2009.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Tees/K_runDiverging_Crane.html\">Tees and wyes</a> (web page).</p>
 </html>"));
 end K_runDiverging_Crane;

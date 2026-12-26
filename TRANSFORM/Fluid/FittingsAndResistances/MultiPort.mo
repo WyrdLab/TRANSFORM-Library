@@ -43,8 +43,23 @@ of the modeller. Increase nPorts_b to add an additional port.
   0 = port_a.m_flow + sum(ports_b.m_flow);
   ports_b.p = fill(port_a.p, nPorts_b);
   // mixing at port_a
-  port_a.h_outflow = sum({positiveMax(ports_b[j].m_flow)*inStream(ports_b[j].h_outflow) for j in 1:nPorts_b})
-                       / sum({positiveMax(ports_b[j].m_flow) for j in 1:nPorts_b});
+  if nPorts_b > 0 then
+    port_a.h_outflow = sum({positiveMax(ports_b[j].m_flow)*inStream(ports_b[j].h_outflow) for j in 1:nPorts_b})
+                         / sum({positiveMax(ports_b[j].m_flow) for j in 1:nPorts_b});
+    for i in 1:Medium.nXi loop
+      port_a.Xi_outflow[i] = (positiveMax(ports_b.m_flow)*ports_b_Xi_inStream[:,i])
+                           / sum(positiveMax(ports_b.m_flow));
+    end for;
+    for i in 1:Medium.nC loop
+      port_a.C_outflow[i] = (positiveMax(ports_b.m_flow)*ports_b_C_inStream[:,i])
+                           / sum(positiveMax(ports_b.m_flow));
+    end for;
+  else
+    // Closed end without flow
+    port_a.h_outflow = inStream(port_a.h_outflow);
+    port_a.Xi_outflow = inStream(port_a.Xi_outflow);
+    port_a.C_outflow = inStream(port_a.C_outflow);
+  end if;
   for j in 1:nPorts_b loop
      // expose stream values from port_a to ports_b
      ports_b[j].h_outflow  = inStream(port_a.h_outflow);
@@ -52,14 +67,6 @@ of the modeller. Increase nPorts_b to add an additional port.
      ports_b[j].C_outflow  = inStream(port_a.C_outflow);
      ports_b_Xi_inStream[j,:] = inStream(ports_b[j].Xi_outflow);
      ports_b_C_inStream[j,:] = inStream(ports_b[j].C_outflow);
-  end for;
-  for i in 1:Medium.nXi loop
-    port_a.Xi_outflow[i] = (positiveMax(ports_b.m_flow)*ports_b_Xi_inStream[:,i])
-                         / sum(positiveMax(ports_b.m_flow));
-  end for;
-  for i in 1:Medium.nC loop
-    port_a.C_outflow[i] = (positiveMax(ports_b.m_flow)*ports_b_C_inStream[:,i])
-                         / sum(positiveMax(ports_b.m_flow));
   end for;
   annotation (Icon(coordinateSystem(preserveAspectRatio=true,  extent={{-60,-60},
             {60,60}}),        graphics={
@@ -86,11 +93,13 @@ of the modeller. Increase nPorts_b to add an additional port.
           textString="%name",
           visible=DynamicSelect(true, showName))}),
                           Documentation(info="<html>
-<p>Joins several components to one port that exposes a state, such as that of a pipe with <code>exposeState_b = true</code>, at one common pressure. While all of them feed the volume, their flows mix inside it. If they were connected directly to the volume's port, they would mix outside the volume, in the connection, which is normally not intended.</p>
+<p>Joins several components to one port that exposes a state, such as that of a pipe with <code>exposeState_b = true</code>, at one common pressure. Flows that enter together arrive at <code>port_a</code> as one mixture. Fluid that leaves has the state of the volume, whatever the other flows do.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>All <code>ports_b</code> must flow in the same direction. While fluid enters through some of them and leaves through others, energy, species and trace substances are not conserved: <code>port_a</code> carries only the net flow, and the leaving fluid has the state of the volume. A warning says so when more than 1e-4 kg/s flow against each other. For such flows use a volume with several ports, such as <a href=\"modelica://TRANSFORM.Fluid.Volumes.MixingVolume\">MixingVolume</a>.</li>
+<li>With <code>nPorts_b = 0</code> it closes the port: no fluid flows.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/MultiPort.html\">Several connections at one port</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(extent={{-60,-60},{60,60}})));
 end MultiPort;

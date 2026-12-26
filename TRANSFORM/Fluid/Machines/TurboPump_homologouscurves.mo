@@ -13,15 +13,16 @@ model TurboPump_homologouscurves "Shaft-driven four-quadrant pump model with hom
       head_nominal*V_flow_nominal/(eta_nominal*omega_nominal)
     "Rated shaft torque";
   parameter SI.Efficiency eta_nominal = 0.8 "Rated efficiency";
-  SI.Efficiency eta_actual
-    "Efficiency from pressure rise and shaft power, 0 at zero power";
-  SI.Efficiency eta_curve
-    "Efficiency from the curves, 0 at zero shaft power";
+  SItf.NonDim eta_actual
+    "Hydraulic power V_flow_a*dp over shaft power, 0 at zero shaft power, negative where the two differ in sign";
+  SItf.NonDim eta_curve
+    "The same from the curves, 0 at zero shaft power";
+  SI.Angle a_tan "Angle atan2(v, alpha)";
   Integer region "Octant of the operating point";
 
   replaceable model HomoSet =
       TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.Radial                 constrainedby
-    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.PartialHomoSet                                                                                                                  annotation(choicesAllMatching=true);
+    TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets.PartialHomoSet "Four-quadrant set as homologous curves, by default that of a radial pump" annotation(choicesAllMatching=true);
 
     HomoSet homoSet "Four-quadrant set as homologous curves";
 
@@ -42,11 +43,11 @@ model TurboPump_homologouscurves "Shaft-driven four-quadrant pump model with hom
   Modelica.Blocks.Tables.CombiTable1Dv HAN(table=homoSet.table_HAN) "Head table over v/alpha, normal pumping"
     annotation (Placement(transformation(extent={{-50,-74},{-70,-54}})));
 
-  Modelica.Blocks.Sources.RealExpression alpha_v(y=sign(v)*alpha/max(1e-6, abs(
-        v))) "Speed to flow ratio alpha/v"
+  Modelica.Blocks.Sources.RealExpression alpha_v(y=noEvent(sign(v)*alpha/max(1e-6,
+        abs(v)))) "Speed to flow ratio alpha/v"
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
-  Modelica.Blocks.Sources.RealExpression v_alpha(y=sign(alpha)*v/max(1e-6, abs(
-        alpha))) "Flow to speed ratio v/alpha"
+  Modelica.Blocks.Sources.RealExpression v_alpha(y=noEvent(sign(alpha)*v/max(1e-6,
+        abs(alpha)))) "Flow to speed ratio v/alpha"
     annotation (Placement(transformation(extent={{10,-64},{-10,-44}})));
   Modelica.Blocks.Tables.CombiTable1Dv BVN(table=homoSet.table_BVN) "Torque table over alpha/v, normal pumping"
     annotation (Placement(transformation(extent={{50,-14},{70,6}})));
@@ -72,44 +73,19 @@ equation
   h = head/head_nominal;
   beta = tau/tau_nominal;
 
-  if alpha >= 0 and v >= 0 and v < alpha then
-    h/alpha^2 = HAN.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAN.y[1]/homoSet.tCCF;
-    region = 1;
-  elseif alpha >= 0 and v >= 0 and v >= alpha then
-    h/v^2 = HVN.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVN.y[1]/homoSet.tCCF;
-    region = 2;
-  elseif alpha >= 0 and v < 0 and abs(v) < alpha then
-    h/alpha^2 = HAD.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAD.y[1]/homoSet.tCCF;
-    region = 8;
-  elseif alpha >= 0 and v < 0 and abs(v) >= alpha then
-    h/v^2 = HVD.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVD.y[1]/homoSet.tCCF;
-    region = 7;
-  elseif alpha < 0 and v < 0 and abs(v) < abs(alpha) then
-    h/alpha^2 = HAT.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAT.y[1]/homoSet.tCCF;
-    region = 5;
-  elseif alpha < 0 and v < 0 and abs(v) >= abs(alpha) then
-    h/v^2 = HVT.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVT.y[1]/homoSet.tCCF;
-    region = 6;
-  elseif alpha < 0 and v >= 0 and v < abs(alpha) then
-    h/alpha^2 = HAR.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAR.y[1]/homoSet.tCCF;
-    region = 4;
-  elseif alpha < 0 and v >= 0 and v >= abs(alpha) then
-    h/v^2 = HVR.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVR.y[1]/homoSet.tCCF;
-    region = 3;
-  else
-    h = 0; //Dummy
-    beta = 0; //Dummy
-    region = 0;
-    assert(false,"Unknown condition");
-  end if;
+  // Eight tables each, which meet with the same value: no events. Near rest an event of v < alpha can hold the
+  // wrong table
+  h = noEvent(if abs(v) < abs(alpha) then alpha^2*(if alpha >= 0 then (if v >= 0 then HAN.y[1] else HAD.y[1])
+     else (if v >= 0 then HAR.y[1] else HAT.y[1])) else v^2*(if alpha >= 0 then (if v >= 0 then HVN.y[1] else
+    HVD.y[1]) else (if v >= 0 then HVR.y[1] else HVT.y[1])))/homoSet.hCCF;
+  beta = gamma*noEvent(if abs(v) < abs(alpha) then alpha^2*(if alpha >= 0 then (if v >= 0 then BAN.y[1] else BAD.y[1])
+     else (if v >= 0 then BAR.y[1] else BAT.y[1])) else v^2*(if alpha >= 0 then (if v >= 0 then BVN.y[1] else
+    BVD.y[1]) else (if v >= 0 then BVR.y[1] else BVT.y[1])))/homoSet.tCCF;
+
+  a_tan = Modelica.Math.atan2(v, alpha);
+  // 1e-6: the rated point (v = alpha) and zero flow lie beside the line between two octants, not on it, where the
+  // number would change at every step
+  region = integer(mod(a_tan*4/Modelica.Constants.pi + 1e-6, 8)) + 1;
 
   gamma = d_a/d_nominal;
 
@@ -159,5 +135,6 @@ equation
 <ul>
 <li>Set <code>dp_nominal</code>, <code>m_flow_nominal</code> and <code>d_nominal</code>: by default they follow the start values, so a new start value would change the pump.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/TurboPump_homologouscurves.html\">Pump with four-quadrant curves on a shaft</a> (web page).</p>
 </html>"));
 end TurboPump_homologouscurves;

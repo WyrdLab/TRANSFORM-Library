@@ -62,5 +62,6 @@ equation
 <ul>
 <li>Both correlations are computed at every Reynolds number, also outside their own region.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region_modelBased.html\">Wall heat transfer of a liquid or a gas in pipes</a> (web page).</p>
 </html>"));
 end Nus_SinglePhase_2Region_modelBased;

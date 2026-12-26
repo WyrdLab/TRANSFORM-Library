@@ -15,13 +15,13 @@ cp => pg 158 eq. 6.21
     T_min=1,
     T_max=1100);
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 221*(state.T - T_reference) + 0.172*(state.T^2 - T_reference^2)/2 - 5.87e-5*(state.T^3 - T_reference^3)/3;
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -29,7 +29,7 @@ cp => pg 158 eq. 6.21
     d := 6657 - 0.2861*T;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): below 0 K this fit reaches zero at -1217 K, where a solver searching for a start
@@ -38,7 +38,7 @@ cp => pg 158 eq. 6.21
     lambda := 14 + 0.0115*max(state.T, 0);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 221 + 0.172*state.T - 5.87e-5*state.T^2;
@@ -58,5 +58,6 @@ cp => pg 158 eq. 6.21
 </ul>
 <h4>References</h4>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/ZrNb_E125.html\">Nuclear fuels, cladding and zirconium hydride</a> (web page).</p>
 </html>"));
 end ZrNb_E125;

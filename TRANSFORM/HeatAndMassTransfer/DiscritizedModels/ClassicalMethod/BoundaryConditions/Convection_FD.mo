@@ -4,10 +4,7 @@ model Convection_FD
 parameter Integer nNodes(min=2) "# of nodes";
   parameter Modelica.Units.SI.CoefficientOfHeatTransfer[nNodes]
     alphas "Convection heat transfer coefficient at each node";
-  input Modelica.Units.SI.Area[nNodes] Areas=linspace(
-                0,
-                1,
-                nNodes) "Heat transfer area of each node"
+  input Modelica.Units.SI.Area[nNodes] Areas=fill(-1, nNodes) "Heat transfer area of each node, has to be given"
     annotation (Dialog(group="Inputs"));
 Modelica.Fluid.Interfaces.HeatPorts_a[nNodes] port_a "Heat port of each node on one side" annotation (Placement(
         transformation(
@@ -26,6 +23,7 @@ Modelica.Fluid.Interfaces.HeatPorts_b[nNodes] port_b "Heat port of each node on 
         rotation=-90,
         origin={110,0})));
 equation
+  assert(min(Areas) > -1e-6, "Areas has to be given: the heat transfer area that belongs to each node");
   for i in 1:nNodes loop
     port_a[i].Q_flow + port_b[i].Q_flow = 0 "Conservation of energy";
     port_a[i].Q_flow = alphas[i]*Areas[i]*(port_a[i].T-port_b[i].T)
@@ -112,5 +110,6 @@ port_a[i].Q_flow = alphas[i]*Areas[i]*(port_a[i].T - port_b[i].T)
 <ul>
 <li>Set <code>Areas</code> to the area that belongs to each node, not to the area of the whole surface. A <code>Cylinder_FD</code> calculates these areas, for example <code>solutionMethod.A_outer</code> for its outer surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/BoundaryConditions/Convection_FD.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end Convection_FD;

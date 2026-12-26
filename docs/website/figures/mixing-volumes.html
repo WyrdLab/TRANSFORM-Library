@@ -1,0 +1,20 @@
+<svg id="mv" viewBox="0 0 760 270" role="img" aria-label="Outlet temperature over time for a row of mixed volumes and for a plug"></svg>
+<div class="ctl"><label for="mvN">Volumes in a row: <b id="mvNO"></b><input id="mvN" type="range" min="1" max="20" step="1" value="1"></label></div>
+<p class="read" id="mvO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const F=(n,x)=>{let s=0,t=1;for(let k=0;k<n;k++){s+=t;t*=n*x/(k+1)}return 1-Math.exp(-n*x)*s};window.mixedRow=F;
+function draw(){const s=small.matches,W=s?360:760,H=s?250:270,n=+$('mvN').value,L=s?44:60,R=W-14,T=16,B=H-44,X=x=>L+(R-L)*x/3,Y=y=>B-(B-T)*y;
+ $('mv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('mv').style.setProperty('--fs',s?'15px':'13px');let o='';
+ for(const y of[0,.5,1])o+=`<path d="M${L} ${Y(y)}H${R}" stroke="var(--rule)"/><text class="m" x="${L-6}" y="${Y(y)+5}" text-anchor="end">${y*100}</text>`;
+ for(const x of[0,1,2,3])o+=`<text class="m" x="${X(x)}" y="${B+18}" text-anchor="${x==3?'end':'middle'}">${x}</text>`;
+ o+=`<text class="m" x="${R}" y="${B+37}" text-anchor="end">Time over mass / mass flow rate</text><text class="m" x="${L+6}" y="${Y(1)+(s?20:18)}">${s?'% of the jump':'Change at the outlet, % of the jump'}</text>`;
+ o+=`<path d="M${X(0)} ${Y(0)}H${X(1)}V${Y(1)}H${R}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/><text class="m" x="${X(1)+8}" y="${Y(.08)}">no mixing</text>`;
+ let d='';for(let i=0;i<=150;i++){const x=i/50;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(F(n,x)).toFixed(1)}
+ o+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(.5)}" cy="${Y(F(n,.5))}" r="5" fill="var(--model)"/>`;
+ $('mv').innerHTML=o;$('mvNO').textContent=n;
+ $('mvO').innerHTML=`When half of the content has flowed through, the outlet shows <b>${(100*F(n,.5)).toFixed(0)} %</b> of the jump. Without mixing it would show nothing yet.`}
+$('mvN').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

@@ -10,5 +10,6 @@ algorithm
   der_T := T/specificHeatCapacityCp_T(T)*der_s;
   annotation (Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.PartialSimpleMedium_other.temperature_s\">temperature_s</a>: <code>der_s*T/cp</code>. A tool uses it when it differentiates the temperature; a model does not call it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/PartialSimpleMedium_other/temperature_s_der.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end temperature_s_der;

@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMin_exponential
+function smoothMin_exponential "Smooth minimum of two values with exponential functions"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math;
   input Real x1 "First argument of smooth operator";
@@ -25,5 +25,6 @@ algorithm
 <h4>References</h4>
 <p>[Quilez] Quilez, I. <i>Smooth minimum</i>, http://iquilezles.org/www/articles/smin/smin.htm.</p>
 <p>[Cook2010] Cook, J. D. <i>How to compute the soft maximum</i>, 2010, https://www.johndcook.com/blog/2010/01/20/how-to-compute-the-soft-maximum/.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/smoothMin_exponential.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end smoothMin_exponential;

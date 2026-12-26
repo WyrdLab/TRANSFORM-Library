@@ -47,5 +47,6 @@ perimeters = 2*(width_outer + height_outer + width_inner + height_inner)</pre>
 <ul>
 <li>The area of transfer surface 1 is that of all inner and outer walls together. Set <code>surfaceArea</code> when only some of them transfer heat, or to give each wall its own surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightDuct.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end StraightDuct;

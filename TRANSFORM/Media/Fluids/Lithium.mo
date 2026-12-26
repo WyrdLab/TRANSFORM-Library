@@ -17,7 +17,7 @@ Properties have been calculated based on a weighted average basis between T_min 
     extends Modelica.Media.Interfaces.PartialSimpleMedium(
       mediumName="SimpleLiquidLithium",
       cp_const=4207,
-      cv_const=4207,
+      cv_const=cp_const,
       d_const=467.356,
       eta_const=3.879e-4,
       lambda_const=55.885,
@@ -194,6 +194,7 @@ constant Modelica.Media.Interfaces.Types.TwoPhase.FluidConstants[1]
 <p>Valid from 455 to 1500 K [Zinkle1998].</p>
 <h4>References</h4>
 <p>[Zinkle1998] Zinkle, S. J. <i>Summary of Physical Properties for Lithium, Pb-17Li, and (LiF)n-BeF2 Coolants</i>. APEX Study Meeting, 1998.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Lithium.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
   end Utilities;
 end Lithium;

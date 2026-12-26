@@ -19,9 +19,11 @@ Nu = 4 + 0.16*PDratio^5 + 0.33*PDratio^3.8*(Pe/100)^0.86
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For Peclet numbers of 10 to 5000 and pitch-to-diameter ratios of 1.1 to 1.4 [Pfrang2007, p. 5].</li>
+<li>The length in <code>Re</code> and <code>Nu</code> is the hydraulic diameter of the channel between the rods.</li>
 </ul>
 <h4>References</h4>
 <p>[Waltar2012] Waltar, A. E., Todd, D. R. and Tsvetkov, P. V. <i>Fast Spectrum Reactors</i>. Springer, 2012.</p>
 <p>[Pfrang2007] Pfrang, W. and Struwe, D. <i>Assessment of Correlations for Heat Transfer to the Coolant for Heavy Liquid Metal Cooled Core Designs</i>. Forschungszentrum Karlsruhe, FZKA 7352, 2007. https://publikationen.bibliothek.kit.edu/270069901</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_FFTF.html\">Nusselt numbers of liquid metals</a> (web page).</p>
 </html>"));
 end Nu_FFTF;

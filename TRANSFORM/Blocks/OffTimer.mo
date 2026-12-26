@@ -36,7 +36,12 @@ equation
               {40,-78},{68,-78}}, color={255,0,255})}),
 defaultComponentName="offTim",
     Documentation(info="<html>
-<p>Time since the input last changed to false. Until the first such change it is the time since the start of the simulation, whether the input is true or false.</p>
+<p>Time since the input last changed to false. Until the first such change it is the time since the start of the simulation, whether the input is true or false. The time goes on when the input becomes true again.</p>
+<h4>Use</h4>
+<ul>
+<li>For the time since a trip or a start, connect a signal that becomes <i>false</i> at this event.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/OffTimer.html\">Timers and hold blocks</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.Volumes;
-model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
+model ExpansionTank_1Port "Tank with a liquid level and one port at or below its bottom"
    extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
 //    package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT (extraPropertiesNames={"CO2"},
@@ -43,16 +43,16 @@ model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
   SI.Length level(start=level_start, stateSelect=StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
-  SI.Mass m "Liquid mass";
-  SI.InternalEnergy U "Liquid internal energy";
+  SI.Mass m(start=m_start) "Liquid mass";
+  SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
     "Liquid specific enthalpy";
-  Medium.AbsolutePressure p(start=p_start) "Bottom pressure";
-  SI.Mass mXi[Medium.nXi] "Species mass";
+  Medium.AbsolutePressure p(start=p_start + Medium.density(state_start)*g_n_start*level_start) "Bottom pressure";
+  SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=Medium.reference_X[1:Medium.nXi])
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
-  SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
+  SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=StateSelect.prefer, start=C_start)
     "Trace substance mass-specific value";
   // Species Balance
   SI.MassFlowRate mXib[Medium.nXi]
@@ -93,6 +93,9 @@ model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   parameter SI.Length dheight = 0 "Height of the tank bottom above the port";
 protected
+  // A tool may take m, U and mXi as states instead of level, h and Xi: they need the same start.
+  final parameter Medium.ThermodynamicState state_start=Medium.setState_phX(p_start, h_start, X_start) "State of the liquid at the start";
+  final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 initial equation
@@ -127,6 +130,7 @@ equation
   end if;
   // Set liquid properties
   state_liquid = Medium.setState_phX(p_surface, h, Xi);
+  assert(V > -1e-6*A, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*Medium.density(state_liquid);
   U = m*Medium.specificInternalEnergy(state_liquid);
@@ -134,23 +138,33 @@ equation
   mXi = m*Xi;
   mC = m*C;
   if massDynamics == Dynamics.SteadyState then
+    // With one port there is no steady through-flow, so the level and the temperature are held.
+    assert(noEvent(abs(port.m_flow) <= 1e-6*m and abs(Q_flow_internal + Q_gen) <= 1e-3*m),
+      "Flow or heat enters or leaves a tank with one port and massDynamics = SteadyState, which holds the level and the temperature: this mass and energy are lost. Choose another massDynamics.",
+      AssertionLevel.warning);
     der(m) = 0;
     der(U) = 0;
   else
     der(m) =port.m_flow;
-    // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
+    // Work of the liquid surface, d*(h - u)*der(V): p*der(V), but with singleState u does not follow p.
     der(U) =port.m_flow*actualStream(port.h_outflow) + Q_flow_internal + Q_gen
-      - (if Medium.singleState then 0 else p_surface*der(V));
+      - (if Medium.singleState then Medium.density(state_liquid)*(h -
+      Medium.specificInternalEnergy(state_liquid)) else p_surface)*der(V);
   end if;
   // Species Balance
   if massDynamics == Dynamics.SteadyState then
-    zeros(Medium.nXi) = mXib;
+    der(mXi) = zeros(Medium.nXi);
   else
     der(mXi) = mXib;
   end if;
-  // Trace Balance. Steady only with a steady mass: see BaseClasses.PartialVolume
+  // Trace Balance. Held only with a held mass: see BaseClasses.PartialVolume
   if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then
-    zeros(Medium.nC) = mCb;
+    for i in 1:Medium.nC loop
+      assert(noEvent(abs(mC_gen[i] + mC_flow_internal[i]) <= 1e-6*m*Medium.C_nominal[i]),
+        "Trace substances are given to or taken from a tank with one port, massDynamics = SteadyState and traceDynamics = SteadyState, which holds their content: this amount is lost. Choose another traceDynamics.",
+        AssertionLevel.warning);
+    end for;
+    m*der(C) + C*der(m) = zeros(Medium.nC);
   else
     // C is the state: see BaseClasses.PartialVolume
     m*der(C) + C*der(m) = mCb;
@@ -194,5 +208,8 @@ equation
           preserveAspectRatio=true, extent={{-100,-100},{100,100}})),
     Documentation(info="<html>
 <p>Liquid tank under a cover gas at pressure <code>p_surface</code>, with one port at its bottom. The port pressure is <code>p_surface</code> plus the liquid head over <code>level + dheight</code>, where <code>dheight</code> is any height between the tank bottom and the port. The limits of <code>ExpansionTank</code>, and what its page says about starting the tank, apply here too.</p>
+<h4>Use</h4>
+<p><code>massDynamics=SteadyState</code> holds the level, the temperature and the mass fractions at their start values, and with <code>traceDynamics=SteadyState</code> the trace substances too, as nothing flows through a tank with one port. A flow or heat that still enters or leaves is lost, and so are trace substances that <code>mC_gen</code> or <code>traceMassPort</code> give or take, with a warning. A loop that breathes into the tank therefore needs its own concentrations as <code>C_start</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ExpansionTank_1Port.html\">Tanks with a liquid level</a> (web page).</p>
 </html>"));
 end ExpansionTank_1Port;

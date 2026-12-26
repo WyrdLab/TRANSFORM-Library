@@ -76,10 +76,11 @@ algorithm
 <ul>
 <li>At least one harmonic must not be zero.</li>
 <li>The weights must not add up to zero, because the sum is then zero at the start and has no sign there.</li>
-<li>A place where the sum only touches zero is not a change.</li>
+<li>A place where the sum only touches zero is not a change. Within 1e-12 of the sum of the magnitudes of the weights the sum counts as zero, because it cannot be told from rounding there.</li>
 <li>Two changes that are closer than about <code>1e-5/max(harmonics)</code> can be missed. The level between them would last no longer than that.</li>
 </ul>
 <h4>Implementation</h4>
 <p>The sum cannot fall to zero faster than with the slope <code>2*pi*sum(abs(weights[j]*harmonics[j]))</code>. The search therefore goes ahead by the value of the sum over this slope, and near zero by the smallest step that causes the limit above. A fixed grid could miss two changes that lie between its points. Each change is then found by halving the interval. There are at most <code>2*max(harmonics)</code> changes, because the sum is a polynomial of the degree <code>max(harmonics)</code> in <code>cos(2*pi*t)</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cosineSum_signChanges.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end cosineSum_signChanges;

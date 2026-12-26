@@ -26,5 +26,6 @@ algorithm
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/MassTransfer/Functions/SinglePhase/InternalFlow/Sh_Laminar_Local_Developed_Circular_SiederTate.html\">Sherwood numbers and mass transfer coefficients</a> (web page).</p>
 </html>"));
 end Sh_Laminar_Local_Developed_Circular_SiederTate;

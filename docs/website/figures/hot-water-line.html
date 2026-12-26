@@ -1,0 +1,25 @@
+<div class="seg" role="group" aria-label="Property"><button type="button" id="hwD" aria-pressed="true">Density</button><button type="button" id="hwC" aria-pressed="false">Heat capacity</button></div>
+<div class="seg" role="group" aria-label="Expansion coefficient"><button type="button" id="hwK" aria-pressed="true">beta_const = 1.39e-3, default</button><button type="button" id="hwL" aria-pressed="false">Slope at reference_T</button></div>
+<svg id="hwS" viewBox="0 0 760 310" role="img" aria-label="Density or heat capacity of the linear medium and of water over temperature"></svg>
+<div class="ctl"><label for="hwT"><code>reference_T</code>: <b id="hwTO"></b><input id="hwT" type="range" min="500" max="600" step="2" value="550"></label></div>
+<p class="read" id="hwO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const T0=450,W97={d:[899.576,889.205,878.374,867.053,855.207,842.792,829.753,816.023,801.516,786.122,769.699,752.053,732.912,711.872,688.300,661.120],c:[4335.31,4368.57,4406.51,4449.87,4499.60,4556.86,4623.09,4700.19,4790.67,4897.95,5027.01,5185.25,5384.45,5644.53,6002.11,6532.53]};
+const fd=T=>943.77+.80421*T-.00200228*T*T-43.34*(T/600)**16,fc=T=>1e3*(4.1075749617613013*Math.exp(-5650.8665560981999/T+8.7313628135952666)+4.1931010264902353),sl=T=>-(.80421-2*.00200228*T-16*43.34/600*(T/600)**15)/fd(T);
+
+let q='d',tan=false;const f1=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1);
+function draw(){const s=small.matches,W=s?360:760,H=s?280:310,L=s?52:62,R=W-14,Tp=28,Bt=H-44,Tr=+$('hwT').value,b=tan?sl(Tr):1.393044e-3,m=T=>q==='d'?fd(Tr)*(1-b*(T-Tr)):fc(Tr);$('hwS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('hwS').style.setProperty('--fs',s?'14px':'13px');
+ const y0=q==='d'?600:4000,y1=q==='d'?1000:7000,X=t=>L+(t-450)/150*(R-L),Y=v=>Bt-(v-y0)/(y1-y0)*(Bt-Tp);let o='';
+ for(const v of q==='d'?[600,700,800,900,1000]:[4000,5000,6000,7000])o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(const t of [450,500,550,600])o+=`<text class="m" x="${X(t)}" y="${Bt+20}" text-anchor="${t===600?'end':t===450?'start':'middle'}">${t}</text>`;
+ const D=W97[q];o+=`<path d="${D.map((v,i)=>(i?'L':'M')+X(T0+10*i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="7 5"/><path d="M${X(450)} ${Y(m(450)).toFixed(1)}L${X(600)} ${Y(m(600)).toFixed(1)}" stroke="var(--model)" stroke-width="3" fill="none"/><circle cx="${X(Tr)}" cy="${Y(m(Tr))}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ o+=`<text class="m" x="4" y="14">${q==='d'?'Density in kg/m³':'Heat capacity in J/(kg·K)'}</text><text class="m" x="${R}" y="${Bt+38}" text-anchor="end">Temperature in K</text>`;const ly=Tp+14,lx=q==='d'?R-(s?150:170):L+14;
+ o+=`<path d="M${lx} ${ly-4}h24" stroke="var(--model)" stroke-width="3"/><text x="${lx+32}" y="${ly}">Medium</text><path d="M${lx} ${ly+16}h24" stroke="var(--mute)" stroke-width="3" stroke-dasharray="7 5"/><text x="${lx+32}" y="${ly+20}">Water, IF97</text>`;
+ $('hwS').innerHTML=o;$('hwTO').textContent=Tr+' K';const e=T=>(m(T)/D[(T-T0)/10]-1)*100;
+ $('hwO').innerHTML=`${q==='d'?'Density':'Heat capacity'} against water: <b>${f1(e(500))} %</b> at 500 K, <b>${f1(e(550))} %</b> at 550 K, <b>${f1(e(570))} %</b> at 570 K and <b>${f1(e(600))} %</b> at 600 K. <code>beta_const = ${b.toExponential(2)}</code> 1/K.`}
+const set=(x)=>{q=x;$('hwD').setAttribute('aria-pressed',x==='d');$('hwC').setAttribute('aria-pressed',x==='c');draw()},st=x=>{tan=x;$('hwL').setAttribute('aria-pressed',x);$('hwK').setAttribute('aria-pressed',!x);draw()};
+$('hwD').onclick=()=>set('d');$('hwC').onclick=()=>set('c');$('hwL').onclick=()=>st(true);$('hwK').onclick=()=>st(false);$('hwT').oninput=draw;small.onchange=draw;draw();
+}
+</script>

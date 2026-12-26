@@ -6,7 +6,7 @@ model ShellSide_STHX
   parameter Boolean isAnnulus=false
     "= true to enter the empty shell area, false its diameters"
     annotation(Dialog(group="General"));
-  parameter SI.Diameter D_o_shell=if isAnnulus then 4*crossAreaEmpty_shell/perimeterEmpty_shell else 0  "Outer diameter of shell"
+  parameter SI.Diameter D_o_shell=if isAnnulus then 0.5*(perimeterEmpty_shell/pi + 4*crossAreaEmpty_shell/perimeterEmpty_shell) else 0  "Outer diameter of shell"
     annotation(Dialog(group="General",enable=not isAnnulus));
   parameter SI.Diameter D_i_shell=0  "Inner diameter of shell"
     annotation(Dialog(group="General",enable=not isAnnulus));
@@ -19,7 +19,7 @@ model ShellSide_STHX
   extends TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.StraightPipe(
     final length=length_shell,
     final use_Dimension=false,
-    final dimension=4*crossAreaEmpty_shell/perimeterEmpty_shell,
+    final dimension=4*crossArea_shell/perimeter_shell,
     final crossArea=crossArea_shell,
     final perimeter=perimeter_shell,
     final surfaceArea=surfaceArea_shell);
@@ -41,5 +41,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Shell side of a shell-and-tube heat exchanger whose tubes may be longer than the shell: the tube cross section and wetted perimeter are scaled by <code>length_tube/length_shell</code>, so the shell keeps its length and the right fluid volume. Use <code>StraightPipe</code> for the tube side.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Volume/ShellSide_STHX.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end ShellSide_STHX;

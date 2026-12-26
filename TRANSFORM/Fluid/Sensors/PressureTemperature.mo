@@ -41,5 +41,6 @@ equation
           textColor={0,0,0},
           textString="p")}), Documentation(info="<html>
 <p>Absolute pressure at a connection and temperature of the fluid that arrives there. It is a one port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/PressureTemperature.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end PressureTemperature;

@@ -16,6 +16,7 @@ defaultComponentName="check",
 Documentation(
 info="<html>
 <p>Stops the simulation unless <code>u1 &gt; u2 - threshold</code>. With <code>threshold = 0</code> equal inputs also stop it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Diagnostics/AssertInequality.html\">Checks, errors and text output</a> (web page).</p>
 </html>",
 revisions="<html>
 </html>"),

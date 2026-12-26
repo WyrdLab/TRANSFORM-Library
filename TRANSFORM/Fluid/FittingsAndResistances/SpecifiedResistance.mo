@@ -19,5 +19,6 @@ equation
 <li>To replace a loss known at one operating point, set <code>R</code> to the pressure drop over the mass flow rate there. At any other flow the loss differs from that of a turbulent flow.</li>
 <li><code>R</code> may be an expression that changes during a run. Zero joins the two pressures.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/SpecifiedResistance.html\">Resistances from given data</a> (web page).</p>
 </html>"));
 end SpecifiedResistance;

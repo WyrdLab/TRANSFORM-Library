@@ -23,5 +23,6 @@ equation
 <li>The rate has the unit in which the substance is counted, per second: atoms/s if the trace substance is in atoms per kg of fluid, kg/s if it is in kg per kg.</li>
 <li><code>UsersGuide.nParallel</code> has the rule for parallel components.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/InternalTraceGeneration/Models/DistributedVolume_Trace_1D/GenericTraceGeneration.html\">Heat and trace substances that form in the fluid</a> (web page).</p>
 </html>"));
 end GenericTraceGeneration;

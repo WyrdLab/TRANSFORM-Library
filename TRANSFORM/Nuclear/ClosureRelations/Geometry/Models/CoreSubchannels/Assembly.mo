@@ -33,7 +33,9 @@ surfaceArea = 2*pi*r*length*nPins</pre>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The inner wall of the duct counts as wetted; for an assembly without a duct, use <code>Generic</code>.</li>
+<li>The wire counts as straight along the pin.</li>
 <li>The pins without fuel have the same outer radius as the fuel pins and no wire wrap.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ClosureRelations/Geometry/Models/CoreSubchannels/Assembly.html\">Geometry of a coolant channel between fuel rods</a> (web page).</p>
 </html>"));
 end Assembly;

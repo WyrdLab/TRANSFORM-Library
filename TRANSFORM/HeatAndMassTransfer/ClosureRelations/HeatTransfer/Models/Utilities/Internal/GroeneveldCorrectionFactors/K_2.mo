@@ -22,5 +22,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Utilities/Internal/GroeneveldCorrectionFactors/K_2.html\">Critical heat flux from the 2006 look-up table</a> (web page).</p>
 </html>"));
 end K_2;

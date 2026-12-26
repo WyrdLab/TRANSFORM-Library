@@ -118,26 +118,12 @@ to specify system properties.",
           fillColor={255,0,0},
           fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
-<p>
- A system component is needed in each fluid model to provide system-wide settings, such as ambient conditions and overall modeling assumptions.
- The system settings are propagated to the fluid models using the inner/outer mechanism.
-</p>
-<p>
- A model should never directly use system parameters.
- Instead a local parameter should be declared, which uses the global setting as default.
- The only exceptions are:</p>
- <ul>
-  <li>the gravity system.g,</li>
-  <li>the global system.eps_m_flow, which is used to define a local m_flow_small for the local m_flow_nominal:
-      <pre>m_flow_small = system.eps_m_flow*m_flow_nominal</pre>
-  </li>
- </ul>
-<p>
- The global system.m_flow_small and system.dp_small are classic parameters.
- They do not distinguish between laminar flow and regularization of zero flow.
- Absolute small values are error prone for models with local nominal values.
- Moreover dp_small can generally be obtained automatically.
- Consider using the new system.use_eps_Re = true (see Advanced tab).
-</p>
+<p>Start values, dynamics and flow direction for the components that read an outer <code>system</code>: those of <code>Modelica.Fluid</code>, and in this library <code>Pressurizer</code>, <code>Pressurizer_withWall</code>, <code>IdealCondenser</code> and <code>SteamTurbine</code>. It has the same settings as <code>Modelica.Fluid.System</code>, and either one can be used. Place one, with the name <code>system</code> and the prefix <code>inner</code>, in the top-level model.</p>
+<ul>
+<li>The components of this library take gravity and the colors of the icons from <a href=\"modelica://TRANSFORM.Fluid.SystemTF\">SystemTF</a>. The gravity <code>g</code> set here has no effect on the components of this library.</li>
+<li>In components of <code>Modelica.Fluid</code>, <code>m_flow_small</code> and <code>dp_small</code> are absolute limits below which the flow is smoothed. They do not fit models with small flows or pressure drops. With <code>use_eps_Re = true</code> the limit follows from the nominal flow of each component, <code>m_flow_small = eps_m_flow*m_flow_nominal</code>.</li>
+<li>In an own component, give a local parameter the setting as its default, so that a user can still change it for one component.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/System.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end System;

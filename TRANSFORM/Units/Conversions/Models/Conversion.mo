@@ -8,11 +8,11 @@ model Conversion "Convert a signal with a unit conversion function"
       SItf.Conversions.Functions.BaseClasses.PartialConversion
     "Define conversion" annotation (choicesAllMatching=true);
   parameter Real k = 1 "Factor on the converted value, y = k*convert(u)";
-  Modelica.Blocks.Interfaces.RealInput u if use_port annotation (Placement(
+  Modelica.Blocks.Interfaces.RealInput u if use_port "Signal to be converted" annotation (Placement(
         transformation(extent={{-140,-20},{-100,20}}),
                                                      iconTransformation(extent={{-140,
             -20},{-100,20}})));
-  Modelica.Blocks.Interfaces.RealOutput y
+  Modelica.Blocks.Interfaces.RealOutput y "Converted value"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
 protected
@@ -27,6 +27,7 @@ equation
 <p>Converts a signal, or the value <code>val</code> if there is no input port, from one unit to another with a function of <a href=\"modelica://TRANSFORM.Units.Conversions.Functions\">Functions</a>: <code>y = k*convert(u)</code>.</p>
 <h4>Use</h4>
 <p>Choose <code>convert</code>, for example <code>redeclare function convert = TRANSFORM.Units.Conversions.Functions.Temperature_K.to_degC</code>. Without a choice the model does not translate. The list holds the functions of all quantities in both directions, and as the signals have no unit, no check finds a wrong one. The factor <code>k</code> comes after an offset such as that of degrees Celsius.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Models/Conversion.html\">Unit conversions</a> (web page).</p>
 </html>"),Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},
             {100,100}}), graphics={
         Rectangle(

@@ -45,7 +45,7 @@ model GenericPipe_wWall_wTraceMass "Pipe model with a wall for heat and trace su
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Temperature at the outer face of the wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Temperature at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Temperature at the port_b end of the wall"
@@ -80,7 +80,7 @@ model GenericPipe_wWall_wTraceMass "Pipe model with a wall for heat and trace su
   parameter SI.Concentration C_b1_start_wall[nC]=C_a1_start_wall
     "Concentration at the outer face of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Concentration"));
-  parameter SI.Concentration C_a2_start_wall[nC]=fill(0, nC)
+  parameter SI.Concentration C_a2_start_wall[nC]=0.5*(C_a1_start_wall + C_b1_start_wall)
     "Concentration at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Concentration"));
   parameter SI.Concentration C_b2_start_wall[nC]=C_a2_start_wall
@@ -150,6 +150,7 @@ model GenericPipe_wWall_wTraceMass "Pipe model with a wall for heat and trace su
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb) "Fluid in the pipe"
@@ -408,8 +409,10 @@ Icon(coordinateSystem(preserveAspectRatio=false), graphics={
 <p>A <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> inside a cylindrical wall that conducts heat and into which trace substances diffuse, such as tritium into a metal. The notes on <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_withWall\">GenericPipe_withWall</a> on the outer ports, the start temperatures and the ends hold here too, also for <code>massPorts</code> and the start concentrations.</p>
 <h4>Use</h4>
 <ul>
+<li>Set <code>DiffusionCoeff_wall</code>: with its default, practically nothing diffuses into the wall.</li>
 <li>The concentration jumps between the fluid and the wall, as <code>Ka</code>, <code>Kb</code> and <code>nb</code> describe; <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface\">SolubilityInterface</a> has the equation.</li>
 <li>The wall counts the substances in moles per volume, the fluid per mass of fluid. Set <code>MMs</code> in <code>TraceMassTransfer</code> to convert between the two.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_wWall_wTraceMass.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"));
 end GenericPipe_wWall_wTraceMass;

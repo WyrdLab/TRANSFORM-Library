@@ -28,5 +28,6 @@ returned as a vector p[n+1] that has the following definition:
 <pre>
   p(u) = p[1]*u^n + p[2]*u^(n-1) + ... + p[n]*u + p[n+1];
 </pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/fitting.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end fitting;

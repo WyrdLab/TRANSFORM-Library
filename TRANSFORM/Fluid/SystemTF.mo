@@ -38,7 +38,7 @@ model SystemTF
   parameter Boolean use_T_start=true "Use T_start if true, otherwise h_start"
     annotation (Evaluate=true, Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));
@@ -63,7 +63,7 @@ model SystemTF
     annotation (Dialog(tab="Initialization", group="Start Value: Mass Flow Rate"));
   // Visualization
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  parameter Boolean showDesignFlowDirection = true annotation(Dialog(tab="Visualization"));
+  parameter Boolean showDesignFlowDirection = true "= true to show an arrow from port_a to port_b on the icon" annotation(Dialog(tab="Visualization"));
   parameter Boolean showColors = false "Toggle dynamic color display"  annotation(Dialog(tab="Visualization",group="Color Coding"));
   input Real val_min = 293.15 "val <= val_min is mapped to colorMap[1,:]" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
   input Real val_max = 373.15
@@ -104,5 +104,6 @@ to specify system properties.",
 <li>Pumps keep the standard gravity of the earth, because their head curves are given in meters at that gravity.</li>
 <li>The boiling, condensation and bubble rise correlations keep the standard gravity of the earth.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/SystemTF.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end SystemTF;

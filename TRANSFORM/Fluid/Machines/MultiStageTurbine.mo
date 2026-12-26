@@ -18,6 +18,9 @@ model MultiStageTurbine
   parameter SI.Temperature T_in_nominal = 520 "Nominal inlet temperature of stage 1";
   parameter SI.Volume V_tap = 20
     "Volume at each extraction tap";
+  parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small) = 1
+    "Shaft speed below which the efficiency falls to 0 with the speed, so that the torque stays finite at rest"
+    annotation (Dialog(tab="Advanced"));
   parameter Boolean use_vapourBackflow_b = false
     "= true to return saturated vapor on reverse flow at port_b"
     annotation (Evaluate=true, Dialog(tab="Advanced", group="Exhaust"));
@@ -87,6 +90,7 @@ model MultiStageTurbine
     p_inlet_nominal=p_nominal[1:nStages],
     p_outlet_nominal=p_nominal[2:nStages + 1],
     T_nominal=T_nominal,
+    each omega_small=omega_small,
     p_a_start=p_start[1:nStages],
     p_b_start=p_start[2:nStages + 1],
     each use_T_start=false,
@@ -199,10 +203,12 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
+<li><code>p_nominal</code> has one entry more than there are stages: inlet, each tap, outlet. <code>drain_extract[i]</code> is the tap behind stage <code>i</code>.</li>
 <li>Give each stage its own flow in <code>m_flow_nominal</code>: the inlet flow less all extractions before it. With the inlet flow for every stage, the tap pressures settle too low.</li>
 <li>Set <code>T_nominal</code> when the steam stays well superheated: the default assumes an expansion close to saturation. Read the stage inlet temperatures from a first run.</li>
 <li>Every entry of <code>T_nominal</code> must be on the vapor side. One below saturation sizes the stage at liquid density and almost closes it.</li>
 <li>Set <code>use_vapourBackflow_b = true</code> when the exhaust volume can push flow back into the turbine (see <code>ReverseVapourEnthalpy</code>).</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/MultiStageTurbine.html\">Steam turbine</a> (web page).</p>
 </html>"));
 end MultiStageTurbine;

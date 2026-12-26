@@ -60,6 +60,8 @@ protected
     SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 
 equation
+  assert(V > 0 or energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState and massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState,
+    "The volume is zero, so it stores neither mass nor energy. Give the geometry of this volume its size.", AssertionLevel.warning);
    if not use_HeatPort then
      Q_flow_internal = 0;
    end if;
@@ -90,5 +92,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Well-mixed fluid volume with two ports and no flow resistance. The pressure in the volume is the one at mid-height: the ports differ from it by the static head over half of <code>geometry.dheight</code>. <code>SimpleVolume_1Port</code> has one port, <code>MixingVolume</code> takes any number of connections, and <code>BaseClasses.PartialVolume</code> holds what the volumes share.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/SimpleVolume.html\">Mixed fluid volume</a> (web page).</p>
 </html>"));
 end SimpleVolume;

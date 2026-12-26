@@ -10,5 +10,6 @@ algorithm
   annotation(smoothOrder=3,
     Documentation(info="<html>
 <p>Thermodynamic state of a medium based on tables from pressure and temperature. The state holds just these two; every property follows from them. The range <code>T_min</code> to <code>T_max</code> is not checked here.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/setState_pT.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end setState_pT;

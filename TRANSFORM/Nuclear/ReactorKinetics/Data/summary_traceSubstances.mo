@@ -108,5 +108,6 @@ model summary_traceSubstances "Names and decay data of all trace substances in o
 <ul>
 <li>Choose the records with <code>Data_PG</code>, <code>Data_FP</code>, <code>Data_TR</code> and <code>Data_CP</code>. A medium that carries the substances takes the same names in the same order.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/summary_traceSubstances.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end summary_traceSubstances;

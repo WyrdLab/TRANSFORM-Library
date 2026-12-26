@@ -6,7 +6,10 @@ model Convection "Convective mass transfer resistance model"
   input SItf.CoefficientOfMassTransfer alphaM[nC]
     "Mass transfer coefficient" annotation (Dialog(group="Inputs"));
 equation
-  R = 1.0./(alphaM*max(Modelica.Constants.eps, surfaceArea));
+  // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
+  for i in 1:nC loop
+    R[i] = 1/max(Modelica.Constants.eps^2, alphaM[i]*surfaceArea);
+  end for;
     annotation (defaultComponentName="convection",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={{
               -40,-100},{40,-30}}, fileName="modelica://TRANSFORM/Resources/Images/Icons/Convection.jpg")}),
@@ -21,7 +24,8 @@ n_flow[i] = (port_a.C[i] - port_b.C[i])/R[i]
 </pre>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The substances do not affect each other. <code>alphaM</code> must be greater than zero for each.</li>
+<li>The substances do not affect each other.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Convection.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Convection;

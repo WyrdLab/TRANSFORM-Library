@@ -52,5 +52,6 @@ algorithm
 <h4>References</h4>
 <p>[Johnson2006] Johnson, P. K. <i>A Method for Calculating Viscosity and Thermal Conductivity of a Helium-Xenon Gas Mixture</i>. NASA/CR-2006-214394, 2006.</p>
 <p>[Kestin1984] Kestin, J., et al. Equilibrium and transport properties of the noble gases and their mixtures at low density. <i>Journal of Physical and Chemical Reference Data</i> 13, 229-303, 1984.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/IdealGases/Common/Functions/thermalConductivity_HeXe.html\">Helium-xenon mixture and gases of CoolProp</a> (web page).</p>
 </html>"));
 end thermalConductivity_HeXe;

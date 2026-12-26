@@ -2,18 +2,18 @@
 package UC "Uranium Carbide"
  // 1.P. L. KIRILLOV, “Thermophysical Properties of Materials for Nuclear Engineering,” UDK 621.039.53/54 (031), Institute for Hat and Mass Transfer in Nuclear Power Plants (2006).
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy(
-    mediumName="alloyN",
+    mediumName="UC",
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(3000));
     constant Real porosity = 0 "Porosity of solid (i.e., 0 = completely solid)";
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + (0.2397*(state.T-T_reference) - 5.068e-6*(state.T^2-T_reference^2)/2 + 1.7604e-8*(state.T^3-T_reference^3)/3 + 3488.1*(1/state.T - 1/T_reference))*1000;
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -29,7 +29,7 @@ package UC "Uranium Carbide"
   //   d2_degC := 13500*(1-2.13e-5*T_degC - 2.04e-8*T_degC^2);
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   protected
   Real T_degC = state.T - 273.15;
@@ -41,7 +41,7 @@ package UC "Uranium Carbide"
     10)*(1-porosity)/(1+porosity);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
   cp :=(0.2397 - 5.068e-6*state.T + 1.7604e-8*state.T^2 - 3488.1/state.T^2)*1000;
@@ -63,5 +63,6 @@ package UC "Uranium Carbide"
 </ul>
 <h4>References</h4>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/UC.html\">Nuclear fuels, cladding and zirconium hydride</a> (web page).</p>
 </html>"));
 end UC;

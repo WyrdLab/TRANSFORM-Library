@@ -20,5 +20,6 @@ algorithm
 <tr><td>Packed bed</td><td>diameter of spherical particles/(1 - fluid fraction of total volume)</td><td>m_flow/rho/crossArea (without particles)</td></tr>
 <tr><td>Device with rotating agitator</td><td>diameter of rotor</td><td>rotational speed*diameter of rotor</td></tr>
 </table>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/ReynoldsNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end ReynoldsNumber;

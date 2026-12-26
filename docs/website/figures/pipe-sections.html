@@ -1,0 +1,30 @@
+<div class="seg" role="group" aria-label="Shape of the section"><button type="button" id="psR" aria-pressed="true">Round</button><button type="button" id="psF" aria-pressed="false">Any section</button><button type="button" id="psA" aria-pressed="false">Annulus</button><button type="button" id="psD" aria-pressed="false">Duct</button></div>
+<svg id="psV" viewBox="0 0 760 300" role="img" aria-label="Cross section of the flow path and its side view, with the names of the sizes"></svg>
+<p class="read" id="psO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+let k='R';const flow='fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"',T={
+R:'<code>StraightPipe</code>: <code>dimension</code> is the diameter. Area and perimeter follow.',
+F:'<code>StraightPipe</code>: <code>crossArea</code> is the shaded area, <code>perimeter</code> its whole outline. <code>dimension</code> follows as four times the area over the perimeter.',
+A:'<code>StraightAnnulus</code>: the fluid is between two round walls. Both walls count as wetted, and by default both count as area for heat transfer.',
+D:'<code>StraightDuct</code>: a rectangle, with or without a solid core. All walls count as wetted, and by default all count as area for heat transfer.'};
+function draw(){const sm=box('psV',300,560),cx=sm?120:150,cy=sm?125:145;let s=tx(sm?10:20,18,'Section','start','m');
+ if(k==='R')s+=`<circle cx="${cx}" cy="${cy}" r="78" ${flow}/>`+ar(cx-76,cy,cx+76,cy)+tx(cx,cy-8,'dimension');
+ if(k==='F')s+=`<path d="M${cx-85} ${cy-15}q5 -60 70 -55q45 5 90 -8q35 20 8 70q-12 55 -65 60q-75 25 -95 -20q-12 -25 -8 -47z" ${flow}/>`+tx(cx,cy+2,'crossArea')+ln(cx+72,cy-42,cx+92,cy-66,'var(--ink)','')+tx(cx+(sm?96:98),cy-68,'perimeter','start');
+ if(k==='A')s+=`<path fill-rule="evenodd" d="M${cx-85} ${cy}a85 85 0 1 0 170 0a85 85 0 1 0 -170 0zM${cx-42} ${cy}a42 42 0 1 0 84 0a42 42 0 1 0 -84 0z" ${flow}/><circle cx="${cx}" cy="${cy}" r="2.5" fill="var(--ink)"/>`+ar(cx,cy,cx+36,cy-21)+ar(cx,cy,cx+49,cy+69)+ln(cx+20,cy-12,cx+92,cy-48,'var(--mute)','')+tx(cx+95,cy-48,'r_inner','start')+ln(cx+40,cy+56,cx+92,cy+76,'var(--mute)','')+tx(cx+95,cy+81,'r_outer','start');
+ if(k==='D')s+=`<path fill-rule="evenodd" d="M${cx-95} ${cy-62}h190v124h-190zM${cx-50} ${cy-26}h100v52h-100z" ${flow}/>`+ar(cx-95,cy-74,cx+95,cy-74)+tx(cx+(sm?22:0),cy-81,'width_outer')+ar(cx+107,cy-62,cx+107,cy+62)+tx(cx+114,cy+4,'height_outer','start')+ar(cx-50,cy+34,cx+50,cy+34)+tx(cx,cy+50,'width_inner')+ar(cx-42,cy-26,cx-42,cy+26)+tx(cx-36,cy+5,sm?'height_inner':'height_inner','start');
+ const X=sm?45:400,Y=sm?475:240,L=sm?255:300,a=25*Math.PI/180,c=Math.cos(a),n=Math.sin(a),w=17,P=(u,v)=>[X+u*c-v*n,Y-u*n-v*c],pt=(u,v)=>P(u,v).map(f).join(' ');s+=tx(sm?10:360,sm?290:18,'Side view, <tspan>nV</tspan> = 4','start','m');
+ s+=`<path d="M${pt(0,-w)}L${pt(L,-w)}L${pt(L,w)}L${pt(0,w)}z" ${flow}/>`;for(let i=1;i<4;i++){const p=P(i*L/4,-w),q=P(i*L/4,w);s+=ln(p[0],p[1],q[0],q[1],'var(--model)')}
+ const p0=P(0,0),p1=P(L,0),d0=P(0,w+14),d1=P(L,w+14),dm=P(L/2,w+24);s+=ar(d0[0],d0[1],d1[0],d1[1])+tx(dm[0]-8,dm[1],'length','end');
+ s+=ln(p0[0],p0[1],p1[0]+(sm?20:28),p0[1])+`<path d="M${f(p0[0]+75)} ${f(p0[1])}A75 75 0 0 0 ${f(p0[0]+75*c)} ${f(p0[1]-75*n)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(p0[0]+(sm?92:96),p0[1]+20,'angle');
+ s+=ar(p1[0]+(sm?14:18),p0[1],p1[0]+(sm?14:18),p1[1])+tx(p1[0]+(sm?6:28),(sm?p0[1]+20:(p0[1]+p1[1])/2+4),'dheight',sm?'middle':'start');
+ for(const [p,t] of [[p0,'port_a'],[p1,'port_b']])s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="6" fill="var(--bg)" stroke="var(--port)" stroke-width="3"/>`;s+=tx(p0[0]-(sm?14:0),p0[1]+44,'port_a',sm?'start':'middle')+tx(p1[0]+(sm?20:10),p1[1]-20,'port_b','middle');
+ $('psV').innerHTML=s;$('psO').innerHTML=T[k]}
+for(const i of 'RFAD')$('ps'+i).onclick=()=>{k=i;for(const j of 'RFAD')$('ps'+j).setAttribute('aria-pressed',i===j);draw()};small.addEventListener('change',draw);draw();
+}
+</script>

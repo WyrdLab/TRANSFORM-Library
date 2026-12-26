@@ -1,0 +1,23 @@
+<svg id="sfV" viewBox="0 0 760 320" role="img" aria-label="Pressure rise of a pump over its flow, at the nominal speed and at the calculated speed"></svg>
+<div class="ctl"><label for="sfM">Wanted flow <code>m_flow_ref</code>: <b id="sfMO"></b><input id="sfM" type="range" min="0" max="80" step="1" value="30"></label><label for="sfP">Pressure rise <code>dp</code>: <b id="sfPO"></b><input id="sfP" type="range" min="0.2" max="5" step="0.1" value="1.7"></label></div>
+<p class="read" id="sfR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// parabola of least squares through the four points of the example, times g; rho = 998.3 kg/m3, 1450 rpm
+const Q=[0,.025,.05,.075],HD=[40,37.5,30.6,18],g=9.80665,rho=998.3,N0=1450;
+const ABC=(()=>{const m=[0,1,2].map(i=>[0,1,2].map(j=>Q.reduce((a,q)=>a+q**(4-i-j),0)).concat(Q.reduce((a,q,l)=>a+q**(2-i)*g*HD[l],0)));for(let i=0;i<3;i++){for(let r=0;r<3;r++)if(r!==i){const f=m[r][i]/m[i][i];for(let c=i;c<4;c++)m[r][c]-=f*m[i][c]}}return m.map((r,i)=>r[3]/r[i])})();
+const speed=(m,dp)=>{const a=rho/N0**2*ABC[2],b=m/N0*ABC[1],c=m*m/rho*ABC[0]-dp;return(-b+Math.sqrt(b*b-4*a*c))/(2*a)},rise=(m,N)=>rho*(ABC[0]*(m/rho)**2+ABC[1]*m/rho*N/N0+ABC[2]*(N/N0)**2);window.speedForFlow=speed;window.speedABC=ABC;
+function draw(){const m=+$('sfM').value,dp=+$('sfP').value*1e5,N=speed(m,dp),s=box('sfV',320,320),L=s?40:52,R=s?348:742,T=30,B=258,top=6e5,X=v=>L+v/90*(R-L),Y=p=>B-p/top*(B-T);
+ let o=`<text class="m" x="${L}" y="16">pressure rise, bar</text><text class="m" x="${R}" y="${B+42}" text-anchor="end">flow, kg/s</text><defs><clipPath id="sfC"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath></defs>`;
+ for(const p of[0,2,4,6])o+=`<line x1="${L}" x2="${R}" y1="${Y(p*1e5)}" y2="${Y(p*1e5)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(p*1e5)+5}" text-anchor="end">${p}</text>`;
+ for(const v of[0,20,40,60,80])o+=`<text class="m" x="${X(v)}" y="${B+20}" text-anchor="middle">${v}</text>`;
+ const path=n=>{let d='';for(let i=0;i<=90;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(rise(i,n)).toFixed(1);return d};
+ o+=`<g clip-path="url(#sfC)"><path d="${path(N0)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="8 4"/><path d="${path(N)}" fill="none" stroke="var(--model)" stroke-width="3"/></g>`;
+ Q.forEach((q,i)=>{if(q*rho<=90)o+=`<circle cx="${X(q*rho)}" cy="${Y(rho*g*HD[i])}" r="5" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/>`});
+ o+=`<path d="M${L} ${Y(dp)}H${X(m)}V${B}" fill="none" stroke="var(--ink)" stroke-dasharray="3 4"/><circle cx="${X(m)}" cy="${Y(dp)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ o+=`<text x="${R}" y="16" text-anchor="end">${s?'dashed: 1450 rpm':'dashed: head curve at 1450 rpm, circles: its data'}</text>`;
+ $('sfV').innerHTML=o;$('sfMO').textContent=m+' kg/s';$('sfPO').textContent=(dp/1e5).toFixed(1)+' bar';$('sfR').innerHTML=`Speed <b>${N.toFixed(0)} rpm</b>: the solid curve passes through the wanted point. ${N>N0?'This is above the speed of the data; check that the pump may run so fast. ':''}${m/rho*N0/N>.075?'<b>The point lies beyond the last flow of the data.</b>':''}`}
+$('sfM').oninput=$('sfP').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

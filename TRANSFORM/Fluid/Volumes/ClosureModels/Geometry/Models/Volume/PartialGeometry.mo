@@ -49,5 +49,8 @@ equation
           Bitmap(extent={{-116,-100},{116,100}}, fileName=
               "modelica://TRANSFORM/Resources/Images/Icons/Geometry_genericVolume.jpg")}),
                                                                  Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>Base of the shapes of <code>nNodes</code> volumes in series, each with one cross section. A class that extends this one gives the cross sections, lengths and height changes.</p>
+</html>"));
 end PartialGeometry;

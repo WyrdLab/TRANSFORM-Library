@@ -12,11 +12,12 @@ equation
 <p>Writes the time and <code>x</code>, separated by a comma, to a text file every <code>dtime</code>, from time zero.</p>
 <h4>Use</h4>
 <ul>
-<li>The lines do not depend on the output interval of the simulation. The solver stops at each of them, so results of the model change slightly, within its tolerance.</li>
+<li>The lines do not depend on the output interval of the simulation. The solver stops at each of them, so results of the model can change slightly.</li>
 <li>If the run ends at a multiple of <code>dtime</code>, OpenModelica can leave out the last line or write one after the end.</li>
 <li>Lines are added to an existing file: delete it before a new run.</li>
 <li>Time and <code>x</code> are written with six significant digits.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/printToFile.html\">Checks, errors and text output</a> (web page).</p>
 </html>"), Icon(graphics={Ellipse(
           extent={{-100,100},{100,-100}},
           lineColor={0,0,0},

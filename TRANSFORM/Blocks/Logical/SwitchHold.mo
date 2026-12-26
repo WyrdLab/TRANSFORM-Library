@@ -28,6 +28,7 @@ equation
     defaultComponentName="switch",
     Documentation(info="<html>
 <p>At each change of <code>u2</code> the output takes the value that <code>u1</code> (<code>u2</code> becomes true) or <code>u3</code> (<code>u2</code> becomes false) has just before that instant, and holds it until the next change. Until the first change it holds the start value of <code>u1</code> or <code>u3</code>, chosen by <code>u2</code>. For an output that follows the selected input, use <a href=\"modelica://Modelica.Blocks.Logical.Switch\">Modelica.Blocks.Logical.Switch</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Logical/SwitchHold.html\">Timers and hold blocks</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),
         graphics={

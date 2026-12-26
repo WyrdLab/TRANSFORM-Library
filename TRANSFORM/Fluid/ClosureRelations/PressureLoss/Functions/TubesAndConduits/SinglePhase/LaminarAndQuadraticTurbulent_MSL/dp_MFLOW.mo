@@ -77,5 +77,6 @@ Laminar region:
 <li>It is the inverse of <code>dp_DP</code> only where both follow the quadratic law: above <code>Re_turbulent</code>, with a loss above <code>dp_small</code> and a flow above <code>m_flow_small</code>.</li>
 <li>For circular pipes only: friction follows from the diameter, and the cross-sectional areas in <code>IN_con</code> are not used.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/dp_MFLOW.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_MFLOW;

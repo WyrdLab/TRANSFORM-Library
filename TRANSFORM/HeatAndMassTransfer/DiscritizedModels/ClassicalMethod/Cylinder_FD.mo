@@ -172,7 +172,9 @@ equation
 <ul>
 <li>The ports are at the temperatures of the nodes. A node at a corner belongs to the port arrays of both faces that meet there, so the temperature can be fixed on only one of them; give the other one a heat flow rate, for example through a convection resistance.</li>
 <li>The nodes store the heat of a fixed mass: their size at the start of the run times the density at <code>Material.T_reference</code>. Give the radii and the length of the cold part. A size that changes during the run neither adds nor removes material.</li>
+<li>Outside the range of the material, <code>Material.T_lowest</code> to <code>Material.T_highest</code>, the run goes on with a warning and extrapolated properties. <code>Conduction_2D</code> stops there. The materials of this library take the two limits from <code>T_min</code> and <code>T_max</code>; a material built directly on <code>PartialAlloy</code> has no limits unless it sets them.</li>
 <li>The elements of <code>q_ppp_input[nR, nZ]</code> and <code>Ts_start[nR, nZ]</code> count from the inner radius outward and from the bottom up.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylinder_FD.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end Cylinder_FD;

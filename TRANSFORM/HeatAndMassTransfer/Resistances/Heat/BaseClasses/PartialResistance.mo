@@ -10,7 +10,8 @@ partial model PartialResistance "Base thermal resistance model"
         iconTransformation(extent={{60,-10},{80,10}})));
 equation
   port_a.Q_flow + port_b.Q_flow = 0;
-  port_a.Q_flow = (port_a.T - port_b.T)/R;
+  // Not divided by R, which may be 0
+  port_a.Q_flow*R = port_a.T - port_b.T;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                                Bitmap(extent={{-70,-70},{70,70}},
             fileName="modelica://TRANSFORM/Resources/Images/Icons/resistanceHeat.png"),
@@ -21,6 +22,6 @@ equation
           visible=showName)}),                                   Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Base of the thermal resistances: the heat flow rate from <code>port_a</code> to <code>port_b</code> is <code>(port_a.T - port_b.T)/R</code>, and a class that extends it sets only <code>R</code>. The resistance stores no heat, so the heat flow rate is the same at both ports at every instant; <code>Volumes.SimpleWall</code> and <code>DiscritizedModels.Conduction_1D</code> are walls that store heat.</p>
+<p>Base of the thermal resistances: the heat flow rate from <code>port_a</code> to <code>port_b</code> times <code>R</code> is <code>port_a.T - port_b.T</code>, also with <code>R = 0</code>, and a class that extends it sets only <code>R</code>. The resistance stores no heat, so the heat flow rate is the same at both ports at every instant; <code>Volumes.SimpleWall</code> and <code>DiscritizedModels.Conduction_1D</code> are walls that store heat.</p>
 </html>"));
 end PartialResistance;

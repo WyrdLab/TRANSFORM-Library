@@ -102,10 +102,10 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     annotation (Dialog(tab="Initialization", enable=not use_history));
   parameter Boolean use_history=false "= true to start precursors and decay heat from a power history"
     annotation (Dialog(tab="Kinetics", group="Decay-Heat"));
-  parameter SI.Power[:,2] history=fill(
+  parameter Real[:,2] history=fill(
       0,
       0,
-      2) "Power history up to the start of the run, rows of {time, power}" annotation (Dialog(
+      2) "Power history up to the start of the run, rows of {time in s, power in W}" annotation (Dialog(
       tab="Kinetics",
       group="Decay-Heat",
       enable=use_history));
@@ -224,8 +224,8 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     "Change in decay constants for each fission product" annotation (Dialog(tab=
          "Parameter Change", group="Inputs: Fission Products"));
   parameter SI.Volume V_start(fixed=false)
-    "Fuel volume that holds the fission products"
-    annotation (Dialog(tab="Initialization"));
+    "Calculated: V at the start. Set V, not this"
+    annotation (Dialog(tab="Initialization", enable=false));
   input SI.Volume V=0.1 "Fuel volume that holds the fission products"
     annotation (Dialog(group="Inputs: Fission Products"));
   parameter SItf.ExtraPropertyExtrinsic mCs_start[nFP]=
@@ -266,9 +266,10 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     annotation (Dialog(tab="Advanced"));
 initial equation
   V_start = V;
+  // Without use_history the table is not used, so nothing in it may stop the run
   (Cs_start_history,Es_start_history) =
     TRANSFORM.Nuclear.ReactorKinetics.Functions.Initial_powerBased_powerHistory(
-    history,
+    if use_history then history else zeros(size(history, 1), 2),
     lambdas_start,
     alphas_start,
     Beta_start,
@@ -281,6 +282,9 @@ initial equation
       Q_fission =Q_fission_start;
     elseif energyDynamics == Dynamics.SteadyStateInitial then
       der(Q_fission) = 0;
+      assert(noEvent(Q_fission > (if Q_external > 0 then 0 else 1e-6*Q_nominal)),
+        "The reactor starts without power (Q_fission = " + String(Q_fission) + " W). SteadyStateInitial searches a steady power: without a neutron source (Q_external) this is zero unless the total reactivity is exactly zero, and with a source it is positive only for a negative reactivity. To start at Q_fission_start set energyDynamics = FixedInitial.",
+        AssertionLevel.warning);
     end if;
   end if;
   if traceDynamics == Dynamics.FixedInitial then
@@ -538,10 +542,13 @@ equation
 <li>Reactivity is an absolute fraction, not pcm or dollars: 1 pcm is 1e-5. A feedback adds <code>alphas_feedback*(vals_feedback - vals_feedback_reference)</code>, so with a negative coefficient a rising value lowers the reactivity.</li>
 <li>Fission products count with the change of their reactivity from that of <code>mCs_start</code>, additional substances (<code>mCs_add</code>) in full. A steady start without a neutron source needs <code>rho</code> = 0; otherwise zero power is the only steady state.</li>
 <li>The model gives the additional substances the neutron flux of the fuel, so only their number of atoms counts, not the volume that holds them.</li>
+<li>Start with <code>energyDynamics = FixedInitial</code>. With <code>SteadyStateInitial</code> a neutron source or a feedback that depends on the power must set the level of the power; otherwise it can start at zero, with a warning.</li>
 <li>Unless given, the start values of precursors, decay heat and fission products are those of long operation at <code>Q_fission_start</code>. Products that neither decay nor absorb neutrons have no such equilibrium and start from 0: to count those of earlier operation, give <code>mCs_start</code>.</li>
 <li><code>use_history</code> sets only precursors and decay heat: set <code>Q_fission_start</code> to the last fission power of the history yourself. A history begins without precursors or decay heat, so let it cover the operation before the event.</li>
-<li>Decay heat comes only from <code>Data_DH</code>; the decay energies in <code>Data_FP</code> are not added.</li>
+<li>Decay heat comes only from <code>Data_DH</code>; the decay energies in <code>Data_FP</code> are not added. With <code>Data_DH</code>, leave the decay heat out of <code>w_f_start</code>, or the neutron flux is too low.</li>
+<li>The shares <code>fissionSources_start</code> and each row of <code>fissionTypes_start</code> must add up to 1; with fission products a warning says when they do not.</li>
 <li>With fission products, give <code>V</code> and <code>SigmaF_start</code> of the fuel: they set the neutron flux and the reactivity of the products. The precursors <code>Cs</code> are in watts: multiply by <code>Lambda*nu_bar/w_f</code> for atoms.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/PointKinetics_L1_powerBased.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end PointKinetics_L1_powerBased;

@@ -20,5 +20,6 @@ algorithm
     Documentation(info="<html>
 <p>Specific entropy as a function of temperature only: <code>s0</code> plus the integral of <code>cp/T</code> from <code>T0</code> to <code>T</code>, with the temperature in K. The heat capacity <code>cp</code> is the polynomial <code>poly_Cp</code>, of any degree, that <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased\">TableBased</a> fits to <code>tableHeatCapacity</code> of the medium. The integral is exact for tables in K and for tables in degrees Celsius.</p>
 <p>The effect of pressure on the entropy is left out. It is zero for a liquid whose density does not change with temperature.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/s_T.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end s_T;

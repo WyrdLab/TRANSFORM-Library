@@ -11,5 +11,6 @@ algorithm
   Bo := g_n.*(rho_l-rho_v).*L.*L./sigma;
   annotation (Documentation(info="<html>
 <p>Ratio of gravitational to surface tension forces: <code>Bo = g_n*(rho_l - rho_v)*L^2/sigma</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/BondNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end BondNumber;

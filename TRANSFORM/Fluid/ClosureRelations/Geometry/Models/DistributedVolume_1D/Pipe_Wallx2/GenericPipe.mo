@@ -19,5 +19,6 @@ model GenericPipe "Generic with two walls | Values for each volume"
 <ul>
 <li>The outer wall is as thick as the inner one unless <code>ths_wall_2</code> is set.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wallx2/GenericPipe.html\">Shape of a pipe with walls</a> (web page).</p>
 </html>"));
 end GenericPipe;

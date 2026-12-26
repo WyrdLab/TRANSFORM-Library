@@ -122,5 +122,6 @@ q_ppp[i, j] = (q_ppp_vol[j - 1] + q_ppp_vol[j])/2
 <li>The nodes have to be evenly spaced, and the power of a section is spread evenly over its cross section.</li>
 <li>A node between two sections gets the mean of the two, so a step in the power profile is smoothed.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Interfaces/AxialPowToNodeVolHeat_2DCyl.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end AxialPowToNodeVolHeat_2DCyl;

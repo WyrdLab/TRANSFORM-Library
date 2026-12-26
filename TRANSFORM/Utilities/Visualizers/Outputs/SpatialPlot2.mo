@@ -105,5 +105,6 @@ model SpatialPlot2 "Two curves in a frame, each with its own axes"
 <li>The points and axes of curve 2 are those of curve 1 unless they are set. Compare the values at both sides of the frame before comparing the curves.</li>
 <li>The curves may have different numbers of points. Then set both <code>x2</code> and <code>y2</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Outputs/SpatialPlot2.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end SpatialPlot2;

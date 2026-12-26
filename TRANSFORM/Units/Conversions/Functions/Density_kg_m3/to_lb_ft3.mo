@@ -5,5 +5,6 @@ algorithm
   y := u/0.453592*(12^3*0.0254^3);
   annotation (Documentation(info="<html>
 <p>Converts a density from kilograms per cubic meter to pounds per cubic foot: <code>y = u*0.3048^3/0.453592</code>. The pound is the avoirdupois pound of 0.45359237 kg, rounded here to 0.453592 kg.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Density_kg_m3/to_lb_ft3.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_lb_ft3;

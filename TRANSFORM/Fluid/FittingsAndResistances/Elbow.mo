@@ -46,9 +46,16 @@ equation
     Documentation(info="<html>
 <p>Loss of a smooth round pipe bend in turbulent flow. <code>K</code> includes the wall friction along the bend, so leave the bend out of the length of the neighboring pipes.</p>
 <h4>Equations</h4>
-<p><code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a> is the correlation of [Rennels2012] for wall friction, turning and secondary flow.</p>
+<p><code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe. <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a> is the correlation of [Rennels2012] for wall friction, turning and secondary flow.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+<li>The loss of one bend alone, without the effect of other fittings close by.</li>
+<li>A change of height in the bend is not included: put it into a neighboring pipe.</li>
+</ul>
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
 <p>Cross-checked against: Bell, C. <i>fluids</i>, <code>fluids.fittings.bend_rounded</code> (method \"Rennels\").</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Elbow.html\">Pipe bends</a> (web page).</p>
 </html>"));
 end Elbow;

@@ -28,5 +28,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p><code>linspace_3Dface</code> applied to each of <code>m</code> sets of six face values, for
 example the start concentrations of several trace substances.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspaceRepeat_3Dface.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspaceRepeat_3Dface;

@@ -1,0 +1,22 @@
+<svg id="cfv" viewBox="0 0 760 330" role="img" aria-label="Heat transfer coefficient over the temperature difference"></svg><div class="ctl"><label for="cfL">Height of the plate in m: <b id="cfLO"></b><input id="cfL" type="range" min="-1.3" max="0.7" step="0.01" value="-0.3"></label><label for="cfT">Saturation minus wall temperature in K: <b id="cfTO"></b><input id="cfT" type="range" min="0" max="1.6" step="0.01" value="1.3"></label></div><p class="read" id="cfO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),lg=Math.log10,cb=Math.cbrt;const nf=x=>{x=+x;const a=x>=1000?String(Math.round(+x.toPrecision(3))):String(+x.toPrecision(3));return x>=1000?a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):a};
+const chart=(id,o)=>{const s=small.matches,n=o.C.filter(c=>c.n).length,K=s?1:(o.k||2),R=Math.ceil(n/K),W=s?360:760,t=(o.yl?22:10)+R*20,H=t+(s?230:240)+44,b=H-44,l=s?48:60,r=W-14,v=$(id);v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');
+ const ax=(a,p,q)=>{const g=a[2]?lg:x=>x;return x=>p+(g(x)-g(a[0]))/(g(a[1])-g(a[0]))*(q-p)},X=ax(o.x,l,r),Y=ax(o.y,b,t);let h='';
+ for(const z of o.band||[])h+=`<rect x="${X(z[0]).toFixed(1)}" y="${Y(z[3]).toFixed(1)}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="${(Y(z[2])-Y(z[3])).toFixed(1)}" fill="var(--mute)" opacity=".18"/>`;
+ for(const y of o.yt)if(y>=o.y[0]&&y<=o.y[1])h+=`<path d="M${l} ${Y(y).toFixed(1)}H${r}" stroke="var(--rule)"/><text x="${l-6}" y="${(Y(y)+5).toFixed(1)}" text-anchor="end">${nf(y)}</text>`;
+ o.xt.forEach((x,i)=>{const e=Math.abs(X(x)-r)<14;h+=`<path d="M${X(x).toFixed(1)} ${t}V${b}" stroke="var(--rule)"/>`;if(!s||!o.skip||!o.skip.includes(x))h+=`<text x="${X(x).toFixed(1)}" y="${b+18}" text-anchor="${e?'end':'middle'}">${nf(x)}</text>`});
+ let q=0;for(const c of o.C){const D=['',''];let was=[0,0];for(let i=0;i<=300;i++){const u=i/300,x=o.x[2]?10**(lg(o.x[0])+u*(lg(o.x[1])-lg(o.x[0]))):o.x[0]+u*(o.x[1]-o.x[0]),y=c.f(x),j=c.r&&(x<c.r[0]||x>c.r[1])||c.d?1:0,ok=Number.isFinite(y)&&y>=o.y[0]&&y<=o.y[1];if(ok)D[j]+=(was[j]?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);was=j?[0,ok]:[ok,0]}
+  D.forEach((d,j)=>{if(d)h+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="${c.w||3}"${j?' stroke-dasharray="5 5"':''}/>`});
+  if(c.n){const cx=l+(q%K)*((r-l)/K),cy=12+Math.floor(q/K)*20;h+=`<path d="M${cx} ${cy}h26" stroke="${c.c}" stroke-width="${c.w||3}"${c.d?' stroke-dasharray="5 5"':''}/><text x="${cx+33}" y="${cy+5}">${c.n}</text>`;q++}}
+ for(const p of o.P||[])if(p[1]>=o.y[0]&&p[1]<=o.y[1])h+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" fill="${p[2]}" stroke="var(--bg)" stroke-width="2"/>`;
+ h+=`<text x="${(l+r)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`+(o.yl?`<text class="m" x="${l}" y="${t-7}">${o.yl}</text>`:'');v.innerHTML=h};
+const k=.6773,rl=961.9,mu=2.974e-4,cp=4211,rg=.5977,h=2.257e6;const al=(L,d)=>{const hp=h*(1+.68*cp*d/h);return .943*(rl*9.80665*(rl-rg)*hp*L**3/(mu*k*Math.max(d,.001)))**.25*k/L},re=(L,d)=>al(L,d)*d*L/((h+.68*cp*d)*mu);window.condensateFilm={al,re};
+const lim=(L,z)=>{let a=-3,b=4;for(let i=0;i<60;i++){const m=(a+b)/2;re(L,10**m)>z?b=m:a=m}return 10**a};
+function draw(){const L=10**+$('cfL').value,d=10**+$('cfT').value,r=re(L,d),a=al(L,d),d1=lim(L,7),d2=lim(L,400),c=(lo,hi)=>x=>x>=lo&&x<=hi?al(L,x)/1000:NaN;$('cfLO').textContent=nf(L);$('cfTO').textContent=nf(d);
+ chart('cfv',{x:[.1,50,1],y:[1,100,1],xt:[.1,1,10,50],yt:[1,2,5,10,20,50,100],xl:'Saturation minus wall temperature in K',yl:'Coefficient in kW/(m²·K)',k:3,C:[{f:c(0,d1),c:'var(--model)',n:'Smooth film'},{f:c(d1,d2),c:'#b45309',d:1,n:'Ripples'},{f:c(d2,1e9),c:'#dc2626',d:1,w:1.5,n:'Turbulent film'}],P:[[d,a/1000,r<=7?'var(--model)':r<400?'#b45309':'#dc2626']]});
+ $('cfO').innerHTML=`Coefficient <b>${nf(a)}</b> W/(m²·K), Reynolds number of the film at the lower edge <b>${nf(r)}</b>: ${r<=7?'smooth film, the theory holds.':r<400?'ripples, the real coefficient is higher, by up to about 20\u00a0%.':'turbulent film, the theory does not hold.'}`}
+for(const i of['cfL','cfT'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

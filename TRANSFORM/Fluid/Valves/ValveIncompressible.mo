@@ -14,7 +14,7 @@ model ValveIncompressible "Valve for (almost) incompressible fluids"
   //SI.AbsolutePressure dp_turbulent_=if not use_Re then dp_small else
   //  max(dp_small, m_flow_turbulent^2/(max(relativeFlowCoefficient,0.001)^2*Av^2*(Medium.density(state_a) + Medium.density(state_b))/2));
   // substitute m_flow_turbulent into dp_turbulent
-  SI.AbsolutePressure dp_turbulent = if not use_Re then dp_small else
+  SI.AbsolutePressure dp_turbulent = if not use_Re or noEvent(abs(Av) <= Modelica.Constants.small) then dp_small else
     max(dp_small, (Medium.dynamicViscosity(state_a) + Medium.dynamicViscosity(state_b))^2*pi/8*Re_turbulent^2
                   /(max(relativeFlowCoefficient,0.001)*Av*(Medium.density(state_a) + Medium.density(state_b)))) "Pressure drop below which the flow curve is regularized";
 protected
@@ -26,6 +26,9 @@ initial equation
     "Determination of Av by the operating point";
   end if;
 equation
+  // Not among the initial equations: there it makes a tool solve the flow for the start, which can fail at zero flow
+  assert(noEvent(not use_Re or CvData <> CvTypes.OpPoint or dp_turbulent*max(valveCharacteristic(opening_actual), 0.001) <= 0.2*dp_nominal*valveCharacteristic(opening_nominal)), "The flow at the nominal operating point is not turbulent (use_Re = true), so the valve passes less than m_flow_nominal there. Give Av, Kv or Cv instead, or set use_Re = false.",
+    AssertionLevel.warning);
   // m_flow = valveCharacteristic(opening)*Av*sqrt(d)*sqrt(dp);
   relativeFlowCoefficient = valveCharacteristic(opening_actual);
   if checkValve then
@@ -60,6 +63,11 @@ equation
 annotation (
 Documentation(info="<html>
 <p>Valve model according to the IEC 534/ISA S.75 standards for valve sizing, incompressible fluids. It suits liquids. It can also be used with gases, provided that the pressure drop is lower than 0.2 times the absolute pressure at the inlet, so that the fluid density does not change much inside the valve. <a href=\"modelica://TRANSFORM.Fluid.Valves.BaseClasses.PartialValve\">BaseClasses.PartialValve</a> explains the flow coefficients, the opening and the check valve option.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Choking is not calculated: where the flow would choke, the valve passes too much. Use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveCompressible\">ValveCompressible</a> for gases and <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveVaporizing\">ValveVaporizing</a> for liquids that may boil in the valve.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveIncompressible.html\">Control valves with a flow coefficient</a> (web page).</p>
 </html>",
   revisions="<html>
 <ul>

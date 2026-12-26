@@ -1,0 +1,17 @@
+<svg id="sjS" viewBox="0 0 760 300" role="img" aria-label="Concentration of hydrogen in the gas, through a steel wall and behind it"></svg>
+<div class="ctl"><label for="sjP">Pressure of the hydrogen: <b id="sjPo"></b><input id="sjP" type="range" min="0" max="6" step="0.1" value="5"></label><label for="sjK">Temperature: <b id="sjKo"></b><input id="sjK" type="range" min="500" max="1200" step="10" value="870"></label></div>
+<p class="read" id="sjT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const Rg=8.314462618,wall=(p,T)=>{const Kg=1/(Rg*T),Ks=.427*Math.exp(-13900/(Rg*T)),D=6.32e-7*Math.exp(-47800/(Rg*T)),C=Ks*Math.sqrt(p);return{g:p*Kg,C,J:D*C/.002}};window.solubilityJump=wall;
+const e=v=>{if(v>=.01&&v<1000)return v.toPrecision(3);const n=Math.floor(Math.log10(v)+1e-12);return(v/10**n).toFixed(2)+'·10<sup>'+String(n).replace('-','−')+'</sup>'},pr=p=>p>=1e5?(p/1e5).toPrecision(2)+' bar':p>=1000?(p/1000).toPrecision(2)+' kPa':p.toPrecision(2)+' Pa';
+function draw(){const p=10**+$('sjP').value,T=+$('sjK').value,r=wall(p,T),s=box('sjS',300,300),x0=s?12:40,w=s?336:680,a=x0+w*.33,b=x0+w*.67,H=250,m=Math.max(r.g,r.C),Y=v=>H-180*v/m;let o='';
+ o+=`<rect x="${a}" y="36" width="${b-a}" height="${H-36}" fill="var(--rule)" opacity=".5"/><line x1="${x0}" x2="${x0+w}" y1="${H}" y2="${H}" stroke="var(--mute)"/>`;
+ o+=`<path d="M${x0} ${Y(r.g)}H${a}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="M${a} ${Y(r.g)}V${Y(r.C)}" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4" fill="none"/><path d="M${a} ${Y(r.C)}L${b} ${H}H${x0+w}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ [['gas',x0+w*.165],['steel, 2 mm',(a+b)/2],['no hydrogen',x0+w*.835]].forEach(q=>o+=`<text class="m" x="${q[1]}" y="${H+22}" text-anchor="middle">${q[0]}</text>`);
+ o+=`<text x="${a+8}" y="54">jump</text><text class="m" x="${x0}" y="22">Concentration, the higher one fills the height</text>`;$('sjS').innerHTML=o;$('sjPo').textContent=pr(p);$('sjKo').textContent=T+' K';
+ $('sjT').innerHTML=`Gas: <b>${e(r.g)} mol/m³</b>. Steel at its surface: <b>${e(r.C)} mol/m³</b>. Flow through the wall: <b>${e(r.J)} mol/(m² s)</b>.`}
+$('sjP').oninput=$('sjK').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

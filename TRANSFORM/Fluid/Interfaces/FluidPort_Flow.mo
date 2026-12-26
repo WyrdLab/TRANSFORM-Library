@@ -23,5 +23,6 @@ connector FluidPort_Flow
           fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
 <p>Fluid connector of a component that determines the mass flow at the port. Its variables and their signs are explained on <a href=\"modelica://TRANSFORM.Fluid.Interfaces.FluidPort_State\">FluidPort_State</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Interfaces/FluidPort_Flow.html\">Connectors</a> (web page).</p>
 </html>"));
 end FluidPort_Flow;

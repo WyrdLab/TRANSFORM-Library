@@ -17,6 +17,9 @@ partial package PartialAlloy "Partial material properties (base package of all m
     "Default value for specific enthalpy of medium (for initialization)";
   constant Boolean use_constantDensity = false "=true to have density constant at T_density if a temperature dependent function for density exists";
   constant Temperature T_density = T_reference "Reference temperature for constant density calculations";
+  // Not named T_min and T_max: a material built on this package may declare its own
+  constant SI.Temperature T_lowest = 0 "Lowest temperature valid for the material: default no limit";
+  constant SI.Temperature T_highest = Modelica.Constants.inf "Highest temperature valid for the material: default no limit";
 
   replaceable record ThermodynamicState
     "Minimal variable set that is available as input argument to every medium function"

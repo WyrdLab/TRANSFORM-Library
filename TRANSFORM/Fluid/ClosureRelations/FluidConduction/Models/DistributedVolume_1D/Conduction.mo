@@ -29,5 +29,6 @@ Q_flows[i] = (T[i] - T[i+1])/(dz[i]/(2*k[i]*A[i]) + dz[i+1]/(2*k[i+1]*A[i+1]))
 <li>The medium must provide a thermal conductivity.</li>
 </ul>
 <p>What happens at the ports, and with flow, is on the page of <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/FluidConduction/Models/DistributedVolume_1D/Conduction.html\">Heat conduction along the fluid in a pipe</a> (web page).</p>
 </html>"));
 end Conduction;

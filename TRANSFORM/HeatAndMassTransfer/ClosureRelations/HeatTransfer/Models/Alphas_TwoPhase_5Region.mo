@@ -134,5 +134,6 @@ equation
 <ul>
 <li><code>x_CHF</code> is one value for all segments, by default the lowest of them. <code>dx_CHF</code> is the half width of the change there, above 0 and at most 0.5, and <code>x_CHF</code> acts as at most <code>1 - dx_CHF</code>, so that dry steam has the vapor coefficient.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Alphas_TwoPhase_5Region.html\">Heat transfer models for a convection resistance</a> (web page).</p>
 </html>"));
 end Alphas_TwoPhase_5Region;

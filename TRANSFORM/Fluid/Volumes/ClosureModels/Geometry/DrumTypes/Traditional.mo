@@ -19,8 +19,6 @@ algorithm
   // is for rounding in an empty or full cap.
   assert(noEvent(V_liquid >= -1e-6*V_total and V_liquid <= (1 + 1e-6)*V_total), "The liquid volume is below 0 or larger than the vessel");
   surfaceArea_Wall_total :=A_1w + A_2w + A_3w;
-  crossArea_liquid :=1;
-  crossArea_vapor :=1;
   level := smooth(1,noEvent(
              if V_liquid < V_1 then
                r_1 - 2*r_1*sin(asin(min(1, (V_1 - V_liquid)/V_1))/3)
@@ -43,6 +41,9 @@ algorithm
                A_1w + 2*pi*r_2*(level - r_1)
              else
                A_1w + A_2w + A_3w - 2*pi*r_3*(r_3 - (level - h_2 - r_1))));
+  // Volume over height, and in a region without height the area at its boundary
+  crossArea_liquid := noEvent(if level > 1e-6*height_total then V_liquid/level else surfaceArea_VL);
+  crossArea_vapor := noEvent(if level_vapor > 1e-6*height_total then V_vapor/level_vapor else surfaceArea_VL);
   Region := noEvent(if level < r_1 then
                  1
                elseif (level >= r_1 and level <= h_2+r_1) then
@@ -76,5 +77,6 @@ algorithm
           pattern=LinePattern.Dash),
         Line(points={{-52,-18}}, color={0,0,0})}), Documentation(info="<html>
 <p>Vessel with a cylinder between two caps. The caps are full hemispheres, so they add <code>r_1</code> and <code>r_3</code> to the height of the vessel.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/Traditional.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end Traditional;

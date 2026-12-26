@@ -1,0 +1,21 @@
+<svg id="vhV" viewBox="0 0 760 300" role="img" aria-label="Inclined volume with its length, its angle and the heights of its two ports"></svg>
+<div class="ctl"><label for="vhA"><code>angle</code>: <b id="vhAO"></b><input id="vhA" type="range" min="-90" max="90" step="5" value="30"></label></div>
+<p class="read" id="vhO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const rise=(L,q)=>L*Math.sin(q);
+function draw(){const g=+$('vhA').value,q=g*Math.PI/180,sm=box('vhV',300,300),cx=sm?160:330,cy=150,L=190,w=30,c=Math.cos(q),n=Math.sin(q),P=(u,v)=>[cx+u*c-v*n,cy-u*n-v*c],pt=(u,v)=>P(u,v).map(f).join(' ');
+ const a=P(-L/2,0),b=P(L/2,0),d0=P(-L/2,w+14),d1=P(L/2,w+14),dm=P(0,w+30),X=sm?290:560;let s=`<path d="M${pt(-L/2,-w)}L${pt(L/2,-w)}L${pt(L/2,w)}L${pt(-L/2,w)}z" fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"/>`;
+ s+=ar(d0[0],d0[1],d1[0],d1[1])+tx(dm[0],dm[1]+4,'length',Math.abs(n)<.35?'middle':n>0?'end':'start')+tx(cx,cy-9,'p')+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--ink)"/>`;
+ s+=ln(a[0],a[1],X+8,a[1])+ln(b[0],b[1],X+8,b[1]);if(Math.abs(b[1]-a[1])>16)s+=ar(X,a[1],X,b[1]);s+=tx(sm?X+(Math.abs(n)>.3?6:-6):X+12,Math.abs(b[1]-a[1])>16?cy+5:sm?cy+24:cy-14,'dheight','start').replace('text-anchor="start"',sm?'text-anchor="middle" transform="translate(16 0)"':'text-anchor="start"');
+ for(const [p,t,e] of [[a,'port_a',-1],[b,'port_b',1]])s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="7" fill="var(--bg)" stroke="var(--port)" stroke-width="3"/>`+(Math.abs(c)>.5?tx(p[0]+e*12*c,p[1]+(e*n>0?-14:e*n<0?24:(-16)),t,e<0?'end':'start'):tx(p[0]-(n>0?-38:38)*1.05,p[1]+(e*n>0?-8:18),t,n>0?'start':'end'));
+ $('vhV').innerHTML=s;$('vhAO').textContent=String(g).replace('-','\u2212')+'°';const h=rise(3,q),dp=h*995.586*9.80665/1000,z=x=>(Math.abs(x)<5e-3?0:x);
+ $('vhO').innerHTML=`Water in a vessel of 3 m: <code>dheight</code> = <b>${z(h).toFixed(2).replace('-','\u2212')} m</b>. The pressure at <code>port_a</code> is <b>${Math.abs(z(dp)).toFixed(1)} kPa</b> ${dp<-.05?'lower than':dp>.05?'higher than':'different from'} that at <code>port_b</code>, and that of the volume lies halfway.`.replace('is <b>0.0 kPa</b> different from that at <code>port_b</code>, and that of the volume lies halfway','equals that at <code>port_b</code>')}
+$('vhA').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

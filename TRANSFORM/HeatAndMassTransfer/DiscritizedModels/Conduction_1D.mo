@@ -300,5 +300,6 @@ equation
 <ul>
 <li><code>velocity_1</code> is for a solid that moves through the component, such as a wire being drawn. A positive <code>velocity_1</code> moves material from <code>port_a1</code> toward <code>port_b1</code>. Material that enters at a port has the enthalpy of the material at that port's temperature, and the enthalpy it carries is part of the port's heat flow rate. Its mass flow rate is <code>velocity_1*ds_reference*crossAreas_1</code>. The volumes keep their mass, so the size must not change in time, and the cross-section and <code>ds_reference</code> must be the same along dimension 1; otherwise more material enters a volume than leaves it, or less.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html\">Heat conduction in a solid</a> (web page).</p>
 </html>"));
 end Conduction_1D;

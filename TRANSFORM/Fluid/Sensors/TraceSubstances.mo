@@ -38,5 +38,6 @@ annotation (defaultComponentName="traceSubstance",
         Line(points={{0,-26},{0,-100}}, color={0,127,255})}),
   Documentation(info="<html>
 <p>One trace substance in the fluid that arrives at a connection. The amount is per mass of fluid, not per volume. It is a one port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/TraceSubstances.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end TraceSubstances;

@@ -16,8 +16,6 @@ algorithm
   // is for rounding in an empty or full cap.
   assert(noEvent(V_liquid <= (1 + 1e-6)*V_total), "The liquid volume is larger than the vessel");
   surfaceArea_Wall_total :=A_1w + A_2w;
-  crossArea_liquid :=1;
-  crossArea_vapor :=1;
   level :=smooth(1, noEvent(if V_liquid <= V_1 then V_liquid/A_1c else h_1 +
     2*r_2*sin(asin(min(1, (V_liquid - V_1)/V_2))/3)));
   level_vapor := height_total - level;
@@ -25,6 +23,9 @@ algorithm
     level - h_1)^2)));
   surfaceArea_WL :=smooth(1, noEvent(if V_liquid < V_1 then 2*pi*r_1*level else
     A_1w + A_2w - 2*pi*r_2*(r_2 - (level - h_1))));
+  // Volume over height, and in a region without height the area at its boundary
+  crossArea_liquid := noEvent(if level > 1e-6*height_total then V_liquid/level else surfaceArea_VL);
+  crossArea_vapor := noEvent(if level_vapor > 1e-6*height_total then V_vapor/level_vapor else surfaceArea_VL);
   Region :=noEvent(if level < h_1 then 1 else 2);
   surfaceArea_WV :=surfaceArea_Wall_total - surfaceArea_WL;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -58,5 +59,6 @@ surfaceArea_VL = pi*(r_2^2 - z^2)</pre>
 <ul>
 <li>A liquid volume larger than the vessel stops the run with a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/Traditional_topcap.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end Traditional_topcap;

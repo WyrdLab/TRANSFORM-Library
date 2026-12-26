@@ -17,28 +17,24 @@ model MassFlowSource_T
     annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter Medium.MassFlowRate m_flow = 0
     "Fixed mass flow rate going out of the fluid port"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_m_flow_in));
+    annotation (Dialog(enable = not use_m_flow_in));
   parameter Medium.Temperature T = Medium.T_default
     "Fixed value of temperature"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_T_in));
+    annotation (Dialog(enable = not use_T_in));
   parameter Medium.MassFraction X[Medium.nX] = Medium.X_default
     "Fixed value of composition"
-    annotation (Evaluate = true,
-                Dialog(enable = (not use_X_in) and Medium.nXi > 0));
+    annotation (Dialog(enable = (not use_X_in) and Medium.nXi > 0));
   parameter Medium.ExtraProperty C[Medium.nC](
        quantity=Medium.extraPropertiesNames)=fill(0, Medium.nC)
     "Fixed values of trace substances"
-    annotation (Evaluate=true,
-                Dialog(enable = (not use_C_in) and Medium.nC > 0));
-  Modelica.Blocks.Interfaces.RealInput m_flow_in     if use_m_flow_in
+    annotation (Dialog(enable = (not use_C_in) and Medium.nC > 0));
+  Modelica.Blocks.Interfaces.RealInput m_flow_in(unit="kg/s") if use_m_flow_in
     "Prescribed mass flow rate going out of the fluid port"
     annotation (Placement(transformation(extent={{-120,60},{-80,100}}), iconTransformation(extent={{-120,60},{-80,100}})));
-  Modelica.Blocks.Interfaces.RealInput T_in         if use_T_in
+  Modelica.Blocks.Interfaces.RealInput T_in(unit="K") if use_T_in
     "Prescribed fluid temperature"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}}), iconTransformation(extent={{-140,20},{-100,60}})));
-  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX]
+  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX](each unit="1")
                                                      if use_X_in
     "Prescribed fluid composition"
     annotation (Placement(transformation(extent={{-140,-60},{-100,-20}})));
@@ -47,11 +43,11 @@ model MassFlowSource_T
     "Prescribed boundary trace substances"
     annotation (Placement(transformation(extent={{-120,-100},{-80,-60}})));
 protected
-  Modelica.Blocks.Interfaces.RealInput m_flow_in_internal
+  Modelica.Blocks.Interfaces.RealInput m_flow_in_internal(unit="kg/s")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput T_in_internal
+  Modelica.Blocks.Interfaces.RealInput T_in_internal(unit="K")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX]
+  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX](each unit="1")
     "Needed to connect to conditional connector";
   Modelica.Blocks.Interfaces.RealInput C_in_internal[Medium.nC]
     "Needed to connect to conditional connector";
@@ -138,5 +134,6 @@ equation
           textString="C")}),
     Documentation(info="<html>
 <p>Supplies a set mass flow at a set temperature, whatever the pressure at the port, for single phase fluid. When the temperature, the composition and the trace substances have an effect, and what to connect, is on the page of <a href=\"modelica://TRANSFORM.Fluid.BoundaryConditions\">BoundaryConditions</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/BoundaryConditions/MassFlowSource_T.html\">Mass flow source</a> (web page).</p>
 </html>"));
 end MassFlowSource_T;

@@ -4,11 +4,10 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
   import TRANSFORM.Units.Conversions.Functions.Time_s.from_hr;
   import TRANSFORM.Math.linspace_1D;
   import Modelica.Fluid.Types.Dynamics;
-  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium,
-  m_flow(min=0)) "Fluid port a (design inlet)"
+  // No limits of m_flow: Dymola takes them as a fact and would drop the enthalpy of a reversed flow
+  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium) "Fluid port a (design inlet)"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium,
-  m_flow(max=0)) "Fluid port b (design outlet)"
+  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b (design outlet)"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
   replaceable package Medium = Modelica.Media.IdealGases.SingleGases.He (
         extraPropertiesNames={"dummy"}) constrainedby Modelica.Media.Interfaces.PartialMedium
@@ -21,7 +20,7 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
   input SI.SpecificVolume K[Medium.nC]=fill(1e3, Medium.nC)
     "Dynamic adsorption coefficient"
     annotation (Dialog(group="Inputs"));
-  input SI.Energy Qs_decay[Medium.nC]=fill(1, Medium.nC)
+  input SI.Energy Qs_decay[Medium.nC]=fill(0, Medium.nC)
     "Energy released per decay" annotation (Dialog(group="Inputs"));
   parameter Boolean use_tau=true
     "= true to enter tau_res in the dialog, false to enter mAdsorber; a given mAdsorber always counts";
@@ -38,7 +37,7 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
 //   input SI.PressureDifference dp=1
 //     "Pressure drop across adsorber bed (dp = port_a.p - port_b.p)"
 //     annotation (Dialog(group="Inputs"));
-  input SI.Density d_adsorber=500 "Density of adsorber bed, not used"
+  input SI.Density d_adsorber=500 "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(group="Inputs"));
   input SI.SpecificHeatCapacity cp_adsorber=1000
     "Specific heat capacity of adsorber bed"
@@ -69,12 +68,14 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
   Medium.ThermodynamicState state_a "Thermodynamic state at port_a";
   Medium.ThermodynamicState state_b "Thermodynamic state at port_b";
   SI.MassFlowRate m_flow=port_a.m_flow "Mass flow rate of carrier fluid";
-  SI.VolumeFlowRate V_flow=m_flow/Medium.density(state_a) "Volume flow rate at the port_a state";
+  SI.VolumeFlowRate V_flow=max(m_flow, m_flow_small)/Medium.density(state_a) "Volume flow rate at the port_a state, at least that of m_flow_small";
   SI.Time taus[Medium.nC]=K .* mAdsorber ./ V_flow "Residence time of each trace substance in the bed";
   SI.Temperature Ts_adsorber[nV](start=Ts_start) "Temperature of adsorber";
   SI.EnthalpyFlowRate H_flows[nV + 1]
     "Enthalpy flow rate across volumes due to fluid flow";
   SI.Pressure ps[nV] "Pressure of volumes";
+  parameter SI.MassFlowRate m_flow_small(min=Modelica.Constants.eps)=1e-9
+    "Flow below which the residence times no longer grow" annotation(Dialog(tab="Advanced"));
   parameter Boolean showDesignFlowDirection=true "= false to hide the flow direction arrow" annotation (Dialog(tab="Visualization"));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   parameter Boolean use_HeatPort = false "= true to add a heat port" annotation(Dialog(tab="Advanced"),Evaluate=true);
@@ -84,7 +85,11 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
         iconTransformation(extent={{-10,40},{10,60}})));
   //SIadd.ExtraPropertyExtrinsic mCs[nV,Medium.nC] "Trace substance extrinsic value";
 protected
+  SItf.ExtraProperty Cs[nV + 1,Medium.nC] "Concentrations between volumes";
+  SItf.ExtraProperty Cs_decay[nV,Medium.nC] "Part of the concentration that decays in each volume";
   SI.HeatFlowRate[nV] Q_flows_internal;
+  SI.MassFraction Xi[Medium.nXi] "Mass fractions of the gas in the bed, those of the inflow";
+  Medium.SpecificEnthalpy hs[nV] "Enthalpy of the gas in the volumes";
 initial equation
   // Energy Balance
   if energyDynamics == Dynamics.FixedInitial then
@@ -97,37 +102,48 @@ equation
     Q_flows_internal = zeros(nV);
   end if;
   //Cout = Cin.*exp(-lambdas.*mCarbon.*K./V_flow); //Basic equation
-  mC_flows[1, :] = m_flow*actualStream(port_a.C_outflow);
+  // In concentrations, not in flow rates: with these the outlet would be 0/0 without flow
+  assert(noEvent(m_flow >= -m_flow_small), "The flow through the adsorber bed is reversed. The trace substances are only calculated for flow from port_a to port_b",
+    AssertionLevel.warning);
+  Cs[1, :] = inStream(port_a.C_outflow);
   for i in 2:nV + 1 loop
     for j in 1:Medium.nC loop
-      mC_flows[i, j] = mC_flows[i - 1, j] .* exp(-lambdas[j]*taus[j]/nV) + sum(mCs_decay[i-1,:].*parents[j,:]);
+      Cs[i, j] = Cs[i - 1, j]*exp(-lambdas[j]*taus[j]/nV) + sum(Cs_decay[i-1,:].*parents[j,:]);
     end for;
   end for;
+  mC_flows = m_flow*Cs;
   for i in 1:nV loop
     //der(mCs[i,:]) = mCs_decay[i, :]; to get accumulation of products use this with factor to who being born
-    mCs_decay[i, :] = mC_flows[i, :] .* (1 .- exp(-lambdas .* taus/nV));
+    Cs_decay[i, :] = Cs[i, :] .* (1 .- exp(-lambdas .* taus/nV));
+    mCs_decay[i, :] = max(m_flow, 0)*Cs_decay[i, :];
     Qs_perC[i, :] = mCs_decay[i, :] .* Qs_decay;
     Qs[i] = sum(Qs_perC[i, :]);
   end for;
   ps = {port_a.p - (i-0.5)*dp/nV for i in 1:nV};
+  Xi = if m_flow >= 0 then port_b.Xi_outflow else port_a.Xi_outflow;
+  for i in 1:nV loop
+    hs[i] = Medium.specificEnthalpy_pTX(ps[i], Ts_adsorber[i], Xi);
+  end for;
   H_flows[1] = semiLinear(
     port_a.m_flow,
     inStream(port_a.h_outflow),
-    Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]));
+    hs[1]);
   for i in 2:nV loop
     H_flows[i] = semiLinear(
       m_flow,
-      Medium.specificEnthalpy_pT(ps[i - 1], Ts_adsorber[i - 1]),
-      Medium.specificEnthalpy_pT(ps[i], Ts_adsorber[i]));
+      hs[i - 1],
+      hs[i]);
   end for;
   H_flows[nV + 1] = -semiLinear(
     port_b.m_flow,
     inStream(port_b.h_outflow),
-    Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]));
+    hs[nV]);
   // Energy Balance
   if energyDynamics == Dynamics.SteadyState then
     for i in 1:nV loop
-      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i];
+      // The flow is filled up to m_flow_small with gas of the start temperature: without flow the balance is 0 = 0
+      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i]
+        + noEvent(max(m_flow_small - abs(m_flow), 0))*(Medium.specificEnthalpy_pTX(ps[i], Ts_start[i], Xi) - hs[i]);
     end for;
   else
     for i in 1:nV loop
@@ -147,19 +163,29 @@ equation
     inStream(port_b.h_outflow),
     inStream(port_b.Xi_outflow));
   // Stream variables balance
-  port_a.h_outflow = Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]);
-  port_b.h_outflow = Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]);
+  port_a.h_outflow = Medium.specificEnthalpy_pTX(ps[1], Ts_adsorber[1], port_a.Xi_outflow);
+  port_b.h_outflow = Medium.specificEnthalpy_pTX(ps[nV], Ts_adsorber[nV], port_b.Xi_outflow);
   port_a.Xi_outflow = inStream(port_b.Xi_outflow);
   port_b.Xi_outflow = inStream(port_a.Xi_outflow);
-  port_a.C_outflow = mC_flows[1, :] ./ m_flow;
-  port_b.C_outflow = mC_flows[nV + 1, :] ./ m_flow;
+  port_a.C_outflow = inStream(port_b.C_outflow);
+  port_b.C_outflow = Cs[nV + 1, :];
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
 <p>In each volume the trace substances that enter decay for <code>1/nV</code> of their residence time <code>taus</code> in the bed.
-The daughters that form in a volume leave it with the flow and decay in the volumes after it. Use several volumes where
-the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</p>
-<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</p>
-<p><code>d_adsorber</code> has no effect: <code>taus</code> follows from the mass of the bed.</p>
+The daughters that form in a volume leave it with the flow and decay in the volumes after it. The decay heat stays in the bed.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</li>
+<li>The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow, and with <code>energyDynamics=SteadyState</code> a bed without heat from its port goes over to its start temperature.</li>
+<li>Bed and gas have one temperature in each volume. <code>K</code> does not follow it by itself.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li>Use several volumes where the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</li>
+<li>For a bed of known mass set <code>mAdsorber</code>; the residence times then follow the flow. With <code>tau_res</code> the mass is calculated from the present flow, so it changes with the flow and the residence time does not.</li>
+<li>Set <code>lambdas</code>, <code>parents</code> and <code>Qs_decay</code> in the order of the trace substances of the medium. An energy in J per decay needs concentrations in atoms per kg.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/TraceDecayAdsorberBed.html\">Adsorber beds with decay</a> (web page).</p>
 </html>"), 
     defaultComponentName="adsorberBed",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={

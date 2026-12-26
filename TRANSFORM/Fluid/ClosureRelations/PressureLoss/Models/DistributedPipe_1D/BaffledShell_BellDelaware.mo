@@ -9,7 +9,7 @@ model BaffledShell_BellDelaware "Single Phase | Baffled Shell Side | Bell-Delawa
   SI.PressureDifference[nFM] dps_g "Gravitational pressure drop";
 protected
   SItf.NonDim shares[nFM] = dlengths/sum(dlengths) "Share of each flow segment in the length of the shell";
-  SI.DynamicViscosity mus_wall[nFM + 1] = {Medium.dynamicViscosity(Medium.setState_pTX(mediaProps[i].p, Ts_wall[i], Medium.X_default)) for i in 1:nFM + 1} "Viscosity at the wall temperature";
+  SI.DynamicViscosity mus_wall[nFM + 1] "Viscosity at the wall temperature";
   // Weight of the volume at the port a side in the upstream properties; the switch at zero flow is smooth
   Real weights_a[nFM] "= 1 for flow from a to b, 0 for flow from b to a";
   SI.Density ds[nFM] "Upstream density";
@@ -17,6 +17,20 @@ protected
   SI.DynamicViscosity mus_w[nFM] "Upstream viscosity at the wall temperature";
 equation
   dps_fg = dps_f + dps_g;
+  for i in 1:nFM + 1 loop
+    // A medium of fixed composition (nXi = 0) need not have the function massFraction
+    if Medium.nXi == 0 then
+      mus_wall[i] = Medium.dynamicViscosity(Medium.setState_pTX(
+        mediaProps[i].p,
+        Ts_wall[i],
+        Medium.X_default));
+    else
+      mus_wall[i] = Medium.dynamicViscosity(Medium.setState_pTX(
+        mediaProps[i].p,
+        Ts_wall[i],
+        Medium.massFraction(states[i])));
+    end if;
+  end for;
   for i in 1:nFM loop
     // Mean density, so that the static head does not switch with the flow direction
     dps_g[i] = g_n*dheights[i]*0.5*(mediaProps[i].d + mediaProps[i + 1].d);
@@ -66,5 +80,6 @@ equation
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
 <p>[Cieslinski2026] Cieslinski, J. T. et al. <i>Heat Transfer and Pressure Drop in a Shell-and-Tube Heat Exchanger with Segmental Baffles</i>. Energies 19(7), 1760, 2026. https://doi.org/10.3390/en19071760</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end BaffledShell_BellDelaware;

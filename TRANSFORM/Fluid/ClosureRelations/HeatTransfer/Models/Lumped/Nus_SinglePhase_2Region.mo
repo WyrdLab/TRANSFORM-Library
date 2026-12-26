@@ -34,5 +34,6 @@ alphas = Nus*lambda/L_char</pre>
 <ul>
 <li>The defaults are for developed flow in a round tube, with the velocity, flow area and dimension that the volume passes on. In a vessel without flow through a tube, set <code>Nus_lam</code> and <code>Nus_turb</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/Lumped/Nus_SinglePhase_2Region.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Nus_SinglePhase_2Region;

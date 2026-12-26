@@ -1,0 +1,23 @@
+<svg id="iwV" viewBox="0 0 760 390" role="img" aria-label="Level of a tank and signal of the controller for two controllers after a step of the set point"></svg>
+<div class="ctl"><label for="iwM">Largest flow of the pump: <b id="iwMO"></b><input id="iwM" type="range" min="0.025" max="0.1" step="0.0025" value="0.035"></label><label for="iwH">Step of the set point: <b id="iwHO"></b><input id="iwH" type="range" min="0.2" max="2" step="0.1" value="1.5"></label></div>
+<p class="read" id="iwR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// tank of 2 m2, flow out 0.02 m3/s, k = 0.04 m2/s, Ti = 200 s; the pump gives 0 to M; aw: LimPID (Ni = 0.9), else PI_Control with the pump limit behind it
+const tank=(M,H,aw,h=1)=>{const k=.04,Ti=200,free=z=>k*(H-z[0]+z[1]),lim=v=>Math.min(M,Math.max(0,v)),f=z=>{const v=free(z),y=lim(v);return[(y-.02)/2,(H-z[0]+(aw?(y-v)/(k*.9):0))/Ti]};let z=[0,.5];const p=[[0,0,free(z)]];
+ for(let i=1;i<=3000/h;i++){const a=f(z),b=f(z.map((v,j)=>v+h/2*a[j]));z=z.map((v,j)=>v+h*b[j]);if(i*h%10===0)p.push([i*h,z[0],free(z)])}return p};window.windup=tank;
+function draw(){const M=+$('iwM').value,H=+$('iwH').value,a=tank(M,H,false),b=tank(M,H,true),s=box('iwV',390,410),L=s?50:62,R=s?348:742,X=t=>L+t/3000*(R-L),T1=46,B1=215,T2=276,B2=s?360:350,hi=1+Math.max(H,...a.map(r=>r[1]),...b.map(r=>r[1])),lo=Math.min(1,1+Math.min(...a.map(r=>r[1]))),Y=v=>B1-(v-lo)/((hi-lo)*1.05)*(B1-T1),um=Math.max(M,...a.map(r=>r[2])),ul=Math.min(0,...a.map(r=>r[2])),U=v=>B2-(v-ul)/((um-ul)*1.08)*(B2-T2);
+ let o=`<text x="${L}" y="16">Level</text><text x="${L}" y="${T2-14}">${s?'Signal before the limit, m³/s':'Signal of the controller before the limit, m³/s'}</text>`,k=0;
+ for(const[c,t,x]of[['var(--mute)',s?'PI_Control':'PI_Control, limit in the pump',s?100:260],['var(--model)','LimPID',s?230:530]])o+=`<line x1="${x}" x2="${x+26}" y1="${s?32:12}" y2="${s?32:12}" stroke="${c}" stroke-width="3"${k++?'':' stroke-dasharray="8 4"'}/><text x="${x+32}" y="${s?37:17}">${t}</text>`;
+ const st=hi-lo>4?2:hi-lo>2?1:.5;for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(v)+5}" text-anchor="end">${st<1?v.toFixed(1):v} m</text>`;
+ o+=`<path d="M${L} ${Y(1+H)}H${R}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${R}" y="${Y(1+H)+17}" text-anchor="end">set point</text>`;
+ for(const[v,t]of[[0,'0'],[M,M.toFixed(3)]])o+=`<line x1="${L}" x2="${R}" y1="${U(v)}" y2="${U(v)}" stroke="#dc2626" stroke-dasharray="7 5"/><text class="m" x="${L-8}" y="${U(v)+5}" text-anchor="end">${t}</text>`;
+ for(const t of[0,1000,2000,3000])o+=`<text class="m" x="${X(t)}" y="${B2+22}" text-anchor="${t===0?'start':t===3000?'end':'middle'}">${t} s</text>`;
+ const path=(p,i,V)=>p.map((r,j)=>(j?'L':'M')+X(r[0]).toFixed(1)+' '+V(r[i]).toFixed(1)).join('');
+ for(const[i,V]of[[1,Y],[2,U]])o+=`<path d="${path(a,i,V)}" fill="none" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="8 4"/><path d="${path(b,i,V)}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ $('iwV').innerHTML=o;$('iwMO').textContent=M.toFixed(4).replace(/0$/,'')+' m³/s';$('iwHO').textContent=H.toFixed(1)+' m';
+ const over=p=>Math.max(0,Math.max(...p.map(r=>r[1]))-H).toFixed(2);$('iwR').innerHTML=`Overshoot of the level: <b>${over(a)} m</b> with <code>PI_Control</code>, <b>${over(b)} m</b> with <code>LimPID</code>. ${.02+.04*H>M?'The pump reaches its largest flow (red).':'The pump does not reach its largest flow (red) at the step.'}`}
+$('iwM').oninput=$('iwH').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

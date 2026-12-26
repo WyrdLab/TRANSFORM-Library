@@ -22,21 +22,12 @@ algorithm
   end while;
 
   annotation (Documentation(info="<html>
-<p><b>Syntax</b></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Vectors.<b>find</b>(e, v);</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Vectors.<b>find</b>(e, v, eps=0);</span></p>
-<p><b>Description</b></p>
-<p>The function call &quot;<span style=\"font-family: Courier New;\">Vectors.find(e, v)</span>&quot; returns true if input e is in vector <b>v</b>. The test of equality is performed by &quot;abs(e-v[i]) &le; eps&quot;, where &quot;eps&quot; can be provided as third argument of the function. Default is &quot;eps = 0&quot;. </p>
-<p><b>Example</b></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Real v[3] = {1, 2, 3};</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Real e1 = 2;</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Real e2 = 3.01;</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">Boolean result;</span></p>
-<p style=\"margin-left: 40px;\"><b><span style=\"font-family: Courier New;\">algorithm</span></b></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">result := Vectors.find(e1,v); // = true</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">result := Vectors.find(e2,v); // = false</span></p>
-<p style=\"margin-left: 40px;\"><span style=\"font-family: Courier New;\">result := Vectors.find(e2,v,eps=0.1); // = true</span></p>
-<p><b>See also</b></p>
-<p><a href=\"modelica://Modelica.Math.Vectors.isEqual\">Vectors.isEqual</a> </p>
+<p>Tells whether a value is in a vector. Two numbers count as equal if they differ by not more than <code>eps</code>.</p>
+<p>For <code>v = {1,2,3}</code>: <code>exists(2, v)</code> is true, <code>exists(3.01, v)</code> is false and <code>exists(3.01, v, eps=0.1)</code> is true.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>With the default <code>eps = 0</code> a calculated number is often not found, because of its rounding.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/exists.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end exists;

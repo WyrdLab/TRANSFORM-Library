@@ -1,16 +1,16 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
-model Temperature "Temperature boundary condition in Kelvin"
-  parameter Boolean use_port=false "=true then use input port"
+model Temperature "Temperature boundary condition"
+  parameter Boolean use_port=false "= true to take the value from the input port"
   annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter SI.Temperature T=293.15 "Fixed temperature at port"             annotation(Dialog(                        enable=not use_port));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Modelica.Blocks.Interfaces.RealInput T_ext(unit="K") if use_port  annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealInput T_ext(unit="K") if use_port "Temperature at the port" annotation (Placement(transformation(
           extent={{-60,-20},{-20,20}}), iconTransformation(extent={{-60,-20},
             {-20,20}})));
 protected
     Modelica.Blocks.Interfaces.RealInput T_int(unit="K");
 public
-  Interfaces.HeatPort_State port annotation (Placement(transformation(extent={{
+  Interfaces.HeatPort_State port "Heat port at the given temperature" annotation (Placement(transformation(extent={{
             90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,10}})));
 equation
   connect(T_int,T_ext);
@@ -51,10 +51,13 @@ equation
           textColor={0,0,255},
           visible=showName)}),
     Documentation(info="<html>
-<p>
-This model defines a fixed temperature T at its port in Kelvin,
-i.e., it defines a fixed temperature as a boundary condition.
-</p>
+<p>Sets the temperature at its port, from a parameter or from an input signal. It supplies or takes up whatever heat flow rate that needs.</p>
+<h4>Use</h4>
+<ul>
+<li>With <code>use_port = true</code> the value comes from the input <code>T_ext</code> in K, and the parameter is ignored.</li>
+<li>Do not connect it directly to a volume with a fixed start temperature or to another fixed temperature. Put a resistance between them.</li>
+</ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/Temperature.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end Temperature;

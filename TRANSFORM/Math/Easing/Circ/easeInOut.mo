@@ -7,9 +7,9 @@ protected
   Real y_int;
 
 algorithm
-  if scaledX <= -0.999999999 then
+  if scaledX <= -1 then
     y_int := 0;
-  elseif scaledX >= 0.999999999 then
+  elseif scaledX >= 1 then
     y_int := 1;
   else
     y_int := if scaledX == 0.0 then 0.5 elseif scaledX < 0.0 then 0.5 - 0.5*sqrt(1 - (scaledX+1)^2) else 0.5 +
@@ -17,7 +17,7 @@ algorithm
   end if;
   y := pos*y_int + (1 - y_int)*neg;
 
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Smooth step from <code>neg</code> to <code>pos</code> in the shape of a quarter of a circle, which starts and ends gently: <code>f(s) = 1 - sqrt(1 - s^2)</code>. <a href=\"modelica://TRANSFORM.Math.Easing.PartialEasing\">PartialEasing</a> gives the meaning of <code>s</code> and how <code>easeInOut</code> uses <code>f(s)</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
@@ -25,5 +25,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Easings] A. Sitnik and I. Solovev, <i>Easing Functions Cheat Sheet</i>, https://easings.net.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/Easing/Circ/easeInOut.html\">Smooth steps of different shapes (easing)</a> (web page).</p>
 </html>"));
 end easeInOut;

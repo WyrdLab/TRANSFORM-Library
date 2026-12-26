@@ -34,7 +34,7 @@ partial model Partial_FDCond_Cylinder "Base class for finite difference conducti
   SI.ThermalConductivity[nR,nZ] lambda "Thermal conductivity";
   SI.SpecificHeatCapacity cp_effective
     "Volume averaged specific heat capacity";
-  SI.HeatCapacity[nR,nZ] cp "Specific heat capacity";
+  SI.SpecificHeatCapacity[nR,nZ] cp "Specific heat capacity";
   SI.ThermalResistance R_cond_axial
     "Approximate resistance to conduction in axial direction";
   SI.ThermalResistance R_cond_radial
@@ -48,6 +48,7 @@ protected
     "Volume weighted thermal conductivity";
   SI.SpecificHeatCapacity[nR,nZ] cp_volavg
     "Volume weighted heat capacity";
+  SI.Volume V_nodes = sum(Vs) "Volume of all nodes; not exactly V_total if their positions are rounded";
 initial equation
   Vs_start = Vs;
   if energyDynamics == Dynamics.SteadyStateInitial then
@@ -68,7 +69,7 @@ end if;
   for i in 1:nR loop
     for j in 1:nZ loop
     Q_gen[i,j] =q_ppp[i, j]*Vs[i, j];
-    T_volavg[i,j] =Ts[i, j]*Vs[i, j]/V_total;
+    T_volavg[i,j] =Ts[i, j]*Vs[i, j]/V_nodes;
   end for;
 end for;
 Q_gen_total = sum(Q_gen);
@@ -77,15 +78,18 @@ Q_flow_outerTotal = sum(heatPorts_outer.Q_flow);
 Q_flow_topTotal = sum(heatPorts_top.Q_flow);
 Q_flow_bottomTotal = sum(heatPorts_bottom.Q_flow);
   T_max = max(Ts);
+  // Only a warning: such runs went on before. noEvent: no search for the time of crossing. initial(): the
+  // iterations of the start may pass values outside. 0.1 K: the error of the solver at a limit.
+  assert(initial() or noEvent(min(Ts) >= Material.T_lowest - 0.1 and T_max <= Material.T_highest + 0.1), "The temperature in the cylinder leaves the range of its material " + Material.mediumName + ", " + String(Material.T_lowest) + " to " + String(Material.T_highest) + " K. Outside it the properties are extrapolated.", AssertionLevel.warning);
   for i in 1:nR loop
     for j in 1:nZ loop
       // The nodes store the heat of a fixed mass, so d follows the size but not the temperature.
       d[i, j] = Material.density_T(T=Material.T_reference)*(Vs_start[i, j]/Vs[i, j]);
     lambda[i,j] =Material.thermalConductivity_T(T=Ts[i, j]);
     cp[i,j] =Material.specificHeatCapacityCp_T(T=Ts[i, j]);
-      d_volavg[i, j] = Material.density_T(T=Ts[i, j])*Vs[i, j]/V_total;
-    lambda_volavg[i,j] =lambda[i, j]*Vs[i, j]/V_total;
-    cp_volavg[i,j] =cp[i, j]*Vs[i, j]/V_total;
+      d_volavg[i, j] = Material.density_T(T=Ts[i, j])*Vs[i, j]/V_nodes;
+    lambda_volavg[i,j] =lambda[i, j]*Vs[i, j]/V_nodes;
+    cp_volavg[i,j] =cp[i, j]*Vs[i, j]/V_nodes;
   end for;
 end for;
   d_effective = sum(d_volavg);

@@ -71,5 +71,6 @@ faces, evaluated at its position.</p>
 <p>A dimension with one element has no faces of its own: its two face values are not used, and the
 array follows the other dimensions as <code>linspace_2Dedge</code> or <code>linspace_1D</code>
 would. With one element in every dimension, the result is the mean of the six values.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspace_3Dface.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspace_3Dface;

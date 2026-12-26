@@ -16,5 +16,6 @@ algorithm
 <li>The default is 1, a pump without losses.</li>
 <li>The shaft power of the pump is its hydraulic power divided by this efficiency, so it is zero at zero flow, where a real pump still takes power. If that matters, use a power curve (<code>use_powerCharacteristic = true</code>).</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Efficiency/Constant.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end Constant;

@@ -40,6 +40,8 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Give <code>W_curve</code> together with a head curve of your own: the default belongs to the default head curve and to a fluid at <code>d_nominal</code>, for a pump without losses at the nominal point. With <code>Head.Quadratic</code>, or in a denser fluid without <code>useDensityScaling</code>, it gives an efficiency slightly above 1 near the nominal flow.</li>
+<li>The default falls below zero above three times the nominal flow. The default head curve gives a pressure loss there: the fluid drives the pump.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Power/PerformanceCurve.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end PerformanceCurve;

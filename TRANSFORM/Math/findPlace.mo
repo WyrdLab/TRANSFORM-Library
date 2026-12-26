@@ -1,6 +1,6 @@
 within TRANSFORM.Math;
 function findPlace
-  "Find the index next to which the target value fits in the array (requires monotonic array of positive values)"
+  "Find the index next to which the target value fits in the array (requires an increasing array)"
   input Real e "Search for e";
   input Real v[:] "Real vector";
   output Integer result "result=0, if e < v[1], result=size(v,1) if e >= v[end]";
@@ -24,7 +24,7 @@ algorithm
 
   result := j;
 
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (Documentation(info="<html>
 <p>Position of a value in a list that increases: the number of elements of <code>v</code> that are not larger than <code>e</code>. The value then lies between the elements <code>result</code> and <code>result + 1</code>, or is equal to the element <code>result</code>.</p>
 <p>For <code>v = {1,3,7,9,11}</code>:</p>
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
@@ -38,5 +38,6 @@ algorithm
 <ul>
 <li>The elements must increase; the function does not check it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/findPlace.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end findPlace;

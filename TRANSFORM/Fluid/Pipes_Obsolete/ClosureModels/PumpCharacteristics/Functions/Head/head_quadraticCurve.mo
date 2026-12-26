@@ -9,16 +9,17 @@ function head_quadraticCurve
   output SI.Length head "Pump pressure head";
 protected
   Real[3] c = getCoeffs(V_flow_curve,head_curve) "Coefficients of quadratic head curve";
-  SI.VolumeFlowRate V_flow_min = min(V_flow_curve);
-  SI.VolumeFlowRate V_flow_max = max(V_flow_curve);
+  // Written out: OpenModelica 1.27 gives a wrong derivative of max(v) and min(v) of an array
+  SI.VolumeFlowRate V_flow_min = min({V_flow_curve[1],V_flow_curve[2],V_flow_curve[3]});
+  SI.VolumeFlowRate V_flow_max = max({V_flow_curve[1],V_flow_curve[2],V_flow_curve[3]});
 algorithm
   assert(max(c[2].+2*c[3].*V_flow_curve) <= -Modelica.Constants.small,
          "Wrong pump curve -- head_curve must be monotonically decreasing with increasing V_flow_curve",
          level=AssertionLevel.warning);
    if V_flow < V_flow_min then
-     head := max(head_curve) + (V_flow-V_flow_min)*(c[2]+2*c[3]*V_flow_min);
+     head := max({head_curve[1],head_curve[2],head_curve[3]}) + (V_flow-V_flow_min)*(c[2]+2*c[3]*V_flow_min);
    elseif V_flow > V_flow_max then
-     head := min(head_curve) + (V_flow-V_flow_max)*(c[2]+2*c[3]*V_flow_max);
+     head := min({head_curve[1],head_curve[2],head_curve[3]}) + (V_flow-V_flow_max)*(c[2]+2*c[3]*V_flow_max);
    else
      // Flow equation: head  = c[1] + V_flow*c[2] + V_flow^2*c[3];
      head :=  c[1] + V_flow*(c[2] + V_flow*c[3]);

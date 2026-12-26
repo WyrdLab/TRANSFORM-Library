@@ -11,6 +11,7 @@ equation
           textString="Set R")}),
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Thermal resistance using a user defined thermal resistance.</p>
+<p>Thermal resistance given by the user, in K/W for the whole area. It can change during the run.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Specified_Resistance.html\">Conduction and contact resistances</a> (web page).</p>
 </html>"));
 end Specified_Resistance;

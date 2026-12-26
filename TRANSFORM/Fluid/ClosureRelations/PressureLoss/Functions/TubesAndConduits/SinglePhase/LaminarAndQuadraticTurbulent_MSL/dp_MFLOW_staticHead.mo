@@ -21,7 +21,7 @@ protected
   Real Delta = roughness/diameter "Relative roughness";
   SI.ReynoldsNumber Re1 = min(745*exp(if Delta <= 0.0065 then 1 else 0.0065/Delta), IN_con.Re_turbulent)
     "Boundary between laminar regime and transition";
-  SI.ReynoldsNumber Re2 = IN_con.Re_turbulent
+  SI.ReynoldsNumber Re2 = Internal.Re_quadratic(Re1, IN_con.Re_turbulent, Delta)
     "Boundary between transition and turbulent regime";
   SI.Pressure dp_a
     "Upper end of regularization domain of the m_flow(dp) relation";
@@ -91,15 +91,16 @@ algorithm
   end if;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Mass flow rate from the pressure difference over a circular pipe: the flow whose friction, quadratic in turbulent flow, is the pressure difference less the static head. The calculation is that of <code>Modelica.Fluid.Pipes.BaseClasses.WallFriction.LaminarAndQuadraticTurbulent.massFlowRate_dp_staticHead</code>.</p>
-<p>The static head is <code>g_times_height_ab*rho</code> with the density at the port the fluid comes from. It is positive when <code>port_b</code> is the higher one. Friction is laminar, <code>lambda = 64/Re</code>, up to <code>Re = 745*exp(min(1, 0.0065*D/roughness))</code> and follows the quadratic law of <code>dp_DP</code> from <code>Re_turbulent</code> on. A cubic polynomial joins the two, except in very smooth pipes.</p>
+<p>The static head is <code>g_times_height_ab*rho</code> with the density at the port the fluid comes from. It is positive when <code>port_b</code> is the higher one. Friction is laminar, <code>lambda = 64/Re</code>, up to <code>Re = 745*exp(min(1, 0.0065*D/roughness))</code> and follows the quadratic law of <code>dp_DP</code> from <code>Re_turbulent</code> on. A cubic polynomial joins the two.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For pressure differences between the static heads of the two directions, and up to <code>dp_small</code> beyond them, a smooth curve replaces the law, also with equal densities and no height. The two agree if the static heads of the two directions are equal and the loss there is proportional to the flow, as in laminar flow; if the loss rises faster than the flow, the curve gives a smaller flow near zero. Keep <code>dp_small</code> well below the losses that matter. The flow is zero at the mean of the two heads.</li>
-<li>In very smooth pipes the flow jumps. The quadratic loss at <code>Re_turbulent</code> is there smaller than the loss at the end of laminar flow, so nothing joins the two: at that loss the flow changes at once from the laminar to the quadratic value. This happens below a relative roughness of about 1e-5 with <code>Re_turbulent = 4000</code> and of about 2.5e-4 with 3000.</li>
-<li>In very rough pipes the flow falls over a part of the transition while the pressure loss rises: above a relative roughness of about 0.02 with <code>Re_turbulent = 4000</code>, and in smoother pipes if <code>Re_turbulent</code> is higher. <code>LaminarTurbulent_MSLDetailed</code> has neither fault.</li>
+<li>In smooth pipes the quadratic law starts later than <code>Re_turbulent</code>, where the loss rises with the flow over the whole transition: below a relative roughness of 7.4e-5 with <code>Re_turbulent = 4000</code> (at 1e-6 from a Reynolds number of 6238 on) and below 3e-3 with 2300.</li>
+<li>In very rough pipes the flow falls over a part of the transition while the pressure loss rises: above a relative roughness of about 0.02 with <code>Re_turbulent = 4000</code>, and in smoother pipes if <code>Re_turbulent</code> is higher. <code>LaminarTurbulent_MSLDetailed</code> does not have this fault.</li>
 <li>Under the smooth curve and in the transition between laminar and turbulent flow it is not the inverse of <code>dp_DP_staticHead</code>.</li>
 <li>The friction factor is that of an infinite Reynolds number. At moderate Reynolds numbers, above all in smooth pipes, true friction is higher.</li>
 <li>For circular pipes only: friction follows from the diameter, and the cross-sectional areas in <code>IN_con</code> are not used.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/dp_MFLOW_staticHead.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_MFLOW_staticHead;

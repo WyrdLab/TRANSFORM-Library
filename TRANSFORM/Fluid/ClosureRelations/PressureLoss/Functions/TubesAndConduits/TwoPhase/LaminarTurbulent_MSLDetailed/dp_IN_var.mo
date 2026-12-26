@@ -17,5 +17,6 @@ record dp_IN_var "Fluid properties at both ports, input record of dp_DP and dp_M
   SItf.NonDim x_abs_b "Absolute quality at port_b, not used";
   annotation (Documentation(info="<html>
 <p>Input of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.TwoPhase.LaminarTurbulent_MSLDetailed.dp_DP\">dp_DP</a> and <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.TwoPhase.LaminarTurbulent_MSLDetailed.dp_MFLOW\">dp_MFLOW</a>: density and viscosity of the mixture of liquid and vapor at both ends of the pipe. The properties of the separate phases and the quality have no effect in these two functions; they are there for relations that need them.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/TwoPhase/LaminarTurbulent_MSLDetailed/dp_IN_var.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end dp_IN_var;

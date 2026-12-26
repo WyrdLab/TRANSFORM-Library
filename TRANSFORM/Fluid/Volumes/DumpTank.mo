@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.Volumes;
-model DumpTank "Tank model with cover gas, filled at the liquid surface"
+model DumpTank "Tank with a liquid level, filled at the liquid surface"
   import Modelica.Fluid.Types.Dynamics;
   extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
@@ -56,8 +56,8 @@ model DumpTank "Tank model with cover gas, filled at the liquid surface"
   SI.Length level(start=level_start, stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.avoid else StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
-  SI.Mass m "Liquid mass";
-  SI.InternalEnergy U "Liquid internal energy";
+  SI.Mass m(start=m_start) "Liquid mass";
+  SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
     "Specific enthalpy";
   Medium.AbsolutePressure p(start=p_start) "Pressure at half of the liquid level";
@@ -65,8 +65,8 @@ model DumpTank "Tank model with cover gas, filled at the liquid surface"
     "Thermodynamic state";
   Medium.Density d=Medium.density(state) "Density";
   Medium.Temperature T = Medium.temperature(state) "Temperature";
-  SI.Mass mXi[Medium.nXi] "Species mass";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=Medium.reference_X[1:Medium.nXi])
+  SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=
@@ -113,6 +113,9 @@ model DumpTank "Tank model with cover gas, filled at the liquid surface"
   // Visualization
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
 protected
+  // A tool may take m, U and mXi as states instead of level, h and Xi: they need the same start.
+  final parameter Medium.ThermodynamicState state_start=Medium.setState_phX(p_start, h_start, X_start) "State of the liquid at the start";
+  final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 initial equation
@@ -148,6 +151,7 @@ equation
     mC_flow_internal = zeros(Medium.nC);
   end if;
   // Total Quantities
+  assert(V > -1e-6*A, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*d;
   U = m*Medium.specificInternalEnergy(state);
@@ -165,11 +169,13 @@ equation
     0 = Ub;
   elseif massDynamics == Dynamics.SteadyState then
     // Not der(U): the level can change with the pressures, although the balance of the mass is steady
-    m*der(h) = Ub + (if Medium.singleState then 0 else V*der(p_surface));
+    // With singleState u does not follow the pressure, but h may
+    m*der(if Medium.singleState then Medium.specificInternalEnergy(state) else h) = Ub + (if Medium.singleState then 0 else V*der(
+      p_surface));
   else
     // Also with a steady energy balance: a tank whose mass changes stores energy.
-    // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
-    der(U) = Ub - (if Medium.singleState then 0 else p_surface*der(V));
+    // Work of the liquid surface, d*(h - u)*der(V): p*der(V), but with singleState u does not follow p.
+    der(U) = Ub - (if Medium.singleState then d*(h - Medium.specificInternalEnergy(state)) else p_surface)*der(V);
   end if;
   // Species Balance
   if substanceDynamics == Dynamics.SteadyState then
@@ -229,5 +235,6 @@ equation
 <li>The energy balance is steady only when both <code>energyDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores energy also with <code>energyDynamics=SteadyState</code>, which then only leaves the start temperature free. The same holds for <code>traceDynamics</code> and the trace substances.</li>
 <li>With <code>massDynamics=SteadyState</code> the flows balance and the level follows from the pressure at <code>port_b</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/DumpTank.html\">Tanks with a liquid level</a> (web page).</p>
 </html>"));
 end DumpTank;

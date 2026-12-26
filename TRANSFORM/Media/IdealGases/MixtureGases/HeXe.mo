@@ -31,5 +31,6 @@ package HeXe "Helium xenon mixture (Change reference_X to customize)"
 </table>
 <h4>References</h4>
 <p>[Johnson2006] Johnson, P. K. <i>A Method for Calculating Viscosity and Thermal Conductivity of a Helium-Xenon Gas Mixture</i>. NASA/CR-2006-214394, 2006.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/IdealGases/MixtureGases/HeXe.html\">Helium-xenon mixture and gases of CoolProp</a> (web page).</p>
 </html>"));
 end HeXe;

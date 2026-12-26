@@ -11,7 +11,8 @@ partial model PartialResistance "Base mass transfer resistance model"
             10}})));
 equation
   port_a.n_flow + port_b.n_flow = zeros(nC);
-  port_a.n_flow = (port_a.C - port_b.C)./R;
+  // Not divided by R, which may be 0
+  port_a.n_flow.*R = port_a.C - port_b.C;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                                Bitmap(extent={{-70,-70},{70,70}}, fileName=
               "modelica://TRANSFORM/Resources/Images/Icons/resistanceMass.png"),
@@ -22,7 +23,7 @@ equation
           textColor={0,0,255})}),                                Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Base of the mass transfer resistances: for each of the <code>nC</code> substances, the molar flow rate from <code>port_a</code> to <code>port_b</code> is <code>(port_a.C - port_b.C)/R</code>, and a class that extends it sets only <code>R</code>. The resistance stores no substance, so the molar flow rate is the same at both ports at every instant.</p>
+<p>Base of the mass transfer resistances: for each of the <code>nC</code> substances, the molar flow rate from <code>port_a</code> to <code>port_b</code> times <code>R</code> is <code>port_a.C - port_b.C</code>, and a class that extends it sets only <code>R</code>. With <code>R = 0</code> the concentrations are equal, and the connected components must set the flow. The resistance stores no substance, so the molar flow rate is the same at both ports at every instant.</p>
 <ul>
 <li>The concentrations at the two ports are compared directly. Where the concentration jumps across an interface, as at a liquid-gas surface, put a <code>SolubilityInterface</code> at that interface, for example between a fluid and a wall.</li>
 </ul>

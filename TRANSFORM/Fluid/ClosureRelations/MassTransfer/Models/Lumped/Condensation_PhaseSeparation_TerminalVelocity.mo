@@ -18,5 +18,6 @@ equation
 <h4>Equations</h4>
 <pre>m_flow = (1 - x)*d*V_fluid*v_drop/L_c</pre>
 <p>with the steam quality <code>x</code> and the density <code>d</code> of the mixture: velocity, area <code>V_fluid/L_c</code>, liquid fraction and density multiplied [NUREG/CR-4449, p. 28].</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/Condensation_PhaseSeparation_TerminalVelocity.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end Condensation_PhaseSeparation_TerminalVelocity;

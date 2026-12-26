@@ -12,13 +12,8 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
     T_effective=sum(mediums.T .* ms/sum(ms)),
     T_max=max(mediums.T),
     xpos_norm=summary.xpos/sum(geometry.dlengths),
-    xpos=cat(
-        1,
-        {if exposeState_a then 0 else 0.5*geometry.dlengths[1]},
-        {sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 2:
-          nV - 1},
-        {if exposeState_b then sum(geometry.dlengths) else sum(geometry.dlengths)
-           - 0.5*geometry.dlengths[nV]})) "Convenience quantities for analysis and visualization"
+    xpos={if i == 1 and exposeState_a then 0 elseif i == nV and exposeState_b then sum(geometry.dlengths)
+         else sum({(if j < i then 1 elseif j == i then 0.5 else 0)*geometry.dlengths[j] for j in 1:nV}) for i in 1:nV}) "Convenience quantities for analysis and visualization"
     annotation (Placement(transformation(extent={{80,-100},{100,-80}})));
   parameter Boolean allowFlowReversal = true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
@@ -32,6 +27,8 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
   parameter Real nParallel=1 "# of parallel components";
   //extends TRANSFORM.Fluid.Pipes.ClosureModels.Geometry.PipeIcons(final figure=geometry.figure);
   extends BaseClasses.PartialDistributedVolume(
+    final ds_slip=flowModel.ds_slip,
+    final us_slip=flowModel.us_slip,
     final Vs=geometry.Vs,
     final nV= geometry.nV,
     ps_start=linspace_1D(
@@ -100,7 +97,7 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
   parameter SI.MassFlowRate[nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Initialization", group=
+      nV + 1) "Mass flow rates" annotation (Dialog(tab="Initialization", group=
          "Start Value: Mass Flow Rate"));
   // Geometry Model
   replaceable model Geometry =
@@ -128,6 +125,11 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
      final dheights=dheightsFM,
      final states=statesFM,
      final vs=vsFM,
+     final ds_flux=dsFM_flux,
+     final nHeld=if use_slipMass then nV else 0,
+     final ps_held={mediums[i].p for i in 1:(if use_slipMass then nV else 0)},
+     final hs_held={mediums[i].h for i in 1:(if use_slipMass then nV else 0)},
+     final ds_held={mediums[i].d for i in 1:(if use_slipMass then nV else 0)},
      final dps_start=dps_start,
      final m_flows_start=m_flowsFM_start,
      final g_n=g_n,
@@ -285,36 +287,26 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
       exposeState_a and exposeState_b then {m_flows_start[i] for i in 1:nV}/nParallel elseif
       exposeState_a and not exposeState_b then {m_flows_start[i] for i in 2:nV + 1}/nParallel
        else {m_flows_start[i] for i in 2:nV}/nParallel "Start mass flow rate of each flow segment, one pipe";
+  // Each wall temperature starts at the value of the volume that it equals: a tool may take the start of either
+  final parameter SI.Temperature[nV] Ts_wall_start=if use_Ts_start then Ts_start else {Medium.temperature_phX(
+      ps_start[i],
+      hs_start[i],
+      Xs_start[i, 1:Medium.nXi]) for i in 1:nV} "Start wall temperatures";
   final parameter SI.Temperature[nFM + 1] Ts_wallFM_start=if useLumpedPressure then if not
-      exposeState_a and not exposeState_b then cat(
+      exposeState_a and not exposeState_b then {Ts_wall_start[1],Ts_wall_start[iLumped],Ts_wall_start[nV]}
+       elseif exposeState_a and exposeState_b then {Ts_wall_start[1],Ts_wall_start[nV]} elseif
+      exposeState_a then {Ts_wall_start[iLumped],Ts_wall_start[nV]} else {Ts_wall_start[1],Ts_wall_start[iLumped]}
+       else if not exposeState_a and not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) elseif not exposeState_a then cat(
       1,
-      {T_a_start},
-      {T_b_start}) else if not exposeState_a and not exposeState_b then if nV == 1 then cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start) elseif not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) elseif not exposeState_a and exposeState_b then if nV == 1 then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV}) elseif exposeState_a and not exposeState_b then if nV == 1
-       then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) else {Ts_start[i] for i in 1:nV} "Start wall temperatures for flowModel";
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) else Ts_wall_start "Start wall temperatures for flowModel";
   Medium.ThermodynamicState state_a "State defined by the volume outside port_a";
   Medium.ThermodynamicState state_b "State defined by the volume outside port_b";
   // Flow quantities
@@ -326,7 +318,7 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
     "Trace substance flow rates across segment boundaries";
   SI.Velocity[nV] vs={0.5*(m_flows[i] + m_flows[i + 1])/mediums[i].d/geometry.crossAreas[i]
       for i in 1:nV} "Mean velocity in each volume";
-  SI.Temperature[nV] Ts_wall(start=Ts_start)
+  SI.Temperature[nV] Ts_wall(start=Ts_wall_start)
     "Wall temperature, or fluid temperature without heat transfer";
   SI.Power[nV] Wb_flows "Mechanical power, p*der(V) etc.";
   HeatAndMassTransfer.Interfaces.HeatPort_Flow heatPorts[nV] if use_HeatTransfer "Heat ports at the heat transfer surfaces" annotation (
@@ -345,6 +337,16 @@ protected
   SI.Temperature[nFM + 1] Ts_wallFM(start=Ts_wallFM_start)
     "Mean wall temperatures of heat transfer surface";
   SI.Velocity[nFM + 1] vsFM "Mean velocities in flow segments";
+  // An open end takes the density of the fluid that crosses it: what enters has the enthalpy and composition behind the port, what
+  // leaves those of the end volume. state_a and state_b, for friction, do not tell: useInnerPortProperties sets which of the two they are.
+  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(Medium.setState_phX(
+      port_a.p, inStream(port_a.h_outflow), inStream(port_a.Xi_outflow))) else Medium.density(Medium.setState_phX(
+      port_a.p, mediums[1].h, mediums[1].Xi))) "Density of the fluid that crosses port_a";
+  SI.Density d_flux_b=noEvent(if m_flows[nV + 1] >= 0 then Medium.density(Medium.setState_phX(
+      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(Medium.setState_phX(
+      port_b.p, inStream(port_b.h_outflow), inStream(port_b.Xi_outflow)))) "Density of the fluid that crosses port_b";
+  SI.Density[nFM + 1] dsFM_flux={if i == 1 and not exposeState_a then d_flux_a elseif i == nFM + 1 and not exposeState_b
+       then d_flux_b else Medium.density(statesFM[i]) for i in 1:nFM + 1} "Densities for the momentum flows";
   SI.Length dlengthsFM[nFM] "Lengths of flow segments";
   SI.Length[nFM] dheightsFM "Differences in heights between flow segments";
   SI.Length[nFM + 1] dimensionsFM "Hydraulic diameters of flow segments";
@@ -450,7 +452,7 @@ equation
   // The loss terms stay written inline: a helper variable for their sum changed how OpenModelica
   // solves the pipe, and a sudden pressure step then failed even without loss coefficients.
    if nV == 1 or useLumpedPressure then
-     Wb_flows = geometry.dxs*((vs*geometry.dxs)*(geometry.crossAreas*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
+     Wb_flows = geometry.dxs*(((vs .* geometry.crossAreas)*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
    else
      if exposeState_a and exposeState_b or exposeState_a and not exposeState_b then
        Wb_flows[2:nV - 1] = {vs[i]*geometry.crossAreas[i]*((mediums[i + 1].p - mediums[i - 1].p)/2 + ((flowModel.dps_fg[i - 1] + flowModel.dps_K[i - 1]) + (flowModel.dps_fg[i] + flowModel.dps_K[i]))/2 - g_n*geometry.dheights[i]*mediums[i].d) for i in 2:nV - 1};
@@ -515,7 +517,7 @@ equation
       statesFM[1] = mediums[iLumped].state;
       statesFM[2] = state_b;
       vsFM[1] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[2] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[2] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = Ts_wall[iLumped];
       Ts_wallFM[2] =Ts_wall[nV];
     elseif not exposeState_a and exposeState_b then
@@ -523,7 +525,7 @@ equation
       port_b.p = mediums[nV].p;
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
       Ts_wallFM[1] = Ts_wall[1];
       Ts_wallFM[2] = Ts_wall[iLumped];
@@ -533,9 +535,9 @@ equation
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
       statesFM[3] = state_b;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[3] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[3] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = Ts_wall[1];
       Ts_wallFM[2] = Ts_wall[iLumped];
       Ts_wallFM[3] =Ts_wall[nV];
@@ -633,7 +635,7 @@ equation
       vsFM[1:nFM] = vs;
       Ts_wallFM[1:nFM] = Ts_wall[1:nV];
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =Ts_wall[nV];
       /* Geometry Variables */
       crossAreasFM[1:nFM+1] = cat(1, geometry.crossAreas[1:nV], {geometry.crossAreas[nV]});
@@ -666,7 +668,7 @@ equation
       port_b.p = mediums[nV].p;
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = Ts_wall[1];
       statesFM[2:nFM+1] = mediums[1:nV].state;
       vsFM[2:nFM+1] = vs;
@@ -701,13 +703,13 @@ equation
       // Right Boundary - set by connecting model
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = Ts_wall[1];
       statesFM[2:nFM] = mediums[1:nV].state;
       vsFM[2:nFM] = vs;
       Ts_wallFM[2:nFM] = Ts_wall[1:nV];
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nV+1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nV+1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =Ts_wall[nV];
       /* Geometry Variables */
       crossAreasFM[1:nFM+1] = cat(1, {geometry.crossAreas[1]}, geometry.crossAreas[1:nV], {geometry.crossAreas[nV]});
@@ -724,6 +726,7 @@ equation
     defaultComponentName="pipe",
     Documentation(info="<html>
 <p>Older form of <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> with one heat transfer surface in each volume, kept for existing models. It is to be removed in favor of that model, so use that one in new models. The page of that model explains the balances and the parameters that both have. Side fluid ports and heat conduction in the fluid are only there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe.html\">Pipe with heat transfer</a> (web page).</p>
 </html>", revisions="<html>
 <ul>
 <li><i>5 Dec 2008</i>

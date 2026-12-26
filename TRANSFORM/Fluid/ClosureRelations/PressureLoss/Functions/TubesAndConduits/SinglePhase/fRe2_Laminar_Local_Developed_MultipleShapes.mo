@@ -13,7 +13,7 @@ protected
   SI.Angle data_theta[12] = Modelica.Units.Conversions.from_deg({0,10,20,30,40,50,60,80,100,120,150,180});
   SItf.NonDim data_fRe[12] = {48,49.90,51.29,52.26,52.89,53.23,53.33,52.99,52.13,50.95,49.07,48};
   // Ellipse: arithmetic-geometric mean for the perimeter
-  Real a, b, c, s;
+  Real a, b, b_last, c, s;
 algorithm
   if shape == "Circle" then
     fRe2 :=64*Re;
@@ -25,7 +25,9 @@ algorithm
     s :=1 - (1 - r^2)/2;
     for n in 1:7 loop
       c :=(a - b)/2;
-      b :=sqrt(a*b);
+      // Two variables: OpenModelica 1.27 differentiates y := f(y) with the new y
+      b_last :=b;
+      b :=sqrt(a*b_last);
       a :=a - c;
       s :=s - 2^(n - 1)*c^2;
     end for;
@@ -46,9 +48,10 @@ algorithm
 <ul>
 <li><code>shape</code> must be one of the four names, spelled as in the list of choices.</li>
 <li><code>ab</code> may be given as long over short side or the other way round.</li>
-<li>The rectangle and the ellipse are exact [Shah1978]. The triangle is read from a table over <code>theta</code>; its two sides next to <code>theta</code> are equal.</li>
+<li>The rectangle and the ellipse evaluate the exact laminar solutions [Shah1978]. The triangle is read from a table over <code>theta</code>; its two sides next to <code>theta</code> are equal.</li>
 </ul>
 <h4>References</h4>
 <p>[Shah1978] Shah, R. K. and London, A. L. <i>Laminar Flow Forced Convection in Ducts</i>. Academic Press, 1978.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/fRe2_Laminar_Local_Developed_MultipleShapes.html\">Friction factors of pipes and ducts</a> (web page).</p>
 </html>"));
 end fRe2_Laminar_Local_Developed_MultipleShapes;

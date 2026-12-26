@@ -1,0 +1,25 @@
+<div class="seg" role="group" aria-label="Wall roughness of a 20 mm pipe"><button type="button" id="nrS" aria-pressed="true">Drawn tube, 0.0015 mm</button><button type="button" id="nrR" aria-pressed="false">Galvanized iron, 0.15 mm</button></div><svg id="nrv" viewBox="0 0 760 330" role="img" aria-label="Local Nusselt number over the Reynolds number"></svg><div class="ctl"><label for="nrP">Prandtl number: <b id="nrPO"></b><input id="nrP" type="range" min="-0.15" max="2" step="0.01" value="0.77"></label><label for="nrX">Distance from the start of heating, in diameters: <b id="nrXO"></b><input id="nrX" type="range" min="0" max="3" step="0.01" value="1"></label></div><p class="read" id="nrO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),lg=Math.log10,cb=Math.cbrt;const nf=x=>{x=+x;const a=x>=1000?String(Math.round(+x.toPrecision(3))):String(+x.toPrecision(3));return x>=1000?a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):a};
+const chart=(id,o)=>{const s=small.matches,n=o.C.filter(c=>c.n).length,K=s?1:(o.k||2),R=Math.ceil(n/K),W=s?360:760,t=(o.yl?22:10)+R*20,H=t+(s?230:240)+44,b=H-44,l=s?48:60,r=W-14,v=$(id);v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');
+ const ax=(a,p,q)=>{const g=a[2]?lg:x=>x;return x=>p+(g(x)-g(a[0]))/(g(a[1])-g(a[0]))*(q-p)},X=ax(o.x,l,r),Y=ax(o.y,b,t);let h='';
+ for(const z of o.band||[])h+=`<rect x="${X(z[0]).toFixed(1)}" y="${Y(z[3]).toFixed(1)}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="${(Y(z[2])-Y(z[3])).toFixed(1)}" fill="var(--mute)" opacity=".18"/>`;
+ for(const y of o.yt)if(y>=o.y[0]&&y<=o.y[1])h+=`<path d="M${l} ${Y(y).toFixed(1)}H${r}" stroke="var(--rule)"/><text x="${l-6}" y="${(Y(y)+5).toFixed(1)}" text-anchor="end">${nf(y)}</text>`;
+ o.xt.forEach((x,i)=>{const e=Math.abs(X(x)-r)<14;h+=`<path d="M${X(x).toFixed(1)} ${t}V${b}" stroke="var(--rule)"/>`;if(!s||!o.skip||!o.skip.includes(x))h+=`<text x="${X(x).toFixed(1)}" y="${b+18}" text-anchor="${e?'end':'middle'}">${nf(x)}</text>`});
+ let q=0;for(const c of o.C){const D=['',''];let was=[0,0];for(let i=0;i<=300;i++){const u=i/300,x=o.x[2]?10**(lg(o.x[0])+u*(lg(o.x[1])-lg(o.x[0]))):o.x[0]+u*(o.x[1]-o.x[0]),y=c.f(x),j=c.r&&(x<c.r[0]||x>c.r[1])||c.d?1:0,ok=Number.isFinite(y)&&y>=o.y[0]&&y<=o.y[1];if(ok)D[j]+=(was[j]?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);was=j?[0,ok]:[ok,0]}
+  D.forEach((d,j)=>{if(d)h+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="${c.w||3}"${j?' stroke-dasharray="5 5"':''}/>`});
+  if(c.n){const cx=l+(q%K)*((r-l)/K),cy=12+Math.floor(q/K)*20;h+=`<path d="M${cx} ${cy}h26" stroke="${c.c}" stroke-width="${c.w||3}"${c.d?' stroke-dasharray="5 5"':''}/><text x="${cx+33}" y="${cy+5}">${c.n}</text>`;q++}}
+ for(const p of o.P||[])if(p[1]>=o.y[0]&&p[1]<=o.y[1])h+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" fill="${p[2]}" stroke="var(--bg)" stroke-width="2"/>`;
+ h+=`<text x="${(l+r)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`+(o.yl?`<text class="m" x="${l}" y="${t-7}">${o.yl}</text>`:'');v.innerHTML=h};
+const spl=(p,n,x,d)=>x>=d?p:x<=-d?n:n+(p-n)*(1+Math.tanh(Math.tan(Math.PI/2*x/d)))/2;
+const lam=(R,P,z)=>cb(3.66**3+.7**3+(1.077*cb(R*P/z)-.7)**3);
+const tur=(R,P,z,e,D)=>{R=Math.max(2300,R);const i=1+z**(-2/3)/3,f=(1.8*lg(R)-1.5)**-2/8,g=2*e/(7.54*D),h=(-2*lg(g-5.02/R*lg(g+13/R)))**-2/8,k=12.7*(P**(2/3)-1);return spl(h*(R-1000)*P/Math.max(.45,1+k*Math.sqrt(h))*i,f*R*P/(1+k*Math.sqrt(f))*i,e-1e-4,1e-5)};
+const nu=(R,P,z,e,D)=>spl(tur(R,P,z,e,D),lam(R,P,z),R-6150,3850);window.nusseltRegimes={lam,tur,nu};let e=1.5e-6;
+function draw(){const P=10**+$('nrP').value,z=10**+$('nrX').value,D=.02;$('nrPO').textContent=nf(P);$('nrXO').textContent=nf(z);const top=nu(1e6,P,z,e,D)>4000?10000:nu(1e6,P,z,e,D)>1000?5000:3000;
+ chart('nrv',{x:[100,1e6,1],y:[3,top,1],xt:[100,1e3,1e4,1e5,1e6],yt:[3,10,30,100,300,1000,3000,10000],xl:'Reynolds number',yl:'Nusselt number',band:[[2300,1e4,3,top]],k:3,C:[{f:x=>nu(x,P,z,e,D),c:'var(--model)',n:'Nu_Overall_...'},{f:x=>x>2300?lam(x,P,z):NaN,c:'var(--mute)',d:1,w:1.5,n:'Laminar, continued'},{f:x=>x<1e4?tur(x,P,z,e,D):NaN,c:'#dc2626',d:1,w:1.5,n:'Turbulent, continued'}]});
+ const v=R=>nf(nu(R,P,z,e,D));$('nrO').innerHTML=`Nusselt number <b>${v(2300)}</b> at Reynolds number 2300, <b>${v(6150)}</b> at 6150 and <b>${v(1e4)}</b> at 10 000. The gray band is the joining curve.`}
+const set=r=>{e=r?1.5e-4:1.5e-6;$('nrR').setAttribute('aria-pressed',r);$('nrS').setAttribute('aria-pressed',!r);draw()};$('nrR').onclick=()=>set(true);$('nrS').onclick=()=>set(false);
+for(const i of['nrP','nrX'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

@@ -6,5 +6,6 @@ algorithm
   y := u*1.7307346663714;
   annotation (Documentation(info="<html>
 <p>Converts a thermal conductivity from Btu/(h.ft.degF) to W/(m.K): <code>y = u*1.7307346663714</code>. The Btu is that of the International Table, 1055.05585262 J.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/ThermalConductivity_W_mK/from_btu_hrftdegF.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end from_btu_hrftdegF;

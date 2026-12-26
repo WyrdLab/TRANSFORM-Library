@@ -22,5 +22,6 @@ record fissionProducts_test "Fission product record for testing only"
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Three invented products of two sources with thermal and fast fission, to test models that use every part of the record. The values do not belong to real substances; do not use them for a reactor.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/FissionProducts/fissionProducts_test.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end fissionProducts_test;

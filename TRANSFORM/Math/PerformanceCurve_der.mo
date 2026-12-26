@@ -2,15 +2,15 @@ within TRANSFORM.Math;
 function PerformanceCurve_der
   "Time derivative of TRANSFORM.Math.PerformanceCurve (curves and d[] are parameters)"
   extends TRANSFORM.Icons.Function;
-  input Real x;
-  input Real x_curve[:];
-  input Real y_curve[size(x_curve, 1)];
-  input Real d[size(x_curve, 1)];
-  input Real r_N(unit="1");
-  input Real delta;
-  input Real x_der;
-  input Real r_N_der;
-  output Real y_der;
+  input Real x "Value of interest";
+  input Real x_curve[:] "Abscissa of the points";
+  input Real y_curve[size(x_curve, 1)] "Ordinate of the points";
+  input Real d[size(x_curve, 1)] "Slopes at the points";
+  input Real r_N(unit="1") "Relative speed";
+  input Real delta "Relative speed below which it is kept away from zero";
+  input Real x_der "Time derivative of x";
+  input Real r_N_der "Time derivative of r_N";
+  output Real y_der "Time derivative of the result";
 protected
   Integer n=size(x_curve, 1);
   Real r_R;
@@ -80,5 +80,6 @@ algorithm
 The curve arrays <code>x_curve</code>, <code>y_curve</code>, the precomputed spline-tangent array <code>d</code>,
 and the smoothing width <code>delta</code> are treated as parameters (<code>zeroDerivative</code> in the parent annotation),
 so only the time-varying inputs <code>x</code> and <code>r_N</code> contribute.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/PerformanceCurve_der.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end PerformanceCurve_der;

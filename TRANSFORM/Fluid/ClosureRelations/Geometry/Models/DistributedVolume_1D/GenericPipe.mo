@@ -62,5 +62,6 @@ surfaceAreas[:,1] = perimeters*dlengths</pre>
 <li>For round volumes give <code>dimensions</code> alone. For another section give <code>crossAreas</code> together with <code>perimeters</code> or <code>dimensions</code>. Do not give <code>dimensions</code> and <code>perimeters</code> alone: the area is then that of a circle, and a warning says so.</li>
 <li>By default transfer surface 1 is the whole wetted wall and the others have no area. Set <code>surfaceAreas</code> when the wall is divided or only a part of it transfers heat.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/GenericPipe.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end GenericPipe;

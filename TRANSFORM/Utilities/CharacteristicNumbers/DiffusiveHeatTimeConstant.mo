@@ -9,5 +9,6 @@ algorithm
   tau :=0.25*L^2/alpha_d;
   annotation (Documentation(info="<html>
 <p>Approximate time for a thermal wave to penetrate the distance <code>L</code>: <code>tau = L^2/(4*alpha_d)</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/DiffusiveHeatTimeConstant.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end DiffusiveHeatTimeConstant;

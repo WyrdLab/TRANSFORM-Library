@@ -28,7 +28,9 @@ model SimpleWall_Cylinder "Lumped cylindrical wall model"
   Interfaces.HeatPort_Flow port_b(T(start=T_start)) "Heat port at the opposite face of the wall" annotation (Placement(
         transformation(extent={{90,-10},{110,10}}), iconTransformation(extent={{
             90,-10},{110,10}})));
-  SI.ThermalConductivity lambda = Material.thermalConductivity(material.state) "Thermal conductivity";
+  // With one port at the wall temperature, material.T is a face temperature: R needs lambda at the mean of the two faces
+  SI.ThermalConductivity lambda = if exposeState_a == exposeState_b then Material.thermalConductivity(material.state) else
+    Material.thermalConductivity_T(0.5*(port_a.T + port_b.T)) "Thermal conductivity at the mean temperature of the wall";
 equation
   Ub = port_a.Q_flow + port_b.Q_flow + Q_gen;
   if exposeState_a and exposeState_b then
@@ -78,8 +80,9 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
-<li><code>R</code> is split between the ports as in <code>SimpleWall</code>.</li>
+<li><code>R</code> is split between the ports, and its conductivity taken, as in <code>SimpleWall</code>.</li>
 <li>The two ports are treated alike, so either can be connected at the inner surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/SimpleWall_Cylinder.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end SimpleWall_Cylinder;

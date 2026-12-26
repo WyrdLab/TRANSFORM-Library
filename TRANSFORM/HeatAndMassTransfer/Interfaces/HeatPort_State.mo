@@ -5,6 +5,7 @@ connector HeatPort_State
   annotation(defaultComponentName = "port_b",
     Documentation(info="<html>
 <p>Place it in a component that sets <code>T</code> at the port; <code>HeatPort_Flow</code> is for one that sets <code>Q_flow</code>. The two have the same variables and differ only in the icon, which is a guide for the user of the component and not a check; <code>UsersGuide.Connectors</code> shows how to connect them.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/HeatPort_State.html\">Connectors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
             {100,100}}), graphics={Rectangle(
           extent={{-40,40},{40,-40}},

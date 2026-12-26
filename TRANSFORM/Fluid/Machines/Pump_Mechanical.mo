@@ -22,9 +22,8 @@ equation
 
   // Mechanical shaft power
   W = Q_mech;
-  // Q_mech = omega*tau in normal running; below omega_small the torque falls to 0 with the speed, as in
-  // Pump_wShaft
-  tau = noEvent(if abs(omega) > omega_small then Q_mech/omega else Q_mech*omega/omega_small^2);
+  // Q_mech = omega*tau; below omega_small the torque falls to 0 with the speed, as in Pump_wShaft
+  tau = noEvent(if abs(omega) > omega_small then Q_mech/omega else W_curve*omega/omega_small^2);
 
   // Mechanical boundary conditions
   tau = shaft.tau;
@@ -42,5 +41,6 @@ equation
 <li>Set <code>dp_nominal</code>, <code>m_flow_nominal</code> and <code>d_nominal</code>: by default they follow the start values, so a new start value would change the pump.</li>
 <li>The pump is for normal running, see the page of <a href=\"modelica://TRANSFORM.Fluid.Machines\">Fluid.Machines</a>. For a start from rest or a trip use <code>Pump_FourQuadrant</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_Mechanical.html\">Pump with curves, flow from head</a> (web page).</p>
 </html>"));
 end Pump_Mechanical;

@@ -35,5 +35,6 @@ block StringTable "Table of string parameters for use by other components"
             100,100}})),
     Documentation(info="<html>
 <p>Table of strings entered in the parameter window, for example names or file paths, for other components to read as <code>data.table</code> when the block is named <code>data</code>. The values are parameters and do not change during a run. <a href=\"modelica://TRANSFORM.Blocks.DataTable\">DataTable</a> is the same for real numbers.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/StringTable.html\">Tables of values</a> (web page).</p>
 </html>"));
 end StringTable;
