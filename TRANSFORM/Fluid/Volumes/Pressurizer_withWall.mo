@@ -62,6 +62,12 @@ model Pressurizer_withWall "Pressurizer model with a wall at one temperature"
   parameter SI.SpecificEnthalpy h_vapor_start=Medium.dewEnthalpy(Medium.setSat_p(p_start))
     "Vapor specific enthalpy start value"
     annotation (Dialog(tab="Initialization"));
+  parameter SItf.ExtraProperty C_liquid_start[Medium.nC]=fill(0, Medium.nC)
+    "Liquid mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
+  parameter SItf.ExtraProperty C_vapor_start[Medium.nC]=fill(0, Medium.nC)
+    "Vapor mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
   parameter SI.Temperature T_wall_start=Medium.saturationTemperature(p_start)
     "Wall temperature start value"
     annotation (Dialog(tab="Initialization"));
@@ -70,6 +76,8 @@ model Pressurizer_withWall "Pressurizer model with a wall at one temperature"
     p_start=p_start,
     h_liquid_start=h_liquid_start,
     h_vapor_start=h_vapor_start,
+    C_liquid_start=C_liquid_start,
+    C_vapor_start=C_vapor_start,
     redeclare package Medium = Medium,
     redeclare model DrumType = DrumType,
     redeclare model BulkEvaporation = BulkEvaporation,

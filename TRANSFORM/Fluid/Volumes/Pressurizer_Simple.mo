@@ -23,6 +23,8 @@ model Pressurizer_Simple "Pressurizer model with both phases saturated"
   final parameter SI.SpecificInternalEnergy u_start=((1 - alphaV_start)*bubble_start.d*u_lsat_start + alphaV_start*
       dew_start.d*u_vsat_start)/d_start "Start mean specific internal energy";
 
+  parameter SItf.ExtraProperty C_start[Medium.nC]=fill(0, Medium.nC) "Initial trace substances, mass-specific" annotation(Dialog(tab="Initialization", enable=Medium.nC > 0));
+
   parameter Dynamics energyDynamics=Dynamics.DynamicFreeInitial "Formulation of energy balances"
     annotation (Evaluate=true, Dialog(tab="Advanced", group="Dynamics"));
   parameter Dynamics massDynamics=energyDynamics "Formulation of mass balances"
@@ -42,6 +44,9 @@ model Pressurizer_Simple "Pressurizer model with both phases saturated"
 
   SI.Pressure p(start=p_start) "Pressure";
 
+  SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
+    "Trace substances, mass-specific, the same in liquid and vapor";
+
   Medium.SaturationProperties sat "Properties of saturated fluid";
   Medium.ThermodynamicState bubble "Bubble point state";
   Medium.ThermodynamicState dew "Dew point state";
@@ -55,8 +60,10 @@ initial equation
   // Mass Balance
   if massDynamics == Dynamics.FixedInitial then
     p = p_start;
+    C = C_start;
   elseif massDynamics == Dynamics.SteadyStateInitial then
     der(d) = 0;
+    der(C) = zeros(Medium.nC);
   end if;
 
   // Energy Balance
@@ -87,6 +94,13 @@ equation
     V_total*der(d) = port_spray.m_flow + port_surge.m_flow;
   end if;
 
+  // Trace Balance: der(m*C) with der(m) from the mass balance
+  if massDynamics == Dynamics.SteadyState then
+    zeros(Medium.nC) = port_spray.m_flow*actualStream(port_spray.C_outflow) + port_surge.m_flow*actualStream(port_surge.C_outflow);
+  else
+    V_total*d*der(C) + C*(port_spray.m_flow + port_surge.m_flow) = port_spray.m_flow*actualStream(port_spray.C_outflow) + port_surge.m_flow*actualStream(port_surge.C_outflow);
+  end if;
+
   // Energy Balance
   if energyDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then
     0 = port_spray.m_flow*actualStream(port_spray.h_outflow) + port_surge.m_flow*actualStream(port_surge.h_outflow) +
@@ -102,7 +116,8 @@ equation
   port_surge.p = p;
   port_surge.h_outflow = bubble.h;
   port_spray.h_outflow = dew.h;
-  // add trace substances and species balance
+  port_surge.C_outflow = C;
+  port_spray.C_outflow = C;
 
   annotation (defaultComponentName="pressurizer",Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
@@ -329,7 +344,7 @@ equation
 <ul>
 <li>The results hold only while <code>alphaV</code> is between 0 and 1. The run stops when the vessel is full of liquid or has none.</li>
 <li>Both ports are at the vessel pressure: the liquid head is not added at <code>port_surge</code>.</li>
-<li>The medium has to be without species or trace substances, as the model has no balance for them.</li>
+<li>Trace substances are mixed evenly over the liquid and the vapor.</li>
 </ul>
 <h4>References</h4>
 <p>[Frick2018] Frick, K. <i>Modeling and Design of a Sensible Heat Thermal Energy Storage System for Small Modular Reactors</i>. North Carolina State University, 2018.</p>
