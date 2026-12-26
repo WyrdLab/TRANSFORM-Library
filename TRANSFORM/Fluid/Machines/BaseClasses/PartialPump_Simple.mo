@@ -68,7 +68,7 @@ partial model PartialPump_Simple "Base model for pumps with a flow connector at 
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced"), Evaluate=true);
 
-  SI.Efficiency eta_is "Ideal over actual enthalpy rise";
+  SItf.NonDim eta_is "Ideal over actual enthalpy rise, negative where only one of them is a rise";
   Medium.ThermodynamicState state_a "State of the fluid arriving at port_a";
   Medium.ThermodynamicState state_b "State of the fluid arriving at port_b";
   SI.PressureDifference dp(start=p_b_start-p_a_start) "Pressure rise";

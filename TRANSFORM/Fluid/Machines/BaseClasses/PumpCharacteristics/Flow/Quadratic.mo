@@ -44,6 +44,6 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>The curve of <code>Fluid.ClosureRelations.PumpCharacteristics.Models.Head.Quadratic</code>, for the pumps whose characteristic gives the flow. Use it when the pump may stop: at zero speed it is a flow resistance, while with the other flow curves a stopped pump has no resistance.</p>
+<p>The curve of <code>Fluid.ClosureRelations.PumpCharacteristics.Models.Head.Quadratic</code>, for the pumps whose characteristic gives the flow. At zero speed it is a flow resistance, as the other flow curves are. It needs only the shut-off head, not the points of a curve.</p>
 </html>"));
 end Quadratic;
