@@ -22,13 +22,14 @@ algorithm
   else
     y := c[1] + c[2]*x + c[3]*x*x;
   end if;
-  if slope_32 > slope_21 then
+  // Convex: (slope_32 - slope_21)/(x_curve[3] - x_curve[1]) is c[3], also for falling x_curve
+  if (slope_32 - slope_21)*(x_curve[3] - x_curve[1]) > 0 then
     y := max(0.0, y);
   end if;
   annotation (Documentation(info="<html>
 <p>Returns the quadratic through the three points (<code>x_curve</code>, <code>y_curve</code>).
 Outside the range of <code>x_curve</code> it continues along the tangent of that quadratic at the
-end <code>x</code> leaves. Where the slope rises from the first to the last point (a convex curve) the
+end <code>x</code> leaves. Where the slope rises with <code>x</code> (a convex curve) the
 result is not less than 0.</p>
 </html>"));
 end quadraticCurve;
