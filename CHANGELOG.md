@@ -575,6 +575,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Media.Interfaces.Fluids.PartialSimpleMedium_other`, so `Media.Fluids.Sodium.Sodium_simpleLinear`: the function `isobaricExpansionCoefficient` gives the expansion coefficient of the straight line of the density. It returned 0. Test: `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives`.
 - `Media.Interfaces.Fluids.PartialLinearFluid`, the base of all `Linear...` liquids: the functions `density_derp_h`, `density_derh_p`, `density_derp_T` and `density_derT_p` are the exact derivatives of the linear density, and `specificInternalEnergy` uses the density of the state, as the variables of a volume do. The derivatives followed the density (7 % off for hot water at 600 K), the internal energy used the reference density (1.5 kJ/kg off there). No model of the library uses these functions. `constantJacobian` now only acts on the heat capacity at constant volume. Test: `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives`.
 - `Media.Interfaces.Fluids.TableBased` with `enthalpyOfT = false`: the functions of the enthalpy, internal energy and temperature include the effect of expansion on the pressure term, as the enthalpy of a volume does. No medium of the library sets this flag. Test: `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives`.
+- `Media.ClosureModels.MassDiffusionCoefficient.Models.PowerLawTemperature` and `ArrheniusEquation`: a warning when all coefficients are zero, which is the default of `PowerLawTemperature`: nothing diffuses then.
 
 ## [1.3.0] - 2026-11-18
 

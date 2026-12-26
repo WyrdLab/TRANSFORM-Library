@@ -26,6 +26,9 @@ model ArrheniusEquation "Mass diffusion | Arrhenius | D_ab0*exp(-(Ea/(R*T))^beta
                       "Coefficients, column 1 = D_ab0, column 2 = Ea [J/mol]"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
+  assert(use_RecordData or max(abs(D_abs0)) > 0, "In " + getInstanceName()
+     + " all diffusion coefficients are zero, so nothing diffuses. Set D_ab0 and Ea, or use_RecordData = true with a row iTable.",
+    AssertionLevel.warning);
   if use_RecordData then
     for i in 1:nC loop
       D_abs[i] = data.table[iTable[i], 1]*exp(-(data.table[iTable[i], 2]/(R*T))^
