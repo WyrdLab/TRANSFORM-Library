@@ -18,7 +18,7 @@ model Annulus "Annulus | Concentric or eccentric"
     final dimension=4*crossArea/perimeter,
     final crossArea=0.25*Modelica.Constants.pi*(d1^2 - d0^2),
     final perimeter=Modelica.Constants.pi*(d1 + d0));
-  SItf.NonDim e_bar=if use_e_abs then 2*e_abs/(d1 - d0) else e_rel "Relative off-center distance";
+  SItf.NonDim e_bar=abs(if use_e_abs then 2*e_abs/(d1 - d0) else e_rel) "Relative off-center distance";
   Real R_d0d1=d0/d1 "Ratio of small/large (d0/d1) diameters";
 protected
   Real data_R[11]={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0};
@@ -32,6 +32,7 @@ protected
   Real CF_e_turb=1 - 0.9*(1 - 2/3*e_bar)*e_bar^2
     "Turbulent eccentricity correction factor";
 equation
+  assert(e_bar <= 1 + 1e-6, "Annulus: the inner tube cuts through the outer one. The off-center distance e_abs must not be larger than (d1 - d0)/2, e_rel not larger than 1");
   // Exact for developed laminar flow between concentric tubes; 1 and 1.5 are its limits.
   // Shah and London, Laminar flow forced convection heat transfer and flow friction in
   // straight and curved ducts, 1971, Eq. 187
