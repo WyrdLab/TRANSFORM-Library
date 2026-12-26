@@ -99,9 +99,9 @@ equation
     "Factors 1, 3, 4 and 7 use D_hyd, which is 1 m (its default) or more: give the hydraulic diameter of the subchannel", AssertionLevel.warning);
   assert(not use_Ks[2] or noEvent(D_htr < 1 and Pitch < 1),
     "Factor 2 uses D_htr and Pitch, of which one is 1 m (its default) or more: give both", AssertionLevel.warning);
-  assert(not use_Ks[5] or noEvent(abs(q_BLA) > 1 and abs(q_local) > 1),
+  assert(not use_Ks[5] or noEvent(x_abs <= 0 or abs(q_BLA) > 1 and abs(q_local) > 1),
     "Factor 5 uses q_BLA and q_local, of which one is 1 W/m2 (its default) or less: give both", AssertionLevel.warning);
-  assert(not use_Ks[6] or noEvent(abs(q_rc_avg) > 1 and abs(q_rc_max) > 1),
+  assert(not use_Ks[6] or noEvent(x_abs <= 0 or abs(q_rc_avg) > 1 and abs(q_rc_max) > 1),
     "Factor 6 uses q_rc_avg and q_rc_max, of which one is 1 W/m2 (its default) or less: give both", AssertionLevel.warning);
   q_table = noEvent(max(0, q.y));
   Ks[1] = if not use_Ks[1] then 1.0 else

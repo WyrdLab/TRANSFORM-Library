@@ -12,7 +12,7 @@ protected
   SI.Area crossArea_int "Cross-sectional flow area";
   SI.Length perimeter_int "Wetted perimeter";
 equation
-  assert(pitch >= 2*rs_outer[end], "The pins overlap: pitch must not be smaller than the pin diameter 2*rs_outer[end]");
+  assert(channelType == "Corner" or pitch >= 2*rs_outer[end], "The pins overlap: pitch must not be smaller than the pin diameter 2*rs_outer[end]");
   assert(channelType == "Center" or gap_PW >= rs_outer[end], "The pins reach into the wall: gap_PW, from the pin center to the wall, must not be smaller than rs_outer[end]");
   if channelType == "Center" then
     //nPins = 1;
