@@ -468,7 +468,8 @@ model GenericDistributed_HX_withMass
   HeatAndMassTransfer.DiscritizedModels.HMTransfer_2D tubeWall(
     nParallel=tube.nParallel,
     energyDynamics=energyDynamics[3],
-    adiabaticDims=adiabaticDims,
+    // One node along the tube has no conduction to turn off, and the shut form needs a temperature at both ends
+    adiabaticDims={adiabaticDims[1],adiabaticDims[2] and geometry.nV > 1},
     redeclare package Material = Material_wall,
     T_a1_start=sum(Ts_start_wall_tubeSide)/size(Ts_start_wall_tubeSide, 1),
     T_b1_start=sum(Ts_start_wall_shellSide)/size(Ts_start_wall_shellSide, 1),
@@ -506,7 +507,7 @@ model GenericDistributed_HX_withMass
     nC=nC,
     redeclare model DiffusionCoeff = DiffusionCoeff_wall,
     redeclare model InternalMassModel = InternalMassModel_wall,
-    adiabaticDimsMT=adiabaticDimsMT,
+    adiabaticDimsMT={adiabaticDimsMT[1],adiabaticDimsMT[2] and geometry.nV > 1},
     redeclare model InternalHeatModel = InternalHeatModel_wall,
     ds_reference=ds_reference,
     use_nCs_scaled=use_nCs_scaled,

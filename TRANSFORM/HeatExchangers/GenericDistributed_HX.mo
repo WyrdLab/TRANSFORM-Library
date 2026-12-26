@@ -447,7 +447,8 @@ model GenericDistributed_HX
   TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_2D tubeWall(
     nParallel=tube.nParallel,
     energyDynamics=energyDynamics[3],
-    adiabaticDims=adiabaticDims,
+    // One node along the tube has no conduction to turn off, and the shut form needs a temperature at both ends
+    adiabaticDims={adiabaticDims[1],adiabaticDims[2] and geometry.nV > 1},
     redeclare package Material = Material_tubeWall,
     T_a1_start=sum(Ts_wall_start_tubeSide)/size(Ts_wall_start_tubeSide, 1),
     T_b1_start=sum(Ts_wall_start_shellSide)/size(Ts_wall_start_shellSide, 1),
