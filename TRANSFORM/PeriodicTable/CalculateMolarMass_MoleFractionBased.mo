@@ -10,6 +10,7 @@ protected
 
 algorithm
 
+  assert(min(x_i) > -1e-10, "Mole fractions must not be negative");
   assert(abs(1.0 - sum(x_i)) < 1e-10, "Mole fraction must sum to 1");
 
   molarMass :=sum({CalculateMolarMass(chemicalFormula[i])*x_i[i] for i in 1:n});
