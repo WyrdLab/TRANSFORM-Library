@@ -10,8 +10,8 @@ model PowerSensor "Sensor for the power from port_a to port_b"
       Placement(transformation(extent={{90,-10},{110,10}},rotation=0),
         iconTransformation(extent={{90,-10},{110,10}})));
   Modelica.Blocks.Interfaces.RealOutput W(
-    final quantity="Power",
-    final unit="W")
+    quantity="Power",
+    unit="W")
     "Power flowing from port_a to port_b" annotation (Placement(
         transformation(
         origin={0,110},
