@@ -9,7 +9,8 @@ protected
   Real[3] c=quadraticCoefficients(x_curve, y_curve) "Coefficients of the parabola";
   Real x_vertex "Abscissa of the vertex";
 algorithm
-  y_max := max(y_curve);
+  // Not max(y_curve): OpenModelica 1.27 differentiates the maximum of a whole array to 0
+  y_max := max({y_curve[1],y_curve[2],y_curve[3]});
   if c[3] < 0 then
     x_vertex := -c[2]/(2*c[3]);
     if x_vertex > min(x_curve) and x_vertex < max(x_curve) then
