@@ -143,6 +143,9 @@ record GenericPipe_Record_multiSurface "Parameters that a pipe with a wall passe
   parameter Boolean useInnerPortProperties=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced",group="Parameters"), Evaluate=true);
+  parameter Boolean use_slipMass=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Parameters"), Evaluate=true);
   parameter Boolean useLumpedPressure=false "= true to lump pressure states together"
     annotation (Dialog(tab="Advanced",group="Parameters"), Evaluate=true);
   parameter LumpedLocation lumpPressureAt=LumpedLocation.port_a

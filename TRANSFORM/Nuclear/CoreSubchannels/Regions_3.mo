@@ -322,6 +322,9 @@ model Regions_3
   parameter Boolean useInnerPortProperties=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Coolant"), Evaluate=true);
+  parameter Boolean use_slipMass=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Coolant"), Evaluate=true);
   // Visualization
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   parameter Boolean showDesignFlowDirection = true "= false to hide the flow direction arrow" annotation(Dialog(tab="Visualization"));
@@ -395,6 +398,7 @@ model Regions_3
     redeclare model FlowModel = FlowModel,
     redeclare model HeatTransfer = HeatTransfer,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     useInnerPortProperties=useInnerPortProperties,
     use_Ts_start=use_Ts_start,

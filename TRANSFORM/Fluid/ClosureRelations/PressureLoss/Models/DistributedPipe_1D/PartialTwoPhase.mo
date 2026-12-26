@@ -38,7 +38,8 @@ protected
   Modelica.Blocks.Interfaces.RealOutput y_us_slip[nHeld] "From heldFluid, which is there only if nHeld > 0";
 initial equation
   assert(nHeld > 0 or noEvent(abs(mediaProps[1].voidFraction.S - 1) < 1e-6), "The slip ratio of the void model is not 1: friction and static head use it,
-but the volumes of the pipe hold the mass of a mixture without slip. Set use_slipMass = true in the pipe (Advanced tab).", AssertionLevel.warning);
+but the volumes of the pipe hold the mass of a mixture without slip. Set use_slipMass = true in the pipe (Advanced tab),
+or use_slipMass_shell or use_slipMass_tube in a heat exchanger.", AssertionLevel.warning);
 equation
   connect(heldFluid.ds_slip, y_ds_slip);
   connect(heldFluid.us_slip, y_us_slip);

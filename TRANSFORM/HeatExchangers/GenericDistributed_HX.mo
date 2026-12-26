@@ -303,6 +303,9 @@ model GenericDistributed_HX
   parameter Boolean useInnerPortProperties_shell=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
+  parameter Boolean use_slipMass_shell=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
   parameter Boolean allowFlowReversal_tube=true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced", group="Tube Side"));
@@ -322,6 +325,9 @@ model GenericDistributed_HX
       enable=if useLumpedPressure_tube and not exposeState_a_tube and not exposeState_b_tube then true else false), Evaluate=true);
   parameter Boolean useInnerPortProperties_tube=false
     "= true to take port properties for flow models from the volumes"
+    annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
+  parameter Boolean use_slipMass_tube=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
     annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
   parameter Boolean adiabaticDims[2]={false,false}
     "= true to turn off wall conduction in direction {radial, axial}"
@@ -358,6 +364,7 @@ model GenericDistributed_HX
     momentumDynamics=momentumDynamics[1],
     useInnerPortProperties=useInnerPortProperties_shell,
     useLumpedPressure=useLumpedPressure_shell,
+    use_slipMass=use_slipMass_shell,
     lumpPressureAt=lumpPressureAt_shell,
     m_flow_a_start=m_flow_a_start_shell,
     m_flow_b_start=m_flow_b_start_shell,
@@ -413,6 +420,7 @@ model GenericDistributed_HX
     momentumDynamics=momentumDynamics[2],
     useInnerPortProperties=useInnerPortProperties_tube,
     useLumpedPressure=useLumpedPressure_tube,
+    use_slipMass=use_slipMass_tube,
     lumpPressureAt=lumpPressureAt_tube,
     m_flow_a_start=m_flow_a_start_tube,
     m_flow_b_start=m_flow_b_start_tube,

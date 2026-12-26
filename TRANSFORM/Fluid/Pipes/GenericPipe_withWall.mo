@@ -102,6 +102,7 @@ model GenericPipe_withWall "Pipe model with one cylindrical wall, 2-D conduction
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb,
