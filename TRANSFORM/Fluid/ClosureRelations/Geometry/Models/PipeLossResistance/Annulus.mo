@@ -32,6 +32,7 @@ protected
   Real CF_e_turb=1 - 0.9*(1 - 2/3*e_bar)*e_bar^2
     "Turbulent eccentricity correction factor";
 equation
+  assert(d0 >= 0 and d0 < d1, "Annulus: the small diameter d0 must be smaller than the large diameter d1 and not negative");
   assert(e_bar <= 1 + 1e-6, "Annulus: the inner tube cuts through the outer one. The off-center distance e_abs must not be larger than (d1 - d0)/2, e_rel not larger than 1");
   // Exact for developed laminar flow between concentric tubes; 1 and 1.5 are its limits.
   // Shah and London, Laminar flow forced convection heat transfer and flow friction in
