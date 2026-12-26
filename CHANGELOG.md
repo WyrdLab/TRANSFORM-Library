@@ -576,6 +576,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Upgrade: give `zs` for the whole `length`, and `Areas`.
 - `HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Conduction_1D`, `Conduction_12D` and `Conduction_123D`: in a closed ring (an angle of 360 degrees whose two ports are joined) the step from the last volume to the first was half as long as it should be and the step beside it half as long again. In a ring of six equal sectors, heated in one and cooled in the opposite one, the temperature difference was 2.8 % too small. In a sphere from pole to pole the end volumes of `Conduction_12D` and `Conduction_123D` with states at both ends counted from the poles and not from their centers. The steps are now those of `DiscritizedModels.Conduction_1D`, `Conduction_2D` and `Conduction_3D`.
   - Who is affected: only these closed shapes. Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Ring`. Upgrade: nothing to change.
+- `HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Interfaces.VariableArea`: the heat given to an empty zone was lost, and the zone had a temperature of 0 K. With 100 W into an empty zone and 50 W into another the wall got 50 W. An empty zone now has the temperature of the wall at its border, and its heat goes there. New function `DiscritizedModels.BaseClasses.Functions.emptyZoneShares`.
+  - Who is affected: models with a zone that is or becomes empty. Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.VariableArea_EmptyZone`. Upgrade: nothing to change.
 
 ## [1.3.0] - 2026-11-18
 
