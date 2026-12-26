@@ -83,7 +83,7 @@ equation
     Documentation(info="<html>
 <p>Synchronous generator between a shaft and an electrical port, whose frequency is proportional to the shaft speed. Connected to a component that sets the frequency, such as <a href=\"modelica://TRANSFORM.Electrical.Grid\">Grid</a>, it holds the shaft at the matching speed. <a href=\"modelica://TRANSFORM.Electrical.PowerConverters.Generator_Basic\">Generator_Basic</a> holds a fixed speed and has no electrical port.</p>
 <p>The frequency is <code>nPoles*omega_m/(2*pi)</code>, with <code>nPoles</code> the number of pole pairs: at 60 Hz a machine with 2 poles (<code>nPoles = 1</code>) turns at 3600 rpm, one with 4 poles (<code>nPoles = 2</code>) at 1800 rpm.</p>
-<p>If the grid drives the shaft, both powers are negative and the grid gives more than the shaft takes: <code>Q_elec = Q_mech/eta</code>.</p>
+<p>If the grid drives the shaft, both powers are negative and the grid gives more than the shaft takes: <code>Q_elec = Q_mech/eta</code>. An efficiency of 0 gives no electrical power and needs a grid without droop.</p>
 <h4>Start and inertia</h4>
 <p><code>momentumDynamics</code> chooses how the speed starts:</p>
 <ul>
