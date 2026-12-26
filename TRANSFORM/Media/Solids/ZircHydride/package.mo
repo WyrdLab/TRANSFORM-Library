@@ -49,7 +49,8 @@ package ZircHydride "ZrH1.89"
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Heat capacity: measured from 300 to 873 K on hydrided Zircaloy-4 with 1.7 to 1.8 hydrogen atoms per metal atom. The formula of [INL2024, Eq. 14] for this hydrogen content is up to 7 % higher in this range.</li>
-<li>Conductivity: diffusivity of [INL2024, Eq. 9] times density and heat capacity, within 1 % from 300 to 1200 K. It is 32 W/(m.K) at 300 K. [IAEA2008] gives 32 to 36 for ZrH1.85 under normal conditions; other measurements reach 45 [LANL2025].</li>
+<li>Conductivity: diffusivity of [INL2024, Eq. 9] times density and heat capacity: 32 W/(m.K) at 300 K, 29 at 600 K. Above 600 to 700 K the hydride loses hydrogen in such a measurement [LANL2025], so the values there are extrapolated.</li>
+<li>Published conductivities differ widely. ZrH1.85 has 32 to 36 W/(m.K) under normal conditions [IAEA2008], and ZrH1.9 has 45 at 300 K and 35 at 600 K [LANL2025]. Hydrided Zircaloy-4 has only 19 to 23 from 320 to 770 K, mostly rising with temperature [LANL2024, Fig. 8].</li>
 <li>Below 300 K both are extrapolated.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 <li>[IAEA2008] gives 650 &deg;C as the melting point of the hydride; <code>T_max</code> is 1200 K.</li>
