@@ -22,6 +22,8 @@ model RectangleAnnular "Annular fin efficiency model"
 
 equation
   assert(use_NonDimensional or (alpha >= 0 and lambda > 0), "alpha and lambda have to be given, or set use_NonDimensional = true");
+  assert(r_inner > 0 and r_outer >= r_inner, "r_inner must be greater than 0 and r_outer not smaller than r_inner");
+  assert(pitch >= (1 - 1e-6)*th, "pitch must not be smaller than th: the fins would overlap");
 algorithm
   // Near mr_outer = 0 the formula is 0/0: its limit, which it misses by less than 1e-7 there
   eta :=noEvent(if mr_outer > 1e-4 then 2*mr_inner/(mr_outer^2 - mr_inner^2)*(besselK(1, mr_inner)*

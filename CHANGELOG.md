@@ -563,6 +563,11 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Test: `TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer`. Upgrade: nothing to change.
 - `HeatAndMassTransfer.FinEfficiency`: with `use_NonDimensional = true` the seven fins did not translate unless `alpha` and `lambda` were given too, although the dialog closed them together with the sizes. `alpha` and `lambda` can now be left out there, and the sizes stay open, because the surface area needs them. If they are left out with `use_NonDimensional = false`, a message says so.
   - Test: `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional`. Upgrade: nothing to change.
+- `HeatAndMassTransfer`: messages in place of results without meaning. The run stops
+  - in `Resistances.Heat.Cylinder`, `Sphere`, `Resistances.Mass.Cylinder` and `Sphere` if `r_in` is negative or larger than `r_out`: heat flowed from cold to hot;
+  - in `Resistances.Heat.Radiation` if `epsilon` is not between 0 and 1, such as 80 for 80 %;
+  - in `FinEfficiency.RectangleAnnular` if `r_inner` is not above 0 or larger than `r_outer`, or if `pitch` is smaller than the thickness `th`.
+  - Upgrade: correct the value that the message names.
 
 ## [1.3.0] - 2026-11-18
 
