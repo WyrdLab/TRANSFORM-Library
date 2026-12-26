@@ -568,6 +568,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - in `Resistances.Heat.Radiation` if `epsilon` is not between 0 and 1, such as 80 for 80 %;
   - in `FinEfficiency.RectangleAnnular` if `r_inner` is not above 0 or larger than `r_outer`, or if `pitch` is smaller than the thickness `th`.
   - Upgrade: correct the value that the message names.
+- `HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD`: a valid tube could stop at the start because the last node position differed from `r_outer` or `length` by a rounding, such as 0.7 to 3.1 m with `nR = 3`. The comparison is now relative (1e-6). The messages about the radii and heights say what is wrong; two of them said the opposite or named another node. `cp` of the solution methods has the unit J/(kg.K) instead of J/K.
+  - Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube`. Upgrade: nothing to change.
 
 ## [1.3.0] - 2026-11-18
 
