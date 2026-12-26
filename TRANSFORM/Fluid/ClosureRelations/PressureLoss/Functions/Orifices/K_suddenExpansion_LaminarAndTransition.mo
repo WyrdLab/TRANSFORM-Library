@@ -1,8 +1,9 @@
 ﻿within TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Orifices;
 function K_suddenExpansion_LaminarAndTransition
-  "Orifice | Sudden Expansion | Laminar and Transition | Re < 3.3e3 | Uniform Velocity Distribution"
+  "Orifice | Sudden Expansion | Laminar and Transition | Re < 3.5e3 | Uniform Velocity Distribution"
   // Source: Idelčik, I. E. & Ginevskiĭ, A. S. Handbook of hydraulic resistance. (Begell House, 2007).
-  // Diagram 4.1 - Sudden Expansion - Transition and laminar regions (Re < 3.3e3)
+  // Diagram 4.1 - Sudden Expansion - Transition and laminar regions (Re < 3.5e3)
+  // The table and its last column at 3.5e3 are those of the translation of 1966 (AEC-tr-6630, diagram 4-1)
   extends TRANSFORM.Icons.Function;
   input SI.Area crossAreas[2] = {0.5,1.0} "Cross-sectional areas (order does not matter)";
   input SI.ReynoldsNumber Re "Reynolds number";
@@ -13,7 +14,7 @@ protected
   SI.Area F1 = max(crossAreas) "Large cross-sectional area";
   SItf.NonDim R_F0F1 = F0/F1;
   Real dataR_F0F1[6]={0.1,0.2,0.3,0.4,0.5,0.6};
-  Real dataRe[13]={10,15,20,30,40,50,1e2,2e2,5e2,1e3,2e3,3e3,4e3};
+  Real dataRe[13]={10,15,20,30,40,50,1e2,2e2,5e2,1e3,2e3,3e3,3.5e3};
   Real data[size(dataR_F0F1, 1),size(dataRe, 1)]=[3.1,3.2,3,2.4,2.15,1.95,1.7,1.65,
       1.7,2,1.6,1,0.81; 3.1,3.2,2.8,2.2,1.85,1.65,1.4,1.3,1.3,1.6,1.25,0.7,0.64;
       3.1,3.1,2.6,2,1.6,1.4,1.2,1.1,1.1,1.3,0.95,0.6,0.5; 3.1,3,2.4,1.8,1.5,1.3,
@@ -39,7 +40,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The Reynolds number is that of the smaller section, with its hydraulic diameter.</li>
-<li>For Reynolds numbers up to about 3300. Above the table the last column is held: use <code>K_suddenExpansion</code> if the flow can become turbulent.</li>
+<li>For Reynolds numbers up to about 3500. Above the table the last column is held: use <code>K_suddenExpansion</code> if the flow can become turbulent.</li>
 <li>Below a Reynolds number of 10 the coefficient goes over to <code>30/Re</code>.</li>
 <li>The table covers area ratios from 0.1 to 0.6. Below 0.1 the value at 0.1 is used. Above 0.6 the value falls to zero at equal areas, an assumption without data.</li>
 <li>For a uniform velocity in the smaller section. A developed profile there, laminar above all, gives a larger loss.</li>
