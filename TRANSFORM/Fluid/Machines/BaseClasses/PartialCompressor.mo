@@ -70,6 +70,10 @@ partial model PartialCompressor "Base model for compressors"
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced"), Evaluate=true);
 
+  parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small)=1
+    "Shaft speed below which the torque falls to 0, so that the compressor can stand at rest"
+    annotation (Dialog(tab="Advanced"));
+
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
 
   input SI.Efficiency eta_mech "Compressor mechanical efficiency"
@@ -91,6 +95,12 @@ partial model PartialCompressor "Base model for compressors"
   SI.Power Q_mech "Mechanical power added to system";
   SI.Power Ub "Energy balance";
 
+protected
+  // 1/omega above omega_small. Below it a parabola of the same value and slope that is 0 at rest: the torque
+  // always acts against the rotation
+  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/omega else omega*(3 - 2*abs(omega)/
+      omega_small)/omega_small^2) "Torque of the compressor over its full power";
+
 equation
   // Port states
   state_a = Medium.setState_phX(
@@ -107,16 +117,16 @@ equation
   // Enthalpy relations
   h_is = Medium.isentropicEnthalpy(port_b.p, state_a);
   dh_ideal = h_is - h_in;
-  dh = dh_ideal/eta_is;
+  dh = dh_ideal/eta_is*omega*perSpeed;
   dh = h_out - h_in;
 
-  // Mechanical shaft power
+  // Mechanical shaft power: tau is abs(m_flow)*dh/(eta_mech*omega), without a division by the speed
+  tau = noEvent(abs(m_flow))*dh_ideal/eta_is*perSpeed/eta_mech;
   Q_mech = eta_mech*omega*tau;
 
-  // Energy balace
+  // Energy balance, 0
   Ub = port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
     actualStream(port_b.h_outflow) + Q_mech;
-  0 = Ub;
 
   // Mechanical boundary conditions
   tau = shaft_a.tau + shaft_b.tau;
@@ -179,6 +189,11 @@ equation
           visible=DynamicSelect(true, showName))}),
     Documentation(info="<html>
 <p>Base of compressors for any medium; <code>eta_is</code> is the isentropic enthalpy rise over the actual one. An extending model adds two equations, for the mass flow rate and for <code>eta_is</code>. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
+<p>Below the shaft speed <code>omega_small</code> the torque and the enthalpy rise fall to 0: at rest the compressor takes no torque and no power, whatever flow passes. On the way the torque is at most 1.125 times the full power over <code>omega_small</code>, and a weaker drive stays at a low speed.</p>
+<h4>Use</h4>
+<ul>
+<li>For a start from rest let the mass flow rate or the pressure ratio follow the speed. If both are given from outside, set <code>omega_small</code> (Advanced tab) to the rated speed: a drive with 1.125 times the rated torque then starts the compressor. With the default of 1 rad/s it would need the full power at 1 rad/s.</li>
+</ul>
 </html>", revisions="<html>
 <ul>
 <li><i>20 Apr 2005</i>
