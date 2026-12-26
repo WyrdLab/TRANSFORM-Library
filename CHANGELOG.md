@@ -579,6 +579,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Media.ClosureModels.MassDiffusionCoefficient.Models.PowerLawTemperature` and `ArrheniusEquation`: a warning when all coefficients are zero, which is the default of `PowerLawTemperature`: nothing diffuses then.
 - `Media.Solids.Tungsten` and `Molybdenum`: the reference temperature is 298.15 K as in the other solids, and the enthalpy is zero there. It was 1 K, below the range of the materials: a wall without a start temperature began at 1 K and stopped with the message about the range. The enthalpy itself is lower by 32 (tungsten) and 53 kJ/kg (molybdenum); differences between two temperatures stay.
 - `Media.Interfaces.Solids.PartialSimpleAlloy_SplineBased`: the enthalpy is the exact integral of the curve of the heat capacity and equals `h_reference` at any `T_reference`. It was a sum by the trapezoidal rule, 0.4 % off for a table of four rows, below 0.03 % for tungsten and molybdenum above 300 K. Test: `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy`.
+- `Media.Solids.UN`: the range begins at 273.15 K, where the source begins. It began at 0.15 K, where the heat capacity is not a number. A run with UN below 273.15 K now stops with the message about the range.
 
 ## [1.3.0] - 2026-11-18
 
