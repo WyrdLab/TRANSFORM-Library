@@ -293,6 +293,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids.PbLi.ConstantPropertyLiquidPbLi`: the thermal conductivity was in W/(cm.K), 100 times too small (0.165 instead of 16.4 W/(m.K)). Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: nothing to change in models.
 
+- `Media.Fluids.Water.Utilities_WaterHot`: new fits of `d_T` and `eta_T` to the IAPWS standards for liquid water at 15.5 MPa from 300 to 600 K, within 0.2 and 0.1 %. The density was 4 % high at 300 K and 9 % high at 600 K, the viscosity 6 % high at 360 K and 15 % low at 570 K. In `LinearWaterHot_pT` the viscosity moves from -6 to +18 %; its density, a straight line, moves by -0.4 %. Test: `TRANSFORMTest.Media.Fluids.HotWater_Properties`. Upgrade: nothing to change in models; pressure losses and heat transfer with `LinearWaterHot_pT` change.
+
 - `Media.Fluids.NaFNaBF4.ConstantPropertyLiquidNaFNaBF4`: the viscosity (1.60e-3 instead of 1.38e-3 Pa.s) and the conductivity (0.5 instead of 0.4 W/(m.K)) were 16 % and 25 % above the measured values. Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: nothing to change in models.
 
 - `Media.Fluids.NaClKClMgCl2.LinearNaClKClMgCl2_30_20_50_pT` and `Utilities_30_20_50.d_T` with `option=1`: the density constant was not that of the source (2260 instead of 2226 kg/m3), so that the density was 2 % too high. The example of this medium changes. Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: nothing to change in models.

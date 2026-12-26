@@ -35,7 +35,7 @@ end thermalConductivity;
 <ul>
 <li>Only for liquid water near 550 K. The functions are fitted from 300 to 600 K at 15.5 MPa.</li>
 <li>Heat capacity: 5071 J/(kg.K). Water has 4334 at 450 K and 6525 at 600 K [IAPWS-IF97].</li>
-<li>Density: within 2.2 % of [IAPWS-IF97] from 350 to 550 K, but 4 % too high at 580 K and 9 % at 600 K.</li>
+<li>Density: a straight line through the value at 550 K, within 2.6 % of [IAPWS-IF97] from 350 to 570 K, 4 % too high at 580 K and 8 % at 600 K. <code>beta_const</code> is 1.39e-3 1/K for this whole range; water at 550 K has 2.21e-3. For natural circulation enter a <code>beta_const</code> that fits the working range.</li>
 <li>Compressibility: 5.04e-9 1/Pa, 2.8 times that of water at 550 K, so the pressure waves are too slow and a closed volume is too soft.</li>
 <li>Boiling is not detected.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
