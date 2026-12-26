@@ -490,6 +490,17 @@ another port on that volume.
          + (if i + iF <= nV then (if i + iF == nV and exposeState_b then 1 else 0.5)*Fs_V[min(i + iF, nV)] else 0);
     end for;
   end if;
+  // The default area of every surface but the first is zero. With an ideal model a surface needs no area.
+  for i in 1:geometry.nSurfaces loop
+    if use_HeatTransfer and heatTransfer.flagIdeal == 0 then
+      assert(noEvent(sum(geometry.surfaceAreas[:, i]) > 0), "A heat transfer surface of the pipe has no area, so its heat ports carry no convection or radiation: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+        level=AssertionLevel.warning);
+    end if;
+    if use_TraceMassTransfer and traceMassTransfer.flagIdeal == 0 then
+      assert(noEvent(sum(geometry.surfaceAreas[:, i]) > 0), "A transfer surface of the pipe has no area, so its massPorts carry no trace substance: set surfaceArea (or surfaceAreas) of the geometry for each of the nSurfaces surfaces.",
+        level=AssertionLevel.warning);
+    end if;
+  end for;
   // Heat Transfer connections
   connect(heatPorts_int,heatTransfer.heatPorts);
   connect(heatTransfer.heatPorts, heatPorts)
