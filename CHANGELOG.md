@@ -832,6 +832,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.ClosureRelations.PressureLoss.Functions`: `K_smoothBend`, `K_miterBend`, `K_conicalConfuser`, `K_conicalDiffuser`, `K_suddenContraction` and `K_suddenExpansion` stated a continuous slope (`smoothOrder` of 1 or 2), which they do not have at the points of a table, at an angle of 0 or where the areas are equal. They now state 0. Dymola differentiates the bends as before. No result changes. Upgrade: nothing to change.
 - `HeatAndMassTransfer.FinEfficiency.RectangleAnnular` with equal fin parameters `mr_inner` and `mr_outer`, a fin without height: a division of zero by zero, which gave an efficiency of 0 or no result. The efficiency is now 1, the limit. Test: `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional`. Upgrade: nothing to change.
 - `Fluid.ClosureRelations.Geometry.Models.PipeLossResistance.Annulus`: an inner diameter `d0` that is not smaller than the outer one, `d1`, or is negative now stops the run with a message. Before, the flow area and the hydraulic diameter were negative. Upgrade: correct the diameters.
+- `Utilities.Visualizers.PlotMap.PlotMap_2D` and `PlotMap_2D_2points`: a logarithmic y-axis that starts at 0 or below, or a logarithmic x-axis that starts at -1 or below, stops the run with a message that names the parameter to change (`y_scale`, `x_scale`, `y_scale_2`, `x_scale_2`). Before, the message was that of the logarithm.
 
 ## [1.3.0] - 2026-11-18
 

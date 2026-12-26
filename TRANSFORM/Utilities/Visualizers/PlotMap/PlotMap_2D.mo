@@ -44,6 +44,8 @@ equation
 
   assert(x_scale[2] > x_scale[1], "x_scale[2] must be greater than x_scale[1]");
   assert(y_scale[2] > y_scale[1], "y_scale[2] must be greater than y_scale[1]");
+  assert(not log_scale[1] or x_scale[1] > -1, "With a logarithmic x-axis, log_scale[1] = true, x_scale[1] must be greater than -1");
+  assert(not log_scale[2] or y_scale[1] > 0, "With a logarithmic y-axis, log_scale[2] = true, y_scale[1] must be greater than 0");
 
 // Normalize input to give values between 0 and 1 when within nominal range
   if log_scale[1] then
