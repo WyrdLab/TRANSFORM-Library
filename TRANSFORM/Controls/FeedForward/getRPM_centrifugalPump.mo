@@ -31,7 +31,9 @@ equation
   assert(max({min(q_nom[i] - min(q_nom), max(q_nom) - q_nom[i]) for i in 1:size(q_nom, 1)}) > 1e-6*(max(q_nom) - min(q_nom)),
     "getRPM_centrifugalPump: q_nom has fewer than three different flows, so the parabola through the head curve and the speed are not unique. Give at least three points.",
     level=AssertionLevel.warning);
-  assert(ABC[3] > 0, "getRPM_centrifugalPump: the parabola fitted to q_nom and head_nom has the head " + String(ABC[3]/g) + " m at zero flow, which must be above 0. Check the head curve.");
+  assert(abs(ABC[3]) > 1e-9*g*max(abs(head_nom)), "getRPM_centrifugalPump: the parabola fitted to q_nom and head_nom has no head at zero flow, so the speed cannot be found from it. Check the head curve.");
+  assert(ABC[3] >= 0, "getRPM_centrifugalPump: the parabola fitted to q_nom and head_nom has the negative head " + String(ABC[3]/g) + " m at zero flow. Check the head curve.",
+    level=AssertionLevel.warning);
   assert(disc >= 0, "getRPM_centrifugalPump: no speed gives the pressure rise dp = " + String(dp) + " Pa at the flow m_flow_ref = " + String(m_flow_ref) + " kg/s.");
   // Calculation of pump characteristics
    ABC=solveLSQ([{q_nom[i]^2 for i in 1:size(q_nom, 1)}, q_nom, ones(
@@ -45,8 +47,8 @@ equation
     // max: the assert above gives its message, not the square root
     y=(-b+sqrt(max(disc, 0)))/(2*a);
   else
-    dp = (ABC[1]*(m_flow_ref*m_flow_ref/(d_inlet*d_inlet)) + ABC[2]*(y/omega_RPM_nom)*m_flow_ref
-      /d_inlet + ABC[3]*(y^2/(omega_RPM_nom*omega_RPM_nom)))*d_inlet;
+    // The same root. The equation of the pressure rise itself has two, and from rest a tool can take the negative one
+    2*a*y + b = sqrt(max(disc, 0));
   end if;
   annotation (defaultComponentName="getRPM",
           Icon(coordinateSystem(preserveAspectRatio=false), graphics={
