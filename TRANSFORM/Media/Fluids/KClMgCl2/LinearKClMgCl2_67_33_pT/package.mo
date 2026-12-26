@@ -40,7 +40,7 @@ end thermalConductivity;
 <li>The density is known from 1030 to 1140 K and the viscosity from 900 to 1030 K; elsewhere they are extrapolated.</li>
 <li>Heat capacity: the source gives one value for all temperatures.</li>
 <li>Density: agrees with the function of <a href=\"modelica://TRANSFORM.Media.Fluids.KClMgCl2.Utilities_67_33\">Utilities_67_33</a> over its range.</li>
-<li>Conductivity: measured only near 745 K. At 1073 K the value of 0.79 W/(m.K) is likely to be too high by a factor of 2.</li>
+<li>Conductivity: a constant 0.40 W/(m.K), an estimate for 700 &deg;C. Older measurements near 745 K gave 0.61 to 0.63.</li>
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>

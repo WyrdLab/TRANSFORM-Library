@@ -46,7 +46,8 @@ package TableBasedTherminol66 "Therminol 66 | polynomials fitted to tables, 0 to
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Density and heat capacity: within 0.5 % of the tables.</li>
-<li>Viscosity: the polynomial, for its logarithm over 1/T, fits poorly. It is 36 % too high at 40 &deg;C, 14 % too low from 170 to 200 &deg;C and 20 % too high at 370 &deg;C. <a href=\"modelica://TRANSFORM.Media.Fluids.Therminol_66.LinearTherminol66_A_250C\">LinearTherminol66_A_250C</a> follows the equation of the supplier instead.</li>
+<li>Viscosity: the polynomial, for its logarithm over 1/T, fits poorly. It is 49 % too low at 0 &deg;C, 37 % too high at 40 to 50 &deg;C, 15 % too low at 180 to 200 &deg;C and 27 % too high at 380 &deg;C. <a href=\"modelica://TRANSFORM.Media.Fluids.Therminol_66.LinearTherminol66_A_250C\">LinearTherminol66_A_250C</a> follows the equation of the supplier instead.</li>
+<li>Outside 0 to 380 &deg;C the run stops with a message.</li>
 </ul>
 <h4>References</h4>
 <p>[Solutia1998] Solutia. <i>Therminol 66: High Performance Highly Stable Heat Transfer Fluid</i>. 1998.</p>

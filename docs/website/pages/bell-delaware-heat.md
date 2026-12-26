@@ -6,7 +6,7 @@ summary: "The Bell-Delaware method gives the average heat transfer coefficient o
 limit: "For the one measured shell known here, the published method gives a coefficient 33 to 37 % above the measured one. Correct with `CF` if you have a measurement."
 scope:
   code: Coefficient of three shells, forward and reverse flow
-  validation: The published method against one measured shell, 33 to 37 % too high
+  validation: Only the published method against one measured shell, 33 to 37 % too high
 not_applicable:
   calculation: The function is a formula for the whole shell. Nothing is divided in space or time.
 none:
@@ -14,18 +14,19 @@ none:
 checks:
 - kind: code
   what: "Heat transfer coefficient of a shell with 66 tubes of 25 mm, water at 60 °C, wall at 50 °C"
-  reference: Published equations, calculated outside Modelica [Gaddis2010]
+  reference: Published equations, calculated outside Modelica, and at full flow 3324 W/(m²·K), a value quoted in an older example of the library [Gaddis2010]
   test: TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples
   vars: ["unitTests.x[1]"]
   page: baffled-shell
+  note: Limit and result shown are those of the quoted value. Against the equations the limit is 0.0001 %.
 - kind: code
-  what: "Heat transfer coefficient of a shell with sealing strips, from full reverse through zero to full forward flow"
+  what: "Heat transfer coefficient of a shell with sealing strips, reverse and forward flow, Prandtl number 2.4"
   reference: The same equations, calculated outside Modelica
   test: TRANSFORMTest.HeatExchangers.BaffledShell_Losses
   vars: ["unitTests.x[9]"]
   page: baffled-shell
 - kind: code
-  what: "Coefficient of `BaffledShell_BellDelaware` in a heat exchanger with 1, 5 and 20 volumes"
+  what: "Mean coefficient of `BaffledShell_BellDelaware` in a heat exchanger with 1, 5 and 20 volumes, constant properties"
   reference: The same equations, calculated outside Modelica
   test: TRANSFORMTest.HeatExchangers.BaffledShell_Volumes
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
@@ -49,7 +50,7 @@ For flow across a bundle without a shell and baffles, see [tube banks](../../../
 
 ## Equations
 
-The record of the [shell](../../../../../../Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html) holds all sizes; the names below are those of the record. With the flow length $l = \pi d_o/2$, the mass flow rate $\dot m$ and the viscosity $\mu$ [Gaddis2010]:
+The record of the [shell](../../../../../../Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html) holds all sizes; the names below are those of the record. With the flow length $l = \pi d_o/2$, the mass flow rate $\dot m$, without its sign, and the viscosity $\mu$ [Gaddis2010]:
 
 $$Re_\psi = \frac{1}{\psi}\, \frac{\dot m\, l}{D_i\, S\, \mu}, \qquad \psi = 1 - \frac{\pi}{4a} \ (b \ge 1), \qquad \psi = 1 - \frac{\pi}{4ab} \ (b < 1)$$
 
@@ -65,11 +66,11 @@ $$\alpha = f_A\, f_G\, f_L\, f_B\, f_P\, Nu_{row}\, \frac{\lambda}{l}$$
 | --- | --- | --- |
 | $f_A$ | Rows behind each other | $1 + \dfrac{2}{3b}$ staggered, $1 + \dfrac{0.7\,(b/a - 0.3)}{\psi^{1.5} (b/a + 0.7)^2}$ in line |
 | $f_G$ | Tubes in the windows | $1 - R_G + 0.524\, R_G^{0.32}$ with $R_G = n_W/n_T$ |
-| $f_L$ | Leakage through the gaps of a baffle | $c + (1 - c)\, e^{-1.5\, A_{leak}/A_{cross}}$ with $c = 0.4\, A_{tubes}/A_{leak}$ |
+| $f_L$ | Leakage through the gaps of a baffle | $c + (1 - c)\, e^{-1.5\, A_{leak}/A_{cross}}$ with $c = 0.4\, A_{tubes}/A_{leak}$, and 1 without gaps |
 | $f_B$ | Bypass around the bundle | $e^{-\beta R_B (1 - (2 n_s/n_{MR})^{1/3})}$, and 1 for $n_s \ge n_{MR}/2$ |
 | $f_P$ | Properties at the wall | $(Pr/Pr_w)^{0.25}$ for $Pr > Pr_w$, else $(Pr/Pr_w)^{0.11}$ |
 
-$A_{tubes}$ is the part of the leak area $A_{leak}$ that lies around the tubes. The page of the [shell](../../../../../../Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html) has the equations of the areas and of $R_B$. $\beta$ is 1.5 below $Re_\psi$ = 100 and 1.35 above.
+$A_{tubes}$ is the part of the leak area $A_{leak}$ that lies around the tubes. The page of the [shell](../../../../../../Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html) has the equations of the areas and of $R_B$. $\beta$ is 1.5 below $Re_\psi$ = 100 and 1.35 above, joined smoothly between 80 and 120.
 
 {{figure bell-delaware-factors | The shell of the example, water at 60 °C, wall at 40 °C. The figure uses the equations of the function.}}
 
@@ -77,16 +78,17 @@ $A_{tubes}$ is the part of the leak area $A_{leak}$ that lies around the tubes. 
 
 | Quantity | Range [Gaddis2010] | Outside |
 | --- | --- | --- |
-| $Re_\psi$ | 10 to 100 000 | No message. Below about 1, the value for 1 is used |
+| $Re_\psi$ | 10 to 100 000 | No message. Below about 2, the value is held, and it goes to 1 at rest |
 | $Pr$ | 3 to 1000 | No message |
 | Fluid | Liquid, one phase | No message |
 | $S/D_i$ | 0.2 to 1 | Warning in the model, none in the function |
 | $R_B$ | At most 0.5 | Warning in the model, none in the function |
-| Distance of the tubes over $d_o$ | 1.2 to 2.2 | Warning in the model outside 1.2 to 2, none in the function |
+| Smallest distance of the tube centers over $d_o$ | 1.2 to 2.2 | Warning in the model outside 1.2 to 2, none in the function |
+| $H/D_i$ and $D_i/d_o$ | Not stated for the coefficient | Warning in the model outside the range of the pressure loss: 0.15 to 0.4, and above 10 |
 | $R_G$ and $A_{leak}/A_{cross}$ | At most 0.8 | No message |
 | $f_G\, f_L\, f_B$ | At least 0.3 | No message |
 
-- **One average for the whole shell.** Windows, baffle spaces and the ends have the same coefficient. The baffle distance $S$ stands for the end spaces too.
+- **One average for the whole shell.** The method does not tell windows, baffle spaces and ends apart. The model evaluates it in each volume with the flow and the properties there. The baffle distance $S$ stands for the end spaces too.
 - **Clean tubes.** Fouling is not included.
 - **Single segmental baffles** and plain tubes only.
 
@@ -104,7 +106,7 @@ redeclare model FlowModel_shell =
 ```
 
 - **The area of the tubes** comes from the geometry of the exchanger, not from the record. Take `ShellAndTubeHX`. The page of the [shell](../../../../../../Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html) has a complete example.
-- **`CF`** of the model multiplies the coefficient. A measured coefficient 25 % below the calculated one needs `CF = 0.75`.
+- **`CF`** of the model multiplies the heat flow between fluid and wall. A measured coefficient 25 % below the calculated one needs `CF = 0.75`. The variable `alphas` still shows the calculated one.
 - **The function** takes the Reynolds number of the empty shell, $\dot m\, l/(D_i S \mu)$, and the length in its Nusselt number is $l$, not the tube diameter.
 
 ## Example

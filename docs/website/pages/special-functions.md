@@ -71,7 +71,7 @@ checks:
   unit: " "
   page: mathematical-functions
 - kind: code
-  what: "Hypergeometric series: 10 and 200 terms of a logarithm, 40 terms of an arc tangent"
+  what: "Hypergeometric series of a logarithm with `n` = 10 and 200, and of an arc tangent with `n` = 40"
   reference: "$-\\ln(1 - z)/z$ and $\\arctan(z)/z$"
   test: TRANSFORMTest.Math.Arrays_Sequences
   vars: ["unitTests.x[10]", "unitTests.x[11]", "unitTests.x[13]"]
@@ -83,19 +83,19 @@ checks:
   vars: ["unitTests.x[6]"]
   page: mathematical-functions
 - kind: code
-  what: "Arrhenius equation with the exponent 2, 300 to 800 K"
+  what: "Arrhenius equation with the exponent 2, 325 to 750 K"
   reference: The same equation, calculated outside Modelica
   test: TRANSFORMTest.Math.Interpolation_Regularization
   vars: ["unitTests.x[9]"]
   page: mathematical-functions
 - kind: code
-  what: "Number of changes of sign, plus one, in a sum of cosines that falls below zero for only 5.5 millionths of the period"
+  what: "Sum of two cosines with 12 changes of sign: number of entries in the result of `max_len_seq__sine_time`, which are the 12 times, the end of the period and the first level"
   reference: Quadratic equation for the cosine, by hand
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[8]"]
   page: blocks
 - kind: code
-  what: "The same: length of this time"
+  what: "The same: time between two changes that are only 5.5 millionths of the period apart"
   reference: The same
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[9]"]
@@ -122,7 +122,7 @@ references:
 
 ## Equations
 
-- **Bessel functions.** $J_k$ and $Y_n$ solve the first equation, $I_n$ and $K_n$ the second [Abramowitz1964]. $J$ and $I$ are finite on the axis $x = 0$, $Y$ and $K$ are not.
+- **Bessel functions.** $J_k$ and $Y_n$ solve the first equation, $I_n$ and $K_n$ the second [Abramowitz1964]. On the axis $x = 0$, $I$ is finite, and so is $J$ of a whole or a positive order. $Y$ and $K$ are not.
 
 $$x^2 y'' + x y' + (x^2 - n^2)\, y = 0, \qquad x^2 y'' + x y' - (x^2 + n^2)\, y = 0$$
 
@@ -148,22 +148,22 @@ $$S(t) = \sum_j w_j \cos(2 \pi h_j t)$$
 | --- | --- | --- |
 | `besselJ` | Any, up to $10^6$ | Any with a whole order; with another order above 0 (0 is allowed for a positive order) and at most $10^6$ |
 | `besselY`, `besselK` | Whole, 0 or higher | Above 0 |
-| `besselI` | Whole, 0 or higher | Any. $I_0$ is infinite above 713. |
-| `gamma_Lanczos` | | Below 171.6, not 0 and not a negative whole number |
+| `besselI` | Whole, 0 or higher | Any. $I_0$ is infinite above 713.9. |
+| `gamma_Lanczos` | | Below 171.6, not 0 and not a negative whole number. Below about -170 the result is 0. |
 | `psi` | | Not 0 and not a negative whole number |
 | `factorial` | | 0 to 170 |
 | `hypergeometric2F1` | `c` not 0 and not a negative whole number | $\lvert z \rvert < 1$ |
 
-- **Poles.** At 0 and at negative whole numbers the gamma function and `psi` have no value. `gamma_Lanczos` then stops or gives a large number without meaning.
+- **Poles.** At 0 and at negative whole numbers the gamma function and `psi` have no value. Do not call them there: `gamma_Lanczos` then stops or gives a large number without meaning.
 - **Outside the other limits** the Bessel functions, `factorial`, `pochhammer` and `hypergeometric2F1` stop the run with a message. Results that are too large for a computer are infinite, without a message.
 - **Error.** Compared with SciPy at 4000 arguments from 0.01 to 100, orders 0 to 6: `besselI` $10^{-14}$ and `besselK` $2 \cdot 10^{-7}$ of the value; `besselJ` with a whole order and `besselY` $10^{-7}$, taken relative to 1 or to the value if it is larger. `besselJ` of order 2.5 is within $10^{-14}$.
 - **`besselJ` and `besselY` near a zero** keep this absolute error, so the relative error is large there.
 
 ## Use
 
-- **`arrheniusEquation`:** the result has the unit of `A`. `beta` is not the exponent of the temperature in $A\,T^n \exp(-E_a/(R T))$; for that form multiply `A` by $T^n$. Give `Ea` per mole, or change `R`.
+- **`arrheniusEquation`:** the result has the unit of `A`. `beta` is not the exponent of the temperature in $A\,T^n \exp(-E_a/(R T))$; for that form multiply `A` by $T^n$. Give `Ea` per mole, or change `R`, and $T$ in kelvin.
 - **`hypergeometric2F1`:** the default of 10 terms after the first is enough for small $z$ only. For $_2F_1(1, 1; 2; z)$ the result is 0.005 % too small at $z = 0.5$ and 7 % too small at $z = 0.9$. Double `n` until the result stays the same.
-- **`cosineSum_signChanges`** returns the number of changes and then their places, filled up with zeros. The weights must not add up to zero. [`max_len_seq__sine_time`](linspace_1D.html) makes a test signal of them.
+- **`cosineSum_signChanges`** returns the number of changes and then their places, filled up with zeros. The weights must not add up to zero. A sum that only touches zero has no change there. Two changes closer than about $10^{-5}$ divided by the highest $h_j$ can be missed. [`max_len_seq__sine_time`](linspace_1D.html) makes a test signal of them.
 - **Time of a call:** for `besselJ` it grows with the larger one of order and argument. Calculate what is constant once, as a `final parameter`.
 
 ## Example
@@ -177,4 +177,4 @@ At half the radius the flux is 0.670 of that in the center. The highest flux is 
 ## Implementation
 
 - **Whole orders.** $J_0$, $J_1$, $Y_0$, $Y_1$, $K_0$ and $K_1$ are the polynomial approximations of [Abramowitz1964]. Higher orders follow from recurrences, for $J$ in the direction that is stable.
-- **Other orders of $J$** come from the downward recurrence and a sum that fixes the scale, without an approximation.
+- **Other orders of $J$** come from the downward recurrence and a sum that fixes the scale. Both are cut off where the rest is below the rounding.

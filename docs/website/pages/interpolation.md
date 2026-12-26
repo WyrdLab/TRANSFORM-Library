@@ -87,7 +87,7 @@ references:
 | --- | --- |
 | Straight lines between points | `interpolate_wLimit` |
 | Table of two variables, straight lines | `interpolate2D` |
-| Smooth curve through any number of points | `cspline`, with slopes from `splineDerivatives` |
+| Smooth curve through two or more points | `cspline`, with slopes from `splineDerivatives` |
 | Smooth curve between two points with known slopes | `cubicHermiteSpline`; with straight lines outside, `cubicHermiteSplineLinearExtrapolation` |
 | Parabola through three points | `quadraticCurve`; its coefficients, `quadraticCoefficients`; its highest value, `quadraticCurveMaximum` |
 | Curve of a pump at another speed | `PerformanceCurve`. Tools use `PerformanceCurve_der`, its derivative in time, by themselves. |
@@ -106,7 +106,7 @@ $$y = (2t^3 - 3t^2 + 1)\, y_1 + (t^3 - 2t^2 + t)\, h\, d_1 + (3t^2 - 2t^3)\, y_2
 
 ### Slopes from the points
 
-`splineDerivatives` takes the mean of the slopes of the two neighboring intervals, and at the first and the last point the slope of the only interval. With `ensureMonotonicity = true` it then reduces the slopes in an interval of slope $\delta$ where $\sqrt{d_i^2 + d_{i+1}^2} > 3 \lvert \delta \rvert$, so that the curve only rises or only falls [Fritsch1980].
+`splineDerivatives` takes the mean of the slopes of the two neighboring intervals, and at the first and the last point the slope of the only interval. With `ensureMonotonicity = true` it then reduces the slopes in an interval of slope $\delta$ where $\sqrt{d_i^2 + d_{i+1}^2} > 3 \lvert \delta \rvert$, so that the curve only rises or only falls [Fritsch1980]. In a flat interval both slopes become zero. This is the default where the values only rise or only fall. For other values it stops the run with a message.
 
 ### Curve at another speed
 
@@ -123,15 +123,16 @@ $f$ is the curve through the points and $r$ the relative speed `r_N`. Below `del
 | `interpolate_wLimit`, `interpolate2D` | Straight line of the last interval; with `useBound = true` the value at the edge |
 | `quadraticCurve` | Straight line with the slope of the parabola at the end |
 
-- **Order of the points.** The abscissa must increase strictly. `splineDerivatives` checks it. `cspline`, `findPlace`, and `PerformanceCurve` with given slopes do not, and give a wrong result. The three functions for a parabola take the points in any order, but no two with the same abscissa.
+- **Order of the points.** The abscissa must increase strictly. `splineDerivatives` checks it. `cubicHermiteSpline` also takes its two points from right to left. `cspline`, `findPlace`, and `PerformanceCurve` with given slopes do not, and give a wrong result. The three functions for a parabola take the points in any order, but no two with the same abscissa.
 - **`quadraticCurve` is not less than 0** where the parabola opens upward. It is made for efficiency and power.
-- **`PerformanceCurve` scales the abscissa only.** Multiply the result by $r^2$ for a head and by $r^3$ for a power.
+- **`PerformanceCurve` scales the abscissa only.** Multiply a head over the flow rate by $r^2$ and a power over the flow rate by $r^3$. This holds for a relative speed from `delta` upward. The function does not describe a pump that turns backward.
+- **Constant data.** Keep the points, `d` and `delta` constant in time, and `delta` above zero. The derivatives take only the place to read and the speed as variable.
 
 ## Use
 
 {{figure table-curves | Six points and three ways to join them. The figure uses the equations of the functions.}}
 
-- **Smooth or straight?** Straight lines never leave the range of the points, but their slope jumps at each point. The solver can need more steps at such a corner.
+- **Smooth or straight?** Between the points, straight lines never leave the range of the values, but their slope jumps at each point. The solver can need more steps at such a corner.
 - **Calculate the slopes once,** as a `final parameter`, and hand them to `cspline` or `PerformanceCurve`. Without `d`, `PerformanceCurve` calculates them in every call.
 - **Values that rise and fall** get no protection against overshoot, as the figure shows above 1. Add points near the peak if this matters.
 - **Order of the inputs:** `cspline` and `PerformanceCurve` take the place to read first, `interpolate_wLimit` and `interpolate2D` after the table.

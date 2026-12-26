@@ -26,7 +26,7 @@ algorithm
 <p>Smooth step from <code>neg</code> to <code>pos</code> in the shape of an exponential, which starts abruptly and ends gently: <code>f(s) = 2^(10*s - 10) - (1 - s)^2*(v + (m + 2*v)*s), v = 2^(-10), m = 10*ln(2)*v</code>. <a href=\"modelica://TRANSFORM.Math.Easing.PartialEasing\">PartialEasing</a> gives the meaning of <code>s</code> and how <code>easeOut</code> uses <code>f(s)</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The first term is the published curve, which starts with a small jump. The second takes this jump off, so that the step starts with value and slope zero.</li>
+<li>The first term is the published curve, which has a small jump at its gentle end. The second takes this jump off, so that the step ends at <code>pos</code> with slope zero.</li>
 </ul>
 <h4>References</h4>
 <p>[Easings] A. Sitnik and I. Solovev, <i>Easing Functions Cheat Sheet</i>, https://easings.net.</p>

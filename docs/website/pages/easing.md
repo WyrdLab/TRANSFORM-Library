@@ -5,13 +5,13 @@ kind: function
 summary: These 27 functions change a value from `neg` to `pos` within a given width. Nine families of shapes each come in three kinds, gentle at the start, at the end, or at both.
 limit: The families Back and Elastic go beyond the two values. Do not use them for a quantity with a limit, such as a valve opening.
 scope:
-  code: All 27 functions, over the whole step and outside
+  code: All 27 functions, three to four places in each step
 not_applicable:
   calculation: The functions evaluate formulas. Nothing is divided in space or time.
   validation: The functions are shapes. There is nothing to measure.
 checks:
 - kind: code
-  what: "Steps from -3 to 2 with `easeIn`, `easeOut` and `easeInOut` of the families Sine, Quad, Cubic, Quart, Quint and Circ"
+  what: "Sum of three steps from -3 to 2 that follow one another, `easeIn`, `easeOut` and `easeInOut`, at ten times: Sine, Quad, Cubic, Quart, Quint and Circ"
   reference: Published curves [Easings], calculated outside Modelica
   test: TRANSFORMTest.Math.Easing_Curves
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[7]"]
@@ -25,7 +25,7 @@ checks:
   unit: " "
   page: mathematical-functions
 not_covered: |
-  - Derivatives of the functions.
+  - Derivatives of the functions, and the places exactly at the ends of a step.
 references:
 - {key: Easings, text: "A. Sitnik, I. Solovev. *Easing Functions Cheat Sheet.* [easings.net](https://easings.net)"}
 ---
@@ -37,7 +37,7 @@ references:
 | Starts gently, ends at full slope | `easeIn` |
 | Starts at full slope, ends gently | `easeOut` |
 | Gentle at both ends | `easeInOut` |
-| Longer rest at the ends and a steeper middle | `Quad`, `Cubic`, `Quart`, `Quint`, `Expo`, in this order |
+| Longer rest at the ends and a steeper middle | `Quad`, `Cubic`, `Quart`, `Quint`, in this order. `Expo` is steeper still, but leaves the ends sooner than `Quint`. |
 | Circular arc | `Circ`. Its slope has no limit at the steepest place. |
 | Runs past the end and comes back | `Back` |
 | Swings before it settles | `Elastic` |
@@ -68,7 +68,11 @@ Each family has a shape $f$ with $f(0) = 0$ and $f(1) = 1$:
 | Back | $4 s^3 - 3 s^2$ | 25 %; 12.5 % of the step |
 | Elastic | $-2^{10 s - 10} \sin\left((10 s - b)\, 2 \pi/p\right) - c(s)$ | 37 %; 12 % of the step |
 
-For Elastic $b$ is 10.75 and $p$ is 3, in `easeInOut` 11.125 and 4.5. The shapes are those of [Easings], with two differences. The published Expo and Elastic begin with a small jump; the cubic $c(s)$ takes it off, so that value and slope begin at zero. Back has the factors 4 and 3 in place of 2.70158 and 1.70158, so it runs further past the end.
+For Elastic $b$ is 10.75 and $p$ is 3, in `easeInOut` 11.125 and 4.5. The shapes are those of [Easings], with two differences. The published Expo and Elastic begin with a small jump; the cubic $c(s)$ takes it off, so that value and slope are zero at the gentle end. With $g(s)$ for the first term:
+
+$$c(s) = (1 - s)^2 \left(g(0) + \left(g'(0) + 2 g(0)\right) s\right)$$
+
+Back has the factors 4 and 3 in place of 2.70158 and 1.70158, so it runs further past the end.
 
 ## Assumptions and limits
 

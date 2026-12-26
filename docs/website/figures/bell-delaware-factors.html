@@ -15,7 +15,7 @@ function draw(){const v=i=>+$(i).value,q=window.bellFactors({gs:v('bfS')/1000,gt
  let o=`<path d="M${X(1).toFixed(1)} 18V${22+5*h}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(1).toFixed(1)}" y="13" text-anchor="middle">1</text>`;
  [['Window','f_G',q.fG],['Leakage','f_L',q.fL],['Bypass','f_B',q.fB],['Wall','f_P',q.fP],[s?'All four':'All four together','',q.fG*q.fL*q.fB*q.fP]].forEach(([t,n,f],i)=>{const y=26+i*h;o+=`<text x="${L-8}" y="${y+16}" text-anchor="end">${t}</text><rect x="${L}" y="${y}" width="${(X(f)-L).toFixed(1)}" height="${h-10}" fill="${i==4?'var(--model)':'var(--mute)'}" opacity="${i==4?1:.55}"/><text x="${(X(f)+6).toFixed(1)}" y="${y+16}">${f.toFixed(2)}</text>`});
  $('bfv').innerHTML=o;$('bfSO').textContent=v('bfS').toFixed(1)+' mm';$('bfTO').textContent=v('bfT').toFixed(2)+' mm';$('bfBO').textContent=v('bfB')+' mm';$('bfPO').textContent=v('bfP');$('bfWO').textContent=v('bfW')+' of 250';$('bfMO').textContent=v('bfM')+' kg/s';
- $('bfO').innerHTML=`Coefficient <b>${q.alpha.toFixed(0)} W/(m²·K)</b>. The same tubes without windows, leakage and bypass: ${q.ideal.toFixed(0)} W/(m²·K).`+(q.RB>.5?' The bypass is above the range of the method.':'')}
+ $('bfO').innerHTML=`Coefficient <b>${q.alpha.toFixed(0)} W/(m²·K)</b>. The same tubes without windows, leakage and bypass: ${q.ideal.toFixed(0)} W/(m²·K).`+(q.RB>.5||q.RL>.8||q.fG*q.fL*q.fB<.3?' <b>Outside the range of the method:</b> '+[q.RB>.5?'bypass above 0.5':'',q.RL>.8?'gaps above 0.8 of the flow area':'',q.fG*q.fL*q.fB<.3?'window, leakage and bypass together below 0.3':''].filter(Boolean).join(', ')+'.':'')}
 for(const i of['bfS','bfT','bfB','bfP','bfW','bfM'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

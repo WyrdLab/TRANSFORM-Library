@@ -13,12 +13,12 @@ window.bellLoss=({m=30,n=8,gt=.0004,dN=.2})=>{const Di=.6,Dl=.594,H=.15,S=1.75/(
  const w=m/(rho*AE),Re=w*d*rho/mu,wE=w*S/SE,RE=wE*d*rho/mu,bp=R=>E(-join(3.7,4.5,R-100)*RB);
  const central=(n-1)*xi(Re)*nMR*fL*bp(Re)*rho*w*w/2,ends=2*xi(RE)*nMRE*bp(RE)*rho*wE*wE/2;
  const AW=g/8*Di*Di-(Dl-2*H)*Dl/4*Math.sin(g/2)-nW/2*pi*d*d/4,dg=4*AW/(pi*Di*g/(2*pi)+pi*d*nW/2),wz=m/(rho*Math.sqrt(AE*AW)),Rz=wz*d*rho/mu,nw=Math.min(.8*H/s2,2*nRW),fl=56*d/(e*Rz)*nw+52*d/(dg*Rz)*(S/dg)+2,[l,t]=fz(Rz),windows=n*Math.hypot(fl,.6*nw+2)*join(t,l,Rz-100)*fL*rho*wz*wz/2;
- const wN=m/(rho*pi/4*dN*dN),nozzles=(3.308+2.482)*(dN*dN/(Di*Di-nT*d*d))**1.14*(dN/Di)*(DB/dN)**2.4*rho*wN*wN/2;return{central,ends,windows,nozzles,total:central+ends+windows+nozzles,Re,S,fL}};
+ const wN=m/(rho*pi/4*dN*dN),nozzles=(3.308+2.482)*(dN*dN/(Di*Di-nT*d*d))**1.14*(dN/Di)*(DB/dN)**2.4*rho*wN*wN/2;return{central,ends,windows,nozzles,total:central+ends+windows+nozzles,Re,S,fL,fB:Math.min(bp(Re),bp(RE))}};
 const kPa=p=>p>=1e4?(p/1e3).toFixed(1)+' kPa':p>=1e3?(p/1e3).toFixed(2)+' kPa':p.toFixed(0)+' Pa';
 function draw(){const v=i=>+$(i).value,q=window.bellLoss({m:v('blM'),n:v('blN'),gt:v('blT')/1000,dN:v('blD')/1000}),s=box('blv',150,162),W=s?360:760,L=s?118:210,R=W-(s?84:96),h=s?37:34,mx=Math.max(q.central,q.ends,q.windows,q.nozzles);let o='';
  [[s?'Between baffles':'Across, between baffles',q.central],[s?'Both ends':'Across, at both ends',q.ends],['Windows',q.windows],['Nozzles',q.nozzles]].forEach(([t,p],i)=>{const y=10+i*h,w=p/mx*(R-L);o+=`<text x="${L-8}" y="${y+17}" text-anchor="end">${t}</text><rect x="${L}" y="${y}" width="${w.toFixed(1)}" height="${h-10}" fill="var(--model)" opacity=".8"/><text x="${(L+w+7).toFixed(1)}" y="${y+17}">${s?Math.round(p/q.total*100)+' %':kPa(p)}</text>`});
  $('blv').innerHTML=o;$('blMO').textContent=v('blM')+' kg/s';$('blNO').textContent=v('blN')+', '+(q.S*1000).toFixed(0)+' mm apart';$('blTO').textContent=v('blT').toFixed(2)+' mm';$('blDO').textContent=v('blD')+' mm';
- $('blO').innerHTML=`Pressure loss <b>${kPa(q.total)}</b>. The nozzles have ${Math.round(q.nozzles/q.total*100)} % of it. The Reynolds number between the tubes is ${Math.round(q.Re/100)*100}.`}
+ $('blO').innerHTML=`Pressure loss <b>${kPa(q.total)}</b>. The nozzles have ${Math.round(q.nozzles/q.total*100)} % of it. The Reynolds number between the tubes is ${Math.round(q.Re/100)*100}.`+(q.Re>5e4||q.fL<.4||q.fB<.4?' <b>Outside the range of the method:</b> '+[q.Re>5e4?'Reynolds number above 50 000':'',q.fL<.4?'leakage factor below 0.4':'',q.fB<.4?'bypass factor below 0.4':''].filter(Boolean).join(', ')+'.':'')}
 for(const i of['blM','blN','blT','blD'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

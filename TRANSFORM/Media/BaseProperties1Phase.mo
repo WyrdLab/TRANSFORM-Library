@@ -1,5 +1,5 @@
 within TRANSFORM.Media;
-model BaseProperties1Phase
+model BaseProperties1Phase "Properties of a fluid from its state"
    replaceable package Medium = Modelica.Media.Air.MoistAir
     constrainedby Modelica.Media.Interfaces.PartialMedium
                                                      "Medium in component"

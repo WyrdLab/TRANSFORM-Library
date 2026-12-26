@@ -5,7 +5,7 @@ kind: component
 summary: "These classes calculate the heat flow of a steady heat exchanger from its conductance, both flows and both inlet temperatures. The flow arrangement can be counter, parallel or cross flow, or a shell with tubes. One model has fluid ports; another finds the area or the temperatures without ports."
 limit: "You give the conductance `UA`. It stays the same when the flows change, unless you make it a function of them."
 scope:
-  code: Heat flow and temperatures in all arrangements, at rest and in reversed flow
+  code: Heat flow in all arrangements, with rest and reversed flow in three of them. Outlet temperatures in some cases
   validation: No measurement compared yet
 not_applicable:
   calculation: The exchanger is one formula. Nothing is divided in space or time.
@@ -68,10 +68,16 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: log-mean-and-effectiveness
 - kind: code
-  what: "`Sizing_EffectivenessNTU`: area and flow for four given temperatures, stream 1 and stream 2 as the hot one"
+  what: "`Sizing_EffectivenessNTU`: area and flow for four given temperatures, stream 1 as the hot one, parallel flow"
   reference: The same equations
   test: TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance
   vars: ["unitTests.x[7]", "unitTests.x[8]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "The same with stream 2 as the hot one, counter flow"
+  reference: The same equations
+  test: TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: log-mean-and-effectiveness
 not_covered: |
   - Measurements of a heat exchanger.
@@ -105,14 +111,14 @@ For each side, with the mass flow rate $\dot m$ and the specific heat capacity $
 
 $$NTU = \frac{UA}{C_{min}}, \qquad C_r = \frac{C_{min}}{C_{max}}, \qquad Q = \varepsilon\, C_{min}\, (T_{1,in} - T_{2,in})$$
 
-$Q$ is positive when heat goes from side 1 to side 2. The effectiveness $\varepsilon$ depends on the arrangement:
+In the model with ports, $Q$ is positive when heat goes from side 1 to side 2. In `Sizing_EffectivenessNTU` it is the heat from the hot to the cold stream, and both flows must be above zero. The effectiveness $\varepsilon$ depends on the arrangement:
 
 | Arrangement | Effectiveness |
 | --- | --- |
 | Counter flow | $\dfrac{1 - e^{-NTU (1 - C_r)}}{1 - C_r\, e^{-NTU (1 - C_r)}}$, and $\dfrac{NTU}{1 + NTU}$ for $C_r = 1$ |
 | Parallel flow | $\dfrac{1 - e^{-NTU (1 + C_r)}}{1 + C_r}$ |
 | One shell pass, with $S = \sqrt{1 + C_r^2}$ | $\varepsilon_1 = \dfrac{2}{1 + C_r + S\, \dfrac{1 + e^{-NTU\, S}}{1 - e^{-NTU\, S}}}$ |
-| $n$ shell passes | $\dfrac{F - 1}{F - C_r}$ with $F = \left(\dfrac{1 - \varepsilon_1 C_r}{1 - \varepsilon_1}\right)^n$ and $NTU/n$ in $\varepsilon_1$ |
+| $n$ shell passes | $\dfrac{F - 1}{F - C_r}$ with $F = \left(\dfrac{1 - \varepsilon_1 C_r}{1 - \varepsilon_1}\right)^n$ and $NTU/n$ in $\varepsilon_1$. For $C_r = 1$: $\dfrac{n \varepsilon_1}{1 + (n - 1)\, \varepsilon_1}$ |
 | Cross flow, both unmixed | $1 - \exp\left(\dfrac{NTU^{0.22}}{C_r} \left(e^{-C_r NTU^{0.78}} - 1\right)\right)$ |
 | Cross flow, larger rate mixed | $\dfrac{1}{C_r} \left(1 - e^{-C_r (1 - e^{-NTU})}\right)$ |
 | Cross flow, smaller rate mixed | $1 - \exp\left(-\dfrac{1}{C_r} \left(1 - e^{-C_r NTU}\right)\right)$ |
@@ -127,7 +133,7 @@ For $C_r = 0$, a fluid that boils or condenses, all of them give $1 - e^{-NTU}$.
 - **One heat capacity per fluid,** that at its inlet, unless you give `cp_1` or `cp_2`.
 - **Phase change** must take place from inlet to outlet or not at all. If a fluid starts or ends to boil or condense inside, the heat flow is wrong. A warning appears when the mean heat capacity is more than about a factor of 2 from the one used.
 - **Both streams unmixed:** the formula is an approximation. A calculated temperature field gives up to 1 % less or 0.6 % more heat for NTU 1.4 to 2.3 and $C_r$ from 0.6 to 1.
-- **More than two tube passes** in a shell use the formula for two.
+- **Shell passes** are equal and in counter flow with each other. More than two tube passes in a shell use the formula for two. One shell pass cannot reach every effectiveness: the bound is $2/(1 + C_r + S)$, which is 0.586 for $C_r = 1$.
 - **One reversed stream** turns counter flow into parallel flow. With several shell passes there is no formula for this; that of the design direction is used, with a warning.
 - **At rest** the heat flow is zero.
 
@@ -139,8 +145,8 @@ For $C_r = 0$, a fluid that boils or condenses, all of them give $1 - e^{-NTU}$.
 - `port_a1` and `port_a2` are the inlets in the design direction in every arrangement.
 - Give `UA`, or `U` and `surfaceArea`. The defaults are 1000 W/(m²·K) and 1 m². `UA` is an input: you can write it as an equation of the flows.
 - Give the pressure losses as `R_1` and `R_2`, loss over flow in Pa/(kg/s). The default is 1, almost no loss.
-- `Crossflow` asks whether the stream with the larger or the smaller rate is mixed, not which side. If the rates change places during a run, the choice does not follow.
-- For a fluid that boils or condenses in the whole exchanger, set its `cp_1` or `cp_2` to 1e10. Check that its flow is large enough: the model does not notice when all of it has boiled.
+- `Crossflow` asks whether the stream with the larger or the smaller rate is mixed, not which side. If the rates change places during a run, the other fluid counts as the mixed one.
+- For a fluid that boils or condenses in the whole exchanger, set its `cp_1` or `cp_2` to 1e10. Check that its flow is large enough: the model does not check whether all of it has boiled.
 
 ### Sizing without ports
 
@@ -159,7 +165,8 @@ TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU sizing(
 
 - The default arrangement here is parallel flow.
 - `T_1_hot` and `T_1_cold` are the warm and the cold end of stream 1, not its inlet and outlet.
-- If stream 2 is the hotter one, set `hotStream1 = false`. The given temperatures of `Option1` are then the outlets. If they do not fit, the run stops with a message, except where the outlet temperatures cross: $\varepsilon (1 + C_r)$ above 1.
+- `Option2` has defaults that only counter flow can reach. In parallel flow, the hot stream must leave hotter than the cold one.
+- If stream 2 is the hotter one, set `hotStream1 = false`. The given temperatures of `Option1` are then the outlets. To give the inlets, copy the record and make `T_2_hot` and `T_1_cold` the parameters. If they do not fit, the run stops with a message, except where the outlet temperatures cross: $\varepsilon (1 + C_r)$ above 1.
 
 ## Example
 

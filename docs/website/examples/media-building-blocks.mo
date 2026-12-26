@@ -1,4 +1,4 @@
-package OwnLiquid "A liquid of your own and a check of its properties"
+model Check "A brine at 5 bar and 340 K"
   package Brine "Liquid with constant heat capacity and a linear density"
     extends TRANSFORM.Media.Interfaces.Fluids.PartialLinearFluid(
       mediumName="Brine",
@@ -23,11 +23,9 @@ package OwnLiquid "A liquid of your own and a check of its properties"
     end thermalConductivity;
   end Brine;
 
-  model Check "The brine at 5 bar and 340 K"
-    TRANSFORM.Media.BaseProperties1Phase props(
-      redeclare package Medium = Brine,
-      state=Brine.setState_pT(5e5, 340));
-    Real Pr=props.mu*props.cp/props.lambda "Prandtl number";
-    Modelica.Units.SI.Temperature T_back=Brine.T_ph(props.h, props.p);
-  end Check;
-end OwnLiquid;
+  TRANSFORM.Media.BaseProperties1Phase props(
+    redeclare package Medium = Brine,
+    state=Brine.setState_pT(5e5, 340));
+  Real Pr=props.mu*props.cp/props.lambda "Prandtl number";
+  Modelica.Units.SI.Temperature T_back=Brine.T_ph(props.h, props.p);
+end Check;

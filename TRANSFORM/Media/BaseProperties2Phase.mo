@@ -1,5 +1,5 @@
 within TRANSFORM.Media;
-model BaseProperties2Phase
+model BaseProperties2Phase "Properties of a fluid that boils or condenses, from its state"
   replaceable package Medium = Modelica.Media.Water.StandardWater
    constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium
                                                     "Medium in component"
@@ -7,6 +7,7 @@ model BaseProperties2Phase
   replaceable model VoidFraction =
       TRANSFORM.Fluid.ClosureRelations.VoidFraction.Homogeneous_wSlipVelocity
     constrainedby TRANSFORM.Fluid.ClosureRelations.VoidFraction.PartialVoidFraction
+    "Void fraction from the quality and the densities of the saturated states"
     annotation (choicesAllMatching=true);
   VoidFraction voidFraction(
     x_abs=x_abs,

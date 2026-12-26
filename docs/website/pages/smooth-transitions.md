@@ -39,21 +39,21 @@ checks:
   unit: " "
   page: mathematical-functions
 - kind: code
-  what: "Smooth maximum with exponential functions of two crossing lines, also with 2000 added to both"
+  what: "`smoothMax_exponential` of two crossing lines, also with 2000 added to both"
   reference: Equation of this page, calculated outside Modelica
   test: TRANSFORMTest.Math.SmoothMinMax_Crossing
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   unit: " "
   page: mathematical-functions
 - kind: code
-  what: "The same: derivative in time, with a width that grows"
+  what: "`smoothMax_exponential` without the 2000: derivative in time, with a width that grows"
   reference: Difference quotients of the reference values
   test: TRANSFORMTest.Math.SmoothMinMax_Crossing
   vars: ["unitTests.x[2]"]
   unit: "1/s"
   page: mathematical-functions
 - kind: code
-  what: "`smoothMax_splice` and the four forms of the smooth minimum for the same lines, and `clamp`"
+  what: "`smoothMax_splice` and the four forms of the smooth minimum for the same lines (the polynomial ones with twice the width, the exponential one with 2000 taken off), and `clamp`"
   reference: Equations of this page, calculated outside Modelica
   test: TRANSFORMTest.Math.SmoothMinMax_Crossing
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
@@ -96,7 +96,7 @@ references:
 | Only the step itself | `sigmoid` from 0 to 1; `smoothing_cosN` from 1 to 0 |
 | Larger or smaller one of two values | `smoothMax_...`, `smoothMin_...` with the endings `exponential`, `quadratic`, `cubic` and `splice` |
 | Hard limits on a value, with corners | `clamp` |
-| Flow from a pressure difference that changes its sign | `regRoot_cinterp` for the square root, `regExponent_cinterp` for any power |
+| Flow from a pressure difference that changes its sign | `regRoot_cinterp` for the square root, `regExponent_cinterp` for a power above 0 and up to 3 |
 | Curve between two points with given slopes that only rises or only falls | `regFun3` |
 
 The functions that end in `_der` are derivatives. Tools use them by themselves.
@@ -141,16 +141,17 @@ $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z -
 
 ### Curve between two points
 
-`regFun3` is one cubic where this stays between the two values, otherwise a cubic, a straight line and a second cubic [Gasparo1991]. [`cubicHermiteSpline`](cubicHermiteSpline.html) is always one cubic and can go beyond.
+`regFun3` is one cubic where this only rises or only falls and has no nearly flat part. Otherwise it is a cubic, a straight line and a second cubic [Gasparo1991]. [`cubicHermiteSpline`](cubicHermiteSpline.html) is always one cubic and can go beyond.
 
 ## Assumptions and limits
 
 - **Both laws are calculated everywhere.** `neg` and `pos` need a finite value for every `x`, also far outside their own range.
 - **Laws that are far apart** at the middle of the change can make the result fall and rise again, although each law alone only rises.
-- **Widths must be greater than zero,** except in `regStep`, which then jumps. The functions do not check it.
+- **Widths must be greater than zero.** The functions do not check it. Only `regStep` takes 0 and then jumps.
+- **Constant inputs.** Keep `deltax` of the two powers and `z` constant in time: their derivatives leave them out.
 - **`smoothMax_exponential` is never exact:** at a distance of `dx` it is still 0.5 % of `dx` too high. `smoothMax_splice` lies below the larger value beside the crossing. The minimum has the same errors with the opposite sign.
-- **`spliceCosN` and `smoothing_cosN`** take `n` from 1 to 4. The first `n` derivatives are continuous.
-- **`regFun3`** stops the run with a message when the two slopes have opposite signs. With slopes that both point against the direction from the first point to the second the curve goes beyond the two values, without a message.
+- **`spliceCosN` and `smoothing_cosN`** take `n` from 1 to 4; another value stops the run with a message. The first `n` derivatives are continuous.
+- **`regFun3`** needs `x1 < x2` and an `x` between them. It stops the run with a message when the two slopes have opposite signs. With slopes that both point against the direction from the first point to the second the curve goes beyond the two values, without a message.
 
 ## Use
 

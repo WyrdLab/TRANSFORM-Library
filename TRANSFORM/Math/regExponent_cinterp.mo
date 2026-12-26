@@ -4,7 +4,7 @@ function regExponent_cinterp
  extends TRANSFORM.Icons.Function;
  input Real x "Base of the power";
  input Real deltax=0.01 "Interpolation interval near 0";
- input Real z(max=3) = 0.5 "Exponent";
+ input Real z(max=3) = 0.5 "Exponent, above 0 and up to 3";
  output Real y "Power, or cubic near 0";
 protected
  Real C3;

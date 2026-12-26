@@ -17,7 +17,7 @@ const st=(x,w)=>x<=-w?0:x>=w?1:(1+Math.tanh(Math.tan(Math.PI/2*x/w)))/2,M=Math.m
 const F=[(a,b,d)=>M(a,b)+d/4*Math.log(Math.exp(4/d*(a-M(a,b)))+Math.exp(4/d*(b-M(a,b)))),(a,b,d)=>M(a,b)+M(d-A(a-b),0)**2/(4*d),(a,b,d)=>M(a,b)+M(d-A(a-b),0)**3/(6*d*d),(a,b,d)=>a*st(a-b,d)+b*(1-st(a-b,d))],N=['exponential','quadratic','cubic','splice'];window.smoothMaximum=F;let m=0;seg('sm',N,i=>m=i);
 function draw(){const d=+$('smD').value,x1=x=>.5+x/2,x2=x=>.5-x/2,f=x=>F[m](x1(x),x2(x),d);$('smDO').textContent=d.toFixed(2);let lo=0;for(let i=0;i<=2000;i++){const x=-1+i/1000;lo=Math.min(lo,f(x)-M(x1(x),x2(x)))}const c=f(0)-.5;
  chart('smv',{x:[-1,1],y:[0,1.2],xt:[-1,-.5,0,.5,1],yt:[0,.5,1],band:d<1?[-d,d]:[-1,1],xl:'x1 \u2212 x2',C:[{f:x1,c:'var(--mute)',w:2,d:'6 5',n:'x1'},{f:x2,c:'var(--port)',w:2,d:'2 4',n:'x2'},{f,c:'var(--model)',n:'smoothMax_'+N[m]}],k:3});
- $('smO').innerHTML=m===3?`Exact where both are equal, but up to <b>${nf(-lo,3)}</b> below the larger value beside it.`:`Where both are equal the result is <b>${nf(c,3)}</b> above them. ${m===0?`At the edge of the gray band it is still ${nf(F[0](1,1-d,d)-1,4)} too high.`:'Outside the gray band it is exact.'}`}
+ $('smO').innerHTML=m===3?`Exact where both are equal, but up to <b>${nf(-lo,3)}</b> below the larger value beside it.`:`Where both are equal the result is <b>${nf(c,3)}</b> above them. ${m===0?`At a distance of <code>dx</code> it is still ${nf(F[0](1,1-d,d)-1,4)} too high.`:'Outside the gray band it is exact.'}`}
 $('smD').oninput=draw;
 small.addEventListener('change',draw);draw();
 }

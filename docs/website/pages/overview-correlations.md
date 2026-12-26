@@ -15,7 +15,7 @@ summary: These functions and models give the Nusselt number, the heat transfer c
 | The same, liquid with a much hotter or colder wall | [`Nu_SiederTate`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_DittusBoelter.html) | Corrects the viscosity at the wall |
 | The same, hydrogen or helium at a much hotter wall | [`Nu_McCarthyWolf`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_DittusBoelter.html) | Corrects with the wall temperature |
 | Tube, flow that can be laminar or stop | [`Nu_Overall_Local_Developed_Circular`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Overall_Local_Developed_Circular.html) | Also covers the inlet and rough walls |
-| Flat channel, laminar | [`Nu_Laminar_Local_Developed_Rectangular`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Laminar_Local_Developed_Circular.html) | A round tube has half the value |
+| Flat channel, laminar | [`Nu_Laminar_Local_Developed_Rectangular`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Laminar_Local_Developed_Circular.html) | A round tube has about half the value |
 | Liquid metal along rods or in a tube | [Liquid metal functions](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_Borishanskii.html) | The usual formulas do not hold |
 | Gas across a bank of tubes | [`Nu_Grimison_FlowAcrossTubeBanks`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_Grimison_FlowAcrossTubeBanks.html) | Knows both pitches and the rows |
 | Shell with baffles | [`Nu_BellDelaware_BaffledShell`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) | Corrects for leaks and bypass |
@@ -35,4 +35,4 @@ summary: These functions and models give the Nusselt number, the heat transfer c
 
 ### Not in this group
 
-Natural convection, a single tube in cross flow and a plate in a stream have no function here. Give their Nusselt number yourself. Radiation is a [heat resistance](../HeatAndMassTransfer/Resistances/Heat/Radiation.html), and friction is with the [loss functions](overview-fittings.html).
+Natural convection, a single tube in cross flow and a plate in a stream have no function here; give their Nusselt number yourself. Radiation is a [heat resistance](../HeatAndMassTransfer/Resistances/Heat/Radiation.html), and friction is with the [loss functions](overview-fittings.html).

@@ -88,21 +88,22 @@ $$UA = \frac{A}{1/\alpha_1 + 1/\alpha_2}$$
 - **Counter or parallel flow.** There is no correction factor for cross flow or several passes.
 - **One phase, or phase change from inlet to outlet.** For anything between, use an exchanger [divided along its length](GenericDistributed_HX.html).
 - **Clean, thin wall in `LMTD_HX_A`:** the wall and fouling are not included. Reduce a coefficient to include them.
-- **Temperatures that cross** have no log mean. `UAdT_lm` and `LMTD` stop with a message. In the models with ports the mean goes to zero: `LMTD_HX_Q` never crosses, `LMTD_HX_UA` and `LMTD_HX_A` find no solution because the given heat flow is too large.
+- **End differences of opposite sign** have no log mean: the fluids would cross inside. In counter flow the cold fluid may leave hotter than the hot one leaves; that is no crossing. `UAdT_lm` and `LMTD` stop with a message. In the models with ports the mean goes to zero: `LMTD_HX_Q` never crosses, `LMTD_HX_UA` and `LMTD_HX_A` find no solution because the given heat flow is too large.
 
 ## Use
 
 ### Models with ports
 
 - `port_a1` and `port_a2` are the inlets. Set `counterCurrent` to false for parallel flow.
-- Give the heat flow as `Q_flow0`, in `LMTD_HX_UA` and `LMTD_HX_A`. The default is 0.5 MW. A negative value moves heat from side 2 to side 1.
+- Give the heat flow as `Q_flow0`, in `LMTD_HX_UA` and `LMTD_HX_A`. The default is 0.5 MW. A negative value moves heat from side 2 to side 1. A conductance or area below zero means that the sign does not fit the temperatures.
+- Give the conductance as `UA0`, in `LMTD_HX_Q`. It has no default.
 - `alpha_1` and `alpha_2` in `LMTD_HX_A` have the defaults 800 and 4000 W/(m²·K). Set both.
 - `R_1` and `R_2` are the pressure losses over the flow in Pa/(kg/s). The default is 1, almost no loss.
 - Set the start values of flows and temperatures so that the hot side is hotter than the cold side. The tool solves the outlet temperatures by iteration.
 
 ### Without ports
 
-`UAdT_lm` finds `U` with `calcType = "U"` and the area with `calcType = "surfaceArea"`:
+`UAdT_lm` finds `U` from `surfaceArea_input` with `calcType = "U"`, and the area from `U_input` with `calcType = "surfaceArea"`:
 
 ```modelica
 TRANSFORM.HeatExchangers.UAdT_lm cooler(
@@ -113,7 +114,7 @@ TRANSFORM.HeatExchangers.UAdT_lm cooler(
   surfaceArea_input=10);
 ```
 
-The result is 490 W/(m²·K). Both lists hold the inlet first. The class does not check that the heat flow fits the temperatures.
+The result is 490 W/(m²·K). Both lists hold the inlet first, and `Ts_h` is the hotter fluid. The sign of the heat flow has no effect. The class does not check that the heat flow fits the temperatures.
 
 The function `UA` adds resistances. Each row is one section; the sections are in series:
 
@@ -123,7 +124,7 @@ UA_total = TRANSFORM.HeatExchangers.Utilities.Functions.UA(
   [0.001, 0.0005; 0.002, 0; 0.004, 0.004]);
 ```
 
-The first row is in series, 0.0015 K/W, the last one parallel, 0.002 K/W. The result is 1 / 0.0055 = 181.8 W/K. A zero in a parallel row means no path.
+The first row is in series, 0.0015 K/W, the last one parallel, 0.002 K/W. The result is 1 / 0.0055 = 181.8 W/K. A zero in a parallel row means no path; at least one value must be above zero.
 
 ## Example
 

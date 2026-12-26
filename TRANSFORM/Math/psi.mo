@@ -31,5 +31,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Olver2010] Olver, F. W. J. et al. (eds.) <i>NIST Handbook of Mathematical Functions</i>. Cambridge University Press, 2010.</p>
+<p>Lecture notes of H. Haber, http://scipp.ucsc.edu/~haber/ph116A/psifun_11.pdf</p>
 </html>"));
 end psi;

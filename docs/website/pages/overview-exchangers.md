@@ -20,7 +20,7 @@ summary: These models pass heat between two fluids. They differ in what you have
 | Heat flow, both coefficients | Area | [`LMTD_HX_A`](../HeatExchangers/LMTD_HX_UA.html) | The same method |
 | Four temperatures, no circuit | Area and one flow | [`Sizing_EffectivenessNTU`](../HeatExchangers/EffectivenessNTU_HX.html) | A calculation beside the model |
 
-Boiling or condensation inside the exchanger needs `GenericDistributed_HX`. The methods with four end temperatures give a wrong conductance there.
+If a fluid boils or condenses in a part of the exchanger, take `GenericDistributed_HX`. If it does so everywhere, `EffectivenessNTU_HX` works too, with a large heat capacity for that fluid.
 
 ### What fits together
 
@@ -31,7 +31,7 @@ Boiling or condensation inside the exchanger needs `GenericDistributed_HX`. The 
 
 - **Always choose both heat transfer models.** The default has no resistance, and the heat flow comes out too high.
 - **Shape:** [`ShellAndTubeHX`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html), `ConcentricTubeHX`, `CompactPlateHX` or `PrintedCircuitHX`, with `nR` of 2 or more.
-- **Ports:** in the exchangers with volumes `port_a` gives a pressure and `port_b` a flow on both sides, as in a [pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html).
+- **Ports:** `port_a` gives a pressure and `port_b` a flow on both sides, as in a [pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html).
 - **Heat loss of the shell:** [`WallAndInsulationHX`](../HeatExchangers/Components/WallAndInsulationHX.html) at `heatPorts_addShell`.
 
 ### Not in this group

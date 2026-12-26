@@ -58,9 +58,11 @@ not_covered: |
 
 $$e = \frac{1}{a}\left(c - \frac{b^2}{3 a}\right), \qquad g = \frac{1}{a}\left(d + \frac{2 b^3}{27 a^2} - \frac{b c}{3 a}\right)$$
 
-$w$ is a solution of $w^2 + g\, w - e^3/27 = 0$, and $z_1$, $z_2$, $z_3$ are its three complex cube roots. The roots are
+$w$ is a solution of $w^2 + g\, w - e^3/27 = 0$ that is not zero, and $z_1$, $z_2$, $z_3$ are its three complex cube roots. The roots are
 
 $$x_k = z_k - \frac{e}{3 z_k} - \frac{b}{3 a}$$
+
+If both solutions $w$ are zero, all three roots are $-b/(3a)$.
 
 The sign of $D = (e/3)^3 + g^2/4$ tells how many are real:
 
@@ -75,8 +77,8 @@ The sign of $D = (e/3)^3 + g^2/4$ tells how many are real:
 - **`a` = 0** stops the run with a message.
 - **Order.** The roots are not sorted. Which root stands in which place can change when the factors change during a run.
 - **`cubicRoots_Real` with one real root:** the other two places hold 999. Look at `nRoots` before you use them.
-- **`cubicRoots_SingleReal`** stops the run with a message when the interval holds no real root or more than one. Two equal roots count as two. The bounds belong to the interval.
-- **Close roots.** Rounding moves equal or nearly equal roots by more than other roots: by up to about $10^{-8}$ of their size for two equal ones and $10^{-5}$ for three.
+- **`cubicRoots_SingleReal`** stops the run with a message when the interval holds no real root or more than one. Two equal roots count as two. The bounds belong to the interval. A root outside by no more than rounding counts too, and the result is then the bound.
+- **Close roots.** Rounding moves equal or nearly equal roots much more than others: two equal ones by about $10^{-8}$ of the largest root. For the roots 1, 1 and 1002 the result is 0.999997 and 1.000003 for the equal pair.
 
 ## Use
 

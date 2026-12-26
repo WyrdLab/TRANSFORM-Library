@@ -11,7 +11,7 @@ not_applicable:
   validation: The functions are mathematics. There is nothing to measure.
 checks:
 - kind: code
-  what: "Evenly spaced values: one point, two columns, four lines (`linspace_1D`, `linspaceRepeat_1D`, `linspaceRepeat_1D_multi`)"
+  what: "Evenly spaced values, one element each: one point, two columns, four lines (`linspace_1D`, `linspaceRepeat_1D`, `linspaceRepeat_1D_multi`)"
   reference: By hand
   test: TRANSFORMTest.Math.Arrays_Sequences
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
@@ -23,13 +23,13 @@ checks:
   vars: ["unitTests.x[4]"]
   page: mathematical-functions
 - kind: code
-  what: "Running sum, a point inside a matrix with given corners, and three points of an array with given faces (`cumulativeSum`, `linspace_2Dcorner`, `linspace_3Dface`)"
+  what: "One element each: running sum, a point inside a matrix with given corners, and three points of an array with given faces (`cumulativeSum`, `linspace_2Dcorner`, `linspace_3Dface`)"
   reference: By hand
   test: TRANSFORMTest.Math.Arrays_Spacing
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: mathematical-functions
 - kind: code
-  what: "Spacing with a constant ratio, positive and negative, and radii of rings with equal areas (`logspace`, `logspace_dx`, `radialspace`)"
+  what: "Spacing with a constant ratio between positive and between negative ends, and radii of rings with equal areas (`logspace`, `logspace_dx`, `radialspace`)"
   reference: Geometric sequence and ring areas, by hand
   test: TRANSFORMTest.Math.Arrays_Spacing
   vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
@@ -55,13 +55,13 @@ checks:
   vars: ["unitTests.x[1]"]
   page: blocks
 - kind: code
-  what: "Binary sequences of 2, 3 and 5 to 11 digits: number of ones, and of ones followed by another one three steps later"
+  what: "Binary sequences of 2, 3 and 5 to 11 digits: number of ones, and of ones followed by another one three steps later, each as one weighted sum over all lengths"
   reference: Known numbers for a sequence of full length
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: blocks
 - kind: code
-  what: "Ternary sequence of 26 values in a signal, and the values that are not zero in sequences of 4, 5 and 6 digits (`max_len_seq_ternary`)"
+  what: "Ternary sequence of 26 values in a signal, and a weighted sum of the pairs without a zero, three steps apart, in sequences of 4, 5 and 6 digits (`max_len_seq_ternary`)"
   reference: Recurrence modulo 3, and known numbers for a sequence of full length
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[2]", "unitTests.x[6]"]
@@ -73,7 +73,7 @@ checks:
   vars: ["unitTests.x[8]"]
   page: mathematical-functions
 - kind: code
-  what: "Times of change of such a sequence and the lengths between them (`max_len_seq__sine_time`)"
+  what: "Third time of change of such a sequence with its first level, and two of the lengths between the changes (`max_len_seq__sine_time`)"
   reference: Roots of the sum of the cosines, calculated outside Modelica
   test: TRANSFORMTest.Math.Arrays_Sequences
   vars: ["unitTests.x[9]", "unitTests.x[12]"]
@@ -110,34 +110,37 @@ $$r_i^2 = r_1^2 + \frac{i - 1}{n - 1} \left(r_n^2 - r_1^2\right)$$
 
 $$f_{ij} = \frac{O_{ij}}{B_j}, \qquad f^A_{ij} = \frac{O_{ij}}{A_i}$$
 
-`variableFactor` returns $f$, `meanFactor` returns $f^A$ and $f$. Heat of the fixed areas is shared out with $Q_i = \sum_j f_{ij} Q_j$, and the mean temperature of a variable area is $T_i = \sum_j f^A_{ij} T_j$.
+`variableFactor` returns $f$, `meanFactor` returns $f^A$ and $f$. For an area of size 0 the shares are 0. An amount of heat that is even over each fixed area is shared out with $Q_i = \sum_j f_{ij} Q_j$ (at connected heat ports with a minus sign), and the mean temperature of a variable area is $T_i = \sum_j f^A_{ij} T_j$.
 
 - **Ternary sequence,** with -1 in place of 2 and the factors $g_j$ (`generator`):
 
 $$y_i = \sum_j g_j\, y_{i - j} \bmod 3$$
+
+`seed` holds the values before the first, the latest one first. `bias` is added to the result only.
 
 ## Assumptions and limits
 
 | Function | Condition | Otherwise |
 | --- | --- | --- |
 | `logspace`, `logspace_dx` | Both ends above 0, or both below | The run stops with a message |
-| `variableFactor`, `meanFactor` | Same total on both sides, within $10^{-6}$ | The run stops with a message |
+| `variableFactor`, `meanFactor` | No negative area, and the same total on both sides within $10^{-6}$ of it | Another total stops the run with a message; a negative area is not checked |
 | `indexFilter` | Every element of `target` once in `source`, and `source` longer than `target` | The run stops with a message |
 | `xor` | Zeros and ones only | The run stops with a message |
-| `max_len_seq`, `max_len_seq_ternary` | A generator of full length | The sequence repeats too soon, without a message |
+| `max_len_seq`, `max_len_seq_ternary` | A generator of full length; a seed that is not all zeros | The sequence repeats too soon, without a message; a seed of zeros stops the run |
 | `max_len_seq_sine`, `max_len_seq__sine_time` | Weights that do not add up to zero | The run stops |
 
 - **One element:** `linspace_1D` and its relatives return the mean of the two ends, `logspace` the last value.
-- **Corners and edges:** where two given edges or faces meet, `linspace_2Dedge` and `linspace_3Dface` take their mean.
+- **Corners and edges:** where two edges or faces meet that both hold their value, `linspace_2Dedge` and `linspace_3Dface` take the mean.
+- **A division of one element** leaves out the two values at its ends, unless all divisions have one element.
 
 ## Use
 
 - **Number of points:** `n` counts the points in all functions for spacing. For four rings, `radialspace` needs `n = 5`.
-- **`linspace_2Dedge`:** set `exposeState = false` for an edge whose value should not be held. Its elements are then the mean of its value and the straight line between the two edges beside it.
+- **`linspace_2Dedge`:** set the element of `exposeState` to `false` for an edge whose value should not be held, for example `{true,true,true,false}`. The elements of this edge are then the mean of its value and the straight line between the two edges beside it.
 - **`mean`** counts all elements the same. For volumes or areas of different size, weight them yourself.
 - **`exists`** compares exactly by default. Give `eps` when the numbers were calculated.
 - **Test signals:** the blocks [`PRBS`](../Blocks/Noise/PRBS.html), `PRTS` and `MFBS` make signals of these sequences and have generators of full length ready. Use the functions only if you need the numbers themselves.
-- **`max_len_seq__sine_time`:** the last element of the result is the first level, not a time.
+- **`max_len_seq__sine_time`:** the last element of the result is the first level, not a time. `max_len_seq_sine` gives samples at even steps, both ends of the period included.
 
 ## Example
 

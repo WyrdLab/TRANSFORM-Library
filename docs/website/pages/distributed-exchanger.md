@@ -74,7 +74,7 @@ Volume $i$ of the tube side faces volume $j$ of the shell side:
 
 $$j = n_V + 1 - i \quad \text{(counter flow)}, \qquad j = i \quad \text{(parallel flow)}$$
 
-All $N$ tubes are alike. In a steady state, the heat flow from tube volume $i$ to shell volume $j$ passes three resistances:
+All $N$ tubes are alike. In a steady state, without heat conduction along the tubes, the heat flow from tube volume $i$ to shell volume $j$ passes three resistances:
 
 $$Q_i = \frac{T_{tube,i} - T_{shell,j}}{R_{tube} + R_{wall} + R_{shell}}$$
 
@@ -83,7 +83,7 @@ $$R_{tube} = \frac{1}{N\, \alpha_{tube}\, A_{tube}}, \qquad R_{wall} = \frac{\ln
 The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed temperature of a volume and $L$ the length of the tube in it. $\alpha$ is the heat transfer coefficient of the chosen model, $A_{tube}$ the inner area of one tube in the volume and $A_{shell}$ the outer area of all tubes. $r_i$ and $r_o$ are the radii of the tube and $\lambda$ its thermal conductivity. For plates, $R_{wall}$ is that of a flat wall.
 
 - `GenericDistributed_HX` divides the wall into `nR` nodes across its thickness. Each node stores heat and passes it to its neighbors, also along the tube, as in a [pipe with a wall](../Fluid/Pipes/GenericPipe_withWall.html).
-- `GenericDistributed_HX_Rwall` uses the equation above at all times. $\lambda$ is taken at the mean temperature of the two fluids.
+- `GenericDistributed_HX_Rwall` uses the equation above at all times. $\lambda$ is taken at the mean temperature of the two fluids. For fouling or several layers, give `R_tubeWall` yourself: the resistance of **one** tube in each volume, not that of all tubes.
 - `GenericDistributed_HX_withMass` adds diffusion of trace substances through the wall.
 
 ## Assumptions and limits
@@ -92,7 +92,7 @@ The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed t
 - **Counter or parallel flow only.** Baffles and flow across the tubes change the coefficients, not the arrangement. For several shells in series, connect several exchangers.
 - **One shell and equal tubes.** The model has no inlet and outlet chambers and no uneven split of the flow.
 - **No heat loss.** The wall of the shell is not included; [add it](#shell-wall-and-heat-loss) if it matters.
-- **Round wall:** the radii are averages over all volumes. For channels that are not round, set `use_flatWall = true` in the geometry. The [shapes](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html) for plates do this.
+- **Round wall:** in the two models that store heat in the wall, its radii are averages over all volumes. For channels that are not round, set `use_flatWall = true` and `widths_wall`, the width that conducts heat, in the geometry. The [shapes](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html) for plates do this.
 
 ## Use
 
@@ -100,17 +100,18 @@ The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed t
 
 1. **Geometry:** choose a [shape](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html). Nothing checks that the two sides fit together.
 2. **Heat transfer on both sides:** the default, `Ideal`, has no resistance between fluid and wall. In the example below it gives 2.3 times the heat flow.
-3. **Nodes of the wall:** set `nR` to 2 or more in the geometry. With the default, 1, and coefficients on both sides, the model is not translated; the message speaks of `nVs[1]` of the wall. With 2 nodes the wall conducts 0.4 % too well if it is a quarter of the inner radius thick, and 4 % if it is as thick as the radius. More nodes reduce this.
+3. **Nodes of the wall,** not for `GenericDistributed_HX_Rwall`: set `nR` to 2 or more in the geometry. With the default, 1, and coefficients on both sides, the model is not translated; the message speaks of `nVs[1]` of the wall. With 2 nodes the wall conducts 0.4 % too well if it is a quarter of the inner radius thick, and 4 % if it is as thick as the radius. More nodes reduce this.
 
 | Side | Heat transfer | Flow model |
 | --- | --- | --- |
-| Coefficient known | `Alphas` | Default |
+| Coefficient known | `Alphas` with `alpha0`, which is zero by default | Default |
 | One phase, flow in or along the tubes | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html) | Default |
 | Shell with baffles | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) | [The same name](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) |
 | Boiling | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) | [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) |
 
 - The turbulent formula of `Nus_SinglePhase_2Region` is for a fluid that is heated. One of the two fluids is cooled: set `Nus_turb` there.
-- Losses at the inlet and outlet of the tubes are 0 by default. Give them as `Ks_ab` in `FlowModel_tube`, one value for each flow segment.
+- Its formulas are for round tubes. For flow along the outside of tubes they are an estimate with the hydraulic diameter.
+- Losses at the inlet and outlet of the tubes are 0 by default. Give them in `FlowModel_tube` as `Ks_ab`, one value for each flow segment, and as `Ks_ba` for flow from b to a.
 
 ### Number of volumes
 
@@ -125,17 +126,17 @@ In counter flow with equal $\dot m c_p$ on both sides, the heat flow is too low 
 | 20 | 2 % | 3 % | 4 % |
 | 40 | 1 % | 2 % | 2 % |
 
-$UA$ is the conductance of the whole exchanger, the inverse of the sum of the three resistances of all volumes in `summary`. Twice the volumes halve the error.
+$UA$ is the conductance of the whole exchanger, the inverse of the sum of the three resistances in `summary` if the coefficients vary little along the exchanger. Twice the volumes halve the error.
 
 ### Flow direction
 
 - `counterCurrent = true` (default) is counter flow when both sides flow from `port_a` to `port_b`. If one side flows backward, it becomes parallel flow.
-- Values for each volume, such as the lengths in `GenericHX` or `heatPorts_addShell`, count from `port_a` of their own side. In counter flow, list the lengths of the shell in the opposite order of those of the tubes.
+- Values for each volume, such as the lengths in `GenericHX` or `heatPorts_addShell`, count from `port_a` of their own side. In counter flow, list the lengths of the shell in the opposite order of those of the tubes, and give the areas `surfaceAreas_shell` in that order too.
 - By default `port_a` gives a pressure and `port_b` a flow, on both sides. The [page of the pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html#connections) says what to connect to them.
 
 ### Start
 
-- Set `p_a_start`, `T_a_start` and `m_flow_a_start` of both sides. The start temperature of the wall follows from those of the fluids.
+- Set `p_a_start`, `T_a_start` and `m_flow_a_start` of both sides. The start temperature of the wall follows from those of the fluids; the wall of `GenericDistributed_HX_Rwall` has none.
 - By default the start temperatures are only a proposal to the solver. Set `energyDynamics = fill(Dynamics.FixedInitial, 3)` to hold them; the three entries are shell, tube and wall.
 - To begin at steady state, let the model run until the temperatures settle. A start with `SteadyStateInitial` did not converge for the example below in OpenModelica.
 
@@ -145,16 +146,16 @@ $UA$ is the conductance of the whole exchanger, the inverse of the sum of the th
 
 ### Shell wall and heat loss
 
-Set `nSurfaces_shell = 2` and the area of both surfaces in the geometry: that of the tubes and that of the shell. Connect a [wall with insulation](Components/WallAndInsulationHX.html) to `heatPorts_addShell[:,1]`. The heat transfer model of the shell side acts on both surfaces.
+Set `nSurfaces_shell = 2` and the area of both surfaces in the geometry: that of the tubes and that of the shell. Connect a [wall with insulation](Components/WallAndInsulationHX.html) to `heatPorts_addShell[:,1]`; its page has the code, also for `nParallel` above 1. The heat transfer model of the shell side acts on both surfaces.
 
 ### Trace substances
 
-In `GenericDistributed_HX_withMass`, nothing passes to the wall until `use_TraceMassTransfer_shell` and `use_TraceMassTransfer_tube` are true and `nC` is the number of substances. Then set:
+In `GenericDistributed_HX_withMass`, `use_TraceMassTransfer_shell` and `use_TraceMassTransfer_tube` open the wall to each side. Both are false by default; set both for a flow from fluid to fluid, and `nC`, the number of substances. Then set:
 
 - the list `iC` in both transfer models: which substances pass, in the same order on both sides,
 - `MMs` in both transfer models, because the wall counts in moles,
-- the diffusion coefficient `DiffusionCoeff_wall`,
-- `Ka`, `Kb` and `nb` of each side if the concentration jumps at the surface of the wall. By default it does not.
+- the diffusion coefficient `D_ab0` in the model `DiffusionCoeff_wall`; by default next to nothing diffuses,
+- `Ka`, `Kb` and `nb` of each side if the concentration jumps at the surface of the wall. By default it does not. In counter flow, those of the shell side count in the order of the tubes.
 
 The [models of trace transfer](../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html) explain the choices. The wall parameters are named `Material_wall` and `Ts_start_wall` here, not `Material_tubeWall` and `Ts_wall_start`.
 

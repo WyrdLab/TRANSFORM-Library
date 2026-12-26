@@ -3,22 +3,22 @@ title: Shell wall with insulation
 class: TRANSFORM.HeatExchangers.Components.WallAndInsulationHX
 kind: component
 summary: "This model adds the wall of the shell and its insulation to a heat exchanger. It calculates the heat loss to the surroundings, the temperatures of wall and insulation, and the heat stored in both. Each volume of the shell has its own wall and insulation."
-limit: "The insulation stores heat at the temperature of its hot side. Thick insulation therefore takes up too much heat while it warms up; in the example below 1.85 times the real amount."
+limit: "The insulation stores heat at the temperature of its hot side. Thick insulation therefore takes up too much heat until it is warm; in the example below 1.85 times the amount of a layer with the steady temperature profile."
 scope:
-  code: Heat flows and temperatures while the shell warms up, and at the end
+  code: Heat flows and temperatures at three times while the shell warms up
   validation: No measurement compared yet
 none:
   calculation: No comparison with a divided insulation has been recorded. The steady heat loss does not depend on a division if the conductivity is constant.
   validation: No measured heat loss has been compared yet. The conductivity of the insulation and the coefficient to the ambient decide the loss; check both against data.
 checks:
 - kind: code
-  what: "Heat flow into the wall of two unequal shell volumes, over 40 000 s"
+  what: "Heat flow into the wall of two unequal shell volumes, at the start, after 20 000 s and at 40 000 s"
   reference: Balances of wall and insulation, solved outside Modelica
   test: TRANSFORMTest.HeatExchangers.WallAndInsulation_Loss
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: lumped-solids
 - kind: code
-  what: "Temperatures of wall and insulation"
+  what: "Temperature of one wall and of both insulations"
   reference: The same balances
   test: TRANSFORMTest.HeatExchangers.WallAndInsulation_Loss
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -45,7 +45,7 @@ $$C_w \frac{dT_w}{dt} = Q + Q_{gen} - \frac{T_w - T_i}{R_w}, \qquad C_i \frac{dT
 
 $C$ is mass times heat capacity and $T_a$ the ambient temperature. $T_w$ is also the temperature at the port, and $T_i$ that at $r_2$.
 
-{{figure insulation-loss | Steady heat loss of a shell at 500 K in surroundings at 293 K, constant conductivity. The figure uses the equations of the class.}}
+{{figure insulation-loss | Steady heat loss with the hot side of the insulation at 500 K and surroundings at 293 K, constant conductivity. The figure uses $R_i$ and $R_a$ above.}}
 
 ## Assumptions and limits
 
@@ -62,7 +62,7 @@ $C$ is mass times heat capacity and $T_a$ the ambient temperature. $T_w$ is also
 ```modelica
 // in the geometry of the exchanger
 nSurfaces_shell=2,
-surfaceArea_shell={pi*0.02*4*30, pi*0.2*4}
+surfaceArea_shell={Modelica.Constants.pi*0.02*4*30, Modelica.Constants.pi*0.2*4}
 
 // the wall
 TRANSFORM.HeatExchangers.Components.WallAndInsulationHX wall(
@@ -75,10 +75,19 @@ TRANSFORM.HeatExchangers.Components.WallAndInsulationHX wall(
 connect(wall.port, exchanger.heatPorts_addShell[:, 1]);
 ```
 
-- **Set the thicknesses,** `ths_wall` and `ths_insulation`. The defaults are 1 mm and 0.1 m, of stainless steel 316 and glass fiber.
+- **Set the thicknesses,** `ths_wall` and `ths_insulation`. The defaults are 1 mm and 0.1 m, of stainless steel 316 and glass fiber. Both must be above zero. The heat capacity of the default glass fiber is low, 234 J/(kg·K), and its source is not known: check it if the time to warm up matters.
 - **Set the ambient,** `Ts_ambient` and `alphas_ambient`. The defaults are 293.15 K and 10 W/(m²·K).
-- **Start:** the wall starts at 298.15 K, whatever the exchanger does. Set `T_wall_start`; the insulation takes the same. With `FixedInitial` for both dynamics the values are held, otherwise they are a proposal to the solver.
-- **Several exchangers:** with `nParallel` above 1, put a `ParallelFlow` for heat, from `TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat`, between the two. The wall is that of one exchanger.
+- **Start:** set `T_wall_start`; it does not follow the exchanger, its default is 298.15 K, and the insulation takes the same. With `FixedInitial` for both dynamics the values are held, otherwise they are a proposal to the solver.
+- **Several exchangers:** the wall is that of one exchanger. With `nParallel` above 1, connect it through a `ParallelFlow` for each volume:
+
+```modelica
+TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.ParallelFlow scale[exchanger.geometry.nV](
+  each nParallel=exchanger.nParallel);
+
+// in the equations
+connect(scale.port_1, exchanger.heatPorts_addShell[:, 1]);
+connect(scale.port_n, wall.port);
+```
 
 ## Example
 

@@ -21,7 +21,13 @@ checks:
   what: "Pressure loss that follows from the start values, both classes"
   reference: Start pressure difference over the start flow, times the flow, by hand
   test: TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[7]", "unitTests.x[8]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: reversed-start
+- kind: code
+  what: "Pressure loss with a start flow of zero, both classes"
+  reference: 1000 and 2000 Pa/(kg/s) times the flow, by hand
+  test: TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart
+  vars: ["unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: reversed-start
 not_covered: |
   - Measurements of a heat exchanger.
@@ -41,9 +47,9 @@ If the change with time does not matter, the [effectiveness method](Effectivenes
 
 ## Equations
 
-Each fluid is a row of $n$ (`nV`) [mixed volumes](../Fluid/Volumes/SimpleVolume.html) with a flow resistance behind each one. Volume $i$ of fluid 1 faces volume $n + 1 - i$ of fluid 2 in counter flow, and volume $i$ in parallel flow. The heat flow between two such volumes is
+Each fluid is a row of $n$ (`nV`) [mixed volumes](../Fluid/Volumes/SimpleVolume.html) with a flow resistance behind each one. Volume $i$ of fluid 1 faces volume $n + 1 - i$ of fluid 2 in counter flow, and volume $i$ in parallel flow. The heat flow from volume $i$ of fluid 1 to the volume $j$ that it faces is
 
-$$Q_i = CF\, \frac{UA}{n}\, (T_{1,i} - T_{2,i})$$
+$$Q_i = CF\, \frac{UA}{n}\, (T_{1,i} - T_{2,j})$$
 
 $T$ is the mixed temperature, which is also that of the fluid that leaves the volume. In `Simple_HX_A` the conductance follows from one area $A$ and the coefficients $\alpha$ of both fluids:
 
@@ -51,13 +57,13 @@ $$UA = \frac{A}{1/\alpha_1 + 1/\alpha_2}$$
 
 ### Correction for mixed volumes
 
-An undivided exchanger transfers more heat [Incropera2007], because the temperature falls along the flow. With $C = \dot m c_p$ of each fluid, these factors make the steady heat flow the same:
+An undivided exchanger transfers more heat [Incropera2007], because the temperature falls along the flow. With $C = |\dot m| c_p$ of each fluid, these factors make the steady heat flow the same:
 
 $$CF = \frac{1}{\dfrac{a}{1 - e^{-a}} - \dfrac{UA}{n\, C_1}}, \quad a = \frac{UA}{n} \left(\frac{1}{C_1} - \frac{1}{C_2}\right) \quad \text{(counter flow)}$$
 
 $$CF = \frac{e^b - 1}{b}, \quad b = \frac{UA}{n} \left(\frac{1}{C_1} + \frac{1}{C_2}\right) \quad \text{(parallel flow)}$$
 
-For $C_1 = C_2$ in counter flow, $a/(1 - e^{-a})$ is 1. If the counter flow value is negative, there are too few volumes.
+For $C_1 = C_2$ in counter flow, $a/(1 - e^{-a})$ is 1. If the denominator is zero or negative, there are too few volumes. Without flow the factors have no value.
 
 {{figure simple-exchanger-share | Steady heat flow of the volumes against that of an undivided exchanger, constant properties. The figure uses the equations of this section.}}
 
@@ -71,10 +77,10 @@ For $C_1 = C_2$ in counter flow, $a/(1 - e^{-a})$ is 1. If the counter flow valu
 
 ## Use
 
-- **Give `V_1` and `V_2`,** the volume of each fluid in the whole exchanger, and `UA`. They have no default.
-- **Choose `nV`.** More volumes give a better course of a change. With `CF` from the formulas above, a small number gives the right steady heat flow. `CF` is an input: write it as an equation if flows change.
+- **Give `V_1` and `V_2`,** the volume of each fluid in the whole exchanger, and `UA`, or `surfaceArea`, `alpha_1` and `alpha_2` in `Simple_HX_A`. They have no default. The conductance must stay above zero.
+- **Choose `nV`.** More volumes give a better course of a change. With `CF` from the formulas above, a small number gives the right steady heat flow. `CF` is an input: write it as an equation if flows change, and limit the flows in it to values above zero.
 - **Give `R_1` and `R_2`,** the pressure loss over the flow in Pa/(kg/s). Otherwise they follow from the start values: the start pressure difference over the start flow, for the whole run. If the start flow is zero as well, they are 1000 and 2000 Pa/(kg/s).
-- **Start:** set `T_a_start_1` and `T_a_start_2`, and `energyDynamics_1 = FixedInitial` to hold them. By default they are only a proposal to the solver. Fluid 2 takes the setting of fluid 1.
+- **Start:** set `T_a_start_1` and `T_a_start_2`, and `energyDynamics_1 = FixedInitial` to hold them, as the specific enthalpy that follows from temperature and start pressure. By default they are only a proposal to the solver. Fluid 2 takes the setting of fluid 1.
 - **Connections:** `port_a1` and `port_a2` are the inlets in the design direction. A fluid that flows backward turns counter flow into parallel flow.
 
 ## Example

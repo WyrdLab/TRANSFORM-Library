@@ -27,5 +27,11 @@ Properties have been calculated based on a weighted average basis between T_min 
 
   annotation (Documentation(info="<html>
 <p>Liquid mixture of LiF and BeF2 with constant properties. The molar mass is that of a mixture of two moles of LiF and one mole of BeF2, per mole of the mixture.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Density 1948 kg/m3, heat capacity 2380 J/(kg.K), viscosity 0.006 Pa.s and conductivity 1.11 W/(m.K). Density, viscosity and conductivity fit a temperature of about 950 K.</li>
+<li>Below 850 K and above 1050 K the run stops with a message.</li>
+<li>The density does not change with temperature, so there is no natural circulation. <a href=\"modelica://TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT\">LinearFLiBe_pT</a> has it.</li>
+</ul>
 </html>"));
 end ConstantPropertyLiquidFLiBe;

@@ -44,12 +44,13 @@ package Sodium_Incompressible "Sodium | Incompressible"
   end massFraction;
 
     annotation (Documentation(info="<html>
-<p>Table units:</p>
-<p>Temperature: K</p>
-<p>Density: kg/m^3</p>
-<p>Constant Pressure Specific Heat Capacity: J/(kg-K)</p>
-<p>Dynamic Viscosity: N-s/m^2</p>
-<p>Thermal Conductivity: W/(m-K)</p>
+<p>Liquid sodium whose density depends on the temperature only. Straight lines are fitted to tables of density, heat capacity and conductivity from 400 to 1500 K, and one for the logarithm of the viscosity over 1/T. The enthalpy is the integral of the heat capacity.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The lines miss the tables by up to 1 % (density), 6 % (heat capacity and viscosity) and 9 % (conductivity).</li>
+<li>Below 273.15 K and above 1600 K the run stops with a message. Sodium melts at 371 K; the medium does not know it.</li>
+</ul>
+<p>Units of the tables: K, kg/m3, J/(kg.K), Pa.s, W/(m.K).</p>
 <h4>References</h4>
 <p>[Fink1995] Fink, J. K. and Leibowitz, L. <i>Thermodynamic and Transport Properties of Sodium Liquid and Vapor</i>. ANL/RE-95/2, 1995.</p>
 </html>"));

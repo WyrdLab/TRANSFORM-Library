@@ -1,0 +1,136 @@
+---
+title: Solubility and diffusion of gases in liquids and metals
+class: TRANSFORM.Media.ClosureModels.HenrysLawCoefficient.Models.ExponentialTemperature
+kind: correlation
+summary: These models give how much of a gas dissolves in a liquid (Henry's law) or in a metal (Sieverts' law), and how fast it diffuses there, as functions of temperature. They hold published data for hydrogen, tritium and hydrogen fluoride.
+limit: The temperature range of the data is not checked. Two sources can differ much for one metal: for diffusion in austenitic steel the rows of this library differ by a factor of 3 to 5.
+scope:
+  code: All models of Henry's law and the power law of diffusion against their equations
+  validation: No measurement compared yet
+not_applicable:
+  calculation: The models evaluate a formula. Nothing is divided in space or time.
+none:
+  validation: The coefficients were fitted to measurements by the authors of the sources. No measurement has been compared directly yet.
+checks:
+- kind: code
+  what: "Henry's coefficient of hydrogen and of hydrogen fluoride in FLiBe by `ExponentialInverseTemperature`, 800 and 1000 K"
+  reference: "Published relation, by hand [Stempien2015]"
+  test: TRANSFORMTest.Media.HenrysLaw_InverseTemperature
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: henrys-law
+- kind: code
+  what: "The same model with own coefficients, 700 to 1100 K"
+  reference: "Equation below, by hand"
+  test: TRANSFORMTest.Media.HenrysLaw_InverseTemperature
+  vars: ["unitTests.x[3]"]
+  page: henrys-law
+- kind: code
+  what: "Henry's coefficient of hydrogen in FLiNaK, and own coefficients, by `ArrheniusEquation`, 700 to 1000 K"
+  reference: "Equation below, by hand, with the coefficients of [Stempien2015]"
+  test: TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: henrys-law
+- kind: code
+  what: "Henry's coefficient of hydrogen and of hydrogen fluoride in FLiBe, and own coefficients, by `ExponentialTemperature_withT_reference`, 700 to 1000 K"
+  reference: "Equation below, by hand, with the coefficients of [Stempien2015]"
+  test: TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: henrys-law
+- kind: code
+  what: "`GenericCoefficient` of Henry's law, Sieverts' law and diffusion, with values that change in time"
+  reference: "The values given"
+  test: TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients
+  vars: ["unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  page: henrys-law
+- kind: code
+  what: "Diffusion of tritium fluoride in FLiBe, and own coefficients, by `PowerLawTemperature`"
+  reference: "Equation below, by hand, with the coefficients of [Stempien2015]"
+  test: TRANSFORMTest.Media.Saturation_PowerLaw
+  vars: ["unitTests.x[9]", "unitTests.x[10]"]
+  page: fluid-properties
+not_covered: |
+  - Measurements.
+  - `ArrheniusEquation` of Sieverts' law and of diffusion, with the rows for metals, in a test of their own.
+  - The coefficients for metals against a printed copy of their sources.
+references:
+- {key: Stempien2015, text: "J. D. Stempien. *Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR).* PhD thesis, Massachusetts Institute of Technology, 2015. Equations 2.12 to 2.15. [hdl.handle.net/1721.1/103727](http://hdl.handle.net/1721.1/103727)"}
+- {key: Tanabe1984, text: "T. Tanabe, Y. Yamanishi, K. Sawada, S. Imoto. *Hydrogen Transport in Stainless Steels.* Journal of Nuclear Materials 122 & 123, 1568-1572, 1984."}
+- {key: Causey2012, text: "R. A. Causey, R. A. Karnesky, C. San Marchi. *Tritium Barriers and Tritium Diffusion in Fusion Reactors.* Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012."}
+---
+## Choosing
+
+| Case | Package | Class |
+| --- | --- | --- |
+| Gas over a liquid, hydrogen or hydrogen fluoride in FLiBe | `HenrysLawCoefficient` | `ExponentialTemperature` |
+| Gas over a liquid, hydrogen in FLiNaK | `HenrysLawCoefficient` | `ArrheniusEquation` |
+| The same laws with coefficients of your own | `HenrysLawCoefficient` | `ExponentialInverseTemperature`, `ExponentialTemperature_withT_reference` |
+| Hydrogen over a metal, 25 rows of data | `SievertsLawCoefficient` | `ArrheniusEquation` |
+| Diffusion of hydrogen in metals and of tritium in FLiBe, 25 rows of data | `MassDiffusionCoefficient` | `ArrheniusEquation` |
+| Diffusion of tritium fluoride in FLiBe | `MassDiffusionCoefficient` | `PowerLawTemperature` with `use_RecordData = true` |
+| A value or an expression of your own | Each of the three | `GenericCoefficient` |
+
+The packages are in `TRANSFORM.Media.ClosureModels`.
+
+## Equations
+
+$C$ is the concentration of the dissolved gas in mol/m³, $p$ its partial pressure in Pa and $J$ its flux in mol/(m²·s):
+
+| Law | Equation | Coefficient |
+| --- | --- | --- |
+| Henry, a gas that keeps its molecules in a liquid | $C = k_H\, p$ | `kHs` in mol/(m³·Pa) |
+| Sieverts, a gas of two atoms that splits in a metal | $C = k_S \sqrt{p}$ | `kSs` in mol/(m³·Pa½) |
+| Fick, diffusion | $J = -D\, dC/dx$ | `D_abs` in m²/s |
+
+The classes differ in how a coefficient $k$ depends on the temperature $T$ in kelvin. $R$ = 8.314 J/(mol·K):
+
+| Class | Equation | Coefficients |
+| --- | --- | --- |
+| `ArrheniusEquation` | $k = k_0\, e^{-(E/(R T))^{\beta}}$ | $k_0$; $E$ in J/mol, named `Ea` or, for Sieverts' law, `deltaH`; $\beta$ = `beta`, 1 by default |
+| `ExponentialTemperature` | $k = k_0\, e^{B T}$ | `kH0`, `B` in 1/K |
+| `ExponentialTemperature_withT_reference` | $k = k_0\, e^{B (T - T_{ref})}$ | The same and `T_reference` |
+| `ExponentialInverseTemperature` | $k = k_0\, e^{B/T}$ | `kH0`, `B` in K |
+| `PowerLawTemperature` | $D = D_0\, T^n$ | `D_ab0`, `n` |
+
+The data for salts [Stempien2015]:
+
+| Substance | $k_0$ | $E$, $B$ or $n$ | Value at 900 K |
+| --- | --- | --- | --- |
+| Hydrogen in FLiBe, $k_H$ | 8.27273 · 10⁻⁹ | $B$ = 0.0042667 | 3.85 · 10⁻⁷ mol/(m³·Pa) |
+| Hydrogen fluoride in FLiBe, $k_H$ | 0.00565 | $B$ = −0.0042991 | 1.18 · 10⁻⁴ mol/(m³·Pa) |
+| Hydrogen in FLiNaK, $k_H$ | 3.98 · 10⁻⁷ | $E$ = −34 400 | 3.95 · 10⁻⁵ mol/(m³·Pa) |
+| Tritium in FLiBe, $D$ | 9.3 · 10⁻⁷ | $E$ = 42 000 | 3.40 · 10⁻⁹ m²/s |
+| Tritium fluoride in FLiBe, $D$ | 6.4854 · 10⁻²⁶ | $n$ = 5.7227 | 5.23 · 10⁻⁹ m²/s |
+
+The rows for metals are from [Tanabe1984] and [Causey2012]. The help pages of the two classes with the name `ArrheniusEquation` list them. The product $D\,k_S$ is the permeability. It decides how much gas passes through a wall in the steady state:
+
+{{figure hydrogen-in-metals | Hydrogen in metals, with the rows of the library. Gray: the other materials. Vanadium, zirconium and beryllium are not drawn. The data hold only in the range of the source, which the library does not name.}}
+
+## Assumptions and limits
+
+| Quantity | Range | Outside |
+| --- | --- | --- |
+| Temperature | That of the source of the row; the models do not name it | The formula goes on, without a message |
+| Concentration | Small, so that the laws of Henry, Sieverts and Fick hold | No message |
+| Partial pressure | Not an input: the coefficients do not depend on it | |
+
+- **`ExponentialInverseTemperature`** has rows that are fitted to those of `ExponentialTemperature`. They are equal at 800 and 1000 K, 17 % lower (hydrogen) and 20 % higher (hydrogen fluoride) at 700 K, and 11 % lower and 12 % higher at 1100 K. Use the original.
+- **Atoms or molecules.** $C$ may count atoms or molecules of hydrogen, depending on the source. The difference is a factor of 2. Use solubilities of both sides of an interface that count the same.
+- **Tritium with data for hydrogen.** The rows for metals belong to hydrogen. A heavier isotope diffuses more slowly. No correction is made.
+- **Surface.** Oxide layers and a slow surface reaction can reduce the flow through a wall. They are not part of these models.
+
+## Use
+
+- In a component choose the model as `SievertsLawCoefficient`, `DiffusionCoeff` or a similar name and set the row for each substance: `redeclare model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation(iTable={3})`.
+- **The two tables have different numbers for one metal.** Steel 316 is row 3 for diffusion and row 2 for Sieverts' law. The default is row 1: tritium in FLiBe for diffusion, steel 304 for Sieverts' law.
+- **Several substances:** `nC` is their number, and `iTable` needs one entry for each.
+- **Own coefficients:** set `use_RecordData = false`. In all models except `PowerLawTemperature` the default is `true`, and own coefficients are then not read.
+- **`GenericCoefficient`** starts with 0 for the solubilities and with 2.2 · 10⁻¹⁶ m²/s for the diffusion. Nothing dissolves or moves until you give a value.
+- [Resistances for diffusion](../../../../HeatAndMassTransfer/Resistances/Mass/Plane.html) and [trace transfer at a pipe wall](../../../../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html) use these coefficients.
+
+## Example
+
+Hydrogen at 1000 Pa stands on one side of a wall of steel 316, 2 mm thick, at 900 K. The other side is free of hydrogen. The steady flux is $J = D\,k_S \sqrt{p}/L$.
+
+{{code solubility-and-diffusion.mo}}
+
+The Sieverts coefficient is 0.0666 mol/(m³·Pa½), the diffusion coefficient 1.063 · 10⁻⁹ m²/s and the flux 1.12 · 10⁻⁶ mol/(m²·s). By hand: 0.427 · exp(−13 900/(8.314 · 900)) = 0.0666, 6.32 · 10⁻⁷ · exp(−47 800/(8.314 · 900)) = 1.063 · 10⁻⁹, and 1.063 · 10⁻⁹ · 0.0666 · √1000/0.002 = 1.12 · 10⁻⁶.
