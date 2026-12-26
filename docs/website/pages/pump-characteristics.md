@@ -70,10 +70,10 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[5]"]
   page: pump-flow-curve-check-valve
 - kind: code
-  what: "`Efficiency.QuadraticCurve` while speed and flow fall together to zero, and with a constant flow driven through a pump that slows down"
+  what: "`Efficiency.QuadraticCurve` while speed and flow fall together to zero, with a constant flow driven through a pump that slows down, and with speed and flow both backwards"
   reference: Affinity laws and the parabola through three points, by hand
   test: TRANSFORMTest.Fluid.Machines.PumpEfficiency_LowSpeed
-  vars: ["unitTests.x[1]", "unitTests.x[4]"]
+  vars: ["unitTests.x[1]", "unitTests.x[4]", "unitTests.x[5]"]
   page: pump-efficiency-curves
 not_covered: |
   - Measurements of a real pump.

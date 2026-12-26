@@ -36,6 +36,12 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[7]"]
   page: generators
 - kind: code
+  what: "Default speed of `Generator_Basic`"
+  reference: 3000 rpm
+  test: TRANSFORMTest.Electrical.Generator_GridDriven
+  vars: ["unitTests.x[9]"]
+  page: generators
+- kind: code
   what: "`Generator_Basic` with the efficiency 0: electrical power"
   reference: "0"
   test: TRANSFORMTest.Electrical.Generator_GridDriven

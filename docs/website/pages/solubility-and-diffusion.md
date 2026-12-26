@@ -77,7 +77,13 @@ checks:
   vars: ["unitTests.x[4]"]
   page: henrys-law
 - kind: code
-  what: "The same in austenitic steel, row 15, 620 to 1060 K"
+  what: "Permeability of nickel, solubility row 9 times diffusion coefficient row 10, 620 to 1060 K"
+  reference: "Product of the published relations [Louthan1975]"
+  test: TRANSFORMTest.Media.SolubilityInMetals
+  vars: ["unitTests.x[6]"]
+  page: henrys-law
+- kind: code
+  what: "Solubility of hydrogen in austenitic steel, row 15, 620 to 1060 K"
   reference: "Published relation [Sandia]"
   test: TRANSFORMTest.Media.SolubilityInMetals
   vars: ["unitTests.x[5]"]
