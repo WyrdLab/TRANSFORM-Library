@@ -34,7 +34,7 @@ partial model Partial_FDCond_Cylinder "Base class for finite difference conducti
   SI.ThermalConductivity[nR,nZ] lambda "Thermal conductivity";
   SI.SpecificHeatCapacity cp_effective
     "Volume averaged specific heat capacity";
-  SI.HeatCapacity[nR,nZ] cp "Specific heat capacity";
+  SI.SpecificHeatCapacity[nR,nZ] cp "Specific heat capacity";
   SI.ThermalResistance R_cond_axial
     "Approximate resistance to conduction in axial direction";
   SI.ThermalResistance R_cond_radial

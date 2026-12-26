@@ -12,7 +12,7 @@ algorithm
   y :=smooth(1, if x > deltax then pos else if x < -deltax then neg else if
     deltax > 0 then (x/deltax)*((x/deltax)^2 - 3)*(neg - pos)/4 + (pos + neg)/2
      else (pos + neg)/2);
-  annotation (smoothOrder=4,Inline=true, Documentation(info="<html>
+  annotation (smoothOrder=1,Inline=true, Documentation(info="<html>
 <p>
 This function is used to approximate the equation
 </p>

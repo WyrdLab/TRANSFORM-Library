@@ -57,6 +57,8 @@ partial model PartialGeometry_3D "Base geometry model divided in three dimension
     "Unit cell centers dimension-2 cartesian coordinate";
   SI.Length cs_3[ns[1],ns[2],ns[3]]
     "Unit cell centers dimension-3 cartesian coordinate";
+equation
+  assert(noEvent(min(Vs) >= 0), "Negative volume: the inner radius is larger than the outer one, or a size is negative.");
   annotation (
     defaultComponentName="geometry",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={

@@ -25,11 +25,12 @@ model VariableArea
         origin={100,0})));
 algorithm
     (fA,f) :=Math.meanFactor(surfaceAreas_Var, surfaceAreas_Fixed);
+    fA := DiscritizedModels.BaseClasses.Functions.emptyZoneShares(fA, surfaceAreas_Var, surfaceAreas_Fixed);
 equation
   assert(abs(sum(surfaceAreas_Var)-sum(surfaceAreas_Fixed)) <= 1e-9*sum(surfaceAreas_Fixed), "Total variable and fixed surface areas must be equal");
   // fA has to be the overlap of the two divisions: otherwise heat gets lost or goes to the wrong fixed area
   for i in 1:nVar loop
-    assert(abs(sum(fA[i,:]) - 1) <= 1e-6 or surfaceAreas_Var[i] <= 1e-9*sum(surfaceAreas_Fixed),
+    assert(abs(sum(fA[i,:]) - 1) <= 1e-6,
       "The shares fA of a variable area in the fixed areas do not add up to 1: heat would be lost");
   end for;
   for j in 1:nFixed loop
@@ -105,7 +106,7 @@ heatPorts_Fixed[j].Q_flow = -sum(fA[i, j]*heatPorts_Var[i].Q_flow for i in 1:nVa
 <h4>Assumptions and limits</h4>
 <ul>
 <li>A zone sees the mean temperature of the wall it covers, and its heat is spread evenly over its area.</li>
-<li>Zones and wall areas must have the same total area; otherwise the run stops with a message. A zone may be empty.</li>
+<li>Zones and wall areas must have the same total area; otherwise the run stops with a message. A zone may be empty: it then has the temperature of the wall at its border, and heat given to it goes there.</li>
 </ul>
 </html>"));
 end VariableArea;

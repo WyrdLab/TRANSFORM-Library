@@ -80,6 +80,7 @@ model Thermocline "Thermocline storage tank model with two mixed zones"
         rotation=90,
         origin={0,-70})));
 equation
+  assert(levelFrac > -1e-6 and levelFrac < 1 + 1e-6, "A zone of the thermocline is empty: it is full of the liquid of the other zone (levelFrac is 0 or 1). Stop the flow before.");
   connect(pump_upper.port_a, port_upper)
     annotation (Line(points={{1.77636e-15,90},{0,100}}, color={0,127,255}));
   connect(pump_upper.in_m_flow, m_flow_upper)
@@ -115,7 +116,7 @@ equation
 <p>Thermocline storage tank as two zones stacked with a sharp boundary that moves up and down. Each zone is well mixed, and the zones exchange no heat or mass, so the boundary does not spread with time as a real thermocline does.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>Stop charging or discharging before <code>levelFrac</code> reaches 1 or 0: nothing stops the flow, and the run fails when a zone is empty.</li>
+<li>Stop charging or discharging before <code>levelFrac</code> reaches 1 or 0: a zone that runs empty stops the run with a message.</li>
 </ul>
 <h4>Use</h4>
 <ul>

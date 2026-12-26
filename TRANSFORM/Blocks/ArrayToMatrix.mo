@@ -10,6 +10,8 @@ block ArrayToMatrix "Arranges a vector as a matrix, row by row"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
 equation
+  assert(n == nrows*ncolumns, "ArrayToMatrix: u has n = " + String(n) + " elements but the matrix has " + String(nrows*ncolumns) + ": the last elements of u are left out. Set n = nrows*ncolumns.",
+    level=AssertionLevel.warning);
   for ii in 1:nrows loop
     for jj in 1:ncolumns loop
       y[ii, jj] = u[ncolumns*(ii - 1) + jj];
@@ -31,7 +33,7 @@ equation
 <pre>y[i,j] = u[(i - 1)*ncolumns + j]</pre>
 <h4>Use</h4>
 <ul>
-<li>Set <code>n</code>, <code>nrows</code> and <code>ncolumns</code> together, with <code>n = nrows*ncolumns</code>. Elements of a longer vector are left out without a message.</li>
+<li>Set <code>n</code>, <code>nrows</code> and <code>ncolumns</code> together, with <code>n = nrows*ncolumns</code>. Elements of a longer vector are left out, with a warning.</li>
 </ul>
 </html>"));
 end ArrayToMatrix;

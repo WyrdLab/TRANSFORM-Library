@@ -2,13 +2,13 @@ within TRANSFORM.Blocks.Logical;
 block LatchHold "Follows the input, holds its value while trigger is true"
   extends Modelica.Blocks.Interfaces.SISO;
 
-  Real c "Input value just before trigger became true";
+  discrete Real c "Input value just before trigger became true, or at the start";
 
   Modelica.Blocks.Interfaces.BooleanInput trigger "= true to hold the output"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}})));
 
 initial equation
-  y=u;
+  pre(c) = u;
 
 equation
 

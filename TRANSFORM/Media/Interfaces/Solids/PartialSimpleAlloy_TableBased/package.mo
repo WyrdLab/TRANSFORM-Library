@@ -39,7 +39,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
     annotation (Inline=true, smoothOrder=2);
   end density;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
   algorithm
     h := h_reference + Poly.integralValue(
@@ -49,7 +49,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity at constant volume (or pressure) of medium"
   algorithm
     cp := Poly.evaluate(poly_cp, state.T);

@@ -121,6 +121,12 @@ equation
     end for;
     if nFM_1 == 1 then
       lengths_1FM[1] = geometry.dlengths_1[1];
+    elseif geometry.closedDim_1 then
+      // A ring: the step across the seam is as long as the others
+      for i in 1:nFM_1 - 1 loop
+        lengths_1FM[i] = 0.5*(geometry.dlengths_1[i] + geometry.dlengths_1[i + 1]);
+      end for;
+      lengths_1FM[nFM_1] = 0.5*(geometry.dlengths_1[nFM_1] + geometry.dlengths_1[1]);
     else
       lengths_1FM[1] = geometry.dlengths_1[1] + 0.5*geometry.dlengths_1[2];
       for i in 2:nFM_1 - 1 loop
@@ -146,6 +152,12 @@ equation
     end for;
     if nFM_1 == 1 then
       lengths_1FM[1] = geometry.dlengths_1[1];
+    elseif geometry.closedDim_1 then
+      // A ring: the step across the seam is as long as the others
+      lengths_1FM[1] = 0.5*(geometry.dlengths_1[nFM_1] + geometry.dlengths_1[1]);
+      for i in 2:nFM_1 loop
+        lengths_1FM[i] = 0.5*(geometry.dlengths_1[i - 1] + geometry.dlengths_1[i]);
+      end for;
     else
       lengths_1FM[1] = 0.5*geometry.dlengths_1[1];
       for i in 2:nFM_1 - 1 loop

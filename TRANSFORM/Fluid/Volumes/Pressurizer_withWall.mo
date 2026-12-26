@@ -62,11 +62,22 @@ model Pressurizer_withWall "Pressurizer model with a wall at one temperature"
   parameter SI.SpecificEnthalpy h_vapor_start=Medium.dewEnthalpy(Medium.setSat_p(p_start))
     "Vapor specific enthalpy start value"
     annotation (Dialog(tab="Initialization"));
+  parameter SItf.ExtraProperty C_liquid_start[Medium.nC]=fill(0, Medium.nC)
+    "Liquid mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
+  parameter SItf.ExtraProperty C_vapor_start[Medium.nC]=fill(0, Medium.nC)
+    "Vapor mass-specific trace substance start value"
+    annotation (Dialog(tab="Initialization", enable=Medium.nC > 0));
+  parameter SI.Temperature T_wall_start=Medium.saturationTemperature(p_start)
+    "Wall temperature start value"
+    annotation (Dialog(tab="Initialization"));
   TRANSFORM.Fluid.Volumes.Pressurizer drum2Phase(
     Vfrac_liquid_start=Vfrac_liquid_start,
     p_start=p_start,
     h_liquid_start=h_liquid_start,
     h_vapor_start=h_vapor_start,
+    C_liquid_start=C_liquid_start,
+    C_vapor_start=C_vapor_start,
     redeclare package Medium = Medium,
     redeclare model DrumType = DrumType,
     redeclare model BulkEvaporation = BulkEvaporation,
@@ -89,7 +100,7 @@ model Pressurizer_withWall "Pressurizer model with a wall at one temperature"
         Medium) "Surge line port at the vessel bottom"
     annotation (Placement(transformation(extent={{-10,-110},{10,-90}})));
   Modelica.Thermal.HeatTransfer.Components.HeatCapacitor Capacitance_wall(C=
-        cp_wall*rho_wall*V_wall) "Heat capacity of the wall"
+        cp_wall*rho_wall*V_wall, T(start=T_wall_start)) "Heat capacity of the wall"
     annotation (Placement(transformation(extent={{50,0},{70,20}})));
   Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_b heatTransfer_wall "Heat port at the wall temperature"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
@@ -260,7 +271,7 @@ equation
 <p><code>Pressurizer</code> with the heat capacity of its wall. The wall has one temperature and touches both the liquid and the vapor, so it carries heat from one to the other with no resistance of its own.</p>
 <h4>Use</h4>
 <ul>
-<li>No parameter sets the wall's start temperature. Set it with a modifier, as in <code>Capacitance_wall(T(start=600, fixed=true))</code>; otherwise the wall starts near room temperature and cools the fluid.</li>
+<li>The wall starts at <code>T_wall_start</code>, the saturation temperature unless given.</li>
 </ul>
 </html>"));
 end Pressurizer_withWall;

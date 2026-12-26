@@ -35,6 +35,8 @@ partial model PartialGeometry_1D "Base geometry model divided in one dimension"
           1:ns[1]} "Dimension 2 and 3 total discretized surface area";
   SI.Area surfaceArea_total=sum(surfaceAreas_23) "Total surface area";
   SI.Length cs_1[ns[1]] "Unit cell centers dimension-1 cartesian coordinate";
+equation
+  assert(noEvent(min(Vs) >= 0), "Negative volume: the inner radius is larger than the outer one, or a size is negative.");
   annotation (
     defaultComponentName="geometry",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={{

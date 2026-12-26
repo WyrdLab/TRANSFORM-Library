@@ -41,6 +41,11 @@ model TraceSubstances
     annotation (Dialog(tab="Outputs", enable=false));
   output SItf.NonDim rhos[nV,nC] "Reactivity of each substance if the whole core were like the volume"
     annotation (Dialog(tab="Outputs", enable=false));
+initial equation
+  // 1e20 1/(m2.s) is above the flux of any reactor in steady operation
+  assert(max(cat(1, {0}, sigmasA_start)) <= 0 or noEvent(max(phi) < 1e20),
+    "The neutron flux at the start is " + String(max(phi)) + " 1/(m2.s), more than any reactor has in steady operation. It is the fission power over w_f*SigmaF*Vs: check SigmaF_start and Vs, whose defaults are for no particular reactor.",
+    AssertionLevel.warning);
 equation
   // Additional substances from another source
   for i in 1:nV loop

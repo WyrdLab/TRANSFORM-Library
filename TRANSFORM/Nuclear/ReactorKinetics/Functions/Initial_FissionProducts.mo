@@ -41,7 +41,7 @@ protected
   SItf.ExtraPropertyExtrinsic mCs_start[nC] = mCs_guess;
   Real loss "Decay and absorption per atom";
   Real it = 0;
-  Real itmax = max(10, nC + 1) "One pass per product of a chain, and one that confirms";
+  Real itmax=max(1000, nC + 1) "A chain needs one pass per product and one that confirms, a loop in the data more";
   Real error = 100;
   Real error_min = 1e-10;
 algorithm
@@ -69,6 +69,7 @@ algorithm
  mCs_start := mCs;
       it :=it + 1;
  end while;
+  assert(error <= error_min, "The equilibrium amounts of the products were not found in " + String(itmax) + " passes. Check the parents in the data, or give mCs_start.", AssertionLevel.warning);
   annotation (Documentation(info="<html>
 <p>Amounts of fission products after long operation at constant power, when each product is lost as fast as it is made. The kinetics models use it for their default start values.</p>
 <h4>Equations</h4>

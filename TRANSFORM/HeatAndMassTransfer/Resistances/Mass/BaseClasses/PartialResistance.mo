@@ -11,7 +11,8 @@ partial model PartialResistance "Base mass transfer resistance model"
             10}})));
 equation
   port_a.n_flow + port_b.n_flow = zeros(nC);
-  port_a.n_flow = (port_a.C - port_b.C)./R;
+  // Not divided by R, which may be 0
+  port_a.n_flow.*R = port_a.C - port_b.C;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                                Bitmap(extent={{-70,-70},{70,70}}, fileName=
               "modelica://TRANSFORM/Resources/Images/Icons/resistanceMass.png"),

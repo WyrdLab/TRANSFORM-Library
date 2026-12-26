@@ -3,16 +3,16 @@ model ConvectionMediaSimple
   "Convective heat transfer model without a correlation"
 
   replaceable package Medium = Modelica.Media.Air.MoistAir constrainedby Modelica.Media.Interfaces.PartialMedium
-                                            "Medium in the component"
+                                            "Deprecated: not used, removed in 2.0.0"
     annotation (choicesAllMatching=true);
-  input SI.Pressure p = 1e5 "Fluid pressure, if state is not given" annotation (Dialog(group="Inputs"));
+  input SI.Pressure p = 1e5 "Deprecated: not used, removed in 2.0.0" annotation (Dialog(group="Inputs"));
   input Medium.ThermodynamicState state=
       Medium.setState_pTX(p, port_b.T)
-    "Fluid state at port_b" annotation (Dialog(group="Inputs"));
-  input SI.Velocity v "Flow velocity"
+    "Deprecated: not used, removed in 2.0.0" annotation (Dialog(group="Inputs"));
+  input SI.Velocity v=0 "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(group="Inputs"));
-  input SI.Diameter dimension
-    "Characteristic dimension (e.g. hydraulic diameter)"
+  input SI.Diameter dimension=1
+    "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(group="Inputs"));
   input SI.Area surfaceArea "Heat transfer surface area"
     annotation (Dialog(group="Inputs"));

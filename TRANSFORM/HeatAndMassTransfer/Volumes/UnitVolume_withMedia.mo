@@ -17,7 +17,8 @@ model UnitVolume_withMedia "Lumped solid volume model"
     annotation (Dialog(tab="Advanced"));
   input SI.Volume V "Volume of one parallel component" annotation(Dialog(group="Inputs"));
   input SI.HeatFlowRate Q_gen = 0 "Heat generation rate in one parallel component" annotation(Dialog(group="Inputs"));
-  SI.InternalEnergy U "Internal energy";
+  // The start value of the energy is for tools that keep U as the state in place of T
+  SI.InternalEnergy U(start=m*Material.specificInternalEnergy(Material.setState_T(T_start))) "Internal energy";
   final parameter SI.Mass m(fixed=false) "Mass, that of V at the start";
   SI.Mass delta_m(min=-Modelica.Constants.inf) "Mass m minus mass of the current volume at the current density";
   Material.BaseProperties material(T(stateSelect=(if energyDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer),
@@ -32,6 +33,7 @@ initial equation
     material.T = T_start;
   end if;
 equation
+  assert(V >= 0, "Negative volume: the inner radius is larger than the outer one, or a size is negative.");
   // Total Quantities
   delta_m = m - V*material.d;
   U = m*material.u;

@@ -1,7 +1,7 @@
 within TRANSFORM.Blocks.Logical;
 block Latch
   "Output that stays true once the input has been true"
-  extends Modelica.Blocks.Interfaces.partialBooleanSISO;
+  extends Modelica.Blocks.Interfaces.partialBooleanSISO(y(start=false, fixed=true));
 
 equation
   y = u or pre(y);

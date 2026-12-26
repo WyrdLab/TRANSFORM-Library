@@ -68,7 +68,7 @@ partial model PartialPump_Simple "Base model for pumps with a flow connector at 
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced"), Evaluate=true);
 
-  SI.Efficiency eta_is "Ideal over actual enthalpy rise";
+  SItf.NonDim eta_is "Ideal over actual enthalpy rise, negative where only one of them is a rise";
   Medium.ThermodynamicState state_a "State of the fluid arriving at port_a";
   Medium.ThermodynamicState state_b "State of the fluid arriving at port_b";
   SI.PressureDifference dp(start=p_b_start-p_a_start) "Pressure rise";
@@ -104,7 +104,7 @@ partial model PartialPump_Simple "Base model for pumps with a flow connector at 
   SI.Mass m "Mass of the fluid held in the pump";
   SI.InternalEnergy U "Internal energy of the fluid held in the pump";
   SI.Power W_lost
-    "Shaft power not given to the fluid where the enthalpy rise is regularized (V = 0); 0 with V > 0";
+    "Shaft power not given to the fluid where the enthalpy rise or the power is regularized (V = 0); 0 with V > 0";
   SI.Mass mXi[Medium.nXi] "Species masses of the fluid held in the pump";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
     "Trace substances of the fluid held in the pump, mass-specific (V > 0); C_start without storage";
@@ -353,9 +353,9 @@ equation
     Q_lost = 0;
     mC_lost = zeros(Medium.nC);
   else
-    // The extending classes give dh, regularized near zero flow (Ub then equals W_lost) or
-    // from the exact balance 0 = Ub; the heat and trace substances of the optional ports go
-    // into the fluid leaving, regularized in the same way
+    // The extending classes give dh and W, regularized near zero flow (Ub then equals W_lost);
+    // the heat and trace substances of the optional ports go into the fluid leaving, regularized
+    // in the same way
     W_lost = W*nParallel - abs(m_flow)*nParallel*dh;
     Q_lost = if use_HeatPort then Q_flow_internal - abs(m_flow)*nParallel*dh_Q else 0;
     mC_lost = if use_TraceMassPort then mC_flow_internal - abs(m_flow)*nParallel*dC else zeros(
