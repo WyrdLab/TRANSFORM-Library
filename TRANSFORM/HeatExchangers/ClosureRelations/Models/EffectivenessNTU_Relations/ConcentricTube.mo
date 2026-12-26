@@ -25,6 +25,10 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Effectiveness-NTU relations of a concentric tube exchanger [Incropera2007, Tables 11.3 and 11.4, pp. 689-690].</p>
+<h4>Use</h4>
+<ul>
+<li>Set <code>counterflow = true</code> for counter flow. The default is parallel flow.</li>
+</ul>
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>
 </html>"));

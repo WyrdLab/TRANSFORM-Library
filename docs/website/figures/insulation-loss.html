@@ -1,0 +1,21 @@
+<svg id="ilS" viewBox="0 0 760 300" role="img" aria-label="Heat loss of a pipe over the thickness of its insulation"></svg>
+<div class="ctl"><label for="ilD">Insulation thickness: <b id="ilDo"></b><input id="ilD" type="range" min="0" max="80" step="1" value="10"></label><label for="ilK">Conductivity of the insulation: <b id="ilKo"></b><input id="ilK" type="range" min="0.03" max="0.5" step="0.01" value="0.2"></label><label for="ilH">Coefficient outside: <b id="ilHo"></b><input id="ilH" type="range" min="3" max="40" step="1" value="8"></label></div>
+<p class="read" id="ilT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const R1=.01,Ta=373.15,Tb=293.15;
+const loss=(d,k,h)=>{const r=R1+d,Ri=d>0?Math.log(r/R1)/(2*Math.PI*k):0,Ro=1/(h*2*Math.PI*r),Q=(Ta-Tb)/(Ri+Ro);return{Q,Ts:Tb+Q*Ro,Ri,Ro}};window.insulationLoss=loss;
+function draw(){const d=+$('ilD').value/1000,k=+$('ilK').value,h=+$('ilH').value,s=box('ilS',300,300),x0=s?50:60,w=s?296:680,H=250,n=160;
+ const q=[...Array(n+1)].map((_,i)=>loss(.08*i/n,k,h).Q),m=Math.max(...q),st=[5,10,20,25,50,100,200].find(v=>m*1.08/v<=5),top=st*Math.ceil(m*1.08/st),X=v=>x0+w*v/.08,Y=v=>H-(H-24)*v/top;let o='';
+ for(let v=0;v<=top;v+=st)o+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let v=0;v<=80;v+=20)o+=`<text class="m" x="${X(v/1000)}" y="${H+20}" text-anchor="middle">${v}</text>`;
+ o+=`<text class="m" x="${x0+w/2}" y="${H+42}" text-anchor="middle">Insulation thickness in mm</text><text class="m" x="${x0-8}" y="14">${s?'':'Heat loss in '}W per m of pipe</text>`;
+ const c=k/h-R1;if(c>0&&c<.08)o+=`<line x1="${X(c)}" x2="${X(c)}" y1="24" y2="${H}" stroke="var(--mute)" stroke-dasharray="3 4"/><text class="m" x="${X(c)+(c>.045?-6:6)}" y="${H-8}" text-anchor="${c>.045?'end':'start'}">most heat</text>`;
+ o+=`<path d="${q.map((v,i)=>(i?'L':'M')+X(.08*i/n).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ const r=loss(d,k,h),b=loss(0,k,h).Q,p=100*(r.Q/b-1);o+=`<circle cx="${X(d)}" cy="${Y(r.Q)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ $('ilS').innerHTML=o;$('ilDo').textContent=$('ilD').value+' mm';$('ilKo').textContent=k.toFixed(2)+' W/(m K)';$('ilHo').textContent=h+' W/(m² K)';
+ $('ilT').innerHTML=`Heat loss <b>${r.Q.toFixed(1)} W/m</b>${d>0?`, <b>${Math.abs(p).toFixed(0)} % ${p>0?'more':'less'}</b> than without insulation`:', no insulation'}. Outer surface at <b>${(r.Ts-273.15).toFixed(1)} °C</b>. Resistances for 1 m: insulation ${r.Ri.toFixed(3)} K/W, outside ${r.Ro.toFixed(3)} K/W.`}
+for(const i of['ilD','ilK','ilH'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

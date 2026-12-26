@@ -84,6 +84,7 @@ equation
 <p>The liquid pressure recovery coefficient is <code>Fl_nominal</code>; <code>FlCharacteristic</code> makes it depend on the opening.</p>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>The fluid at the inlet must be liquid.</li>
 <li>Choking is calculated for flow from <code>port_a</code> to <code>port_b</code> only.</li>
 </ul>
 <h4>Use</h4>

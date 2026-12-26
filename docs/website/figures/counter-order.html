@@ -1,0 +1,15 @@
+<div class="seg" role="group" aria-label="Order of the ports"><button type="button" id="coA" aria-pressed="false">counterCurrent = false</button><button type="button" id="coB" aria-pressed="true">counterCurrent = true</button></div>
+<svg id="coS" viewBox="0 0 760 210" role="img" aria-label="Four wall volumes joined to four volumes of a stream"></svg>
+<p class="read" id="coT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+let cc=true;const n=4,join=(i,c)=>c?n+1-i:i;window.counterOrder=join;
+function draw(){const s=box('coS',210,210),x0=s?8:110,w=s?86:135;let o='';const X=i=>x0+(i-.5)*w;
+ for(let i=1;i<=n;i++){o+=`<rect x="${X(i)-w/2}" y="26" width="${w}" height="40" fill="var(--panel)" stroke="var(--mute)" stroke-width="2"/><text x="${X(i)}" y="51" text-anchor="middle">${s?'':'port_a'}[${i}]</text><rect x="${X(i)-w/2}" y="142" width="${w}" height="40" fill="none" stroke="var(--model)" stroke-width="2"/>`;
+  const b=cc?n+1-i:i;o+=`<text x="${X(i)}" y="167" text-anchor="middle">${s?'':'port_b'}[${b}]</text><line x1="${X(i)}" x2="${X(i)}" y1="68" y2="140" stroke="#dc2626" stroke-width="3"/>`}
+ o+=`<text class="m" x="${x0}" y="16">Wall</text><text class="m" x="${x0}" y="202">Stream, numbered along its flow</text><path d="${cc?`M${x0+n*w-20} 112H${x0+n*w-70}m9-6l-9 6 9 6`:`M${x0+20} 112h50m-9-6l9 6-9 6`}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ $('coS').innerHTML=o;$('coA').setAttribute('aria-pressed',!cc);$('coB').setAttribute('aria-pressed',cc);$('coT').innerHTML=cc?'The stream runs against the numbers of the wall. Its <b>first</b> volume meets the <b>last</b> one of the wall.':'The stream runs with the numbers of the wall. Equal numbers meet.'}
+$('coA').onclick=()=>{cc=false;draw()};$('coB').onclick=()=>{cc=true;draw()};small.addEventListener('change',draw);draw();
+}
+</script>

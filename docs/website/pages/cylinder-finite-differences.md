@@ -6,7 +6,7 @@ summary: This model calculates the temperatures at nodes along the radius and th
 limit: For a new model take `Conduction_2D`. Here nothing checks that the axial nodes cover the whole length, or that a convection boundary has the area of its nodes. Either mistake gives a wrong temperature without a message.
 scope:
   code: Rods and tubes, end faces, connectors
-  calculation: Rod with 20 nodes, conductivity that varies
+  calculation: Cooling tubes with 5 and 20 nodes
   validation: No measurement compared yet
 none:
   validation: No measurement has been compared yet. For a fuel rod, compare the temperature at the center with data for your fuel and your gap.
@@ -30,7 +30,7 @@ checks:
   vars: ["unitTests.x[3]"]
   page: wall-heat-storage
 - kind: code
-  what: "Areas of the nodes, heat flow through an end face and average temperatures of a rod and a ring"
+  what: "Areas of the nodes and average temperatures at the end faces of a rod, heat flow through an end face of a rod and a ring"
   reference: Formulas, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_EndFaces
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
@@ -48,14 +48,20 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: conduction-parts
 - kind: calculation
-  what: "Temperatures at the axis and inside a heated steel rod, `Cylinder_FD` with 20 nodes along the radius, conductivity that rises with temperature"
+  what: "Temperature at the inner surface of tubes that cool from the outside, 5 and 20 nodes along the radius"
+  reference: Exact solution
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_TransientMethods
+  result: "within 0.4 K with 5 nodes and 0.02 K with 20, of a fall of up to 142 K"
+  page: conduction-parts
+- kind: code
+  what: "Temperatures at the axis and at node 10 of 20 in a heated steel rod, `Cylinder_FD`, conductivity that rises with temperature"
   reference: Exact solution
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_VariableConductivity
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: conduction-parts
 not_covered: |
   - Heat flow along the radius and the length at the same time, against an exact solution.
-  - Nodes at unequal distances.
+  - Nodes at unequal distances along the radius, or along the axis with heat flow along it.
   - `AxPowTOAxVolHeat`.
 ---
 ## Choosing
@@ -77,22 +83,22 @@ not_covered: |
 
 ## Equations
 
-A node stands for the material up to halfway to its neighbors. With the volume $V$, the density $\rho$ at 25 °C, the heat capacity $c_p$ and the heat source $q'''$:
+A node stands for the material up to halfway to its neighbors. With the volume $V$, its mass $m$, the heat capacity $c_p$ and the heat source $q'''$:
 
-$$\rho\, V\, c_p \frac{dT}{dt} = \sum_{neighbors} \lambda\, A\, \frac{T_n - T}{\Delta} + q''' V + Q_{port}$$
+$$m\, c_p \frac{dT}{dt} = \sum_{neighbors} \lambda\, A\, \frac{T_n - T}{\Delta} + q''' V + Q_{port}$$
 
-$A$ is the area halfway to the neighbor $n$, and $\Delta$ the distance to it. $\lambda$ is the mean of the conductivities of the two nodes. $Q_{port}$ is the heat that enters through a port, for nodes on a face.
+The mass is the volume at the start times the density at the reference temperature of the material, 25 °C for most. $A$ is the area halfway to the neighbor $n$, and $\Delta$ the distance to it. $\lambda$ is the mean of the conductivities of the two nodes. $Q_{port}$ is the heat that enters through a port, for nodes on a face.
 
 `VariableArea` gives each zone the mean temperature of the wall it covers, and spreads its heat evenly over its area.
 
 ## Assumptions and limits
 
-- **Uniform heat, constant conductivity.** The steady temperatures of a solid rod are then exact at the nodes, also with few nodes. In other cases the error falls as the number of nodes rises.
-- **Fixed mass.** The size at the start and the density at the reference temperature count for the whole run. Give the cold size.
-- **Ports have the temperature of a node.** Two nodes at a corner belong to two rows of ports. Fix the temperature in only one of the rows.
+- **Uniform heat, constant conductivity.** The steady temperatures of a solid rod cooled at its surface only are then exact at the nodes, also with few nodes. In other cases the error falls as the number of nodes rises.
+- **Fixed mass.** A size that changes during the run does not change the mass. Give the cold size.
+- **Ports have the temperature of a node.** A node at a corner belongs to two rows of ports. Fix its temperature in only one of them.
 - **AxVolCentered:** the bottom and top ports are at the centers of the first and the last volume. The half volumes up to the faces do not conduct along the axis.
 - **`NodeToVolumeHeatPort`** gives half of the heat of the first volume to the first node. This is an approximation where the heat flux changes along the first two nodes. A profile and its mirror image give slightly different results.
-- **`VariableArea`** stops the run if zones and wall do not have the same total area.
+- **`VariableArea`** stops the run if zones and wall do not have the same total area. Give no heat to a zone while it is empty: this heat is lost without a message, and the temperature of the zone is 0 K.
 
 ## Use
 
@@ -103,16 +109,17 @@ $A$ is the area halfway to the neighbor $n$, and $\Delta$ the distance to it. $\
 - `rs` holds the radii and `zs` the heights of the nodes. By default they are evenly spaced from the inner to the outer radius, and from 0 to `length`.
 - **`NodeCentered`:** `zs` has to start at 0 and end at `length`. If you give a shorter range, the rest of the rod is missing, with its heat, and no message appears.
 - **`AxVolCentered`:** set `zs` to the centers of the volumes, for $n$ equal ones from `length`/(2n) to `length` − `length`/(2n). The default `zs` stops the run with a message.
-- Both numbers of nodes are at least 2. Heat only along the radius still needs two axial nodes.
+- Both numbers of nodes are at least 2. Heat only along the radius still needs two axial nodes. `AxialPowToNodeVolHeat_2DCyl` and `NodeToVolumeHeatPort` need at least 3.
+- The connectors for power take the power of equal axial sections, `nZ` − 1 for the `NodeCentered` methods and `nZ` for the `AxVolCentered` ones.
 
 ### Heat source and start
 
 - Set `use_q_ppp = true` to get the input `q_ppp_input[nR, nZ]`, in W/m³ for each node. The first index counts from the inside outward, the second from the bottom up.
-- The start temperature is `Tref`, 0 °C by default. Set it, or `Ts_start` for each node.
+- The start temperature is `Tref`, 0 °C by default. Set it, or `Ts_start` for each node. `energyDynamics = FixedInitial` holds the nodes at it.
 
 ### Convection
 
-Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. The default is a row of values from 0 to 1 m² that fits no rod. In the example below it would put one end of the surface at 1535 K instead of 350 K.
+Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. The default is a row of values from 0 to 1 m² that fits no rod. In the example below it would put one end of the surface at 1535 K instead of 350 K. `Convection_constantArea_2DCyl` calculates the areas from `r_inner`, `r_outer` and `length`, which are 1 m by default. Its switches select the outer surface with `NodeCentered` nodes; `isVolCentered`, `isInner` and `isAxial` select the others.
 
 ## Example
 

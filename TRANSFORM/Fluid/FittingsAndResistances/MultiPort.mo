@@ -86,10 +86,10 @@ of the modeller. Increase nPorts_b to add an additional port.
           textString="%name",
           visible=DynamicSelect(true, showName))}),
                           Documentation(info="<html>
-<p>Joins several components to one port that exposes a state, such as that of a pipe with <code>exposeState_b = true</code>, at one common pressure. While all of them feed the volume, their flows mix inside it. If they were connected directly to the volume's port, they would mix outside the volume, in the connection, which is normally not intended.</p>
+<p>Joins several components to one port that exposes a state, such as that of a pipe with <code>exposeState_b = true</code>, at one common pressure. Flows that enter together arrive at <code>port_a</code> as one mixture. Fluid that leaves has the state of the volume, whatever the other flows do.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>All <code>ports_b</code> must flow in the same direction. While fluid enters through some of them and leaves through others, energy, species and trace substances are not conserved: <code>port_a</code> carries only the net flow, and the leaving fluid has the state of the volume. A warning says so when more than 1e-4 kg/s flow against each other. For such flows use a volume with several ports, such as <a href=\"modelica://TRANSFORM.Fluid.Volumes.MixingVolume\">MixingVolume</a>.</li>
+<li>All <code>ports_b</code> must flow in the same direction. While fluid enters through some of them and leaves through others, energy, species and trace substances are not conserved: <code>port_a</code> carries only the net flow, and the leaving fluid has the state of the volume. A warning says so when the largest flow in and the largest flow out both reach 1e-4 kg/s. For such flows use a volume with several ports, such as <a href=\"modelica://TRANSFORM.Fluid.Volumes.MixingVolume\">MixingVolume</a>.</li>
 <li>At least one connection is needed.</li>
 </ul>
 </html>"),

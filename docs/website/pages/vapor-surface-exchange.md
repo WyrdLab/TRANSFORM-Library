@@ -25,14 +25,14 @@ checks:
   vars: ["unitTests.x[1]"]
   page: fitting-losses
 - kind: code
-  what: "The same: enthalpy that the flow carries"
-  reference: Heat capacity times the temperature of the side the fluid comes from, by hand
+  what: "The same: enthalpy flow rate"
+  reference: Mass flow times the specific enthalpy of the side the fluid comes from, by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.MassTransportCoefficient_Directions
   vars: ["unitTests.x[2]"]
   page: fitting-losses
 not_covered: |
-  - Measurements of condensation or evaporation, and any value of the fraction or the coefficient.
-  - A liquid side: in the test, steam is on both sides of the surface.
+  - Measurements of condensation or evaporation, and which fraction or coefficient suits a surface.
+  - A surface between vapor and liquid: the tests have steam on both sides, or liquid water on both sides.
   - Mixtures, such as steam with air.
 ---
 ## Choosing
@@ -64,14 +64,14 @@ $T_a$ and $T_b$ are the temperatures of the fluid that waits at the two ports. A
 - **Evaporation carries the enthalpy of the liquid side.** The fluid passes with the enthalpy that the component at its origin gives. If that is the enthalpy of the liquid, liquid arrives on the vapor side, and the heat of evaporation is missing there. Water of 95 °C that evaporates into steam arrives with 398 kJ/kg instead of about 2670 kJ/kg. Condensation is not affected: the vapor arrives with its own enthalpy.
 - **The flow is large.** At 100 °C and with $f = 1$, a difference of 1 kPa gives about 1 kg/(m²·s). Its condensation releases about 2.2 MW/m². The models do not check whether so much heat can leave the surface.
 - **One pure fluid.** $M$ is the molar mass of the first substance of the medium, and the pressures are total pressures. For a mixture such as steam with air the result is wrong, without a message.
-- **Coefficient.** `MassTranportCoefficient` does not know the saturation temperature or the pressures. A flow goes on whatever they are.
+- **Coefficient.** `MassTranportCoefficient` does not know the saturation temperature, and the pressures do not drive it. A flow goes on whatever they are.
 
 ## Use
 
-- **Fraction** `f`. The default 1 is the largest possible flow. Take a value from a source for your fluid and surface. The value 0.04 in the example is only an illustration.
+- **Fraction** `f`. It lies between 0 and 1. The default 1 is the upper limit in theory, and the model does not check the range. Take a value from a source for your fluid and surface. The value 0.04 in the example is only an illustration.
 - **Coefficient** `alphaM0`. The default 0 gives no flow.
 - **Ports.** Connect the vapor to `port_a`. Condensation is then positive.
-- **Pressure of the liquid side.** Use a boundary at the saturation pressure, as in the example. `Medium.saturationPressure(T)` of a two-phase medium gives it.
+- **Pressure of the liquid side** in `GasKineticTheory`. Use a boundary at the saturation pressure, as in the example. `Medium.saturationPressure(T)` of a two-phase medium gives it. The example is for condensation only: its boundary has the enthalpy of the liquid.
 - **Small steps of the solver.** With a small vapor volume, a large `f` and a large surface, the pressure follows the saturation pressure within a fraction of a second. If a run is slow, check whether you need this detail.
 
 ## Example

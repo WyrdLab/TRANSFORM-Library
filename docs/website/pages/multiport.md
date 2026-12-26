@@ -19,19 +19,19 @@ checks:
   vars: ["unitTests.x[6]"]
   page: fitting-losses
 - kind: code
-  what: "Specific enthalpy after the junction in both directions, and at the end of the second stream"
+  what: "Specific enthalpy after the junction where the streams join, and at the end of the second stream where they split"
   reference: Energy balance by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage
   vars: ["unitTests.x[7]", "unitTests.x[9]"]
   page: fitting-losses
 - kind: code
-  what: "Concentration of a trace substance after the junction, both directions"
+  what: "Concentration of a trace substance after the junction where the streams join"
   reference: Balance by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage
   vars: ["unitTests.x[8]"]
   page: fitting-losses
 not_covered: |
-  - Fluids made of several species.
+  - Fluids made of several species, and a trace substance where the flow splits.
   - The size of the error when flows oppose each other.
 ---
 ## Equations
@@ -48,7 +48,7 @@ $h_j$ is the specific enthalpy of the fluid that arrives there; $\dot m$ is in k
 
 ## Assumptions and limits
 
-- **Opposed flows.** While fluid enters through some connections and leaves through others, the leaving fluid takes the state of the volume, but `port_a` carries only the net flow. The balance has an error. For water of 20 °C that enters with 2 kg/s, a second connection that takes 1.5 kg/s, and a volume at 60 °C, 251 kW appear from nowhere. A warning comes when more than $10^{-4}$ kg/s flow against each other.
+- **Opposed flows.** While fluid enters through some connections and leaves through others, the leaving fluid takes the state of the volume, but `port_a` carries only the net flow. The balance has an error. For water of 20 °C that enters with 2 kg/s, a second connection that takes 1.5 kg/s, and a volume at 60 °C, 251 kW appear from nowhere. A warning comes when the largest flow in and the largest flow out both reach $10^{-4}$ kg/s. Smaller ones give the same error without a warning.
 - **One connection** for each element of `ports_b`. A second one stops the run with a message.
 - **At least one connection.** With `nPorts_b = 0` the run stops with a division by zero.
 

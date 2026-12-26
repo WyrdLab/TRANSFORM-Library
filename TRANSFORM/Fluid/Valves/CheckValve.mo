@@ -45,5 +45,13 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Lets fluid pass only from <code>port_a</code> to <code>port_b</code>, with the linear resistance <code>R</code> while open and no leakage while closed. For a check valve with the loss of a real valve, use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveIncompressible\">ValveIncompressible</a> or another valve with a flow coefficient and set its <code>checkValve</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The valve opens and closes at once when the pressure difference changes its sign. The slam of a valve that closes late is not calculated.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li>Set <code>R</code>, or put another resistance in the same path. The default is practically zero, so between two given pressures the flow would have no limit.</li>
+</ul>
 </html>"));
 end CheckValve;

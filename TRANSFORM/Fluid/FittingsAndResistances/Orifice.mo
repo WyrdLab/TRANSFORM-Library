@@ -40,7 +40,7 @@ equation
     Documentation(info="<html>
 <p>Permanent pressure loss of a thin square-edged orifice plate in a round pipe, the same in both flow directions. The thickness of the plate does not enter.</p>
 <h4>Equations</h4>
-<p><code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the full pipe and <code>K = (1 + 0.707*sqrt(1 - a) - a)^2/a^2</code> for the area ratio <code>a = (diameter_orifice/dimension)^2</code>. The square root is that of the translation of 1966; the third edition (1994, diagram 4-14) has the exponent 0.375 in its place, which gives a somewhat larger loss.</p>
+<p><code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the full pipe and <code>K = (1 + 0.707*sqrt(1 - a) - a)^2/a^2</code> for the area ratio <code>a = (diameter_orifice/dimension)^2</code>. The square root is that of the translation of 1966; the third edition (1994, diagram 4-14) has the exponent 0.375 in its place, which gives a somewhat larger loss.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The loss is the permanent one. The pressure difference at the taps of an orifice meter is larger.</li>

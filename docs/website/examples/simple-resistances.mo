@@ -28,4 +28,5 @@ equation
   connect(springValve.port_b, cooler.port_a);
   connect(cooler.port_b, filter.port_a);
   connect(filter.port_b, downstream.ports[1]);
+  annotation (experiment(StopTime=1));
 end ThreeResistancesInALine;

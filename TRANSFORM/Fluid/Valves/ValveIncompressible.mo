@@ -60,6 +60,10 @@ equation
 annotation (
 Documentation(info="<html>
 <p>Valve model according to the IEC 534/ISA S.75 standards for valve sizing, incompressible fluids. It suits liquids. It can also be used with gases, provided that the pressure drop is lower than 0.2 times the absolute pressure at the inlet, so that the fluid density does not change much inside the valve. <a href=\"modelica://TRANSFORM.Fluid.Valves.BaseClasses.PartialValve\">BaseClasses.PartialValve</a> explains the flow coefficients, the opening and the check valve option.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Choking is not calculated: where the flow would choke, the valve passes too much. Use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveCompressible\">ValveCompressible</a> for gases and <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveVaporizing\">ValveVaporizing</a> for liquids that may boil in the valve.</li>
+</ul>
 </html>",
   revisions="<html>
 <ul>

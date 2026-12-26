@@ -156,10 +156,19 @@ equation
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
 <p>In each volume the trace substances that enter decay for <code>1/nV</code> of their residence time <code>taus</code> in the bed.
-The daughters that form in a volume leave it with the flow and decay in the volumes after it. Use several volumes where
-the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</p>
-<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</p>
-<p><code>d_adsorber</code> has no effect: <code>taus</code> follows from the mass of the bed.</p>
+The daughters that form in a volume leave it with the flow and decay in the volumes after it. The decay heat stays in the bed.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</li>
+<li>The flow goes from <code>port_a</code> to <code>port_b</code> and must not be zero.</li>
+<li>Bed and gas have one temperature in each volume. <code>K</code> does not follow it by itself.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li>Use several volumes where the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</li>
+<li>For a bed of known mass set <code>mAdsorber</code>; the residence times then follow the flow. With <code>tau_res</code> the mass is calculated from the present flow, so it changes with the flow and the residence time does not.</li>
+<li>Set <code>lambdas</code>, <code>parents</code> and <code>Qs_decay</code> in the order of the trace substances of the medium. An energy in J per decay needs concentrations in atoms per kg.</li>
+</ul>
 </html>"), 
     defaultComponentName="adsorberBed",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={

@@ -32,7 +32,7 @@ checks:
   page: fitting-losses
 not_covered: |
   - Measurements of an orifice or a plate.
-  - Open shares of the area other than 0.36, 0.40 and 0.53.
+  - Open shares of the area other than 0.36, 0.40 and 0.53, and 0.56 as part of a [tee](TeeJunctionVolumeLoss.html).
   - Laminar flow, thick plates, rounded edges, and gas flow with a large pressure drop.
 references:
 - {key: Idelchik1966, text: "I. E. Idelchik. *Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction.* AEC-tr-6630, U.S. Atomic Energy Commission, 1966, p. 139."}
@@ -79,7 +79,7 @@ For the orifice, $a = (d/D)^2$ with the bore $d$ (`diameter_orifice`) and the pi
 
 - **Bore for a wanted loss.** Calculate the wanted coefficient from $K = 2 \rho A^2 \Delta p / \dot m^2$, and read the bore in the figure.
 - **Holes of the plate.** `PerforatedPlate` uses `porosity`, with the default 0.3, unless you set `use_porosity = false`. Without that setting, `nHoles` and `diameter_hole` do nothing, and no message says so.
-- **In a pipe model.** `Ks_ab` and `Ks_ba` of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html) can take the value of `K_thinOrifice`. They are arrays along the pipe: set one element for each plate.
+- **In a pipe model.** The flow model of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html) has the inputs `Ks_ab` and `Ks_ba`, which can take the value of `K_thinOrifice`. They are arrays with one element for each flow segment: set one element for each plate.
 - **Direction of flow.** The loss is the same in both directions.
 - **Flow meter.** To compare with a meter, use the discharge equation of the meter. The pressure at the tap behind the plate is lower than the pressure further downstream, because the jet is still fast there.
 
@@ -94,5 +94,5 @@ The orifice has a coefficient of 11.2 and loses 5828 Pa. The plate has an open s
 ## Implementation
 
 - **Small openings.** An open share below $10^{-6}$ is taken as $10^{-6}$. A closed orifice therefore still passes a small flow.
-- **Properties.** Within `dp_smooth` around equal pressures the densities of the two sides are blended.
+- **Properties.** Within `dp_smooth` around equal pressures the fluid states of the two sides are blended.
 - **Reversal.** The sign of the loss changes without an event at zero flow.

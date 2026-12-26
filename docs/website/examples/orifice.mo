@@ -23,4 +23,5 @@ equation
   connect(inlet.ports[1], orifice.port_a);
   connect(orifice.port_b, plate.port_a);
   connect(plate.port_b, outlet.ports[1]);
+  annotation (experiment(StopTime=1));
 end OrificeAndPlate;

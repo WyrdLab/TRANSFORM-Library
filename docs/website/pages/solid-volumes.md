@@ -48,8 +48,9 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: trace-substances
 - kind: calculation
-  what: "Mean concentration of two substances in a slab made of 20 volumes `UnitVolume_wTraceMass`, from 100 s on"
+  what: "Mean concentration of two substances that enter or leave a slab through one face, 20 volumes `UnitVolume_wTraceMass`, from 100 s on"
   reference: Exact solution (series)
+  note: With 5 volumes the error is up to 5 % at 100 s and 0.8 % at 1000 s.
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.MassPlane_Slab
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: lumped-solids
@@ -73,9 +74,9 @@ For temperatures inside the wall use [heat conduction in a solid](../Discritized
 
 The solid has the mass $m$, the specific internal energy $u$ and one temperature $T$:
 
-$$m \frac{du}{dt} = \sum Q_{port} + Q_{gen}$$
+$$m \frac{du}{dt} = \sum \frac{Q_{port}}{N} + Q_{gen}$$
 
-The mass is the size at the start times the density at the reference temperature. In the classes with given properties, $m\, c_p\, dT/dt$ stands on the left. A wall splits its resistance $R$ between its two ports:
+$N$ is `nParallel` in the `UnitVolume` classes and 1 in the walls. The mass is the size at the start times the density at the reference temperature of the material. In the classes with given properties it is the size times `d` at the start, and $m\, c_p\, dT/dt$ stands on the left. A wall splits its resistance $R$ between its two ports:
 
 $$Q_a = \frac{T_a - T}{R/2}, \qquad Q_b = \frac{T_b - T}{R/2}$$
 
@@ -85,15 +86,15 @@ $$Q_a = \frac{T_a - T}{R/2}, \qquad Q_b = \frac{T_b - T}{R/2}$$
 | Round, length $L$, radii $r_i$ and $r_o$ | $R = \dfrac{\ln(r_o/r_i)}{2 \pi \lambda L}$ |
 | Solid rod | $R = \dfrac{1}{4 \pi \lambda L}$ |
 
-With the resistance of the solid rod, $T$ is the exact average of a rod with uniform heating.
+Leave one port of a solid rod open and cool the other one. In the steady state, with uniform heating and constant conductivity, $T$ is then the exact average of the rod.
 
-The amount $n$ of a trace substance in a volume follows from $dn/dt = \sum J_{port} + J_{gen}$, with $n = C\, V$ and the concentration $C$ in mol for each m³ of the solid.
+The amount $n$ of a trace substance in a volume follows from $dn/dt = J_{port}/N + J_{gen}$, with $n = C\, V$ and the concentration $C$ in mol for each m³ of the solid.
 
 ## Assumptions and limits
 
 - **One temperature.** The heat that passes through a wall in the steady state is exact for a constant conductivity. The heat stored on the way is not. The figure below shows the error.
 - **Fixed mass.** A size that changes during the run stretches the material and does not add any.
-- **Heat made in a plane wall.** With both faces cooled, the rise of $T$ above the faces is 3 times the exact average rise and 2 times the exact peak. Set `R` as shown below.
+- **Heat made in a plane wall.** With both faces cooled, the rise of $T$ above the faces is 3 times the exact average rise and 2 times the exact peak. A smaller `R` corrects this, see below.
 - **No resistance in a `UnitVolume`.** Its port is at the temperature and the concentration of the volume. Connect a resistance from `Resistances.Heat` or `Resistances.Mass`.
 - **No decay** of trace substances. Give it as a negative `nC_gen`.
 
@@ -108,12 +109,14 @@ The Biot number is the heat transfer coefficient times half the thickness over t
 ### Resistance and exposed states
 
 - By default both ports have half of `R`. This suits heat that passes from one side to the other.
-- For a plane wall that both sides cool or heat alike, or that makes heat inside, set `R = th/(3*lambda*surfaceArea)`. $T$ is then the average of the exact profile in the steady state, and close to it in a slow transient.
+- For a plane wall that is cooled or heated alike on both sides, also with uniform heat made inside, a third of the resistance fits better: $R = th/(3 \lambda A)$. $T$ is then the average of the exact profile in the steady state, and close to it in a slow transient. Do not use it when heat passes from one side to the other or only one side is cooled.
 - `exposeState_a = true` puts the port at the temperature of the wall and all of `R` on the other side. With both true, `R` has no effect.
 
 ### Values to set
 
-- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message.
+- `UnitVolume_withMedia` and `UnitVolume_wTraceMass_withMedia` have no usable default for `Material`. `SimpleWall` and `SimpleWall_Cylinder` take stainless steel 304.
+- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message. The default conductivity becomes negative above 1638 K, which only gives a warning.
+- In the classes with given properties the variable `U` is the stored energy only if `cp` is constant.
 - `T_start` is 25 °C by default. `energyDynamics = FixedInitial` holds it at the start.
 - `traceDynamics` has its own default, `DynamicFreeInitial`, and does not follow `energyDynamics`.
 - In the `UnitVolume` classes `nParallel` counts equal volumes. The ports carry the flows of all of them, but `V`, `Q_gen` and `nC_gen` are those of **one**. In `Conduction_1D` the heat source is that of all together.
@@ -124,4 +127,4 @@ A steel plate of 10 mm at 400 K is cooled on both sides with 500 W/(m² K) at 30
 
 {{code solid-volumes.mo}}
 
-After 45 s the plate is at 336.8 K. By hand, the time constant is $\rho c_p \frac{th}{2} \left(\frac{1}{\alpha} + \frac{th}{2 \lambda}\right)$ = 45 s, so 1/e of 100 K is left. The exact average is 334.0 K. With `R = th/(3*lambda*surfaceArea)` the model gives 334.0 K too.
+After 45 s the plate is at 336.8 K. By hand, the time constant is $\rho c_p \frac{th}{2} \left(\frac{1}{\alpha} + \frac{th}{2 \lambda}\right)$ = 45 s, so 1/e of 100 K is left. The exact average is 334.0 K. With `R = 0.010/(3*20*area)` added to `plate` the model gives 334.0 K too.

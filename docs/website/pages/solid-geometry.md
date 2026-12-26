@@ -2,40 +2,40 @@
 title: Geometry of divided solids
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_1D_r
 kind: component
-summary: These models divide a plane wall, a cylinder or a sphere into volumes. They give the conduction models the size of each volume, the areas of its faces and the distances between the volumes. Sizes may differ from volume to volume and may change in time.
+summary: These models divide a plane wall, a cylinder or a sphere into volumes. They give the conduction models the size of each volume, the areas of its faces and its lengths. Sizes may differ from volume to volume and may change in time.
 limit: The default is one volume with a size of 1 m, solid and with the full angle. Angles are in radians. Sizes that make no sense, such as an outer radius below the inner one, give negative volumes.
 scope:
-  code: Volumes, areas, distances, closed rings
+  code: Volumes, areas, lengths, closed rings
 not_applicable:
   calculation: The sizes are exact formulas. The error of the division into volumes is that of the conduction model.
   validation: The classes contain geometry only. Nothing in them can be measured.
 checks:
 - kind: code
-  what: "Volumes and all face areas of six cylinder shapes with edges at uneven positions, whole and part of a circle"
+  what: "Volumes and all face areas of six cylinder shapes, part of a circle with edges at uneven positions; cut faces also for a whole circle"
   reference: "Formulas for rings and sectors, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Geometry.FaceAreas_Cylinder
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: geometry-face-areas
 - kind: code
-  what: "Volumes and all face areas of the six sphere shapes with edges at uneven positions, whole and part of a sphere"
+  what: "Volumes and all face areas of the six sphere shapes, part of a sphere with edges at uneven positions; cut faces also for a whole circle"
   reference: "Formulas for pieces of a shell, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Geometry.FaceAreas_Sphere
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: geometry-face-areas
 - kind: code
-  what: "Volumes, areas and distances of `Cylinder_3D` with 3 x 2 x 4 unequal volumes while its height doubles"
+  what: "Volumes, areas and lengths of `Cylinder_3D` with 3 x 2 x 4 unequal volumes while its height doubles"
   reference: "Formulas, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Geometry.Cylinder_3D_Sizes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: geometry-face-areas
 - kind: code
-  what: "Distances between volumes in cylinder shapes while the sector grows"
+  what: "Lengths of the volumes, and side areas, in cylinder shapes while the sector grows"
   reference: "Formulas, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Geometry.Distances_Cylinder
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: geometry-face-areas
 - kind: code
-  what: "Distances between volumes in sphere shapes while the sector grows"
+  what: "Lengths of the volumes in sphere shapes while the sector grows"
   reference: "Formulas, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Geometry.Distances_Sphere
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
@@ -82,7 +82,7 @@ A volume of a cylinder lies between the radii $r_a$ and $r_b$, over the angle $\
 | Face at a constant radius | $r\, \Delta\theta\, \Delta z$ |
 | Face at a constant angle | $(r_b - r_a)\, \Delta z$ |
 | Face at a constant height | $\frac{1}{2}(r_b^2 - r_a^2)\, \Delta\theta$ |
-| Distances along r, theta and z | $r_b - r_a, \quad r_m \Delta\theta, \quad \Delta z$ |
+| Length along r, theta and z | $r_b - r_a, \quad r_m \Delta\theta, \quad \Delta z$ |
 
 A volume of a sphere lies between the angles $\varphi_a$ and $\varphi_b$ from the pole, with the middle $\varphi_m$.
 
@@ -92,16 +92,16 @@ A volume of a sphere lies between the angles $\varphi_a$ and $\varphi_b$ from th
 | Face at a constant radius | $r^2\, \Delta\theta\, (\cos\varphi_a - \cos\varphi_b)$ |
 | Face at a constant theta | $\frac{1}{2}(r_b^2 - r_a^2)\, \Delta\varphi$ |
 | Face at a constant phi | $\frac{1}{2}(r_b^2 - r_a^2)\, \Delta\theta\, \sin\varphi$ |
-| Distances along r, theta and phi | $r_b - r_a, \quad r_m \sin\varphi_m\, \Delta\theta, \quad r_m \Delta\varphi$ |
+| Length along r, theta and phi | $r_b - r_a, \quad r_m \sin\varphi_m\, \Delta\theta, \quad r_m \Delta\varphi$ |
 
-Volumes and areas in a plane wall are products of the lengths.
+Volumes and areas in a plane wall are products of the lengths. The conduction model gets the distances between its temperatures from these lengths.
 
 ## Assumptions and limits
 
 - **Ways around the axis** are arcs at the middle radius. In a thick ring the inner part is shorter and carries more heat: divide it along the radius too.
-- **Volumes next to a pole** of a sphere give a rough value for the heat around the axis. No heat passes a pole.
+- **Volumes next to a pole** of a sphere give a rough value for the heat around the axis. No heat passes a pole. Leave ports at a pole open.
 - **Volumes of different cross-section.** The face between two volumes has the area that belongs to the volume with the higher number. A step in the cross-section is not smoothed.
-- **No check of the sizes.** An outer radius below the inner one, or an angle typed in degrees, gives a wrong mass without a message.
+- **No general check of the sizes.** An outer radius below the inner one gives a negative mass, and an angle typed in degrees 57 times the mass, both without a message in OpenModelica.
 
 ## Use
 
@@ -110,18 +110,18 @@ Volumes and areas in a plane wall are products of the lengths.
 {{figure solid-grid | Cross-section with the volumes of `Cylinder_2D_r_theta`. Outer radius 40 mm, length 1 m.}}
 
 - Dimension 1 starts at the inner radius, at the angle 0, at the pole or at the low end. The volume `[1, 1]` is there.
-- Equal thickness gives unequal volumes: the outer rings of a rod hold more material, heat and power than the inner ones.
+- Equal thickness gives unequal volumes: the outer rings of a rod hold more material than the inner ones, and more power if the heat source is uniform.
 
 ### Sizes
 
 - Give the overall size and the number of volumes, for example `r_inner`, `r_outer`, `length_z` and `nR`. All volumes then have the same thickness.
-- For volumes of different thickness set the arrays, for example `drs = {0.004, 0.003, 0.002, 0.001}`. They replace the overall size: with `drs` given, `r_outer` has no effect.
-- A solid body has `r_inner = 0`, the default. Use exactly 0, not a small number.
+- For volumes of different thickness set the arrays, for example `nR = 4` and `drs = {0.004, 0.003, 0.002, 0.001}` in `Cylinder_1D_r`. In 2-D and 3-D they have one value for every volume. They replace the overall size: with `drs` given, `r_outer` has no effect.
+- A solid body has `r_inner = 0`, the default. Use exactly 0, not a small number, and leave the port at the axis open.
 - For half a tube set `angle_theta = Modelica.Constants.pi`. By symmetry this can halve the number of volumes.
 
 ### Rings
 
-If the angles add up to a full circle within 10⁻⁶ rad, the ring is closed. Connect its `port_a` with its `port_b`, as in the example below. Without the connection the tube has a slit.
+If the angles around the axis add up to a full circle within 10⁻⁶ rad at the start of the run, the ring is closed. Connect its `port_a` with its `port_b`, as in the example below. Without the connection the tube has a slit.
 
 ### Side areas
 

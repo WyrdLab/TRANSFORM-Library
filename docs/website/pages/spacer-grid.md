@@ -60,7 +60,7 @@ $A$ is the flow area **between** the grids (`crossArea`), so $K$ refers to the v
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Blockage $\varepsilon$ | About 0.15 to 0.5 | The formula goes on, without a warning. At 0 it divides by zero. |
-| Loss coefficient | Up to 2 | Stays at 2, without a message |
+| Loss coefficient | Up to 2 | Stays at 2, without a message. $C_v$ is then $2/\varepsilon^2$. |
 
 - **Where the limit of 2 acts.** Below a Reynolds number of about 1900 for a blockage of 0.25, of 2500 for 0.3 and of 11 000 for 0.45. In slower flow the coefficient stays at 2, and the pressure drop falls with the square of the flow.
 - **Friction of the rods is not included.** Neither is the friction on the part of the rods inside the grid.
@@ -72,7 +72,7 @@ $A$ is the flow area **between** the grids (`crossArea`), so $K$ refers to the v
 
 - **Blockage.** Take the area of the grid seen along the flow, with straps and springs, and divide it by the free area **without** the grid. The default 0.3 is only an example, as are the defaults of `crossArea` and `dimension`: set all three.
 - **Several grids.** Use one component for each grid, with the bundle as pipes between them.
-- **In a pipe model of the bundle.** Set `Ks_ab` and `Ks_ba` of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html) to `K_spacerGrid_Rehme(epsilon, Re)` in the elements where the grids are, and to 0 in the others. Take `Re` at your operating point.
+- **In a pipe model of the bundle.** In the flow model of the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html), set the inputs `Ks_ab` and `Ks_ba` to `K_spacerGrid_Rehme(epsilon, Re)` in the segments where the grids are, and to 0 in the others. With a fixed `Re` the coefficient holds at that flow only. If the flow changes much, use `SpacerGrid`.
 - **A measured coefficient.** If you know the coefficient of your grid, enter it in the pipe model instead.
 
 ## Example
@@ -86,5 +86,5 @@ At a Reynolds number of 445 000 the coefficient is 0.366, and one grid loses 282
 ## Implementation
 
 - **At rest.** The Reynolds number is taken as at least 1, so the coefficient has a value at zero flow.
-- **Properties.** Density and viscosity are those of the fluid at the port with the higher pressure. Within `dp_smooth` around equal pressures the two sides are blended.
+- **Properties.** Density and viscosity are those of the fluid at the port with the higher pressure. Within `dp_smooth` around equal pressures the fluid states of the two sides are blended.
 - **Reversal.** The sign of the loss changes without an event at zero flow.

@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[2]"]
   page: fitting-losses
 - kind: code
-  what: "Pressure drop for a flow that rises from zero to the rated flow, and its rate of change (`NominalLoss`)"
+  what: "Pressure drop for a flow that rises from zero to half the rated flow, and its rate of change (`NominalLoss`)"
   reference: Square law and the cubic that replaces it near zero, solved outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.NominalLoss_FromRest
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -28,7 +28,7 @@ checks:
   what: "Pressure drop for a given flow and flow for a given pressure difference, both through zero, water lighter than at the nominal point (`NominalLoss` with `from_dp = false`)"
   reference: Square law, evaluated in the test
   test: TRANSFORMTest.Fluid.FittingsAndResistances.NominalLoss_Reversal
-  result: "Below 10<sup>−9</sup> of the nominal value"
+  result: "Below 10<sup>−9</sup> of the nominal value. The limit of the test is 10<sup>−6</sup>."
   page: nominal-loss
 - kind: code
   what: "Pressure loss from a coefficient of 2.5, a density of 900 kg/m³ and a velocity from 3 to -3 m/s (`MinorLossEstimate`)"
@@ -66,22 +66,22 @@ $\Delta p$ is the pressure at `port_a` minus that at `port_b`, and $\dot m$ the 
 - $\Delta p_{nom}$ and $\dot m_{nom}$ are the known operating point, `dp_nominal` and `m_flow_nominal`.
 - $\rho$ is the density of the fluid, and $\rho_{nom}$ that at the known point, `d_nominal`. It follows from `p_nominal` and `T_nominal`.
 - $\Delta p_0$ is the given drop `dp0`.
-- $K$, $\rho$ and $v$ of `MinorLossEstimate` are the loss coefficient, the density and the velocity that you enter. The result is positive in both directions.
+- $K$, $\rho$ and $v$ of `MinorLossEstimate` are the loss coefficient, the density and the velocity that you enter. The result has the same sign in both directions.
 
 {{figure loss-laws | The three laws, set to the same rated point. Move the flow away from 1 to see how far they part. The figure uses the equations of the classes.}}
 
 ## Assumptions and limits
 
-- **Density of** `NominalLoss`. The model takes the density of the fluid that arrives at `port_a`, also when the flow comes from `port_b`. If the two sides differ, connect `port_a` where the fluid comes from. For steam of 200 °C that flows back towards steam of 500 °C, the flow is 24 % too small.
+- **Density of** `NominalLoss`. The model takes the density of the fluid that arrives at `port_a`, also when the flow comes from `port_b`. If the two sides differ, connect `port_a` where the fluid comes from. For steam of 200 °C that flows back towards steam of 500 °C at 10 bar, the flow is 24 % too small.
 - **Gas.** One density is used for the whole part. The laws do not hold for a gas whose pressure drop is a large part of its pressure.
 - **No volume, no heat, no height.** The fluid passes with the same enthalpy.
 
 ## Use
 
-- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. The flow is then 21 times too small, without a message.
+- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small, without a message.
 - **Resistance from one point.** For `SpecifiedResistance`, `R` is the pressure drop over the mass flow at that point. In turbulent flow, half the flow then has twice the real pressure drop.
-- **Changes during a run.** `R` and `dp0` can be expressions, for example to close a path. `R = 0` joins the two pressures.
-- **`PressureLoss` does not set the flow.** Another component of the same path must. Two given pressures with only a `PressureLoss` between them have no solution. The drop also stays when the flow stops or turns around. It then drives the flow, so use the class only where the flow keeps its direction.
+- **Changes during a run.** `R` and `dp0` can be expressions. A large `R` throttles the flow but does not stop it; use a valve for that. `R = 0` joins the two pressures.
+- **`PressureLoss` does not set the flow.** Another component of the same path must. Two given pressures with only a `PressureLoss` between them do not determine a flow. The drop also stays when the flow stops or turns around. It then drives the flow, so use the class only where the flow keeps its direction.
 
 ## Example
 
@@ -93,5 +93,5 @@ The flow is 1.646 kg/s. The cooler takes 6771 Pa and the filter 8229 Pa.
 
 ## Implementation
 
-- **`NominalLoss` near zero flow.** With `from_dp = true`, the default, the flow follows from the pressure drop. Below `deltax` (1 %) of the nominal pressure drop, which is 10 % of the nominal flow, a cubic replaces the root, so that its slope stays finite. At 5 % of the nominal flow the pressure drop is 0.41 % of the nominal one instead of 0.25 %.
+- **`NominalLoss` near zero flow.** With `from_dp = true`, the default, the flow follows from the pressure drop. Below 10 % of the nominal flow, with the default `deltax` = 0.01, a cubic replaces the root, so that its slope stays finite. At 5 % of the nominal flow and the nominal density, the pressure drop is 0.41 % of the nominal one instead of 0.25 %.
 - **`from_dp = false`** has the exact square law. Choose it where small flows matter and the flow is given. Its slope is zero at rest, so a solver that has to find the flow from the pressures can fail there.

@@ -28,5 +28,8 @@ partial model PartialInternalTraceGeneration "Base model of trace substance gene
       enable=false));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-120,-100},{120,100}}, fileName="modelica://TRANSFORM/Resources/Images/Icons/ClosureModel_Ngen.jpg")}),
-      Diagram(coordinateSystem(preserveAspectRatio=false)));
+      Diagram(coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>Base of the models of trace substances that form in the fluid, the choices for <code>InternalTraceGen</code> of a pipe. For a formula of your own, extend this model and give <code>mC_flows[i,j]</code>, the amount of substance <code>j</code> that forms in volume <code>i</code> per second. The states, concentrations, volumes and lengths of the volumes are inputs that the pipe sets. <code>Vs</code>, <code>crossAreas</code> and <code>mC_flows</code> are those of all parallel pipes together.</p>
+</html>"));
 end PartialInternalTraceGeneration;

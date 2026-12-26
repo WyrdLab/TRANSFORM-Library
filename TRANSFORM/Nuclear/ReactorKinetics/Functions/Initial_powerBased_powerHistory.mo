@@ -125,7 +125,7 @@ der(Es) = efs*P - lambdas_dh*Es</pre>
 <p>with the fission power <code>P</code>. The decay heat is <code>lambdas_dh*Es</code>.</p>
 <h4>Use</h4>
 <ul>
-<li>The times must not fall. For a step in power give two rows with the same time.</li>
+<li>The times must not fall: a row with an earlier time than the one before it gets no duration, without a message. For a step in power give two rows with the same time.</li>
 <li>The history starts from <code>Cs_0</code> and <code>Es_0</code>. If these are zero, let it begin long before the time of interest, compared with the slowest group.</li>
 <li>With <code>includeDH = true</code> the power of the history is fission power and decay heat together. A power below the decay heat stops the run with a message.</li>
 </ul>

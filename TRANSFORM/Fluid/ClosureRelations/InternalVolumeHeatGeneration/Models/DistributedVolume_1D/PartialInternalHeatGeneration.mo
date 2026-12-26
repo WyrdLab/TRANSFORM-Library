@@ -27,5 +27,8 @@ partial model PartialInternalHeatGeneration "Base model of heat generation in th
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-120,-100},{120,100}}, fileName="modelica://TRANSFORM/Resources/Images/Icons/ClosureModel_Qgen.jpg")}),
                                                                  Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>Base of the models of heat that forms in the fluid, the choices for <code>InternalHeatGen</code> of a pipe. For a formula of your own, extend this model and give <code>Q_flows[i]</code>, the heat that forms in volume <code>i</code>. The states, volumes and lengths of the volumes are inputs that the pipe sets. <code>Vs</code>, <code>crossAreas</code> and <code>Q_flows</code> are those of all parallel pipes together.</p>
+</html>"));
 end PartialInternalHeatGeneration;

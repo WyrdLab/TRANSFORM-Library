@@ -33,4 +33,5 @@ equation
   connect(shaft.port_b, coldRoom.ports[1]);
   connect(pump.ports[1], riser.port_a);
   connect(riser.port_b, tank.ports[1]);
+  annotation (experiment(StopTime=1));
 end ShaftAndRiser;

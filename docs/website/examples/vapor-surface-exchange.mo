@@ -21,4 +21,5 @@ model SteamOverWater "Steam at 1.02 bar condenses on a surface of water at 95 de
 equation
   connect(steam.ports[1], surface.port_a);
   connect(surface.port_b, water.ports[1]);
+  annotation (experiment(StopTime=1));
 end SteamOverWater;

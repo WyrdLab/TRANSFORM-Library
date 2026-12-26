@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates the friction and the loss of fittings of a straight pipe with a round or another cross section, without a fluid volume. The class is under construction; any release may change or remove it.
 limit: "The weight of the fluid column is not included. A vertical pipe has the same pressure drop as a level one, except for a small term from the density difference between its ends."
 scope:
-  code: Friction in five shapes, laminar and turbulent, and losses of fittings
+  code: Laminar friction in four sections, turbulent friction in two, losses of fittings
   validation: No measurement compared yet
 not_applicable:
   calculation: The model has one friction factor for the whole pipe. It is not divided in space.
@@ -25,14 +25,14 @@ checks:
   vars: ["unitTests.x[5]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar pressure drop in an ellipse of 8 x 20 mm and in a section with a given laminar factor, forward and backward"
-  reference: Exact solution of the flow in the section
+  what: "Laminar pressure drop in an ellipse of 8 x 20 mm and in a section with all sizes and factors given, forward and backward"
+  reference: "Exact solution of the flow in the ellipse; for the given section the formula with its given factor"
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_OtherShapes
   vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: fitting-losses
 - kind: code
-  what: "Turbulent pressure drop in a round pipe of 20 mm, both directions"
-  reference: Friction factor of Colebrook, calculated outside Modelica
+  what: "Turbulent pressure drop in a round pipe of 20 mm with a correction factor of 2, both directions"
+  reference: Twice the friction with the factor of Colebrook, calculated outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[7]"]
   page: fitting-losses
@@ -67,7 +67,7 @@ Friction, with the mass flow $\dot m$, the length $L$ (`dlength`), the flow area
 
 $$\Delta p_f = c\, k\, f\, \frac{L}{D}\, \frac{\dot m\, |\dot m|}{2\, \rho\, A^2}, \qquad Re = \frac{|\dot m|\, D}{A\, \mu}$$
 
-- $f$ is the friction factor of a round pipe: $64/Re$ below `Re_lam`, the equation of [Swamee1976] above `Re_turb`, and a smooth change between them.
+- $f$ is the friction factor of a round pipe: $64/Re$ below `Re_lam` and the equation of [Swamee1976] above `Re_turb`. Between them, the laminar and the turbulent friction, each with its own $k$ and $c$, pass smoothly from one to the other.
 - $k$ corrects for the shape of the section, with one value for laminar and one for turbulent flow. It is 1 for a round pipe.
 - $c$ is your own correction factor `CFs`, also with a laminar and a turbulent value.
 - $\rho$ and $\mu$ are density and viscosity of the fluid.
@@ -88,8 +88,8 @@ The last term holds the height $\Delta z$ of `port_b` above `port_a`, gravity $g
 
 ## Use
 
-- **Another class for a vertical path.** Use the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html), which includes the weight of the fluid and is not under construction. Or keep `PipeLoss` level (`angle = 0`) and put an [elevation change](ElevationChange.html) in series.
-- **Shape.** Choose `Geometry`, and give its sizes there: circle, ring, rectangle, triangle, trapezoid, ellipse, sector of a circle, or a section with all values given (`Generic`). The factors of the rectangle and the triangle are those of [Idelchik2007].
+- **Another class for a vertical path.** Use the [pipe](../Pipes/GenericPipe_MultiTransferSurface.html), which includes the weight of the fluid and is not under construction. Or keep `PipeLoss` level (height change `dheight` of its geometry 0, the default) and put an [elevation change](ElevationChange.html) in series.
+- **Shape.** Choose `Geometry`, and give its sizes there: circle, ring, rectangle, triangle, trapezoid, ellipse, sector of a circle, or a section with all values given (`Generic`). For `Generic`, enter `dimension` = 4 `crossArea`/`perimeter` yourself. The factors of the rectangle and the triangle are those of [Idelchik2007].
 - **Length.** The default of `dlength` is 1 m and that of the diameter 10 mm. Set both.
 - **Roughness** is part of the geometry too. Its default is 0.025 mm.
 

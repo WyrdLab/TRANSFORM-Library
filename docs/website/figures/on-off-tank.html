@@ -1,0 +1,27 @@
+<div class="seg" role="group" aria-label="Class"><button type="button" id="ooA" aria-pressed="true">LimPID_Hysteresis</button><button type="button" id="ooB" aria-pressed="false">LimPID_HysteresisTimer</button></div>
+<svg id="ooV" viewBox="0 0 760 390" role="img" aria-label="Temperature of the tank and output of the burner over twelve hours"></svg>
+<div class="ctl"><label for="ooQ">Heat taken from the tank: <b id="ooQO"></b><input id="ooQ" type="range" min="1" max="12" step="0.5" value="3"></label><label for="ooE">Threshold <code>eOn</code>, with <code>eOff = -eOn</code>: <b id="ooEO"></b><input id="ooE" type="range" min="0.5" max="5" step="0.5" value="3"></label><label for="ooT"><code>minOffTime</code>: <b id="ooTO"></b><input id="ooT" type="range" min="0" max="120" step="10" value="90"></label></div>
+<p class="read" id="ooR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// tank of 500 kg of water, burner of 20 kW, PI controller with k = 0.1 1/K, Ti = 2000 s, Ni = 0.9, limits 0.3 and 1; e: set point less temperature
+const tank=(Q,eOn,wait,h=1)=>{const C=500*4180,k=.1,Ti=2000,free=(e,I,on)=>k*((on?e:0)+I),lim=v=>Math.min(1,Math.max(.3,v)),f=(e,I,on)=>{const v=free(e,I,on),y=lim(v);return[(Q-(on?20:0)*y)*1000/C,((on?e:0)+(y-v)/(k*.9))/Ti]};
+ let e=0,I=0,hys=false,off=0,on=false,starts=0;const p=[],n=43200/h;
+ for(let i=0;i<=n;i++){const t=i*h;if(!hys&&e>eOn)hys=true;else if(hys&&e< -eOn){hys=false;off=t}const w=hys&&t-off>=wait-1e-9;if(w&&!on)starts++;on=w;if(i%(60/h)===0||p.on!==on){p.push([t,e,on?lim(free(e,I,on)):0]);p.on=on}
+  const a=f(e,I,on),b=f(e+h/2*a[0],I+h/2*a[1],on);e+=h*b[0];I+=h*b[1]}
+ return{p,starts}};window.onOffTank=tank;
+let timer=false;
+function draw(){const Q=+$('ooQ').value,E=+$('ooE').value,W=+$('ooT').value,{p,starts}=tank(Q,E,timer?W*60:0),s=box('ooV',390,400),L=s?56:66,R=s?348:742,X=t=>L+t/43200*(R-L),T1=30,B1=205,T2=258,B2=350,lo=Math.min(60-E,60-Math.max(...p.map(r=>r[1]))),hi=60+Math.max(E,...p.map(r=>-r[1])),d=(hi-lo)*.06,Y=v=>B1-(v-lo+d)/(hi-lo+2*d)*(B1-T1),U=v=>B2-v/1.1*(B2-T2);
+ let o=`<text x="${L}" y="16">Temperature</text><text x="${L}" y="${T2-14}">Output of the controller</text>`;
+ for(const[v,t]of[[60-E,s?'on':'turns on'],[60,'set point'],[60+E,s?'off':'turns off']])o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===60?'var(--mute)':'#dc2626'}" stroke-dasharray="7 5"/><text class="m" x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v} °C</text>`+(v===60?'':`<text x="${R}" y="${Y(v)+(v<60?-7:17)}" text-anchor="end" style="fill:#dc2626">${t}</text>`);
+ for(const v of[0,.3,1])o+=`<line x1="${L}" x2="${R}" y1="${U(v)}" y2="${U(v)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${U(v)+5}" text-anchor="end">${v}</text>`;
+ for(const t of[0,3,6,9,12])o+=`<text class="m" x="${X(t*3600)}" y="${B2+22}" text-anchor="${t===0?'start':t===12?'end':'middle'}">${t} h</text>`;
+ o+=`<path d="${p.map((r,j)=>(j?'L':'M')+X(r[0]).toFixed(1)+' '+Y(60-r[1]).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ let q='';p.forEach((r,j)=>{const jump=j&&(r[2]>0)!==(p[j-1][2]>0);q+=(j?(jump?'H'+X(r[0]).toFixed(1)+'V'+U(r[2]).toFixed(1):'L'+X(r[0]).toFixed(1)+' '+U(r[2]).toFixed(1)):'M'+X(r[0]).toFixed(1)+' '+U(r[2]).toFixed(1))});
+ o+=`<path d="${q}" fill="none" stroke="var(--model)" stroke-width="2.5"/>`;
+ $('ooV').innerHTML=o;$('ooQO').textContent=Q.toFixed(1)+' kW';$('ooEO').textContent=E.toFixed(1)+' K';$('ooTO').textContent=timer?W+' min':'not used';$('ooT').disabled=!timer;
+ const T=p.map(r=>60-r[1]),run=p[p.length-1][2]>0;$('ooR').innerHTML=`<b>${starts}</b> ${starts===1?'start':'starts'} in 12 h. Temperature from <b>${Math.min(...T).toFixed(1)}</b> to <b>${Math.max(...T).toFixed(1)} °C</b>. ${Q<6?'The lowest burner power, 6 kW, is more than the load, so the burner has to switch.':'The load is within the range of the burner, 6 to 20 kW, so it keeps running once it is on.'}`}
+const set=x=>{timer=x;$('ooA').setAttribute('aria-pressed',!x);$('ooB').setAttribute('aria-pressed',x);draw()};$('ooA').onclick=()=>set(false);$('ooB').onclick=()=>set(true);for(const i of['ooQ','ooE','ooT'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

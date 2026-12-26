@@ -1,0 +1,24 @@
+<svg id="rkS" viewBox="0 0 760 320" role="img" aria-label="Fission power over time after a step of reactivity"></svg>
+<div class="ctl"><label for="rkR">Reactivity step: <b id="rkRo"></b><input id="rkR" type="range" min="-1000" max="300" step="20" value="100"></label><label for="rkL">Prompt neutron generation time: <b id="rkLo"></b><input id="rkL" type="range" min="-5" max="-3" step="0.1" value="-5"></label></div>
+<p class="read" id="rkO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const l=[3.87,1.40,.311,.115,.0317,.0127],B=.006488,b=[.026048,.128237,.406905,.188039,.2127,.03807].map(a=>a*B);
+const step=(rho,L)=>{const f=w=>b.reduce((s,x,j)=>s-x*l[j]/(w+l[j]),B+w*L-rho),R=[];
+ const e=[-(Math.abs(rho)+2*B)/L-100,...l.map(x=>-x),Math.max(rho,0)/L+1];
+ for(let k=0;k<7;k++){let a=e[k],c=e[k+1];for(let n=0;n<200;n++){const m=(a+c)/2;if(m===a||m===c)break;f(m)>0?c=m:a=m}const w=(a+c)/2;R.push([w,(L+b.reduce((s,x,j)=>s+x/(w+l[j]),0))/(L+b.reduce((s,x,j)=>s+x*l[j]/(w+l[j])**2,0))])}
+ return{q:t=>R.reduce((s,[w,A])=>s+A*Math.exp(w*t),0),T:1/R[6][0]}};window.pointKinetics=step;
+const fmt=x=>x>=100?x.toFixed(0):x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toFixed(3);
+function draw(){const p=+$('rkR').value,L=Math.pow(10,+$('rkL').value),r=step(p*1e-5,L),s0=box('rkS',320,320),x0=s0?52:62,w=s0?294:670,X=t=>x0+w*t/60,q60=r.q(60),lo=p<0?-2:-1,hi=p<0?1:Math.max(1,Math.ceil(Math.log10(q60)+.05)),Y=v=>275-240*(Math.log10(Math.max(v,1e-9))-lo)/(hi-lo);let s='';
+ for(let k=lo;k<=hi;k++){s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(10**k)}" y2="${Y(10**k)}" stroke="var(--rule)"/>`;if(hi-lo<6||(k-lo)%2===0)s+=`<text class="m" x="${x0-8}" y="${Y(10**k)+4}" text-anchor="end">${k<0?(10**k).toFixed(-k):10**k}</text>`}
+ for(let k=0;k<=4;k++)s+=`<text class="m" x="${X(15*k)}" y="298" text-anchor="${k===4?'end':'middle'}">${15*k}${k===4?' s':''}</text>`;
+ s+=`<text class="m" x="${x0}" y="20">Power over that before the step</text>`;
+ let d=`M${X(0)} ${Y(1).toFixed(1)}`;for(let i=0;i<=300;i++){const t=60*(i/300)**2;d+=`L${X(t).toFixed(1)} ${Y(r.q(t)).toFixed(1)}`}
+ s+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/>`;const pj=B/(B-p*1e-5);s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(pj)}" y2="${Y(pj)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ const up=p>0,ty=up?Y(pj)+20:Y(pj)-9;s+=`<text x="${x0+w}" y="${ty}" text-anchor="end">prompt jump ${fmt(pj)}</text>`;
+ $('rkS').innerHTML=s;$('rkRo').textContent=(p<0?'−'+(-p):p)+' pcm';$('rkLo').textContent=(L*1e6).toFixed(0)+' µs';
+ $('rkO').innerHTML=`Power after 1 s: <b>${fmt(r.q(1))}</b>, after 10 s: <b>${fmt(r.q(10))}</b>, after 60 s: <b>${fmt(q60)}</b> times that before the step. ${p?`In the long run it ${p>0?'grows':'falls'} by the factor e in <b>${Math.abs(r.T).toFixed(0)} s</b>.`:''}`}
+$('rkR').oninput=$('rkL').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

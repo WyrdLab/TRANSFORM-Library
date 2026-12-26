@@ -20,4 +20,5 @@ model OilThroughATube "Pressure drop of oil in a level tube with a loss at each 
 equation
   connect(inlet.ports[1], tube.port_a);
   connect(tube.port_b, outlet.ports[1]);
+  annotation (experiment(StopTime=1));
 end OilThroughATube;

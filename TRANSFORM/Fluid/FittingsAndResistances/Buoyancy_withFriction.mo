@@ -4,7 +4,7 @@ model Buoyancy_withFriction "Buoyancy-driven flow model, calculated friction fac
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   input SI.Length dimension = 1 "Characteristic dimension" annotation(Dialog(group="Inputs"));
   input SI.Length length = 1 "Characteristic length" annotation(Dialog(group="Inputs"));
-  input SI.Angle angle = 0 "Angle from the horizontal (-pi/2 < x < pi/2)" annotation(Dialog(group="Inputs"));
+  input SI.Angle angle = 0 "Angle from the horizontal, positive if port_b is higher (-pi/2 to pi/2)" annotation(Dialog(group="Inputs"));
   input SItf.NonDim K = 0 "Minor loss coefficient" annotation(Dialog(group="Inputs"));
   input SI.Length roughness = 2.5e-5 "Average height of surface asperities" annotation(Dialog(group="Inputs"));
   input SI.Acceleration g_n = systemTF.g_n "Gravitational acceleration" annotation(Dialog(group="Inputs"));
@@ -47,8 +47,8 @@ equation
 <p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>), the density <code>d</code> of the fluid at the port with the higher pressure (at equal pressures, of the mean state) and the friction factor <code>f</code>: laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between. The friction term is written with <code>f*Re^2</code>, so it stays finite at zero flow.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>For a warmer fluid at the lower end. With the lighter fluid on top, which is at rest in reality, the model still gives a flow downwards.</li>
-<li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one takes the full density difference as its drive.</li>
+<li>For a warmer fluid at the lower end. With the lighter fluid on top, which is at rest in reality, the model still gives a flow, from <code>port_b</code> to <code>port_a</code>.</li>
+<li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one sets a flow of its own from the full density difference.</li>
 </ul>
 </html>"));
 end Buoyancy_withFriction;

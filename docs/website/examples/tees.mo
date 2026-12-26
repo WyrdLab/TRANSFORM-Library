@@ -27,4 +27,5 @@ equation
   connect(supply.ports[1], tee.port_1);
   connect(tee.port_2, straight.ports[1]);
   connect(tee.port_3, branch.ports[1]);
+  annotation (experiment(StopTime=1));
 end BranchOffAPipe;

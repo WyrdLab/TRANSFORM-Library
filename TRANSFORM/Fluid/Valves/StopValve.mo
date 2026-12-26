@@ -37,5 +37,10 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Opens or closes a flow path for the whole run, for example to switch between configurations of one model. Open, it has no resistance. To open or close during a run, use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveDiscrete\">ValveDiscrete</a>.</p>
+<h4>Use</h4>
+<ul>
+<li>The default is closed. Set <code>stopValve = false</code> to open the path.</li>
+<li>Closed, it needs a given pressure on both sides, from a volume or a boundary. Open, it needs a resistance on one side: it makes the pressures at both ports equal.</li>
+</ul>
 </html>"));
 end StopValve;

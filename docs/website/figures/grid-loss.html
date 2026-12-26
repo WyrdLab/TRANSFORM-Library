@@ -15,7 +15,7 @@ function draw(){const e=+$('gle').value,Re=Number((10**+$('glr').value).toPrecis
  for(const q of[.15,.3,.45])o+=`<path d="${line(q)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`+T(c1,Y(K(q,1e6))-6,q,'end','m');
  o+=`<path d="${line(e)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(Re)}" cy="${Y(k)}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;$('glv').innerHTML=o;
  $('gleO').textContent=e.toFixed(2);$('glrO').textContent=nn(Re);$('glr').setAttribute('aria-valuetext',nn(Re));
- $('glR').innerHTML=`Drag coefficient <b>${Math.min(Cv(Re),2/(e*e)).toFixed(2)}</b>, loss coefficient <b>${k.toFixed(3)}</b>. ${Cv(Re)*e*e>2?'<b>The limit of 2 is in effect.</b> ':''}The dashed lines are blockages of 0.15, 0.30 and 0.45.`}
+ $('glR').innerHTML=`Drag coefficient with the limit <b>${Math.min(Cv(Re),2/(e*e)).toFixed(2)}</b>, loss coefficient <b>${k.toFixed(3)}</b>. ${Cv(Re)*e*e>2?'<b>The limit of 2 is in effect.</b> ':''}The dashed lines are blockages of 0.15, 0.30 and 0.45.`}
 for(const i of['gle','glr'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
 }
 </script>

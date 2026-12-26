@@ -25,4 +25,5 @@ model GridsInABundle "Water through a rod bundle with spacer grids"
 equation
   connect(inlet.ports[1], grid.port_a);
   connect(grid.port_b, outlet.ports[1]);
+  annotation (experiment(StopTime=1));
 end GridsInABundle;

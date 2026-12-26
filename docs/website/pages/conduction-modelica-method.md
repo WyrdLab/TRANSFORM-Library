@@ -13,32 +13,32 @@ none:
   validation: No measurement has been compared yet.
 checks:
 - kind: code
-  what: "Temperatures of a profile that fades in a plate of 4 x 3 and 8 x 6 volumes and in a block of 3 x 2 x 4 and 4 x 4 x 6, `Conduction_12D` and `Conduction_123D`"
+  what: "Temperature at a corner while a profile fades in a plate of 4 x 3 and 8 x 6 volumes and in a block of 3 x 2 x 4 and 4 x 4 x 6, `Conduction_12D` and `Conduction_123D`"
   reference: Exact solution on the same volumes
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: conduction-closures
 - kind: code
-  what: "Heat flow and temperature in three parallel steel walls with unequal layers, conductivity that rises with temperature, `Conduction_12D` and `Conduction_123D`"
+  what: "Heat flow and temperature of the second layer in three parallel steel walls with unequal layers, conductivity that rises with temperature, `Conduction_12D` and `Conduction_123D`"
   reference: Integral of the conductivity, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: conduction-closures
 - kind: code
-  what: "Temperature of the walls with heat made in each layer, `Conduction_12D`"
+  what: "Temperature of the second layer with heat made in each layer and constant conductivity, `Conduction_12D`"
   reference: Resistances of the layers, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
   vars: ["unitTests.x[9]"]
   page: conduction-closures
 - kind: code
-  what: "Lowest and highest temperature of insulated steel solids with volumes of different sizes, heated with 1 kW/kg for 200 s, all three classes"
+  what: "Lowest and highest temperature of insulated solids, two of them cylinders, with volumes of different sizes, heated with 1 kW/kg for 200 s, all three classes"
   reference: Energy balance, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_GivenPower
   vars: ["unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]", "unitTests.x[16]"]
   page: wall-heat-storage
 not_covered: |
   - `Conduction_1D` with heat that flows. Its equations are those of `Conduction_12D` along dimension 1.
-  - Cylinders and spheres, and rings.
+  - Heat that flows in cylinders, spheres and rings.
 ---
 ## Choosing
 
@@ -50,12 +50,13 @@ not_covered: |
 | Two dimensions divided | `Conduction_12D` |
 | Three dimensions divided | `Conduction_123D` |
 
-To replace one of them, change these names. The results stay the same if the material has a constant heat capacity and conductivity; otherwise they differ a little.
+To replace one of them, change these names. Set `Ts_start` in both, because the newer models spread the start temperatures differently. With constant properties the results are then the same; otherwise they differ a little. Rings differ too, see the limits below.
 
 | Here | In `DiscritizedModels.Conduction_1D` to `Conduction_3D` |
 | --- | --- |
 | Input `Q_gen` | `InternalHeatModel = GenericHeatGeneration` with `Q_gens` |
-| `use_dim2 = false` | `adiabaticDims = {false, true}` |
+| `Material`, stainless steel 316 by default | `Material` has no usable default. Set `Media.Solids.SS316` or your own |
+| `use_dim2 = false` in 2-D | `adiabaticDims = {false, true}`, `exposeState_a2 = true` and `exposeState_b2 = true`. In 3-D the array has three values |
 | `use_HeatTransfer = true` and `heatPort_external` | `port_external`, always there in 1-D and 2-D |
 | `d`, `cp` and `lambda` given | A material with constant values from `Media.Solids.CustomSolids` |
 | `unitCell[i].T` | `materials[i].T` |
@@ -74,16 +75,16 @@ $\lambda$ is the conductivity at the mean of the two temperatures.
 
 ## Assumptions and limits
 
-- **Fixed mass** with the size at the start and the density at the reference temperature of the material.
+- **Fixed mass** with the size at the start and the density at the reference temperature of the material, or the value of `d` at the start with `use_Density = true`.
 - **Curved bodies and heated walls** have an error that falls as the number of volumes rises. The steady heat flow is exact in a plane wall without a source and with constant conductivity.
-- **Rings** of a cylinder divided around its axis get two unequal ways at the seam. In a ring of 6 sectors, heated in one and cooled in the opposite one, the temperature difference is 2.8 % too low.
+- **Rings** of a cylinder divided around its axis get two unequal ways at the seam if one end has an exposed state, as by default. In a ring of 6 sectors, heated in one and cooled in the opposite one, the temperature difference is 2.8 % too low.
 
 ## Use
 
 - Connect a signal to every element of `Q_gen`, with zeros if there is no source.
 - Set `use_dim1`, `use_dim2` and `use_dim3` for the directions that conduct. A direction that is off has no ports.
 - `use_Density`, `use_HeatCapacity` and `use_Lambda` replace a property of the material by `d`, `cp` or `lambda`. Their default is 1: give all values you switch on.
-- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, with two or three dimensions also `T_a2_start` and `T_a3_start`, or all values in `Ts_start`.
+- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, with two or three dimensions also `T_a2_start` and `T_a3_start`, or all values in `Ts_start`. `energyDynamics = FixedInitial` holds them.
 
 ## Example
 

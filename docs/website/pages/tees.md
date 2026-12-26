@@ -6,10 +6,10 @@ summary: These models join three pipes in one small, well-mixed volume. One of t
 limit: In the model with calculated losses, port_1 must carry the sum of the two other flows at all times. If another port does, the losses are wrong, and no message says so.
 scope:
   code: Loss coefficients, a wye and a tee in water, dividing and combining
+  calculation: No refinement of the time step recorded
   validation: No measurement compared yet
-not_applicable:
-  calculation: The junction is one volume. Nothing is divided in space.
 none:
+  calculation: No refinement of the time step has been recorded. The junction has no division in space, so only the error in time is left. For fast changes, repeat the run with a tenfold smaller solver tolerance.
   validation: No measured loss of a tee has been compared yet. The coefficients come from a handbook. Compare them with data of your fitting if the split of the flow depends on them.
 checks:
 - kind: code
@@ -20,7 +20,7 @@ checks:
   unit: " "
   page: fitting-losses
 - kind: code
-  what: "Pressure differences of a wye with a branch of 30 mm at 50° on a pipe of 40 mm, from 4 kg/s dividing to 2.5 kg/s combining"
+  what: "Pressure differences of a wye with a branch of 30 mm at 50° on a pipe of 40 mm: three flows that divide, 1.5 to 3.35 kg/s, and one that combines, 2.5 kg/s"
   reference: Equations of the source, calculated outside Modelica [Crane2009]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Losses
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -32,7 +32,7 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: fitting-losses
 - kind: code
-  what: "Temperature where 2 kg/s at 300 K and 0.5 kg/s at 360 K meet, with calculated and with given losses"
+  what: "Temperature of the junction: water of 300 K that divides, and 2 kg/s at 300 K with 0.5 kg/s at 360 K that combine, with calculated and with given losses"
   reference: Heat balance by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Losses
   vars: ["unitTests.x[7]", "unitTests.x[8]"]
@@ -48,6 +48,8 @@ checks:
 not_covered: |
   - Measurements of a tee.
   - The branch of a tee in dividing flow with a diameter of 67 to 99 % of the pipe, and a wye of 60° or more in dividing flow.
+  - The straight leg in combining flow at angles from 60° to 75°, and the step at 75°.
+  - The time in which the flow turns around.
   - Flows in which `port_1` does not carry the sum of the two others.
 references:
 - {key: Crane2009, text: "Crane Co. *Flow of Fluids Through Valves, Fittings, and Pipe.* Technical Paper No. 410, 2009."}
@@ -74,7 +76,7 @@ $$p_1 - p_j = K_j\, \frac{\dot m_1^2}{2\, \rho\, A^2}, \qquad j = 2, 3$$
 
 $\dot m_1$ is the combined flow, $\rho$ the density in the volume and $A$ the cross section of the pipe, with the diameter `d_run`. In flow that combines, the same expression with its own coefficients is the drop from the leg to `port_1`.
 
-The coefficients [Crane2009] depend on the share $q$ of the branch in the combined flow, the diameter ratio $\beta$ = `d_branch`/`d_run` and the angle $\theta$ of the branch (`angle`). With $x = q/\beta^2$, the velocity in the branch over that in the combined leg:
+The coefficients [Crane2009] depend on the share $q$ of the branch in the sum of the flows of both legs, the diameter ratio $\beta$ = `d_branch`/`d_run` and the angle $\theta$ of the branch (`angle`). With $x = q/\beta^2$, the velocity in the branch over that in the combined leg:
 
 | Loss | $K$ |
 | --- | --- |
@@ -92,7 +94,7 @@ The coefficients [Crane2009] depend on the share $q$ of the branch in the combin
 | $G$ from 75° | 1 for $\beta^2$ up to 2/3, then $1 + 0.3 q^2$ |
 | $M$ | 0.4 for $\beta^2$ up to 0.4; otherwise $2 (2q - 1)$ up to $q = 0.5$, then $0.3 (2q - 1)$ |
 | $C$ | 1 for $\beta^2$ up to 0.35; otherwise $0.9 (1 - q)$ up to $q = 0.4$, then 0.55 |
-| $F$ | 1.74 at 30°, 1.41 at 45°, 1 at 60°, 0 at 90°, with straight lines between |
+| $F$ | 1.74 at 30°, 1.41 at 45°, 1 at 60°, 0 at 90°, with straight lines between. For the straight leg, the line from 45° to 60° goes on up to 75°. |
 
 {{figure tee-loss | Tee or wye (drawn to scale) and its loss coefficients. The figure uses the equations of the four functions.}}
 
@@ -110,10 +112,10 @@ The coefficients [Crane2009] depend on the share $q$ of the branch in the combin
 
 - **Direction of the angle.** `angle` is the angle between the branch and the straight leg `port_2`. A branch that leans towards `port_2` has less than 90°. The source has no values for a branch that leans back towards the combined leg `port_1`.
 - **What to connect.** Give each leg a component that sets its flow, such as a pipe, a resistance or a flow boundary. A given pressure directly at `port_2` or `port_3` may leave the start without a solution, because the pressure difference depends mainly on the combined flow.
-- **One connection for each port.** Two connections at one port stop the run with a message. Use a [volume with several ports](../Volumes/MixingVolume.html) for four or more pipes.
+- **One connection for each port.** Two connections at one port stop the run with a message, except in `TeeJunctionVolume_withResistances`, which does not check it. Use a [volume with several ports](../Volumes/MixingVolume.html) for four or more pipes.
 - **Size of the volume.** `V` has no default. Take the volume of the real junction. A smaller one follows changes faster and can make the run slower.
-- **Start.** `p_start` and `T_start` are guesses by default. Set `energyDynamics` to `FixedInitial` to start exactly from them.
-- **Given resistances.** In `TeeJunctionVolume_withResistances`, choose `resistance_1` to `resistance_3`; the ones preset lose 0.01 Pa. The volume is at `port_b` of `resistance_1`, but at `port_a` of the other two. Enter values such as the diameters of an adaptor in that order.
+- **Start.** `p_start` and `T_start` are guesses by default. Set `energyDynamics` to `FixedInitial` to start from them. `massDynamics` follows that choice; leave it at `DynamicFreeInitial` if a neighbor already gives the pressure.
+- **Given resistances.** In `TeeJunctionVolume_withResistances`, choose `resistance_1` to `resistance_3`; the ones preset hold a fixed difference of 0.01 Pa in one direction, whatever the flow. The volume is at `port_b` of `resistance_1`, but at `port_a` of the other two. Enter values such as the diameters of an adaptor in that order.
 
 ## Example
 
@@ -125,5 +127,5 @@ The coefficient of the branch is 0.510, and the pressure falls by 1060 Pa along 
 
 ## Implementation
 
-- **Change of direction.** Within `m_flow_reg` around zero combined flow, the coefficients of the two directions are blended.
+- **Change of direction.** Within `m_flow_reg` around zero combined flow, the pressure differences of the two directions are blended. `K_run` and `K_branch` in the results are blended too and do not give these differences there.
 - **Start of the solver.** For the first solution the losses can be replaced by a linear resistance `Rnom`. It does not change the result.
