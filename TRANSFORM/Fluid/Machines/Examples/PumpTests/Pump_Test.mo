@@ -36,7 +36,7 @@ model Pump_Test "Pump with head and power curves against a rising back pressure"
   TRANSFORM.Fluid.Machines.Pump pump(
     redeclare package Medium = Modelica.Media.Water.StandardWater,
     V=0.01,
-    energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyStateInitial,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     N_nominal=1500,
     use_powerCharacteristic=true,
     massDynamics=Modelica.Fluid.Types.Dynamics.SteadyStateInitial,
