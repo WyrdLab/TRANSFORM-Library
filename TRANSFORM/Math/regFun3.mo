@@ -111,22 +111,28 @@ algorithm
         // Slightly reduce c in order to avoid ill-posed problem
         c := (1 - 1e-6)*theta0;
       end if;
-      rho := 3*(Delta0 - c)/(theta0 - c);
-      mu_tilde := rho*mu;
-      eta_tilde := rho*eta;
-      xi1 :=x1  + mu_tilde;
-      xi2 :=x2  - eta_tilde;
-      a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
-      a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
-      const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
-      const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
-      // Do actual interpolation
-      if (x < xi1) then
-        y := a1/3*(x - xi1)^3 + c*x + const12;
-      elseif (x < xi2) then
-        y := c*x + const12;
+      if mu <= 0 or eta <= 0 then
+        // Inflection point outside the interval: the slope of S0 goes steadily from y1d to y2d, so that S0 is
+        // monotonic, and the piecewise function would not reach both points
+        y :=y1  + (x-x1)*(y1d + (x-x1)/h0*( (-2*y1d-y2d+3*Delta0) + (x-x1)*(y1d+y2d-2*Delta0)/h0));
       else
-        y := a2/3*(x - xi2)^3 + c*x + const3;
+        rho := 3*(Delta0 - c)/(theta0 - c);
+        mu_tilde := rho*mu;
+        eta_tilde := rho*eta;
+        xi1 :=x1  + mu_tilde;
+        xi2 :=x2  - eta_tilde;
+        a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
+        a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
+        const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
+        const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
+        // Do actual interpolation
+        if (x < xi1) then
+          y := a1/3*(x - xi1)^3 + c*x + const12;
+        elseif (x < xi2) then
+          y := c*x + const12;
+        else
+          y := a2/3*(x - xi2)^3 + c*x + const3;
+        end if;
       end if;
     else
       // Cubic S0 is monotonic, use it as is
