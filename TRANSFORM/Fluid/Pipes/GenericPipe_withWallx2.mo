@@ -404,6 +404,7 @@ another port on that volume.
 <p>A <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> inside two cylindrical walls, one around the other, such as a pipe with cladding or insulation. Both walls conduct heat radially and axially. The notes on <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_withWall\">GenericPipe_withWall</a> on the outer heat ports, the start temperatures and the ends hold here too; <code>heatPorts</code> are on the outer face of the second wall.</p>
 <h4>Use</h4>
 <ul>
+<li>Give a thick second wall, such as insulation, several radial nodes: <code>nR_2</code> of <code>Geometry</code>.</li>
 <li>The walls touch without resistance unless <code>Rc_pps</code> is above zero. Its change during a run, <code>dRc_pps</code>, has an effect only then, so give <code>Rc_pps</code> a small value for a gap that opens later.</li>
 <li><code>heatPorts_addWall</code> are on the outer face of the inner wall, inside the contact resistance.</li>
 </ul>

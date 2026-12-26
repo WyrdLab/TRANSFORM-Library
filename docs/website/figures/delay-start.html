@@ -1,0 +1,22 @@
+<svg id="dsV" viewBox="0 0 760 340" role="img" aria-label="Pipe with the temperature of the water in it, and below it the outlet temperature over time"></svg>
+<div class="ctl"><label for="dsT">Time: <b id="dsTO"></b><input id="dsT" type="range" min="0" max="120" step="0.5" value="20"></label><label for="dsM">Flow: <b id="dsMO"></b><input id="dsM" type="range" min="0.05" max="0.4" step="0.05" value="0.1"></label><label for="dsB">Temperature behind <code>port_b</code>: <b id="dsBO"></b><input id="dsB" type="range" min="20" max="60" step="5" value="60"></label></div>
+<p class="read" id="dsO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// water of constant density in a pipe of 10 m and 20 mm; z is the place over the length; the inlet steps from 20 to 40 °C at 10 s
+const tau=m=>995.586*Math.PI*1e-4*10/m,temp=(z,t,m,b)=>{const x=t/tau(m);return z>x?20+(b-20)*(z-x):t-z*tau(m)<10?20:40};window.delayPipe=temp;
+const mix=f=>{const c=[[37,99,235],[214,211,209],[220,38,38]],a=f<.5?0:1,g=(f-a*.5)*2;return'rgb('+c[a].map((v,i)=>Math.round(v+(c[a+1][i]-v)*g)).join()+')'};
+function draw(){const t=+$('dsT').value,m=+$('dsM').value,b=+$('dsB').value,sm=box('dsV',340,340),x0=sm?52:70,W=sm?292:660,n=100,X=t=>x0+W*t/120,Y=v=>300-170*(v-20)/40;let s=`<text class="m" x="${x0}" y="16">port_a</text><text class="m" x="${x0+W}" y="16" text-anchor="end">port_b</text>`;
+ for(let i=0;i<n;i++)s+=`<rect x="${x0+i*W/n}" y="24" width="${W/n+.4}" height="40" fill="${mix((temp((i+.5)/n,t,m,b)-20)/40)}"/>`;
+ s+=`<rect x="${x0}" y="24" width="${W}" height="40" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x0-36} 44h28m-8-6l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ s+=`<text x="${x0}" y="100">Outlet temperature over time</text>`;
+ for(const v of [20,40,60])s+=`<line x1="${x0}" x2="${x0+W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v} °C</text>`;
+ for(const v of [0,60,120])s+=`<text class="m" x="${X(v)}" y="322" text-anchor="${v===0?'start':v===120?'end':'middle'}">${v} s</text>`;
+ let e='';const T1=tau(m),pts=[0,Math.min(T1,120)],a=10+T1;e=`M${X(0)} ${Y(b)}L${X(pts[1])} ${Y(T1<=120?20:20+(b-20)*(1-120/T1))}`;if(T1<120)e+=a<120?`L${X(a)} ${Y(20)}L${X(a)} ${Y(40)}L${X(120)} ${Y(40)}`:`L${X(120)} ${Y(20)}`;
+ const v=temp(1,t,m,b);s+=`<path d="${e}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(t)}" cy="${Y(v)}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ $('dsV').innerHTML=s;$('dsTO').textContent=t.toFixed(1)+' s';$('dsMO').textContent=m.toFixed(2)+' kg/s';$('dsBO').textContent=b+' °C';
+ $('dsO').innerHTML=`The water leaves at <b>${v.toFixed(1)} °C</b>. Start contents leave until <b>${T1.toFixed(0)} s</b>; the step at the inlet arrives at <b>${a.toFixed(0)} s</b>.`}
+for(const i of['dsT','dsM','dsB'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

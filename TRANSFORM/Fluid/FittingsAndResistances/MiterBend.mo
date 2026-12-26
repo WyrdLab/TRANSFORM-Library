@@ -29,6 +29,11 @@ equation
 <p>Loss of a round pipe that turns at one sharp joint. From 90&deg; on it is several times the loss of the smooth bend of <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Elbow\">Elbow</a>; for small angles the two are similar.</p>
 <h4>Equations</h4>
 <p><code>dp = K*m_flow^2/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe and <code>K = 0.42*sin(angle/2) + 2.56*sin(angle/2)^3</code> [Rennels2012], valid to about 150&deg;.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow: <code>K</code> does not depend on the Reynolds number.</li>
+<li>The joint has no length: count the neighboring pipes up to the joint.</li>
+</ul>
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
 </html>"));

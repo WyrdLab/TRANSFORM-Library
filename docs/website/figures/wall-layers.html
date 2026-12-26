@@ -1,0 +1,20 @@
+<svg id="wlv" viewBox="0 0 760 250" role="img" aria-label="Temperature from the wall through an added resistance to the fluid"></svg>
+<div class="ctl"><label for="wlA">Heat transfer coefficient: <b id="wlAO"></b><input id="wlA" type="range" min="1" max="4.3" step="0.01" value="3.3"></label><label for="wlR">Added resistance times area: <b id="wlRO"></b><input id="wlR" type="range" min="0" max="10" step="0.1" value="2"></label><label for="wlT">Wall temperature: <b id="wlTO"></b><input id="wlT" type="range" min="30" max="800" step="10" value="80"></label><label for="wlE">Emissivity: <b id="wlEO"></b><input id="wlE" type="range" min="0" max="1" step="0.05" value="0"></label></div>
+<p class="read" id="wlO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const wall=(a,Rf,Tw,Tf,e)=>{const U=a/(1+a*Rf),q=U*(Tw-Tf),r=5.670374419e-8*e*(Tw**4-Tf**4);return{U,q,r,Ts:Tw-q*Rf}};window.wallLayers=wall;
+const Tf=293.15,f=x=>{const s=x>=100?String(Number(x.toPrecision(3))):x.toPrecision(3);return s.replace(/\B(?=(\d{3})+$)/g,x>=10000?'\u00a0':'')};
+function draw(){const a=Math.pow(10,+$('wlA').value),Rf=+$('wlR').value*1e-4,Tw=+$('wlT').value+273.15,e=+$('wlE').value,w=wall(a,Rf,Tw,Tf,e),s=box('wlv',250,240),W=s?360:760,x=s?[70,150,230]:[190,330,470],y=T=>200-150*(T-Tf)/(Tw-Tf);
+ let o=`<rect x="0" y="30" width="${x[0]}" height="180" fill="var(--rule)"/>`;if(Rf>0)o+=`<rect x="${x[0]}" y="30" width="${x[1]-x[0]}" height="180" fill="var(--mute)" opacity=".25"/>`;
+ const x1=Rf>0?x[1]:x[0],x2=Rf>0?x[2]:x[1];
+ o+=`<path d="M0 ${y(Tw)}H${x[0]}L${x1} ${y(w.Ts).toFixed(1)}C${(x1+(x2-x1)*.35).toFixed(0)} ${(y(w.Ts)+(200-y(w.Ts))*.8).toFixed(1)} ${(x1+(x2-x1)*.6).toFixed(0)} 200 ${x2} 200H${W}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
+ o+=`<text x="6" y="22">Wall</text>`;if(Rf>0)o+=`<text x="${x[0]+4}" y="22">${s?'Added':'Added resistance'}</text>`;o+=`<text x="${W-6}" y="22" text-anchor="end">Fluid</text><text x="6" y="${y(Tw)-8+(s?0:0)}">${(Tw-273.15).toFixed(0)} °C</text><text x="${W-6}" y="192" text-anchor="end">20 °C</text>`;
+ if(Rf>0)o+=`<text x="${x1+8}" y="${Math.max(48,Math.min(178,y(w.Ts)-4)).toFixed(0)}">${(w.Ts-273.15).toFixed(0)} °C</text>`;
+ if(e>0)o+=`<path d="M${x[0]} 70H${W-(s?20:60)}m-10-6l10 6-10 6" fill="none" stroke="var(--port)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-(s?20:60)}" y="92" text-anchor="end">Radiation</text>`;
+ $('wlv').innerHTML=o;$('wlAO').textContent=f(a)+' W/(m²·K)';$('wlRO').textContent=(Rf*1e4).toFixed(1)+'·10⁻⁴ m²·K/W';$('wlTO').textContent=(Tw-273.15).toFixed(0)+' °C';$('wlEO').textContent=e?e.toFixed(2):'0, no radiation';
+ $('wlO').innerHTML=`Heat flux by convection <b>${f(w.q/1000)} kW/m²</b>, by radiation <b>${e?f(w.r/1000):0} kW/m²</b>. The added resistance takes ${(100*a*Rf/(1+a*Rf)).toFixed(0)} % of the temperature difference.`}
+for(const i of['wlA','wlR','wlT','wlE'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

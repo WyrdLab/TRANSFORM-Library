@@ -6,4 +6,4 @@ S='for(v) '; { echo 'loadModel(Modelica,{"4.0.0"}); loadFile("'"$W"'/../../TRANS
 echo 'r:=simulate('"$M"',outputFormat="mat"); getErrorString();'; } > a.mos
 nice -n 10 timeout 300 omc a.mos > log.txt 2>&1; [ -f "${M}_res.mat" ] || { grep -v '^""$' log.txt | tail -30; rm -rf "$T"; exit 1; }
 grep -i 'error\|assert' log.txt | head; echo "model $M"
-for v in "$@"; do echo 'readSimulationResult("'"${M}"'_res.mat",{time,'"$v"'});' > b.mos; nice omc b.mos | tr -d '{}' | awk -F, -v n="$v" 'NF>1{k++; a[k]=$1; b[k]=$NF} END{print n": "a[k]" -> "b[k]}'; done; rm -rf "$T"
+for v in "$@"; do echo 'r:=readSimulationResult("'"${M}"'_res.mat",{'"$v"'}); print("VAL "+String(r[1,1])+" -> "+String(r[1,size(r,2)])+"\n");' > b.mos; echo "$v: $(nice omc b.mos | sed -n 's/^VAL //p')"; done; rm -rf "$T"

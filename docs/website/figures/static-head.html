@@ -1,0 +1,26 @@
+<svg id="sh" viewBox="0 0 760 330" role="img" aria-label="Pressure difference between two volumes over the mass flow rate"></svg>
+<div class="ctl"><label for="shT">Water in the upper volume: <b id="shTO"></b><input id="shT" type="range" min="0" max="7" value="6"></label><label for="shM">Mass flow, up is positive: <b id="shMO"></b><input id="shM" type="range" min="-100" max="100" step="5" value="-50"></label></div>
+<p class="read" id="shO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),lg=Math.log10;
+const R=[998.251,995.696,992.267,988.09,983.254,977.823,971.847,965.364],M=[1001.56,797.336,652.987,546.87,466.425,403.925,354.381,314.439].map(x=>x*1e-6),D=.02,A=Math.PI*D*D/4,L=1,G=9.80665,dl=1.25e-3;
+// dp_MFLOW: mass flow rate from the friction pressure loss (>= 0)
+const flow=(dp,r,m)=>{if(dp<=0)return 0;const R1=(745*Math.E)**.97,R2=4000,l=dp*2*D**3*r/(L*m*m);let q=l/64;if(q>R1){q=-2*Math.sqrt(l)*lg(2.51/Math.sqrt(l)+.27*dl);if(q<R2){const x1=lg(64*R1),y1=lg(R1),a=dl/3.7+5.74/R2**.9,L2=.25*(R2/lg(a))**2,b=2.51/Math.sqrt(L2)+.27*dl,c=-2*Math.sqrt(L2)*lg(b),x2=lg(L2),y2=lg(c),d2=.5+2.51/Math.LN10/(c*b),h=x2-x1,s=(y2-y1)/h,c2=(3*s-2-d2)/h,c3=(1+d2-2*s)/(h*h),z=lg(l/(64*R1));q=R1*(l/(64*R1))**(1+z*(c2+z*c3))}}return A/D*m*q};
+const fric=(w,r,m)=>{let a=0,b=400;const t=Math.abs(w);for(let k=0;k<60;k++){const c=(a+b)/2;flow(c,r,m)<t?a=c:b=c}return Math.sign(w)*(a+b)/2};
+const up=(w,i)=>w>=0?fric(w,R[0],M[0])+G*R[0]:fric(w,R[i],M[i])+G*R[i],mean=(w,i)=>{const r=(R[0]+R[i])/2,m=(M[0]+M[i])/2;return fric(w,r,m)+G*r};window.staticHead={up,mean};
+const nf=x=>x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+function draw(){const s=small.matches,W=s?360:760,H=s?300:330,l=s?58:70,r=W-14,t=14,b=H-46,X=w=>l+(w+.1)/.2*(r-l),Y=p=>b-(p-9300)/(9950-9300)*(b-t),v=$('sh');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');
+ const i=+$('shT').value,w=+$('shM').value/1000;let o='';
+ for(const p of[9400,9600,9800])o+=`<path d="M${l} ${Y(p)}H${r}" stroke="var(--rule)"/><text x="${l-6}" y="${Y(p)+5}" text-anchor="end">${nf(p)}</text>`;
+ for(const x of[-.1,-.05,0,.05,.1])o+=`<path d="M${X(x)} ${t}V${b}" stroke="var(--rule)"/><text x="${Math.min(X(x),r-14)}" y="${b+18}" text-anchor="middle">${String(x).replace('-','\u2212')}</text>`;
+ const line=(f,a,z)=>{let p='';for(let k=0;k<=50;k++){const x=a+(z-a)*k/50;p+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(f(x,i)).toFixed(1)}return p};
+ o+=`<path d="${line(mean,-.1,.1)}" fill="none" stroke="var(--port)" stroke-width="3" stroke-dasharray="8 5"/><path d="${line(up,-.1,-1e-9)}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${line(up,0,.1)}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ if(i)o+=`<path d="M${X(0)} ${Y(up(-1e-9,i))}V${Y(up(0,i))}" stroke="var(--model)" stroke-width="2" stroke-dasharray="2 4"/>`;
+ for(const[f,c]of[[up,'var(--model)'],[mean,'var(--port)']])o+=`<circle cx="${X(w)}" cy="${Y(f(w,i))}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+ o+=`<text x="${l+8}" y="${t+16}">p<tspan dy="4">lower</tspan><tspan dy="-4"> \u2212 p</tspan><tspan dy="4">upper</tspan><tspan dy="-4"> in Pa</tspan></text><text x="${(l+r)/2}" y="${H-6}" text-anchor="middle">Mass flow rate in kg/s</text><text x="${r-4}" y="${b-28}" text-anchor="end">solid: upstream</text><text x="${r-4}" y="${b-10}" text-anchor="end">dashed: mean</text>`;v.innerHTML=o;
+ $('shTO').textContent=(20+10*i)+' \u00b0C';$('shMO').textContent=(w<0?'\u2212':'')+Math.abs(w).toFixed(3)+' kg/s';
+ const j=up(0,i)-up(-1e-9,i);$('shO').innerHTML=`At this flow: <b>${nf(up(w,i))}\u00a0Pa</b> with upstream properties, <b>${nf(mean(w,i))}\u00a0Pa</b> with mean properties. `+(i?`Where the flow turns around, the upstream value jumps by <b>${nf(j)}\u00a0Pa</b>; the mean one does not.`:'Both volumes are equally warm, so the two agree.')}
+for(const i of['shT','shM'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

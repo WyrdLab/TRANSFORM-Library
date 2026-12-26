@@ -30,7 +30,7 @@ def md(s):
     def k(x): keep.append(x); return f'QMATH{len(keep)-1}Q'
     s=re.sub(r'\$\$(.+?)\$\$',lambda m:'\n\n'+k(tex(m[1].strip(),True))+'\n\n',s,flags=re.S)
     s=re.sub(r'(?<!\\)\$([^$\n]+?)\$',lambda m:k(tex(m[1])),s)
-    h=markdown.markdown(s,extensions=['tables','sane_lists'])
+    h=markdown.markdown(s,extensions=['tables','sane_lists','fenced_code'])
     h=h.replace('<table>','<div class="t"><table>').replace('</table>','</table></div>').replace('<th>','<th scope="col">')
     h=re.sub(r'<p>QMATH(\d+)Q</p>',lambda m:f'<div class="eq">{keep[int(m[1])]}</div>',h)
     return re.sub(r'QMATH(\d+)Q',lambda m:keep[int(m[1])],h)

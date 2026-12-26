@@ -91,7 +91,7 @@ checks:
   result: "Within 135 K at 13 to 30 kg/(m²·s). 255 to 618 K too hot at 3 and 5 kg/(m²·s)."
   page: experiments/rod-bundle-steam
 - kind: validation
-  what: "Void fraction (share of the cross section filled by steam) in seven heated tubes, 3.0 to 14.7 MPa"
+  what: "Void fraction (share of the cross section filled by steam) in seven heated tubes, 3.0 to 14.7 MPa, calculated from the enthalpy of the pipe with liquid and vapor at one velocity"
   reference: Measured void fraction, good to 0.04 [Bartolomei1982]
   test: TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare
   result: "Average enthalpy below boiling: 0 where up to 0.36 was measured. Steam quality 0 to 0.03: up to 0.26 too low. Above: 0.08 root mean square."
@@ -130,7 +130,7 @@ $h_i^{in}$ is the specific enthalpy of the volume that the flow $\dot m_i$ comes
 
 $$p_i - p_{i+1} = \Delta p_{friction} + \sum K\,\frac{\dot m \lvert\dot m\rvert}{2 \rho A^2} + \rho g \Delta z$$
 
-$K$ is a loss coefficient, $\rho$ the density, $A$ the cross section and $\Delta z$ the rise in height. `Ks_ab` and `Ks_ba` give $K$ for the two directions of flow, with density and cross section of the volume upstream. Each has one value for each flow calculation of the pipe (see [Connections](#connections)), so the loss of a fitting belongs to one of them only. Below about 1 Pa the loss becomes linear in the flow.
+$K$ is a loss coefficient, $\rho$ the density, $A$ the cross section and $\Delta z$ the rise in height. `Ks_ab` and `Ks_ba` give $K$ for the two directions of flow, with density and cross section of the volume upstream. Each has one value for each flow calculation of the pipe (see [Connections](#connections)), so the loss of a fitting belongs to one of them only. Both are 0 by default. Below about 1 Pa the loss becomes linear in the flow. It is up to 0.25 Pa larger than the equation, which matters only where a few Pa drive the flow.
 
 The flow follows a change of pressure at once. With a dynamic `momentumDynamics` the inertia of the fluid is added, and also the change of velocity along the pipe (`use_I_flows`).
 
@@ -141,7 +141,7 @@ The flow follows a change of pressure at once. With a dynamic `momentumDynamics`
 - **Fully mixed volumes.** A sudden change of temperature is smeared out while it travels. More volumes reduce this.
 - **Developed flow** in the default heat transfer formulas. Close behind an inlet the real heat transfer is higher.
 - **Change of cross section between two components.** The change of pressure from the change of velocity is left out. A fitting such as `SharpEdgedAdaptor` adds only the loss.
-- **Heat conduction along the fluid** is off. Turn on `FluidConduction` for liquid metals at little or no flow, and only for single-phase fluids.
+- **Heat conduction along the fluid** is off. For liquid metals at little or no flow, choose `Conduction` as `FluidConduction`. It is for single-phase fluids and ends at the ports, so model a column at rest as one pipe.
 
 ## Use
 
@@ -164,7 +164,7 @@ At each connection one side gives the pressure and the other the flow. `exposeSt
 - Two pipes in a row work with the default settings.
 - **Pressure to pressure:** switch one `exposeState` off. Two pressures that are tied together are hard to solve, and a pressure boundary that jumps cannot be connected to such an end.
 - **Flow to flow** works, but the pressure in between needs good start values.
-- **Side ports:** `iVs = {2,5,5}` adds one port on volume 2 and two on volume 5. A side port has the pressure of its volume and no resistance, so put a valve or resistance behind it. Make one connection for each port.
+- **Side ports:** `iVs = {2,5,5}` adds one port on volume 2 and two on volume 5. A side port has the pressure of its volume and no resistance, so put a valve or resistance behind it. Make one connection for each port. The number of a port is its place in the list: check the connections after a change of `iVs`.
 - **Parallel pipes:** `nParallel` equal pipes are calculated as one. Flows and heat at the ports are those of all pipes together; the geometry is that of one.
 
 ### Heat transfer
@@ -179,8 +179,9 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Boiling, also after the wall dries out | `Alphas_TwoPhase_4Region` |
 
 - **`Nus_SinglePhase_2Region`:** the turbulent default is for a fluid that is heated, at Reynolds numbers above about 10 000. For a fluid that is cooled, set `Nus_turb` with the exponent 0.3 for the Prandtl number. The laminar default, 4.36, is for a uniform heat flux.
+- **More than one surface:** set `nSurfaces` and the area of each surface in `Geometry` (`surfaceArea` in `StraightPipe`). By default only the first has an area, and the heat ports of the others carry no heat.
 - **Slow steam between rods:** do not use these defaults below a Reynolds number of about 4000. The rods come out hundreds of kelvin too hot. The [analysis of the experiment](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/rod-bundle-steam/README.md#what-to-use-instead) gives settings that work better.
-- **`Alphas_TwoPhase_4Region`:** set `x_CHF` to the steam quality at which the wall dries out, less `dx_CHF` (0.1). The change is spread over `dx_CHF` on each side of `x_CHF`, so it is then complete at dryout. The default of `x_CHF` is for water in tubes at 500 kW/m². In a rod bundle it can come too late, and the rods come out hundreds of kelvin too cold. The default formula after dryout holds from 34 to 215 bar.
+- **`Alphas_TwoPhase_4Region`:** set `x_CHF` to the steam quality at which the wall dries out, less `dx_CHF` (0.1). The change is spread over `dx_CHF` on each side of `x_CHF`, so it is then complete at dryout. For dryout below a quality of 0.2, make `dx_CHF` smaller too, because `x_CHF` acts as at least `dx_CHF`. The default of `x_CHF` is for water in tubes at 500 kW/m². In a rod bundle it can come too late, and the rods come out hundreds of kelvin too cold. The default formula after dryout is for upward flow at 34 to 215 bar, 700 to 5300 kg/(m²·s) and a quality of 0.1 to 0.9. The change to a steam film at low quality (departure from nucleate boiling) is not calculated.
 - **Electric heater:** for even heating, keep `Ideal` and connect one `HeatFlow` source to each `heatPorts[i,1]`, with the total power divided by `nV`.
 
 ### Pressure drop
@@ -194,7 +195,7 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 
 ### Start
 
-Start temperatures and pressures are guesses that the tool may replace. With `energyDynamics = FixedInitial` the run begins exactly with the start temperatures, or with `hs_start` where you set the enthalpy. The pressure is fixed in the same way by `massDynamics`, except for a fluid of constant density.
+Start temperatures and pressures are guesses that the tool may replace. With `energyDynamics = FixedInitial` the run begins exactly with the start temperatures, or with `hs_start` where you set the enthalpy. The pressure is fixed in the same way by `massDynamics`, except for a fluid whose density does not depend on the pressure.
 
 ## Example
 
@@ -202,10 +203,11 @@ Water at 20 °C passes a wall that is held at 80 °C. Copy the model into a new 
 
 {{code pipe.mo}}
 
-After 200 s the water leaves at 77.2 °C, and the pressure drop is 793 Pa, in Dymola and in OpenModelica.
+After 200 s the water leaves at 75.9 °C, and the pressure drop is 2.80 kPa.
 
 ## Implementation
 
 - **Upstream values.** Each flow carries the enthalpy of the volume it leaves. This keeps the solution free of oscillations and causes the smearing.
-- **Staggered grid.** Flows are calculated at the borders between volumes. A pipe with one end that gives the pressure has `nV` flow calculations; with two such ends it has one less and needs at least two volumes.
+- **Staggered grid.** Flows are calculated at the borders between volumes. A pipe with one end that gives the pressure has `nV` flow calculations; with two such ends it has one less and needs at least two volumes. With `useLumpedPressure = true` the volumes share one pressure, or two if both ends give it, and only one or two flow calculations are left.
+- **Side flows.** With a dynamic `momentumDynamics`, a flow that enters through a side port brings no momentum along the pipe, and one that leaves takes that of its volume with it.
 - **Near zero flow** friction and losses pass smoothly through zero, so that the flow can stop and turn around.

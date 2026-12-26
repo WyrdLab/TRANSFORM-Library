@@ -15,7 +15,7 @@ function draw(){const a=+$('pa').value,v=+$('pq').value,m=map(a,v),s=box('pv',34
  o+=q(X(0),Y(1.2),X(1.6)-X(0),Y(0)-Y(1.2),a>0&&v>=0)+q(X(-1.2),Y(1.2),X(0)-X(-1.2),Y(0)-Y(1.2),a>0&&v<0)+q(X(-1.2),Y(0),X(0)-X(-1.2),Y(-1)-Y(0),a<=0&&v<0)+q(X(0),Y(0),X(1.6)-X(0),Y(-1)-Y(0),a<=0&&v>=0);
  o+=`<path d="M${X(-1.2)} ${Y(0)}H${X(1.6)}M${X(0)} ${Y(1.2)}V${Y(-1)}" stroke="var(--mute)" fill="none"/>`;
  const T=(x,y,t,c='',k='middle')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`,D=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
- o+=T(X(.08),Y(.06),'pumping','','start')+T(X(-.08),Y(.06),'pushed back','','end')+T(X(-.08),Y(-.15),'turbine','','end')+T(X(.08),Y(-.15),'turning backward','','start');
+ o+=T(X(.08),Y(.06),'pumping','','start')+T(X(-.08),Y(.06),'pushed back','','end')+T(X(-.08),Y(-.15),'turbine or brake','','end')+T(X(.08),Y(-.15),'turning backward','','start');
  o+=T(X(.2),Y(-1)+22,'flow →','m')+T(X(0),20,'speed ↑','m')+D(X(v),Y(a));
  for(const y of[-2,0,2,4])o+=`<line x1="${P(-1.2)}" x2="${P(1.6)}" y1="${Q(y)}" y2="${Q(y)}" stroke="var(--rule)"/>`+T(P(-1.2)-8,Q(y)+4,pc(y),'m','end');
  for(const x of[-1,0,1])o+=T(P(x),Q(-2.6)+20,pc(x),'m');o+=T(P(.2),s?350:20,'head at this speed, % of rated','m');

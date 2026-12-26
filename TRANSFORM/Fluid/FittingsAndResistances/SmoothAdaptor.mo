@@ -75,6 +75,10 @@ equation
 <p>Loss in a cone between two round pipes: a gradual expansion for flow toward the larger diameter, a gradual contraction for flow toward the smaller one. In turbulent flow, an expansion with a total cone angle above about 40&deg; loses about as much as the sudden one of <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.SharpEdgedAdaptor\">SharpEdgedAdaptor</a>, or more. What <code>dp</code> leaves out at a change of area is on <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew\">BaseClasses.PartialResistancenew</a>.</p>
 <h4>Equations</h4>
 <p><code>dp = K*m_flow^2/(2*rho*A^2)</code>, where <code>A</code> is the smaller of the two flow areas. The cone is <code>|d_b - d_a|/(2*tan(angle))</code> long, with the <b>half</b> angle <code>angle</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+</ul>
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
 <p>Cross-checked against: Bell, C. <i>fluids</i>, <code>fluids.fittings.diffuser_conical</code> and <code>contraction_conical</code> (method \"Rennels\").</p>

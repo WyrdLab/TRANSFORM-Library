@@ -914,8 +914,10 @@ another port on that volume.
 <li>More volumes follow the temperature along the pipe more closely. Compare a run with twice as many before you trust one.</li>
 <li>At each end, <code>exposeState_a</code> and <code>exposeState_b</code> choose whether the pipe gives the pressure (true) or the flow (false). Connect an end that gives the pressure to a component that gives the flow, and the other way round.</li>
 <li>For heat transfer, set <code>use_HeatTransfer = true</code> and choose <code>HeatTransfer</code>. With <code>Ideal</code> the wall has the temperature of the fluid.</li>
-<li><code>iVs</code> adds side ports: <code>{2,5,5}</code> gives one on volume 2 and two on volume 5. They have no resistance of their own; use one connection for each.</li>
-<li>The start values are guesses, unless <code>energyDynamics</code> is <code>FixedInitial</code>.</li>
+<li>With more than one surface, set the area of each in <code>Geometry</code>. By default only the first has an area, and the others carry no heat.</li>
+<li><code>FluidConduction</code> adds heat conduction along the fluid, for example for a liquid metal at rest. It ends at the ports of the pipe.</li>
+<li><code>iVs</code> adds side ports: <code>{2,5,5}</code> gives one on volume 2 and two on volume 5. They have no resistance of their own; use one connection for each. Check the connections after a change of the list, because the ports are numbered in its order.</li>
+<li>The start values are guesses. <code>FixedInitial</code> fixes them: <code>energyDynamics</code> the temperatures, <code>massDynamics</code> the pressures.</li>
 </ul>
 <p>Equations, interactive figures, an example to copy, verification and validation: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_MultiTransferSurface.html\">Pipe with heat transfer</a>.</p>
 </html>", revisions="<html>

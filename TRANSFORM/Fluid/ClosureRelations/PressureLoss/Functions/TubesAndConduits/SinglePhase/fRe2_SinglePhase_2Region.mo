@@ -23,5 +23,10 @@ algorithm
      Re_width);
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Friction factor times the square of the Reynolds number for a circular pipe from laminar to turbulent flow: laminar below <code>Re_center - Re_width</code>, turbulent by <code>fRe2_Turbulent_Local_Developed_SwameeJain</code> above <code>Re_center + Re_width</code>, and a smooth change between them. The pressure loss of a pipe is <code>fRe2*length*mu^2/(2*rho*D^3)</code>.</p>
+<h4>Use</h4>
+<ul>
+<li>Give the Reynolds number without a sign, and give the pressure loss the sign of the flow.</li>
+<li>Between laminar and turbulent flow the result is a smooth join, not a prediction. The flow models of the library use 3150 for <code>Re_center</code> and 850 for <code>Re_width</code>, which is 2300 to 4000.</li>
+</ul>
 </html>"));
 end fRe2_SinglePhase_2Region;

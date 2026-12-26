@@ -38,7 +38,8 @@ equation
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The same <code>K</code> is used at reversed flow. The fluid then leaves the pipe, which usually has the higher loss of an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Exit\">Exit</a>.</li>
+<li>The same <code>K</code> is used at reversed flow. The fluid then leaves the pipe, which usually has the higher loss of an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Exit\">Exit</a>. To follow the direction, write <code>K = if entrance.m_flow &gt;= 0 then 0.5 else 1.0</code> for a component with the name <code>entrance</code>.</li>
+<li>The pressure at the port on the pipe side includes the kinetic energy of the flow: a gauge in the pipe reads about <code>rho*v^2/2</code> less.</li>
 </ul>
 <h4>References</h4>
 <p>[Idelchik] Idelchik, I. E. <i>Handbook of Hydraulic Resistance</i>. Begell House.</p>

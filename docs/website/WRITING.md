@@ -72,6 +72,7 @@ Ports and parameters, Verification and validation, and References are made by th
 
 ## Examples
 
+- Short code in the text goes in a fenced block (three backticks); a formula goes in `$...$` or `$$...$$`.
 - Complete: `within` is not used, `inner TRANSFORM.Fluid.System system` is there when fluid components are used, the experiment annotation gives the stop time. No graphics.
 - Between about 10 and 40 lines, one idea, realistic numbers. Name components for what they are.
 - Run it with OpenModelica (`tools/try.sh examples/<page>.mo`), and check the result against a hand calculation. State one to three results with the digits that both tools agree on.

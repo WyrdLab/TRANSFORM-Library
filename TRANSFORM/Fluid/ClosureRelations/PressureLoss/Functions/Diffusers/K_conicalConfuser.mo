@@ -46,6 +46,11 @@ Rennels &amp; Hudson (2012), referenced to the velocity head in the smaller (out
 <code>dp = K*m_flow^2/(2*rho*min(A)^2)</code>.</p>
 <p>The input <code>angle</code> is the <b>total included cone (convergence) angle</b>. The loss is the sum of a
 friction term and a convective term that grows with the convergence parameter <code>lambda</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+<li>The function does not know the direction of the flow. For flow from the smaller to the larger area, use <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Diffusers.K_conicalDiffuser\">K_conicalDiffuser</a>.</li>
+</ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
 </html>"));

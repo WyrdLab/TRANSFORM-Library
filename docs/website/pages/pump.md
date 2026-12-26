@@ -3,7 +3,7 @@ title: Four-quadrant pump
 class: TRANSFORM.Fluid.Machines.Pump_FourQuadrant
 kind: component
 summary: This model calculates head and torque of a centrifugal pump at any speed and any flow. It covers normal pumping, zero flow, flow that is pushed back, and a pump that the flow drives as a turbine. It can stand for several equal pumps in parallel.
-limit: For liquids. Outside the operating points you give, the results are those of a reference pump of similar design.
+limit: For liquids. Outside the operating points you give, the results are those of a reference pump, a radial one unless you choose another.
 scope:
   code: Affinity laws, efficiency, a published pump trip
   calculation: No refinement of the time step recorded
@@ -37,7 +37,7 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: pump-four-quadrant
 - kind: code
-  what: "Hydraulic power over shaft power at rated speed, for flows of 0.5 to 1.4 times the rated one, with an efficiency curve that includes friction"
+  what: "Hydraulic power over shaft power at rated speed, for flows of 0.52 to 1.4 times the rated one, with an efficiency curve that includes friction"
   reference: Efficiency of the curve, 0.8
   test: TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_Efficiency
   vars: ["unitTests.x[1]"]
@@ -87,11 +87,11 @@ $\rho$ is the density at the pressure of `port_b` with the enthalpy of the fluid
 ## Assumptions and limits
 
 - **Liquids only.** For gases use a compressor model.
-- **Reference curves.** Outside the data you give, the pump follows the reference set. There are sets for radial, mixed and axial pumps; `suggestedSet` names the nearest one by specific speed.
+- **Reference curves.** Outside the data you give, the pump follows the reference set. There are sets for radial (default), mixed and axial pumps. `suggestedSet` names the nearest one by specific speed; choose it yourself in `NonDimCurve`.
 - **Heating near zero flow.** With `V = 0` the pump holds no fluid that could warm up. Below `m_flow_small` the outlet temperature is then not physical, and `W_lost` reports the power that the flow cannot carry away. Set `V` if this temperature matters.
 - **Efficiency** is reported in normal pumping only and is 0 elsewhere.
 - **Cavitation** is not calculated. `Monitoring.NPSH` reports the available net positive suction head of a fluid with a saturation pressure; to lower head or torque, write your own `Degradation` model.
-- **Friction of the shaft** is 0 unless you set it. Rated data already hold the losses of bearings and seals.
+- **Friction of the shaft** is 0 unless you set it, and needs `use_shaft = true`. Rated data and curves already hold the losses of bearings and seals. If you add friction to a curve, set `curveIncludesFriction = true`; otherwise these losses count twice.
 
 ## Use
 
@@ -110,10 +110,11 @@ $\rho$ is the density at the pressure of `port_b` with the enthalpy of the fluid
 - Give the shaft power (`use_powerCurve = true`) if you need the power at zero flow. An efficiency curve says nothing about it. Points with reverse flow always need the shaft power.
 - Enter `omega_nominal` in rad/s.
 - Set `d_nominal`, the density that belongs to the rated point. By default it is the density of the start values.
+- Own tables run from 0 to $2\pi$ with equal values at both ends. If a value at $5\pi/4$, the rated point, is not 0.5, set `hCCF` or `tCCF` to twice that value. Otherwise the pump misses its rated head or torque without a message.
 
 ### Drive
 
-- `use_shaft = true` (default): the speed follows the mechanical port `shaft`. Use it for a motor, a trip or a coast-down. For a trip, connect motor and inertia to `shaft` and set the torque of the motor to zero; the inertia `J` inside the pump is 0 unless you set it. The library has a worked case, `TRANSFORM.Fluid.Machines.Examples.Pump_FourQuadrant_Trip`.
+- `use_shaft = true` (default): the speed follows the mechanical port `shaft`. Use it for a motor, a trip or a coast-down. For a trip, connect motor and inertia to `shaft`, fix the start speed in the inertia, and set the torque of the motor to zero at the time of the trip. The inertia `J` inside the pump is 0 unless you set it. The library has a worked case, `TRANSFORM.Fluid.Machines.Examples.Pump_FourQuadrant_Trip`.
 - `use_shaft = false`: the pump holds the set point that `controlType` names. With `use_port = true` the set point comes in at `inputSignal`.
 
 | `controlType` | Set point | Unit |
@@ -125,8 +126,9 @@ $\rho$ is the density at the pressure of `port_b` with the enthalpy of the fluid
 
 ### Connections
 
+- With `nParallel` pumps, the flows at the ports are those of all pumps, but `shaft` is that of one: give the motor and the inertia of one pump.
 - `V` is the fluid volume of all parallel pumps together. With `V` above 0 the pressure at `port_b` is that of the fluid inside: put a resistance or a pipe between the pump and a volume.
-- `checkValve = true` stops all reverse flow. A pump that turns against the closed valve heats the fluid it holds, so give it a realistic `V`.
+- `checkValve = true` stops all reverse flow. A pump that turns against the closed valve heats the fluid it holds, so give it a realistic `V`. A set point of flow or pressure that needs reverse flow makes the run fail.
 
 ## Example
 

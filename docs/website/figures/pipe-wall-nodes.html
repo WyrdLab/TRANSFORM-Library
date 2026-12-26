@@ -1,0 +1,28 @@
+<div class="seg" role="group" aria-label="HeatTransfer of the pipe"><button type="button" id="wnF" aria-pressed="true">Film coefficient</button><button type="button" id="wnI" aria-pressed="false"><code>Ideal</code></button></div>
+<svg id="wnV" viewBox="0 0 760 330" role="img" aria-label="Temperature across the wall from the inner to the outer face: nodes of the model and exact curve"></svg>
+<div class="ctl"><label for="wnT">Wall thickness over inner radius: <b id="wnTO"></b><input id="wnT" type="range" min="0.05" max="3" step="0.05" value="0.5"></label><label for="wnN">Radial nodes <code>nR</code>: <b id="wnNO"></b><input id="wnN" type="range" min="1" max="10" value="1"></label></div>
+<p class="read" id="wnO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+// radii over the inner radius; resistances times 2*pi*L*lambda, as in Conduction_2D: distance over radius of the face between the nodes
+const wall=(t,n,ideal)=>{const d=t/n,r=[],R=[];
+ if(ideal){r.push(1);R.push(d/2)}
+ for(let i=1;i<=n;i++){r.push(!ideal&&i===1?1:1+(i-.5)*d);if(i<n)R.push((!ideal&&i===1?1.5*d:d)/(1+i*d))}
+ r.push(1+t);R.push((!ideal&&n===1?d:d/2)/(1+t));
+ const S=R.reduce((a,b)=>a+b),y=[1];for(const x of R)y.push(y[y.length-1]-x/S);return{r,y,ratio:Math.log(1+t)/S}};window.pipeWall=wall;
+let ideal=false;
+function draw(){const t=+$('wnT').value,n=+$('wnN').value,w=wall(t,n,ideal),sm=box('wnV',330,330),x0=sm?58:70,W=sm?290:660,X=r=>x0+W*(r-1)/t,Y=y=>250-190*y;let s='';
+ for(let i=0;i<n;i++)s+=`<rect x="${X(1+i*t/n)}" y="24" width="${W/n}" height="22" fill="var(--rule)" stroke="var(--bg)" stroke-width="2"/>`;
+ s+=`<text class="m" x="${x0}" y="17">wall, ${n} node${n>1?'s':''}</text>`;
+ for(const [y,v] of [[0,'20 °C'],[.5,'60 °C'],[1,'100 °C']])s+=`<line x1="${x0}" x2="${x0+W}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(y)+4}" text-anchor="end">${v}</text>`;
+ s+=`<text class="m" x="${x0}" y="278">inner face</text><text class="m" x="${x0+W}" y="278" text-anchor="end">outer face</text>`;
+ let e='';for(let k=0;k<=60;k++){const r=1+t*k/60;e+=(k?'L':'M')+X(r).toFixed(1)+' '+Y(1-Math.log(r)/Math.log(1+t)).toFixed(1)}
+ s+=`<path d="${e}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><path d="${w.r.map((r,i)=>(i?'L':'M')+X(r).toFixed(1)+' '+Y(w.y[i]).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ w.r.forEach((r,i)=>{if(i===w.r.length-1||(ideal&&i===0))return;s+=`<circle cx="${X(r)}" cy="${Y(w.y[i])}" r="6" fill="var(--model)"/><circle cx="${X(r)}" cy="35" r="5" fill="var(--model)"/>`});
+ const g=sm?[60,220]:[70,250];s+=`<circle cx="${g[0]+12}" cy="309" r="6" fill="var(--model)"/><line x1="${g[0]}" x2="${g[0]+24}" y1="309" y2="309" stroke="var(--model)" stroke-width="3"/><text x="${g[0]+32}" y="314">model, nodes</text><line x1="${g[1]}" x2="${g[1]+24}" y1="309" y2="309" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${g[1]+32}" y="314">exact</text>`;
+ $('wnV').innerHTML=s;$('wnTO').textContent=t.toFixed(2);$('wnNO').textContent=n;const p=100*(w.ratio-1),a=Math.abs(p);
+ $('wnO').innerHTML=a<.05?'The heat flow through the wall differs from the exact one by less than <b>0.1 %</b>.':`The heat flow through the wall is <b>${a.toFixed(1)} % ${p>0?'above':'below'}</b> the exact one.`}
+const set=x=>{ideal=x;$('wnI').setAttribute('aria-pressed',x);$('wnF').setAttribute('aria-pressed',!x);draw()};$('wnF').onclick=()=>set(false);$('wnI').onclick=()=>set(true);$('wnT').oninput=$('wnN').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

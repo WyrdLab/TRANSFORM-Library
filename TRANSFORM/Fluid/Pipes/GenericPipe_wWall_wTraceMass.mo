@@ -408,6 +408,7 @@ Icon(coordinateSystem(preserveAspectRatio=false), graphics={
 <p>A <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> inside a cylindrical wall that conducts heat and into which trace substances diffuse, such as tritium into a metal. The notes on <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_withWall\">GenericPipe_withWall</a> on the outer ports, the start temperatures and the ends hold here too, also for <code>massPorts</code> and the start concentrations.</p>
 <h4>Use</h4>
 <ul>
+<li>Set <code>DiffusionCoeff_wall</code>: with its default, practically nothing diffuses into the wall.</li>
 <li>The concentration jumps between the fluid and the wall, as <code>Ka</code>, <code>Kb</code> and <code>nb</code> describe; <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface\">SolubilityInterface</a> has the equation.</li>
 <li>The wall counts the substances in moles per volume, the fluid per mass of fluid. Set <code>MMs</code> in <code>TraceMassTransfer</code> to convert between the two.</li>
 </ul>

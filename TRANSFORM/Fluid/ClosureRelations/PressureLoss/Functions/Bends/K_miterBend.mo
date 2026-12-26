@@ -14,11 +14,12 @@ algorithm
   annotation (smoothOrder=2, Documentation(info="<html>
 <p>Resistance coefficient for a single-joint <b>mitered (sharp) pipe bend</b> per Rennels &amp; Hudson (2012):</p>
 <blockquote><code>K = 0.42 sin(&alpha;/2) + 2.56 sin&sup3;(&alpha;/2)</code></blockquote>
-<p>referenced to the pipe velocity head, valid for deflection angles up to about 150&deg;. A mitered bend has no
-curvature radius (the pipe simply changes direction at a sharp joint), so it is considerably more lossy than a smooth
-bend of the same angle (<a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a>).
-Multi-segment miters (two or three joints) have lower loss; ignoring that is common, slightly conservative practice.
-Validated against Rennels: <code>K_miterBend(150&deg;) = 2.713</code>.</p>
+<p>referenced to the pipe velocity head. From 90&deg; on it is several times the loss of a smooth bend (<a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Bends.K_smoothBend\">K_smoothBend</a>); for small angles the two are similar.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow and angles up to about 150&deg;.</li>
+<li>One joint. A turn made of two or three joints has a lower loss than one joint of the full angle.</li>
+</ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
 </html>"));

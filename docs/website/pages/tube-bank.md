@@ -3,14 +3,14 @@ title: Heat transfer across a tube bank (Grimison)
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.ExternalFlow.Nu_Grimison_FlowAcrossTubeBanks
 kind: correlation
 summary: This function calculates the average Nusselt number of a bank of round tubes with gas flowing across it. It takes the arrangement of the tubes, the two pitches and the number of rows.
-limit: Holds for Reynolds numbers of 2000 to 40 000 in the narrowest gap and Prandtl numbers from 0.7 up. There is no warning outside this range.
+limit: Holds for Reynolds numbers of 2000 to 40 000 in the narrowest gap and Prandtl numbers above 0.7. There is no warning outside this range.
 scope:
-  code: Aligned tubes in 4 rows, staggered tubes in 2 and 12 rows
+  code: Function inside the tables of pitches, pipe models also outside
   validation: No measurement compared yet beyond those behind the formula
 not_applicable:
   calculation: The function evaluates a formula. Nothing is divided in space or time.
 none:
-  validation: The constants of the correlation come from measurements with air, made by Grimison for ten or more rows [Grimison1937] and later by others for fewer rows. No other measurement has been compared yet.
+  validation: The correlation was fitted to measurements with gases [Grimison1937]. How well it meets them is not shown here, and no other measurement has been compared yet.
 checks:
 - kind: code
   what: "Nusselt number of aligned tubes in 4 rows, three Reynolds numbers"
@@ -24,9 +24,21 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
   vars: ["unitTests.x[2]", "unitTests.x[3]"]
   page: single-phase-nusselt
+- kind: code
+  what: "Heat transfer coefficient in the pipe models, staggered tubes in 12 rows and aligned tubes in 4 rows, air at 8 m/s forward and backward"
+  reference: Equations and tables of the source, calculated outside Modelica [Incropera2007]
+  test: TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison
+  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]"]
+  page: wall-heat-transfer-models
+- kind: code
+  what: "The same with pitches outside the tables: aligned 5 by 5 and 2 by 1, staggered 4 by 0.55 tube diameters, 12 rows"
+  reference: The same, with the constants at the edge of the tables
+  test: TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison
+  vars: ["unitTests.x[2]", "unitTests.x[4]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: wall-heat-transfer-models
 not_covered: |
   - Measurements of a tube bank.
-  - Pitches outside the tables.
+  - The function alone, with pitches outside the tables.
   - The ten staggered spacings for which the source has no constants.
 references:
 - {key: Grimison1937, text: "E. D. Grimison. *Correlation and Utilization of New Data on Flow Resistance and Heat Transfer for Cross Flow of Gases over Tube Banks.* Transactions of the ASME 59, 583-594, 1937. [doi:10.1115/1.4020557](https://doi.org/10.1115/1.4020557)"}
@@ -60,8 +72,8 @@ $$Re_{max} = Re\, \frac{S_T}{2 (S_D - D)}, \qquad S_D = \sqrt{S_L^2 + (S_T/2)^2}
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Reynolds number $Re_{max}$ | 2000 to 40 000 | The formula goes on, without a warning |
-| Prandtl number | 0.7 and above | The formula goes on, without a warning |
-| Free gap between tubes | $S_T > D$; also $S_L > D$ (aligned) or $S_D > D$ (staggered) | No meaning, and no message from the function |
+| Prandtl number | Above 0.7 | The formula goes on, without a warning |
+| Free gap between tubes | $S_T > D$. Aligned: also $S_L > D$. Staggered: also $S_D > D$, and $2 S_L > D$ from three rows on | No meaning, and no message from the function |
 | $S_T/D$ | 1.25 to 3 | Constants of the nearest edge |
 | $S_L/D$, aligned tubes | 1.25 to 3 | Constants of the nearest edge |
 | $S_L/D$, staggered tubes | 0.6 to 3 | Constants of the nearest edge |
@@ -73,9 +85,10 @@ The source has no constants for ten staggered spacings: $S_L/D$ of 0.6 with $S_T
 
 {{figure tube-bank | Tube bank seen along the tubes, with air (Prandtl number 0.71) from the left. The figure uses the equations and tables of the function.}}
 
-- Calculate `Re` with the velocity **in front of** the bank and the diameter of the tubes. The function finds the narrowest gap by itself.
+- Calculate `Re` with the velocity **in front of** the bank, positive in both directions of flow, and the diameter of the tubes. The function finds the narrowest gap by itself.
 - Take the properties at the film temperature, the mean of the temperatures of fluid and wall [Incropera2007]. The pipe model described below takes them at the temperature of the fluid.
-- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches; with their defaults the tubes touch, and the run stops with a message. The cross section of the pipe is the full area in front of the bank, without taking off the tubes.
+- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches. Do not forget `S_L`: its default is `D`, which gives only a warning for aligned tubes and no message for staggered ones.
+- **Two areas in the geometry of the pipe:** the cross section is the full area in front of the bank, without taking off the tubes. The heat transfer area (`surfaceArea` in `StraightPipe`) is the outside of all tubes; its default, perimeter times length of the pipe, is wrong here.
 
 ## Example
 

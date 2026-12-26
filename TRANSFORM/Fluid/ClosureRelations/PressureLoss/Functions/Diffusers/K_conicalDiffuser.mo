@@ -61,6 +61,11 @@ algorithm
 referenced to the velocity head in the smaller (inlet) cross-section, i.e. used as
 <code>dp = K*m_flow^2/(2*rho*min(A)^2)</code>.</p>
 <p>The input <code>angle</code> is the <b>total included cone (divergence) angle</b>. The correlation is piecewise in this angle and the diameter ratio <code>beta = d_small/d_large</code>. At <code>angle = 180&deg;</code> it is close to the Borda-Carnot value of a sudden expansion, <code>K = (1 - beta^2)^2</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For turbulent flow. In laminar flow the same formula is used with the laminar friction factor, without a warning.</li>
+<li>The function does not know the direction of the flow. For flow from the larger to the smaller area, use <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Diffusers.K_conicalConfuser\">K_conicalConfuser</a>.</li>
+</ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
 </html>"));

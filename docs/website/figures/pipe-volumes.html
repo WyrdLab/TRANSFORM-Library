@@ -11,7 +11,7 @@ const mix=f=>{f=Math.max(0,Math.min(1,f));const c=[[37,99,235],[214,211,209],[22
 const erl=(k,x)=>{if(x<=0)return 0;let s=0,l=-x;for(let j=0;j<k;j++){s+=Math.exp(l);l+=Math.log(x/(j+1))}return 1-s};
 const num=(x,d)=>x.toFixed(d).replace('-','−');
 function draw(){
- const N=+$('n').value,q=+$('q').value,W=mode==='W',ntu=1000*Math.PI*.02*L/(q*CP),tau=TAU*.1/q,sm=box('viz',330,330),x0=sm?52:56,w=sm?288:660,lo=20,hi=W?80:40;
+ const N=+$('n').value,q=+$('q').value,W=mode==='W',ntu=1000*Math.PI*.02*L/(q*CP),tau=TAU*.1/q,sm=box('viz',330,330),x0=sm?52:56,w=sm?288:660,lo=20,hi=W?80:40;time=Math.min(time,2*tau);
  const T=[];for(let i=1;i<=N;i++)T.push(W?80-60/Math.pow(1+ntu/N,i):20+20*erl(i,N*time/tau));
  const X=z=>x0+w*z,Y=v=>300-190*(v-lo)/(hi-lo),dw=w/N;let s='';
  if(W)s+=`<rect x="${x0}" y="14" width="${w}" height="7" fill="#dc2626"/><rect x="${x0}" y="63" width="${w}" height="7" fill="#dc2626"/>`;

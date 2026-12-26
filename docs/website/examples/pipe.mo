@@ -4,7 +4,7 @@ model MyPipe "Water warms up in a pipe with a hot wall"
 
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T inlet(
     redeclare package Medium = Medium,
-    m_flow=0.1, T=293.15, nPorts=1);
+    m_flow=0.2, T=293.15, nPorts=1);
 
   TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface pipe(
     redeclare package Medium = Medium,
@@ -14,7 +14,7 @@ model MyPipe "Water warms up in a pipe with a hot wall"
     use_HeatTransfer=true,
     redeclare model HeatTransfer =
         TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Nus_SinglePhase_2Region,
-    p_a_start=2e5, T_a_start=293.15, m_flow_a_start=0.1);
+    p_a_start=2e5, T_a_start=293.15, m_flow_a_start=0.2);
 
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet(
     redeclare package Medium = Medium,
