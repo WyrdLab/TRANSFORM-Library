@@ -392,12 +392,14 @@ protected
   SI.Temperature[nFM + 1] Ts_wallFM(start=Ts_wallFM_start)
     "Mean wall temperatures of heat transfer surface";
   SI.Velocity[nFM + 1] vsFM "Mean velocities in flow segments";
-  // An open end takes the fluid that crosses it: what leaves has the enthalpy and composition of the end volume. state_a and
-  // state_b are always the fluid that would enter, right for friction (upstream side) but not for the momentum that leaves.
-  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(state_a) else Medium.density(Medium.setState_phX(
+  // An open end takes the density of the fluid that crosses it: what enters has the enthalpy and composition behind the port, what
+  // leaves those of the end volume. state_a and state_b, for friction, do not tell: useInnerPortProperties sets which of the two they are.
+  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(Medium.setState_phX(
+      port_a.p, inStream(port_a.h_outflow), inStream(port_a.Xi_outflow))) else Medium.density(Medium.setState_phX(
       port_a.p, mediums[1].h, mediums[1].Xi))) "Density of the fluid that crosses port_a";
   SI.Density d_flux_b=noEvent(if m_flows[nV + 1] >= 0 then Medium.density(Medium.setState_phX(
-      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(state_b)) "Density of the fluid that crosses port_b";
+      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(Medium.setState_phX(
+      port_b.p, inStream(port_b.h_outflow), inStream(port_b.Xi_outflow)))) "Density of the fluid that crosses port_b";
   SI.Density[nFM + 1] dsFM_flux={if i == 1 and not exposeState_a then d_flux_a elseif i == nFM + 1 and not exposeState_b
        then d_flux_b else Medium.density(statesFM[i]) for i in 1:nFM + 1} "Densities for the momentum flows";
   final parameter Integer iVs_lim[nFluidPorts]={max(1, min(nV, iVs[q])) for q in 1:nFluidPorts}
