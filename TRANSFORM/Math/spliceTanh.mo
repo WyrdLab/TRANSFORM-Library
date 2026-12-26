@@ -12,7 +12,7 @@ protected
   Real scaledX1;
   Real y_int;
 algorithm
-  scaledX1 := x/deltax;
+  scaledX1 := if abs(deltax) > 0 then x/deltax elseif x >= 0 then 1 else -1;
   scaledX := scaledX1*Modelica.Math.asin(1);
   if scaledX1 <= -0.999999999 then
     y_int := 0;
@@ -29,7 +29,7 @@ algorithm
 <pre>y = neg + (pos - neg)*(1 + tanh(tan(pi/2*x/deltax)))/2   for abs(x) &lt; deltax</pre>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>deltax</code> is half the width of the change and must be greater than zero.</li>
+<li><code>deltax</code> is half the width of the change. With <code>deltax = 0</code> the result steps from <code>neg</code> to <code>pos</code> at <code>x = 0</code>.</li>
 <li>Both <code>neg</code> and <code>pos</code> are calculated for every <code>x</code>, so both need a finite value everywhere.</li>
 <li>If <code>neg</code> and <code>pos</code> are far apart at <code>x = 0</code>, the result can rise and fall within the change although both laws only rise.</li>
 </ul>

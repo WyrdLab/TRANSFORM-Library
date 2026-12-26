@@ -18,12 +18,10 @@ model Annulus "Annulus | Concentric or eccentric"
     final dimension=4*crossArea/perimeter,
     final crossArea=0.25*Modelica.Constants.pi*(d1^2 - d0^2),
     final perimeter=Modelica.Constants.pi*(d1 + d0));
-  SItf.NonDim e_bar=if use_e_abs then 2*e_abs/(d1 - d0) else e_rel "Relative off-center distance";
+  SItf.NonDim e_bar=abs(if use_e_abs then 2*e_abs/(d1 - d0) else e_rel) "Relative off-center distance";
   Real R_d0d1=d0/d1 "Ratio of small/large (d0/d1) diameters";
 protected
   Real data_R[11]={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0};
-  Real data_lam[size(data_R, 1)]={1.0,1.4,1.44,1.47,1.48,1.488,1.495,1.50,1.50,1.50,
-      1.50} "Re < 2000";
   Real data_B[size(data_R, 1)]={0,0.65,0.90,1.10,1.22,1.30,1.39,1.43,1.45,1.47,1.48};
   Real B=Math.interpolate_wLimit(
       data_R,
@@ -34,11 +32,12 @@ protected
   Real CF_e_turb=1 - 0.9*(1 - 2/3*e_bar)*e_bar^2
     "Turbulent eccentricity correction factor";
 equation
-  ks[1] = CF_e_lam*Math.interpolate_wLimit(
-    data_R,
-    data_lam,
-    R_d0d1,
-    useBound=true);
+  assert(e_bar <= 1 + 1e-6, "Annulus: the inner tube cuts through the outer one. The off-center distance e_abs must not be larger than (d1 - d0)/2, e_rel not larger than 1");
+  // Exact for developed laminar flow between concentric tubes; 1 and 1.5 are its limits.
+  // Shah and London, Laminar flow forced convection heat transfer and flow friction in
+  // straight and curved ducts, 1971, Eq. 187
+  ks[1] = CF_e_lam*noEvent(if R_d0d1 <= 0 then 1 elseif R_d0d1 > 0.9999 then 1.5 else
+    (1 - R_d0d1)^2/(1 + R_d0d1^2 + (1 - R_d0d1^2)/log(R_d0d1)));
   // Turbulent factor is taken from a regression of the average of Reynolds
   // values as a function of diameter ratios provided in the source table due to
   // the explicit equation depending on the friction factor which is a

@@ -1,6 +1,8 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model SharpEdgedAdaptor "Sudden change between two flow areas (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   parameter Boolean use_Dimension=true
     "= true to use dimensions_ab, false crossAreas_ab and perimeters_ab"
     annotation (Evaluate=true);

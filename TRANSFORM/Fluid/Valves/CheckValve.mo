@@ -7,14 +7,19 @@ model CheckValve "Check valve model with linear resistance"
   SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
 protected
   SI.Pressure dp;
-  Real s(start=m_flow_start);
+  constant SItf.HydraulicResistance R_closed=1e5 "Scale of s while closed, for the solver";
+  Real s(start=m_flow_start) "Mass flow rate while open, dp/R_closed while closed";
 equation
+  // Path parameter s, as in Modelica.Electrical.Analog.Ideal.IdealDiode: s stays of the size of a flow when dp is
+  // large and R is close to 0. Written with m_flow and not as "dp = if s > 0 then s*R else s*R_closed": OpenModelica
+  // solves that for s with the branch of the last s, which gave the flow of the closed valve to an open one
   if checkValve then
     m_flow = homotopy(noEvent(if s > 0 then s else 0), s);
+    dp = m_flow*R + noEvent(min(s, 0))*R_closed;
   else
     m_flow = s;
+    dp = s*R;
   end if;
-  s*R = dp;
   port_a.m_flow + port_b.m_flow = 0;
   port_a.m_flow = m_flow;
   port_a.p - port_b.p = dp;

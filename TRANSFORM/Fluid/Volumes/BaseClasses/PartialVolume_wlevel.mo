@@ -29,7 +29,7 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
     annotation (Evaluate=true, Dialog(tab="Initialization", group=
           "Start Value: Temperature"));
   parameter Medium.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));

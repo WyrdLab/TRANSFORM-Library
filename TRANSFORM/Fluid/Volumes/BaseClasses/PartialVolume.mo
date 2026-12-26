@@ -26,7 +26,7 @@ partial model PartialVolume
     annotation (Evaluate=true, Dialog(tab="Initialization", group=
           "Start Value: Temperature"));
   parameter SI.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));

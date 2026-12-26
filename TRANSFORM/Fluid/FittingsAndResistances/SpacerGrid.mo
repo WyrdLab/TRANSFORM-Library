@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model SpacerGrid
   "Rod-bundle spacer grid pressure loss (Rehme modified drag-coefficient method)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   input SItf.NonDim epsilon=0.3
     "Blockage ratio = spacer projected frontal area / bundle flow area"
     annotation (Dialog(group="Inputs"));

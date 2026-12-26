@@ -96,7 +96,7 @@ model GenericDistributed_HX_withMass
   parameter SI.Temperature Ts_start_shell[geometry.nV]=linspace_1D(
       T_a_start_shell,
       T_b_start_shell,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Shell Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_shell));
@@ -169,7 +169,7 @@ model GenericDistributed_HX_withMass
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_shell=linspace(
       m_flow_a_start_shell,
       -m_flow_b_start_shell,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Shell Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Shell Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_shell=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Shell Initialization", group="Start Value: Mass Flow Rate"));
@@ -194,7 +194,7 @@ model GenericDistributed_HX_withMass
   parameter SI.Temperature Ts_start_tube[geometry.nV]=linspace_1D(
       T_a_start_tube,
       T_b_start_tube,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Tube Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_tube));
@@ -265,7 +265,7 @@ model GenericDistributed_HX_withMass
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_tube=linspace(
       m_flow_a_start_tube,
       -m_flow_b_start_tube,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Tube Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Tube Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_tube=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Tube Initialization", group="Start Value: Mass Flow Rate"));

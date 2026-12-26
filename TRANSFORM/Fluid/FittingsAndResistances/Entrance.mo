@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model Entrance
   "Pipe entrance loss from a large plenum/reservoir into a pipe (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   input SI.Length dimension=0.05 "Pipe inner diameter"
     annotation (Dialog(group="Inputs"));
   input SItf.NonDim K=0.5 "Entrance loss coefficient (ref. pipe velocity)"

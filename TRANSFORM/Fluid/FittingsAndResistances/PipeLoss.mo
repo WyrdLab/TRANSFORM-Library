@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model PipeLoss "Pipe pressure loss model without a fluid volume"
   extends TRANSFORM.Icons.UnderConstruction;
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  // With a static head the sign of dp is not that of the flow
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    x_flow=m_flow, x_flow_smooth=m_flow_blend);
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   //   parameter Boolean use_Dimension=true
   //     "=true to specify characteristic dimension else cross-sectional area and wetted perimeter"
@@ -45,13 +47,27 @@ model PipeLoss "Pipe pressure loss model without a fluid volume"
   Real fRe2 "Friction factor*Re^2";
   SI.PressureDifference dp_K "Minor pressure loss";
   SI.PressureDifference dp_f "Friction pressure loss";
-  SI.PressureDifference dp_g "Pressure change from the density difference of the ports";
+  SI.PressureDifference dp_g "Static head of the fluid in the pipe";
   SI.Density db=Medium.density(state_b) "Density at port_b";
   SI.Density da=Medium.density(state_a) "Density at port_a";
+  SI.MassFlowRate m_flow_blend "Mass flow rate below which the two port states are blended";
+protected
+  // At zero flow the static head jumps from one fluid to the other. The width of the blend is a share of the
+  // flow whose losses are as large as this jump, so that it fits narrow and wide pipes. With the denser fluid
+  // on top there are two flows for one pressure difference, and the width has to be small
+  constant Real share=0.003 "Width of the blend as a share of that flow";
+  constant Real G_min(unit="kg/(m2.s)")=1e-3 "Smallest width of the blend, per flow area";
+  SI.Density d_mean=0.5*(da + db);
+  SI.PressureDifference dp_jump=noEvent(max(g_n*geometry.dheight*(da - db), 0)) "Jump of the static head with the lighter fluid on top";
+  SI.MassFlowRate m_flow_lam=noEvent(if dp_jump > 0 then dp_jump*d_mean*geometry.crossArea*geometry.dimension^2/(
+    16*max(geometry.dlength, Modelica.Constants.eps)*(Medium.dynamicViscosity(state_a) + Medium.dynamicViscosity(state_b))) else 0) "Laminar flow with this loss";
+  SI.MassFlowRate m_flow_turb=geometry.crossArea*sqrt(2*d_mean*dp_jump/noEvent(max(0.02*geometry.dlength/geometry.dimension +
+    max(abs(K_ab), abs(K_ba)), 1))) "Turbulent flow with this loss, for a friction factor of 0.02 and at least one velocity head";
 equation
+  m_flow_blend = geometry.crossArea*G_min + share*noEvent(min(m_flow_lam, m_flow_turb));
   Re = abs(m_flow)*geometry.dimension/(geometry.crossArea*Medium.dynamicViscosity(state));
   K = noEvent(if m_flow >= 0 then K_ab else -K_ba);
-  dp = dp_f + dp_K - dp_g;
+  dp = dp_f + dp_K + dp_g;
   dp_K = K*m_flow^2/(2*Medium.density(state)*geometry.crossArea^2);
   fRe2_lam = CFs[1]*geometry.ks[1]*
     TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.fRe2_Laminar_Local_Developed_Circular(
@@ -68,11 +84,14 @@ equation
     Re_width);
   dp_f = 0.5*fRe2*geometry.dlength*Medium.dynamicViscosity(state)^2/(geometry.dimension*
     geometry.dimension*geometry.dimension*Medium.density(state))*noEvent(if m_flow >= 0 then +1 else -1);
-  dp_g = g_n*geometry.dheight*(Medium.density(state_b)-Medium.density(state_a));
+  dp_g = g_n*geometry.dheight*Medium.density(state);
   v_a = abs(m_flow)/(Medium.density(state)*geometry.crossArea);
   v_b = abs(m_flow)/(Medium.density(state)*geometry.crossArea);
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
+<p>Friction, the minor losses <code>K_ab</code> and <code>K_ba</code> and the static head of a pipe that stores no fluid:</p>
+<pre>port_a.p - port_b.p = dp_f + dp_K + dp_g        with dp_g = g_n*dheight*d</pre>
+<p><code>d</code> is the density of the arriving fluid and <code>dheight</code> the rise of the pipe from <code>port_a</code> to <code>port_b</code>, from the length and the angle of <code>Geometry</code> or given there. With the lighter fluid on top, near zero flow, below 0.3 % of the flow whose losses are as large as the difference between the static heads of the two arriving fluids, <code>d</code> goes over from one density to the other (<code>m_flow_blend</code>). With the denser fluid on top, a pressure difference between the two static heads can drive a flow in either direction.</p>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
           extent={{-60,40},{60,-40}},

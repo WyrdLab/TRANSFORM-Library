@@ -57,6 +57,8 @@ equation
   assert(cardinality(port_1) <= 1, "port_1 can at most be connected to one component.");
   assert(cardinality(port_2) <= 1, "port_2 can at most be connected to one component.");
   assert(cardinality(port_3) <= 1, "port_3 can at most be connected to one component.");
+  assert(abs(port_1.m_flow) >= 0.99*max(abs(port_2.m_flow), abs(port_3.m_flow)) - m_flow_reg, "TeeJunctionVolumeLoss: port_1 does not carry the sum of the flows of the other two ports, so the loss coefficients do not hold. Connect the leg with the largest flow to port_1.",
+    AssertionLevel.warning);
 
   // Reported (direction-selected) coefficients
   K_run = TRANSFORM.Math.spliceTanh(Kr_div, Kr_conv, port_1.m_flow, m_flow_reg);
@@ -111,7 +113,7 @@ equation
 <p>The run and the branch loss are <code>K*rho*w^2/2</code>, where <code>w</code> is the velocity in the combined leg <code>port_1</code>. <code>K</code> is that of [Crane2009] for dividing flow while <code>port_1.m_flow</code> is positive, and for combining flow while it is negative. A loss can be slightly negative: the leg then gains pressure.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong.</li>
+<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong, and a warning says so.</li>
 <li>The combined and the straight leg have the same diameter; only the branch may differ.</li>
 <li>The coefficients for combining flow are tabulated for branch angles of 30&deg; to 90&deg;.</li>
 </ul>

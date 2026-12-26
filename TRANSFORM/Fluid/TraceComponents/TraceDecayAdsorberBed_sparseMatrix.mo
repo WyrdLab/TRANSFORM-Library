@@ -68,12 +68,14 @@ extends TRANSFORM.Icons.UnderConstruction;
   Medium.ThermodynamicState state_a "Thermodynamic state at port_a";
   Medium.ThermodynamicState state_b "Thermodynamic state at port_b";
   SI.MassFlowRate m_flow=port_a.m_flow "Mass flow rate of carrier fluid";
-  SI.VolumeFlowRate V_flow=m_flow/Medium.density(state_a) "Volume flow rate at the port_a state";
+  SI.VolumeFlowRate V_flow=max(m_flow, m_flow_small)/Medium.density(state_a) "Volume flow rate at the port_a state, at least that of m_flow_small";
   SI.Time taus[Medium.nC]=K .* mAdsorber ./ V_flow "Residence time of each trace substance in the bed";
   SI.Temperature Ts_adsorber[nV](start=Ts_start) "Temperature of adsorber";
   SI.EnthalpyFlowRate H_flows[nV + 1]
     "Enthalpy flow rate across volumes due to fluid flow";
   SI.Pressure ps[nV] "Pressure of volumes";
+  parameter SI.MassFlowRate m_flow_small(min=Modelica.Constants.eps)=1e-9
+    "Flow below which the residence times no longer grow" annotation(Dialog(tab="Advanced"));
   parameter Boolean showDesignFlowDirection=true "= false to hide the flow direction arrow" annotation (Dialog(tab="Visualization"));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   parameter Boolean use_HeatPort = false "= true to add a heat port" annotation(Dialog(tab="Advanced"),Evaluate=true);
@@ -98,11 +100,14 @@ extends TRANSFORM.Icons.UnderConstruction;
    SItf.ExtraPropertyFlowRate mC_gens[nV,Medium.nC]
      "Generation rate of isotopes [atoms/s]";
 
+  SItf.ExtraProperty C_gens[nV,Medium.nC] "Concentration that forms in each volume";
   final parameter Integer l_lambdas_count_sum[data_ISO.nC]={sum(data_ISO.l_lambdas_count[1:j - 1])
       for j in 1:data_ISO.nC} annotation (Evaluate=true);
 
    Real thalf[data_PG.nC] = log(2)./data_PG.lambdas "Half-life of each precursor group";//, log(2)./min(data_ISO.lambdas);
 protected
+  SItf.ExtraProperty Cs[nV + 1,Medium.nC] "Concentrations between volumes";
+  SItf.ExtraProperty Cs_decay[nV,Medium.nC] "Part of the concentration that decays in each volume";
   SI.HeatFlowRate[nV] Q_flows_internal;
 
 initial equation
@@ -117,16 +122,19 @@ equation
     Q_flows_internal = zeros(nV);
   end if;
   //Cout = Cin.*exp(-lambdas.*mCarbon.*K./V_flow); //Basic equation
-  mC_flows[1, :] = m_flow*actualStream(port_a.C_outflow);
+  // In concentrations, not in flow rates: with these the outlet would be 0/0 without flow
+  assert(m_flow >= -m_flow_small, "The flow through the adsorber bed is reversed. The trace substances are only calculated for flow from port_a to port_b",
+    AssertionLevel.warning);
+  Cs[1, :] = inStream(port_a.C_outflow);
 
   for i in 2:nV + 1 loop
 
     for j in 1:data_PG.nC loop
-    mC_flows[i, j] = mC_flows[i - 1, j] .* exp(-data_PG.lambdas[j]*taus[j]/nV) + mC_gens[i-1,j];
+    Cs[i, j] = Cs[i - 1, j]*exp(-data_PG.lambdas[j]*taus[j]/nV) + C_gens[i-1,j];
     end for;
 
     for j in 1:data_ISO.nC loop
-      mC_flows[i, j+data_PG.nC] = mC_flows[i - 1, j+data_PG.nC] .* exp(-data_ISO.lambdas[j]*taus[j+data_PG.nC]/nV) + mC_gens[i-1,j+data_PG.nC];// sum(mCs_decay[i-1,:].*parents[j,:]);
+      Cs[i, j+data_PG.nC] = Cs[i - 1, j+data_PG.nC]*exp(-data_ISO.lambdas[j]*taus[j+data_PG.nC]/nV) + C_gens[i-1,j+data_PG.nC];// sum(mCs_decay[i-1,:].*parents[j,:]);
     end for;
 
   end for;
@@ -135,20 +143,23 @@ equation
 
    for i in 1:nV loop
       for j in 1:data_PG.nC loop
-        mC_gens[i, j] = sum(mCs_decay[i,1:data_PG.nC].*data_PG.parents[j,:]);
+        C_gens[i, j] = sum(Cs_decay[i,1:data_PG.nC].*data_PG.parents[j,:]);
       end for;
 
      for j in 1:data_ISO.nC loop
-           mC_gens[i, j+data_PG.nC] = sum({data_ISO.l_lambdas[l_lambdas_count_sum[j] + k]/data_ISO.lambdas[data_ISO.l_lambdas_col[l_lambdas_count_sum[j] + k]]*mCs_decay[i,
+           C_gens[i, j+data_PG.nC] = sum({data_ISO.l_lambdas[l_lambdas_count_sum[j] + k]/data_ISO.lambdas[data_ISO.l_lambdas_col[l_lambdas_count_sum[j] + k]]*Cs_decay[i,
              data_PG.nC + data_ISO.l_lambdas_col[l_lambdas_count_sum[j] + k]] for k in 1:data_ISO.l_lambdas_count[j]});// - lambdas[j]*mCs[i, j];
      end for;
    end for;
 
 ///
 
+  mC_flows = m_flow*Cs;
+  mC_gens = max(m_flow, 0)*C_gens;
   for i in 1:nV loop
     //der(mCs[i,:]) = mCs_decay[i, :]; to get accumulation of products use this with factor to who being born
-    mCs_decay[i, :] = mC_flows[i, :] .* (1 .- exp(-cat(1, data_PG.lambdas, data_ISO.lambdas) .* taus/nV));
+    Cs_decay[i, :] = Cs[i, :] .* (1 .- exp(-cat(1, data_PG.lambdas, data_ISO.lambdas) .* taus/nV));
+    mCs_decay[i, :] = max(m_flow, 0)*Cs_decay[i, :];
     Qs_perC[i, :] = mCs_decay[i, :] .* Qs_decay;
     Qs[i] = sum(Qs_perC[i, :]);
   end for;
@@ -194,14 +205,14 @@ equation
   port_b.h_outflow = Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]);
   port_a.Xi_outflow = inStream(port_b.Xi_outflow);
   port_b.Xi_outflow = inStream(port_a.Xi_outflow);
-  port_a.C_outflow = mC_flows[1, :] ./ m_flow;
-  port_b.C_outflow = mC_flows[nV + 1, :] ./ m_flow;
+  port_a.C_outflow = inStream(port_b.C_outflow);
+  port_b.C_outflow = Cs[nV + 1, :];
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
 <p>In each volume the trace substances that enter decay for <code>1/nV</code> of their residence time <code>taus</code> in the bed.
 The daughters that form in a volume leave it with the flow and decay in the volumes after it. Use several volumes where
 the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</p>
-<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</p>
+<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once. The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow.</p>
 <p>The decay heat stays in the bed. By default <code>Qs_decay</code> is the near and the far energy per decay of <code>Data_PG</code> and
 <code>Data_ISO</code>. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</p>
 </html>"), 
