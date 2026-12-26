@@ -7,7 +7,7 @@ package UN "UN: Uranium Mononitride"
   //10.1016/0022-3115(90)90374-Y
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy(
     mediumName="UN",
-    T_min=Modelica.Units.Conversions.from_degC(0),
+    T_min=10,
     T_max=3170,
     MM_const=0.252,
     use_constantDensity=true,
@@ -53,7 +53,7 @@ package UN "UN: Uranium Mononitride"
 <h4>Assumptions and limits</h4>
 <ul>
 <li>By default the density is constant, its value at <code>T_density = 1000</code> K; set <code>use_constantDensity = false</code> for the formula.</li>
-<li>Density and heat capacity are stated for 298 to 2523 K, the conductivity for 273 to 2300 K.</li>
+<li>Density and heat capacity are stated for 298 to 2523 K, the conductivity for 273 to 2300 K. Down to <code>T_min</code> both are extrapolated.</li>
 <li>The density is that of solid UN: <code>porosity</code> lowers only the conductivity.</li>
 <li>The limit of 29.5 W/(m.K) acts above about 2100 K for dense fuel.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
