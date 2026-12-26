@@ -7,12 +7,14 @@ function fRe2_Turbulent_Local_Developed_Serghides "f*Re^2 | Turbulent | Local | 
 protected
   SItf.NonDim delta = roughness/dimension;
   SI.ReynoldsNumber Re_int = max(Re,20) "Above 12, below which A is negative";
-  Real A, B, C;
+  Real A, B, C, D;
 algorithm
   A := -2*Modelica.Math.log10(delta/3.7 + 12/Re_int);
   B := -2*Modelica.Math.log10(delta/3.7 + 2.51*A/Re_int);
   C := -2*Modelica.Math.log10(delta/3.7 + 2.51*B/Re_int);
-  fRe2 :=(Re_int/(A - (B - A)^2/(C - 2*B + A)))^2;
+  D := C - 2*B + A;
+  // D = 0 where the estimates are equal, so A is the solution
+  fRe2 := if abs(D) > Modelica.Constants.eps then (Re_int/(A - (B - A)^2/D))^2 else (Re_int/A)^2;
   annotation (Documentation(info="<html>
 <p>Friction factor times the square of the Reynolds number for developed turbulent flow in smooth and rough pipes, from the explicit equation of Serghides [Serghides1984] for the Colebrook-White friction factor. It is closer to Colebrook-White than <code>fRe2_Turbulent_Local_Developed_SwameeJain</code>, at the cost of more logarithms. The pressure loss of a pipe is <code>fRe2*length*mu^2/(2*rho*D^3)</code>.</p>
 <h4>Assumptions and limits</h4>
