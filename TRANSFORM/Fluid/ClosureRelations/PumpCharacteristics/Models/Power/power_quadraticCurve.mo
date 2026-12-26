@@ -15,8 +15,8 @@ algorithm
         "Wrong pump curve -- W_curve must be monotonically increasing with increasing V_flow_curve",
         level=AssertionLevel.warning);
    // Quadratic through the three points; outside them, its tangent at the end V_flow leaves
-   W := TRANSFORM.Math.quadraticCurve(V_flow, V_flow_curve, W_curve);
-   W := max(0.0, W);
+   // One assignment: OpenModelica 1.27 differentiates y := f(y) with the new y
+   W := max(0.0, TRANSFORM.Math.quadraticCurve(V_flow, V_flow_curve, W_curve));
    cs := c;
   annotation(Documentation(info="<html>
 <p>Shaft power of one pump from the quadratic through three points.</p>
