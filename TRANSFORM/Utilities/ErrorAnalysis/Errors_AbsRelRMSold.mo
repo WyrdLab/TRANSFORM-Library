@@ -104,8 +104,7 @@ equation
           textString="%name")}),                     Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Note: If abs(x_2[i]) &LT;= eps then the relative error is simply x_1[i].</p>
-<p><br>This model is obsolete because it has some issue with a passedTest varaible regardless of if its boolean or real depending on the errorExpected value.</p>
-<p>Moved to a function to remove issue.</p>
+<p>Obsolete: use <a href=\"modelica://TRANSFORM.Utilities.ErrorAnalysis.AbsRelRMS\">AbsRelRMS</a>, which gives the same errors as a function. In this model <code>passedTest</code> can fail, depending on <code>errorExpected</code>.</p>
+<p>Where <code>abs(x_2[i])</code> is not above <code>tolerance</code> times the machine precision, the relative error is <code>x_1[i]</code>.</p>
 </html>"));
 end Errors_AbsRelRMSold;

@@ -1,7 +1,7 @@
 within TRANSFORM.PeriodicTable;
-function CalculateMolarMass
+function CalculateMolarMass "Molar mass from a chemical formula"
 
-  input String chemicalFormula="" "Chemical formula (e.g., 'C6H6'";
+  input String chemicalFormula="" "Chemical formula, such as C6H6";
   output SI.MolarMass molarMass "Molar mass";
 
 protected
@@ -52,7 +52,11 @@ algorithm
 
   end while;
   annotation (Documentation(info="<html>
-<p>Returns the molar mass (kg/mol) of a chemical formula.</p>
-<p>For example, calling the function with &quot;CF3CH2F&quot; returns 0.102031066 kg/mol.</p>
+<p>Molar mass in kg/mol of a substance from its chemical formula: <code>CalculateMolarMass(&quot;CF3CH2F&quot;)</code> gives 0.10203 kg/mol. The molar masses of the elements come from <a href=\"modelica://TRANSFORM.PeriodicTable.SimpleTable\">SimpleTable</a> and hold for the isotopes as found in nature.</p>
+<h4>Use</h4>
+<ul>
+<li>Upper and lower case letters count: <code>CO</code> is carbon monoxide, <code>Co</code> is cobalt.</li>
+<li>Parentheses, charges and numbers that are not whole are not read. Write <code>CaO2H2</code> for calcium hydroxide.</li>
+</ul>
 </html>"));
 end CalculateMolarMass;

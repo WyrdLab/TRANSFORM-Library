@@ -1,5 +1,5 @@
 within TRANSFORM.PeriodicTable;
-record SimpleTable
+record SimpleTable "Atomic number, symbol, name and molar mass of the elements"
   constant Integer z[:]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,
       23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,
       48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,
@@ -48,7 +48,9 @@ record SimpleTable
       999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,
       999} "Molar mass";
   annotation (Documentation(info="<html>
-<p style=\"margin-left: 20px;\">Taken from the inside cover of:</p>
-<p style=\"margin-left: 20px;\">Baum EM, Ernesti MC, Knox HD, Miller TR, Watson AM (2009) Chart of the Nuclides: Nuclides and Isotopes 17th Edition, Seventeenth. Bechtel Marine Propulsion Corporation</p>
+<p>Data of the elements from hydrogen to copernicium as arrays. The place in each array is the atomic number.</p>
+<p>Elements without a standard atomic weight (Tc, Pm, Po to Ac, Np to Cn) have the placeholder 999 kg/mol.</p>
+<p>Source, inside cover of:</p>
+<p>Baum EM, Ernesti MC, Knox HD, Miller TR, Watson AM (2009) Chart of the Nuclides: Nuclides and Isotopes 17th Edition, Seventeenth. Bechtel Marine Propulsion Corporation</p>
 </html>"));
 end SimpleTable;

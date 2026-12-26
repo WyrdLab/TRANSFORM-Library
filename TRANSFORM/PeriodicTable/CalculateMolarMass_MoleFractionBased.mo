@@ -1,8 +1,8 @@
 within TRANSFORM.PeriodicTable;
-function CalculateMolarMass_MoleFractionBased
+function CalculateMolarMass_MoleFractionBased "Molar mass of a mixture from formulas and mole fractions"
 
-  input String[:] chemicalFormula={""} "Array of each species";
-  input Real[size(chemicalFormula,1)] x_i = {1.0} "Mole fraction of each species";
+  input String[:] chemicalFormula={""} "Chemical formula of each substance";
+  input Real[size(chemicalFormula,1)] x_i = {1.0} "Mole fraction of each substance";
   output SI.MolarMass molarMass "Molar mass";
 
 protected
@@ -15,11 +15,8 @@ algorithm
   molarMass :=sum({CalculateMolarMass(chemicalFormula[i])*x_i[i] for i in 1:n});
 
   annotation (Documentation(info="<html>
-<p>Returns the molar mass (kg/mol) of a chemical formula with mole fraction weighting.</p>
-<p>For example, calling the function with</p>
-<p><br>chemical formula = {&quot;LiF&quot;,&quot;NaK&quot;,&quot;KF&quot;}</p>
-<p>x_i = {0.465,0.115,0.42}</p>
-<p>yields</p>
-<p>molarMass = 0.102031066 kg/mol.</p>
+<p>Molar mass in kg/mol of a mixture: the sum of the molar masses of the substances, each times its mole fraction. The formulas are read by <a href=\"modelica://TRANSFORM.PeriodicTable.CalculateMolarMass\">CalculateMolarMass</a>.</p>
+<p>For <code>chemicalFormula = {&quot;LiF&quot;,&quot;NaF&quot;,&quot;KF&quot;}</code> and <code>x_i = {0.465,0.115,0.42}</code> the result is 0.04129 kg/mol.</p>
+<p>The mole fractions must add up to 1 within 1e-10, otherwise the function stops with a message.</p>
 </html>"));
 end CalculateMolarMass_MoleFractionBased;

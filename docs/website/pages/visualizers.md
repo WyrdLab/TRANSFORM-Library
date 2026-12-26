@@ -103,7 +103,7 @@ The color is row $1 + \lfloor (n - 1)\, s \rfloor$ of a table with $n$ colors (`
 | Value outside the scale | Graph, bar and color stay at the end of the scale and do not show it. Points of `SpatialPlot` and dots of a map go outside the frame. |
 | `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. `DynamicGraph` and the maps stop the run with a message. |
 | Both ends equal | Bar, `SpatialPlot` and color count as at the low end. `DynamicGraph` and the maps stop the run with a message. |
-| Logarithmic axis, value of 0 or below | The dot is far outside the picture |
+| Logarithmic axis, value of 0 or below | The dot is far to the left of the picture, or far below it |
 | Logarithmic y-axis that starts at 0 | No logarithm. Give a start above 0. |
 | Before the start of the graph | The curve is empty |
 
@@ -113,7 +113,7 @@ No equation of the model reads a display, so the others do not change a result. 
 
 - **The scale does not follow the values.** Set both ends of each axis.
 - **Units:** the displays show the plain number in SI units. For degrees Celsius subtract 273.15. A `unitLabel` is only text.
-- **Time in `DynamicGraph`:** set `t_end` to the end of the run. The default is 1 s. The curve has a point every `dt`, by default 100 in all.
+- **Time in `DynamicGraph`:** set `t_end` to the end of the run. The default is 1 s. The curve has a point every `dt`, by default a hundredth of the time shown.
 - **`tau` of `DynamicGraph`** smooths the curve with a time constant of 0.01 s by default. This adds a state to the model. Set `tau = 0` for the variable itself.
 - **Results that count:** leave out the graph and the traces, or give them few points.
 - **`Outputs.Bar`** has a connector `Value`. With `hideConnector = true` it shows `input_Value` in its place.

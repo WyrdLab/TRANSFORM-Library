@@ -95,7 +95,7 @@ than the maximum abscissa value u_max (=" + String(u_max) + ") defined in the ta
 <h4>Use</h4>
 <ul>
 <li><code>y_start</code> has one element for each entry of <code>columns</code>. For a table from a file set <code>columns</code>: its default then selects column 2 only.</li>
-<li>A point outside the table is extrapolated along the last two points without a message; <code>verboseExtrapolation = true</code> gives a warning.</li>
+<li>A point outside the table is extrapolated along the two nearest points without a message; <code>verboseExtrapolation = true</code> gives a warning.</li>
 </ul>
 </html>"),
     Icon(

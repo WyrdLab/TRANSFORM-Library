@@ -90,7 +90,7 @@ and `Error_rmsRel` the same from the relative errors. The test passes while $e_{
 - **Late start:** set `startTime` to skip a transient at the start. For `UnitTests` this is `t_check`, which is a point in time, not a duration.
 - **`allPassed` of `UnitTests`** judges the whole run. Once false, it stays false. Give each group of variables of one size its own block, or divide by a typical size first.
 - **Regression test:** list the variables in `x` and set `n`. Reference values are not needed for that.
-- **`printToFile` adds lines** to a file that exists: delete it before a new run. With an empty `fileName` the lines go to the message window. The solver stops at each line.
+- **`printToFile` adds lines** to a file that exists: delete it before a new run. With an empty `fileName` the lines go to the message window. The solver stops at each line. Time and value have six significant digits.
 - **Names with numbers:** `fillNumString(3, "group")` gives group_1, group_2 and group_3. Spaces in the string are removed, except with `number = false`.
 
 ## Example

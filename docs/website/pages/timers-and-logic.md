@@ -12,8 +12,8 @@ not_applicable:
   validation: The blocks are logic. There is nothing to measure.
 checks:
 - kind: code
-  what: "Time since a condition became false while a signal rises, and while it falls (`OffTimer_DerivativeInformed`), over 16 s with five resets"
-  reference: Times of the resets by hand
+  what: "Time since a condition became false while a signal rises, and while it falls (`OffTimer_DerivativeInformed`), at ten times in 16 s"
+  reference: By hand, from the times of the five resets
   test: TRANSFORMTest.Blocks.OffTimer_Transition
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: blocks
@@ -42,13 +42,14 @@ not_covered: |
   - `OffTimer` itself. Its timer is the same as that of `OffTimer_DerivativeInformed`, without the condition on the slope.
   - `LatchHold` with a trigger that is true at the start.
   - A run that does not start at time 0.
+  - A signal that jumps at the same instant as the event.
 ---
 ## Choosing
 
 | Case | Class |
 | --- | --- |
 | Time since a condition ended, for example since a pump stopped | `OffTimer` |
-| The same, but only an end while a signal rises, or falls, counts | `OffTimer_DerivativeInformed` |
+| Time since a condition was last false and a signal began to rise, or to fall, whichever came later | `OffTimer_DerivativeInformed` |
 | Total time for which a condition has been true, for example operating hours | `TimerTotal` |
 | Time since a condition began, zero when it ends | `Timer` of `Modelica.Blocks.Logical` |
 | A trip that stays | `Logical.Latch` |
@@ -57,7 +58,7 @@ not_covered: |
 
 ## Equations
 
-{{figure timers | Outputs of six blocks for the same input. The dashed lines are the signals that the two hold blocks receive: a sine, and for SwitchHold also the constant 1.}}
+{{figure timers | An input and the outputs of five blocks. The dashed lines are the signals that the two hold blocks receive: a sine, and for SwitchHold also the constant 1.}}
 
 | Block | Output |
 | --- | --- |
@@ -73,14 +74,14 @@ not_covered: |
 - **Before the first event** the two `OffTimer` blocks give the time since the start of the run, whether the input is true or false. `SwitchHold` holds the start value of `u1` or `u3`, and `LatchHold` that of `u` if the trigger is true at the start.
 - **`Latch` has no reset.** For one with a reset use `RSFlipFlop` of `Modelica.Blocks.Logical`.
 - **The value just before the event.** If a signal jumps at the same instant at which `LatchHold` or `SwitchHold` acts, the block holds the value before the jump.
-- **`OffTimer_DerivativeInformed` needs a slope.** The tool must be able to differentiate `s`. A slope of exactly zero counts as neither rising nor falling. While `u` stays false, each new change of the slope in the chosen direction sets the time to zero again.
+- **`OffTimer_DerivativeInformed` needs a slope.** The tool must be able to differentiate `s`. A slope of exactly zero counts as neither rising nor falling. While `u` stays false, the time is set to zero again each time `s` begins to rise, or to fall.
 
 ## Use
 
 - **Time since a trip:** the input of `OffTimer` has to become *false* at the trip. Connect `not trip`, as in the example.
 - **The timer runs on.** `OffTimer` keeps counting when its input becomes true again. If the time should count only while the input is false, combine it with the input.
-- **Noise around a limit.** A condition such as `T > 100` can become true and false many times when `T` stays near the limit. Each change is an event, and it sets an `OffTimer` to zero. Use `Hysteresis` of `Modelica.Blocks.Logical` in front.
-- **Two logic blocks in a loop.** If the held value acts back on the condition without a state between them, the tool reports a loop that it cannot solve. A temperature or a level in the loop avoids it.
+- **Noise around a limit.** A condition such as `T > 100` can become true and false many times when `T` stays near the limit. Each change is an event, and each change to false sets an `OffTimer` to zero. Use `Hysteresis` of `Modelica.Blocks.Logical` in front.
+- **Feedback.** If an output acts back at once on the condition that causes it, the tool may report a loop that it cannot solve. A state in the loop, such as the temperature of a body that stores heat, breaks it.
 
 ## Example
 

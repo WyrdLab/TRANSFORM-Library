@@ -137,7 +137,7 @@ equation
     Documentation(info="<html>
 <p>Holds the variables <code>x</code> that a regression test of the model tracks, and can compare them with reference values.</p>
 <ul>
-<li>Nothing is compared unless <code>errorCalcs = true</code>; until then all errors are infinite. The errors are those of <a href=\"modelica://TRANSFORM.Utilities.ErrorAnalysis.AbsRelRMS\">AbsRelRMS</a>, with <code>x_reference</code> as the reference.</li>
+<li>Nothing is compared unless <code>errorCalcs = true</code>; until then all errors are infinite and <code>allPassed</code> is true. The errors are those of <a href=\"modelica://TRANSFORM.Utilities.ErrorAnalysis.AbsRelRMS\">AbsRelRMS</a>, with <code>x_reference</code> as the reference.</li>
 <li><code>allPassed</code> judges the whole run from <code>t_check</code> on, the first moment included: once false, it stays false.</li>
 </ul>
 </html>"));

@@ -8,11 +8,11 @@ model Conversion "Convert a signal with a unit conversion function"
       SItf.Conversions.Functions.BaseClasses.PartialConversion
     "Define conversion" annotation (choicesAllMatching=true);
   parameter Real k = 1 "Factor on the converted value, y = k*convert(u)";
-  Modelica.Blocks.Interfaces.RealInput u if use_port annotation (Placement(
+  Modelica.Blocks.Interfaces.RealInput u if use_port "Signal to be converted" annotation (Placement(
         transformation(extent={{-140,-20},{-100,20}}),
                                                      iconTransformation(extent={{-140,
             -20},{-100,20}})));
-  Modelica.Blocks.Interfaces.RealOutput y
+  Modelica.Blocks.Interfaces.RealOutput y "Converted value"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
 protected

@@ -72,7 +72,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>For your own frequencies give <code>weights</code> and <code>harmonics</code> together, with equal lengths. Otherwise <code>use_SetWeight</code> selects one of three sets for the default harmonics.</li>
-<li>The signal is not at the upper level for exactly half of the time, so its mean is not the middle of the levels.</li>
+<li>The part of the time at the upper level depends on <code>weights</code> and <code>harmonics</code>. It need not be one half, so the mean need not be the middle of the levels.</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>

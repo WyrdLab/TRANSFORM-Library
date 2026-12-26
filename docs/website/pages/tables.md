@@ -3,7 +3,7 @@ title: Tables of values
 class: TRANSFORM.Blocks.DataTable
 kind: component
 summary: These blocks hold numbers, integers or text in one place, for other components to read. One of them reads a table at a fixed point, so that a start value can come from data. Another arranges a vector as a matrix.
-limit: A table is only stored and not checked. A wrong row, column or unit gives a wrong number without a message.
+limit: The blocks do not check what the numbers mean. The value of another row or column, or a value in another unit, gives a wrong result without a message.
 scope:
   code: Interpolation, held values, order of the elements
 none:
@@ -55,7 +55,7 @@ not_covered: |
 
 ## Equations
 
-The four tables with `Table` at the end of their names calculate nothing. A component reads a value by its row $i$ and column $j$ as `data.table[i, j]`, where `data` is the name of the block.
+`DataTable`, `DataTable_Inputs`, `IntegerTable` and `StringTable` calculate nothing. A component reads a value by its row $i$ and column $j$ as `data.table[i, j]`, where `data` is the name of the block.
 
 `CombiTable1Ds_start` reads each column $c$ of a table at the point `u_start`. The first column holds the points $u_k$ and must rise. With the default, straight lines between the points:
 
@@ -69,9 +69,10 @@ $$y_{ij} = u_{(i-1)\, n_{columns} + j}$$
 
 | Case | What happens |
 | --- | --- |
-| `u_start` outside the table, default | The line through the last two points goes on, without a message |
+| `u_start` outside the table, default | The line through the two nearest points goes on, without a message |
 | The same with `verboseExtrapolation = true` | A warning |
-| `extrapolation = HoldLastPoint` | The last value |
+| `extrapolation = HoldLastPoint` | The value of the nearest point |
+| `extrapolation = Periodic` | The table repeats |
 | `extrapolation = NoExtrapolation` | The run stops with a message |
 | `CombiTable1Ds_start` without a table | The model does not start; a message says that the table is empty |
 | `ArrayToMatrix` with `n` larger than `nrows*ncolumns` | The last elements are left out, without a message |
@@ -80,9 +81,9 @@ $$y_{ij} = u_{(i-1)\, n_{columns} + j}$$
 ## Use
 
 - **Write the unit in the comment.** The tables hold plain numbers. A temperature in degrees Celsius that a component takes as kelvin gives no message.
-- **One table for start and run.** Give `CombiTable1Ds_start` and the table that is read during the run the same `data.table`, and the same `smoothness` and `extrapolation`. The start value then fits the run, as in the example.
+- **One table for start and run.** Give `CombiTable1Ds_start` and the table that is read during the run the same `data.table`, `columns`, `smoothness` and `extrapolation`, and as `u_start` the first input of the run. The start value then fits the run, as in the example.
 - **`y_start` is an array** with one element for each entry of `columns`. By default these are all columns after the first, so column 2 is `y_start[1]`.
-- **A table from a file:** set `tableOnFile = true`, `tableName` and `fileName`. Set `columns` too: its default then selects column 2 only. The format of the file is that of `Modelica.Blocks.Tables.CombiTable1Ds`.
+- **A table from a file:** set `tableOnFile = true`, `tableName` and `fileName`. Set `columns` too: its default then selects column 2 only. The file is a text or a MAT file in the format of `Modelica.Blocks.Tables.CombiTable1Ds`.
 - **`DataTable_Inputs`** takes expressions for its elements, for example `table = [time, 2*time]`. The size stays fixed.
 
 ## Example

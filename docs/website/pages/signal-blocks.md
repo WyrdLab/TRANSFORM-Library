@@ -2,13 +2,14 @@
 title: Signals and smooth steps
 class: TRANSFORM.Blocks.SmoothTransition
 kind: component
-summary: These blocks make and change signals. They switch smoothly between two signals, make ramps and steps without corners, split a signal over an array and integrate with a reset.
+summary: These blocks make and change signals. They switch smoothly between two signals, make smooth steps and rounded ramps, split a signal over an array and integrate with a reset.
 limit: The corners of `EasingRamp` are circles in the plain numbers of output and seconds. For a height far above the duration they are sharp again.
 scope:
   code: Formulas of all but two blocks
+  calculation: No refinement recorded for the integrator
 none:
+  calculation: No refinement has been recorded for `IntegratorWithReset`, the only block with a state. The solver integrates it with its tolerance. The other blocks evaluate formulas.
 not_applicable:
-  calculation: Each block evaluates a formula. Only `IntegratorWithReset` has a state, which the solver integrates with its tolerance.
   validation: The blocks are formulas for signals. There is nothing to measure.
 checks:
 - kind: code
@@ -31,10 +32,17 @@ checks:
   unit: "of the height"
   page: blocks
 - kind: code
-  what: "Rounded ramps with `use_RampSlope = true`, one of them so round that only its two arcs remain"
+  what: "Rounded ramp that falls by 10 000 with `use_RampSlope = true`, as a fraction of its height"
   reference: The same
   test: TRANSFORMTest.Blocks.EasingRamp_Sizes
-  vars: ["unitTests.x[7]", "unitTests.x[8]"]
+  vars: ["unitTests.x[7]"]
+  unit: of the height
+  page: blocks
+- kind: code
+  what: "Ramp that falls by 5 with `use_RampSlope = true`, so round that only its two arcs remain"
+  reference: The same
+  test: TRANSFORMTest.Blocks.EasingRamp_Sizes
+  vars: ["unitTests.x[8]"]
   unit: " "
   page: blocks
 - kind: code
@@ -92,7 +100,7 @@ $$y = u_2 + (u_1 - u_2)\, \frac{1}{2} \left(1 + \tanh \tan \frac{\pi x}{2\, \Del
 
 $$r = c\, \frac{d}{2} \quad (|h| > d), \qquad r = c \left(\frac{d^2}{4\, |h|} + \frac{|h|}{4}\right) \quad (|h| \le d)$$
 
-{{figure easing-ramp | Ramp that begins at 0 s and has a duration of 10 s. Dashed: without rounding. The figure uses the equations of the class.}}
+{{figure easing-ramp | Ramp with `startTime` 0 s and `duration` 10 s. Dashed: without rounding. The figure uses the equations of the class.}}
 
 **The other blocks,** with the time $t_0$ (`startTime`) and the offset $y_0$ (`offset`):
 
@@ -110,11 +118,13 @@ $$r = c\, \frac{d}{2} \quad (|h| > d), \qquad r = c \left(\frac{d^2}{4\, |h|} + 
 | Case | What happens |
 | --- | --- |
 | `ShapeFactor`: shares that do not add up to 1 within 1e-10 | The run stops with a message |
-| `EasingRamp`: `curvature` of 1 or more | The run stops with a message, except with `use_RampSlope = true`, where the arcs then meet in the middle, or at exactly 1 with a height below the duration |
+| `EasingRamp`: `curvature` of 1 or more | The run stops with a message, except at exactly 1 with a height below the duration. With `use_RampSlope = true` any value runs; the arcs grow until they meet in the middle |
 | `EasingRamp`: height of 0, or duration of 0 | A constant, or a step |
-| `SmoothTransition`: `deltax` of 0 | The run fails |
-| `Easing` with the shapes `Back` or `Elastic` | The signal goes beyond both end values. Do not use them for a value with a limit, such as a valve opening |
-| `IntegratorWithReset`: `trigger` true at the start | No reset. It acts only when `trigger` changes to true |
+| `deltax` of `SmoothTransition` or `dt` of `Easing` of 0 | The run fails |
+| The same, negative | The step goes the other way, without a message |
+| `Easing` with an `easeIn` or `easeOut` function | The slope jumps at one end. The default, `Sine.easeInOut`, starts and ends with slope 0 |
+| `Easing` with the shapes `Back` or `Elastic` | The signal goes beyond one or both end values. Do not use them for a value with a limit, such as a valve opening |
+| `IntegratorWithReset`: `trigger` true from the start | No reset. A pulse at the first instant, such as that of `SampleTrigger`, does reset it |
 
 ## Use
 
@@ -122,8 +132,8 @@ $$r = c\, \frac{d}{2} \quad (|h| > d), \qquad r = c \left(\frac{d^2}{4\, |h|} + 
 - **`dt` of `Easing` is half of the duration.** A step of 10 s needs `dt = 5`.
 - **Large signals in `EasingRamp`.** For a power of 1e6 W in 10 s the corners are so sharp that they do not help the solver, and the straight part is $1/(1 - c)$ times as steep as $h/d$: twice with the default. Make a ramp of height 1 and multiply it, as in the example.
 - **`use_RampSlope = true`** keeps the slope $h/d$. The rise then begins before `startTime` and ends later by the same time.
-- **`offset` of `ExponentialDecay` is the start value,** not a value that is added. The half-life is $\ln 2/\lambda$.
-- **Shares of `ShapeFactor`:** divide rounded numbers by their sum. The elements of `dSF` have to add up to 0.
+- **`offset` of `ExponentialDecay` is the start value,** not a value that is added. The distance from the final value halves every $\ln 2/\lambda$.
+- **Shares of `ShapeFactor`:** divide rounded numbers by their sum. The elements of `dSF` have to add up to 0. A share below 0 gives no message.
 - **Integrator:** `reset` selects where the new value comes from. The default is no reset, and then the block has no input `trigger`.
 
 ## Example
@@ -132,4 +142,4 @@ The power of a heater doubles smoothly between 10 and 70 s and is split over fou
 
 {{code signal-blocks.mo}}
 
-The outer volumes get 12.5 kW at first and 25 kW at the end, the inner ones three times as much. The energy reaches 10 MJ at 70 s and is 6 MJ at the end, 30 s at 200 kW.
+The outputs of `shape` are in units of 100 kW, like the power. The outer volumes get 0.125 at first and 0.25 at the end, the inner ones three times as much. The energy reaches 10 MJ just before the reset at 70 s and is 6 MJ at the end, 30 s at 200 kW.

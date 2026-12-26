@@ -17,6 +17,6 @@ algorithm
     result := result + delimeter;
   end if;
   annotation (Documentation(info="<html>
-<p>Joins strings into one, with <code>delimeter</code> between them.</p>
+<p>Joins strings into one, with <code>delimeter</code> between them. <code>delimeterBound</code> can add it at one or both ends too: <code>concatenate({&quot;p&quot;,&quot;T&quot;}, &quot;, &quot;)</code> gives <code>p, T</code>.</p>
 </html>"));
 end concatenate;

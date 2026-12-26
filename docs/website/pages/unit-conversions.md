@@ -2,7 +2,7 @@
 title: Unit conversions
 class: TRANSFORM.Units.Conversions.Functions.Temperature_K.to_degC
 kind: function
-summary: These functions convert numbers between SI units and other units, among them those common in the United States. A model does the same for a signal. The package `Units` also holds the types of quantities that the Modelica Standard Library does not have.
+summary: These functions convert numbers between SI units and other units, among them those common in the United States. A model does the same for a signal. The package `Units` also holds types of quantities for declarations.
 limit: Inputs and outputs are plain numbers without a unit. No tool finds a wrong choice of function.
 scope:
   code: All units, both directions, against their definitions
@@ -130,7 +130,7 @@ These units exist in several versions. The functions use:
 - **`Conversion`:** choose the function with `redeclare function convert = ...`. Without a choice the model does not translate. The factor `k` acts after the offset.
 - **A unit in a parameter window:** most tools can show and take a parameter in a display unit such as bar. The functions are for data in code and for signals.
 
-**Types of quantities.** `Units` holds types for quantities without a type in the Modelica Standard Library, for example `NonDim`, `MassFlux`, `HydraulicResistance`, `CoefficientOfMassTransfer`, `HenrysLawCoefficient`, `NeutronFlux`, `Dose` and `ExtraPropertyFlowRate`. Declare a variable with them, and the unit check of the tool covers it: `TRANSFORM.Units.MassFlux G`. `PowerDensity`, `ExtraProperty` and `IsobaricExpansionCoefficient` have a lower limit of 0.
+**Types of quantities.** `Units` holds the types that the library adds to those of the Modelica Standard Library, for example `MassFlux`, `HydraulicResistance`, `DiffusionResistance`, `CoefficientOfMassTransfer`, `HenrysLawCoefficient` and `ExtraPropertyFlowRate`. A variable declared with one of them, such as `TRANSFORM.Units.MassFlux G`, takes part in the unit check of the tool. `PowerDensity`, `ExtraProperty` and `IsobaricExpansionCoefficient` have a lower limit of 0.
 
 ## Example
 

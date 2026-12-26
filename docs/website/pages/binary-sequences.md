@@ -12,51 +12,51 @@ not_applicable:
   validation: The blocks make defined signals. There is nothing to measure.
 checks:
 - kind: code
-  what: "`PRBS` with 4 bits and own start values, two and a half periods"
+  what: "Level of `PRBS` with 4 bits and own start values, at 22 times in two and a half periods"
   reference: Division of polynomials with coefficients 0 and 1, calculated outside Modelica
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[1]"]
   page: blocks
 - kind: code
-  what: "Number of ones, and of ones with another one three steps later, in the sequences of `PRBS` for 2, 3 and 5 to 11 bits"
+  what: "Sequences of `PRBS` for 2, 3 and 5 to 11 bits: weighted sums of the number of ones, and of ones with another one three steps later"
   reference: Known counts of a sequence of maximal length
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: blocks
 - kind: code
-  what: "`PRTS` with 3 digits, nearly three periods"
+  what: "Level of `PRTS` with 3 digits, at 22 times in nearly three periods"
   reference: Recurrence modulo 3, calculated outside Modelica
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[2]"]
   page: blocks
 - kind: code
-  what: "Number of pairs of values other than zero in the sequences of `PRTS` for 4 to 6 digits"
+  what: "Sequences of `PRTS` for 4 to 6 digits: weighted sum of the number of pairs of values other than zero"
   reference: Known count of a sequence of maximal length
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[6]"]
   page: blocks
 - kind: code
-  what: "Level of `MFBS` less than 0.2 ms before and after its changes, in two periods of 1 s: default harmonics with two sets of weights, and the harmonics 1 and 3"
+  what: "Level of `MFBS` less than 0.2 ms before and after selected changes in the first and second period of 1 s: default harmonics with two sets of weights, and the harmonics 1 and 3"
   reference: Roots of the sum of cosines, calculated outside Modelica
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   unit: " "
   page: blocks
 - kind: code
-  what: "Share of the period that the same three signals spend at the upper level"
+  what: "Time that the same three signals spend at the upper level, also over one whole period"
   reference: The same roots
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   unit: " "
   page: blocks
 - kind: code
-  what: "Integral of `MFBS` over time: four cosines with own weights, and seven cosines with the three sets of weights"
+  what: "Integral of `MFBS` over time: four cosines with own weights, and the weighted sum of three signals with the three sets of weights and the harmonics 1, 2, 3, 5, 8, 13 and 20"
   reference: The roots of these sums
   test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
   vars: ["unitTests.x[7]", "unitTests.x[8]"]
   page: blocks
 - kind: code
-  what: "Integral of `MFBS` over 100 and 297 periods"
+  what: "Integral of `MFBS` over up to 96 and 286 periods"
   reference: Changes of the level by hand
   test: TRANSFORMTest.Blocks.Sequence_PeriodStarts
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -69,6 +69,7 @@ checks:
   page: blocks
 not_covered: |
   - The default generators of `PRBS` for 12 to 15 bits and of `PRTS` for 7 and 8 digits.
+  - `MFBS` with the default harmonics and the second set of weights.
   - Generators of your own that repeat too soon.
   - The spectrum of the signals, and a frequency response found with them.
 references:
@@ -79,8 +80,8 @@ references:
 | Case | Class |
 | --- | --- |
 | Frequencies over a wide range, all about equally strong | `PRBS` |
-| The same for a system that is not quite linear: errors that depend on the square of the signal fall on frequencies that the signal does not contain | `PRTS` |
-| A few chosen frequencies, each as strong as possible | `MFBS` |
+| The same for a system that is not quite linear. The signal has only odd harmonics, and the square of its swing around the middle level only even ones, so the two can be told apart | `PRTS` |
+| A few chosen frequencies | `MFBS` |
 
 ## Equations
 
@@ -111,7 +112,8 @@ It falls to 71 % at $0.44\, f$ and to zero at $f$.
 ## Assumptions and limits
 
 - **Bits:** 2 to 15 for `PRBS` and 3 to 8 for `PRTS`. Other values stop the run with a message, unless you give your own `generator`.
-- **Own generators** are not checked. A bad one gives a sequence that repeats too soon.
+- **Own generators** are not checked for the length of the sequence. A bad one repeats too soon.
+- **`freqHz` and `period`** must be above zero. There is no message for it.
 - **`seed`** chooses where in the sequence the signal begins. It must not be all zeros, or the run stops with a message.
 - **Weights of `MFBS`** must add up to more than zero, or the run stops with a message. The signal then begins at the upper level.
 - **Every change is an event** at which the solver stops and starts again. With the default harmonics `MFBS` has 56, 50 or 96 changes in a period for the three sets of weights.
@@ -121,7 +123,7 @@ It falls to 71 % at $0.44\, f$ and to zero at $f$.
 ### Setting the signal up
 
 1. **Period:** the reciprocal of the lowest frequency you need. For `PRBS` this is $N/f$.
-2. **Highest frequency:** about $0.44\, f$ for `PRBS`, the largest of `harmonics` over the period for `MFBS`.
+2. **Highest frequency for the analysis:** about $0.44\, f$ for `PRBS`, the largest of `harmonics` over the period for `MFBS`. All signals also contain higher ones.
 3. **Levels:** `amplitude` is the *difference* between neighboring levels. By default the two-level signals jump between `offset` and `offset + amplitude`, on one side only. Set `bias = -0.5` to center them.
 4. **Run time:** wait until the start-up has died out, then use one or more whole periods.
 
@@ -135,17 +137,17 @@ It falls to 71 % at $0.44\, f$ and to zero at $f$.
 | 2 | 0.19 to 0.26 | 71 % | 0.0032 $T$ |
 | 3 | 0.08 to 0.31, rising with the frequency | 65 % | 0.0007 $T$ |
 
-For your own set, give `weights` and `harmonics` together, with equal lengths.
+For your own set, give `weights` and `harmonics` together, with equal lengths. The signal also contains other harmonics, and a chosen one can turn out weak. Check its amplitude, as `a` in the example does.
 
 ### Mistakes that give no message
 
-- **The mean is not the middle.** `PRBS` is at the upper level for one step more than at the lower one. `MFBS` spends 47, 50 or 44 % of the time there with the three sets of weights. With `bias = -0.5` the mean is thus up to 6 % of `amplitude` away from `offset`. For a level that drifts, such as that of a tank, change `bias` to minus the share of the upper level.
+- **The mean is not the middle.** `PRBS` is at the upper level for one step more than at the lower one, the part $2^{n-1}/N$ of the time. `MFBS` spends 47.3, 49.5 or 44.1 % of the time there with the three sets of weights. With `bias = -0.5` the mean therefore differs from `offset`. If this matters, as for the level of a tank, which then drifts, set `bias` to minus this part.
 - **A device that is too slow** for the shortest time between two changes does not follow the signal. Use the motion it really makes as the input of your analysis.
 - **Output interval.** An interval longer than the shortest step loses changes in the stored result.
 
 ## Example
 
-A first-order system with a time constant of 5 s is excited at three frequencies: 1, 3 and 9 cycles in 100 s. The integrals over the second period give the gain at each of them.
+The gain of a first-order system with a time constant of 5 s is wanted at three frequencies: 1, 3 and 9 cycles in 100 s. The integrals over the second period give the gain at each of them.
 
 {{code binary-sequences.mo}}
 
@@ -153,4 +155,4 @@ The gains at the end are 0.954, 0.728 and 0.333. The exact ones are $1/\sqrt{1 +
 
 ## Implementation
 
-The times of the changes of `MFBS` are found before the run, as the places where the sum of cosines changes its sign, and not on a grid of points. A place where the sum only touches zero is no change. Two changes closer than about $10^{-5}\, T$ divided by the largest harmonic can be missed.
+The times of the changes of `MFBS` are found before the run, as the places where the sum of cosines changes its sign, and not on a grid of points. A place where the sum only touches zero, or passes it by less than $10^{-12}$ of the weights, is no change. Two changes closer than about $10^{-5}\, T$ divided by the largest harmonic can be missed.

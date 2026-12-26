@@ -1,0 +1,20 @@
+<svg id="hxS" viewBox="0 0 760 300" role="img" aria-label="Thermal conductivity of helium-xenon mixtures over the molar mass"></svg>
+<div class="ctl"><label for="hxM">Molar mass: <b id="hxMO"></b><input id="hxM" type="range" min="4.0026" max="131.293" step="any" value="40"></label><label for="hxT">Temperature: <b id="hxTO"></b><input id="hxT" type="range" min="300" max="1300" step="10" value="900"></label></div>
+<p class="read" id="hxO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const a=4.0026,b=131.293,Ms=[a,2*a*b/(a+b),b],sg=[2.576,(2.576+4.055)/2,4.055],ep=[10.22,Math.sqrt(10.22*229),229],B=1.095,c1=(a+b)**2/(4*a*b),c2=(a-b)**2/(a*b),c3=(12/5*B+1)/12;
+const lam=(T,y)=>{const x=1-y,l=[0,1,2].map(i=>{const t=T/ep[i],O=1.16145*t**-.14874+.52487*Math.exp(-.7732*t)+2.16178*Math.exp(-2.43787*t);return .083224*Math.sqrt(T/Ms[i])/(sg[i]**2*O)}),A=1.0805+.0126*Math.log(T/ep[1]),w=[y*y,2*y*x,x*x],
+ U=[4/15*A-c3*a/b+c2/2,4/15*A*c1*l[1]**2/(l[0]*l[2])-c3-5/(32*A)*(12/5*B-5)*c2,4/15*A-c3*b/a+c2/2],Z=w[0]*U[0]+w[1]*(4/15*A*(c1*(l[1]/l[0]+l[1]/l[2])-1)-c3)+w[2]*U[2],f=1.00735-.0823*y+.1128*y/(y+.2876);
+ return f*(1+Z)/(w[0]*(1+U[0])/l[0]+w[1]*(1+U[1])/l[1]+w[2]*(1+U[2])/l[2])};window.heXe=lam;
+const yOf=M=>Math.min(1,Math.max(0,(b-M)/(b-a)));
+function draw(){const s=small.matches,W=s?360:760,H=s?270:300,L=s?48:60,R=W-14,T0=26,Bt=H-44,M=+$('hxM').value,T=+$('hxT').value;$('hxS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('hxS').style.setProperty('--fs',s?'14px':'13px');
+ const top=.5,X=m=>L+m/135*(R-L),Y=k=>Bt-k/top*(Bt-T0);let o='';for(const k of[0,.1,.2,.3,.4,.5])o+=`<line x1="${L}" x2="${R}" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(k)+4}" text-anchor="end">${k}</text>`;for(const m of s?[4,40,80,131]:[4,20,40,60,80,100,120,131])o+=`<text class="m" x="${X(m)}" y="${Bt+20}" text-anchor="middle">${m}</text>`;
+ let p='';for(let i=0;i<=120;i++){const m=a+(b-a)*(i/120)**2;p+=(i?'L':'M')+X(m).toFixed(1)+' '+Y(lam(T,yOf(m))).toFixed(1)}
+ const y=yOf(M),k=lam(T,y),Xh=y*a/M;o+=`<path d="${p}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(M)}" cy="${Y(k)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/><text class="m" x="4" y="14">Conductivity in W/(m·K)</text><text class="m" x="${R}" y="${Bt+38}" text-anchor="end">Molar mass in g/mol</text>`;
+ $('hxS').innerHTML=o;$('hxMO').textContent=M.toFixed(1)+' g/mol';$('hxTO').textContent=T+' K';
+ $('hxO').innerHTML=`<b>${(100*y).toFixed(1)} %</b> of the molecules are helium: <code>reference_X = {${Xh.toFixed(4)}, ${(1-Xh).toFixed(4)}}</code>. Conductivity <b>${k.toPrecision(3)}</b> W/(m·K), heat capacity <b>${(2500*8.31446/M).toFixed(0)}</b> J/(kg·K).`}
+$('hxM').oninput=draw;$('hxT').oninput=draw;small.onchange=draw;draw();
+}
+</script>

@@ -51,7 +51,7 @@ equation
 <p>Splits a signal over an array, for example a power over the volumes of a fuel pin: <code>y = u*(SF_start + dSF)</code>. <code>SF_start</code> is the shape at the start and <code>dSF</code> its change during the run.</p>
 <h4>Use</h4>
 <ul>
-<li>The elements of <code>SF_start</code> must add up to 1 and those of <code>dSF</code> to 0, or the run stops with a message. Only rounding errors are allowed, so divide a shape of rounded numbers by its sum.</li>
+<li>The elements of <code>SF_start</code> must add up to 1 and those of <code>dSF</code> to 0, or the run stops with a message. Only rounding errors are allowed, so divide a shape of rounded numbers by its sum. Only the sum is checked: a negative share gives no message.</li>
 </ul>
 </html>"));
 end ShapeFactor;

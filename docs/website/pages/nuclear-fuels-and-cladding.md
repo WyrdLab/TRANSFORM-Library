@@ -134,7 +134,7 @@ The enthalpy is the integral of the heat capacity, zero at 25 °C.
 - Redeclare the material of a [fuel rod](../../Nuclear/FuelModels/Regions_3_FD2DCyl.html) or of a [divided solid](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html): `redeclare package Material_1 = TRANSFORM.Media.Solids.UO2`.
 - **Porosity:** `package Fuel = TRANSFORM.Media.Solids.UO2(porosity=0.1)` gives a material with 10 % pores. At 1000 K the conductivity falls from 3.47 to 3.01 W/(m·K). In `UO2` the density follows. In `UC` and `UN` (default 0) `porosity` lowers only the conductivity, and the mass stays that of the solid without pores.
 - **Mass:** a solid keeps the mass that it has with the density at 25 °C. Give its cold size. `UN` uses its density for 1000 K, 14 093 instead of 14 333 kg/m³; `UN(use_constantDensity=false)` uses the formula.
-- **Irradiated fuel:** extend the package and redeclare `thermalConductivity` with an equation that holds for your burnup. [Materials of your own](CustomSolids/Lambda_20_d_7990_cp_500.html) shows how.
+- **Irradiated fuel:** write a package that takes density, heat capacity and enthalpy from `UO2` and has a conductivity that holds for your burnup. [Materials of your own](CustomSolids/Lambda_20_d_7990_cp_500.html#change-one-property) shows how.
 
 ## Example
 
