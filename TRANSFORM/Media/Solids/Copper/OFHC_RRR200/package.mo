@@ -110,7 +110,7 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>Heat capacity: within 1.3 % of [NIST] from 20 to 300 K and of [NIST-JANAF] from 298 to 800 K.</li>
+<li>Heat capacity: within 1.3 % of [NIST] from 30 to 300 K and of [NIST-JANAF] from 298 to 800 K.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 <li>Conductivity: from 60 to 300 K within 3 % of the values for ratios of 150 and 300 [NIST], from 400 K the recommended values for pure copper [Ho1972].</li>
 <li>Below 50 K the conductivity is held, whereas that of copper still rises.</li>
