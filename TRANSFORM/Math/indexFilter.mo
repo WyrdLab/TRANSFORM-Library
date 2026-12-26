@@ -9,9 +9,19 @@ protected
   Integer nT = size(target,1);
   Integer j = 0;
   Integer val;
+  Integer n "# of times an element of target is in source";
   constant String message="indexFilter: every element of target must be in source, and none twice";
 algorithm
   assert(nS>nT,"source array must be larger than target array");
+  for i in 1:nT loop
+    n := 0;
+    for k in 1:nS loop
+      if source[k] == target[i] then
+        n := n + 1;
+      end if;
+    end for;
+    assert(n == 1, message);
+  end for;
   for i in 1:nS loop
     val := Modelica.Math.Vectors.find(source[i], target);
     if contained then

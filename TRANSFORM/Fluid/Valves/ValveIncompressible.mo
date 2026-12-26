@@ -14,7 +14,7 @@ model ValveIncompressible "Valve for (almost) incompressible fluids"
   //SI.AbsolutePressure dp_turbulent_=if not use_Re then dp_small else
   //  max(dp_small, m_flow_turbulent^2/(max(relativeFlowCoefficient,0.001)^2*Av^2*(Medium.density(state_a) + Medium.density(state_b))/2));
   // substitute m_flow_turbulent into dp_turbulent
-  SI.AbsolutePressure dp_turbulent = if not use_Re then dp_small else
+  SI.AbsolutePressure dp_turbulent = if not use_Re or noEvent(abs(Av) <= Modelica.Constants.small) then dp_small else
     max(dp_small, (Medium.dynamicViscosity(state_a) + Medium.dynamicViscosity(state_b))^2*pi/8*Re_turbulent^2
                   /(max(relativeFlowCoefficient,0.001)*Av*(Medium.density(state_a) + Medium.density(state_b)))) "Pressure drop below which the flow curve is regularized";
 protected

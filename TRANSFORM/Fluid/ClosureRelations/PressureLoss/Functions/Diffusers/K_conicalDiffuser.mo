@@ -57,7 +57,7 @@ algorithm
       K := (1.205 - 0.20*sqrt((a_deg - 60.0)/120.0))*(1.0 - beta2)^2;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a gradual expansion (conical diffuser) per Rennels &amp; Hudson (2012),
 referenced to the velocity head in the smaller (inlet) cross-section, i.e. used as
 <code>dp = K*m_flow^2/(2*rho*min(A)^2)</code>.</p>

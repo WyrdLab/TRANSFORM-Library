@@ -38,7 +38,7 @@ algorithm
         index);
       atomicNumber := TRANSFORM.Utilities.Strings.index(symbol, TRANSFORM.PeriodicTable.SimpleTable.symbol);
 
-      assert(atomicNumber > 0, where + "no element at character " + String(index) + ", \"" + symbol + "\". A formula consists of element symbols and whole numbers, without brackets.");
+      assert(atomicNumber > 0, where + "no element at character " + String(index) + ", \"" + symbol + "\". A formula consists of element symbols and whole numbers, without brackets. A number directly follows its element, without a space.");
       index := index + 1;
     else
       index := index + 2;
@@ -58,14 +58,13 @@ algorithm
         multiplier := 10*multiplier + digit;
         counted := true;
         index := index + 1;
-      elseif symbol == " " then
-        digit := 0;
-        index := index + 1;
       end if;
     end while;
     if not counted then
       multiplier := 1;
     end if;
+    // Spaces between two elements. A number after a space is refused above: "NaBr 2H2O" is not NaBr2H2O
+    index := Modelica.Utilities.Strings.Advanced.skipWhiteSpace(chemicalFormula, index);
 
     // No message for an element that is there zero times
     assert(periodicTable.MM[atomicNumber] < 1 or multiplier == 0, where + periodicTable.symbol[atomicNumber] + " has no standard atomic weight. Calculate the molar mass with the mass of the isotope.");
@@ -78,7 +77,7 @@ algorithm
 <h4>Use</h4>
 <ul>
 <li>Upper and lower case letters count: <code>CO</code> is carbon monoxide, <code>Co</code> is cobalt.</li>
-<li>The formula consists of element symbols and whole numbers, without brackets or charges. Write <code>CaO2H2</code> for calcium hydroxide. A number 0 counts as no atom.</li>
+<li>The formula consists of element symbols and whole numbers, without brackets or charges. Write <code>CaO2H2</code> for calcium hydroxide. Spaces may stand between elements, but a number directly follows its element: <code>CaSO4 2H2O</code> stops the run, write <code>CaSO4H4O2</code>. A number 0 counts as no atom.</li>
 <li>An element without a standard atomic weight, such as Tc or Pu, stops the run, because its mass depends on the isotope.</li>
 </ul>
 </html>"));

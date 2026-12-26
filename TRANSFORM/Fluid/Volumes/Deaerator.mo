@@ -16,6 +16,7 @@ model Deaerator "Deaerator vessel model with a liquid level"
         Modelica.Media.Water.StandardWater
     constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final level=geometry.level,
+    final saturatedLiquid=not use_VaporMass,
     V_total=geometry.V,
     m(start=geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + (if use_VaporMass then geometry.V_vapor_start*
           Medium.dewDensity(Medium.setSat_p(p_start)) else 0)),
@@ -24,7 +25,10 @@ model Deaerator "Deaerator vessel model with a liquid level"
           Medium.setSat_p(p_start)) - p_start) else 0)),
     level_start=geometry.level_0,
     T_start=Medium.saturationTemperature(p_start),
-    h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
+    h_start=if use_VaporMass then (geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start))*Medium.bubbleEnthalpy(
+        Medium.setSat_p(p_start)) + geometry.V_vapor_start*Medium.dewDensity(Medium.setSat_p(p_start))*Medium.dewEnthalpy(
+        Medium.setSat_p(p_start)))/(geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + geometry.V_vapor_start*
+        Medium.dewDensity(Medium.setSat_p(p_start))) else Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
     medium(phase(start = if (h_start < Medium.bubbleEnthalpy(Medium.setSat_p(p_start)) or h_start > Medium.dewEnthalpy(Medium.setSat_p(p_start)) or p_start >
              Medium.fluidConstants[1].criticalPressure) then 1 else 2)));
   input SI.Density d_wall=0 "Density of wall" annotation (Dialog(group="Inputs"));
@@ -58,9 +62,9 @@ model Deaerator "Deaerator vessel model with a liquid level"
         iconTransformation(extent={{-10,-90},{10,-70}})));
   BaseClasses.Summary_Deaerator summary(
     p=medium.p,
-    h_in=actualStream(feed.h_outflow),
-    h_out_steam=actualStream(steam.h_outflow),
-    h_out_condensate=actualStream(drain.h_outflow),
+    h_in=noEvent(actualStream(feed.h_outflow)),
+    h_out_steam=noEvent(actualStream(steam.h_outflow)),
+    h_out_condensate=noEvent(actualStream(drain.h_outflow)),
     m_flow_in=feed.m_flow,
     m_flow_out_steam=-steam.m_flow,
     m_flow_out_condensate=-drain.m_flow,

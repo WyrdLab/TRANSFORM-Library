@@ -8,7 +8,7 @@ model BoilerDrum "Boiler drum model with separate liquid and vapor states"
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.Cylinder
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.GenericVolume
     "Shape and dimensions" annotation (Dialog(group="Geometry"), choicesAllMatching=true);
-  Geometry geometry(V_liquid=V_liquid) "Shape and dimensions"
+  Geometry geometry(V_liquid=V_liquid, level_start=level_start) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-78,82},{-62,98}})));
   extends BaseClasses.PartialTwoVolume_wlevel(
   redeclare replaceable package Medium =
@@ -20,14 +20,23 @@ model BoilerDrum "Boiler drum model with separate liquid and vapor states"
     p_liquid_start=p_vapor_start,
     T_liquid_start=Medium.saturationTemperature(p_liquid_start),
     T_vapor_start=Medium.saturationTemperature(p_vapor_start),
-    h_liquid_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_liquid_start)),
-    h_vapor_start=Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)),
-    medium_liquid(phase(start=if (h_liquid_start < Medium.bubbleEnthalpy(
+    h_liquid_start=if T_liquid_start < Medium.saturationTemperature(p_liquid_start) - 1e-3 then Medium.specificEnthalpy_pTX(
+        p_liquid_start, T_liquid_start, X_liquid_start) else Medium.bubbleEnthalpy(Medium.setSat_p(p_liquid_start)),
+    h_vapor_start=if T_vapor_start > Medium.saturationTemperature(p_vapor_start) + 1e-3 then Medium.specificEnthalpy_pTX(
+        p_vapor_start, T_vapor_start, X_vapor_start) else Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)),
+    // From the enthalpies: at the boiling point the temperature does not say whether a region holds liquid or vapor
+    medium_liquid(
+      h(start=h_liquid_start),
+      d(start=Medium.density_phX(p_liquid_start, h_liquid_start, X_liquid_start)),
+      phase(start=if (h_liquid_start < Medium.bubbleEnthalpy(
             Medium.setSat_p(p_liquid_start)) or h_liquid_start >
             Medium.dewEnthalpy(Medium.setSat_p(p_liquid_start)) or
             p_liquid_start > Medium.fluidConstants[1].criticalPressure) then 1
              else 2)),
-    medium_vapor(phase(start=if (h_vapor_start < Medium.bubbleEnthalpy(
+    medium_vapor(
+      h(start=h_vapor_start),
+      d(start=Medium.density_phX(p_vapor_start, h_vapor_start, X_vapor_start)),
+      phase(start=if (h_vapor_start < Medium.bubbleEnthalpy(
             Medium.setSat_p(p_vapor_start)) or h_vapor_start >
             Medium.dewEnthalpy(Medium.setSat_p(p_vapor_start)) or p_vapor_start >
             Medium.fluidConstants[1].criticalPressure) then 1 else 2)));
@@ -190,13 +199,13 @@ equation
   end for;
   // Trace substance moves with the mass between the regions: vapor that condenses, in the bulk or at
   // the surface, takes C_vapor to the liquid, as in the mass balance above.
-  mCb_vapor = m_flow_riser_vapor*actualStream(riserPort.C_outflow) +
-    m_flow_eBulk*C_liquid + steamPort.m_flow*actualStream(steamPort.C_outflow) -
+  mCb_vapor = m_flow_riser_vapor*noEvent(actualStream(riserPort.C_outflow)) +
+    m_flow_eBulk*C_liquid + steamPort.m_flow*noEvent(actualStream(steamPort.C_outflow)) -
     (m_flow_cBulk + m_flow_cSurface)*C_vapor;
-  mCb_liquid = feedwaterPort.m_flow*actualStream(feedwaterPort.C_outflow) +
-    m_flow_riser_liquid*actualStream(riserPort.C_outflow) + (m_flow_cBulk +
-    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*actualStream(downcomerPort.C_outflow)
-     + blowdownPort.m_flow*actualStream(blowdownPort.C_outflow) - m_flow_eBulk*
+  mCb_liquid = feedwaterPort.m_flow*noEvent(actualStream(feedwaterPort.C_outflow)) +
+    m_flow_riser_liquid*noEvent(actualStream(riserPort.C_outflow)) + (m_flow_cBulk +
+    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*noEvent(actualStream(downcomerPort.C_outflow))
+     + blowdownPort.m_flow*noEvent(actualStream(blowdownPort.C_outflow)) - m_flow_eBulk*
     C_liquid;
   m_flow_eBulk = mediaProps_liquid.x_abs*medium_liquid.d*V_liquid/tau_eBulk;
   m_flow_cBulk = (1 - mediaProps_vapor.x_abs)*medium_vapor.d*V_vapor/tau_cBulk;
@@ -210,17 +219,17 @@ equation
      - mediaProps_vapor.h_lsat);
   // Not drier than the riser flow itself. The limit above 0 is for eta_sep = 0 with a riser flow without steam.
   x_abs_riserSep = smooth(0, noEvent(max(1 - (medium_vapor.d/medium_liquid.d)^eta_sep, max(x_abs_riser, Modelica.Constants.eps))));
-  h_riser = actualStream(riserPort.h_outflow);
-  x_abs_riser = smooth(0, if m_flow_riser >= 0 then (if h_riser >
+  h_riser = noEvent(actualStream(riserPort.h_outflow));
+  x_abs_riser = noEvent(if m_flow_riser >= 0 then (if h_riser >
     mediaProps_vapor.h_lsat then (h_riser - mediaProps_vapor.h_lsat)/(
     mediaProps_vapor.h_vsat - mediaProps_vapor.h_lsat) else 0) else
     mediaProps_liquid.x_abs);
-  h_riserSepLiq = smooth(0, if m_flow_riser >= 0 then (if h_riser >
+  h_riserSepLiq = noEvent(if m_flow_riser >= 0 then (if h_riser >
     mediaProps_vapor.h_lsat then mediaProps_vapor.h_lsat else h_riser) else
     medium_liquid.h);
   m_flow_riser = riserPort.m_flow;
-  m_flow_riser_vapor = smooth(0, if m_flow_riser >= 0 then x_abs_riser*
-    m_flow_riser/x_abs_riserSep else 0);
+  m_flow_riser_vapor = smooth(0, noEvent(if m_flow_riser >= 0 then x_abs_riser*
+    m_flow_riser/x_abs_riserSep else 0));
   m_flow_riser_liquid = m_flow_riser - m_flow_riser_vapor;
   // Boundary conditions
   medium_vapor.p = medium_liquid.p;
@@ -273,6 +282,7 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
+<li>The drum starts at <code>level_start</code> with saturated liquid and saturated vapor, unless <code>T_liquid_start</code> is below or <code>T_vapor_start</code> above the boiling point, or the start enthalpies are given.</li>
 <li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none. The run then stops at the start with <code>energyDynamics=FixedInitial</code>; with a free start the wall has the temperature at which its heat flows balance, which not every tool can start.</li>
 </ul>
 </html>"));

@@ -6,15 +6,15 @@ function K_6
   input SItf.NonDim x_abs "Absolute quality";
   output Real K "Correction factor";
 algorithm
-  if x_abs > 0 then
-    K := q_rc_avg/q_rc_max;
+  if x_abs > 0 and abs(q_rc_max) > 1 then
+    K := max(0, q_rc_avg/q_rc_max);
   else
     K := 1;
   end if;
   annotation (Documentation(info="<html>
 <p>Factor on the critical heat flux of the look-up table for a heat flux that changes around the rod or across the bundle [IAEA-TECDOC-1203, Table 3.3].</p>
 <h4>Equations</h4>
-<pre>K = q_rc_avg/q_rc_max      for x_abs &gt; 0
+<pre>K = q_rc_avg/q_rc_max      for x_abs &gt; 0 and abs(q_rc_max) &gt; 1 W/m2, not below 0
 K = 1                      otherwise</pre>
 <h4>Assumptions and limits</h4>
 <ul>

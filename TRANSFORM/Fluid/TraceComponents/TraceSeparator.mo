@@ -6,26 +6,25 @@ model TraceSeparator "Separator model that moves trace substances to a carrier f
   replaceable package Medium_carrier =
     Modelica.Media.Interfaces.PartialMedium "Medium of the carrier fluid" annotation (
       choicesAllMatching=true);
-  Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium, m_flow(
-        min=0)) "Fluid port a (design inlet)"
+  // No limits of m_flow: a tool may take them as a fact and leave a reversed flow out of the mixing
+  Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium) "Fluid port a (design inlet)"
     annotation (Placement(transformation(extent={{-110,50},{-90,70}}),
         iconTransformation(extent={{-110,50},{-90,70}})));
-  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium, m_flow(
-        max=0)) "Fluid port b (design outlet)"
+  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b (design outlet)"
     annotation (Placement(transformation(extent={{90,50},{110,70}}),
         iconTransformation(extent={{90,50},{110,70}})));
   Interfaces.FluidPort_Flow port_a_carrier(redeclare package Medium =
-        Medium_carrier, m_flow(min=0)) "Carrier fluid inlet"
+        Medium_carrier) "Carrier fluid inlet"
     annotation (Placement(transformation(extent={{-110,-70},{-90,-50}}),
         iconTransformation(extent={{-110,-70},{-90,-50}})));
   Interfaces.FluidPort_Flow port_b_carrier(redeclare package Medium =
-        Medium_carrier, m_flow(max=0)) "Carrier fluid outlet, with the separated substances"
+        Medium_carrier) "Carrier fluid outlet, with the separated substances"
     annotation (Placement(transformation(extent={{90,-70},{110,-50}}),
         iconTransformation(extent={{90,-70},{110,-50}})));
   parameter Boolean use_port_sepFluid=true
     "= false without port_sepFluid: no fluid is separated" annotation (Evaluate=true, HideResult=true, choices(checkBox=true));
   Interfaces.FluidPort_Flow port_sepFluid(redeclare package Medium = Medium,
-      m_flow(max=0)=-m_flow_sep,
+      m_flow=-m_flow_sep,
       h_outflow=port_b.h_outflow,
       Xi_outflow=port_b.Xi_outflow,
       C_outflow=port_b.C_outflow) if use_port_sepFluid "Outlet of the fluid given by m_flow_sepFluid"
@@ -66,6 +65,7 @@ protected
   SItf.ExtraProperty[Medium_carrier.nC] Cs_in_carrier=inStream(port_a_carrier.C_outflow)
     "Trace substances flowing in at port_a_carrier";
   SI.MassFlowRate m_flow_sep=if use_port_sepFluid then m_flow_sepFluid else 0 "Flow that leaves at port_sepFluid";
+  SItf.ExtraPropertyFlowRate[Medium.nC] mC_flows_in "Flow rate of substances that enters at port_a, nothing with a reversed flow";
   SItf.NonDim x_carrier=port_a_carrier.m_flow/m_flow_small_carrier;
   Real share_per_flow(unit="s/kg")=smooth(0, noEvent(if x_carrier >= 1 then 1/max(port_a_carrier.m_flow, m_flow_small_carrier) elseif x_carrier > 0 then x_carrier*(3 - 2*x_carrier)/m_flow_small_carrier else 0.0))
     "share_carrier/port_a_carrier.m_flow, without 0/0 at rest";
@@ -81,11 +81,12 @@ equation
   end for;
   // Equations, not an algorithm: OpenModelica gave the result of an algorithm several output steps late.
   for k in 1:Medium_carrier.nC loop
-    port_b_carrier.C_outflow[k] = Cs_in_carrier[k] + share_per_flow*sum(if iCar[i] == k then eta[i]*mC_flows[iSep[i]] else 0 for i in 1:nSep);
+    port_b_carrier.C_outflow[k] = Cs_in_carrier[k] + share_per_flow*sum(if iCar[i] == k then eta[i]*mC_flows_in[iSep[i]] else 0 for i in 1:nSep);
   end for;
   mC_flows = port_a.m_flow*actualStream(port_a.C_outflow);
-  mC_flows_sep = eta_sep .* mC_flows;
-  mC_flows_notSep = eta_notSep .* mC_flows;
+  mC_flows_in = noEvent(max(port_a.m_flow, 0))*inStream(port_a.C_outflow);
+  mC_flows_sep = eta_sep .* mC_flows_in;
+  mC_flows_notSep + mC_flows_sep = mC_flows;
   // From the concentration, not from the flow rates: with these it would be 0/0 without flow.
   Cs_notSep = eta_notSep .* inStream(port_a.C_outflow);
   port_a.p = port_b.p;
@@ -159,7 +160,7 @@ equation
 <ul>
 <li><code>m_flow_sepFluid</code> is fluid that leaves through <code>port_sepFluid</code>, not into the carrier, with the composition of the fluid after the separation. Without separated fluid set <code>use_port_sepFluid = false</code>: a port that is shown must be connected.</li>
 <li>Keep <code>m_flow_sepFluid</code> between zero and the flow that enters at <code>port_a</code>. Outside this range a warning is given.</li>
-<li>Both fluids must flow in the design direction. Either flow may be zero: then nothing goes over, and each fluid keeps its substances.</li>
+<li>It only separates while both fluids flow in the design direction. When one is reversed, with a warning, or at rest, nothing goes over and each fluid keeps its substances.</li>
 <li>From the carrier flow <code>m_flow_small_carrier</code> on, the full fraction <code>eta</code> goes over. Below it the share <code>x&sup2;(3 - 2x)</code> of <code>eta</code> does, with <code>x = port_a_carrier.m_flow/m_flow_small_carrier</code>, so that the transfer ends smoothly. What leaves the first fluid always arrives in the carrier. A very small carrier flow holds the substances at a very high concentration; a larger <code>m_flow_small_carrier</code> limits it.</li>
 </ul>
 </html>"));

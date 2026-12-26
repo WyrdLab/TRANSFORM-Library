@@ -74,6 +74,9 @@ protected
   Modelica.Blocks.Interfaces.RealOutput crossAreas_1FM[nFM_1];
   Modelica.Blocks.Interfaces.RealOutput lengths_1FM[nFM_1];
 equation
+  // Only a warning: such runs went on before. noEvent: no search for the time of crossing. initial(): the
+  // iterations of the start may pass values outside. 0.1 K: the error of the solver at a limit.
+  assert(initial() or use_Density and use_HeatCapacity and use_Lambda or noEvent(min(unitCell.T) >= Material.T_lowest - 0.1 and max(unitCell.T) <= Material.T_highest + 0.1), "The temperature in the solid leaves the range of its material " + Material.mediumName + ", " + String(Material.T_lowest) + " to " + String(Material.T_highest) + " K. Outside it the properties are extrapolated.", AssertionLevel.warning);
   // Dimension-1 Section
   if exposeState_a1 and exposeState_b1 then
     assert(nVs[1] > 1, "nVs[1] must be > 1 if exposeState_a1 and exposeState_b1 = true");
@@ -228,5 +231,9 @@ equation
             preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Heat conduction along one dimension of a solid, with a <code>UnitVolume</code> for each volume and a plane resistance between them. Use <code>DiscritizedModels.Conduction_1D</code> for a new model: it takes the same geometry models and adds a choice of flow and heat generation models and a moving solid, and <code>HMTransfer_1D</code> adds trace substances.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Outside the range of the material, <code>Material.T_lowest</code> to <code>Material.T_highest</code>, the run goes on with a warning and extrapolated properties. <code>DiscritizedModels.Conduction_1D</code> stops there.</li>
+</ul>
 </html>"));
 end Conduction_1D;

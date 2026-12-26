@@ -35,7 +35,8 @@ model IdealCondenser "Ideal condenser model at a fixed pressure"
   SI.Mass m_total "Total mass, steam+liquid";
   SI.Mass m_liquid "Liquid mass";
   SI.Mass m_vapor "Steam mass";
-  SI.Volume V_liquid(start=V_liquid_start) "Liquid volume";
+  // The state: a tool that takes the mass or the energy instead has no start value for it
+  SI.Volume V_liquid(start=V_liquid_start, stateSelect=StateSelect.prefer) "Liquid volume";
   SI.Volume V_vapor "Steam volume";
   SI.Energy E "Internal energy";
   TRANSFORM.Units.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=StateSelect.prefer, start=C_start)

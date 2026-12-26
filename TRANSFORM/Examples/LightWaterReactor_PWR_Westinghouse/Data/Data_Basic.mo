@@ -96,6 +96,10 @@ record Data_Basic
    parameter SI.Length diameter_outer_SGtube = 0.0222 "SG tube outer diameter (d1s2)";
    parameter SI.Length th_SGtube = 0.00127 "SG tube thickness (d1s2)";
    parameter SI.Length diameter_inner_SGtube = diameter_outer_SGtube-2*th_SGtube "SG tube inner diameter";
+   parameter SI.PressureDifference dp_primary = 0.1e5 "Guess of the pressure loss of each inlet and outlet of the primary loop at the nominal flow";
+   parameter SI.PressureDifference dp_SG_inlet = 0.1e5 "Guess of the pressure loss from the downcomer into the shell side at the total steam flow";
+   parameter SI.PressureDifference dp_SG_riser = 0.2e5 "Guess of the pressure loss of the steam separators at the total steam flow";
+   parameter SI.PressureDifference dp_SG_steam = 2e5 "Guess of the pressure loss from the drum to the steam line at the total steam flow";
    // For SG conditions
    package Medium=Modelica.Media.Water.StandardWater;
   parameter Medium.SaturationProperties sat=Medium.setSat_p(p_shellSide) "Properties of saturated fluid";

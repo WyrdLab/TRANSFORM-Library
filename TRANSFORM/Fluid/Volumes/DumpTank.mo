@@ -169,11 +169,13 @@ equation
     0 = Ub;
   elseif massDynamics == Dynamics.SteadyState then
     // Not der(U): the level can change with the pressures, although the balance of the mass is steady
-    m*der(h) = Ub + (if Medium.singleState then 0 else V*der(p_surface));
+    // With singleState u does not follow the pressure, but h may
+    m*der(if Medium.singleState then Medium.specificInternalEnergy(state) else h) = Ub + (if Medium.singleState then 0 else V*der(
+      p_surface));
   else
     // Also with a steady energy balance: a tank whose mass changes stores energy.
-    // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
-    der(U) = Ub - (if Medium.singleState then 0 else p_surface*der(V));
+    // Work of the liquid surface, d*(h - u)*der(V): p*der(V), but with singleState u does not follow p.
+    der(U) = Ub - (if Medium.singleState then d*(h - Medium.specificInternalEnergy(state)) else p_surface)*der(V);
   end if;
   // Species Balance
   if substanceDynamics == Dynamics.SteadyState then

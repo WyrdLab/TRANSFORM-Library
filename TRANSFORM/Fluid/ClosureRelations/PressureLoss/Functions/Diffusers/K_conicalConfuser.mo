@@ -40,7 +40,7 @@ protected
       ^2 "Convective term";
 algorithm
   K := Kfr + Kconv;
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a gradual contraction (conical confuser / nozzle) per
 Rennels &amp; Hudson (2012), referenced to the velocity head in the smaller (outlet) cross-section, i.e. used as
 <code>dp = K*m_flow^2/(2*rho*min(A)^2)</code>.</p>

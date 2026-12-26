@@ -70,7 +70,7 @@ partial model PartialDistributedStaggeredFlow "Base model of the flow between vo
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
   input SI.Density ds_held[nHeld] "Density of the medium in each volume"
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
-  SI.Density ds_slip[nHeld]=zeros(nHeld) "Density of the held fluid less that of the medium";
+  SI.Density ds_slip[nHeld](each min=-Modelica.Constants.inf)=zeros(nHeld) "Density of the held fluid less that of the medium";
   SI.EnergyDensity us_slip[nHeld]=zeros(nHeld)
     "Internal energy per volume of the held fluid less that of the same mass of the medium";
   // Variables defined by model

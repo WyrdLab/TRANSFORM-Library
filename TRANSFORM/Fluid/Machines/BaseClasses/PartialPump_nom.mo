@@ -167,7 +167,9 @@ equation
     // trip; see PartialPump
     W_curve*eta_is = W_ideal*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
     if not V > 0 then
-      dh*eta_is = r_W*dh_ideal;
+      // abs(m_flow)*dh = W at any flow: in reverse flow the rise has the sign of the shaft power
+      dh*eta_is = r_W*dh_ideal*noEvent(if m_flow >= 0 then 1 else -Modelica.Fluid.Utilities.regStep(m_flow +
+        m_flow_small, 1, -1, m_flow_small));
     end if;
   end if;
   W = r_W*W_curve;

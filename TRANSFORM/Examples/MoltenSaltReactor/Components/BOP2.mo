@@ -79,6 +79,8 @@ package Medium_BOP = Modelica.Media.Water.StandardWater;
       redeclare package Medium = Medium_BOP)
     annotation (Placement(transformation(extent={{-30,-50},{-50,-30}})));
   Fluid.Volumes.MixingVolume FWH(
+    energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
+    massDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     use_HeatPort=true,
     nPorts_b=1,
     nPorts_a=1,

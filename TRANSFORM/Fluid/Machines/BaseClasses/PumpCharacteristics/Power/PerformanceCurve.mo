@@ -50,6 +50,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Give <code>W_curve</code> together with a flow curve of your own: the default belongs to the default flow curve, for a pump without losses at the nominal point. With <code>Flow.Quadratic</code> it gives an efficiency slightly above 1 near the nominal flow.</li>
+<li>The default falls below zero above four times the nominal flow. The default flow curve gives a pressure loss there: the fluid drives the pump.</li>
 </ul>
 </html>"));
 end PerformanceCurve;

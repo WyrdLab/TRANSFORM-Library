@@ -4,11 +4,10 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
   import TRANSFORM.Units.Conversions.Functions.Time_s.from_hr;
   import TRANSFORM.Math.linspace_1D;
   import Modelica.Fluid.Types.Dynamics;
-  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium,
-  m_flow(min=0)) "Fluid port a (design inlet)"
+  // No limits of m_flow: Dymola takes them as a fact and would drop the enthalpy of a reversed flow
+  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium) "Fluid port a (design inlet)"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium,
-  m_flow(max=0)) "Fluid port b (design outlet)"
+  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b (design outlet)"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
   replaceable package Medium = Modelica.Media.IdealGases.SingleGases.He (
         extraPropertiesNames={"dummy"}) constrainedby Modelica.Media.Interfaces.PartialMedium
@@ -89,6 +88,8 @@ protected
   SItf.ExtraProperty Cs[nV + 1,Medium.nC] "Concentrations between volumes";
   SItf.ExtraProperty Cs_decay[nV,Medium.nC] "Part of the concentration that decays in each volume";
   SI.HeatFlowRate[nV] Q_flows_internal;
+  SI.MassFraction Xi[Medium.nXi] "Mass fractions of the gas in the bed, those of the inflow";
+  Medium.SpecificEnthalpy hs[nV] "Enthalpy of the gas in the volumes";
 initial equation
   // Energy Balance
   if energyDynamics == Dynamics.FixedInitial then
@@ -119,24 +120,30 @@ equation
     Qs[i] = sum(Qs_perC[i, :]);
   end for;
   ps = {port_a.p - (i-0.5)*dp/nV for i in 1:nV};
+  Xi = if m_flow >= 0 then port_b.Xi_outflow else port_a.Xi_outflow;
+  for i in 1:nV loop
+    hs[i] = Medium.specificEnthalpy_pTX(ps[i], Ts_adsorber[i], Xi);
+  end for;
   H_flows[1] = semiLinear(
     port_a.m_flow,
     inStream(port_a.h_outflow),
-    Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]));
+    hs[1]);
   for i in 2:nV loop
     H_flows[i] = semiLinear(
       m_flow,
-      Medium.specificEnthalpy_pT(ps[i - 1], Ts_adsorber[i - 1]),
-      Medium.specificEnthalpy_pT(ps[i], Ts_adsorber[i]));
+      hs[i - 1],
+      hs[i]);
   end for;
   H_flows[nV + 1] = -semiLinear(
     port_b.m_flow,
     inStream(port_b.h_outflow),
-    Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]));
+    hs[nV]);
   // Energy Balance
   if energyDynamics == Dynamics.SteadyState then
     for i in 1:nV loop
-      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i];
+      // The flow is filled up to m_flow_small with gas of the start temperature: without flow the balance is 0 = 0
+      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i]
+        + noEvent(max(m_flow_small - abs(m_flow), 0))*(Medium.specificEnthalpy_pTX(ps[i], Ts_start[i], Xi) - hs[i]);
     end for;
   else
     for i in 1:nV loop
@@ -156,8 +163,8 @@ equation
     inStream(port_b.h_outflow),
     inStream(port_b.Xi_outflow));
   // Stream variables balance
-  port_a.h_outflow = Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]);
-  port_b.h_outflow = Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]);
+  port_a.h_outflow = Medium.specificEnthalpy_pTX(ps[1], Ts_adsorber[1], port_a.Xi_outflow);
+  port_b.h_outflow = Medium.specificEnthalpy_pTX(ps[nV], Ts_adsorber[nV], port_b.Xi_outflow);
   port_a.Xi_outflow = inStream(port_b.Xi_outflow);
   port_b.Xi_outflow = inStream(port_a.Xi_outflow);
   port_a.C_outflow = inStream(port_b.C_outflow);
@@ -169,7 +176,7 @@ The daughters that form in a volume leave it with the flow and decay in the volu
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The bed stores no trace substances: a change at the inlet reaches the outlet at once.</li>
-<li>The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow.</li>
+<li>The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow, and with <code>energyDynamics=SteadyState</code> a bed without heat from its port goes over to its start temperature.</li>
 <li>Bed and gas have one temperature in each volume. <code>K</code> does not follow it by itself.</li>
 </ul>
 <h4>Use</h4>

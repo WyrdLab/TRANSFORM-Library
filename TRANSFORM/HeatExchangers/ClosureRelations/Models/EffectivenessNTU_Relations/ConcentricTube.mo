@@ -5,7 +5,7 @@ model ConcentricTube "Concentric tube | Counter or parallel flow"
 protected
   Boolean counter=not (counterflow == reversed) "= true if the two streams now flow against each other";
 equation
-  assert(counter or C_r <= 0.01 or epsilon*(1 + C_r) <= 1 + 1e-6, "Parallel flow cannot reach the effectiveness " + String(epsilon) + ": its limit for a very large area is 1/(1 + C_r) = "
+  assert(counter or epsilon*(1 + C_r) <= 1 + 1e-6, "Parallel flow cannot reach the effectiveness " + String(epsilon) + ": its limit for a very large area is 1/(1 + C_r) = "
      + String(1/(1 + C_r)) + ". The given temperatures ask for a cold outlet hotter than the hot outlet, which needs counter flow (counterflow = true) or cross flow.");
   if epsilonMethod then
     if not counter then

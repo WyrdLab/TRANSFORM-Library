@@ -7,12 +7,12 @@ protected
   Real y_int;
 
 algorithm
-  if scaledX <= -0.999999999 then
+  if scaledX <= -1 then
     y_int := 0;
-  elseif scaledX >= 0.999999999 then
+  elseif scaledX >= 1 then
     y_int := 1;
   else
-    y_int := 1 - sqrt(1 - 0.25*(scaledX+1)^2);
+    y_int := 1 - sqrt(max(0, 1 - 0.25*(scaledX+1)^2));
   end if;
   y := pos*y_int + (1 - y_int)*neg;
 

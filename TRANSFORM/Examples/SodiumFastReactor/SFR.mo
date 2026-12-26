@@ -313,7 +313,8 @@ model SFR "Sodium fast reactor with intermediate loops and decay heat removal lo
     h_start=data.h_start_hot,
     A=data.crossArea_expansionVolume,
     V0=0.001,
-    level_start=data.level_start_hot_expanstionTank)
+    level_start=data.level_start_hot_expanstionTank,
+    massDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{-24,54},{-4,74}})));
   HeatExchangers.GenericDistributed_HX    IHX[3](
     redeclare package Medium_shell = Medium_PHTS,

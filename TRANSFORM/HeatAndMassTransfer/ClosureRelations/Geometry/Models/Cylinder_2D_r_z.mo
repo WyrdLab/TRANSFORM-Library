@@ -19,10 +19,11 @@ model Cylinder_2D_r_z "Cylinder | 2D | Divided in r and z"
     annotation (Dialog(group="Inputs"));
   input SI.Length length_z=1 "Specify overall length or dzs in z-dimension"
     annotation (Dialog(group="Inputs"));
+  // A product of matrices, not an array comprehension, with which the wall can lose its start temperature
   input SI.Length drs[nR,nZ](each min=0) = fill(
-    (r_outer - r_inner)/nR,
+    1,
     nR,
-    nZ) "Unit volume lengths of r-dimension"
+    1)*transpose(matrix((fill(r_outer, nZ) - rs_inner)/nR)) "Unit volume lengths of r-dimension"
     annotation (Dialog(group="Inputs"));
   input SI.Angle dthetas[nR,nZ](each min=0) = fill(
     angle_theta,

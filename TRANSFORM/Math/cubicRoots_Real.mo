@@ -9,7 +9,6 @@ function cubicRoots_Real
   output Real[3] roots "Real roots, 999 in place of a complex one";
   output Real nRoots "1: one real root; 2: equal roots; 3: three different real roots";
 protected
-  Real eps = Modelica.Constants.eps;
   Complex[3] cRoots;
 algorithm
   (cRoots,nRoots) :=TRANSFORM.Math.ComplexMath.ccubicRoots(
@@ -18,11 +17,10 @@ algorithm
     c=c,
     d=d);
   if nRoots == 1 then
-    // Extract real roots based on a real solution should have an imaginary part
-    // of 0 (within machine precision). Other roots get assigned a arbitrary
+    // A real root has an imaginary part of 0: ccubicRoots removes its rounding. Other roots get an arbitrary
     // value for differentiation.
     for i in 1:3 loop
-      if abs(cRoots[i].im) < eps then
+      if abs(cRoots[i].im) <= 0 then
         roots[i] :=cRoots[i].re;
       else
         roots[i] :=999;
