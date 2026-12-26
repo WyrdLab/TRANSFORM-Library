@@ -10,6 +10,7 @@ protected
   Real alpha;
   Real C_1;
 algorithm
+  assert(rho_lsat > rho_vsat or G <= -400 or G >= 0 or x_abs <= 0, "Factor 8 needs the densities of saturated liquid and vapor: give rho_lsat and rho_vsat, with rho_lsat > rho_vsat");
   alpha := x_abs*rho_lsat/(x_abs*rho_lsat + (1 - x_abs)*rho_vsat);
   if alpha < 0.8 then
     C_1 := 1.0;

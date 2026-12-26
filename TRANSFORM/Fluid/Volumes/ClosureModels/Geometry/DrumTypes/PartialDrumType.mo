@@ -8,8 +8,8 @@ partial model PartialDrumType "Base vessel shape model"
   SI.Height level "Liquid level above the vessel bottom";
   SI.Height level_vapor "Distance from fluid to top of vessel (i.e., vapor level)";
   Real Region "# of the part that holds the liquid surface, from the bottom";
-  SI.Area crossArea_liquid "Average liquid cross sectional area";
-  SI.Area crossArea_vapor "Average vapor cross sectional area";
+  SI.Area crossArea_liquid "Average liquid cross sectional area, V_liquid/level";
+  SI.Area crossArea_vapor "Average vapor cross sectional area, V_vapor/level_vapor";
   SI.Area surfaceArea_Wall_total "Total inner wall surface area of drum";
   SI.Area surfaceArea_WL "Wall-Liquid surface area";
   SI.Area surfaceArea_WV "Wall-Vapor area";

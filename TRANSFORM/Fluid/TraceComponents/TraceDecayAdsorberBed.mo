@@ -38,6 +38,8 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
 //   input SI.PressureDifference dp=1
 //     "Pressure drop across adsorber bed (dp = port_a.p - port_b.p)"
 //     annotation (Dialog(group="Inputs"));
+  input SI.Density d_adsorber=500 "Deprecated: not used, removed in 2.0.0"
+    annotation (Dialog(group="Inputs"));
   input SI.SpecificHeatCapacity cp_adsorber=1000
     "Specific heat capacity of adsorber bed"
     annotation (Dialog(group="Inputs"));

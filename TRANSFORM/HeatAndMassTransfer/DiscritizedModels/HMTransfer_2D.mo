@@ -21,7 +21,7 @@ model HMTransfer_2D "Discretized 2-D heat conduction and trace substance diffusi
     annotation (Dialog(tab="Initialization", group="Start Value: Concentration"));
   parameter SI.Concentration C_b1_start[nC]=C_a1_start "Start concentration of volumes [end,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Concentration"));
-  parameter SI.Concentration C_a2_start[nC]=fill(0,nC) "Start concentration of volumes [:,1]"
+  parameter SI.Concentration C_a2_start[nC]=0.5*(C_a1_start + C_b1_start) "Start concentration of volumes [:,1]"
     annotation (Dialog(tab="Initialization", group="Start Value: Concentration"));
   parameter SI.Concentration C_b2_start[nC]=C_a2_start "Start concentration of volumes [:,end]"
     annotation (Dialog(tab="Initialization", group="Start Value: Concentration"));

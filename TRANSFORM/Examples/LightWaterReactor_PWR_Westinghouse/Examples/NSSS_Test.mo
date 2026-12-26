@@ -2,7 +2,7 @@ within TRANSFORM.Examples.LightWaterReactor_PWR_Westinghouse.Examples;
 model NSSS_Test "PWR steam supply system between fixed feedwater and steam conditions"
   import TRANSFORM;
   extends TRANSFORM.Icons.Example;
-  SI.SpecificEnthalpy Ts_tube[PHS.steamGenerator.geometry.nV] = PHS.steamGenerator.tube.mediums.T;
+  SI.Temperature Ts_tube[PHS.steamGenerator.geometry.nV](start=PHS.steamGenerator.Ts_start_tube) = PHS.steamGenerator.tube.mediums.T;
   SI.SpecificEnthalpy hs_tube[PHS.steamGenerator.geometry.nV] = PHS.steamGenerator.tube.mediums.h;
   SI.SpecificEnthalpy hs_shell[PHS.steamGenerator.geometry.nV] = PHS.steamGenerator.shell.mediums.h;
   parameter Real rho_start(fixed=false, start=0) "Reactivity that balances the feedback of the start temperatures";

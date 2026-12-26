@@ -26,9 +26,9 @@ partial model PartialHeatTransfer
   input SI.Height roughnesses[nHT] "Average height of surface asperities"
     annotation (Dialog(tab="Internal Interface", group="Inputs"));
    parameter SI.ReynoldsNumber Re_lam(max=Re_turb) = 2300
-     "Laminar transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Laminar transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
    parameter SI.ReynoldsNumber Re_turb(min=Re_lam) = 4000
-     "Turbulent transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Turbulent transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
   SI.Temperature Ts_film[nHT]=0.5*(Ts_wall + Ts_fluid) "Film temperature";
   Medium.ThermodynamicState states_film[nHT]=states_film_default
     "Film state, by default with the pressure and composition of the fluid";

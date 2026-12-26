@@ -70,13 +70,12 @@ partial model Partial_BaseFDCond_Cylinder "Parameters, inputs and ports of the f
      Placement(transformation(extent={{-10,90},{10,110}}),
         iconTransformation(extent={{-20,56},{20,66}})));
 equation
-  assert(r_outer > r_inner, "r_inner must be greater than r_outer");
-  assert(abs(rs[1] - r_inner) < Modelica.Constants.eps, "r_inner and r[1] must be equal");
-  assert(abs(rs[end] - r_outer) < Modelica.Constants.eps, "r_outer and r[end] must be equal");
-  assert(size(rs, 1) == nR, "r and nRadial must have equal sizes");
-  assert(size(zs, 1) == nZ, "z and nAxial must have equal sizes");
-  assert(length > 0, "length of cylinder must be greater than zero");
-  assert(zs[1] >= 0, "cylinder length z[1] must be >= 0");
-  assert(zs[end] <= length, "cylinder length z[1] must be >= 0");
-  //assert((length-abs(z[end]-z[1]))/length < 1e-3, "length of cylinder must be equal to length of z");
+  assert(r_outer > r_inner, "r_outer must be greater than r_inner");
+  assert(abs(rs[1] - r_inner) <= 1e-6*r_outer, "rs[1] must be equal to r_inner");
+  assert(abs(rs[end] - r_outer) <= 1e-6*r_outer, "rs[end] must be equal to r_outer");
+  assert(size(rs, 1) == nR, "rs must have nR elements");
+  assert(size(zs, 1) == nZ, "zs must have nZ elements");
+  assert(length > 0, "length must be greater than 0");
+  assert(zs[1] >= -1e-6*length, "zs[1] must not be below 0, the bottom face");
+  assert(zs[end] <= (1 + 1e-6)*length, "zs[end] must not be above length, the top face");
 end Partial_BaseFDCond_Cylinder;

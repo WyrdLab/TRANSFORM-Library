@@ -27,12 +27,12 @@ model Conduction_3D "Discretized 3-D heat conduction model"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Start temperature of volumes [end,:,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Start temperature of volumes [:,1,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Start temperature of volumes [:,end,:]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a3_start=Material.T_reference
+  parameter SI.Temperature T_a3_start=0.5*(T_a1_start + T_b1_start)
     "Start temperature of volumes [:,:,1]"
     annotation (Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_b3_start=T_a3_start "Start temperature of volumes [:,:,end]"

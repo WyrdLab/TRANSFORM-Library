@@ -125,6 +125,9 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Logical.Not not1
     annotation (Placement(transformation(extent={{-20,30},{0,50}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else 1)
+    "Set point while off, which gives the inner controller no control error"
+    annotation (Placement(transformation(extent={{-66,-64},{-54,-52}})));
   Modelica.Blocks.Logical.Switch switch1
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
 equation
@@ -178,9 +181,12 @@ equation
   connect(u_s, switch1.u1) annotation (Line(
       points={{-120,1.11022e-15},{-92,1.11022e-15},{-92,-42},{-42,-42}},
       color={0,0,127}));
-  connect(u_m, switch1.u3) annotation (Line(
-      points={{-1.11022e-15,-120},{-1.11022e-15,-90},{-80,-90},{-80,-58},{-42,
+  connect(u_m, gain_off.u) annotation (Line(
+      points={{-1.11022e-15,-120},{-1.11022e-15,-90},{-80,-90},{-80,-58},{-67.2,
           -58}},
+      color={0,0,127}));
+  connect(gain_off.y, switch1.u3) annotation (Line(
+      points={{-53.4,-58},{-42,-58}},
       color={0,0,127}));
   connect(switch1.y,PID. u_s) annotation (Line(
       points={{-19,-50},{-12,-50}},

@@ -18,6 +18,9 @@ model MultiStageTurbine
   parameter SI.Temperature T_in_nominal = 520 "Nominal inlet temperature of stage 1";
   parameter SI.Volume V_tap = 20
     "Volume at each extraction tap";
+  parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small) = 1
+    "Shaft speed below which the efficiency falls to 0 with the speed, so that the torque stays finite at rest"
+    annotation (Dialog(tab="Advanced"));
   parameter Boolean use_vapourBackflow_b = false
     "= true to return saturated vapor on reverse flow at port_b"
     annotation (Evaluate=true, Dialog(tab="Advanced", group="Exhaust"));
@@ -87,6 +90,7 @@ model MultiStageTurbine
     p_inlet_nominal=p_nominal[1:nStages],
     p_outlet_nominal=p_nominal[2:nStages + 1],
     T_nominal=T_nominal,
+    each omega_small=omega_small,
     p_a_start=p_start[1:nStages],
     p_b_start=p_start[2:nStages + 1],
     each use_T_start=false,

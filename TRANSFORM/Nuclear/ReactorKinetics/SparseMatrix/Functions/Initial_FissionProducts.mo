@@ -30,7 +30,7 @@ protected
   SItf.ExtraPropertyExtrinsic mCs_start[nC]=mCs_guess;
   Real loss "Decay and absorption per atom";
   Real it=0;
-  Real itmax=max(10, nC + 1) "One pass per isotope of a chain, and one that confirms";
+  Real itmax=max(1000, nC + 1) "A chain needs one pass per isotope and one that confirms, a loop in the data more";
   Real error=100;
   Real error_min=1e-10;
   Integer iL "# of l_lambdas entries of the isotopes before j";
@@ -77,6 +77,7 @@ algorithm
     mCs_start := mCs;
     it := it + 1;
   end while;
+  assert(error <= error_min, "The equilibrium amounts of the isotopes were not found in " + String(itmax) + " passes. Check the parents in the data, or give mCs_start.", AssertionLevel.warning);
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
 </html>"));

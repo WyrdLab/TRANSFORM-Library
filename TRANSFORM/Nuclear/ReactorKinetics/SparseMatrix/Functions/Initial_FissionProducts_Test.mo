@@ -4,7 +4,7 @@ model Initial_FissionProducts_Test "Test of Initial_FissionProducts, under const
 
   // Fission products
   replaceable record Data =
-      TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.Isotopes_null
+      TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.Isotopes_TeIXeU
                                                           constrainedby
     TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Data.Isotopes.PartialIsotopes
     "Fission product data" annotation (choicesAllMatching=true);
@@ -45,8 +45,8 @@ model Initial_FissionProducts_Test "Test of Initial_FissionProducts, under const
        f_sigmasA_col=data.f_sigmasA_col,
        f_sigmasA_count=data.f_sigmasA_count,
        f_sigmasA=data.f_sigmasA,
-       mCs_guess=cat(1,fill(1e10,nC),{1.42e24}),
-       i_noGen={4}) "Number of fission product atoms per group"
+       mCs_guess={if TRANSFORM.Math.exists(j, data.actinideIndex) then 1.42e24 else 1e10 for j in 1:nC},
+       i_noGen=data.actinideIndex) "Number of fission product atoms per group"
      annotation (Dialog(tab="Initialization"));
 
 Real a[nC];

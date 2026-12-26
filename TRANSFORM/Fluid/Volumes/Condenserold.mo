@@ -5,6 +5,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
         Modelica.Media.Water.WaterIF97_ph
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final V=V_hotwell + length*pi*diameter^2/4,
+    level(min=level_min),
+    level_start(min=level_min),
     use_T_start=false,
     T_start=Medium.saturationTemperature(p_start),
     h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)));
@@ -56,11 +58,7 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     annotation (Dialog(tab="Advanced", group="Inputs"));
   parameter SI.Temperature Twall_start=300 "Tube wall temperature start value"
     annotation (Dialog(tab="Initialization"));
-  CoolMedium.ThermodynamicState state_coolingwater(h(start=
-          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
-          2e5,
-          Twall_start - 5,
-          CoolMedium.X_default)))) "Coolant state at drain_cool";
+  CoolMedium.ThermodynamicState state_coolingwater "Coolant state at drain_cool";
   SI.Volume V_liquid(start=V_hotwell + level_start*Aunit) "Liquid volume";
   SI.Power Q_cool "Heat flow rate to the coolant";
   SI.MassFlowRate m_flow "Steam mass flow rate into the shell";
@@ -81,7 +79,11 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
   Interfaces.FluidPort_State feed(redeclare package Medium = Medium)
     "Steam inlet port at the shell pressure" annotation (Placement(transformation(extent={{-80,60},{-60,80}}),
         iconTransformation(extent={{-80,60},{-60,80}})));
-  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium)
+  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium, h_outflow(start=
+          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
+          2e5,
+          Twall_start - 5,
+          CoolMedium.X_default))))
     "Coolant outlet port" annotation (Placement(transformation(extent={{100,-30},{120,
             -10}}),iconTransformation(extent={{100,-30},{120,-10}})));
   Interfaces.FluidPort_Flow feed_cool(redeclare package Medium = CoolMedium)
@@ -111,8 +113,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     redeclare model HeatTransferCoeff =
         HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region,
     redeclare package Medium = CoolMedium,
-    states=heatRes_inner.Medium.setState_pTX(fill(feed_cool.p, 1),
-        heatRes_inner.port_b.T),
+    states={CoolMedium.setState_pTX(feed_cool.p,
+        heatRes_inner.port_b[1].T, actualStream(drain_cool.Xi_outflow))},
     m_flows={feed_cool.m_flow/N_tubes},
     dlengths={tubelength},
     surfaceAreas={surfaceArea_inner}) "Convection from the tubes to the coolant"
@@ -135,10 +137,9 @@ equation
     mCb[i] = feed.m_flow*actualStream(feed.C_outflow[i]) + drain.m_flow*
       actualStream(drain.C_outflow[i]);
   end for;
-  level = noEvent(if V_liquid < V_hotwell then (V_liquid - V_hotwell)/A_hotwell
-     else if DrumOrientation == 0 then (V_liquid - V_hotwell - length*diameter^2
-    /4*acos((diameter - 2*level)/diameter))/sqrt(diameter*level - level^2)/
-    length + diameter/2 else (V_liquid - V_hotwell)/(pi*diameter^2/4));
+  // Hotwell below level zero, above it the shell: a segment of the circle if it lies
+  V_liquid - V_hotwell = noEvent(if level <= 0 then A_hotwell*level else if DrumOrientation == 0 then length*(diameter^2/4*
+    acos(max(-1, 1 - 2*level/diameter)) - (diameter/2 - level)*sqrt(max(0, level*(diameter - level)))) else pi*diameter^2/4*level);
   V_liquid =(1 - mediaProps.x_abs)*m/mediaProps.rho_lsat
                                                       "Liquid volume";
   // Boundary Conditions
@@ -159,13 +160,13 @@ equation
   state_coolingwater = CoolMedium.setState_phX(
     drain_cool.p,
     actualStream(drain_cool.h_outflow),
-    CoolMedium.X_default);
+    actualStream(drain_cool.Xi_outflow));
   // Boundary Conditions
   feed_cool.p = drain_cool.p;
   Tcool_in = CoolMedium.temperature(CoolMedium.setState_phX(
     feed_cool.p,
     actualStream(feed_cool.h_outflow),
-    CoolMedium.X_default));
+    actualStream(feed_cool.Xi_outflow)));
   Tcool_out = CoolMedium.temperature(state_coolingwater);
   dT_lm =TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
      - Tcool_in, tubeWall.material.T - Tcool_out);
