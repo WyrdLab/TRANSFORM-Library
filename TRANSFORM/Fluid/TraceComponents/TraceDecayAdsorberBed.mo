@@ -21,7 +21,7 @@ model TraceDecayAdsorberBed "Adsorber bed model with decay of the trace substanc
   input SI.SpecificVolume K[Medium.nC]=fill(1e3, Medium.nC)
     "Dynamic adsorption coefficient"
     annotation (Dialog(group="Inputs"));
-  input SI.Energy Qs_decay[Medium.nC]=fill(1, Medium.nC)
+  input SI.Energy Qs_decay[Medium.nC]=fill(0, Medium.nC)
     "Energy released per decay" annotation (Dialog(group="Inputs"));
   parameter Boolean use_tau=true
     "= true to enter tau_res in the dialog, false to enter mAdsorber; a given mAdsorber always counts";
