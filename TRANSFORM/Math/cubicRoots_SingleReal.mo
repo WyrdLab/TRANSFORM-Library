@@ -16,6 +16,7 @@ protected
   Real tol "Rounding of a root at a bound";
 algorithm
   u :=0;
+  assert(abs(a) > 0, "cubicRoots_SingleReal cannot handle a = 0: the equation is then not cubic");
   // The size of the roots sets the rounding, not that of the bounds, which can be infinite
   tol :=1e-13*max({abs(b/a),sqrt(abs(c/a)),abs(d/a)^(1/3)});
   (,nRoots,reRoots,imRoots) :=TRANSFORM.Math.ComplexMath.ccubicRoots(
