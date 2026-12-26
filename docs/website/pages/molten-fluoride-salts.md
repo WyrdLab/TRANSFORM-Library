@@ -149,7 +149,7 @@ The functions of the salts, with $T$ in kelvin and $\vartheta$ in °C:
 ## Use
 
 - Redeclare the medium of every component of a circuit with the same package: `redeclare package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT`.
-- **Start values:** set the start temperatures. The default of the linear packages is 800 K, and that of the constant packages 293.15 K, which is outside their range.
+- **Start values:** set the start temperatures of the components. The default of the linear packages is 800 K.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. The salts expand by 2 to 3.4 % per 100 K, and a circuit that is full cannot take it up.
 - **Frozen salt:** no component tells you. Compare the lowest temperature of the circuit with the table above.
 - **Trace substances:** name them with `extraPropertiesNames` where you declare the package, for example `package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT(extraPropertiesNames={"Tritium"})`.
