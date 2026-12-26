@@ -51,8 +51,10 @@ protected
   SI.ReynoldsNumber[nHT] Res_Dmax "Reynolds number at the maximum velocity, based on tube diameter";
 equation
   // Where the pitches are wrong, A is 1 so that the run reaches this message
-  assert(S_T > D and (tubesAligned or S_D > D), "The tubes of the bank touch or overlap: set S_T and S_L so that the pitches are larger than the tube diameter D.");
+  assert(S_T > D and (tubesAligned or S_D > D and (nRows < 3 or 2*S_L > D)), "The tubes of the bank touch or overlap: set S_T and S_L so that the pitches are larger than the tube diameter D. In a staggered bank of three rows or more, tubes two rows apart stand behind each other, so 2*S_L must be larger than D.");
   assert(not tubesAligned or S_L > D, "The aligned tubes of the bank touch in the direction of flow: the correlation is used at the edge of its table, S_L = 1.25*D. Set S_L.",
+    level=AssertionLevel.warning);
+  assert(tubesAligned or abs(S_L - D) > 1e-6*D, "The longitudinal pitch S_L of the staggered bank is the tube diameter D, its default. Set S_L if the rows of the bank stand at another distance.",
     level=AssertionLevel.warning);
   if tubesAligned or S_D >= 0.5*(S_T+D) then
     A = noEvent(if S_T > D then S_T/(S_T - D) else 1);
@@ -111,7 +113,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Set <code>S_T</code>: with the default, the tubes touch and the run stops with a message.</li>
-<li>Set <code>S_L</code> too: with the default, aligned tubes touch in the direction of flow. The value at the edge of the table is used, with a warning.</li>
+<li>Set <code>S_L</code> too: the default is the tube diameter, and with it the run gives a warning. Aligned tubes then touch in the direction of flow, and the value at the edge of the table is used.</li>
 </ul>
 <h4>References</h4>
 <p>[Grimison1937] Grimison, E. D. <i>Correlation and Utilization of New Data on Flow Resistance and Heat Transfer for Cross Flow of Gases over Tube Banks</i>. Transactions of the ASME 59, 583-594, 1937. https://doi.org/10.1115/1.4020557</p>
