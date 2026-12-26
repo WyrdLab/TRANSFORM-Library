@@ -5,6 +5,7 @@ function pochhammer "Rising factorial q*(q + 1)*...*(q + n - 1)"
   input Integer n "# of factors";
   output Real y "Rising factorial";
 algorithm
+  assert(n >= 0, "pochhammer: the number of factors n must not be negative");
 
   if n == 0 then
     y :=1;
@@ -19,7 +20,7 @@ algorithm
 <p>Rising factorial <code>q*(q + 1)*...*(q + n - 1)</code>, also called Pochhammer symbol. It is 1 for <code>n = 0</code>, and for <code>q = 1</code> the factorial of <code>n</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>n</code> must not be negative. The result is then 1, without a message.</li>
+<li><code>n</code> must not be negative.</li>
 </ul>
 </html>"));
 end pochhammer;

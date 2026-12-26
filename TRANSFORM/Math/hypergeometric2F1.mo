@@ -12,6 +12,8 @@ protected
   Real term "Current term of the series";
 
 algorithm
+  assert(abs(z) <= 1 or a <= 0 and abs(a - integer(a)) <= 0 or b <= 0 and abs(b - integer(b)) <= 0,
+    "hypergeometric2F1: the series has no sum for abs(z) > 1, unless a or b is zero or a negative whole number");
 
   y :=1;
   term :=1;

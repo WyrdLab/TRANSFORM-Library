@@ -4,6 +4,7 @@ function factorial "Calculates the factorial of integer n"
   input Integer n "Integer used to calculate factorial";
   output Real y "Factorial n";
 algorithm
+  assert(n >= 0, "factorial: n must not be negative");
     y :=1;
   for i in 1:n loop
     y :=y*i;
