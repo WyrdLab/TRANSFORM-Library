@@ -31,9 +31,9 @@ equation
     fRe2_lam,
     Re - Re_center,
     Re_width);
-  // Friction written with f*Re^2, as in the pipes, so that zero flow does not divide by zero
+  // No flow with the lighter fluid on top. Friction written with f*Re^2, as in the pipes, so that zero flow does not divide by zero
   0.5*fRe2*length*Medium.dynamicViscosity(state)^2/(dimension^3*Medium.density(state))*noEvent(if m_flow >= 0 then 1 else -1)
-    + 0.5*K*Medium.density(state)*v*abs(v) = g_n*dheight*d_delta;
+    + 0.5*K*Medium.density(state)*v*abs(v) = noEvent(max(g_n*dheight*d_delta, 0));
   v = m_flow/(Medium.density(state)*0.25*Modelica.Constants.pi*dimension^2);
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Rectangle(
@@ -43,8 +43,8 @@ equation
           fillPattern=FillPattern.Solid)}),                      Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Flow through an inclined passage that is driven only by the density difference between its ends, with the friction factor of a round pipe computed from the Reynolds number. The pressures at the ports do not drive it. The flow goes from <code>port_a</code> to <code>port_b</code> when <code>dheight*(d_b - d_a)</code> is positive, and the other way when it is negative.</p>
+<p>Flow through an inclined passage that is driven only by the density difference between its ends, with the friction factor of a round pipe computed from the Reynolds number. The pressures at the ports do not drive it. With the denser fluid on top, the fluid at <code>port_a</code> flows to <code>port_b</code>: it rises if <code>port_a</code> is the lower end and sinks if it is the upper one. With the lighter fluid on top nothing flows.</p>
 <h4>Equations</h4>
-<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>), the density <code>d</code> of the moving fluid and the friction factor <code>f</code>: laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between. The friction term is written with <code>f*Re^2</code>, so it stays finite at zero flow.</p>
+<p><code>(f*length/dimension + K)*v^2/2 = g_n*dheight*(d_b - d_a)/d</code> while the right side is positive, else <code>v = 0</code>, with the velocity <code>v</code>, the density <code>d</code> of the moving fluid and the friction factor <code>f</code>: laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between. The friction term is written with <code>f*Re^2</code>, so it stays finite at zero flow.</p>
 </html>"));
 end Buoyancy_withFriction;
