@@ -35,7 +35,10 @@ initial equation
   assert(abs(Av) > Modelica.Constants.small, "The flow coefficient of the vaporizing valve is not given: set Av, or Kv or Cv with CvData set to it");
   assert(not CvData == CvTypes.OpPoint, "OpPoint option not supported for vaporizing valve");
 equation
-  assert(dp <= 0 or p_sat <= 1.01*p_in, "The fluid at port_a of the vaporizing valve is not liquid: the flow is wrong and can even go against the pressure. Use ValveCompressible",
+  // Saturated and wet steam have the temperature of the boiling liquid, so the enthalpy counts too: up to 1 % steam passes
+  assert(dp <= 0 or (p_sat <= 1.01*p_in and noEvent(if p_in < Medium.fluidConstants[1].criticalPressure then
+    Medium.specificEnthalpy(state_a) <= 0.99*Medium.bubbleEnthalpy(Medium.setSat_p(p_in)) + 0.01*Medium.dewEnthalpy(Medium.setSat_p(p_in)) else true)),
+    "The fluid at port_a of the vaporizing valve is not liquid: the flow is wrong and can even go against the pressure. For steam use ValveCompressible",
     AssertionLevel.warning);
   p_in = port_a.p;
   p_out = port_b.p;
