@@ -570,6 +570,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Upgrade: correct the value that the message names.
 - `HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD`: a valid tube could stop at the start because the last node position differed from `r_outer` or `length` by a rounding, such as 0.7 to 3.1 m with `nR = 3`. The comparison is now relative (1e-6). The messages about the radii and heights say what is wrong; two of them said the opposite or named another node. `cp` of the solution methods has the unit J/(kg.K) instead of J/K.
   - Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube`. Upgrade: nothing to change.
+- `HeatAndMassTransfer.DiscritizedModels.ClassicalMethod`: messages for sizes that do not belong together, which gave a wrong heat flow without a word.
+  - `Cylinder_FD` stops if the node positions `zs` do not cover `length` within 0.1 %. With `zs` from 0.4 to 0.6 m of a rod of 1 m, a fifth of the rod was heated and stored heat, and `T_effective` was too low.
+  - `BoundaryConditions.Convection_FD` stops if `Areas` is not given; the old default, 0 to 1 m2 from the first node to the last, fitted no model. `Convection_constantArea_2DCyl` stops at an end face without area, as with the default radii.
+  - Upgrade: give `zs` for the whole `length`, and `Areas`.
 
 ## [1.3.0] - 2026-11-18
 

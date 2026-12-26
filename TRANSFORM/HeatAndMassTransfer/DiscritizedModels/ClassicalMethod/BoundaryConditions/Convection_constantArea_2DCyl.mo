@@ -42,6 +42,7 @@ Modelica.Fluid.Interfaces.HeatPorts_b port_b[nNodes] "Heat port of each node on 
         rotation=-90,
         origin={110,0})));
 equation
+  assert(isAxial or r_outer > r_inner, "r_outer must be greater than r_inner: the end face would have no area");
   if isAxial then
     // Calculate the area for convection of each node based on axial condition
     if isInner then

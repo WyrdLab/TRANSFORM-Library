@@ -14,6 +14,8 @@ model AxVolCentered_1DRadial
 equation
   assert(min(dz) > 0,
     "zs must be the centers of the axial volumes, the first at half a volume height above the bottom. The default of zs, nodes from 0 to length, does not fit this method.");
+  assert(abs(sum(dz) - length) <= 1e-3*length,
+    "The axial volumes around the centers zs must add up to length");
   /* 
 
   Energy Equations with Boundary Conditions specified externally.
