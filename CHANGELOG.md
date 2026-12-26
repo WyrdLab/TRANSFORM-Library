@@ -830,6 +830,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Who is affected: given or rounded positions `rs` and `zs`. With the default positions nothing changes. Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube`. Upgrade: nothing to change.
 - `HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Utilities.Groeneveld2006LUT`, correction factors 5 and 6 (`use_Ks`, off by default): a run stopped with a division by zero while the heater was off and steam was present. Up to 1 W/m2 the factors are now 1, and they are never negative. Test: `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors`. Upgrade: nothing to change.
 - `Fluid.ClosureRelations.PressureLoss.Functions`: `K_smoothBend`, `K_miterBend`, `K_conicalConfuser`, `K_conicalDiffuser`, `K_suddenContraction` and `K_suddenExpansion` stated a continuous slope (`smoothOrder` of 1 or 2), which they do not have at the points of a table, at an angle of 0 or where the areas are equal. They now state 0. Dymola differentiates the bends as before. No result changes. Upgrade: nothing to change.
+- `HeatAndMassTransfer.FinEfficiency.RectangleAnnular` with equal fin parameters `mr_inner` and `mr_outer`, a fin without height: a division of zero by zero, which gave an efficiency of 0 or no result. The efficiency is now 1, the limit. Test: `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional`. Upgrade: nothing to change.
 
 ## [1.3.0] - 2026-11-18
 
