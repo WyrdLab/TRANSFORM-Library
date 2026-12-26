@@ -67,6 +67,8 @@ initial equation
   end if;
 
 equation
+  assert(alphaV > -1e-6, "The vessel is full of liquid: the model holds only with liquid and vapor in it (alphaV between 0 and 1).");
+  assert(alphaV < 1 + 1e-6, "The vessel is empty of liquid: the model holds only with liquid and vapor in it (alphaV between 0 and 1).");
 
   sat = Medium.setSat_p(p);
   bubble = Medium.setBubbleState(sat, 1);
@@ -325,7 +327,7 @@ equation
 <p>Pressurizer whose liquid and vapor are always saturated, so spray, heaters and surges act on both phases at once. One mass and one energy balance for the whole vessel set its pressure and void fraction [Frick2018, Eqs. 3.1, 3.2, 3.6 and 3.7]. <code>Pressurizer</code> gives each phase its own temperature.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The results hold only while <code>alphaV</code> is between 0 and 1. A vessel that fills or empties goes past these values with no message.</li>
+<li>The results hold only while <code>alphaV</code> is between 0 and 1. The run stops when the vessel is full of liquid or has none.</li>
 <li>Both ports are at the vessel pressure: the liquid head is not added at <code>port_surge</code>.</li>
 <li>The medium has to be without species or trace substances, as the model has no balance for them.</li>
 </ul>
