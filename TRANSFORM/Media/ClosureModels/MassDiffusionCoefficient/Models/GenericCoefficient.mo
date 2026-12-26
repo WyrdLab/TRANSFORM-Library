@@ -1,7 +1,7 @@
 within TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models;
 model GenericCoefficient "Mass diffusion | User defined"
 extends PartialMassDiffusionCoefficient;
-  input SI.DiffusionCoefficient D_ab0=Modelica.Constants.eps "Diffusion coefficient"
+  input SI.DiffusionCoefficient D_ab0=Modelica.Constants.eps "Diffusion coefficient, with the default nothing diffuses"
     annotation (Dialog(group="Inputs"));
   input SI.DiffusionCoefficient D_abs0[nC]=fill(D_ab0,nC) "Diffusion coefficient of each substance"
     annotation (Dialog(group="Inputs"));

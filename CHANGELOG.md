@@ -134,6 +134,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - `Media.Fluids.Sodium.LinearSodium_pTold`, with a viscosity about 25 % too high at 800 K: use `LinearSodium_pT`.
   - `HeatAndMassTransfer.Interfaces.Records.InitialConditions.BaseClasses.Ts3Dold`: use `Ts3D`.
   - In `Examples.LightWaterReactor_PWR_Westinghouse`: `NSSS_old`, use `NSSS`; `Components.dataold`, use `Data.Data_Basic`.
+- **Deprecated:** `HeatAndMassTransfer.Resistances.Heat.ConvectionMediaSimple` never used `Medium`, `p`, `state`, `v` and `dimension`; `v` and `dimension` now have a default and can be left out. The same holds for the inputs `mu_gsat` and `T_state` of `HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.TwoPhase.Condensation.alpha_NusseltTheory_Condensation`. No result changes. Upgrade: delete them; they go in 2.0.0.
+- Descriptions: `Re_lam` and `Re_turb` of the heat and mass transfer models in `HeatAndMassTransfer.ClosureRelations` say that only models with a transition use them, and `D_ab0` of `Media.ClosureModels.MassDiffusionCoefficient.Models.GenericCoefficient` that nothing diffuses with the default.
 
 ### Removed
 
