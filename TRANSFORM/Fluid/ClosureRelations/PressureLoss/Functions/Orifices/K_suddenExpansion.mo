@@ -15,6 +15,14 @@ protected
   SItf.NonDim K_turb;
   SI.ReynoldsNumber Re_center=3.5e3 "Re smoothing transition center";
   SI.ReynoldsNumber Re_width=200 "Re smoothing transition width";
+  // From Re = 2000 to 3000 the table falls in a straight line, K = K0 - s*Re. For area ratios above
+  // 0.35 it falls so fast that the loss, K*Re^2, falls beyond Re_max = 2*K0/(3*s)
+  constant SI.ReynoldsNumber Re_A=2000 "Start of the interval of the table";
+  constant SI.ReynoldsNumber Re_B=3000 "End of the interval of the table";
+  SItf.NonDim K_A=K_suddenExpansion_LaminarAndTransition(crossAreas, Re_A, CFs[1]);
+  Real s=(K_A - K_suddenExpansion_LaminarAndTransition(crossAreas, Re_B, CFs[1]))/(Re_B - Re_A) "Slope of the table";
+  Real K0=K_A + s*Re_A "Table line at Re = 0";
+  SI.ReynoldsNumber Re_max=if s > 0 then 2*K0/(3*s) else Re_B "Largest loss on the line";
 algorithm
   K_lam := K_suddenExpansion_LaminarAndTransition(
     crossAreas,
@@ -26,12 +34,17 @@ algorithm
     K_lam,
     Re - Re_center,
     Re_width);
+  // The loss keeps rising a little, with Re^0.1, so that every pressure difference has one flow
+  if Re_max > Re_A and Re_max < Re_B and Re > Re_max then
+    K := max(K, (K0 - s*Re_max)*(Re_max/Re)^1.9);
+  end if;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Loss coefficient of a sudden expansion for laminar to turbulent flow [Idelchik2007, Diagram 4.1]: <code>K = (1 - A0/A1)^2</code> in turbulent flow, with the smaller area <code>A0</code> and the larger area <code>A1</code>; a table over the area ratio and the Reynolds number below. The loss of total pressure is <code>K*rho*v^2/2</code> with the velocity <code>v</code> in the smaller area.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The Reynolds number is that of the smaller section, with its hydraulic diameter.</li>
 <li>The turbulent equation takes over from the table at a Reynolds number of 3500, the end of the table.</li>
+<li>For area ratios above 0.35 the table falls so fast between Reynolds numbers of 2500 and 3000 that the pressure loss would fall while the flow rises. There the coefficient is held higher, up to 24 % at a ratio of 0.6, so that the loss always rises.</li>
 <li>Below a Reynolds number of 10 the coefficient goes over to <code>30/Re</code>.</li>
 <li>The table covers area ratios from 0.1 to 0.6. Below 0.1 the value at 0.1 is used. Above 0.6 the value falls to zero at equal areas, an assumption without data.</li>
 <li>For a uniform velocity in the smaller section. A developed profile there, laminar above all, gives a larger loss.</li>
