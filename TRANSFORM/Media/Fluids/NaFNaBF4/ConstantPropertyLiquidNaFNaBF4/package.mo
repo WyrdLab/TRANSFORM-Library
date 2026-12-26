@@ -14,7 +14,7 @@ package ConstantPropertyLiquidNaFNaBF4 "NaFNaBF4i: Molten fluoroborate salt (inc
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidNaFNaBF4",
     cp_const=1507,
-    cv_const=1130,
+    cv_const=1507,
     d_const=1871,
     eta_const=0.00138,
     lambda_const=0.4,
