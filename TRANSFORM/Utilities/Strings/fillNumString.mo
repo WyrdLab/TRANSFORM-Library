@@ -14,9 +14,9 @@ algorithm
   if number then
     for i in 1:n loop
       arrayString[i] := Modelica.Utilities.Strings.replace(
-          string + "_" + Modelica.Math.Vectors.toString({iNum}),
+          string,
           " ",
-          "");
+          "") + "_" + String(iNum);
       iNum := iNum + 1;
     end for;
   else
