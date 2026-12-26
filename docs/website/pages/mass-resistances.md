@@ -1,0 +1,131 @@
+---
+title: Resistances for diffusion and mass transfer
+class: TRANSFORM.HeatAndMassTransfer.Resistances.Mass.Plane
+kind: component
+summary: These models give the flow of trace substances through a wall, a tube, a ball or a boundary layer, in mol/s, from the concentrations at both sides. `SolubilityInterface` adds the jump of the concentration at the surface between two materials.
+limit: The resistances compare the two concentrations directly. Between a fluid and a solid that is wrong by the ratio of the solubilities. Place a `SolubilityInterface` there.
+scope:
+  code: Layers, given coefficients, two substances
+  calculation: Slab of 20 volumes and plane resistances
+  validation: Deuterium through palladium
+checks:
+- kind: code
+  what: "Molar flow of one of two substances through a layer, `Plane`"
+  reference: Diffusion through the layer, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.WallMass_GivenCoefficients
+  vars: ["unitTests.x[6]"]
+  page: wall-mass-transfer
+- kind: code
+  what: "Molar flows of two substances in opposite directions, `Convection`"
+  reference: Coefficient times area times difference of concentrations, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Convection_GivenCoefficients
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: given-coefficients
+- kind: code
+  what: "Molar flow with given coefficients in two segments and with the default area of a tube, `ConvectionMedia`"
+  reference: Coefficient times area times difference of concentrations, by hand
+  tests: [TRANSFORMTest.HeatAndMassTransfer.Resistances.Convection_GivenCoefficients, TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Defaults]
+  vars: ["unitTests.x[4]"]
+  page: given-coefficients
+- kind: code
+  what: "Concentrations in front of three paths of five parallel resistances each, `Specified_Resistance`"
+  reference: Resistance of each path, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.BoundaryConditions.ParallelCounter_HeatAndMass
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: parallel-components
+- kind: calculation
+  what: "Mean concentration of two substances in a slab of 20 volumes joined by `Plane`, from 100 s on"
+  reference: Exact solution (series)
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.MassPlane_Slab
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: lumped-solids
+- kind: validation
+  what: "Flow of deuterium through palladium foils of 25 and 50 µm at 825 and 865 K, 0.00024 to 0.2 Pa, 24 points, `SolubilityInterface` at both faces"
+  reference: Measured flow [Kizu2001]
+  test: TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium
+  vars: ["thick_825.J_fitted", "thin_825.J_fitted", "thin_865.J_fitted"]
+  note: "The law for the uptake was fitted to this experiment by others, so this is no prediction. With textbook data for clean palladium the flow is 2.7 to 90 times too high."
+  page: experiments/deuterium-palladium
+not_covered: |
+  - `Cylinder` and `Sphere`.
+  - Uptake at a surface at high pressure, or at a metal that is not clean.
+references:
+- {key: Kizu2001, text: "K. Kizu, A. Pisarev, T. Tanabe. *Co-permeation of deuterium and hydrogen through Pd.* Journal of Nuclear Materials 289 (2001) 291-302."}
+- {key: Tanabe1984, text: "T. Tanabe, Y. Yamanishi, K. Sawada, S. Imoto. *Hydrogen Transport in Stainless Steels.* Journal of Nuclear Materials 122 & 123, 1568-1572, 1984."}
+---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| Diffusion through a flat wall or layer | `Plane` |
+| Tube wall, along the radius | `Cylinder` |
+| Shell of a ball, along the radius | `Sphere` |
+| Surface and fluid, you know the mass transfer coefficient | `Convection` |
+| Surface and fluid, coefficient from a Sherwood number | `ConvectionMedia` |
+| You know the resistance in s/m³ | `Specified_Resistance` |
+| Surface between two materials with different solubility | `SolubilityInterface` |
+
+A wall that holds substances back for some time is a [solid divided into volumes](../../DiscritizedModels/HMTransfer_1D.html).
+
+## Equations
+
+For each substance, $J$ is the flow from `port_a` to `port_b` in mol/s, $C$ the concentration in mol/m³ and $R$ the resistance in s/m³:
+
+$$J = \frac{C_a - C_b}{R}$$
+
+| Class | Resistance |
+| --- | --- |
+| `Plane`, thickness $L$, area $A$ | $R = \dfrac{L}{D A}$ |
+| `Cylinder`, length $L$, radii $r_i$ and $r_o$ | $R = \dfrac{\ln(r_o/r_i)}{2 \pi D L}$; solid: $\dfrac{1}{4 \pi D L}$ |
+| `Sphere` | $R = \dfrac{1}{4 \pi D}\left(\dfrac{1}{r_i} - \dfrac{1}{r_o}\right)$; solid: $\dfrac{1}{8 \pi D r_o}$ |
+| `Convection`, `ConvectionMedia` | $R = \dfrac{1}{\alpha_M A}$ |
+
+$D$ is the diffusion coefficient (`D_ab`) in m²/s and $\alpha_M$ the mass transfer coefficient (`alphaM`) in m/s. The solid shapes have $r_i = 0$.
+
+`SolubilityInterface` lets the substance pass without resistance and sets
+
+$$\frac{C_a}{K_a} = \left(\frac{C_b}{K_b}\right)^{n_b}$$
+
+with the solubility coefficients `Ka` and `Kb` and the exponent `nb`.
+
+## Assumptions and limits
+
+- **Trace amounts.** The substances do not act on each other, on the flow or on the heat.
+- **No storage.** The flow is the same at both ports at every moment.
+- **Solid cylinder and sphere** ($r_i = 0$) join the center to the surface for a substance that is made evenly inside. They are no resistance for a substance that passes through.
+- **Equilibrium at the interface.** `SolubilityInterface` has no speed of uptake. On thin metal at low pressure the surface can be slower than the wall, and the calculated flow is then far too high.
+- **Limits of the sizes.** A resistance of 0 joins both ports at one concentration. An outer radius that is not larger than the inner one stops the run with a message.
+
+## Use
+
+### Solubility
+
+| Side | Law | Coefficient | `nb` |
+| --- | --- | --- | --- |
+| Gas | Ideal gas, $C = p/(R_g T)$ | $1/(R_g T)$ in mol/(m³ Pa) | 1 |
+| Liquid | Henry, $C = k_H\, p$ | $k_H$ in mol/(m³ Pa) | 1 |
+| Metal and hydrogen | Sieverts, $C = k_S \sqrt{p}$ | $k_S$ in mol/(m³ Pa^0.5) | 2 |
+
+- **The metal goes to `port_b`**, with `Kb` as its coefficient and `nb = 2`. Gas or liquid goes to `port_a`. Both sides of the equation are then the pressure of the substance in Pa.
+- `Ka` and `Kb` are 1 by default. Coefficients from `TRANSFORM.Media.ClosureModels` have the units of the table.
+- **Count the same thing on both sides.** The flow is equal at both ports. If the gas is counted in molecules of H₂, the concentration in the metal has to be in mol of H₂ too.
+
+{{figure solubility-jump | Hydrogen before, in and behind a wall of stainless steel, with the data of the example. At a pressure 100 times lower the flow falls only by a factor of 10.}}
+
+### Values to set
+
+- `nC` is the number of substances. `D_ab`, `alphaM` and `R_val` have one value for each, in the same order as in the connected components.
+- `ConvectionMedia` needs the temperature of the wall, the state, the flow and the size, as in [convection of heat](../Heat/Convection.html), because the mole ports do not carry them. Its default model `Ideal` has no resistance. The others need the diffusion coefficient `Ds_ab` in the redeclaration.
+- A mass transfer coefficient of the literature often belongs to a certain driving force. Here it is the concentration in mol/m³.
+
+## Example
+
+Hydrogen at 1 bar and 600 °C stands before 1 m² of stainless steel, 2 mm thick. Solubility and diffusion coefficient are from [Tanabe1984], as in the tables of the library. Copy the model into a new file and run it.
+
+{{code mass-resistances.mo}}
+
+8.69·10⁻⁶ mol/s pass through the wall. By hand: $k_S$ = 0.06294 mol/(m³ Pa^0.5) and $D$ = 8.734·10⁻¹⁰ m²/s, so the steel holds 0.06294 · √100 000 = 19.90 mol/m³ at its surface, and $D\,A\,C/L$ = 8.69·10⁻⁶ mol/s. The gas has 13.77 mol/m³; without the two interfaces the flow would be 31 % too small.
+
+## Implementation
+
+- **Near zero concentration** `SolubilityInterface` replaces the power by a cubic, below $C_b/K_b$ = 10⁻¹⁰, so that the slope stays finite and small negative values do not stop the run. `nb` can be at most 3.

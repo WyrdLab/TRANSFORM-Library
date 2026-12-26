@@ -77,7 +77,7 @@ $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Reynolds number | 0 to 1 000 000 | Above, the formula goes on, without a warning. `Nu_Turbulent_Local_Developed` alone keeps the value for 2300 below it. A negative value gives a wrong number: use the size of the flow |
-| Prandtl number | 0.1 to 1000 | The formula goes on, without a warning. Not for liquid metals |
+| Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: above 0.6 [Lienhard2024] | The formula goes on, without a warning. On a rough wall the result is much too high at 0.1 and can be negative. Not for liquid metals |
 | Distance `x` | Above 0 | At 0 the run stops with a division by zero |
 
 - **Roughness has two steps only.** Below 0.09 mm its value has no effect, whatever the diameter. A wall at 0.11 mm has a Nusselt number 57 % higher than one at 0.09 mm in a pipe of 20 mm at a Reynolds number of 100 000 and a Prandtl number of 3.

@@ -1,0 +1,25 @@
+<svg id="dqv" viewBox="0 0 760 320" role="img" aria-label="Critical quality against the mass flux for three correlations"></svg>
+<div class="ctl"><label for="dqP">Pressure: <b id="dqPO"></b><input id="dqP" type="range" min="0" max="7" value="4"></label><label for="dqL">Boiling length: <b id="dqLO"></b><input id="dqL" type="range" min="0.5" max="6" step="0.1" value="3"></label><label for="dqD">Diameter: <b id="dqDO"></b><input id="dqD" type="range" min="10" max="14" step="0.5" value="12"></label><label for="dqG">Mass flux: <b id="dqGO"></b><input id="dqG" type="range" min="300" max="5000" step="50" value="1500"></label></div>
+<p class="read" id="dqO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia("(max-width:600px)");const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute("viewBox",s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty("--fs",s?"15px":"13px");return s};
+const PH=[[20,1889760],[34,1761140],[50,1639720],[70,1505130],[85,1410260],[100,1317600],[120,1194260],[140,1067210]];
+const biasi=(G,p,L,D,h)=>{const F=.7249+.099*p*Math.exp(-.032*p),H=-1.159+.149*p*Math.exp(-.019*p)+8.99*p/(10+p*p),a=L/(1.048e-8*G**1.6*D**1.4*h/H+L),b=1.468*F/G**(1/6)*L/(5.707e-8*G**(7/6)*D**1.4*h+L);return G<300?a:Math.max(a,b)};
+const konkov=(G,p,L,D,h)=>{const q=p*1e5,f=Math.min(10.795*Math.exp(1.715e-7*q),19.398*Math.exp(-2.55e-8*q),32.302*Math.exp(-7.95e-8*q));return (f/(Math.cbrt(G)*(1e3*D)**.07*(G*D*h/(4e3*L))**.125))**(8/9)};
+const epri=(G,p,L,D,h)=>{const r=p/220.64,g=G*7.3733812e-4,A=.5328*r**.1212*g**(-.304-.3285*r),C=1.6151*r**1.4066*g**(.4843-2.0749*r);return A/(1+3.169983306e-7*C*G*D*h/(4*L))};
+window.dryoutQuality={biasi,konkov,epri};
+const K=[['Biasi',biasi,'var(--model)',''],["Kon'kov",konkov,'#dc2626','9 5'],['EPRI',epri,'var(--ink)','2 5']];
+function draw(){const [p,h]=PH[+$('dqP').value],L=+$('dqL').value,D=+$('dqD').value/1e3,G=+$('dqG').value,s=box('dqv',320,310),W=s?350:745,H=s?250:265,x0=s?42:52,X=g=>x0+(g-300)/4700*(W-x0),Y=x=>H-Math.min(x,1)*(H-30);
+ let o='';for(const t of[0,.2,.4,.6,.8,1])o+=`<path d="M${x0} ${Y(t).toFixed(1)}H${W}" stroke="var(--rule)"/><text x="${x0-6}" y="${(Y(t)+5).toFixed(1)}" text-anchor="end">${t}</text>`;
+ for(const g of s?[300,2000,3500,5000]:[300,1000,2000,3000,4000,5000])o+=`<text x="${X(g).toFixed(1)}" y="${H+20}" text-anchor="${g===5000?'end':'middle'}">${g}</text>`;
+ o+=`<path d="M${X(G).toFixed(1)} 30V${H}" stroke="var(--mute)"/>`;
+ for(const [n,f,c,d] of K){let t='';for(let i=0;i<=120;i++){const g=300+4700*i/120;t+=(t?'L':'M')+X(g).toFixed(1)+' '+Y(f(g,p,L,D,h)).toFixed(1)}o+=`<path d="${t}" fill="none" stroke="${c}" stroke-width="3"${d?` stroke-dasharray="${d}"`:''}/><circle cx="${X(G).toFixed(1)}" cy="${Y(f(G,p,L,D,h)).toFixed(1)}" r="5" fill="${c}"/>`}
+ o+=`<text x="2" y="16">Critical quality</text><text x="${((x0+W)/2).toFixed(0)}" y="${H+42}" text-anchor="middle">Mass flux in kg/(m²·s)</text>`;let k=s?150:330;
+ for(const [n,f,c,d] of K){const w=s?(n==='EPRI'?0:n==='Biasi'?68:86):150;o+=`<path d="M${k} 12h22" stroke="${c}" stroke-width="3"${d?` stroke-dasharray="${d}"`:''}/><text x="${k+26}" y="16">${n}</text>`;k+=w}
+ $('dqv').innerHTML=o;$('dqPO').textContent=p+' bar';$('dqLO').textContent=L.toFixed(1)+' m';$('dqDO').textContent=(D*1e3).toFixed(1)+' mm';$('dqGO').textContent=G+' kg/(m²·s)';
+ const v=K.map(([n,f])=>[n,f(G,p,L,D,h)]),q=x=>x*G*D*h/(4*L)/1e3;
+ $('dqO').innerHTML='At this mass flux: '+v.map(([n,x])=>x>1?`${n} not reached`:`${n} <b>${x.toFixed(2)}</b> with ${q(x).toFixed(0)} kW/m²`).join(', ')+'.'+(v[1][1]<=1&&q(v[1][1])>1200?" <b>Kon'kov is outside its range, 1200 kW/m².</b>":'')}
+for(const i of['dqP','dqL','dqD','dqG'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

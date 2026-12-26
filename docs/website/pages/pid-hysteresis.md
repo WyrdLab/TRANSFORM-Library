@@ -3,7 +3,7 @@ title: PID controller with hysteresis
 class: TRANSFORM.Controls.LimPID_Hysteresis
 kind: component
 summary: This controller drives a device that has a lowest output, such as a burner that runs between 30 and 100 % or not at all. It is a `LimPID` that switches on at one control error and off at another, so that it does not switch back and forth. A second model also keeps the device off for a minimum time.
-limit: The thresholds are compared with the plain difference of set point and measurement, without the factors `k_s` and `k_m`. Give both signals in the same unit, and use the same value for both factors.
+limit: The thresholds `eOn` and `eOff` are in the unit of the measurement. The factors `k_s` and `k_m` do not act on them, so a relative value such as 0.05 can make the device switch all the time.
 scope:
   code: Times of switching and output of on-off loops
   calculation: No refinement of the time step recorded
@@ -72,7 +72,6 @@ $$e = u_s - u_m \quad (\texttt{directActing = true}), \qquad e = u_m - u_s \quad
 - **`eOff` must be smaller than `eOn`**, otherwise the run stops with a message.
 - **No minimum time on.** The controller turns off as soon as $e$ falls below `eOff`.
 - **The start of the run counts as a switch off** in `LimPID_HysteresisTimer`: it cannot turn on during the first `minOffTime`, 600 s by default, also with `pre_y_start = true`.
-- **Different factors.** With `k_s` not equal to `k_m`, the error inside is not 0 while the controller is off, and the integral part drifts without a message.
 
 ## Use
 
