@@ -137,6 +137,10 @@ equation
   mXi = m*Xi;
   mC = m*C;
   if massDynamics == Dynamics.SteadyState then
+    // With one port there is no steady through-flow, so the level and the temperature are held.
+    assert(abs(port.m_flow) <= 1e-6*m and abs(Q_flow_internal + Q_gen) <= 1e-3*m,
+      "Flow or heat enters or leaves a tank with one port and massDynamics = SteadyState, which holds the level and the temperature: this mass and energy are lost. Choose another massDynamics.",
+      AssertionLevel.warning);
     der(m) = 0;
     der(U) = 0;
   else
@@ -197,5 +201,7 @@ equation
           preserveAspectRatio=true, extent={{-100,-100},{100,100}})),
     Documentation(info="<html>
 <p>Liquid tank under a cover gas at pressure <code>p_surface</code>, with one port at its bottom. The port pressure is <code>p_surface</code> plus the liquid head over <code>level + dheight</code>, where <code>dheight</code> is any height between the tank bottom and the port. The limits of <code>ExpansionTank</code>, and what its page says about starting the tank, apply here too.</p>
+<h4>Use</h4>
+<p><code>massDynamics=SteadyState</code> holds the level and the temperature at their start values, as nothing flows through a tank with one port. A flow or heat that still enters or leaves is lost, with a warning.</p>
 </html>"));
 end ExpansionTank_1Port;
