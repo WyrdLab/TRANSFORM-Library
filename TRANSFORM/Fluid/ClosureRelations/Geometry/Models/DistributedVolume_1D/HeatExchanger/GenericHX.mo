@@ -2,6 +2,9 @@ within TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.Hea
 model GenericHX "Generic heat exchanger | Values for each volume"
   import TRANSFORM.Math.fillArray_1D;
   parameter Integer nV(min=1) = 1 "# of volumes on each side";
+  parameter Boolean counterCurrent=false
+    "= true if shell volume i lies next to tube volume nV+1-i, false if next to tube volume i"
+    annotation (Dialog(tab="Internal Interface"));
   parameter Integer nSurfaces_shell=1 "# of heat and mass transfer surfaces"
   annotation (Dialog(tab="Shell Side"));
   input SI.Length dimensions_shell[nV]= 4*crossAreas_shell ./ perimeters_shell
@@ -18,7 +21,7 @@ model GenericHX "Generic heat exchanger | Values for each volume"
   input SI.Height[nV] roughnesses_shell=fill(2.5e-5, nV)
     "Average heights of surface asperities"
     annotation (Dialog(tab="Shell Side",group="Inputs"));
-  input SI.Area surfaceAreas_shell[nV,nSurfaces_shell]={{if j == 1 then pi*dimensions_tube_outer[i]*dlengths_tube[i]*nTubes else 0 for j in 1:nSurfaces_shell} for i in 1:nV}
+  input SI.Area surfaceAreas_shell[nV,nSurfaces_shell]={{if j == 1 then pi*dimensions_tube_outer[if counterCurrent then nV + 1 - i else i]*dlengths_tube[if counterCurrent then nV + 1 - i else i]*nTubes else 0 for j in 1:nSurfaces_shell} for i in 1:nV}
     "Area of each transfer surface in each volume, all tubes"
     annotation (Dialog(tab="Shell Side",group="Inputs"));
   // Elevation
@@ -98,6 +101,6 @@ equation
                                                                  Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Shell and tube sides of a heat exchanger, divided into the same number of volumes. The tube-side values are those of one tube, the shell-side values those of the whole shell with all <code>nTubes</code> tubes in it.</p>
+<p>Shell and tube sides of a heat exchanger, divided into the same number of volumes. The tube-side values are those of one tube, the shell-side values those of the whole shell with all <code>nTubes</code> tubes in it. In counter flow the first shell volume lies next to the last tube volume; the exchanger sets <code>counterCurrent</code>.</p>
 </html>"));
 end GenericHX;

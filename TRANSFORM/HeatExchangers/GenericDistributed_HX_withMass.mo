@@ -25,7 +25,7 @@ model GenericDistributed_HX_withMass
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.StraightPipeHX
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.GenericHX
     "Shape and dimensions" annotation (choicesAllMatching=true);
-  Geometry geometry "Shape and dimensions"
+  Geometry geometry(counterCurrent=counterCurrent) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-98,82},{-82,98}})));
   replaceable package Medium_shell =
       Modelica.Media.Interfaces.PartialMedium
