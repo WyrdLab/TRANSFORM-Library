@@ -19,7 +19,7 @@ model ShellSide_STHX
   extends TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.StraightPipe(
     final length=length_shell,
     final use_Dimension=false,
-    final dimension=4*crossAreaEmpty_shell/perimeterEmpty_shell,
+    final dimension=4*crossArea_shell/perimeter_shell,
     final crossArea=crossArea_shell,
     final perimeter=perimeter_shell,
     final surfaceArea=surfaceArea_shell);

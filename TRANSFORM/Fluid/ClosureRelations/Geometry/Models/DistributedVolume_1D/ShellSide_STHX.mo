@@ -16,7 +16,7 @@ model ShellSide_STHX
     annotation (Dialog(group="Inputs"));
   extends StraightPipe(
       final length = length_shell,
-      final dimension = 4*crossAreaEmpty_shell/perimeterEmpty_shell,
+      final dimension = 4*crossArea_shell/perimeter_shell,
       final crossArea = crossArea_shell,
       final perimeter = perimeter_shell,
       final surfaceArea = {if i == 1 then surfaceArea_shell + 0 else 0 for i in 1:nSurfaces});
