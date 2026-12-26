@@ -49,5 +49,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Steady log mean heat exchanger that calculates the heat flow from a given <code>UA</code>. Which side is the hot one and where the log mean fails is on <a href=\"modelica://TRANSFORM.HeatExchangers.BaseClasses.Partial_LMTD_HX\">Partial_LMTD_HX</a>.</p>
+<p>If the start is not found, set <code>T_start_1</code> and <code>T_start_2</code> near the temperatures of the arriving fluids.</p>
 </html>"));
 end LMTD_HX_Q;
