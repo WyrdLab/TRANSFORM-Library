@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot water with a linear density – TRANSFORM</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#14191e,#e8ebee);--mute:light-dark(#525d68,#a7b1bb);--rule:light-dark(#d9dee3,#2c343c);--panel:light-dark(#f4f6f8,#171c21);--model:light-dark(#0369a1,#38bdf8);--port:light-dark(#007fff,#4da3ff);--ok:light-dark(#0f7a3d,#4ade80);--miss:light-dark(#b91c1c,#f87171);--part:light-dark(#8a5a00,#fbbf24)}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header.top{border-bottom:1px solid var(--rule);font-size:15px}header.top div{max-width:1180px;margin:auto;padding:11px 24px;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline}header.top a{color:var(--ink);text-decoration:none}header.top a:hover{text-decoration:underline}header.top b{font-size:16px}header.top span{color:var(--mute);margin-left:auto}
+.lay{max-width:1180px;margin:auto;padding:0 24px 96px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px}
+nav{position:sticky;top:0;align-self:start;padding-top:34px;font-size:15px;max-height:100vh;overflow:auto}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--rule);color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}nav summary{list-style:none;margin-bottom:6px}nav summary::-webkit-details-marker{display:none}nav a.on{color:var(--ink);border-color:var(--model);font-weight:600}
+.crumb{margin:30px 0 0;color:var(--mute);font-size:15px}h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:2px 0 4px}h2{font-size:24px;line-height:1.25;margin:0 0 12px}section{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}h3{font-size:17.5px;line-height:1.35;margin:28px 0 6px}
+h1.first{margin:34px 0 10px}h1.first~h2{margin-top:40px}p,ul,ol{max-width:70ch;margin:0 0 14px}ul,ol{padding-left:1.25em}li{margin:4px 0}a{color:var(--model)}code{font-size:.88em;overflow-wrap:anywhere}.cls{color:var(--mute);margin-bottom:16px}.lead{font-size:18.5px;line-height:1.5}.nb{white-space:nowrap}.nb code{white-space:normal}.small{font-size:14.5px;color:var(--mute);font-weight:400}.cite{text-decoration:none;font-size:.9em}
+.lim{border-left:3px solid var(--part);padding-left:14px}.lim b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;margin:22px 0 0}.g{padding:12px 16px 14px;text-decoration:none;color:var(--ink);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}.g:first-child{border-left:0}.g:hover .gl{text-decoration:underline}.gl{font-size:14px;color:var(--mute);font-weight:600}.gs{font-weight:600;font-size:16px;line-height:1.35}.gw{font-size:14.5px;line-height:1.4}.gt{font-size:14.5px;color:var(--mute);line-height:1.4}.mk{width:.72em;height:.72em;display:inline-block;margin-right:.15em}.ok .mk{color:var(--ok)}.part .mk{color:var(--part)}.miss .mk{color:var(--miss)}.no .mk,.na .mk{color:var(--mute)}
+.fig{background:var(--panel);border-radius:8px;padding:18px;margin:20px 0}.fig svg{display:block;width:100%;height:auto}.fig svg text{fill:var(--ink);font-size:var(--fs,13px)}.fig svg path,.fig svg line{vector-effect:non-scaling-stroke}.fig svg .m{fill:var(--mute)}figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;max-width:76ch}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 28px;margin-top:8px}label{font-size:15px;display:block}select{font:inherit;width:100%;padding:7px 8px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}input[type=range]{width:100%;height:34px;accent-color:var(--model);margin:0;display:block}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;margin-bottom:12px}.seg button{border-radius:7px!important;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--model);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.seg button:focus-visible{outline-offset:-3px}
+.read{font-size:16px;margin:10px 0 0;max-width:none;min-height:3.2em}.read b{font-variant-numeric:tabular-nums}
+.t{overflow-x:auto;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--mute);font-size:14px}td.n{font-variant-numeric:tabular-nums}.ev{table-layout:fixed}.ev th:nth-child(1){width:36%}.ev th:nth-child(2){width:26%}.ev th:nth-child(3){width:13%}.s,.src,.note{display:block;font-size:14px;color:var(--mute)}.src{margin-top:3px}.ev td>p{margin:0}.io td:first-child{width:27%}.find{max-width:340px;margin:6px 0}.find input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}#pfn:empty{display:none}
+.play button{font:inherit;font-size:15px;padding:8px 18px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:18px}
+pre{background:var(--panel);border-radius:8px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}.copy{position:relative;margin:16px 0}.copy button{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.eq{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.08em}.eq math{display:block;text-align:left;width:max-content}
+details{border-top:1px solid var(--rule);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--rule)}nav details,nav details:last-of-type{border:0;padding:0}summary{cursor:pointer;font-weight:600}summary .small{margin-left:6px}summary,p,li,h1{overflow-wrap:anywhere}.crumb a{color:inherit}
+.refs{padding-left:1.6em}.idx{list-style:none;padding:0;max-width:none}.idx li{border-top:1px solid var(--rule);padding:14px 0;margin:0}.idx a{font-weight:600;font-size:18px;display:block}.idx p{margin:4px 0 0}.idx code{color:var(--mute)}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 64px}header.top div{padding:11px 18px}header.top span{margin-left:0}nav{position:static;padding-top:12px;max-height:none}nav summary::before{content:'☰  '}.crumb{margin-top:16px}.glance{grid-template-columns:1fr}.g{border-left:0;border-top:1px solid var(--rule)}.g:first-child{border-top:0}}
+.t:has(.ev),.t:has(.io){container-type:inline-size;overflow:visible}
+@container (max-width:640px){.ev,.io,.ev tbody,.io tbody,.ev tr,.io tr,.ev td,.io td{display:block;width:auto!important}.ev thead,.io thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ev tr,.io tr{border-bottom:1px solid var(--rule);padding:10px 0}.ev td,.io td{border:0;padding:1px 0}.ev td[data-l],.io td[data-l]{display:grid;grid-template-columns:112px minmax(0,1fr)}.ev td[data-l]::before,.io td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:14px;grid-row:1/5}.ev td[data-l]>*{grid-column:2}.io td[data-l]:empty{display:none}.ev td:first-child{font-weight:600}.ev td:first-child .src{font-weight:400}}
+@media(max-width:600px){.fig{padding:14px;margin-inline:-4px}.crumb{display:none}h1{margin-top:14px}.cls{font-size:13px;margin-bottom:10px}.lead{font-size:17.5px;margin-bottom:10px}.g{padding:8px 14px}.gs{font-size:15.5px}.gt{display:none}.glance{margin-top:14px}}
+@media print{nav,.copy button,.seg button[aria-pressed=false],.fig input[type=range],.fig .play,.find,header.top a+a{display:none}.seg button[aria-pressed=true]{background:none;color:var(--ink);padding:4px 10px}.lay{display:block}body{font-size:10.5pt}.t,pre,.eq{overflow:visible}pre{white-space:pre-wrap}h2,h3{break-after:avoid}tr,.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../../../index.html"><b>TRANSFORM documentation</b></a><a href="../../../guide.html">How to read these pages</a><span>Version 1.4.0-dev</span></div></header>
+<div class="lay">
+<nav aria-label="On this page"><details open><summary class="small">On this page</summary><a href="#choosing">Choosing</a><a href="#equations">Equations</a><a href="#assumptions-and-limits">Assumptions and limits</a><a href="#use">Use</a><a href="#example">Example</a><a href="#ports-and-parameters">Ports and parameters</a><a href="#verification-and-validation">Verification and validation</a><a href="#references">References</a></details></nav>
+<main>
+<p class="crumb"><a href="../../../index.html#fluids-and-solids">Fluids and solids</a></p><h1>Hot water with a linear density</h1><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>Fluids.<wbr>Water.<wbr>LinearWaterHot_<wbr>pT</code> <a href="#other-classes">and 4 more</a></p>
+<p class="lead">A simple replacement for a full water medium, for liquid water near 15.5 MPa and 550 K. Density, enthalpy and heat capacity are straight lines or constant, so the equations are cheap to solve.</p><p class="lim"><b>Main limit</b> Heat capacity and density hold near 550 K only. At 600 K the heat capacity is 22 % too low and the density 8 % too high, and there is no message when the water would boil.</p><div class="glance" role="group" aria-label="Evidence at a glance"><a class="g ok" href="#code-verification"><span class="gl">Code verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> 4 checks within limits</span><span class="gt">Density and viscosity against the formulations of water</span></a><a class="g na" href="#calculation-verification"><span class="gl">Calculation verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="2"/></svg> Not applicable</span><span class="gt">The properties are formulas. Nothing is divided in space or time.</span></a><a class="g no" href="#validation"><span class="gl">Validation</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg> No direct check</span><span class="gt">No measurement compared yet</span></a></div><section><h2 id="choosing">Choosing</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Case</th>
+<th scope="col">Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liquid water near 15.5 MPa, in a range of some ten kelvin, where the time for the calculation matters</td>
+<td><code>LinearWaterHot_pT</code></td>
+</tr>
+<tr>
+<td>Any other case with water: a wide range of temperature, another pressure, steam, boiling</td>
+<td><code>Modelica.Media.Water.StandardWater</code> of the Modelica Standard Library</td>
+</tr>
+<tr>
+<td>One property of water at 15.5 MPa from the temperature alone</td>
+<td>The functions <span class="nb"><code>d_T</code>,</span> <span class="nb"><code>cp_T</code>,</span> <code>eta_T</code> and <code>lambda_T</code> in <code>Water.Utilities_WaterHot</code></td>
+</tr>
+</tbody>
+</table></div></section><section><h2 id="equations">Equations</h2><p>The density is a straight line in temperature and pressure, and the heat capacity is constant:</p>
+<div class="eq"><math display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><msub><mi>&#x003C1;</mi><mn>0</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02212;</mo><msub><mi>T</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003BA;</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<div class="eq"><math display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><msub><mi>h</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02212;</mo><msub><mi>T</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B2;</mi><msub><mi>T</mi><mn>0</mn></msub></mrow><mrow><msub><mi>&#x003C1;</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><math display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math> = 550 K is <code>reference_T</code> and <math display="inline"><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow></math> = 15.5 MPa is <span class="nb"><code>reference_p</code>.</span> <math display="inline"><mrow><msub><mi>&#x003C1;</mi><mn>0</mn></msub></mrow></math> and <math display="inline"><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow></math> are taken from the functions below at <span class="nb"><math display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math>.</span> <math display="inline"><mrow><mi>&#x003B2;</mi></mrow></math> = 1.39 · 10⁻³ 1/K is <span class="nb"><code>beta_const</code>,</span> the thermal expansion, and <math display="inline"><mrow><mi>&#x003BA;</mi></mrow></math> = 1.79 · 10⁻⁹ 1/Pa is <span class="nb"><code>kappa_const</code>,</span> the compressibility of water at the reference state. <span class="nb"><math display="inline"><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mn>0</mn></msub><mo>&#x02212;</mo><mn>273.15</mn><mspace width="0.167em" /><mi>&#x0004B;</mi><mo stretchy="false">&#x00029;</mo></mrow></math>.</span></p>
+<p>The functions, fitted at 15.5 MPa from 300 to 600 K, with <math display="inline"><mrow><mi>T</mi></mrow></math> in kelvin:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Property</th>
+<th scope="col">Function</th>
+<th scope="col">Difference from the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> in kg/m³</td>
+<td><math display="inline"><mrow><mn>943.77</mn><mo>&#x0002B;</mo><mn>0.80421</mn><mspace width="0.167em" /><mi>T</mi><mo>&#x02212;</mo><mn>0.00200228</mn><mspace width="0.167em" /><msup><mi>T</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>43.34</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002F;</mo><mn>600</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>16</mn></mrow></msup></mrow></math></td>
+<td>0.2 % <a class="cite" href="#ref-1">[1]</a></td>
+</tr>
+<tr>
+<td><math display="inline"><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow></math> in J/(kg·K)</td>
+<td><math display="inline"><mrow><mn>4193.1</mn><mo>&#x0002B;</mo><mn>4107.575</mn><mspace width="0.167em" /><msup><mi>e</mi><mrow><mn>8.7313628</mn><mo>&#x02212;</mo><mn>5650.86656</mn><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></math></td>
+<td>1.5 % up to 590 K, 4 % low at 600 K <a class="cite" href="#ref-1">[1]</a></td>
+</tr>
+<tr>
+<td><math display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> in Pa·s</td>
+<td><math display="inline"><mrow><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mn>10.6005</mn><mo>&#x0002B;</mo><mn>576.793</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02212;</mo><mn>136.75</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>0.11019</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002F;</mo><mn>600</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>16</mn></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></td>
+<td>0.1 % <a class="cite" href="#ref-2">[2]</a></td>
+</tr>
+<tr>
+<td><math display="inline"><mrow><mi>&#x003BB;</mi></mrow></math> in W/(m·K)</td>
+<td><math display="inline"><mrow><mo>&#x02212;</mo><mn>0.178694789</mn><mo>&#x0002B;</mo><mn>0.00420288</mn><mspace width="0.167em" /><mi>T</mi><mo>&#x02212;</mo><mn>5.07469</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mspace width="0.167em" /><msup><mi>T</mi><mn>2</mn></msup></mrow></math></td>
+<td>1.5 % <a class="cite" href="#ref-3">[3]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Viscosity and conductivity of the medium follow the temperature with these functions.</p>
+<figure class="fig" id="fig-curves"><div class="seg" role="group" aria-label="Property" id="cvP"></div>
+<div class="ctl"><label for="cvM">Material <select id="cvM"></select></label><label for="cvT">Temperature: <b id="cvTO"></b><input id="cvT" type="range" min="0" max="60" value="20"></label></div>
+<svg id="cvS" viewBox="0 0 760 320" role="img" aria-label="Property over temperature, the chosen material in color and the others in gray"></svg>
+<p class="read" id="cvO" aria-live="polite"></p>
+<figcaption>Properties of the package at 15.5 MPa, calculated with the library.</figcaption></figure></section><section><h2 id="assumptions-and-limits">Assumptions and limits</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Temperature at 15.5 MPa</th>
+<th scope="col">Density of the medium against <a class="cite" href="#ref-1">[1]</a></th>
+<th scope="col">Heat capacity against <a class="cite" href="#ref-1">[1]</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 K</td>
+<td>2.3 % low</td>
+<td>11 % high</td>
+</tr>
+<tr>
+<td>550 K</td>
+<td>The same</td>
+<td>1 % high</td>
+</tr>
+<tr>
+<td>570 K</td>
+<td>2.1 % high</td>
+<td>6 % low</td>
+</tr>
+<tr>
+<td>580 K</td>
+<td>3.6 % high</td>
+<td>10 % low</td>
+</tr>
+<tr>
+<td>600 K</td>
+<td>8.3 % high</td>
+<td>22 % low</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Outside</strong> the range the straight lines go on, without a message. Water at 15.5 MPa boils at 618 K; the package does not know it.</li>
+<li><strong>Other pressures:</strong> heat capacity, viscosity and conductivity do not depend on the pressure.</li>
+<li><strong>Thermal expansion.</strong> The default of <code>beta_const</code> is a mean value for the whole range from 350 to 600 K. Water at 550 K has 2.21 · 10⁻³ 1/K, 59 % more. The driving pressure of natural circulation changes in the same ratio.</li>
+</ul></section><section><h2 id="use">Use</h2><figure class="fig" id="fig-hot-water-line"><div class="seg" role="group" aria-label="Property"><button type="button" id="hwD" aria-pressed="true">Density</button><button type="button" id="hwC" aria-pressed="false">Heat capacity</button></div>
+<div class="seg" role="group" aria-label="Expansion coefficient"><button type="button" id="hwK" aria-pressed="true">beta_const = 1.39e-3, default</button><button type="button" id="hwL" aria-pressed="false">Slope at reference_T</button></div>
+<svg id="hwS" viewBox="0 0 760 310" role="img" aria-label="Density or heat capacity of the linear medium and of water over temperature"></svg>
+<div class="ctl"><label for="hwT"><span class="nb"><code>reference_T</code>:</span> <b id="hwTO"></b><input id="hwT" type="range" min="500" max="600" step="2" value="550"></label></div>
+<p class="read" id="hwO" aria-live="polite"></p>
+<figcaption>Density and heat capacity of the medium against water at 15.5 MPa. The line of the medium goes through the value at <span class="nb"><code>reference_T</code>,</span> and <code>beta_const</code> sets its slope.</figcaption></figure>
+<ul>
+<li><strong>Set <code>reference_T</code> to the mean temperature of the process</strong> where you declare the package. Density and heat capacity are then taken there.</li>
+<li><strong>Set <code>beta_const</code> and <code>kappa_const</code> with it,</strong> always both. <code>beta_const</code> is the fall of the density per kelvin over the density, both at <span class="nb"><code>reference_T</code>;</span> the figure shows the value. It sets the driving pressure of natural circulation. <code>kappa_const</code> is the compressibility there: 1.8 · 10⁻⁹ 1/Pa at 550 K, 3.2 · 10⁻⁹ at 582 K and 5.2 · 10⁻⁹ at 600 K <a class="cite" href="#ref-1">[1]</a>. With a steep density and a small compressibility, the velocity of sound and the heat capacity at constant volume are wrong. The medium warns at the start when the two values cannot belong together at <span class="nb"><code>reference_T</code>.</span></li>
+<li><strong>All components of one circuit</strong> need the same package with the same settings. Declare it once and use its name.</li>
+<li><strong>Enthalpies</strong> have another zero than those of the full water media. Compare differences only, and do not connect the two media with each other.</li>
+<li><strong>Start values:</strong> the default start temperature is 550 K. Set the start pressures, whose default does not belong to a circuit at 15.5 MPa.</li>
+</ul></section><section><h2 id="example">Example</h2><p>Water at 565 K and 15.5 MPa takes up 200 kJ/kg, about as in the core of a pressurized water reactor. The package is used as it is, and with the values for the mean temperature of 582 K.</p>
+<div class="copy"><button type="button">Copy</button><pre><code>model CoreHeatup &quot;Water of a pressurized water reactor takes up 200 kJ/kg from 565 K&quot;
+  package Linear = TRANSFORM.Media.Fluids.Water.LinearWaterHot_pT;
+  package Shifted = Linear (reference_T=582, beta_const=3.2e-3, kappa_const=3.16e-9)
+    &quot;Values taken at the mean temperature&quot;;
+  package Full = Modelica.Media.Water.StandardWater;
+  parameter Modelica.Units.SI.Pressure p=15.5e6;
+  parameter Modelica.Units.SI.Temperature T_in=565;
+  parameter Modelica.Units.SI.SpecificEnthalpy q=200e3 &quot;Heat per kg&quot;;
+  Linear.ThermodynamicState out1=Linear.setState_ph(p, q + Linear.specificEnthalpy(Linear.setState_pT(p, T_in)));
+  Shifted.ThermodynamicState out2=Shifted.setState_ph(p, q + Shifted.specificEnthalpy(Shifted.setState_pT(p, T_in)));
+  Full.ThermodynamicState out3=Full.setState_ph(p, q + Full.specificEnthalpy(Full.setState_pT(p, T_in)));
+  Modelica.Units.SI.Temperature T_out[3]={out1.T,out2.T,out3.T};
+  Modelica.Units.SI.Density d_out[3]={Linear.density(out1),Shifted.density(out2),out3.d};
+end CoreHeatup;</code></pre></div>
+<div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Medium</th>
+<th scope="col">Temperature at the outlet</th>
+<th scope="col">Density at the outlet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LinearWaterHot_pT</code></td>
+<td>604.4 K</td>
+<td>711 kg/m³</td>
+</tr>
+<tr>
+<td>The same with the values of 582 K</td>
+<td>599.9 K</td>
+<td>667 kg/m³</td>
+</tr>
+<tr>
+<td><code>StandardWater</code></td>
+<td>599.7 K</td>
+<td>662 kg/m³</td>
+</tr>
+</tbody>
+</table></div>
+<p>By hand: 565 K + 200 kJ/kg / 5071 J/(kg·K) = 604.4 K, and with 5738 J/(kg·K) it is 599.9 K. As it is, the package makes the density at the outlet 7 % too high.</p></section><section><h2 id="ports-and-parameters">Ports and parameters</h2><p class="small">Taken from the library. Values are in the unit shown, also where the tool displays another one.</p><p>For <span class="nb"><code>LinearWaterHot_pT</code>:</span></p><h3 id="parameters">Parameters</h3><details class="pg"><summary>Parameters <span class="small">1</span></summary><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>MM_const</code></td><td role=cell>Molar mass</td><td role=cell data-l=Unit>kg/mol</td><td role=cell data-l=Default><code>0.01802</code></td></tr></tbody></table></div></details><h3 id="other-classes">Other classes on this page</h3><details class="cl" id="media-fluids-water-utilities-waterhot-cp-t"><summary>cp_<wbr>T <span class="small">Specific heat capacity of hot water at 15.5 MPa</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>Fluids.<wbr>Water.<wbr>Utilities_<wbr>WaterHot.<wbr>cp_<wbr>T</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>T</code></td><td role=cell>Temperature</td><td role=cell data-l=Unit>K</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>cp</code></td><td role=cell>Specific heat capacity</td><td role=cell data-l=Unit>J/(kg·K)</td></tr></tbody></table></div></details><details class="cl" id="media-fluids-water-utilities-waterhot-d-t"><summary>d_<wbr>T <span class="small">Density of hot water at 15.5 MPa</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>Fluids.<wbr>Water.<wbr>Utilities_<wbr>WaterHot.<wbr>d_<wbr>T</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>T</code></td><td role=cell>Temperature</td><td role=cell data-l=Unit>K</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>d</code></td><td role=cell>Density</td><td role=cell data-l=Unit>kg/m3</td></tr></tbody></table></div></details><details class="cl" id="media-fluids-water-utilities-waterhot-eta-t"><summary>eta_<wbr>T <span class="small">Dynamic viscosity of hot water at 15.5 MPa</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>Fluids.<wbr>Water.<wbr>Utilities_<wbr>WaterHot.<wbr>eta_<wbr>T</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>T</code></td><td role=cell>Temperature</td><td role=cell data-l=Unit>K</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>eta</code></td><td role=cell>Dynamic viscosity</td><td role=cell data-l=Unit>Pa·s</td></tr></tbody></table></div></details><details class="cl" id="media-fluids-water-utilities-waterhot-lambda-t"><summary>lambda_<wbr>T <span class="small">Thermal conductivity of hot water at 15.5 MPa</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>Fluids.<wbr>Water.<wbr>Utilities_<wbr>WaterHot.<wbr>lambda_<wbr>T</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>T</code></td><td role=cell>Temperature</td><td role=cell data-l=Unit>K</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>lambda</code></td><td role=cell>Thermal conductivity</td><td role=cell data-l=Unit>W/(m·K)</td></tr></tbody></table></div></details></section><section><h2 id="verification-and-validation">Verification and validation</h2><p>For a check, the result is the deviation that comes closest to its limit, over all conditions listed and in both OpenModelica 1.27.2 and Dymola 2026x; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.</p><p><a href="../../../guide.html#evidence">How to read this section</a></p><h3 id="code-verification">Code verification</h3><p class="small">Compares the implemented equations with exact solutions, hand calculations or independent calculations.</p><div class="t"><table class="ev" role=table><thead><tr role=row><th role=columnheader>Quantity and conditions</th><th role=columnheader>Compared with</th><th role=columnheader>Limit</th><th role=columnheader>Result</th></tr></thead><tbody><tr role=row><td role=cell>Density at 15.5 MPa, 550 and 580 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/LinearMedia_Sources.mo" title="TRANSFORMTest.Media.Fluids.LinearMedia_Sources">LinearMedia_<wbr>Sources</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Industrial formulation of water, 1997 <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">4.5 %</td><td role=cell class="n" data-l="Result"><span>3.6 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span><span class="note">The error belongs to 580 K, where the straight line has left the curve of the density. The limit at 550 K is 0.5 %.</span></td></tr><tr role=row><td role=cell>Density at 15.5 MPa by the function <span class="nb"><code>d_T</code>,</span> 300 to 600 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HotWater_Properties.mo" title="TRANSFORMTest.Media.Fluids.HotWater_Properties">HotWater_<wbr>Properties</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Industrial formulation of water, 1997 <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">0.2 %</td><td role=cell class="n" data-l="Result"><span>0.15 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Viscosity at 15.5 MPa, by the function <code>eta_T</code> and by the medium, 300 to 600 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HotWater_Properties.mo" title="TRANSFORMTest.Media.Fluids.HotWater_Properties">HotWater_<wbr>Properties</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Formulation for the viscosity, 2008 <a class="cite" href="#ref-2">[2]</a></div></td><td role=cell class="n" data-l="Limit">0.1 %</td><td role=cell class="n" data-l="Result"><span>0.072 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Density of the medium at 550 K, 10 to 22 MPa<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HotWater_Properties.mo" title="TRANSFORMTest.Media.Fluids.HotWater_Properties">HotWater_<wbr>Properties</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Industrial formulation of water, 1997 <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">0.1 %</td><td role=cell class="n" data-l="Result"><span>0.042 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr></tbody></table></div><h3 id="calculation-verification">Calculation verification</h3><p class="small">Estimates the numerical error of a calculation by refining its mesh or its time step. It holds for the case shown; your own case needs its own check.</p><p>Not applicable. The properties are formulas. Nothing is divided in space or time.</p><h3 id="validation">Validation</h3><p class="small">Compares predictions with measurements. Judge whether the conditions are close enough to your intended use.</p><p>No direct check. The industrial formulation of water, with which the package is compared, is itself based on measurements. No measurement has been compared directly yet.</p><h3 id="not-covered">Not covered</h3><ul>
+<li>Measurements.</li>
+<li>Heat capacity and conductivity, in a test. The deviations below were calculated outside Modelica.</li>
+<li>The density of the medium at other temperatures than 550 and 580 K, and the enthalpy, in a test.</li>
+</ul><h3 id="run-record">Run record</h3><div class="t"><table class="io"><tr><th scope="col">Tool</th><th scope="col">System</th><th scope="col">Date</th><th scope="col">TRANSFORM</th><th scope="col">Tests</th></tr><tr><td>OpenModelica 1.27.2</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr><tr><td>Dymola 2026x</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr></table></div></section><section><h2 id="references">References</h2><ol class="refs"><li id="ref-1">International Association for the Properties of Water and Steam. <em>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam.</em></li><li id="ref-2">International Association for the Properties of Water and Steam. <em>Release on the IAPWS Formulation 2008 for the Viscosity of Ordinary Water Substance.</em></li><li id="ref-3">International Association for the Properties of Water and Steam. <em>Release on the IAPWS Formulation 2011 for the Thermal Conductivity of Ordinary Water Substance.</em></li></ol></section>
+</main>
+</div>
+<script>
+{
+const nav=document.querySelector('nav details'),wide=matchMedia('(min-width:861px)'),fit=()=>nav.open=wide.matches;fit();wide.onchange=fit;
+const links=[...nav.querySelectorAll('a')],mark=()=>{let on=null;for(const a of links){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<140)on=a}links.forEach(a=>{a.classList.toggle('on',a===on);a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+nav.addEventListener('click',e=>{if(e.target.matches('a')&&!wide.matches)nav.open=false});
+let was=[];addEventListener('beforeprint',()=>{was=[...document.querySelectorAll('details')].map(d=>[d,d.open]);was.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>was.forEach(([d,o])=>d.open=o));
+const reach=()=>document.querySelectorAll('.t,.eq,pre').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');let h=e;while(h&&!/^H[123]$/.test(h.tagName))h=h.previousElementSibling||h.parentElement;e.setAttribute('aria-label',(h?h.textContent:'')+(e.matches('pre')?', code':e.matches('.eq')?', equation':', table'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}});reach();addEventListener('resize',reach);
+const pf=document.getElementById('pf');if(pf){const D=[...document.querySelectorAll('main details.pg')],n=document.getElementById('pfn');let open=null;pf.oninput=()=>{const q=pf.value.trim().toLowerCase();if(q&&!open)open=D.map(d=>d.open);let k=0;D.forEach((d,i)=>{let m=0;d.querySelectorAll('tbody tr').forEach(r=>{const hit=!q||(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q);r.hidden=!hit;m+=hit});d.hidden=!m;d.open=q?m>0:open?open[i]:d.open;k+=m});if(!q)open=null;n.textContent=q?k+(k===1?' parameter':' parameters')+' found':''}}
+const cf=document.getElementById('cf');if(cf)cf.oninput=()=>{const q=cf.value.trim().toLowerCase();let k=0;document.querySelectorAll('details.cl').forEach(d=>{d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes(q);k+=!d.hidden});document.getElementById('cfn').textContent=q?k+(k===1?' class':' classes')+' found':''};
+const at=()=>{const d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};at();addEventListener('hashchange',at);
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(()=>b.textContent='Copy',1800)});
+}
+
+{
+const A=[{"name":"LinearWaterHot_pT","T":[350.0,354.17,358.33,362.5,366.67,370.83,375.0,379.17,383.33,387.5,391.67,395.83,400.0,404.17,408.33,412.5,416.67,420.83,425.0,429.17,433.33,437.5,441.67,445.83,450.0,454.17,458.33,462.5,466.67,470.83,475.0,479.17,483.33,487.5,491.67,495.83,500.0,504.17,508.33,512.5,516.67,520.83,525.0,529.17,533.33,537.5,541.67,545.83,550.0,554.17,558.33,562.5,566.67,570.83,575.0,579.17,583.33,587.5,591.67,595.83,600.0],"d":[984.05,979.58,975.11,970.65,966.18,961.71,957.25,952.78,948.31,943.84,939.38,934.91,930.44,925.98,921.51,917.04,912.57,908.11,903.64,899.17,894.71,890.24,885.77,881.3,876.84,872.37,867.9,863.43,858.97,854.5,850.03,845.57,841.1,836.63,832.16,827.7,823.23,818.76,814.3,809.83,805.36,800.89,796.43,791.96,787.49,783.03,778.56,774.09,769.62,765.16,760.69,756.22,751.76,747.29,742.82,738.35,733.89,729.42,724.95,720.49,716.02],"c":[5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1,5071.1],"k":[0.67066,0.67329,0.67573,0.678,0.6801,0.68201,0.68376,0.68532,0.68671,0.68792,0.68896,0.68982,0.69051,0.69101,0.69135,0.6915,0.69148,0.69129,0.69091,0.69036,0.68964,0.68874,0.68766,0.68641,0.68498,0.68337,0.68159,0.67963,0.67749,0.67518,0.6727,0.67003,0.66719,0.66418,0.66098,0.65762,0.65407,0.65035,0.64645,0.64238,0.63813,0.63371,0.62911,0.62433,0.61937,0.61424,0.60894,0.60345,0.59779,0.59196,0.58595,0.57976,0.5734,0.56686,0.56014,0.55325,0.54618,0.53894,0.53151,0.52392,0.51614],"v":[0.00037232,0.00035351,0.00033631,0.00032053,0.00030603,0.00029266,0.00028031,0.00026889,0.00025829,0.00024843,0.00023926,0.00023071,0.00022271,0.00021523,0.00020822,0.00020164,0.00019544,0.00018962,0.00018412,0.00017893,0.00017403,0.00016938,0.00016498,0.00016081,0.00015684,0.00015307,0.00014948,0.00014605,0.00014278,0.00013966,0.00013668,0.00013382,0.00013108,0.00012844,0.00012591,0.00012348,0.00012114,0.00011887,0.00011669,0.00011457,0.00011252,0.00011053,0.00010859,0.00010671,0.00010487,0.00010306,0.00010129,9.9557e-05,9.7844e-05,9.6152e-05,9.4475e-05,9.2809e-05,9.1149e-05,8.949e-05,8.7827e-05,8.6155e-05,8.4468e-05,8.2762e-05,8.103e-05,7.9269e-05,7.7472e-05]}],$=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const Q=[['d','Density','kg/m³'],['c','Heat capacity','J/(kg·K)'],['k','Conductivity','W/(m·K)'],['v','Viscosity','mPa·s']].filter(q=>A.some(a=>a[q[0]]));let q=Q[0];
+A.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a.name;$('cvM').append(o);if(a.v)a.v=a.v.map(x=>x*1e3)});
+Q.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[1];b.setAttribute('aria-pressed',i===0);b.onclick=()=>{q=x;[...$('cvP').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};$('cvP').append(b)});
+const f=x=>x===0?'0':Math.abs(x)>=1000?String(Math.round(x)).replace(/(\d\d)(\d{3})$/,'$1\u00a0$2'):String(+x.toPrecision(3)),nice=(a,b,n)=>{const r=(b-a)/n||1,p=10**Math.floor(Math.log10(r)),s=[1,2,5,10].find(k=>k*p>=r)*p,o=[];for(let t=Math.ceil(a/s-1e-9)*s;t<=b+1e-9*s;t+=s)o.push(+t.toPrecision(10));return o};
+const g=t=>t<100?String(+t.toPrecision(3)):String(Math.round(t));
+function draw(){const s=small.matches,W=s?360:760,H=s?280:320,L=s?58:70,R=W-(s?10:16),T=26,B=H-44,m=A[$('cvM').value],i=+$('cvT').value,k=q[0];
+ $('cvS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('cvS').style.setProperty('--fs',s?'14px':'13px');
+ const V=A.filter(a=>a[k]),x0=Math.min(...V.map(a=>a.T[0])),x1=Math.max(...V.map(a=>a.T[a.T.length-1]));let y1=Math.max(...V.map(a=>Math.max(...a[k]))),y0=Math.min(...V.map(a=>Math.min(...a[k])));const lg=y0>0&&y1/y0>200,w=y1-y0;if(!lg){y0=y0<.6*y1?Math.min(0,y0):y0-.15*(w||y0);y1+=.06*(y1-y0)}
+ const X=t=>L+(t-x0)/(x1-x0)*(R-L),z=v=>lg?Math.log10(v):v,Y=v=>B-(z(v)-z(y0))/(z(y1)-z(y0))*(B-T),path=a=>a.T.map((t,j)=>(j?'L':'M')+X(t).toFixed(1)+' '+Y(a[k][j]).toFixed(1)).join('');
+ let o='';for(const v of lg?[...Array(13).keys()].map(e=>10**(e-6)).filter(v=>v>=y0&&v<=y1):nice(y0,y1,5))o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${f(v)}</text>`;for(const t of nice(x0,x1,s?4:8))o+=`<text class="m" x="${X(t)}" y="${B+20}" text-anchor="middle">${t}</text>`;
+ o+=`<text class="m" x="${R}" y="${B+38}" text-anchor="end">Temperature in K</text><text class="m" x="${s?4:L}" y="14">${q[1]} in ${q[2]}</text>`;for(const a of V)if(a!==m)o+=`<path d="${path(a)}" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.5"><title>${a.name}</title></path>`;
+ const t=m.T[i];if(m[k])o+=`<path d="${path(m)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(t)}" cy="${Y(m[k][i])}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ $('cvS').innerHTML=o;$('cvTO').textContent=`${g(t)} K, ${Math.round(t-273.15)} °C`.replace('-','−');$('cvO').innerHTML=`<b>${m.name}</b> at ${g(t)} K: `+Q.filter(x=>m[x[0]]).map(x=>`${x[1].toLowerCase()} <b>${f(m[x[0]][i])}</b> ${x[2]}`).join(', ')+`. Range drawn: ${g(m.T[0])} to ${Math.round(m.T[60])} K.`}
+$('cvM').onchange=draw;$('cvT').oninput=draw;small.onchange=draw;draw();
+}
+
+
+
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const T0=450,W97={d:[899.576,889.205,878.374,867.053,855.207,842.792,829.753,816.023,801.516,786.122,769.699,752.053,732.912,711.872,688.300,661.120],c:[4335.31,4368.57,4406.51,4449.87,4499.60,4556.86,4623.09,4700.19,4790.67,4897.95,5027.01,5185.25,5384.45,5644.53,6002.11,6532.53]};
+const fd=T=>943.77+.80421*T-.00200228*T*T-43.34*(T/600)**16,fc=T=>1e3*(4.1075749617613013*Math.exp(-5650.8665560981999/T+8.7313628135952666)+4.1931010264902353),sl=T=>-(.80421-2*.00200228*T-16*43.34/600*(T/600)**15)/fd(T);
+
+let q='d',tan=false;const f1=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1);
+function draw(){const s=small.matches,W=s?360:760,H=s?280:310,L=s?52:62,R=W-14,Tp=28,Bt=H-44,Tr=+$('hwT').value,b=tan?sl(Tr):1.393044e-3,m=T=>q==='d'?fd(Tr)*(1-b*(T-Tr)):fc(Tr);$('hwS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('hwS').style.setProperty('--fs',s?'14px':'13px');
+ const y0=q==='d'?600:4000,y1=q==='d'?1000:7000,X=t=>L+(t-450)/150*(R-L),Y=v=>Bt-(v-y0)/(y1-y0)*(Bt-Tp);let o='';
+ for(const v of q==='d'?[600,700,800,900,1000]:[4000,5000,6000,7000])o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(const t of [450,500,550,600])o+=`<text class="m" x="${X(t)}" y="${Bt+20}" text-anchor="${t===600?'end':t===450?'start':'middle'}">${t}</text>`;
+ const D=W97[q];o+=`<path d="${D.map((v,i)=>(i?'L':'M')+X(T0+10*i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="7 5"/><path d="M${X(450)} ${Y(m(450)).toFixed(1)}L${X(600)} ${Y(m(600)).toFixed(1)}" stroke="var(--model)" stroke-width="3" fill="none"/><circle cx="${X(Tr)}" cy="${Y(m(Tr))}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ o+=`<text class="m" x="4" y="14">${q==='d'?'Density in kg/m³':'Heat capacity in J/(kg·K)'}</text><text class="m" x="${R}" y="${Bt+38}" text-anchor="end">Temperature in K</text>`;const ly=Tp+14,lx=q==='d'?R-(s?150:170):L+14;
+ o+=`<path d="M${lx} ${ly-4}h24" stroke="var(--model)" stroke-width="3"/><text x="${lx+32}" y="${ly}">Medium</text><path d="M${lx} ${ly+16}h24" stroke="var(--mute)" stroke-width="3" stroke-dasharray="7 5"/><text x="${lx+32}" y="${ly+20}">Water, IF97</text>`;
+ $('hwS').innerHTML=o;$('hwTO').textContent=Tr+' K';const e=T=>(m(T)/D[(T-T0)/10]-1)*100;
+ $('hwO').innerHTML=`${q==='d'?'Density':'Heat capacity'} against water: <b>${f1(e(500))} %</b> at 500 K, <b>${f1(e(550))} %</b> at 550 K, <b>${f1(e(570))} %</b> at 570 K and <b>${f1(e(600))} %</b> at 600 K. <code>beta_const = ${b.toExponential(2)}</code> 1/K.`}
+const set=(x)=>{q=x;$('hwD').setAttribute('aria-pressed',x==='d');$('hwC').setAttribute('aria-pressed',x==='c');draw()},st=x=>{tan=x;$('hwL').setAttribute('aria-pressed',x);$('hwK').setAttribute('aria-pressed',!x);draw()};
+$('hwD').onclick=()=>set('d');$('hwC').onclick=()=>set('c');$('hwL').onclick=()=>st(true);$('hwK').onclick=()=>st(false);$('hwT').oninput=draw;small.onchange=draw;draw();
+}
+
+
+</script>
+</body>
+</html>

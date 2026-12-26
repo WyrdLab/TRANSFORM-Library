@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a pipe, a boundary or a sensor – TRANSFORM</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#14191e,#e8ebee);--mute:light-dark(#525d68,#a7b1bb);--rule:light-dark(#d9dee3,#2c343c);--panel:light-dark(#f4f6f8,#171c21);--model:light-dark(#0369a1,#38bdf8);--port:light-dark(#007fff,#4da3ff);--ok:light-dark(#0f7a3d,#4ade80);--miss:light-dark(#b91c1c,#f87171);--part:light-dark(#8a5a00,#fbbf24)}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header.top{border-bottom:1px solid var(--rule);font-size:15px}header.top div{max-width:1180px;margin:auto;padding:11px 24px;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline}header.top a{color:var(--ink);text-decoration:none}header.top a:hover{text-decoration:underline}header.top b{font-size:16px}header.top span{color:var(--mute);margin-left:auto}
+.lay{max-width:1180px;margin:auto;padding:0 24px 96px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px}
+nav{position:sticky;top:0;align-self:start;padding-top:34px;font-size:15px;max-height:100vh;overflow:auto}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--rule);color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}nav summary{list-style:none;margin-bottom:6px}nav summary::-webkit-details-marker{display:none}nav a.on{color:var(--ink);border-color:var(--model);font-weight:600}
+.crumb{margin:30px 0 0;color:var(--mute);font-size:15px}h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:2px 0 4px}h2{font-size:24px;line-height:1.25;margin:0 0 12px}section{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}h3{font-size:17.5px;line-height:1.35;margin:28px 0 6px}
+h1.first{margin:34px 0 10px}h1.first~h2{margin-top:40px}p,ul,ol{max-width:70ch;margin:0 0 14px}ul,ol{padding-left:1.25em}li{margin:4px 0}a{color:var(--model)}code{font-size:.88em;overflow-wrap:anywhere}.cls{color:var(--mute);margin-bottom:16px}.lead{font-size:18.5px;line-height:1.5}.nb{white-space:nowrap}.nb code{white-space:normal}.small{font-size:14.5px;color:var(--mute);font-weight:400}.cite{text-decoration:none;font-size:.9em}
+.lim{border-left:3px solid var(--part);padding-left:14px}.lim b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;margin:22px 0 0}.g{padding:12px 16px 14px;text-decoration:none;color:var(--ink);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}.g:first-child{border-left:0}.g:hover .gl{text-decoration:underline}.gl{font-size:14px;color:var(--mute);font-weight:600}.gs{font-weight:600;font-size:16px;line-height:1.35}.gw{font-size:14.5px;line-height:1.4}.gt{font-size:14.5px;color:var(--mute);line-height:1.4}.mk{width:.72em;height:.72em;display:inline-block;margin-right:.15em}.ok .mk{color:var(--ok)}.part .mk{color:var(--part)}.miss .mk{color:var(--miss)}.no .mk,.na .mk{color:var(--mute)}
+.fig{background:var(--panel);border-radius:8px;padding:18px;margin:20px 0}.fig svg{display:block;width:100%;height:auto}.fig svg text{fill:var(--ink);font-size:var(--fs,13px)}.fig svg path,.fig svg line{vector-effect:non-scaling-stroke}.fig svg .m{fill:var(--mute)}figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;max-width:76ch}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 28px;margin-top:8px}label{font-size:15px;display:block}select{font:inherit;width:100%;padding:7px 8px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}input[type=range]{width:100%;height:34px;accent-color:var(--model);margin:0;display:block}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;margin-bottom:12px}.seg button{border-radius:7px!important;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--model);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.seg button:focus-visible{outline-offset:-3px}
+.read{font-size:16px;margin:10px 0 0;max-width:none;min-height:3.2em}.read b{font-variant-numeric:tabular-nums}
+.t{overflow-x:auto;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--mute);font-size:14px}td.n{font-variant-numeric:tabular-nums}.ev{table-layout:fixed}.ev th:nth-child(1){width:36%}.ev th:nth-child(2){width:26%}.ev th:nth-child(3){width:13%}.s,.src,.note{display:block;font-size:14px;color:var(--mute)}.src{margin-top:3px}.ev td>p{margin:0}.io td:first-child{width:27%}.find{max-width:340px;margin:6px 0}.find input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}#pfn:empty{display:none}
+.play button{font:inherit;font-size:15px;padding:8px 18px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:18px}
+pre{background:var(--panel);border-radius:8px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}.copy{position:relative;margin:16px 0}.copy button{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.eq{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.08em}.eq math{display:block;text-align:left;width:max-content}
+details{border-top:1px solid var(--rule);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--rule)}nav details,nav details:last-of-type{border:0;padding:0}summary{cursor:pointer;font-weight:600}summary .small{margin-left:6px}summary,p,li,h1{overflow-wrap:anywhere}.crumb a{color:inherit}
+.refs{padding-left:1.6em}.idx{list-style:none;padding:0;max-width:none}.idx li{border-top:1px solid var(--rule);padding:14px 0;margin:0}.idx a{font-weight:600;font-size:18px;display:block}.idx p{margin:4px 0 0}.idx code{color:var(--mute)}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 64px}header.top div{padding:11px 18px}header.top span{margin-left:0}nav{position:static;padding-top:12px;max-height:none}nav summary::before{content:'☰  '}.crumb{margin-top:16px}.glance{grid-template-columns:1fr}.g{border-left:0;border-top:1px solid var(--rule)}.g:first-child{border-top:0}}
+.t:has(.ev),.t:has(.io){container-type:inline-size;overflow:visible}
+@container (max-width:640px){.ev,.io,.ev tbody,.io tbody,.ev tr,.io tr,.ev td,.io td{display:block;width:auto!important}.ev thead,.io thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ev tr,.io tr{border-bottom:1px solid var(--rule);padding:10px 0}.ev td,.io td{border:0;padding:1px 0}.ev td[data-l],.io td[data-l]{display:grid;grid-template-columns:112px minmax(0,1fr)}.ev td[data-l]::before,.io td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:14px;grid-row:1/5}.ev td[data-l]>*{grid-column:2}.io td[data-l]:empty{display:none}.ev td:first-child{font-weight:600}.ev td:first-child .src{font-weight:400}}
+@media(max-width:600px){.fig{padding:14px;margin-inline:-4px}.crumb{display:none}h1{margin-top:14px}.cls{font-size:13px;margin-bottom:10px}.lead{font-size:17.5px;margin-bottom:10px}.g{padding:8px 14px}.gs{font-size:15.5px}.gt{display:none}.glance{margin-top:14px}}
+@media print{nav,.copy button,.seg button[aria-pressed=false],.fig input[type=range],.fig .play,.find,header.top a+a{display:none}.seg button[aria-pressed=true]{background:none;color:var(--ink);padding:4px 10px}.lay{display:block}body{font-size:10.5pt}.t,pre,.eq{overflow:visible}pre{white-space:pre-wrap}h2,h3{break-after:avoid}tr,.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../index.html"><b>TRANSFORM documentation</b></a><a href="../guide.html">How to read these pages</a><span>Version 1.4.0-dev</span></div></header>
+<div class="lay">
+<nav aria-label="On this page"><details open><summary class="small">On this page</summary><a href="#choosing">Choosing</a></details></nav>
+<main>
+<p class="crumb">Pipes and boundaries</p><h1>Choosing a pipe, a boundary or a sensor</h1>
+<p class="lead">This group holds the pipes, the boundaries that end a fluid system, sensors, connectors and the settings for a whole model. You complete a pipe with a medium, a shape, a pressure drop model and a heat transfer model.</p><section><h2 id="choosing">Choosing</h2><p><strong>Start with <code>GenericPipe_MultiTransferSurface</code></strong> between a mass flow source at <code>port_a</code> and a pressure boundary at <span class="nb"><code>port_b</code>.</span> Every model needs one <a href="../Fluid/SystemTF.html"><code>SystemTF</code></a>.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Case</th>
+<th scope="col">Take</th>
+<th scope="col">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipe or channel, also heated or boiling</td>
+<td><a href="../Fluid/Pipes/GenericPipe_MultiTransferSurface.html"><code>GenericPipe_MultiTransferSurface</code></a></td>
+<td>You choose shape and heat transfer</td>
+</tr>
+<tr>
+<td>Wall that stores heat, heaters outside</td>
+<td><a href="../Fluid/Pipes/GenericPipe_withWall.html"><code>GenericPipe_withWall</code></a></td>
+<td>Heaters need <code>use_HeatTransferOuter = true</code></td>
+</tr>
+<tr>
+<td>Insulated pipe that loses heat</td>
+<td><a href="../Fluid/Pipes/GenericPipe_withWall.html"><code>GenericPipe_withWallAndInsulation</code></a></td>
+<td>Contains wall and insulation</td>
+</tr>
+<tr>
+<td>Steam generator tube, both fluids</td>
+<td><a href="../HeatExchangers/GenericDistributed_HX.html"><code>GenericDistributed_HX</code></a></td>
+<td>Contains tube, wall and shell</td>
+</tr>
+<tr>
+<td>The same tube, outside given</td>
+<td><a href="../Fluid/Pipes/GenericPipe_withWall.html"><code>GenericPipe_withWall</code></a></td>
+<td>Calculates only the fluid inside</td>
+</tr>
+<tr>
+<td>Only the time of arrival matters</td>
+<td><a href="../Fluid/Pipes/TransportDelayPipe.html"><code>TransportDelayPipe</code></a></td>
+<td>A change keeps its shape</td>
+</tr>
+<tr>
+<td>Tritium that enters the wall</td>
+<td><a href="../Fluid/Pipes/GenericPipe_withWall.html"><code>GenericPipe_wWall_wTraceMass</code></a></td>
+<td>Heat and diffusion in the wall</td>
+</tr>
+<tr>
+<td>Pressure known at an end</td>
+<td><a href="../Fluid/BoundaryConditions/Boundary_pT.html"><code>Boundary_pT</code></a></td>
+<td><code>Boundary_ph</code> for wet steam</td>
+</tr>
+<tr>
+<td>Flow known at an end</td>
+<td><a href="../Fluid/BoundaryConditions/MassFlowSource_T.html"><code>MassFlowSource_T</code></a></td>
+<td>A negative flow makes it a sink</td>
+</tr>
+<tr>
+<td>Value in a line</td>
+<td><a href="../Fluid/Sensors/TemperatureTwoPort.html"><code>TemperatureTwoPort</code></a></td>
+<td>Reads the fluid before it mixes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-a-pipe-is-made-of">What a pipe is made of</h3>
+<figure class="fig" id="fig-overview-pipe"><svg id="opV" viewBox="0 0 760 205" role="img" aria-label="A pipe with four volumes, its wall, its two ports, and the parts that you choose"></svg>
+<figcaption>The parts of a pipe with four volumes.</figcaption></figure>
+<div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Usual choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Medium</code></td>
+<td><span class="nb"><code>Modelica.Media.Water.StandardWater</code>,</span> or one of the <a href="overview-materials.html">fluids</a></td>
+</tr>
+<tr>
+<td><code>Geometry</code></td>
+<td><a href="../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html"><code>StraightPipe</code></a> with <span class="nb"><code>dimension</code>,</span> <code>length</code> and <code>nV</code></td>
+</tr>
+<tr>
+<td><code>FlowModel</code></td>
+<td>The default; for boiling <a href="../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html"><code>TwoPhase_Developed_2Region_NumStable</code></a>, with <span class="nb"><code>use_I_flows = true</code>,</span> because the fluid speeds up</td>
+</tr>
+<tr>
+<td><span class="nb"><code>HeatTransfer</code>,</span> with <code>use_HeatTransfer = true</code></td>
+<td><a href="../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html"><code>Nus_SinglePhase_2Region</code></a>; for boiling <a href="../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html"><code>Alphas_TwoPhase_4Region</code></a> with your <span class="nb"><code>x_CHF</code>,</span> the quality at dryout</td>
+</tr>
+</tbody>
+</table></div>
+<p>The default of <code>HeatTransfer</code> has no resistance between wall and fluid. With <code>use_I_flows</code> set <code>momentumDynamics = FixedInitial</code> in the pipe, or the run can stop at the start, and <span class="nb"><code>m_flow_a_start</code>,</span> the flow it starts with, 0 by default. With a slip ratio other than 1 in the flow model set <span class="nb"><code>use_slipMass = true</code>.</span> For more cases see the <a href="overview-closures.html">closure models</a>.</p>
+<h3 id="which-port-to-which">Which port to which</h3>
+<p><code>port_a</code> fits a flow source, a valve or a pump. <code>port_b</code> fits a pressure boundary, a volume, a tank or the next pipe. For another order change <code>exposeState_a</code> and <span class="nb"><code>exposeState_b</code>;</span> see <a href="../Fluid/Interfaces/FluidPort_Flow.html">connectors</a>.</p>
+<h3 id="not-in-this-group">Not in this group</h3>
+<p><a href="overview-fittings.html">Bends, tees and valves</a>, <a href="overview-volumes.html">tanks and vessels</a>, <a href="overview-machines.html">pumps and turbines</a>. Equal parts in parallel: <code>nParallel</code> of the pipe, or the <a href="../Fluid/Pipes/parallelFlow.html">link</a> for a part that does not have it.</p></section>
+</main>
+</div>
+<script>
+{
+const nav=document.querySelector('nav details'),wide=matchMedia('(min-width:861px)'),fit=()=>nav.open=wide.matches;fit();wide.onchange=fit;
+const links=[...nav.querySelectorAll('a')],mark=()=>{let on=null;for(const a of links){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<140)on=a}links.forEach(a=>{a.classList.toggle('on',a===on);a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+nav.addEventListener('click',e=>{if(e.target.matches('a')&&!wide.matches)nav.open=false});
+let was=[];addEventListener('beforeprint',()=>{was=[...document.querySelectorAll('details')].map(d=>[d,d.open]);was.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>was.forEach(([d,o])=>d.open=o));
+const reach=()=>document.querySelectorAll('.t,.eq,pre').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');let h=e;while(h&&!/^H[123]$/.test(h.tagName))h=h.previousElementSibling||h.parentElement;e.setAttribute('aria-label',(h?h.textContent:'')+(e.matches('pre')?', code':e.matches('.eq')?', equation':', table'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}});reach();addEventListener('resize',reach);
+const pf=document.getElementById('pf');if(pf){const D=[...document.querySelectorAll('main details.pg')],n=document.getElementById('pfn');let open=null;pf.oninput=()=>{const q=pf.value.trim().toLowerCase();if(q&&!open)open=D.map(d=>d.open);let k=0;D.forEach((d,i)=>{let m=0;d.querySelectorAll('tbody tr').forEach(r=>{const hit=!q||(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q);r.hidden=!hit;m+=hit});d.hidden=!m;d.open=q?m>0:open?open[i]:d.open;k+=m});if(!q)open=null;n.textContent=q?k+(k===1?' parameter':' parameters')+' found':''}}
+const cf=document.getElementById('cf');if(cf)cf.oninput=()=>{const q=cf.value.trim().toLowerCase();let k=0;document.querySelectorAll('details.cl').forEach(d=>{d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes(q);k+=!d.hidden});document.getElementById('cfn').textContent=q?k+(k===1?' class':' classes')+' found':''};
+const at=()=>{const d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};at();addEventListener('hashchange',at);
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(()=>b.textContent='Copy',1800)});
+}
+
+{
+const small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;document.getElementById(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);document.getElementById(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${x}" y="${y}" text-anchor="${an}">${t}</text>`;
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='',w=1.5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+function draw(){const s=box('opV',205,222),x=s?50:190,w=s?260:380,y=80,h=54,v=w/4;let o='';
+ o+=`<rect x="${x}" y="${y-28}" width="${w}" height="20" fill="var(--rule)" stroke="var(--mute)"/>`;
+ o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--model)" fill-opacity=".14" stroke="var(--model)" stroke-width="3"/>`;
+ for(let i=1;i<4;i++)o+=ln(x+i*v,y,x+i*v,y+h,'var(--model)','5 4');
+ for(let i=0;i<4;i++){const c=x+(i+.5)*v;o+=`<path d="M${c} ${y-18}V${y+10}M${c-5} ${y+3}L${c} ${y+11}L${c+5} ${y+3}" fill="none" stroke="#dc2626" stroke-width="2"/>`}
+ for(let i=1;i<4;i++){const c=x+i*v;o+=`<path d="M${c-13} ${y+33}H${c+13}M${c+6} ${y+28}L${c+14} ${y+33}L${c+6} ${y+38}" fill="none" stroke="var(--ink)" stroke-width="2"/>`}
+ o+=`<circle cx="${x}" cy="${y+h/2}" r="10" fill="#fff" stroke="#007fff" stroke-width="3"/><circle cx="${x+w}" cy="${y+h/2}" r="10" fill="#007fff" stroke="#007fff" stroke-width="3"/>`;
+ // parts above
+ const a=x+v*.5,b=x+v*3.2;
+ o+=ln(a,y-4,a-(s?0:14),26)+tx(a-(s?10:14),18,'HeatTransfer: heat between wall and fluid'.slice(0,s?12:99),s?'middle':'middle');
+ o+=ln(b,y-20,b+(s?0:14),26)+tx(b+(s?0:14),18,s?'Wall (other class)':'Wall: in GenericPipe_withWall','middle');
+ // parts below
+ const c=x+v*.35,d=x+2*v,e=x+w-v*.3;
+ o+=ln(c,y+h-10,c-(s?0:14),y+h+(s?48:26))+tx(c-(s?6:14),y+h+(s?64:42),s?'Medium':'Medium: the fluid','middle');
+ o+=ln(d,y+41,d,y+h+26)+tx(d,y+h+42,s?'FlowModel':'FlowModel: friction, height, losses','middle');
+ o+=ln(e,y+h,e+(s?0:14),y+h+(s?48:26))+tx(e+(s?0:24),y+h+(s?64:42),s?'Geometry':'Geometry: sizes, nV','middle');
+ o+=s?tx(4,y+h/2-20,'port_a','start')+tx(356,y+h/2-20,'port_b','end'):tx(x-22,y+h/2-2,'port_a:','end')+tx(x-22,y+h/2+16,'gives a pressure','end')+tx(x+w+22,y+h/2-2,'port_b:','start')+tx(x+w+22,y+h/2+16,'gives a flow','start');
+ document.getElementById('opV').innerHTML=o}
+draw();small.addEventListener('change',draw);
+}
+
+
+</script>
+</body>
+</html>

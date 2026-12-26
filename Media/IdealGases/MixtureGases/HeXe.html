@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helium-xenon mixture and gases of CoolProp – TRANSFORM</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#14191e,#e8ebee);--mute:light-dark(#525d68,#a7b1bb);--rule:light-dark(#d9dee3,#2c343c);--panel:light-dark(#f4f6f8,#171c21);--model:light-dark(#0369a1,#38bdf8);--port:light-dark(#007fff,#4da3ff);--ok:light-dark(#0f7a3d,#4ade80);--miss:light-dark(#b91c1c,#f87171);--part:light-dark(#8a5a00,#fbbf24)}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header.top{border-bottom:1px solid var(--rule);font-size:15px}header.top div{max-width:1180px;margin:auto;padding:11px 24px;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline}header.top a{color:var(--ink);text-decoration:none}header.top a:hover{text-decoration:underline}header.top b{font-size:16px}header.top span{color:var(--mute);margin-left:auto}
+.lay{max-width:1180px;margin:auto;padding:0 24px 96px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px}
+nav{position:sticky;top:0;align-self:start;padding-top:34px;font-size:15px;max-height:100vh;overflow:auto}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--rule);color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}nav summary{list-style:none;margin-bottom:6px}nav summary::-webkit-details-marker{display:none}nav a.on{color:var(--ink);border-color:var(--model);font-weight:600}
+.crumb{margin:30px 0 0;color:var(--mute);font-size:15px}h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:2px 0 4px}h2{font-size:24px;line-height:1.25;margin:0 0 12px}section{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}h3{font-size:17.5px;line-height:1.35;margin:28px 0 6px}
+h1.first{margin:34px 0 10px}h1.first~h2{margin-top:40px}p,ul,ol{max-width:70ch;margin:0 0 14px}ul,ol{padding-left:1.25em}li{margin:4px 0}a{color:var(--model)}code{font-size:.88em;overflow-wrap:anywhere}.cls{color:var(--mute);margin-bottom:16px}.lead{font-size:18.5px;line-height:1.5}.nb{white-space:nowrap}.nb code{white-space:normal}.small{font-size:14.5px;color:var(--mute);font-weight:400}.cite{text-decoration:none;font-size:.9em}
+.lim{border-left:3px solid var(--part);padding-left:14px}.lim b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;margin:22px 0 0}.g{padding:12px 16px 14px;text-decoration:none;color:var(--ink);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}.g:first-child{border-left:0}.g:hover .gl{text-decoration:underline}.gl{font-size:14px;color:var(--mute);font-weight:600}.gs{font-weight:600;font-size:16px;line-height:1.35}.gw{font-size:14.5px;line-height:1.4}.gt{font-size:14.5px;color:var(--mute);line-height:1.4}.mk{width:.72em;height:.72em;display:inline-block;margin-right:.15em}.ok .mk{color:var(--ok)}.part .mk{color:var(--part)}.miss .mk{color:var(--miss)}.no .mk,.na .mk{color:var(--mute)}
+.fig{background:var(--panel);border-radius:8px;padding:18px;margin:20px 0}.fig svg{display:block;width:100%;height:auto}.fig svg text{fill:var(--ink);font-size:var(--fs,13px)}.fig svg path,.fig svg line{vector-effect:non-scaling-stroke}.fig svg .m{fill:var(--mute)}figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;max-width:76ch}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 28px;margin-top:8px}label{font-size:15px;display:block}select{font:inherit;width:100%;padding:7px 8px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}input[type=range]{width:100%;height:34px;accent-color:var(--model);margin:0;display:block}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;margin-bottom:12px}.seg button{border-radius:7px!important;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--model);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.seg button:focus-visible{outline-offset:-3px}
+.read{font-size:16px;margin:10px 0 0;max-width:none;min-height:3.2em}.read b{font-variant-numeric:tabular-nums}
+.t{overflow-x:auto;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--mute);font-size:14px}td.n{font-variant-numeric:tabular-nums}.ev{table-layout:fixed}.ev th:nth-child(1){width:36%}.ev th:nth-child(2){width:26%}.ev th:nth-child(3){width:13%}.s,.src,.note{display:block;font-size:14px;color:var(--mute)}.src{margin-top:3px}.ev td>p{margin:0}.io td:first-child{width:27%}.find{max-width:340px;margin:6px 0}.find input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}#pfn:empty{display:none}
+.play button{font:inherit;font-size:15px;padding:8px 18px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:18px}
+pre{background:var(--panel);border-radius:8px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}.copy{position:relative;margin:16px 0}.copy button{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.eq{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.08em}.eq math{display:block;text-align:left;width:max-content}
+details{border-top:1px solid var(--rule);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--rule)}nav details,nav details:last-of-type{border:0;padding:0}summary{cursor:pointer;font-weight:600}summary .small{margin-left:6px}summary,p,li,h1{overflow-wrap:anywhere}.crumb a{color:inherit}
+.refs{padding-left:1.6em}.idx{list-style:none;padding:0;max-width:none}.idx li{border-top:1px solid var(--rule);padding:14px 0;margin:0}.idx a{font-weight:600;font-size:18px;display:block}.idx p{margin:4px 0 0}.idx code{color:var(--mute)}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 64px}header.top div{padding:11px 18px}header.top span{margin-left:0}nav{position:static;padding-top:12px;max-height:none}nav summary::before{content:'☰  '}.crumb{margin-top:16px}.glance{grid-template-columns:1fr}.g{border-left:0;border-top:1px solid var(--rule)}.g:first-child{border-top:0}}
+.t:has(.ev),.t:has(.io){container-type:inline-size;overflow:visible}
+@container (max-width:640px){.ev,.io,.ev tbody,.io tbody,.ev tr,.io tr,.ev td,.io td{display:block;width:auto!important}.ev thead,.io thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ev tr,.io tr{border-bottom:1px solid var(--rule);padding:10px 0}.ev td,.io td{border:0;padding:1px 0}.ev td[data-l],.io td[data-l]{display:grid;grid-template-columns:112px minmax(0,1fr)}.ev td[data-l]::before,.io td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:14px;grid-row:1/5}.ev td[data-l]>*{grid-column:2}.io td[data-l]:empty{display:none}.ev td:first-child{font-weight:600}.ev td:first-child .src{font-weight:400}}
+@media(max-width:600px){.fig{padding:14px;margin-inline:-4px}.crumb{display:none}h1{margin-top:14px}.cls{font-size:13px;margin-bottom:10px}.lead{font-size:17.5px;margin-bottom:10px}.g{padding:8px 14px}.gs{font-size:15.5px}.gt{display:none}.glance{margin-top:14px}}
+@media print{nav,.copy button,.seg button[aria-pressed=false],.fig input[type=range],.fig .play,.find,header.top a+a{display:none}.seg button[aria-pressed=true]{background:none;color:var(--ink);padding:4px 10px}.lay{display:block}body{font-size:10.5pt}.t,pre,.eq{overflow:visible}pre{white-space:pre-wrap}h2,h3{break-after:avoid}tr,.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../../../index.html"><b>TRANSFORM documentation</b></a><a href="../../../guide.html">How to read these pages</a><span>Version 1.4.0-dev</span></div></header>
+<div class="lay">
+<nav aria-label="On this page"><details open><summary class="small">On this page</summary><a href="#choosing">Choosing</a><a href="#equations">Equations</a><a href="#assumptions-and-limits">Assumptions and limits</a><a href="#use">Use</a><a href="#example">Example</a><a href="#ports-and-parameters">Ports and parameters</a><a href="#verification-and-validation">Verification and validation</a><a href="#references">References</a></details></nav>
+<main>
+<p class="crumb"><a href="../../../index.html#fluids-and-solids">Fluids and solids</a></p><h1>Helium-xenon mixture and gases of CoolProp</h1><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>IdealGases.<wbr>MixtureGases.<wbr>HeXe</code> <a href="#other-classes">and 6 more</a></p>
+<p class="lead">A mixture of helium and xenon of any composition as an ideal gas, and carbon dioxide, helium, hydrogen, parahydrogen and nitrogen as real fluids from the property program CoolProp. Fluid models take one of these packages as their <span class="nb"><code>Medium</code>.</span></p><p class="lim"><b>Main limit</b> The default composition of <code>HeXe</code> is 50 % of each gas by mass, which is 7.8 g/mol. Set <code>reference_X</code> for your mixture. The five real fluids need the extra library ExternalMedia.</p><div class="glance" role="group" aria-label="Evidence at a glance"><a class="g ok" href="#code-verification"><span class="gl">Code verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> 3 checks within limits</span><span class="gt">Conductivity of helium-xenon against published tables, and its viscosity against a hand calculation</span></a><a class="g na" href="#calculation-verification"><span class="gl">Calculation verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="2"/></svg> Not applicable</span><span class="gt">The properties are formulas. Nothing is divided in space or time.</span></a><a class="g no" href="#validation"><span class="gl">Validation</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg> No direct check</span><span class="gt">No measurement compared yet</span></a></div><section><h2 id="choosing">Choosing</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Case</th>
+<th scope="col">Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helium with xenon in a gas turbine cycle, any composition, no liquid</td>
+<td><code>HeXe</code></td>
+</tr>
+<tr>
+<td>The conductivity of such a mixture alone</td>
+<td><code>thermalConductivity_HeXe</code> in <code>IdealGases.Common.Functions</code></td>
+</tr>
+<tr>
+<td>Carbon dioxide, also liquid and above the critical point</td>
+<td><code>CarbonDioxide</code></td>
+</tr>
+<tr>
+<td>Helium with the behavior of a real gas, or liquid</td>
+<td><code>Helium</code></td>
+</tr>
+<tr>
+<td>Hydrogen as a gas at room temperature and above</td>
+<td><code>Hydrogen</code></td>
+</tr>
+<tr>
+<td>Hydrogen from a storage tank for the liquid</td>
+<td><code>ParaHydrogen</code></td>
+</tr>
+<tr>
+<td>Nitrogen, liquid or gas</td>
+<td><code>Nitrogen</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The last five are in <code>TRANSFORM.Media.ExternalMedia.CoolProp</code> and need an extra library, see below.</li>
+<li>For helium, nitrogen, hydrogen or carbon dioxide as an ideal gas take the packages in <code>Modelica.Media.IdealGases.SingleGases</code> of the Modelica Standard Library. They need no extra library.</li>
+</ul></section><section><h2 id="equations">Equations</h2><p><strong><span class="nb"><code>HeXe</code>.</span></strong> Density, enthalpy and heat capacity are those of an ideal gas from the Modelica Standard Library. With the molar mass <math display="inline"><mrow><mi>M</mi></mrow></math> of the mixture, <math display="inline"><mrow><mi>R</mi></mrow></math> = 8.314 J/(mol·K), and helium and xenon as gases of single atoms:</p>
+<div class="eq"><math display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>p</mi><mi>M</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>c</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><mfrac><mrow><mi>R</mi></mrow><mrow><mi>M</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow><mrow><msub><mi>M</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>X</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow><mrow><msub><mi>M</mi><mrow><mi>X</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+<p><math display="inline"><mrow><msub><mi>X</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow></math> is the mass fraction of helium, the first number of <span class="nb"><code>reference_X</code>.</span> <math display="inline"><mrow><msub><mi>M</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow></math> = 4.0026 and <math display="inline"><mrow><msub><mi>M</mi><mrow><mi>X</mi><mi>e</mi></mrow></msub></mrow></math> = 131.29 g/mol. Put <math display="inline"><mrow><mi>M</mi></mrow></math> in kg/mol into the first two equations. For a wanted molar mass <span class="nb"><math display="inline"><mrow><mi>M</mi></mrow></math>:</span></p>
+<div class="eq"><math display="block"><mrow><msub><mi>X</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>M</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow><mrow><mi>M</mi></mrow></mfrac><mspace width="0.167em" /><mfrac><mrow><msub><mi>M</mi><mrow><mi>X</mi><mi>e</mi></mrow></msub><mo>&#x02212;</mo><mi>M</mi></mrow><mrow><msub><mi>M</mi><mrow><mi>X</mi><mi>e</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>M</mi><mrow><mi>H</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+<p>The conductivity in W/(m·K) follows, with <math display="inline"><mrow><mi>M</mi></mrow></math> in g/mol and <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> in Å, from the kinetic theory of a mixture of two gases of single atoms, with a factor <math display="inline"><mrow><mi>f</mi></mrow></math> for the higher orders <a class="cite" href="#ref-1">[1]</a>. <math display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math> and <math display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math> are the mole fractions of helium and xenon:</p>
+<div class="eq"><math display="block"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mi>f</mi><mspace width="0.167em" /><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>Z</mi></mrow><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>X</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><mrow><msub><mi>&#x003BB;</mi><mrow><mn>12</mn></mrow></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0.083224</mn><mspace width="0.167em" /><mfrac><mrow><msqrt><mrow><mi>T</mi><mo>&#x0002F;</mo><msub><mi>M</mi><mi>i</mi></msub></mrow></msqrt></mrow><mrow><msubsup><mi>&#x003C3;</mi><mi>i</mi><mn>2</mn></msubsup><mspace width="0.167em" /><mi>&#x003A9;</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002F;</mo><msub><mi>&#x003B5;</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>The index 12 is the pair of unlike atoms. <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> is the diameter for collisions, 2.576 Å for helium and 4.055 Å for xenon, and <math display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> the depth of the potential, 10.22 and 229 K. <math display="inline"><mrow><mi>&#x003A9;</mi></mrow></math> is the collision integral. <math display="inline"><mrow><mi>Y</mi></mrow></math> and <math display="inline"><mrow><mi>Z</mi></mrow></math> are sums over the same quantities; the help page of <code>thermalConductivity_HeXe</code> names the source of each part. The viscosity is that of the mixture model of the Modelica Standard Library.</p>
+<figure class="fig" id="fig-gas-mixture"><svg id="hxS" viewBox="0 0 760 300" role="img" aria-label="Thermal conductivity of helium-xenon mixtures over the molar mass"></svg>
+<div class="ctl"><label for="hxM">Molar mass: <b id="hxMO"></b><input id="hxM" type="range" min="4.0026" max="131.293" step="any" value="40"></label><label for="hxT">Temperature: <b id="hxTO"></b><input id="hxT" type="range" min="300" max="1300" step="10" value="900"></label></div>
+<p class="read" id="hxO" aria-live="polite"></p>
+<figcaption>Conductivity of helium-xenon at low pressure, from pure helium on the left to pure xenon on the right, with the equations of the package.</figcaption></figure>
+<p><strong>The media of CoolProp</strong> pass pressure and specific enthalpy to that program and take all other properties from it. <code>Hydrogen</code> and <code>ParaHydrogen</code> calculate the surface tension themselves <a class="cite" href="#ref-3">[3]</a>.</p></section><section><h2 id="assumptions-and-limits">Assumptions and limits</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th scope="col">Range</th>
+<th scope="col">Outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature of <code>HeXe</code></td>
+<td>200 to 6000 K</td>
+<td>The run stops with a message</td>
+</tr>
+<tr>
+<td>Conductivity of <code>HeXe</code></td>
+<td>300 to 1300 K, within 5 %, the pure gases within 7 % <a class="cite" href="#ref-2">[2]</a></td>
+<td>Goes on without a message, about 10 % low at 3300 K</td>
+</tr>
+<tr>
+<td>Viscosity of <code>HeXe</code></td>
+<td>400 to 1200 K, 20 to 84 g/mol, within 5 % of the kinetic theory <a class="cite" href="#ref-1">[1]</a></td>
+<td>Goes on without a message</td>
+</tr>
+<tr>
+<td>Pressure of <code>HeXe</code></td>
+<td>Low enough for an ideal gas</td>
+<td>No message</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Prandtl number.</strong> That of helium-xenon of 40 g/mol is about 0.23, far below the 0.7 of air. Many heat transfer correlations are not made for it; look at their range.</li>
+<li><strong><code>ParaHydrogen</code></strong> uses the surface tension constants of normal hydrogen, whose critical temperature is 0.2 K higher. Near the critical point the surface tension is too large.</li>
+<li><strong>The message comes from the components.</strong> A function of a package that you call alone gives a number outside these ranges, without a message.</li>
+<li><strong><code>CarbonDioxide</code> near the critical point</strong> has properties that change fast. Take short volumes there.</li>
+</ul></section><section><h2 id="use">Use</h2><p><strong><code>HeXe</code></strong></p>
+<ul>
+<li>Set the composition where you declare the package, in mass fractions of helium and xenon: <code>HeXe(reference_X={0.0718,0.9282})</code> has 40 g/mol. The figure gives the numbers for other mixtures. The function <code>thermalConductivity_HeXe</code> alone takes the mole fraction of helium, 0.717 for this mixture.</li>
+<li>The composition is fixed. Do not give another one to a function such as <span class="nb"><code>setState_pTX</code>:</span> the density would follow it, but not the enthalpy. With <code>fixedX = false</code> it becomes a variable of the model, for a circuit where the two gases mix.</li>
+</ul>
+<p><strong>The media of CoolProp</strong></p>
+<ol>
+<li>Install the Modelica library <a href="https://github.com/modelica-3rdparty/ExternalMedia">ExternalMedia</a>, version 4.0.0. It brings CoolProp with it as a compiled program for your operating system and compiler.</li>
+<li>Load it before you translate the model. TRANSFORM itself loads without it. A model that uses one of the five media then stops with the message that the class <code>ExternalMedia</code> is not found.</li>
+<li>Try <code>TRANSFORM.Media.ExternalMedia.Examples.CoolProp.CarbonDioxide</code> first. If it runs, the installation is complete.</li>
+<li>The state variables are pressure and enthalpy. Set the start pressure and the start temperature of every component; the state may lie on either side of the boiling line. For a mixture of liquid and vapor set <code>use_T_start = false</code> and the start enthalpy instead.</li>
+</ol></section><section><h2 id="example">Example</h2><p>Helium-xenon of 40 g/mol at 20 bar and 900 K.</p>
+<div class="copy"><button type="button">Copy</button><pre><code>model GasProperties &quot;Helium-xenon of 40 g/mol at 20 bar and 900 K&quot;
+  package Gas = TRANSFORM.Media.IdealGases.MixtureGases.HeXe (
+    reference_X={0.0718,0.9282}) &quot;Mass fractions of helium and xenon&quot;;
+  Gas.ThermodynamicState state=Gas.setState_pTX(20e5, 900);
+  Modelica.Units.SI.MolarMass M=Gas.molarMass(state);
+  Modelica.Units.SI.Density d=Gas.density(state);
+  Modelica.Units.SI.SpecificHeatCapacity cp=Gas.specificHeatCapacityCp(state);
+  Modelica.Units.SI.ThermalConductivity lambda=Gas.thermalConductivity(state);
+  Modelica.Units.SI.DynamicViscosity eta=Gas.dynamicViscosity(state);
+  Real Pr=eta*cp/lambda &quot;Prandtl number&quot;;
+end GasProperties;</code></pre></div>
+<p>The gas has a density of 10.69 kg/m³, a heat capacity of 519.8 J/(kg·K), a conductivity of 0.1379 W/(m·K), a viscosity of 6.01 · 10⁻⁵ Pa·s and a Prandtl number of 0.227. By hand, with <math display="inline"><mrow><mi>M</mi></mrow></math> = 39.99 g/mol: <math display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> = 20 · 10⁵ Pa · 0.03999 kg/mol/(8.314 J/(mol·K) · 900 K) = 10.69 kg/m³ and <math display="inline"><mrow><msub><mi>c</mi><mi>p</mi></msub></mrow></math> = 2.5 · 8.314/0.03999 = 519.8 J/(kg·K).</p></section><section><h2 id="ports-and-parameters">Ports and parameters</h2><p class="small">Taken from the library. Values are in the unit shown, also where the tool displays another one.</p><h3 id="other-classes">Other classes on this page</h3><details class="cl" id="media-externalmedia-coolprop-carbondioxide"><summary>CarbonDioxide <span class="small">Carbon Dioxide | Two Phase | Cool Prop</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>ExternalMedia.<wbr>CoolProp.<wbr>CarbonDioxide</code></p><p>No ports or parameters.</p></details><details class="cl" id="media-externalmedia-coolprop-helium"><summary>Helium <span class="small">Helium | Two Phase | Cool Prop</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>ExternalMedia.<wbr>CoolProp.<wbr>Helium</code></p><p>No ports or parameters.</p></details><details class="cl" id="media-externalmedia-coolprop-hydrogen"><summary>Hydrogen <span class="small">Hydrogen | Two Phase | Cool Prop</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>ExternalMedia.<wbr>CoolProp.<wbr>Hydrogen</code></p><p>No ports or parameters.</p></details><details class="cl" id="media-externalmedia-coolprop-nitrogen"><summary>Nitrogen <span class="small">Nitrogen | Two Phase | Cool Prop</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>ExternalMedia.<wbr>CoolProp.<wbr>Nitrogen</code></p><p>No ports or parameters.</p></details><details class="cl" id="media-externalmedia-coolprop-parahydrogen"><summary>ParaHydrogen <span class="small">ParaHydrogen | Two Phase | Cool Prop</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>ExternalMedia.<wbr>CoolProp.<wbr>ParaHydrogen</code></p><p>No ports or parameters.</p></details><details class="cl" id="media-idealgases-common-functions-thermalconductivity-hexe"><summary>thermalConductivity_<wbr>HeXe <span class="small">Thermal conductivity of helium-xenon mixtures at low pressure</span></summary><p class="cls"><code>TRANSFORM.<wbr>Media.<wbr>IdealGases.<wbr>Common.<wbr>Functions.<wbr>thermalConductivity_<wbr>HeXe</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>T</code></td><td role=cell>Temperature</td><td role=cell data-l=Unit>K</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>y_He</code></td><td role=cell>Mole fraction of helium</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>lambda</code></td><td role=cell>Thermal conductivity</td><td role=cell data-l=Unit>W/(m·K)</td></tr></tbody></table></div></details></section><section><h2 id="verification-and-validation">Verification and validation</h2><p>For a check, the result is the deviation that comes closest to its limit, over all conditions listed and in both OpenModelica 1.27.2 and Dymola 2026x; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.</p><p><a href="../../../guide.html#evidence">How to read this section</a></p><h3 id="code-verification">Code verification</h3><p class="small">Compares the implemented equations with exact solutions, hand calculations or independent calculations.</p><div class="t"><table class="ev" role=table><thead><tr role=row><th role=columnheader>Quantity and conditions</th><th role=columnheader>Compared with</th><th role=columnheader>Limit</th><th role=columnheader>Result</th></tr></thead><tbody><tr role=row><td role=cell>Conductivity of helium-xenon of 20.2, 39.9 and 83.8 g/mol, 400 to 1200 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HeliumXenon_Conductivity.mo" title="TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity">HeliumXenon_<wbr>Conductivity</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Published tables of the kinetic theory <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">1 %</td><td role=cell class="n" data-l="Result"><span>0.3 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Conductivity of pure helium and pure xenon with the same package, 300 to 500 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HeliumXenon_Conductivity.mo" title="TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity">HeliumXenon_<wbr>Conductivity</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Transport equations of CoolProp</div></td><td role=cell class="n" data-l="Limit">3 %</td><td role=cell class="n" data-l="Result"><span>1.9 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Viscosity of helium-xenon of 39.9 g/mol, 400 to 1200 K<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/Media/Fluids/HeliumXenon_Conductivity.mo" title="TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity">HeliumXenon_<wbr>Conductivity</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/fluid-properties/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Kinetic theory of first order, by hand <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">5 %</td><td role=cell class="n" data-l="Result"><span>1.9 %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr></tbody></table></div><h3 id="calculation-verification">Calculation verification</h3><p class="small">Estimates the numerical error of a calculation by refining its mesh or its time step. It holds for the case shown; your own case needs its own check.</p><p>Not applicable. The properties are formulas. Nothing is divided in space or time.</p><h3 id="validation">Validation</h3><p class="small">Compares predictions with measurements. Judge whether the conditions are close enough to your intended use.</p><p>No direct check. The conductivity of the mixtures lies within 5 % of a published correlation of measurements from 300 to 1273 K, that of the pure gases within 7 % <a class="cite" href="#ref-2">[2]</a>. This was compared outside Modelica. No measurement has been compared directly yet.</p><h3 id="not-covered">Not covered</h3><ul>
+<li>Measurements.</li>
+<li>The five media of CoolProp. No test of this library runs them, because they need ExternalMedia.</li>
+<li>Density and heat capacity of <span class="nb"><code>HeXe</code>.</span> They come from the Modelica Standard Library.</li>
+<li><code>HeXe</code> above 1200 K in a test, and at a pressure where the gas is not ideal.</li>
+</ul><h3 id="run-record">Run record</h3><div class="t"><table class="io"><tr><th scope="col">Tool</th><th scope="col">System</th><th scope="col">Date</th><th scope="col">TRANSFORM</th><th scope="col">Tests</th></tr><tr><td>OpenModelica 1.27.2</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr><tr><td>Dymola 2026x</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr></table></div></section><section><h2 id="references">References</h2><ol class="refs"><li id="ref-1">P. K. Johnson. <em>A Method for Calculating Viscosity and Thermal Conductivity of a Helium-Xenon Gas Mixture.</em> NASA/CR-2006-214394, 2006. Tables 4 to 6.</li><li id="ref-2">J. Kestin et al. <em>Equilibrium and transport properties of the noble gases and their mixtures at low density.</em> Journal of Physical and Chemical Reference Data 13, 229-303, 1984. Tables 15 to 17.</li><li id="ref-3">A. Mulero, I. Cachadiña, M. I. Parra. <em>Recommended Correlations for the Surface Tension of Common Fluids.</em> Journal of Physical and Chemical Reference Data 41, 043105, 2012.</li></ol></section>
+</main>
+</div>
+<script>
+{
+const nav=document.querySelector('nav details'),wide=matchMedia('(min-width:861px)'),fit=()=>nav.open=wide.matches;fit();wide.onchange=fit;
+const links=[...nav.querySelectorAll('a')],mark=()=>{let on=null;for(const a of links){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<140)on=a}links.forEach(a=>{a.classList.toggle('on',a===on);a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+nav.addEventListener('click',e=>{if(e.target.matches('a')&&!wide.matches)nav.open=false});
+let was=[];addEventListener('beforeprint',()=>{was=[...document.querySelectorAll('details')].map(d=>[d,d.open]);was.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>was.forEach(([d,o])=>d.open=o));
+const reach=()=>document.querySelectorAll('.t,.eq,pre').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');let h=e;while(h&&!/^H[123]$/.test(h.tagName))h=h.previousElementSibling||h.parentElement;e.setAttribute('aria-label',(h?h.textContent:'')+(e.matches('pre')?', code':e.matches('.eq')?', equation':', table'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}});reach();addEventListener('resize',reach);
+const pf=document.getElementById('pf');if(pf){const D=[...document.querySelectorAll('main details.pg')],n=document.getElementById('pfn');let open=null;pf.oninput=()=>{const q=pf.value.trim().toLowerCase();if(q&&!open)open=D.map(d=>d.open);let k=0;D.forEach((d,i)=>{let m=0;d.querySelectorAll('tbody tr').forEach(r=>{const hit=!q||(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q);r.hidden=!hit;m+=hit});d.hidden=!m;d.open=q?m>0:open?open[i]:d.open;k+=m});if(!q)open=null;n.textContent=q?k+(k===1?' parameter':' parameters')+' found':''}}
+const cf=document.getElementById('cf');if(cf)cf.oninput=()=>{const q=cf.value.trim().toLowerCase();let k=0;document.querySelectorAll('details.cl').forEach(d=>{d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes(q);k+=!d.hidden});document.getElementById('cfn').textContent=q?k+(k===1?' class':' classes')+' found':''};
+const at=()=>{const d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};at();addEventListener('hashchange',at);
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(()=>b.textContent='Copy',1800)});
+}
+
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const a=4.0026,b=131.293,Ms=[a,2*a*b/(a+b),b],sg=[2.576,(2.576+4.055)/2,4.055],ep=[10.22,Math.sqrt(10.22*229),229],B=1.095,c1=(a+b)**2/(4*a*b),c2=(a-b)**2/(a*b),c3=(12/5*B+1)/12;
+const lam=(T,y)=>{const x=1-y,l=[0,1,2].map(i=>{const t=T/ep[i],O=1.16145*t**-.14874+.52487*Math.exp(-.7732*t)+2.16178*Math.exp(-2.43787*t);return .083224*Math.sqrt(T/Ms[i])/(sg[i]**2*O)}),A=1.0805+.0126*Math.log(T/ep[1]),w=[y*y,2*y*x,x*x],
+ U=[4/15*A-c3*a/b+c2/2,4/15*A*c1*l[1]**2/(l[0]*l[2])-c3-5/(32*A)*(12/5*B-5)*c2,4/15*A-c3*b/a+c2/2],Z=w[0]*U[0]+w[1]*(4/15*A*(c1*(l[1]/l[0]+l[1]/l[2])-1)-c3)+w[2]*U[2],f=1.00735-.0823*y+.1128*y/(y+.2876);
+ return f*(1+Z)/(w[0]*(1+U[0])/l[0]+w[1]*(1+U[1])/l[1]+w[2]*(1+U[2])/l[2])};
+const yOf=M=>Math.min(1,Math.max(0,(b-M)/(b-a)));
+function draw(){const s=small.matches,W=s?360:760,H=s?270:300,L=s?48:60,R=W-14,T0=26,Bt=H-44,M=+$('hxM').value,T=+$('hxT').value;$('hxS').setAttribute('viewBox',`0 0 ${W} ${H}`);$('hxS').style.setProperty('--fs',s?'14px':'13px');
+ const top=.5,X=m=>L+m/135*(R-L),Y=k=>Bt-k/top*(Bt-T0);let o='';for(const k of[0,.1,.2,.3,.4,.5])o+=`<line x1="${L}" x2="${R}" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(k)+4}" text-anchor="end">${k}</text>`;for(const m of s?[4,40,80,131]:[4,20,40,60,80,100,120,131])o+=`<text class="m" x="${X(m)}" y="${Bt+20}" text-anchor="middle">${m}</text>`;
+ let p='';for(let i=0;i<=120;i++){const m=a+(b-a)*(i/120)**2;p+=(i?'L':'M')+X(m).toFixed(1)+' '+Y(lam(T,yOf(m))).toFixed(1)}
+ const y=yOf(M),k=lam(T,y),Xh=y*a/M;o+=`<path d="${p}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(M)}" cy="${Y(k)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/><text class="m" x="4" y="14">Conductivity in W/(m·K)</text><text class="m" x="${R}" y="${Bt+38}" text-anchor="end">Molar mass in g/mol</text>`;
+ $('hxS').innerHTML=o;$('hxMO').textContent=M.toFixed(1)+' g/mol';$('hxTO').textContent=T+' K';
+ $('hxO').innerHTML=`<b>${(100*y).toFixed(1)} %</b> of the molecules are helium: <code>reference_X = {${Xh.toFixed(4)}, ${(1-Xh).toFixed(4)}}</code>. Conductivity <b>${k.toPrecision(3)}</b> W/(m·K), heat capacity <b>${(2500*8.31446/M).toFixed(0)}</b> J/(kg·K).`}
+$('hxM').oninput=draw;$('hxT').oninput=draw;small.onchange=draw;draw();
+}
+
+
+</script>
+</body>
+</html>

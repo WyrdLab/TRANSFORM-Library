@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sizes of a shell with baffles – TRANSFORM</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#14191e,#e8ebee);--mute:light-dark(#525d68,#a7b1bb);--rule:light-dark(#d9dee3,#2c343c);--panel:light-dark(#f4f6f8,#171c21);--model:light-dark(#0369a1,#38bdf8);--port:light-dark(#007fff,#4da3ff);--ok:light-dark(#0f7a3d,#4ade80);--miss:light-dark(#b91c1c,#f87171);--part:light-dark(#8a5a00,#fbbf24)}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header.top{border-bottom:1px solid var(--rule);font-size:15px}header.top div{max-width:1180px;margin:auto;padding:11px 24px;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline}header.top a{color:var(--ink);text-decoration:none}header.top a:hover{text-decoration:underline}header.top b{font-size:16px}header.top span{color:var(--mute);margin-left:auto}
+.lay{max-width:1180px;margin:auto;padding:0 24px 96px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px}
+nav{position:sticky;top:0;align-self:start;padding-top:34px;font-size:15px;max-height:100vh;overflow:auto}nav a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--rule);color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}nav summary{list-style:none;margin-bottom:6px}nav summary::-webkit-details-marker{display:none}nav a.on{color:var(--ink);border-color:var(--model);font-weight:600}
+.crumb{margin:30px 0 0;color:var(--mute);font-size:15px}h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:2px 0 4px}h2{font-size:24px;line-height:1.25;margin:0 0 12px}section{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}h3{font-size:17.5px;line-height:1.35;margin:28px 0 6px}
+h1.first{margin:34px 0 10px}h1.first~h2{margin-top:40px}p,ul,ol{max-width:70ch;margin:0 0 14px}ul,ol{padding-left:1.25em}li{margin:4px 0}a{color:var(--model)}code{font-size:.88em;overflow-wrap:anywhere}.cls{color:var(--mute);margin-bottom:16px}.lead{font-size:18.5px;line-height:1.5}.nb{white-space:nowrap}.nb code{white-space:normal}.small{font-size:14.5px;color:var(--mute);font-weight:400}.cite{text-decoration:none;font-size:.9em}
+.lim{border-left:3px solid var(--part);padding-left:14px}.lim b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;margin:22px 0 0}.g{padding:12px 16px 14px;text-decoration:none;color:var(--ink);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}.g:first-child{border-left:0}.g:hover .gl{text-decoration:underline}.gl{font-size:14px;color:var(--mute);font-weight:600}.gs{font-weight:600;font-size:16px;line-height:1.35}.gw{font-size:14.5px;line-height:1.4}.gt{font-size:14.5px;color:var(--mute);line-height:1.4}.mk{width:.72em;height:.72em;display:inline-block;margin-right:.15em}.ok .mk{color:var(--ok)}.part .mk{color:var(--part)}.miss .mk{color:var(--miss)}.no .mk,.na .mk{color:var(--mute)}
+.fig{background:var(--panel);border-radius:8px;padding:18px;margin:20px 0}.fig svg{display:block;width:100%;height:auto}.fig svg text{fill:var(--ink);font-size:var(--fs,13px)}.fig svg path,.fig svg line{vector-effect:non-scaling-stroke}.fig svg .m{fill:var(--mute)}figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;max-width:76ch}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 28px;margin-top:8px}label{font-size:15px;display:block}select{font:inherit;width:100%;padding:7px 8px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}input[type=range]{width:100%;height:34px;accent-color:var(--model);margin:0;display:block}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;margin-bottom:12px}.seg button{border-radius:7px!important;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--model);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.seg button:focus-visible{outline-offset:-3px}
+.read{font-size:16px;margin:10px 0 0;max-width:none;min-height:3.2em}.read b{font-variant-numeric:tabular-nums}
+.t{overflow-x:auto;margin:14px 0 20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--rule)}th{font-weight:600;color:var(--mute);font-size:14px}td.n{font-variant-numeric:tabular-nums}.ev{table-layout:fixed}.ev th:nth-child(1){width:36%}.ev th:nth-child(2){width:26%}.ev th:nth-child(3){width:13%}.s,.src,.note{display:block;font-size:14px;color:var(--mute)}.src{margin-top:3px}.ev td>p{margin:0}.io td:first-child{width:27%}.find{max-width:340px;margin:6px 0}.find input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);display:block;margin-top:4px}#pfn:empty{display:none}
+.play button{font:inherit;font-size:15px;padding:8px 18px;border:1px solid var(--mute);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;margin-top:18px}
+pre{background:var(--panel);border-radius:8px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}.copy{position:relative;margin:16px 0}.copy button{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.eq{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.08em}.eq math{display:block;text-align:left;width:max-content}
+details{border-top:1px solid var(--rule);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--rule)}nav details,nav details:last-of-type{border:0;padding:0}summary{cursor:pointer;font-weight:600}summary .small{margin-left:6px}summary,p,li,h1{overflow-wrap:anywhere}.crumb a{color:inherit}
+.refs{padding-left:1.6em}.idx{list-style:none;padding:0;max-width:none}.idx li{border-top:1px solid var(--rule);padding:14px 0;margin:0}.idx a{font-weight:600;font-size:18px;display:block}.idx p{margin:4px 0 0}.idx code{color:var(--mute)}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:0;padding:0 18px 64px}header.top div{padding:11px 18px}header.top span{margin-left:0}nav{position:static;padding-top:12px;max-height:none}nav summary::before{content:'☰  '}.crumb{margin-top:16px}.glance{grid-template-columns:1fr}.g{border-left:0;border-top:1px solid var(--rule)}.g:first-child{border-top:0}}
+.t:has(.ev),.t:has(.io){container-type:inline-size;overflow:visible}
+@container (max-width:640px){.ev,.io,.ev tbody,.io tbody,.ev tr,.io tr,.ev td,.io td{display:block;width:auto!important}.ev thead,.io thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ev tr,.io tr{border-bottom:1px solid var(--rule);padding:10px 0}.ev td,.io td{border:0;padding:1px 0}.ev td[data-l],.io td[data-l]{display:grid;grid-template-columns:112px minmax(0,1fr)}.ev td[data-l]::before,.io td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:14px;grid-row:1/5}.ev td[data-l]>*{grid-column:2}.io td[data-l]:empty{display:none}.ev td:first-child{font-weight:600}.ev td:first-child .src{font-weight:400}}
+@media(max-width:600px){.fig{padding:14px;margin-inline:-4px}.crumb{display:none}h1{margin-top:14px}.cls{font-size:13px;margin-bottom:10px}.lead{font-size:17.5px;margin-bottom:10px}.g{padding:8px 14px}.gs{font-size:15.5px}.gt{display:none}.glance{margin-top:14px}}
+@media print{nav,.copy button,.seg button[aria-pressed=false],.fig input[type=range],.fig .play,.find,header.top a+a{display:none}.seg button[aria-pressed=true]{background:none;color:var(--ink);padding:4px 10px}.lay{display:block}body{font-size:10.5pt}.t,pre,.eq{overflow:visible}pre{white-space:pre-wrap}h2,h3{break-after:avoid}tr,.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="../../../../index.html"><b>TRANSFORM documentation</b></a><a href="../../../../guide.html">How to read these pages</a><span>Version 1.4.0-dev</span></div></header>
+<div class="lay">
+<nav aria-label="On this page"><details open><summary class="small">On this page</summary><a href="#choosing">Choosing</a><a href="#equations">Equations</a><a href="#assumptions-and-limits">Assumptions and limits</a><a href="#use">Use</a><a href="#example">Example</a><a href="#ports-and-parameters">Ports and parameters</a><a href="#verification-and-validation">Verification and validation</a><a href="#references">References</a></details></nav>
+<main>
+<p class="crumb"><a href="../../../../index.html#closure-models-of-pipes-and-volumes">Closure models of pipes and volumes</a></p><h1>Sizes of a shell with baffles</h1><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Models.<wbr>BaffledShell_<wbr>Sizes</code> <a href="#other-classes">and 5 more</a></p>
+<p class="lead">One record holds the sizes and counts of a shell-and-tube heat exchanger with segmental baffles. From it follow the areas for the flow across the tubes, through the window beside a baffle and through the gaps. The friction and heat transfer models of the shell side read them.</p><p class="lim"><b>Main limit</b> The numbers of rows, gaps and tubes in the windows come from the drawing of the tube layout. A wrong count is noticed only when it cannot belong to the other sizes.</p><div class="glance" role="group" aria-label="Evidence at a glance"><a class="g ok" href="#code-verification"><span class="gl">Code verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> 3 checks within limits</span><span class="gt">Through the parts of the pressure loss that use the areas</span></a><a class="g na" href="#calculation-verification"><span class="gl">Calculation verification</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="2"/></svg> Not applicable</span><span class="gt">The areas are formulas. Nothing is divided in space or time.</span></a><a class="g no" href="#validation"><span class="gl">Validation</span><span class="gs"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg> No direct check</span><span class="gt">Does not apply, the sizes are given</span></a></div><section><h2 id="choosing">Choosing</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Need</th>
+<th scope="col">Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter the sizes of a shell</td>
+<td>The record <code>BaffledShell</code></td>
+</tr>
+<tr>
+<td>All areas and ratios, with checks of the entries</td>
+<td><span class="nb"><code>BaffledShell_Sizes</code>.</span> The friction and heat transfer models contain it.</td>
+</tr>
+<tr>
+<td>One area alone</td>
+<td>The functions <span class="nb"><code>gap_TubeRow</code>,</span> <span class="nb"><code>crossArea_TubeBundle</code>,</span> <code>crossArea_BaffleWindow</code> and <code>crossArea_BaffleGaps</code></td>
+</tr>
+</tbody>
+</table></div></section><section><h2 id="equations">Equations</h2><p>All areas are those of <a class="cite" href="#ref-1">[1]</a>. The symbols are the names in the record; <math display="inline"><mrow><msub><mi>D</mi><mi>B</mi></msub></mrow></math> stands for <span class="nb"><code>DB</code>.</span></p>
+<p><strong>Gap between two tubes that limits the flow:</strong> <span class="nb"><math display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>d</mi><mi>o</mi></msub></mrow></math>,</span> the gap in a row. For staggered tubes with <span class="nb"><math display="inline"><mrow><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002F;</mo><msub><mi>d</mi><mi>o</mi></msub><mo>&#x0003C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msqrt><mrow><mn>2</mn><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>d</mi><mi>o</mi></msub><mo>&#x0002B;</mo><mn>1</mn></mrow></msqrt></mrow></math>,</span> the two gaps to the next row are together narrower than one in the row. Then</p>
+<div class="eq"><math display="block"><mrow><mi>e</mi><mo>&#x0003D;</mo><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0002F;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mrow></msqrt><mo>&#x02212;</mo><msub><mi>d</mi><mi>o</mi></msub></mrow></math></div>
+<p><strong>Across the tubes,</strong> at the center line of the shell between two baffles:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>r</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>&#x0003D;</mo><mi>S</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>n</mi><mrow><mi>e</mi><mi>s</mi></mrow></msub><mspace width="0.167em" /><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>Window</strong> beside the cut of a baffle, less the tubes in it, with the central angle <span class="nb"><math display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>2</mn><mi>arccos</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>H</mi><mo>&#x0002F;</mo><msub><mi>D</mi><mi>l</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>:</span></p>
+<div class="eq"><math display="block"><mrow><msub><mi>A</mi><mrow><mi>w</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>o</mi><mi>w</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B3;</mi></mrow><mrow><mn>8</mn></mrow></mfrac><msubsup><mi>D</mi><mi>i</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>l</mi></msub><mo>&#x02212;</mo><mn>2</mn><mi>H</mi><mo stretchy="false">&#x00029;</mo><msub><mi>D</mi><mi>l</mi></msub></mrow><mrow><mn>4</mn></mrow></mfrac><mi>sin</mi><mfrac><mrow><mi>&#x003B3;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>n</mi><mi>W</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mfrac><mrow><mi>&#x003C0;</mi><msubsup><mi>d</mi><mi>o</mi><mn>2</mn></msubsup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></div>
+<p><strong>Gaps</strong> of one baffle, at the shell and around the tubes that pass through it:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>A</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msubsup><mi>D</mi><mi>i</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>D</mi><mi>l</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>&#x003B3;</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>n</mi><mi>T</mi></msub><mo>&#x02212;</mo><mfrac><mrow><msub><mi>n</mi><mi>W</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msubsup><mi>d</mi><mi>B</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>d</mi><mi>o</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>Two ratios go into the correction factors of the method: the leakage <span class="nb"><math display="inline"><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mrow><mi>l</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>A</mi><mrow><mi>c</mi><mi>r</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub></mrow></math>,</span> and the bypass around the bundle <span class="nb"><math display="inline"><mrow><msub><mi>R</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mi>S</mi><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>D</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>D</mi><mi>B</mi></msub><mo>&#x02212;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>A</mi><mrow><mi>c</mi><mi>r</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub></mrow></math>.</span></p></section><section><h2 id="assumptions-and-limits">Assumptions and limits</h2><div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th scope="col">Range</th>
+<th scope="col">Outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance of the baffles, <math display="inline"><mrow><mi>S</mi><mo>&#x0002F;</mo><msub><mi>D</mi><mi>i</mi></msub></mrow></math></td>
+<td>0.2 to 1</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Baffle cut, <math display="inline"><mrow><mi>H</mi><mo>&#x0002F;</mo><msub><mi>D</mi><mi>i</mi></msub></mrow></math></td>
+<td>0.15 to 0.4</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Smallest distance of the tube centers over <math display="inline"><mrow><msub><mi>d</mi><mi>o</mi></msub></mrow></math></td>
+<td>1.2 to 2</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td><math display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>d</mi><mi>o</mi></msub></mrow></math></td>
+<td>Above 10</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Bypass <math display="inline"><mrow><msub><mi>R</mi><mi>B</mi></msub></mrow></math></td>
+<td>At most 0.5</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Distance of the tube centers, also <math display="inline"><mrow><mn>2</mn><msub><mi>s</mi><mn>2</mn></msub></mrow></math> between staggered tubes two rows apart</td>
+<td>Above <math display="inline"><mrow><msub><mi>d</mi><mi>o</mi></msub></mrow></math></td>
+<td>The run stops</td>
+</tr>
+<tr>
+<td>Holes, baffle and bundle</td>
+<td><span class="nb"><math display="inline"><mrow><msub><mi>d</mi><mi>B</mi></msub><mo>&#x02265;</mo><msub><mi>d</mi><mi>o</mi></msub></mrow></math>.</span> <span class="nb"><math display="inline"><mrow><msub><mi>D</mi><mi>l</mi></msub></mrow></math>,</span> <code>DB</code> and <code>D_BE</code> at most <math display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></td>
+<td>The run stops</td>
+</tr>
+<tr>
+<td>Baffle cut <math display="inline"><mrow><mi>H</mi></mrow></math></td>
+<td>Between 0 and half of <math display="inline"><mrow><msub><mi>D</mi><mi>l</mi></msub></mrow></math></td>
+<td>The run stops</td>
+</tr>
+<tr>
+<td>Number of tubes</td>
+<td><span class="nb"><math display="inline"><mrow><msub><mi>n</mi><mi>W</mi></msub><mo>&#x02264;</mo><msub><mi>n</mi><mi>T</mi></msub></mrow></math>,</span> <math display="inline"><mrow><msub><mi>n</mi><mi>T</mi></msub><msubsup><mi>d</mi><mi>o</mi><mn>2</mn></msubsup><mo>&#x0003C;</mo><msubsup><mi>D</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></td>
+<td>The run stops</td>
+</tr>
+<tr>
+<td><span class="nb"><code>nes</code>,</span> <span class="nb"><code>n_MR</code>,</span> <span class="nb"><code>n_MRE</code>,</span> <span class="nb"><code>S_E_a</code>,</span> <code>S_E_b</code></td>
+<td>Above 0</td>
+<td>The run stops</td>
+</tr>
+</tbody>
+</table></div>
+<p>The check of the number of tubes compares areas only. Whether the layout fits must be seen in the drawing.</p>
+<p>The baffles are single segmental ones: plates with one straight cut, turned by 180° from one to the next.</p></section><section><h2 id="use">Use</h2><figure class="fig" id="fig-baffled-shell"><svg id="bsV" viewBox="0 0 760 400" role="img" aria-label="Baffled shell along and across its axis, and three tubes enlarged, with the names of the sizes"></svg>
+<figcaption>The sizes of the record along the shell, across it, and at the tubes. The blue line is the path of the flow. In the section, the tubes above the edge of the baffle are those in one window.</figcaption></figure>
+<ul>
+<li><strong>Enter the record once</strong> and give it as <code>shell</code> to both <code>HeatTransfer_shell</code> and <code>FlowModel_shell</code> of the heat exchanger, as in the example.</li>
+<li><strong>The geometry of the heat exchanger is entered separately,</strong> and nothing compares it with the record. In <span class="nb"><code>ShellAndTubeHX</code>,</span> <code>D_o_shell</code> is <span class="nb"><math display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math>,</span> <code>nTubes</code> is <math display="inline"><mrow><msub><mi>n</mi><mi>T</mi></msub></mrow></math> without blind tubes, which leaves their volume in the fluid of the shell, and <code>length_shell</code> is <span class="nb"><math display="inline"><mrow><msub><mi>S</mi><mrow><mi>E</mi><mo>&#x0002C;</mo><mi>a</mi></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mrow><mi>B</mi><mi>a</mi><mi>f</mi><mi>f</mi><mi>l</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>S</mi><mo>&#x0002B;</mo><msub><mi>S</mi><mrow><mi>E</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></msub></mrow></math>,</span> plus the thickness of the baffles.</li>
+</ul>
+<p>Count these from the drawing of the tube layout. An average, such as 15.5, is allowed.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th scope="col">Name</th>
+<th scope="col">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_T</code></td>
+<td>All tubes, with blind and support tubes</td>
+</tr>
+<tr>
+<td><code>n_W</code></td>
+<td>Tubes in <strong>both</strong> windows, upper plus lower</td>
+</tr>
+<tr>
+<td><code>nes</code></td>
+<td>Gaps between tubes along the center line of the shell. If the gap to the next row limits the flow, count along that zigzag line.</td>
+</tr>
+<tr>
+<td><code>n_MR</code></td>
+<td>Rows crossed between the edges of two neighboring baffles</td>
+</tr>
+<tr>
+<td><code>n_MRE</code></td>
+<td>Rows crossed between a tube sheet and the next baffle</td>
+</tr>
+<tr>
+<td><code>n_RW</code></td>
+<td>Rows in <strong>one</strong> window</td>
+</tr>
+<tr>
+<td><code>n_s</code></td>
+<td>Pairs of sealing strips, 0 by default</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>DB</code> is the circle around the tubes between the baffle edges, <code>D_BE</code> the circle around all tubes. They are equal by default.</li>
+<li><strong>Nozzles:</strong> <code>d_N_a</code> and <code>d_N_b</code> are their diameters. A diameter of 0 leaves out the loss of that nozzle.</li>
+<li>What the areas are used for: <a href="../../PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html">pressure loss</a> and <a href="../../../../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html">heat transfer</a> of the shell side.</li>
+</ul></section><section><h2 id="example">Example</h2><p>Hot water flows across 250 tubes in a shell of 0.6 m with eight baffles. Cold water flows through the tubes in one pass.</p>
+<div class="copy"><button type="button">Copy</button><pre><code>model BaffledCooler &quot;Hot water flows across the tubes of a shell with eight baffles&quot;
+  package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+  package PL = TRANSFORM.Fluid.ClosureRelations.PressureLoss.Models.DistributedPipe_1D;
+  package HT = TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface;
+  inner TRANSFORM.Fluid.SystemTF systemTF;
+
+  parameter TRANSFORM.Fluid.ClosureRelations.Geometry.Records.BaffledShell shell(
+    D_i=0.6, D_l=0.594, H=0.15, nBaffles=8, S=0.25, S_E_a=0.3,
+    d_o=0.025, d_B=0.0258, s1=0.032, s2=0.0277,
+    n_T=250, n_W=90,
+    DB=0.56, e1=0.028, nes=16, n_MR=10, n_MRE=15, n_RW=5,
+    d_N_a=0.2);
+  parameter Modelica.Units.SI.Length length=shell.S_E_a + (shell.nBaffles - 1)*shell.S + shell.S_E_b;
+
+  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T hot(
+    redeclare package Medium = Medium, m_flow=15, T=353.15, nPorts=1);
+  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T cold(
+    redeclare package Medium = Medium, m_flow=30, T=293.15, nPorts=1);
+
+  TRANSFORM.HeatExchangers.GenericDistributed_HX cooler(
+    redeclare package Medium_shell = Medium,
+    redeclare package Medium_tube = Medium,
+    redeclare package Material_tubeWall = TRANSFORM.Media.Solids.SS316,
+    redeclare model Geometry =
+        TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.ShellAndTubeHX (
+        nV=5, nR=2, nTubes=shell.n_T,
+        D_o_shell=shell.D_i, length_shell=length, length_tube=length,
+        dimension_tube=shell.d_o - 2*0.002, th_wall=0.002),
+    redeclare model FlowModel_shell = PL.BaffledShell_BellDelaware (shell=shell),
+    redeclare model HeatTransfer_shell = HT.BaffledShell_BellDelaware (shell=shell),
+    redeclare model HeatTransfer_tube = HT.Nus_SinglePhase_2Region,
+    p_a_start_shell=1.1e5, p_b_start_shell=1e5, T_a_start_shell=353.15, m_flow_a_start_shell=15,
+    p_a_start_tube=1e5, T_a_start_tube=293.15, m_flow_a_start_tube=30);
+
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT hot_out(
+    redeclare package Medium = Medium, p=1e5, T=313.15, nPorts=1);
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT cold_out(
+    redeclare package Medium = Medium, p=1e5, T=313.15, nPorts=1);
+
+equation
+  connect(hot.ports[1], cooler.port_a_shell);
+  connect(cooler.port_b_shell, hot_out.ports[1]);
+  connect(cold.ports[1], cooler.port_a_tube);
+  connect(cooler.port_b_tube, cold_out.ports[1]);
+  annotation (experiment(StopTime=1000));
+end BaffledCooler;</code></pre></div>
+<p>The length of the shell leaves out the thickness of the baffles.</p>
+<p>The gap that limits the flow is that in a row, 7 mm, because <math display="inline"><mrow><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002F;</mo><msub><mi>d</mi><mi>o</mi></msub></mrow></math> = 1.108 is above the bound of 0.943. The areas, as in the calculation by hand, are 0.0420 m² across the tubes, 0.0347 m² in a window and 0.0103 m² through the gaps, so <math display="inline"><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow></math> = 0.245 and <math display="inline"><mrow><msub><mi>R</mi><mi>B</mi></msub></mrow></math> = 0.196. The flow model turns them into a pressure loss of 2.8 kPa from nozzle to nozzle.</p></section><section><h2 id="ports-and-parameters">Ports and parameters</h2><p class="small">Taken from the library. Values are in the unit shown, also where the tool displays another one.</p><p>For <span class="nb"><code>BaffledShell_Sizes</code>:</span></p><h3 id="parameters">Parameters</h3><details class="pg"><summary>Parameters <span class="small">1</span></summary><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>shell</code></td><td role=cell>Shell, baffles and tubes</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div></details><h3 id="other-classes">Other classes on this page</h3><details class="cl" id="fluid-closurerelations-geometry-functions-crossarea-bafflegaps"><summary>crossArea_<wbr>BaffleGaps <span class="small">Leakage area of one baffle: the gaps to the shell and to its tubes</span></summary><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Functions.<wbr>crossArea_<wbr>BaffleGaps</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>d_o</code></td><td role=cell>Outer diameter of tubes</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>d_B</code></td><td role=cell>Diameter of holes in baffles</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_i</code></td><td role=cell>Inside shell diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_l</code></td><td role=cell>Baffle diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>gamma</code></td><td role=cell>Central angle of the baffle cut, 2*acos(1 - 2*H/D_l)</td><td role=cell data-l=Unit>rad</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_T</code></td><td role=cell>Total # of tubes (including blind and support)</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_W</code></td><td role=cell># of tubes in both windows, upper plus lower</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>crossArea</code></td><td role=cell>All gaps</td><td role=cell data-l=Unit>m2</td></tr><tr role=row><td role=cell><code>crossArea_shell</code></td><td role=cell>Gap between baffle and shell</td><td role=cell data-l=Unit>m2</td></tr><tr role=row><td role=cell><code>crossArea_tubes</code></td><td role=cell>Gaps between baffle and tubes</td><td role=cell data-l=Unit>m2</td></tr></tbody></table></div></details><details class="cl" id="fluid-closurerelations-geometry-functions-crossarea-bafflewindow"><summary>crossArea_<wbr>BaffleWindow <span class="small">Free flow area of one window of a single-segmental baffle</span></summary><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Functions.<wbr>crossArea_<wbr>BaffleWindow</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>d_o</code></td><td role=cell>Outer diameter of tubes</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_i</code></td><td role=cell>Inside shell diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_l</code></td><td role=cell>Baffle diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>H</code></td><td role=cell>Height of baffle cut</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_W</code></td><td role=cell># of tubes in both windows, upper plus lower</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>crossArea</code></td><td role=cell>Area of the window without its tubes</td><td role=cell data-l=Unit>m2</td></tr></tbody></table></div></details><details class="cl" id="fluid-closurerelations-geometry-functions-crossarea-tubebundle"><summary>crossArea_<wbr>TubeBundle <span class="small">Flow area between the tubes of a baffled shell in one baffle spacing</span></summary><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Functions.<wbr>crossArea_<wbr>TubeBundle</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>S</code></td><td role=cell>Distance between baffles</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>e1</code></td><td role=cell>Space between tubes and shell</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>nes</code></td><td role=cell># of shortest connections connecting neighboring tubes</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>e</code></td><td role=cell>Gap between neighboring tubes, from gap_TubeRow</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>crossArea</code></td><td role=cell>Flow area along the center line of the shell</td><td role=cell data-l=Unit>m2</td></tr></tbody></table></div></details><details class="cl" id="fluid-closurerelations-geometry-functions-gap-tuberow"><summary>gap_<wbr>TubeRow <span class="small">Narrowest gap between neighboring tubes of a bundle in cross flow</span></summary><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Functions.<wbr>gap_<wbr>TubeRow</code></p><p class="small"><b>Inputs</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>toggleStaggered</code></td><td role=cell>= true for staggered tubes, false for in-line tubes</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>d_o</code></td><td role=cell>Outer diameter of tubes</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>s1</code></td><td role=cell>Tube pitch across the flow</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>s2</code></td><td role=cell>Tube pitch along the flow</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr></tbody></table></div><p class="small"><b>Output</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th></tr></thead><tbody><tr role=row><td role=cell><code>e</code></td><td role=cell>Gap of one tube pitch that the flow passes</td><td role=cell data-l=Unit>m</td></tr></tbody></table></div></details><details class="cl" id="fluid-closurerelations-geometry-records-baffledshell"><summary>BaffledShell <span class="small">Shell side of a shell-and-tube heat exchanger with single-segmental baffles</span></summary><p class="cls"><code>TRANSFORM.<wbr>Fluid.<wbr>ClosureRelations.<wbr>Geometry.<wbr>Records.<wbr>BaffledShell</code></p><p class="small"><b>Fields</b></p><div class="t"><table class="io" role=table><thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th><th role=columnheader>Default</th></tr></thead><tbody><tr role=row><td role=cell><code>D_i</code></td><td role=cell>Inside shell diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_l</code></td><td role=cell>Baffle diameter</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>H</code></td><td role=cell>Height of baffle cut</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>nBaffles</code></td><td role=cell># of baffles</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>S</code></td><td role=cell>Distance between baffles</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>S_E_a</code></td><td role=cell>Distance between tube sheet and first baffle at port a</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>S_E_b</code></td><td role=cell>Distance between tube sheet and last baffle at port b</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default><code>S_E_a</code></td></tr><tr role=row><td role=cell><code>n_s</code></td><td role=cell># of pairs of sealing strips</td><td role=cell data-l=Unit></td><td role=cell data-l=Default><code>0</code></td></tr><tr role=row><td role=cell><code>toggleStaggered</code></td><td role=cell>= true for staggered tubes, false for in-line tubes</td><td role=cell data-l=Unit></td><td role=cell data-l=Default><code>true</code></td></tr><tr role=row><td role=cell><code>d_o</code></td><td role=cell>Outer diameter of tubes</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>d_B</code></td><td role=cell>Diameter of tube holes in the baffles</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>s1</code></td><td role=cell>Tube pitch parallel to the baffle edge</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>s2</code></td><td role=cell>Tube pitch perpendicular to the baffle edge</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_T</code></td><td role=cell>Total # of tubes, blind and support tubes included</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_W</code></td><td role=cell># of tubes in both windows, upper plus lower</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>DB</code></td><td role=cell>Diameter of circle around the tubes between adjacent baffle edges</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>D_BE</code></td><td role=cell>Diameter of circle around all tubes</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default><code>DB</code></td></tr><tr role=row><td role=cell><code>e1</code></td><td role=cell>Gap between outermost tube and shell at the center line</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>nes</code></td><td role=cell># of gaps between neighboring tubes along the center line</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_MR</code></td><td role=cell># of tube rows crossed between adjacent baffle edges</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_MRE</code></td><td role=cell># of tube rows crossed between tube sheet and next baffle</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>n_RW</code></td><td role=cell># of tube rows in one window</td><td role=cell data-l=Unit></td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>d_N_a</code></td><td role=cell>Nozzle diameter at port a, 0 for no nozzle loss</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default>must be set</td></tr><tr role=row><td role=cell><code>d_N_b</code></td><td role=cell>Nozzle diameter at port b, 0 for no nozzle loss</td><td role=cell data-l=Unit>m</td><td role=cell data-l=Default><code>d_N_a</code></td></tr></tbody></table></div></details></section><section><h2 id="verification-and-validation">Verification and validation</h2><p>For a check, the result is the deviation that comes closest to its limit, over all conditions listed and in both OpenModelica 1.27.2 and Dymola 2026x; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.</p><p><a href="../../../../guide.html#evidence">How to read this section</a></p><h3 id="code-verification">Code verification</h3><p class="small">Compares the implemented equations with exact solutions, hand calculations or independent calculations.</p><div class="t"><table class="ev" role=table><thead><tr role=row><th role=columnheader>Quantity and conditions</th><th role=columnheader>Compared with</th><th role=columnheader>Limit</th><th role=columnheader>Result</th></tr></thead><tbody><tr role=row><td role=cell>Pressure loss of the flow across the tubes, between two baffles and at an end, which follows from the area across the tubes and the gaps<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/HeatExchangers/BaffledShell_WorkedExamples.mo" title="TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples">BaffledShell_<wbr>WorkedExamples</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/baffled-shell/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Equations of the source, calculated outside Modelica <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">1.0·10<sup>−4</sup> %</td><td role=cell class="n" data-l="Result"><span>below 5.0·10<sup>−6</sup> %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Pressure loss of one window, which follows from the area of the window<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/HeatExchangers/BaffledShell_WorkedExamples.mo" title="TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples">BaffledShell_<wbr>WorkedExamples</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/baffled-shell/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Equations of the source, calculated outside Modelica <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">1.0·10<sup>−4</sup> %</td><td role=cell class="n" data-l="Result"><span>below 5.0·10<sup>−6</sup> %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr><tr role=row><td role=cell>Pressure loss of a shell whose narrowest gap is the one to the next row, without gaps between baffles and shell<span class="src">Test: <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/TRANSFORMTest/HeatExchangers/BaffledShell_Losses.mo" title="TRANSFORMTest.HeatExchangers.BaffledShell_Losses">BaffledShell_<wbr>Losses</a> · <a href="https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/161799e4bf23/docs/validation/baffled-shell/README.md" title="">Analysis</a></span></td><td role=cell data-l="Compared with"><div>Equations of the source, calculated outside Modelica <a class="cite" href="#ref-1">[1]</a></div></td><td role=cell class="n" data-l="Limit">1.0·10<sup>−4</sup> %</td><td role=cell class="n" data-l="Result"><span>below 5.0·10<sup>−6</sup> %</span><span class="s ok"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg> within limit</span></td></tr></tbody></table></div><h3 id="calculation-verification">Calculation verification</h3><p class="small">Estimates the numerical error of a calculation by refining its mesh or its time step. It holds for the case shown; your own case needs its own check.</p><p>Not applicable. The areas are formulas. Nothing is divided in space or time.</p><h3 id="validation">Validation</h3><p class="small">Compares predictions with measurements. Judge whether the conditions are close enough to your intended use.</p><p>No direct check. Areas have no measurement of their own. The pages of the friction and heat transfer models say what has been compared with measurements.</p><h3 id="not-covered">Not covered</h3><ul>
+<li>The areas one by one in a test. The example below compares them with a calculation by hand.</li>
+<li>Baffles other than single segmental ones.</li>
+</ul><h3 id="run-record">Run record</h3><div class="t"><table class="io"><tr><th scope="col">Tool</th><th scope="col">System</th><th scope="col">Date</th><th scope="col">TRANSFORM</th><th scope="col">Tests</th></tr><tr><td>OpenModelica 1.27.2</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr><tr><td>Dymola 2026x</td><td>Linux</td><td class=n>2026-12-26</td><td class=n>1.4.0-dev, <code>6406d4f2eaf9</code></td><td class=n><code>161799e4bf23</code></td></tr></table></div></section><section><h2 id="references">References</h2><ol class="refs"><li id="ref-1">E. S. Gaddis, V. Gnielinski. In: <em>VDI Heat Atlas</em>, 2nd edition, 2010. Pages 1092-1105.</li></ol></section>
+</main>
+</div>
+<script>
+{
+const nav=document.querySelector('nav details'),wide=matchMedia('(min-width:861px)'),fit=()=>nav.open=wide.matches;fit();wide.onchange=fit;
+const links=[...nav.querySelectorAll('a')],mark=()=>{let on=null;for(const a of links){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<140)on=a}links.forEach(a=>{a.classList.toggle('on',a===on);a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+nav.addEventListener('click',e=>{if(e.target.matches('a')&&!wide.matches)nav.open=false});
+let was=[];addEventListener('beforeprint',()=>{was=[...document.querySelectorAll('details')].map(d=>[d,d.open]);was.forEach(([d])=>d.open=true)});addEventListener('afterprint',()=>was.forEach(([d,o])=>d.open=o));
+const reach=()=>document.querySelectorAll('.t,.eq,pre').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');let h=e;while(h&&!/^H[123]$/.test(h.tagName))h=h.previousElementSibling||h.parentElement;e.setAttribute('aria-label',(h?h.textContent:'')+(e.matches('pre')?', code':e.matches('.eq')?', equation':', table'))}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}});reach();addEventListener('resize',reach);
+const pf=document.getElementById('pf');if(pf){const D=[...document.querySelectorAll('main details.pg')],n=document.getElementById('pfn');let open=null;pf.oninput=()=>{const q=pf.value.trim().toLowerCase();if(q&&!open)open=D.map(d=>d.open);let k=0;D.forEach((d,i)=>{let m=0;d.querySelectorAll('tbody tr').forEach(r=>{const hit=!q||(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q);r.hidden=!hit;m+=hit});d.hidden=!m;d.open=q?m>0:open?open[i]:d.open;k+=m});if(!q)open=null;n.textContent=q?k+(k===1?' parameter':' parameters')+' found':''}}
+const cf=document.getElementById('cf');if(cf)cf.oninput=()=>{const q=cf.value.trim().toLowerCase();let k=0;document.querySelectorAll('details.cl').forEach(d=>{d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes(q);k+=!d.hidden});document.getElementById('cfn').textContent=q?k+(k===1?' class':' classes')+' found':''};
+const at=()=>{const d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details')){d.open=true;d.scrollIntoView()}};at();addEventListener('hashchange',at);
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const c=b.parentNode.querySelector('code');let ok=true;try{await navigator.clipboard.writeText(c.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(()=>b.textContent='Copy',1800)});
+}
+
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+function draw(){const sm=box('bsV',400,700);let s='';const fl='fill="var(--model)" fill-opacity=".14"';
+ {const x=sm?20:20,y=sm?60:70,w=sm?320:400,h=110,sE=w*.2,S=(w-2*sE)/3;s+=tx(x,sm?18:18,'Along the shell','start','m')+`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${fl} stroke="var(--ink)" stroke-width="3"/>`;
+  const X=[0,1,2,3].map(i=>x+sE+i*S);X.forEach((q,i)=>{const top=i%2===0;s+=ln(q,top?y:y+30,q,top?y+h-30:y+h,'var(--ink)','',4)});
+  s+=`<path d="M${x+18} ${y-20}h22v20h-22z" ${fl} stroke="var(--ink)" stroke-width="2"/><path d="M${x+w-40} ${y-20}h22v20h-22z" ${fl} stroke="var(--ink)" stroke-width="2"/>`+tx(x+46,y-12,'d_N_a','start')+tx(x+w-46,y-12,'d_N_b','end');
+  let p=`M${x+29} ${y-14}V${y+h-14}`;X.forEach((q,i)=>{const yy=i%2===0?y+h-14:y+14,nx=i<3?q+S/2:x+w-29;p+=`H${f(nx)}V${i%2===0?(i<3?y+14:y-10):(i<3?y+h-14:y-14)}`});s+=`<path d="${p}" fill="none" stroke="var(--model)" stroke-width="2.5" stroke-linejoin="round"/>`+`<path d="${hd(x+w-29,y-14,-Math.PI/2)}" fill="none" stroke="var(--model)" stroke-width="2.5"/>`;
+  const d=y+h+16;s+=ar(x,d,X[0],d)+tx((x+X[0])/2,d+18,'S_E_a')+ar(X[0],d,X[1],d)+tx((X[0]+X[1])/2,d+18,'S')+ar(X[3],d,x+w,d)+tx((X[3]+x+w)/2,d+18,'S_E_b');}
+ {const x=sm?180:600,y=sm?395:180,R=sm?125:140,Rl=R-8,H=R*.5,g=Math.sqrt(Rl*Rl-(Rl-H)*(Rl-H)),e=y-Rl+H;s+=tx(sm?20:460,sm?250:18,'Across the shell','start','m')+`<circle cx="${x}" cy="${y}" r="${R}" ${fl} stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<path d="M${f(x-g)} ${f(e)}A${Rl} ${Rl} 0 1 0 ${f(x+g)} ${f(e)}z" fill="var(--mute)" fill-opacity=".3" stroke="var(--ink)" stroke-width="1.5"/>`;const a=22,b=19,rB=R-17;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const u=i*a+(j%2?a/2:0),v=j*b;if(Math.hypot(u,v)+7<=rB)s+=`<circle cx="${f(x+u)}" cy="${f(y+v)}" r="7" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.5"/>`}
+  s+=`<circle cx="${x}" cy="${y}" r="${rB}" fill="none" stroke="var(--port)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  const L=x-R-(sm?16:18);s+=ar(L,y-Rl,L,e)+ln(L,e,x-g,e)+ln(L,y-Rl,x,y-Rl)+tx(L-(sm?0:8),sm?e+18:(y-Rl+e)/2+5,'H',sm?'middle':'end');
+  const z=y+R+16;s+=ar(x-R,z,x+R,z)+tx(x,z+18,'D_i')+ar(x-Rl*.94,y+Rl*.34,x+Rl*.94,y+Rl*.34)+`<rect x="${x-16}" y="${f(y+Rl*.34-9)}" width="32" height="18" fill="var(--bg)"/>`+tx(x,y+Rl*.34+5,'D_l');const q=Math.PI*.23;s+=ln(x+rB*Math.cos(q),y+rB*Math.sin(q),x+R*.95,y+R*.9,'var(--port)','')+tx(x+R*.95+3,y+R*.9+12,'DB','start');
+  }
+ {const x=sm?110:130,y=sm?660:365,a=sm?84:84,b=66,r=24;s+=tx(20,sm?568:240,'Tubes','start','m');const c=(X,Y)=>`<circle cx="${X}" cy="${Y}" r="${r+6}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${X}" cy="${Y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`;
+  s+=c(x,y)+c(x+a,y)+c(x+a/2,y-b);s+=ar(x,y,x+a,y)+tx(x+a/2,y+(sm?-6:-6),'s1');s+=ln(x+a/2,y-b,x+a+46,y-b)+ln(x+a,y,x+a+46,y)+ar(x+a+42,y-b,x+a+42,y)+tx(x+a+50,y-b/2+5,'s2','start');s+=ar(x+a/2-r,y-b,x+a/2+r,y-b)+tx(x+a/2-r-12,y-b-6,'d_o','end')+ln(x+a+r*.75+3,y+r*.75+3,x+a+62,y+24,'var(--mute)','')+tx(x+a+66,y+29,'d_B, hole in the baffle'.slice(0,sm?3:40),'start');
+ }
+ $('bsV').innerHTML=s}
+small.addEventListener('change',draw);draw();
+}
+
+
+</script>
+</body>
+</html>
