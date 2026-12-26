@@ -163,6 +163,7 @@ equation
     Q_external_liquid = 0;
   end if;
   //Wall energy balance
+  assert(energyDynamics == Dynamics.SteadyState or Cwall > 0 or alpha_WL + alpha_WV + alpha_external <= 0, "The wall has no heat capacity: give its density d_wall, its specific heat capacity cp_wall and the wall thickness of the geometry (th_wall).");
   if energyDynamics == Dynamics.SteadyState then
     0 = -Q_flow_WL - Q_flow_WV - Q_flow_WExt;
   else
