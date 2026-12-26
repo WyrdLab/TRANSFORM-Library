@@ -381,7 +381,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - `CvData` set to `Av` without a value for `Av` sizes the valve from the operating point, as before, but now right for a partly open valve too: with `opening_nominal = 0.5` it passed a quarter of `m_flow_nominal`. A tool warns that `Av` has no value.
   - With `CvData = OpPoint` a warning at the start says when the default `rho_nominal`, the density of the medium at its default pressure and temperature, is more than 5 times off the density at the inlet. A steam valve rated for 10 kg/s at 60 bar passes 1.7 kg/s with that default.
   - With `CvData = OpPoint` and `use_Re = true` a warning says when the flow at the operating point is not turbulent; the valve then passes less than `m_flow_nominal`.
-  - `ValveVaporizing` warns when the fluid at `port_a` is steam: the flow is then wrong and can even go against the pressure.
+  - `ValveVaporizing` warns when the fluid at `port_a` is steam, also saturated or wet steam: the flow is then wrong and can even go against the pressure.
 
 - `Fluid.FittingsAndResistances.MassTranportCoefficient`: both temperatures were those of the fluid passing through, so there was no flow (0 instead of 0.12 kg/s for 0.003 kg/(s.K) and 40 K). They are now those of the fluid at each side. Its example gets a coefficient that gives a flow of 0.8 kg/s. Test: `TRANSFORMTest.Fluid.FittingsAndResistances.MassTransportCoefficient_Directions`. Upgrade: a model with this component now has the flow its coefficient sets; check the coefficient.
 
