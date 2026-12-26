@@ -62,17 +62,18 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
   Medium.BaseProperties medium(
     each preferredMediumStates=not use_VaporMass,
     p(start=p_start),
-    h(start=if not use_T_start then h_start else Medium.specificEnthalpy_pTX(
+    // With the vapor, the enthalpy is that of the liquid and the vapor together, which the temperature does not tell
+    h(start=if use_VaporMass or not use_T_start then h_start else Medium.specificEnthalpy_pTX(
           p_start,
           T_start,
           X_start[1:Medium.nXi])),
-    T(start=if use_T_start then T_start else Medium.temperature_phX(
+    T(start=if use_T_start and not use_VaporMass then T_start else Medium.temperature_phX(
           p_start,
           h_start,
           X_start[1:Medium.nXi])),
     Xi(start=X_start[1:Medium.nXi]),
     X(start=X_start),
-    d(start=if use_T_start then Medium.density_pTX(
+    d(start=if use_T_start and not use_VaporMass then Medium.density_pTX(
           p_start,
           T_start,
           X_start[1:Medium.nXi]) else Medium.density_phX(

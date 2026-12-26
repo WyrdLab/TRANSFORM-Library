@@ -24,7 +24,10 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
           Medium.setSat_p(p_start)) - p_start) else 0)),
     level_start=geometry.level_0,
     T_start=Medium.saturationTemperature(p_start),
-    h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
+    h_start=if use_VaporMass then (geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start))*Medium.bubbleEnthalpy(
+        Medium.setSat_p(p_start)) + geometry.V_vapor_start*Medium.dewDensity(Medium.setSat_p(p_start))*Medium.dewEnthalpy(
+        Medium.setSat_p(p_start)))/(geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + geometry.V_vapor_start*
+        Medium.dewDensity(Medium.setSat_p(p_start))) else Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
     medium(phase(start=if (h_start < Medium.bubbleEnthalpy(Medium.setSat_p(
             p_start)) or h_start > Medium.dewEnthalpy(Medium.setSat_p(p_start))
              or p_start > Medium.fluidConstants[1].criticalPressure) then 1
@@ -124,6 +127,11 @@ model Condenser "Shell-and-tube condenser model with a liquid level"
     T_start=T_start_coolant,
     X_start=X_start_coolant,
     C_start=C_start_coolant,
+    // For a tool that takes the mass and energy as states
+    m(start=geometry.nTubes*pi*geometry.r_tube_inner^2*geometry.length_tube*Medium_coolant.density_pTX(p_start_coolant, T_start_coolant,
+          X_start_coolant)),
+    U(start=geometry.nTubes*pi*geometry.r_tube_inner^2*geometry.length_tube*Medium_coolant.density_pTX(p_start_coolant, T_start_coolant,
+          X_start_coolant)*Medium_coolant.specificInternalEnergy(Medium_coolant.setState_pTX(p_start_coolant, T_start_coolant, X_start_coolant))),
     redeclare model Geometry =
         ClosureRelations.Geometry.Models.LumpedVolume.Cylinder (length=geometry.length_tube,
           crossArea=geometry.nTubes*pi*geometry.r_tube_inner^2),

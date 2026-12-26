@@ -23,7 +23,10 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
           Medium.setSat_p(p_start)) - p_start) else 0)),
     level_start=geometry.level_0,
     T_start=Medium.saturationTemperature(p_start),
-    h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
+    h_start=if use_VaporMass then (geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start))*Medium.bubbleEnthalpy(
+        Medium.setSat_p(p_start)) + geometry.V_vapor_start*Medium.dewDensity(Medium.setSat_p(p_start))*Medium.dewEnthalpy(
+        Medium.setSat_p(p_start)))/(geometry.V_liquid_start*Medium.bubbleDensity(Medium.setSat_p(p_start)) + geometry.V_vapor_start*
+        Medium.dewDensity(Medium.setSat_p(p_start))) else Medium.bubbleEnthalpy(Medium.setSat_p(p_start)),
     medium(phase(start=if (h_start < Medium.bubbleEnthalpy(Medium.setSat_p(
             p_start)) or h_start > Medium.dewEnthalpy(Medium.setSat_p(p_start))
              or p_start > Medium.fluidConstants[1].criticalPressure) then 1
