@@ -124,7 +124,7 @@ model PointKinetics_L1_atomBased_external_sparseMatrix "Point kinetics model wit
 
   SItf.ExtraPropertyFlowRate[nV,nC] mC_gens
     "Net generation rate of each precursor group";
-  SItf.ExtraPropertyExtrinsic[nV,nC + reactivity.nC] mC_gens_all=cat(
+  SItf.ExtraPropertyFlowRate[nV,nC + reactivity.nC] mC_gens_all=cat(
       2,
       mC_gens,
       reactivity.mC_gens) "Net generation rate, precursors first, then isotopes";

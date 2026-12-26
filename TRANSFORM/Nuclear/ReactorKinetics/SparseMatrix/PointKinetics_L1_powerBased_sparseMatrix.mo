@@ -99,10 +99,10 @@ model PointKinetics_L1_powerBased_sparseMatrix "Point kinetics model with an iso
     annotation (Dialog(tab="Initialization", enable=not use_history));
   parameter Boolean use_history=false "= true to start precursors and decay heat from a power history"
     annotation (Dialog(tab="Kinetics", group="Decay-Heat"));
-  parameter SI.Power[:,2] history=fill(
+  parameter Real[:,2] history=fill(
       0,
       0,
-      2) "Power history up to the start of the run, rows of {time, power}" annotation (Dialog(
+      2) "Power history up to the start of the run, rows of {time in s, power in W}" annotation (Dialog(
       tab="Kinetics",
       group="Decay-Heat",
       enable=use_history));

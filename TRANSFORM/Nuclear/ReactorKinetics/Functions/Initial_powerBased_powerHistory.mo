@@ -2,7 +2,7 @@ within TRANSFORM.Nuclear.ReactorKinetics.Functions;
 function Initial_powerBased_powerHistory
   "Precursor power and decay heat energy after a power history"
   // Source: TRACE Manual
-  input SI.Power[:,2] history "Power history up to the start of the run, rows of {time, power}";
+  input Real[:,2] history "Power history up to the start of the run, rows of {time in s, power in W}";
   input SItf.InverseTime[:] lambdas
     "Decay constants for each precursor group";
   input SItf.NonDim[size(lambdas, 1)] alphas
