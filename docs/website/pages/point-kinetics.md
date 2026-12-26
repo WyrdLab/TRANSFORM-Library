@@ -31,7 +31,7 @@ checks:
   page: reactor-kinetics
 - kind: code
   what: "The same step made by an input and an absorber beside the fuel, with the xenon of long operation present"
-  reference: The same exact solution
+  reference: The same exact solution, which leaves out the small change of the xenon in 10 s
   test: TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms
   vars: ["unitTests.x[2]"]
   page: reactor-kinetics
@@ -48,10 +48,16 @@ checks:
   vars: ["unitTests.x[5]"]
   page: reactor-kinetics
 - kind: code
-  what: "Share of the delayed neutrons still to come 0 to 100 s after the fissions, `precursorGroups_6_FLiBeFueledSalt` and `precursorGroups_6_TRACEdefault`"
-  reference: ENDF/B-VII.0 and the groups of Keepin, as tabulated in [Zhou2015]
+  what: "Share of the delayed neutrons still to come 0 to 100 s after the fissions, `precursorGroups_6_FLiBeFueledSalt`"
+  reference: ENDF/B-VII.0, as tabulated in [Zhou2015]
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  vars: ["unitTests.x[1]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same, `precursorGroups_6_TRACEdefault`"
+  reference: The groups of Keepin, as tabulated in [Zhou2015]
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
+  vars: ["unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
   level: system
@@ -62,7 +68,7 @@ checks:
   page: experiments/molten-salt-pump
 - kind: validation
   level: system
-  what: "The same circuit after the fuel pump stops: share of the loss that is left 5 to 70 s after it"
+  what: "The same circuit near zero power, only the graphite channels counted as core: share of the loss that is left 5 to 70 s after the fuel pump stops"
   reference: Movement of the control rod in the Molten Salt Reactor Experiment [ORNL4233]
   test: TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop
   vars: [share_channels]
@@ -119,7 +125,7 @@ $\beta$ (`Beta`) is the effective fraction of all delayed neutrons and $\Lambda$
 
 $$\rho = \rho_{input} + \sum_k \alpha_k (x_k - x_{k,ref}) + \sum_i (\rho_i - \rho_{i,start}) + \sum_m \rho_m$$
 
-The terms are the input `rho_input`, linear feedbacks (`alphas_feedback`, `vals_feedback`, `vals_feedback_reference`), the fission products $i$ with their change since the start, and other absorbers $m$, such as boron in the coolant, with their full value.
+The terms are the input `rho_input`, linear feedbacks (`alphas_feedback`, `vals_feedback`, `vals_feedback_reference`), the fission products $i$ with their change from the value at `mCs_start`, and other absorbers $m$, such as boron in the coolant, with their full value.
 
 ### Decay heat
 
@@ -151,7 +157,7 @@ The source $G_{ij}$ (`mC_gens`) goes to the fluid volumes, which add what the fl
 
 {{figure reactivity-step | Power after a step of reactivity from a steady state without feedback, with the default data `precursorGroups_6_TRACEdefault`. 1 pcm is a reactivity of 0.00001. The figure uses the exact solution of the equations.}}
 
-At once the power jumps by the factor $\beta/(\beta - \rho)$. After that the delayed neutrons set the pace, and the generation time hardly matters. For a step close to `Beta` or above it, the power grows within milliseconds: use the right `Lambda_start` and an output interval that shows it.
+For a step well below `Beta`, the power first rises within milliseconds by about the factor $\beta/(\beta - \rho)$, the dashed line. After that the delayed neutrons set the pace. Close to `Beta` and above it this estimate fails, and the generation time decides: use the right `Lambda_start` and an output interval that shows the rise.
 
 ### Settings for the reactivity
 
@@ -162,14 +168,14 @@ At once the power jumps by the factor $\beta/(\beta - \rho)$. After that the del
 
 ### Start
 
-- Set `energyDynamics = FixedInitial`. The run then begins at `Q_fission_start` with the precursors, the decay heat and the fission products of long operation at this power. It is steady if `rho` is 0 and no source is present.
-- Do not use `SteadyStateInitial` without a neutron source: nothing sets the level of the power, and it can start at zero without a message.
-- **After a change of power:** set `use_history = true` and list time and power in `history`. Let the history begin long before the event, because it starts without precursors and decay heat. Set `Q_fission_start` to its last fission power. Give steps as two rows with the same time. The times must not fall; there is no message if they do.
+- Set `energyDynamics = FixedInitial`. The run then begins at `Q_fission_start` with the precursors, the decay heat and the fission products of long operation at this power. It is steady if `rho` is 0 and no source is present. With `precursorGroups_6_TRACEdefault` and no feedback a slow fall remains, by the factor e in 150 days, because its shares add up to 0.999999.
+- Do not use `SteadyStateInitial` without a neutron source or a feedback that depends on the power. Nothing else sets the level of the power, and it can start at zero without a message.
+- **After a change of power:** set `use_history = true` and list time in s and fission power in W in `history`. If the power contains the decay heat, set `includeDH = true`. Let the history begin long before the event, because it starts without precursors and decay heat. Set `Q_fission_start` to its last fission power. Give steps as two rows with the same time. The times must not fall; there is no message if they do. The history does not set the fission products: give their atoms in `mCs_start`.
 - **Slow transients:** `energyDynamics = SteadyState` with `traceDynamics = FixedInitial` replaces the fast jump by its end value. Set `decayheatDynamics` too, because both follow `energyDynamics` by default.
 
 ### Heat
 
-- `Q_nominal` contains the decay heat: by default the fission power starts at `Q_nominal/(1 + sum(efs))`. Heat the fuel with `Q_total`.
+- `Q_nominal` contains the decay heat: by default the fission power starts at `Q_nominal/(1 + sum(efs))`. Heat the fuel with `Q_total`. With `specifyPower = true`, `Q_fission_input` is the fission power alone, and its default is all of `Q_nominal`.
 - With decay heat groups, `w_f_start` must be the energy of a fission without the decay heat. With the usual 200 MeV and the eleven groups, enter 200/1.07 = 187 MeV. Otherwise the calculated neutron flux is about 7 % too low.
 - Decay energies in the fission product data are not added to `Q_total`.
 
@@ -177,8 +183,8 @@ At once the power jumps by the factor $\beta/(\beta - \rho)$. After that the del
 
 - Add `mC_gens`, `fissionProducts.mC_gens` and `fissionProducts.mC_gens_TR` to the volumes of the core. They already contain the decay. Volumes outside the core need the decay from you.
 - Give `mCs`, `mCs_FP`, `mCs_TR` and `Vs` for all parallel channels together.
-- The steady reactivity is above zero, because some delayed neutrons are born outside the core. Fission products count in full here, not with their change.
-- `Qs` contains the fission power and the part of the decay heat that stays in place. Add `fissionProducts.Qs_far`, the gamma rays, where they are absorbed.
+- Take `Beta` without the loss by the flow; the balances of the volumes add this loss. The steady reactivity is then above zero, because some delayed neutrons are born outside the core. Fission products count in full here, not with their change.
+- `Qs` contains the fission power and the part of the decay heat that stays in place. Add `fissionProducts.Qs_far`, the gamma rays, where they are absorbed. Leave this decay heat out of `w_f_start`.
 - The library has a worked circuit, `TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat`.
 
 ## Example

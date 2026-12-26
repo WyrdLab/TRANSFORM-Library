@@ -12,7 +12,7 @@ function draw(){const n=+$('psN').value,F=+$('psF').value,sm=box('psv',300,280),
  let p='';for(let i=0;i<=80;i++)p+=(i?'L':'M')+X(i/80).toFixed(1)+' '+Y(F*Math.cos(r.a*(i/40-1))).toFixed(1);
  o+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="4" y="16">Power per length over its average</text><text x="${x0}" y="${y0+20}">Bottom</text><text x="${x1}" y="${y0+20}" text-anchor="end">Top</text>`;
  $('psv').innerHTML=o;$('psNO').textContent=n;$('psFO').textContent=F.toFixed(2);const m=Math.max(...r.Q)*n;
- $('psO').innerHTML=`Highest volume <b>${m.toFixed(2)}</b> times the average, highest point of the profile (line) <b>${F.toFixed(2)}</b> times. Shares ${n<=(sm?6:12)?'are written in the bars':'of the lowest and the highest volume: <b>'+r.Q[0].toFixed(3)+'</b> and <b>'+Math.max(...r.Q).toFixed(3)+'</b>'}.`}
+ $('psO').innerHTML=`Highest volume <b>${m.toFixed(2)}</b> times the average, highest point of the profile (line) <b>${F.toFixed(2)}</b> times. Shares ${n<=(sm?6:12)?'are written in the bars':'of the lowest volume and of the volume with the most power: <b>'+r.Q[0].toFixed(3)+'</b> and <b>'+Math.max(...r.Q).toFixed(3)+'</b>'}.`}
 $('psN').oninput=$('psF').oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

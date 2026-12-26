@@ -36,22 +36,30 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: reactor-kinetics
 - kind: code
-  what: "Xe-135 and Xe-135m of `fissionProducts_cut6_U235_Pu239` at steady power and after shutdown, U-235 and Pu-239, thermal and fast fission"
+  what: "Xe-135 and Xe-135m of `fissionProducts_cut6_U235_Pu239` at steady power and after shutdown, for thermal fission of U-235 and of Pu-239 and for fast fission of a mixture"
   reference: Cumulative yields and the exact solution of the chain
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield
   vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: reactor-kinetics
 - kind: code
-  what: "Decay heat of `fissionProducts_cut6_U235_Pu239` up to 10⁶ s after long operation, thermal fission of U-235 and Pu-239"
+  what: "Decay heat of `fissionProducts_cut6_U235_Pu239` at 0, 10⁴, 10⁵ and 10⁶ s after long operation, thermal fission of U-235 and Pu-239"
   reference: "Standard ANSI/ANS-5.1-1979, with the parameters in [LA7452]"
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
-  what: "The same after a short pulse of fissions"
+  what: "The same 10⁴, 10⁵ and 10⁶ s after a short pulse of fissions"
   reference: The same standard
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same four cases at 1, 10, 100 and 1000 s: largest deviation"
+  reference: The same standard
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
+  vars: ["unitTests.x[7]"]
+  scale: 100
+  unit: "% of the heat"
   page: reactor-kinetics
 - kind: code
   what: "Near and far decay heat in `FissionProducts_withDecayHeat`, over 40 s at changing power"
@@ -72,13 +80,19 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: reactor-kinetics
 - kind: code
-  what: "Half-lives of H-3, Te-135, I-135 and Xe-135 in the data"
+  what: "Half-lives of H-3 and Te-135 in `fissionProducts_H3TeIXe_U235`"
   reference: ENSDF, evaluated nuclear structure data
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
-  vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: reactor-kinetics
 - kind: code
-  what: "Energy of the electrons and of the gamma rays per decay of Te-135, I-135 and Xe-135 in the data"
+  what: "Half-lives of I-135 and Xe-135 in the same record"
+  reference: ENSDF, evaluated nuclear structure data
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
+  vars: ["unitTests.x[7]", "unitTests.x[8]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Energy of the electrons and of the gamma rays per decay of Te-135, I-135 and Xe-135 in the same record"
   reference: Evaluated nuclear data [ENDF]
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
   vars: ["unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[16]", "unitTests.x[17]", "unitTests.x[18]"]
@@ -87,7 +101,7 @@ checks:
   what: "Decay heat of `fissionProducts_cut6_U235_Pu239` after 20 000 s of operation"
   reference: Calorimeter measurements for U-235 and Pu-239 [LA7452]
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
-  result: "Within about 7 % for U-235 from 10 s and for Pu-239 from 20 to 40 000 s after the end of the fissions. 7 to 9 % too low near 100 000 s."
+  result: "Within about 7 % up to 40 000 s after the end of the fissions, for U-235 from 10 s and for Pu-239 from 20 s. 7 to 9 % too low near 100 000 s."
   page: reactor-kinetics
 not_covered: |
   - Xenon in a reactor after a change of power, against a measurement.
@@ -116,7 +130,7 @@ Choose one of these records as `Data`:
 | --- | --- | --- |
 | `fissionProducts_TeIXe_U235` | Te-135, I-135, Xe-135 | Xenon with thermal fission of U-235 |
 | `fissionProducts_H3TeIXe_U235` | The same and tritium | Tritium in a molten salt |
-| `fissionProducts_cut6_U235_Pu239` | H-3, I-135, Xe-135, Xe-135m and 21 lumped groups of U-235 and Pu-239 | Decay heat; gases and noble metals that leave the fuel |
+| `fissionProducts_cut6_U235_Pu239` | H-3, I-135, Xe-135, Xe-135m and 21 lumped groups of U-235 and Pu-239 | Decay heat. In flowing fuel also gases and noble metals that you remove |
 | `fissionProducts_91_U235_Pu239` | 91 single products | Amounts of single long-lived products. Read its [limits](#assumptions-and-limits) first. |
 | `fissionProducts_0` | None | Default |
 | `fissionProducts_test` | Invented values | Tests only |
@@ -145,11 +159,11 @@ This is the absorption relative to the neutrons made by fission, with $\bar\nu$ 
 
 ### Equilibrium
 
-At constant power every balance is zero. For xenon with `fissionProducts_TeIXe_U235` [Stacey2007]:
+After long operation at constant power, production equals loss. For xenon with `fissionProducts_TeIXe_U235` [Stacey2007]:
 
 $$N_{Xe} = \frac{(\gamma_{Te} + \gamma_{Xe}) F}{\lambda_{Xe} + \sigma_{Xe} \phi}$$
 
-`Initial_FissionProducts` solves these balances for any chain. Its result is the default start value.
+`Initial_FissionProducts` solves these balances for any decay chain. Its result is the default start value.
 
 ### Decay heat
 
@@ -161,9 +175,9 @@ The near part is the energy of the electrons, which stays in the fuel. The far p
 
 - **One flux.** `SigmaF_start` and the absorption cross-sections must belong to the same spectrum of neutrons. The cross-section of Xe-135 in the records, 2.6 million barn (2.65 million in the two long records), is for thermal neutrons.
 - **Absorption ends a product.** The nucleus that forms when a product absorbs a neutron is not made. Cs-134 from Cs-133 is therefore missing.
-- **No Xe-135m in the two short records.** In reality 16.5 % of the I-135 decays through it. The amount of Xe-135 is right, but 527 keV of gamma rays for each such decay are missing.
-- **Products that neither decay nor absorb** have no equilibrium. They start from 0. `SteadyStateInitial` has no solution with such a product, and both long records have some.
-- **`fissionProducts_cut6_U235_Pu239`** gives the decay heat within 9 % of the standard from 1 s to 100 000 s after shutdown, and within about 15 % up to 1 000 000 s. Do not use it for later times.
+- **No Xe-135m in the two short records.** In reality 16.5 % of the I-135 decays through it. At steady power the amount of Xe-135 is right, but 527 keV for each such decay are missing, 429 keV of them gamma rays.
+- **Products without a loss** have no equilibrium: those that neither decay nor absorb, and at zero power all stable ones. They start from 0; for a restart give their atoms in `mCs_start`. `SteadyStateInitial` has no solution with such a product, and both long records have some.
+- **`fissionProducts_cut6_U235_Pu239`** gives the whole decay heat after thermal fission within 9 % of the standard from 1 s to 100 000 s after shutdown, and within about 15 % up to 1 000 000 s. Do not use it for later times. The heat of a single kind of element is less certain: at single times it can be 40 % off and more, for the gases up to a factor of 3.
 - **`fissionProducts_91_U235_Pu239`** is for the amounts of single products only:
   - The short-lived products that make most of the decay heat are not in it, and the energies per decay are too large.
   - From Pm-148m to Gd-155 all absorption cross-sections are 0, and nothing makes Sm-149. The poisoning by samarium is missing.
@@ -177,6 +191,7 @@ The near part is the energy of the electrons, which stays in the fuel. The far p
 - Only the product $\Sigma_f V$ counts for flux and reactivity. It is the number of fissile atoms times their microscopic fission cross-section.
 - In `FissionProducts` alone, set `V_start` and leave `V` at its default, which follows it. Set `Q_fission_start` to the power at the start: the default start values use both. In the point kinetics set `V`; `V_start` follows.
 - With the two long records, set `fissionSources_start` and `fissionTypes_start`. By default the fissions are split evenly between U-235 and Pu-239 and between thermal and fast. For thermal fission of U-235 enter `{1,0}` and `{{1,0},{1,0}}`. The shares must add up to 1; there is no check.
+- `fissionTypes_start` selects yields only. The absorption cross-sections stay those for thermal neutrons. For a fast spectrum, extend the record with `sigmasA = sigmasA_f`.
 
 ### Xenon after a change of power
 
@@ -196,7 +211,7 @@ While the power is lower, fewer neutrons remove xenon, but the iodine made befor
 
 ### Absorbers in a fluid
 
-`TraceSubstances` gives the atoms lost and the reactivity in every fluid volume. `Vs` is the volume to which `SigmaF_start` belongs: beside solid fuel, that of the fuel. `rhos` of a volume is the reactivity of a core that is everywhere like it. Weight it with the share of the volume in the fission power before you add the volumes.
+`TraceSubstances` gives the reactivity in every fluid volume and the atoms lost per second. Add this source, `mC_gens`, to the volumes. Give the atoms in `mCs` and the cross-sections in `sigmasA_start`; both are zero by default. `Vs` is the volume to which `SigmaF_start` belongs: beside solid fuel, that of the fuel. `rhos` of a volume is the reactivity of a core that is everywhere like it. Weight it with the share of the volume in the fission power before you add the volumes.
 
 ### Your own data
 

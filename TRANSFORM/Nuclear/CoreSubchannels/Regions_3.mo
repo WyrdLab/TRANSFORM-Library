@@ -557,7 +557,7 @@ Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
 <h4>Use</h4>
 <ul>
 <li>Choose <code>HeatTransfer</code>: with the default, <code>Ideal</code>, the surface of the pin has the temperature of the coolant.</li>
-<li>Set the nodes <code>nRs</code> of the geometry: with 3 nodes in the fuel, the default, the average fuel temperature for the feedback is too low by 12.5 % of its rise above the surface of the fuel, with 6 nodes by 2 %.</li>
+<li>Set the nodes <code>nRs</code> of the geometry: the average fuel temperature for the feedback needs more than the default of 3 in the fuel. In steady fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 2 % with 6.</li>
 <li>For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</li>
 </ul>
 </html>"));

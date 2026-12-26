@@ -3,7 +3,7 @@ title: Fission products and tritium in flowing salt
 class: TRANSFORM.Nuclear.ReactorKinetics.Reactivity.FissionProducts_externalBalance_withTritium
 kind: component
 summary: This model calculates how fast fission products and tritium form and disappear in each volume of a molten salt in a reactor, and the reactivity they take. It has no balance of its own. The fluid volumes add its sources to what the flow brings and takes away.
-limit: Each substance has one constant cross-section. The values for the salt are averages of one reactor type, so use those of your reactor.
+limit: Each reaction has one cross-section, the same in all volumes. The values for the salt are averages of one reactor type, so use those of your reactor.
 scope:
   code: Tritium from lithium, xenon in two volumes
   calculation: No refinement of the time step recorded
@@ -13,7 +13,7 @@ none:
   validation: No comparison with a measurement is recorded. Compare the tritium with a measured balance of your loop, or with a calculation of the neutron flux and its spectrum, before you use it for a decision.
 checks:
 - kind: code
-  what: "Li-6 left, in two volumes of unequal flux over 231 days"
+  what: "Li-6 left after up to 231 days, sum of two volumes of unequal flux"
   reference: Exact solution, exponential burnup
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium
   vars: ["unitTests.x[1]"]
@@ -31,7 +31,7 @@ checks:
   vars: ["unitTests.x[3]"]
   page: reactor-kinetics
 - kind: code
-  what: "Atoms of Xe-135 in two volumes of unequal flux, at steady power, after a fall to half power and after shutdown"
+  what: "Atoms of Xe-135, sum of two volumes of unequal flux, at steady power, after a fall to half power and after shutdown"
   reference: Exact solution, matrix exponential of the decay chain
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange
   vars: ["unitTests.x[4]"]
@@ -50,7 +50,8 @@ checks:
   page: reactor-kinetics
 not_covered: |
   - Tritium made in a salt loop, against a measurement.
-  - The cross-sections of `FLiBe` for a reactor other than the one of their source.
+  - The cross-sections of `FLiBe`. The test takes them as given.
+  - Tritium that comes from Be-9.
   - The decay heat of `FissionProducts_externalBalance_withTritium_withDecayHeat`. It uses the formulas of the version for fuel that stays in place, which has a test.
 references:
 - {key: Stempien2015, text: "J. D. Stempien. *Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR).* PhD thesis, Massachusetts Institute of Technology, 2015. Table 2.1."}
@@ -117,8 +118,8 @@ The reactivity of the salt uses $\sigma_A + \sigma_T$. The sum over the volumes 
 
 - Add `mC_gens` and `mC_gens_TR` to the trace substances of the fluid volumes. They already contain decay, absorption and the tritium. Volumes outside the core need their decay from you.
 - Give `mCs`, `mCs_TR` and `Vs` for all parallel channels together. The amounts are atoms, not concentrations.
-- All these amounts have defaults of zero. Without `mCs_TR` no tritium forms, and there is no message.
-- `summary_traceSubstances` gives the names, decay constants and decay chains of all substances in one order, for the medium and for the volumes outside the core.
+- All these amounts have defaults of zero. Without `mCs_TR` the salt makes no tritium, only fission does, and there is no message.
+- `summary_traceSubstances` gives the names, decay constants and decay chains of all substances in one order, for the medium and for the volumes outside the core. Give it the same records as this model; its default is invented test data.
 
 ### Fuel data
 

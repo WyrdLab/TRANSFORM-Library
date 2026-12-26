@@ -9,7 +9,7 @@ scope:
   calculation: No refinement recorded for these models
   validation: No measurement compared yet
 none:
-  calculation: No refinement has been recorded for the fuel rod. The page of the [finite difference cylinder](../../HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylinder_FD.html) has a check of its method with 20 nodes and a conductivity that varies. For your case, repeat the run with twice the nodes `nR_1`.
+  calculation: No refinement has been recorded for the fuel rod. The page of the [finite difference cylinder](../../HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylinder_FD.html) has a check with 20 nodes and a conductivity that varies, for a method that places the nodes along the axis differently. For your case, repeat the run with twice the nodes `nR_1`.
   validation: No measurement of a fuel rod has been compared yet. Compare the temperature at the center with data for your fuel and your gap.
 checks:
 - kind: code
@@ -46,13 +46,13 @@ Each layer is a [finite difference cylinder](../../HeatAndMassTransfer/Discritiz
 
 $$\rho\, c_p \frac{\partial T}{\partial t} = \frac{1}{r} \frac{\partial}{\partial r}\Big(r \lambda \frac{\partial T}{\partial r}\Big) + \frac{\partial}{\partial z}\Big(\lambda \frac{\partial T}{\partial z}\Big) + q'''$$
 
-with the density $\rho$, the heat capacity $c_p$ and the conductivity $\lambda$ of its material. The heat source $q'''$ is zero outside the fuel. In the volume $i$ of the height $\Delta z_i$ it is
+with the density $\rho$ at 25 °C, the heat capacity $c_p$ and the conductivity $\lambda$ of its material. The heat source $q'''$ is zero outside the fuel. In the volume $i$ of the height $\Delta z_i$ it is
 
 $$q'''_i = \frac{P_i}{n\, \pi (r_o^2 - r_i^2)\, \Delta z_i}$$
 
 $P_i$ (`Power_in`) is the power of this volume of all $n$ rods (`nParallel`), and $r_i$ and $r_o$ are the inner and outer radius of the fuel.
 
-In a steady state with a constant conductivity, the power per length of one rod $q' = P_i/(n\, \Delta z_i)$ gives the rises
+In a steady state with constant conductivities and no heat flow along the rod, the power per length of one rod $q' = P_i/(n\, \Delta z_i)$ gives the rises
 
 $$\Delta T_{fuel} = \frac{q'}{4 \pi \lambda}, \qquad \Delta T_{layer} = \frac{q'}{2 \pi \lambda} \ln \frac{r_2}{r_1}$$
 
@@ -72,13 +72,13 @@ over a solid pellet and over a gap or cladding with the radii $r_1$ and $r_2$.
 ## Use
 
 - **Power:** `Power_in[i]` is the power in W of the axial volume `i`, not a power per length, and for all `nParallel` rods together. The [power profile](../PowerProfiles/GenericPowerProfile.html) splits a total power.
-- **Outer surface:** connect `heatPorts_b[i]` to the volume `i` of a [pipe](../../Fluid/Pipes/GenericPipe_MultiTransferSurface.html), or to a boundary condition. The heat flow there is that of all `nParallel` rods.
-- **Order:** volume 1 is at the bottom, at the height 0.
-- **Nodes:** `nR_1`, `nR_2` and `nR_3` nodes along the radius, both surfaces included. They and `nZ` are at least 2. The temperatures at the nodes need few nodes, the average of the pellet more: with a constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes, the default, and by 1 % with 8.
-- **Gap:** choose a gas such as `TRANSFORM.Media.Solids.Helium`, or a material of your own with the conductivity that gives the resistance you want. A gap of the width $\delta$ and the conductance $h$ has $\lambda = h\, \delta$.
+- **Outer surface:** connect `heatPorts_b` to `heatPorts[:,1]` of a [pipe](../../Fluid/Pipes/GenericPipe_MultiTransferSurface.html) with `use_HeatTransfer = true`, a chosen `HeatTransfer` and the same number of volumes, or to a boundary condition. The heat flow there is that of all `nParallel` rods.
+- **Order:** volume 1 is the lowest.
+- **Nodes:** `nR_1`, `nR_2` and `nR_3` nodes along the radius, both surfaces included. They and `nZ` are at least 2. The average of the pellet needs more nodes than the temperature at the center. In a steady state with a constant conductivity, the average rise of a solid pellet above the surface is too low by 12.5 % with 3 nodes, the default, and by 1 % with 8.
+- **Gap:** choose a gas such as `TRANSFORM.Media.Solids.Helium`, or a material of your own with the conductivity that gives the resistance you want. A thin gap of the width $\delta$ and the conductance $h$ in W/(m²·K) has $\lambda = h\, \delta$.
 - **Hollow pellet:** set `r_1_inner` above 0.
 - **Volumes of unequal height:** give their centers in `zs`, the first at half its height. The heights must add up to `length`.
-- **Start:** the start temperatures are 20 °C unless you set `T_start_1` to `T_start_3`. The border between two layers starts at the temperature of the inner one. For a steady start set `energyDynamics = SteadyStateInitial`.
+- **Start:** the start temperatures are 20 °C unless you set `T_start_1` to `T_start_3`. With `energyDynamics = FixedInitial` they are imposed; with the default they are only a proposal to the tool. The border between two layers takes the start temperature of the inner one. For a steady start set `energyDynamics = SteadyStateInitial`.
 - **Results:** `region_1.solutionMethod.T_effective` is the average fuel temperature, `T_max` beside it the highest one, and `Ts[k,i]` the temperature of the node `k` from the center in the volume `i`.
 
 ## Example
@@ -87,4 +87,4 @@ A rod of a water reactor with 70 kW, 3.7 m long, has a surface of 610 K. At 10 s
 
 {{code fuel-rod.mo}}
 
-In the second volume, with 25 kW/m, the center starts at 1564 K and the surface of the pellet at 891 K: the gap takes 257 K, the cladding 24 K. The average of the fuel is 1044 K. At the end the center is at 646 K. A separate integration of the conductivities over the radius gives 1565 K, 891 K, 1046 K and 646 K.
+In the second volume, with 25 kW/m, the center starts at 1564 K and the surface of the pellet at 891 K: the gap takes 257 K, the cladding 24 K. The average of the fuel over all four volumes is 1044 K. At the end the center is at 646 K. A separate integration of the conductivities over the radius gives 1565 K, 891 K, 1046 K and 646 K.

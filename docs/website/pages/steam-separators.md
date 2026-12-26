@@ -13,7 +13,7 @@ none:
   validation: No measurement of a separator has been compared yet. The separated fraction is input, so take it from data of your separator.
 checks:
 - kind: code
-  what: "Flow at `port_Liquid` of all three classes, for inflow on both sides and for a flow that turns around"
+  what: "Flow at `port_Liquid` of all three classes, first with inflow on both sides, then with one side turned to outflow"
   reference: Fraction of the liquid that flows in, by hand
   test: TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
@@ -27,7 +27,8 @@ checks:
   unit: "%"
   page: gravity
 not_covered: |
-  - The quality of the steam that leaves. The test holds the state of the volume constant.
+  - The quality of the steam that leaves. The state of the volume hardly changes in the test.
+  - `portMixed = true`.
   - A volume that dries out or fills with liquid.
   - Trace substances and heat in a separator.
 references: []
@@ -47,13 +48,13 @@ The volume is mixed. It has balances of mass and energy like a [simple volume](S
 
 $$\dot m_{liq} = \eta\, (1 - x) \sum \max(\dot m_i, 0)$$
 
-where $\dot m_i$ are the flows into the volume at the other ports. The liquid leaves with the enthalpy $h_l$ of saturated liquid.
+where $\dot m_i$ are the flows into the volume at the other ports. As long as the volume holds steam, the liquid leaves with the enthalpy $h_l$ of saturated liquid.
 
 **Outlet.** From `Separator` the rest leaves with the specific enthalpy $h$ of the volume. From `MoistureSeparator` it leaves at `port_b` with
 
 $$h_b = \frac{h - \eta (1 - x) h_l}{1 - \eta (1 - x)}$$
 
-**In steady flow,** `MoistureSeparator` has the steam quality $x_{in}$ of its inflow, so it separates the fraction $\eta$ of the liquid. `Separator` becomes drier than its inflow, because the liquid is taken out of a volume from which the wet steam leaves too. Its wetness $w = 1 - x$ follows from
+**In steady flow** without heat, `MoistureSeparator` has the steam quality $x_{in}$ of its inflow, so it separates the fraction $\eta$ of the liquid. `Separator` becomes drier than its inflow, because the liquid is taken out of a volume from which the wet steam leaves too. Its wetness $w = 1 - x$ follows from
 
 $$1 - x_{in} = (1 + \eta)\, w - \eta\, w^2$$
 
@@ -64,7 +65,7 @@ $$1 - x_{in} = (1 + \eta)\, w - \eta\, w^2$$
 - **The separated fraction is constant.** Its change with steam velocity, pressure and wetness is not calculated. In `Separator` and `MoistureSeparator` it is an input, so you can give an expression.
 - **No storage of liquid as a layer.** The models have no level, and liquid does not drain when nothing flows in.
 - **All liquid:** `MoistureSeparator` and `Separator_2phaseOnly` stop with a message. `Separator` goes on.
-- **Superheated steam** passes without separation.
+- **Changes of the inflow:** all three classes use the quality of the volume, which follows the inflow with a delay. Nothing is separated while the volume is superheated.
 - **Pressure loss** is not included, apart from the static head for a `dheight` of the `Geometry`.
 
 ## Use
@@ -73,8 +74,9 @@ $$1 - x_{in} = (1 + \eta)\, w - \eta\, w^2$$
 - **`port_Liquid`** gives a flow. Connect it to a component that holds a pressure, such as a volume, a tank or a boundary. The pressure there has no effect on the flow, also when it is higher.
 - **`port_a` and `port_b`** give a pressure. Connect them to components that give a flow, such as a pipe, a valve or a resistance.
 - **`Medium`** has no default. Choose a two-phase medium such as `Modelica.Media.Water.StandardWater`.
+- **Start:** set `p_start`, `use_T_start = false` and an `h_start` of wet steam. The default start is cold liquid, and `MoistureSeparator` and `Separator_2phaseOnly` then stop.
 - **Volume:** set `V` or the dimensions in `Geometry`. It changes how fast the state follows the inflow, not the steady state.
-- **Several inlets and outlets on one side of `Separator`:** each inflow counts on its own. With `portMixed = true` only the net inflow of `port_a`, and of `port_b`, counts.
+- **Several inlets and outlets on one side of `Separator`:** its ports are arrays, set `nPorts_a` and `nPorts_b`. Each inflow counts on its own. With `portMixed = true` only the net inflow of `port_a`, and of `port_b`, counts.
 
 ## Example
 

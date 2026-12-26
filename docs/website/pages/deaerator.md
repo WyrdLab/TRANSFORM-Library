@@ -87,7 +87,7 @@ The fluid has one saturated state with the pressure $p$, the temperature $T$ and
 
 $$\frac{d m}{d t} = \sum \dot m_i, \qquad \frac{d U}{d t} = \sum \dot m_i h_i + \alpha_i A_i (T_w - T)$$
 
-$\dot m_i$ is the flow into the vessel at `feed`, `steam` and `drain`, and $h_i$ its specific enthalpy. What leaves at `drain` or `feed` is saturated liquid, what leaves at `steam` is saturated vapor. The liquid volume $(1 - x)\, m / \rho_l$ sets the level $L$ through the geometry, and
+$\dot m_i$ is the flow into the vessel at `feed`, `steam` and `drain`, and $h_i$ its specific enthalpy. What leaves at `drain` or `feed` is saturated liquid, what leaves at `steam` is saturated vapor. The liquid volume $(1 - x)\, m / \rho_l$ sets the level $L$ through the geometry, and with $L$ counted from the bottom
 
 $$p_{drain} = p + \rho_l\, g L$$
 
@@ -106,22 +106,23 @@ $h_l$ is the enthalpy of saturated liquid, $h_f$ that of the feedwater.
 ## Assumptions and limits
 
 - **Balance at all times.** Cold feedwater condenses steam at once and lowers the pressure of the whole vessel. A real vessel follows more slowly.
-- **Dissolved gases** stay in the water. A trace substance has the same concentration in water and steam, also in what leaves at `steam`.
-- **No vent.** To send a part of the steam out, connect a second line at `steam`.
+- **Dissolved gases** are not driven out of the water. A trace substance has the same concentration in water and steam, and leaves with both.
+- **No separate vent.** A vent joined to the steam supply at `steam` takes steam from the supply, not from the vessel. For a vent, lead the heating steam to `feed`; `steam` is then free for it.
+- **`Deaeratorold`** has no wall. It has `heatPort` at the temperature of the fluid, and always counts the mass of the vapor.
 - **Empty or full:** `Deaerator` stops the run with a message. `Deaeratorold` has no message for this.
 
 ## Use
 
 - **Pressure:** it is a result. Hold it with the steam supply, for example a steam line with a valve or a resistance, as in the example.
 - **Connections:** each port gives a pressure, so connect it to a component that gives a flow, such as a valve, a pump or a resistance. Several streams can join at `feed`.
-- **Pressure during a fast change:** set `use_VaporMass = true`. By default the vapor above the liquid holds no mass and no energy. The effect is large with little liquid: a vessel of 31 m³ with a level of 0.2 m at 2 bar that takes in 1 kg/s of steam and gives off 0.5 kg/s of water reaches 16.5 bar after 100 s, and 6.2 bar with the vapor. Steady states are the same.
+- **Pressure during a fast change:** set `use_VaporMass = true`. By default the vapor above the liquid holds no mass and no energy. The effect is large with little liquid: a standing vessel of 31 m³ with a level of 0.2 m at 2 bar that takes in 1 kg/s of steam and gives off 0.5 kg/s of water reaches 16.5 bar after 100 s, and 6.2 bar with the vapor. Steady states are the same.
 - **Wall:** set `d_wall`, `cp_wall` and the wall thickness `th_wall` of the `Geometry`, all above zero. `alpha_external` is 0, so the vessel loses no heat until you set it.
 - **Geometry:** set `length` and `r_inner`. `orientation` is `"Vertical"` unless you change it.
-- **Level signal:** `level` counts from the bottom, `geometry.level_meas` from half the height. See [shape of a vessel with a level](../ClosureRelations/Geometry/Models/TwoVolume_withLevel/Cylinder.html).
+- **Level signal:** `level` counts from the bottom, `geometry.level_meas` from half the height unless you set `level_0`. See [shape of a vessel with a level](../ClosureRelations/Geometry/Models/TwoVolume_withLevel/Cylinder.html).
 
 ### Start
 
-- `energyDynamics = FixedInitial` starts at `p_start`, at `level_start` and at `Twall_start`. By default the start is only a guess.
+- `energyDynamics = FixedInitial` starts at `p_start`, at `level_start` and at `Twall_start`, as long as `massDynamics` keeps its default and follows it. By default the start is only a guess.
 - A wall that starts at the default of 20 °C condenses steam until it is warm. Set `Twall_start` near the boiling temperature.
 - **`Deaeratorold`** counts `level_start` from half the height and is at `level_start` only with `energyDynamics = FixedInitial`. Set `rint` and `L`; their defaults are zero.
 
@@ -131,4 +132,4 @@ $h_l$ is the enthalpy of saturated liquid, $h_f$ that of the feedwater.
 
 {{code deaerator.mo}}
 
-After 20 minutes the vessel draws 5.35 kg/s of steam, at 4.95 bar and 151.5 °C. The level is 1.51 m. By hand, heating 90 kg/s from 504 to 638.4 kJ/kg with steam of 2900 kJ/kg takes 5.35 kg/s.
+After 20 minutes the vessel is at 4.95 bar and 151 °C, and draws 5.35 kg/s of steam. The level is 1.51 m and still rises slowly. By hand, heating 90 kg/s from 504 to 638.4 kJ/kg with steam of 2900 kJ/kg takes 5.35 kg/s.

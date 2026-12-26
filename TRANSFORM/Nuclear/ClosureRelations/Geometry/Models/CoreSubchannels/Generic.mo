@@ -34,7 +34,7 @@ equation
                                                                  Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Dimensions of one coolant channel and of the pins it cools. Give <code>crossArea</code> and one of <code>perimeter</code> and <code>dimension</code>; only a circular channel needs no more than <code>dimension</code>. Do not give <code>dimension</code> and <code>perimeter</code> alone: <code>crossArea</code> would be that of a circle, and a warning says so.</p>
+<p>Dimensions of one coolant channel and of the pins it cools. Give <code>crossArea</code> and one of <code>perimeter</code> and <code>dimension</code>; only a circular channel needs no more than <code>dimension</code>. Do not give <code>dimension</code> and <code>perimeter</code> alone: <code>crossArea</code> would be that of a circle, and a warning says so when the two differ from a circle by more than 1 %.</p>
 <ul>
 <li><code>surfaceArea</code> is the heated surface, that of the fuel pins; <code>perimeter</code> is the wetted one and includes the unheated pins and walls.</li>
 </ul>

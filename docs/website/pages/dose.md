@@ -14,19 +14,19 @@ none:
 checks:
 - kind: code
   what: "Dose from 370 GBq of cesium-137 that moves from 1.5 m to 8.7 m in one hour"
-  reference: Integral over time, by hand
+  reference: Start value and integral over time, by hand
   test: TRANSFORMTest.Nuclear.Dose_TissueAndGamma
   vars: ["unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
   what: "Dose from electrons of carbon-14 in tissue, with an activity that falls, one hour"
-  reference: Integral over time, by hand
+  reference: Start value and integral over time, by hand
   test: TRANSFORMTest.Nuclear.Dose_TissueAndGamma
   vars: ["unitTests.x[1]"]
   page: reactor-kinetics
 - kind: code
   what: "Dose from a steady proton beam and from one that fades, one minute"
-  reference: Integral over time, by hand
+  reference: Start value and integral over time, by hand
   test: TRANSFORMTest.Nuclear.Dose_ParticleBeam
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: reactor-kinetics
@@ -57,7 +57,7 @@ $$\frac{d D}{d t} = \frac{C E}{4 \pi r^2}\, \frac{\mu_{en}}{\rho}$$
 
 $$\frac{d D}{d t} = A\, \bar E$$
 
-**Beam of charged particles,** with the particles per area and time $\Phi$ (`phi`), the density $d$ of the tissue and the change of the particle energy along its path $dE/dx$ (`dE_dx`), which is negative:
+**Beam of charged particles,** with the particles per area and time $\Phi$ (`phi`), the density $d$ of the tissue and the change of the particle energy along its path by collisions $dE/dx$ (`dE_dx`), which is negative:
 
 $$\frac{d D}{d t} = -\frac{d E}{d x}\, \frac{\Phi}{d}$$
 
@@ -66,8 +66,9 @@ $$\frac{d D}{d t} = -\frac{d E}{d x}\, \frac{\Phi}{d}$$
 - **Absorbed dose only.** The models do not weight the kind of radiation or the organ. They do not give an equivalent dose in sievert.
 - **Small source.** The distance has to be large compared with the size of the source. At $r = 0$ the run stops with a division by zero.
 - **No attenuation.** Nothing between source and point absorbs or scatters photons.
+- **Balance of the electrons.** The gamma model takes the energy that the photons give to electrons at a point as the dose there. This holds inside a material, not at its surface.
 - **Energy stays in the tissue.** `Dose_AlphaBetaTissue` counts all energy of the particles. Do not use it for gamma rays, or for electrons that leave the tissue.
-- **Thin layer.** In `Dose_ChargedParticleBeam` the particles keep their energy. The layer has to be much thinner than their range.
+- **Thin layer.** In `Dose_ChargedParticleBeam` the particles cross the whole layer with the same `dE_dx`. The layer has to be much thinner than their range.
 
 ## Use
 
@@ -84,4 +85,4 @@ A person works 2 m from a source of 37 GBq of cesium-137 for 10 min and then 5 m
 
 {{code dose.mo}}
 
-The dose is 0.151 mGy. By hand: the 10 min at 2 m give 0.130 mGy, and those at 5 m, with $(2/5)^2$ of the dose rate, 0.021 mGy.
+The dose at a point in tissue there is 0.151 mGy. By hand: the 10 min at 2 m give 0.130 mGy, and those at 5 m, with $(2/5)^2$ of the dose rate, 0.021 mGy.

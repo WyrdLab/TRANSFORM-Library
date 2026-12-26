@@ -1,7 +1,7 @@
 model ReactorCore "Core of 50 000 fuel pins: the reactivity rises by 0.001 at 100 s"
   package Water = Modelica.Media.Water.StandardWater;
   parameter Real rho_0(fixed=false, start=0) "Reactivity that holds the nominal power";
-  inner TRANSFORM.Fluid.System system;
+  inner TRANSFORM.Fluid.SystemTF systemTF;
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T inlet(redeclare package Medium = Water,
     m_flow=15000, T=565, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet(redeclare package Medium = Water,

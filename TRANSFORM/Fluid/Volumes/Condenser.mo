@@ -281,7 +281,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Always set <code>alphaInt_WExt</code>. No correlation computes it, and its default is only a placeholder that lets almost nothing condense.</li>
-<li>Set <code>steamSpaceOutflow=true</code> if the flow at <code>portSteamFeed</code> can reverse, as after a turbine trip. Otherwise the fluid drawn there has the enthalpy of saturated liquid.</li>
+<li>Set <code>steamSpaceOutflow=true</code> if the flow at <code>portSteamFeed</code> can reverse, as after a turbine trip. Otherwise the fluid drawn there has the mean enthalpy of the vessel, close to that of the liquid.</li>
 <li>Give the coolant outlet a realistic flow resistance, with <code>R_b_coolant</code> or in the pipe that follows. The default is next to none: the coolant pressure then follows every change at once, and OpenModelica can take thousands of extra steps.</li>
 <li><code>BaseClasses.PartialVolume_wlevel</code> says what the start options fix.</li>
 </ul>

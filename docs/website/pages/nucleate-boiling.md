@@ -5,7 +5,7 @@ kind: correlation
 summary: This function calculates the heat transfer coefficient between a tube wall and a saturated liquid that boils while it flows. It adds a part for convection and a part for the bubbles at the wall.
 limit: The function does not know the critical heat flux. Above it, and after the wall has dried out, the result stays far too high.
 scope:
-  code: Function and both correction factors, quality 0 to 0.95, one set of properties near 70 bar
+  code: Function and both correction factors, quality 0 to 0.86, one set of properties near 70 bar
   validation: No measurement compared yet beyond those behind the formula
 not_applicable:
   calculation: The function evaluates a formula. Nothing is divided in space or time.
@@ -13,7 +13,7 @@ none:
   validation: The correlation was fitted to measurements with nonmetallic fluids [Chen1966]. How well it meets them is not shown here, and no other measurement has been compared yet.
 checks:
 - kind: code
-  what: "Factor for convection, quality 0 to 0.95, 1000 kg/(m²·s), given properties near those of water at 70 bar"
+  what: "Factor for convection, quality 0 to 0.86, 1000 kg/(m²·s), given properties near those of water at 70 bar"
   reference: The formulas, calculated outside Modelica [Chen1962] [Ganesan2021]
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling
   vars: ["unitTests.x[1]"]
@@ -25,7 +25,7 @@ checks:
   vars: ["unitTests.x[2]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Heat transfer coefficient, the same conditions, wall 10 K above saturation"
+  what: "Heat transfer coefficient, the same conditions, given differences of 10 K and 1 MPa"
   reference: The formulas, calculated outside Modelica [Chen1962] [Ganesan2021]
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling
   vars: ["unitTests.x[3]"]
@@ -37,7 +37,7 @@ checks:
   vars: ["unitTests.x[6]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Coefficient in the model `Alphas_TwoPhase_5Region` with water at 70 bar, quality 0 to 0.95, wall 10 K above saturation"
+  what: "Coefficient in the model `Alphas_TwoPhase_5Region` with water at 70 bar, quality 0.19 to 0.86, wall 10 K above saturation"
   reference: The formulas with water properties of another code
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling
   vars: ["unitTests.x[5]"]
@@ -45,6 +45,7 @@ checks:
 not_covered: |
   - Measured wall temperatures or coefficients.
   - The function with fluids other than water, or with properties of water far from 70 bar.
+  - The behavior close to dry steam, above a quality of 0.86.
 references:
 - {key: Chen1966, text: "J. C. Chen. *Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow.* Industrial & Engineering Chemistry Process Design and Development 5(3), 322-329, 1966. [doi:10.1021/i260019a023](https://doi.org/10.1021/i260019a023)"}
 - {key: Chen1962, text: "J. C. Chen. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow.* Brookhaven National Laboratory, BNL-6672, 1962. [doi:10.2172/4636495](https://doi.org/10.2172/4636495)"}
@@ -72,19 +73,19 @@ Chen gives $F$ and $S$ as curves [Chen1966]. The formulas are fits to these curv
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Quality $x$ | About 0.01 to 0.7 [Chen1962] | The formula goes on, without a warning. Below 0 or above 1 the run stops |
+| Quality $x$ | About 0.01 to 0.7 [Chen1962] | The formula goes on, without a warning. Below 0 or above 1 it has no value |
 | Heat flux | Below the critical one | The formula goes on, without a warning |
 | Fluid | Not for liquid metals | The formula goes on, without a warning |
-| Flow | Vertical | The formula has no term for the direction |
+| Flow | Stable vertical flow with enough liquid at the wall, no slug flow [Chen1966] | The formula goes on, without a warning |
 
 - **Subcooled liquid:** the function is for a fluid at saturation. For subcooled liquid it has no input.
 - **Close to dry steam** the convection vanishes and the bubble part grows to its full value, although hardly any liquid is left.
-- **A wall colder than saturation** gets the convection part alone. That is no correlation for condensation.
+- **A wall colder than saturation** gets the convection part alone, because negative $\Delta T$ and $\Delta p$ count as 0. That is no correlation for condensation.
 - **No flow:** the result is the bubble part with $S = 1$.
 
 ## Use
 
-{{figure chen-parts | Boiling coefficient of water in a tube of 12 mm, as the sum of convection (lower area) and bubbles (upper area).}}
+{{figure chen-parts | Boiling coefficient of water in a tube of 12 mm, as the sum of convection (lower area) and bubbles (upper area). It also draws values above the critical heat flux, where the correlation does not hold.}}
 
 - **Give $\Delta p$ from the vapor pressure curve,** for example `Medium.saturationPressure(T_wall) - p`. It must belong to the same wall temperature as $\Delta T$. The function does not check it.
 - **All properties at saturation,** also those of the vapor. `TRANSFORM.Media.BaseProperties2Phase` calculates them from a state.

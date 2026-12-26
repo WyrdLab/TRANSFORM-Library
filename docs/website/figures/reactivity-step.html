@@ -16,7 +16,7 @@ function draw(){const p=+$('rkR').value,L=Math.pow(10,+$('rkL').value),r=step(p*
  s+=`<text class="m" x="${x0}" y="20">Power over that before the step</text>`;
  let d=`M${X(0)} ${Y(1).toFixed(1)}`;for(let i=0;i<=300;i++){const t=60*(i/300)**2;d+=`L${X(t).toFixed(1)} ${Y(r.q(t)).toFixed(1)}`}
  s+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/>`;const pj=B/(B-p*1e-5);s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(pj)}" y2="${Y(pj)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
- const up=p>0,ty=up?Y(pj)+20:Y(pj)-9;s+=`<text x="${x0+w}" y="${ty}" text-anchor="end">prompt jump ${fmt(pj)}</text>`;
+ const up=p>0,ty=up?Y(pj)+20:Y(pj)-9;s+=`<text x="${x0+w}" y="${ty}" text-anchor="end">estimate of the jump ${fmt(pj)}</text>`;
  $('rkS').innerHTML=s;$('rkRo').textContent=(p<0?'−'+(-p):p)+' pcm';$('rkLo').textContent=(L*1e6).toFixed(0)+' µs';
  $('rkO').innerHTML=`Power after 1 s: <b>${fmt(r.q(1))}</b>, after 10 s: <b>${fmt(r.q(10))}</b>, after 60 s: <b>${fmt(q60)}</b> times that before the step. ${p?`In the long run it ${p>0?'grows':'falls'} by the factor e in <b>${Math.abs(r.T).toFixed(0)} s</b>.`:''}`}
 $('rkR').oninput=$('rkL').oninput=draw;small.addEventListener('change',draw);draw();

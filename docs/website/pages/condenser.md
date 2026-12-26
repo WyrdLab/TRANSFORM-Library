@@ -3,7 +3,7 @@ title: Condenser with coolant tubes
 class: TRANSFORM.Fluid.Volumes.Condenser
 kind: component
 summary: This model calculates the pressure and the liquid level of a vessel in which steam condenses on tubes with a coolant inside. The pressure follows from the balance of the steam that enters and the heat that the coolant takes out.
-limit: The coolant in the tubes of `Condenser` is one mixed volume, so the pressure comes out too high, by 24 % in the example below. `Condenser2` is closer in a steady state.
+limit: The coolant in the tubes of `Condenser` is one mixed volume, so the pressure comes out too high. In the example below it is 24 % above a calculation along the tubes. `Condenser2` is closer in a steady state.
 scope:
   code: Pressure, level, static head; heat transfer in `Condenserold`
   calculation: No refinement recorded
@@ -13,7 +13,7 @@ none:
   validation: No measurement of a condenser has been compared yet. The coefficient outside the tubes is input, so fit it to a known operating point of your condenser.
 checks:
 - kind: code
-  what: "Pressure of a `Condenser` that takes in steam while water is drained, next to no heat to the tubes"
+  what: "Pressure of a `Condenser` with `use_VaporMass` that takes in steam while water is drained, next to no heat to the tubes"
   reference: Balances of mass and energy, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass
   vars: ["unitTests.x[5]"]
@@ -75,7 +75,7 @@ The fluid in the shell has one state: saturated liquid at the bottom, saturated 
 
 $$\frac{d m}{d t} = \dot m_s + \dot m_d, \qquad \frac{d U}{d t} = \dot m_s h_s + \dot m_d h_d - Q$$
 
-The flows $\dot m$ at the steam port (s) and the drain (d) are positive into the shell, $h$ is their specific enthalpy. The condensate leaves as saturated liquid. The geometry turns the liquid volume into the level $L$, and the pressure at the drain is $p + \rho_l\, g L$ with the density $\rho_l$ of the liquid.
+The flows $\dot m$ at the steam port (s) and the drain (d) are positive into the shell, $h$ is their specific enthalpy. The condensate leaves as saturated liquid. The geometry turns the liquid volume into the level $L$ above the bottom of the vessel, in `Condenserold` that of the hotwell, and the pressure at the drain is $p + \rho_l\, g L$ with the density $\rho_l$ of the liquid.
 
 **Heat transfer** in a steady state, with the mean temperature $T_w$ of the tube wall:
 
@@ -92,24 +92,24 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 
 - **Heat transfer outside the tubes** is not calculated. The coefficient holds for all tubes, whatever the steam flow. The default of 1 W/(m²·K) lets almost nothing condense.
 - **No air.** The steam is pure. Air that leaks in raises the pressure of a real condenser.
-- **No subcooling:** the condensate leaves at the boiling point.
+- **No subcooling:** the condensate leaves at the boiling point. When the vessel holds more vapor than liquid by mass, the drain takes some of the vapor too.
 - **Level:** the tubes are taken as above the liquid. A level that rises over the tubes does not reduce the heat transfer.
 - **Coolant flow:** in `Condenser2` and `Condenserold` it has to stay different from zero.
-- **Empty or full:** the run stops with a message. `Condenserold` also stops below 1000 Pa.
+- **Empty or full:** `Condenser` and `Condenser2` stop the run with a message. `Condenserold` stops when it is full and below 1000 Pa, but not when it is empty.
 
 ## Use
 
 - **Always set `alphaInt_WExt`,** in `Condenserold` `alpha`. Fit it to a known pressure and load of your condenser. A coefficient that was fitted with `Condenser` does not fit `Condenser2`.
 - **Geometry:** set `length`, `r_inner`, `nTubes`, `r_tube_inner` and `th_tube` in `Geometry`. `orientation` is `"Vertical"` unless you change it.
-- **Pressure during a fast change:** set `use_VaporMass = true`. By default the vapor above the liquid holds no mass and no energy, and with little liquid the pressure then changes too fast. Steady states are the same.
-- **Steam that flows back,** for example after a turbine trip: set `steamSpaceOutflow = true` in `Condenser`. Otherwise the fluid that leaves at the steam port has the enthalpy of the liquid.
-- **Coolant outlet:** give `R_b_coolant` a value that belongs to a real pressure drop. The default is next to none, and OpenModelica can then need thousands of extra steps.
+- **Pressure during a fast change:** set `use_VaporMass = true`. By default the vapor above the liquid holds no mass and no energy, and with little liquid the pressure then changes too fast. Steady states are the same. `Condenserold` always counts the vapor.
+- **Steam that flows back,** for example after a turbine trip: set `steamSpaceOutflow = true` in `Condenser`. Otherwise what leaves at the steam port has the mean enthalpy of the vessel, which is close to that of the liquid.
+- **Coolant outlet of `Condenser`:** give `R_b_coolant` a value that belongs to a real pressure drop. The default is next to none, and OpenModelica can then need thousands of extra steps.
 - **Level control:** the level is steady only when the drain takes what condenses. Connect the drain to a component that gives a flow, such as a pump or a valve.
 
 ### Start
 
 - `energyDynamics = FixedInitial` starts at `p_start` and at `level_start`, counted from the bottom. By default the start is only a guess.
-- `T_start_wall` is the start temperature of the tubes. The coolant starts 5 K colder unless you set `T_start_coolant`.
+- `T_start_wall` is the start temperature of the tubes. It holds exactly with `energyDynamicsWall = FixedInitial`. The start value of the coolant is 5 K lower unless you set `T_start_coolant`.
 - `Condenserold` counts `level_start` from the top of the hotwell: it is negative while the liquid stays in the hotwell.
 
 ## Example

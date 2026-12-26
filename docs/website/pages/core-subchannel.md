@@ -3,7 +3,7 @@ title: Reactor core channel with fuel rods and kinetics
 class: TRANSFORM.Nuclear.CoreSubchannels.Regions_3
 kind: component
 summary: These models join a coolant channel, the fuel rods it cools and the point kinetics of the reactor. They calculate the power, the temperatures in the rods and the coolant, and the feedback of both on the reactivity. The three classes differ in the layers of the rod.
-limit: By default the cladding has the temperature of the coolant, because `HeatTransfer` is an ideal model. Choose a heat transfer model that calculates the film.
+limit: By default the surface of the rod has the temperature of the coolant, because `HeatTransfer` is an ideal model. Choose a heat transfer model that calculates the film.
 scope:
   code: Nominal power, water temperature, absorbers in the coolant
   calculation: No refinement recorded
@@ -19,25 +19,25 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]"]
   page: reactor-kinetics
 - kind: code
-  what: "Power of a core with bare fuel, 1 MW: steady start, and the first 2 s after a step of 0.001"
+  what: "Power of a core with bare fuel, 1 MW: 1 s and 2 s after a step of 0.001, and before it with a limit of 0.001 %"
   reference: Nominal power, and point kinetics without feedback, integrated separately
   test: TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower
   vars: ["unitTests.x[1]"]
   page: reactor-kinetics
 - kind: code
-  what: "Water temperature in the last volume of the two cores of 1 GW, and power of one rod"
-  reference: Energy balance with the steam tables, by hand
+  what: "Water temperature in the last volume of the two cores of 1 GW, and nominal power per rod without a gap"
+  reference: Energy balance with the steam tables, and nominal power over the number of rods, by hand
   test: TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: reactor-kinetics
 - kind: code
-  what: "Rise of the water temperature along seven volumes, with equal shares of the power and with a sine shape, bare fuel"
+  what: "Rise of the water temperature in the first, the middle and the last of seven volumes, steady state, with equal shares of the power and with a sine shape, bare fuel"
   reference: Energy balance, by hand
   test: TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: reactor-kinetics
 - kind: code
-  what: "Reactivity of two absorbers that enter with the water, and the loss of one of them, all three classes"
+  what: "Reactivity of two absorbers that enter with the water, and the rate at which one of them is used up, all three classes, given power"
   reference: Number of atoms in the water, by hand
   test: TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
@@ -68,14 +68,14 @@ $$P_i = s_i\, Q_{total}, \qquad \sum_i s_i = 1$$
 
 $$\rho = \rho_{input} + \alpha_f (\bar T_f - T_{f,ref}) + \alpha_c (\bar T_c - T_{c,ref}) + \rho_{abs}$$
 
-$P_i$ is the power in the volume $i$ of all rods together, $s_i$ its share (`SF_start_power`) and $Q_{total}$ the power from fission and decay. $\bar T_f$ is the average temperature of the fuel by volume and $\bar T_c$ that of the coolant by mass. $\alpha_f$ and $\alpha_c$ are the coefficients `alpha_fuel` and `alpha_coolant`, and the reference temperatures are `Teffref_fuel` and `Teffref_coolant`. $\rho_{abs}$ stands for fission products and for substances in the coolant that absorb neutrons.
+$P_i$ is the power in the volume $i$ of all rods together, $s_i$ its share (`SF_start_power`) and $Q_{total}$ the power from fission and decay. $\bar T_f$ is the average temperature of the fuel by volume and $\bar T_c$ that of the coolant by mass. $\alpha_f$ and $\alpha_c$ are the coefficients `alpha_fuel` and `alpha_coolant`, and the reference temperatures are `Teffref_fuel` and `Teffref_coolant`. $\rho_{abs}$ is the change of the reactivity of the fission products since the start, plus the full reactivity of substances in the coolant that absorb neutrons.
 
 ## Assumptions and limits
 
-- **One power for the whole core.** The profile of the power along the channel does not change during a run.
+- **One power for the whole core.** The profile of the power along the channel stays as given.
 - **Equal channels.** All channels have the same flow and the same power, and they do not exchange coolant. The hottest rod needs a second model, see [Use](#use).
 - **Heat only in the fuel.** All power, also that of gamma rays, is made in region 1, evenly over its cross section.
-- **Boiling.** The feedback follows the temperature of the coolant. Steam that forms at a constant boiling temperature changes no reactivity.
+- **Boiling.** The feedback follows the temperature of the coolant. There is no feedback from the void itself.
 - **Gap.** Region 2 of `Regions_3` is a solid that conducts. Radiation and contact have to be part of the conductivity of its material.
 - **Fuel in place.** The fuel and its precursors do not move.
 
@@ -85,21 +85,21 @@ $P_i$ is the power in the volume $i$ of all rods together, $s_i$ its share (`SF_
 
 - `nPins` in the geometry is the number of heated rods that **one** channel cools, `nParallel` the number of channels. Their product is the number of rods in the core. Give flow area and perimeter for one channel; the flow at the ports is that of all channels.
 - `Q_nominal` and all other powers are those of the whole core. `Q_nominal` contains the decay heat.
-- `SF_start_power` has one share for each volume, the first at `port_a`. A sum other than 1 stops the run with a message. The page on the [power profile](../PowerProfiles/GenericPowerProfile.html) shows how to calculate the shares.
+- `SF_start_power` has one share for each volume, the first at `port_a`. To change them during a run, add `shapeFactor(dSF = ...)` with changes that add up to 0. A sum other than 1 stops the run with a message. The page on the [power profile](../PowerProfiles/GenericPowerProfile.html) shows how to calculate the shares.
 - The channel is horizontal by default. For a vertical core with flow upward set `angle = Modelica.Constants.pi/2` in the geometry.
 
 ### Heat transfer
 
-Choose `HeatTransfer`, for example [`Nus_SinglePhase_2Region`](../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html). In the example below the film adds 22 K in the hottest volume; with the default `Ideal` this part is missing, and the fuel is colder by the same amount. No message appears.
+Choose `HeatTransfer`, for example [`Nus_SinglePhase_2Region`](../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html). In the example below the film adds 22 K in the hottest volume. With the default `Ideal` this part is missing without a message, and the fuel is too cold.
 
 ### Feedback
 
 - `Teffref_fuel` and `Teffref_coolant` have no default. The feedback is zero at these temperatures.
-- The average fuel temperature depends on the number of nodes in the fuel. With the default of 3 it is too low by 12.5 % of the average rise above the surface of the fuel, with 6 nodes by 2 %. Set `nRs`, for example `{6,3,3}`. In the example, 3 nodes give an average fuel temperature 18 K lower.
+- The average fuel temperature depends on the number of nodes in the fuel. In a steady state with a constant conductivity, the default of 3 gives a value that is too low by 12.5 % of the average rise above the surface of the fuel; with 6 nodes it is 2 %. Set `nRs`, for example `{6,3,3}`. In the example, 3 nodes give an average fuel temperature 18 K lower.
 
 ### Steady start
 
-A core without a neutron source is steady only at a total reactivity of 0. The temperatures at nominal power are not known before the run, so let the tool find the reactivity that belongs to them, as in the example:
+A core without a neutron source holds its power only at a total reactivity of 0. The temperatures at nominal power are not known before the run, so let the tool find the reactivity that belongs to them, as in the example:
 
 1. Declare `parameter Real rho_0(fixed=false, start=0)` and add it to `rho_input`.
 2. Set `energyDynamics` and `energyDynamics_fuel` to `SteadyStateInitial`. The kinetics follow the fuel.
@@ -109,12 +109,13 @@ Give start temperatures of the fuel, gap and cladding near those of operation. T
 
 ### Decay heat, fission products and absorbers
 
-- Decay heat and fission products are off by default. For a shutdown choose `Data_DH`, for xenon `Data_FP` with `SigmaF_start`. The volume of the fuel comes from the geometry.
+- Decay heat and fission products are off by default. For a shutdown choose `Data_DH`, for xenon `Data_FP`. With decay heat, `w_f_start` is the energy of a fission without it, see [point kinetics](../ReactorKinetics/PointKinetics_L1_powerBased.html).
 - Trace substances of the coolant absorb neutrons with the cross-sections `sigmasA_add_start`. Their concentrations must be in atoms per kg.
+- Fission products and absorbers need `SigmaF_start`, the macroscopic fission cross-section of the fuel. The default, 1 per meter, belongs to no reactor. The volume of the fuel comes from the geometry.
 
 ### The hottest channel
 
-Use a second model with `nParallel = 1` and `specifyPower = true`. Set `Q_fission_input` to the fission power of the core, divided by the number of channels and multiplied by the peak factor. Give both the same `Data_DH`.
+Use a second model with `nParallel = 1` and `specifyPower = true`. Give it the flow and, as `Q_nominal`, the nominal power of this channel. Set `Q_fission_input` to the fission power of the core, divided by the number of channels and multiplied by the peak factor. Use the same `Data_DH` in both.
 
 ## Example
 

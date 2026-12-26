@@ -29,12 +29,12 @@ $P_i$ (`Q_totalshaped[i]`) is the power of the volume $i$, $s_i$ (`Q_shape[i]`) 
 ## Assumptions and limits
 
 - The shares are constant during a run. For a profile that moves, use [`Blocks.ShapeFactor`](../../Blocks/SmoothTransition.html) with its input `dSF`.
-- A share is a fraction of the total, not a peak factor. For a peak factor $F_i$ and `nNodes` equal volumes the share is $F_i$/`nNodes`.
+- A share is a fraction of the total, not a peak factor. For `nNodes` equal volumes the share is $F_i$/`nNodes`, when $F_i$ is the average power of the volume over that of all volumes.
 
 ## Use
 
 - By default all volumes get the same share.
-- **From a table or a formula:** put the values at the centers of the volumes in a vector `x` and set `Q_shape = x/sum(x)`. The sum is then 1. For volumes of unequal height, multiply each value by its height first.
+- **From a table or a formula of the power per length:** put the values at the centers of the volumes in a vector `x` and set `Q_shape = x/sum(x)`. The sum is then 1. For volumes of unequal height, multiply each value by its height first.
 - **Order:** the first share goes to the first volume. In the [fuel rod](../FuelModels/Regions_3_FD2DCyl.html) this is the lowest one, in a pipe the one at `port_a`.
 - **Core channels** have this split inside: set `SF_start_power` of the [core channel](../CoreSubchannels/Regions_3.html) instead.
 

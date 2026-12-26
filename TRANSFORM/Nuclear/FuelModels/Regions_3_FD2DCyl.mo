@@ -241,7 +241,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li><code>Power_in</code> is the power in W of each axial volume of all <code>nParallel</code> rods together; so is the heat flow at <code>heatPorts_b</code>.</li>
-<li>The default of 3 nodes gives good temperatures at the center and the surface, but an average fuel temperature that is too low by 12.5 % of its rise above the surface of the fuel; with 8 nodes it is 1 %.</li>
+<li>The average fuel temperature needs more nodes than the default of 3. In steady solid fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 1 % with 8.</li>
 </ul>
 <p>For hollow fuel, volumes of unequal height, start values and the border between two regions, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
 </html>"));

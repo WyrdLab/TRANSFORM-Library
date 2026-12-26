@@ -99,7 +99,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Made for vertical flow of nonmetallic fluids below the critical heat flux, at qualities of about 1 to 70 % [Chen1962, p. 3 and 16]. The function has no critical heat flux: above it the coefficient stays high.</li>
-<li>Give a quality from 0 to 1: outside, the run stops. Close to dry steam the convection part vanishes and the nucleate boiling part grows to its full value.</li>
+<li>Give a quality from 0 to 1: outside, the equations have no value. Close to dry steam the convection part vanishes and the nucleate boiling part grows to its full value.</li>
 <li>A wall below saturation gets the convection part alone.</li>
 </ul>
 <h4>Use</h4>

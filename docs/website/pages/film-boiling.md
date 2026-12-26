@@ -31,16 +31,22 @@ checks:
   unit: " "
   note: 1.11 at 70 bar, 1.00 at 100 bar and 1.29 at 150 bar.
   page: wall-heat-transfer-models
+- kind: code
+  what: "Coefficient in the same model at 19 levels of a rod bundle, 44 to 134 bar, quality 0.47 to 0.89"
+  reference: The same formula calculated in the report of the experiment [Yoder1982]
+  test: TRANSFORMTest.Experiments.RodBundle_FilmBoiling
+  vars: ["alpha_4Region"]
+  page: experiments/rod-bundle-film-boiling
 - kind: validation
-  what: "Coefficient in a rod bundle, quality 0.47 to 0.9, 19 levels, calculated over measured"
+  what: "Coefficient in a rod bundle, quality 0.47 to 0.9, 226 to 806 kg/(m²·s), 19 levels, calculated over measured"
   reference: Measured rod temperatures and heat fluxes [Yoder1982]
   test: TRANSFORMTest.Experiments.RodBundle_FilmBoiling
   result: "Mean 0.88, single levels 0.63 to 1.07"
-  note: The measured wall temperature is given.
+  note: The measured wall temperature is given. At 11 of the levels the mass flux is below the range of the correlation.
   page: experiments/rod-bundle-film-boiling
 not_covered: |
   - Measurements in a single tube, and the quality at which the wall dries out.
-  - Steam that is much hotter than saturation, at low mass flux.
+  - The temperature of the steam, which is hotter than saturation at low mass flux.
   - Downward and horizontal flow. The code checks with reversed flow only show that the sign has no effect.
 references:
 - {key: VDI2010, text: "*VDI Heat Atlas*, 2nd edition, 2010. Section H3.6."}
@@ -69,21 +75,20 @@ $$q = \alpha\, (T_{wall} - T_{sat})$$
 | Fluid and channel | Water flowing upward in vertical tubes and annular gaps | The formula goes on, without a warning |
 | Pressure | 34 to 215 bar | The formula goes on, without a warning. At low pressure $Y$ is held at 0.25 |
 | Mass flux | 700 to 5300 kg/(m²·s) | The formula goes on, without a warning |
-| Quality | 0.1 to 0.9 | The formula goes on, without a warning. Above 1 or clearly below 0 the run stops |
+| Quality | 0.1 to 0.9 | The formula goes on, without a warning. Above 1 it has no value |
 
 The output `status` shows where the vapor may be hotter than the drops, so that the real coefficient is lower [VDI2010]:
 
 | `status` | Meaning |
 | --- | --- |
-| 0 | Inside both limits |
+| 0 | Both limits kept. The range above is not checked |
 | 1 | Density ratio $\rho_l/\rho_v$ above 6. For water this is below about 150 bar |
 | 10 | Mass flux below 2000 kg/(m²·s) |
 | 11 | Both |
 
-- **Spread:** compared with a look-up table for tubes of 8 mm [Groeneveld2003], the function gives 1.16 times the table on average. 90 % of the results lie between 0.78 and 1.73 times the table. This was calculated at 1200 points of the table: 50 to 200 bar, 1000 to 5000 kg/(m²·s), quality 0.1 to 0.8, wall 100 to 500 K above saturation.
+- **Spread:** compared with a look-up table for tubes of 8 mm [Groeneveld2003], the function gives 1.16 times the table on average. 90 % of the results lie between 0.78 and 1.73 times the table. This was calculated outside Modelica, with the water properties of CoolProp, at 1200 points of the table: 50 to 200 bar, 1000 to 5000 kg/(m²·s), quality 0.1 to 0.8, wall 100 to 500 K above saturation.
 - **Exponent:** the function has 0.9 as in [VDI2010]. With 0.901 as in [IAEA2001] the result is about 1 % higher.
 - **Radiation** from the wall has no term of its own.
-- **Quality above 0.9:** in the rod bundle the formula gave 0.70 to 0.99 times the measured coefficient up to a quality of 0.99 [Yoder1982].
 
 ## Use
 
@@ -91,8 +96,8 @@ The output `status` shows where the vapor may be hotter than the drops, so that 
 
 - **Decide first whether the wall is dry.** The quality at dryout comes from the [functions for the critical heat flux](../CHF/EPRI_flux.html) or from a measurement.
 - **Prandtl number at the wall:** take it for vapor at the pressure of the fluid and the wall temperature, not below saturation. The properties of the vapor are those at saturation.
-- **When the heat flux is given,** the wall temperature is the solution of an equation, as in the example. Start it well above saturation, so that the state at the wall is vapor.
-- **In a pipe,** [Alphas_TwoPhase_4Region](../../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) uses this function from dryout to a quality of 0.95 and joins it to boiling and to vapor.
+- **When the heat flux is given,** the wall temperature is the solution of an equation, as in the example. Start it well above saturation, so that the state at the wall is vapor. The water of the Modelica Standard Library stops the run for a wall above 1073 K at 100 bar and more.
+- **In a pipe,** [Alphas_TwoPhase_4Region](../../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) uses this function between dryout and almost dry steam. It mixes it with the boiling coefficient over `x_CHF` ± `dx_CHF` and with the vapor coefficient from a quality of 0.9 to 1.
 
 ## Example
 

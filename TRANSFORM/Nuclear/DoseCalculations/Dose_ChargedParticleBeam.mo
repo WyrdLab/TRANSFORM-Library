@@ -14,7 +14,7 @@ equation
 <pre>der(D) = -dE_dx*phi/d</pre>
 <p>with the energy change per path length <code>dE_dx</code>, the particles per area and time <code>phi</code> and the density <code>d</code>.</p>
 <h4>Assumptions and limits</h4>
-<p>The particles keep their energy across the tissue, so apply it to layers much thinner than the range of the particles.</p>
+<p>The particles cross the whole tissue with the same <code>dE_dx</code>, so apply it to layers much thinner than the range of the particles.</p>
 <h4>Use</h4>
 <p>Give <code>dE_dx</code> as a negative number, the energy change of a particle along its path; with a positive stopping power the dose falls. It is the value per length, not per mass, as the model divides by the density.</p>
 </html>"));

@@ -37,10 +37,16 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: reactor-kinetics
 - kind: code
-  what: "The same operation in a model with its own balance: U-235 used, Xe-135, its reactivity and the decay heat"
+  what: "U-235 left in a volume that uses up its fuel"
   reference: The same exact solution
   test: TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain
-  vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  vars: ["unitTests.x[6]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same operation in a model with its own balance and constant fuel, from equilibrium: Xe-135, its reactivity and the decay heat"
+  reference: The same exact solution
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain
+  vars: ["unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: reactor-kinetics
 - kind: code
   what: "Start in steady state with constant fuel, then a fall of the power from 30 to 12 MW: Te-135, I-135, Xe-135, reactivity and flux"
@@ -61,7 +67,7 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: reactor-kinetics
 - kind: code
-  what: "The same model with energy from the capture of neutrons, two volumes with a neutron source: power, energy per neutron, precursors and U-235 lost"
+  what: "The same model with energy from the capture of neutrons, two volumes with a neutron source: power, energy per neutron, precursors and loss rate of U-235"
   reference: The same kind of integration
   test: TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
@@ -81,7 +87,7 @@ checks:
 not_covered: |
   - Amounts of isotopes against a burnup code or a measurement.
   - More than one fissile isotope in the list.
-  - Lists longer than twelve isotopes.
+  - Balances of more than four isotopes over time.
 references:
 - {key: ENDF, text: "D. A. Brown and others. *ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library.* Nuclear Data Sheets 148, 1, 2018."}
 ---
@@ -107,19 +113,19 @@ Choose the data as `Data` of the isotope model:
 | `Isotopes_TeIXeU` | Te-135, I-135, Xe-135 and U-235 with cross-sections for neutrons of 2200 m/s |
 | `Isotopes_null` | The default, a placeholder. Replace it. |
 
-`fissileAmount` stops a run without fissile atoms with a message. `Initial_FissionProducts` calculates amounts at equilibrium. It is under construction and may change; `Initial_FissionProducts_Test` is a small test of it.
+`fissileAmount` stops a run without fissile atoms with a message. `Initial_FissionProducts` calculates amounts at equilibrium. It is under construction and may change. `Initial_FissionProducts_Test` is an unfinished trial of it.
 
 ## Equations
 
 ### Power
 
-The balances of power, precursors and decay heat groups are those of the [point kinetics](../PointKinetics_L1_powerBased.html). The isotopes add their full reactivity, not the change since the start.
+The balances of power, precursors and decay heat groups are those of the [point kinetics](../PointKinetics_L1_powerBased.html). The isotopes add their full reactivity, not the change since the start. With flowing fuel, the energy per fission neutron $w_f/\bar\nu$ in these balances follows from the atoms in each volume and contains the energy $w_c$ below.
 
 ### Neutron flux
 
 $$\phi = \frac{Q}{\sum_f w_f \sigma_{F,f} N_f + \sum_j w_{c,j} \sigma_{A,j} N_j}$$
 
-$Q$ is the fission power. The sum over $f$ takes the fissile isotopes (`actinideIndex`) with their atoms $N_f$, fission cross-section $\sigma_F$ (`sigmasF`) and energy per fission $w_f$ (`w_f`). The energy $w_c$ (`w_c`) is released for each neutron absorbed in any isotope, also for one that causes a fission.
+$Q$ is the fission power, with the energy of absorbed neutrons. The sum over $f$ takes the fissile isotopes (`actinideIndex`) with their atoms $N_f$, fission cross-section $\sigma_F$ (`sigmasF`) and energy per fission $w_f$ (`w_f`). The energy $w_c$ (`w_c`) is released for each neutron absorbed in any isotope, also for one that causes a fission.
 
 ### Isotopes
 
@@ -146,12 +152,13 @@ $\bar\nu$ (`nus`) is the number of neutrons per fission. The isotopes in `actini
 
 - Set the atoms of all isotopes in `mCs_start` of the isotope model. Atoms are the mass over the molar mass, times the Avogadro constant.
 - Set `traceDynamics = FixedInitial` in the isotope model. It does not follow `energyDynamics` of the kinetics.
-- To keep the fuel constant, set `use_noGen = true`. A steady start needs this, because fuel that is only used up has no steady state.
-- Isotopes count from the start in full. For a steady start give a `rho_input` that offsets them, or set `toggle_Reactivity = false`.
-- The decay heat of `Isotopes_withDecayHeat_sparseMatrix` is not in `Q_total`. Add `reactivity.Q_near` and `reactivity.Q_far` where they are absorbed, and leave `Data_DH` at its default.
+- To keep the fuel constant, set `use_noGen = true`. With `traceDynamics = SteadyStateInitial` the other isotopes then start at equilibrium. Without constant fuel there is no steady state.
+- Isotopes count from the start in full. For a steady start give a `rho_input` that offsets them, or set `toggle_Reactivity = false`. External absorbers (`mCs_ext`) count in both cases.
+- The decay heat of `Isotopes_withDecayHeat_sparseMatrix` is not in `Q_total`. Add `reactivity.Q_near` and `reactivity.Q_far` where they are absorbed, leave this energy out of `w_f` of the data, and leave `Data_DH` at its default.
 
 ### Fuel that flows
 
+- Add `mC_gens_all` to the volumes of the core. It already contains the decay. Volumes outside the core need the decay from you.
 - `mCs_all` and `mC_gens_all` hold the precursors first and then the isotopes. Give the medium the same order. The amounts are atoms of all parallel channels together.
 - The atoms of the fuel come from the start values of the fluid volumes.
 - `includeDH = true` adds the near part of the decay heat to `Qs`. It needs `Isotopes_external_withDecayHeat_sparseMatrix`. Add `Qs_far` yourself.

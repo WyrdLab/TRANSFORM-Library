@@ -17,7 +17,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[6]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "The same with the factors for the spacer grid, the cold wall and the uneven heat flux, 120 bar, 1500 kg/(m²·s)"
+  what: "Critical heat flux by `EPRI_flux` with the factors for the spacer grid, the cold wall and the uneven heat flux, 120 bar, 1500 kg/(m²·s), 0.5 to 2 MW/m²"
   reference: The formula, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.EPRI_CriticalHeatFlux
   vars: ["unitTests.x[2]"]
@@ -45,14 +45,15 @@ checks:
   reference: Measured dryout points [Groeneveld2019]
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov
   result: "Mean error −0.026, scatter 0.084"
-  note: Errors in steam quality. With the default heat flux the mean error is −0.011 and the scatter 0.092.
+  note: Errors in steam quality, with the result limited to 0.9 as in the pipe models. Points with a quality above 0.2 and a length above 50 diameters. With the default heat flux the mean error is −0.011 and the scatter 0.092.
   page: heat-transfer-correlations
 - kind: validation
-  what: "Mean error of the dryout quality for 20 of these points, drawn at random, default heat flux"
+  what: "Size of the mean error of the dryout quality for 20 of these points, drawn at random, default heat flux"
   reference: Measured dryout points [Groeneveld2019]
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov
   vars: ["unitTests.x[3]"]
   unit: " "
+  note: The calculated quality is the lower one.
   page: heat-transfer-correlations
 - kind: validation
   what: "Root mean square error of the dryout quality for the same 20 points"
@@ -61,7 +62,7 @@ checks:
   vars: ["unitTests.x[4]"]
   page: heat-transfer-correlations
 - kind: validation
-  what: "Critical over actual heat flux by `EPRI_flux` at the measured critical power, bundle of 2 by 2 rods, 121 to 130 bar, average of 11 tests"
+  what: "Lowest critical over actual heat flux along the rods by `EPRI_flux` at the measured critical power, bundle of 2 by 2 rods, 121 to 130 bar, average of 11 tests"
   reference: Measured critical powers [OSTI2014]
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.EPRI_CriticalHeatFlux
   vars: ["unitTests.x[5]"]
@@ -118,7 +119,7 @@ $$q = K\, x_{crit}^{-8}\, G^{-2.664}\, (1000 D)^{-0.56}\, e^{b p}$$
 | 29.4 to 98 bar | 2.0048·10¹⁰ | −0.0204 |
 | 98 to 196 bar | 1.1853·10¹² | −0.0636 |
 
-The lowest of the three laws applies, so the result has no steps. The source prints −0.00636 for the last $b$. That is taken as a misprint, because the laws meet at 98 bar only with −0.0636.
+The lowest of the three laws applies, so the result has no steps. The source prints −0.00636 for the last $b$. That is taken as a misprint, because the laws come close at 98 bar only with −0.0636. The function has rounded constants: its laws change at 30 and 94 bar, and the quality is within 0.3 % of the printed equation.
 
 **Biasi** [Jauregui2017]. The critical heat flux is the larger of two relations, with $p$ in bar and the rest in SI units:
 
@@ -145,6 +146,7 @@ All are for water. Outside its range each formula goes on, without a warning.
 - **Kon'kov above 1200 kW/m²:** the real dryout quality is lower than the result.
 - **Biasi at 300 kg/(m²·s)** can jump. At 30 bar, 12 mm and a boiling length of 0.5 m it goes from 0.70 to 0.80.
 - **Biasi without boiling length:** for `L_B` of zero or less the result is 0.75, a fixed number.
+- **Heated walls only:** give a positive heat flux. Zero or a negative one gives a number without meaning.
 - **Zero flow:** below 1 kg/(m²·s) the results stay constant. They have no meaning there.
 
 ## Use
@@ -155,7 +157,7 @@ All are for water. Outside its range each formula goes on, without a warning.
 - **Look along the whole channel.** The lowest $q_{crit}/q$ counts. With an uneven heat flux it can lie before the outlet; then set `nu = true` and give `q_avg`, the average heat flux from the inlet to the point.
 - **Heated diameter:** the heat balance needs four times the flow area over the heated perimeter. `D_htd` of `Biasi_quality` is this diameter.
 - **Heat flux of `Konkov_quality`:** it acts only with the power 1/8. The default of 500 kW/m² is enough for a first result.
-- **In a pipe,** the [heat transfer models for boiling](../../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) take the dryout quality as `x_CHF`. The default there is Kon'kov's. For a rod bundle give your own, for example from `EPRI_quality`.
+- **In a pipe,** the [heat transfer models for boiling](../../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) take the dryout quality as `x_CHF`. The default there is Kon'kov's. For a rod bundle give your own. `EPRI_quality` serves only when its result is well above 0: a smaller one means departure from nucleate boiling, which `x_CHF` cannot describe.
 
 ## Example
 
@@ -163,4 +165,4 @@ Water at 155 bar and 290 °C enters a channel between fuel rods, which are heate
 
 {{code critical-heat-flux.mo}}
 
-The quality rises from −0.358 to 0.003. At the outlet the critical heat flux is 1.373 MW/m², so the power could be 1.37 times as high before the correlation predicts the crisis there.
+The quality rises from −0.358 to 0.003. At the outlet the critical heat flux is 1.373 MW/m², so the power could be 1.37 times as high before the correlation predicts the crisis there. On the first 1.1 m the quality is below the range of the correlation, −0.25.

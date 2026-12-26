@@ -5,7 +5,8 @@ model HeatedSalt "FLiBe is heated from 600 degC in a tube and pushed out against
     redeclare package Medium = Medium, m_flow=50, T=873.15, nPorts=1);
   TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface pipe(
     redeclare package Medium = Medium,
-    p_a_start=2e5, T_a_start=873.15,
+    p_a_start=1.05e5, T_a_start=873.15,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     redeclare model Geometry =
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.StraightPipe
         (dimension=0.15, length=10, nV=5),

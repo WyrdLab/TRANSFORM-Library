@@ -2,7 +2,7 @@ model HeatedChannel "Water channel with a cosine profile of the power"
   package Water = Modelica.Media.Water.ConstantPropertyLiquidWater;
   parameter Integer n=8 "Number of volumes";
   parameter Real x[n]={sin(Modelica.Constants.pi*(i - 0.5)/n) for i in 1:n} "Shape, not scaled";
-  inner TRANSFORM.Fluid.System system;
+  inner TRANSFORM.Fluid.SystemTF systemTF;
   TRANSFORM.Nuclear.PowerProfiles.GenericPowerProfile profile(nNodes=n, Q_shape=x/sum(x));
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.HeatFlow_multi heater(nPorts=n,
     use_port=true);

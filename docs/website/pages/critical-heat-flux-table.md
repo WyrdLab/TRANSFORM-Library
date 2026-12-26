@@ -15,12 +15,14 @@ checks:
 - kind: code
   what: "Factors 1 to 6, diameter 1 to 31 mm, 3000 to −1500 kg/(m²·s), quality 0 to 0.8"
   reference: Table 3.3 of [IAEA2001], by hand
+  note: The source has no factor 1 below 2 mm. The value 1 there is a choice of the library.
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Factor 7 for −200 kg/(m²·s), quality −0.2 to 1"
+  what: "Factor 7 for −200 kg/(m²·s), quality 0 to 1"
   reference: Table 3.3 of [IAEA2001], by hand
+  note: With the void fraction given above, not that of the source.
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow
   vars: ["unitTests.x[1]"]
   page: heat-transfer-correlations
@@ -57,7 +59,7 @@ references:
 
 $$q_{crit} = q_{table}(|G|, x, p)\; K_1 K_2 K_3 K_4 K_5 K_6 K_7$$
 
-$G$ is the mass flux, $x$ the thermodynamic quality and $p$ the pressure. The element `use_Ks[i]` turns factor $i$ on; a factor that is off is 1. From [IAEA2001], with $x$ between 0 and 1:
+$G$ is the mass flux, $x$ the thermodynamic quality and $p$ the pressure. The element `use_Ks[i]` turns factor $i$ on; a factor that is off is 1. From [IAEA2001]; in the factors $x$ is limited to 0 to 1:
 
 | Factor | Corrects for | Value |
 | --- | --- | --- |
@@ -67,14 +69,14 @@ $G$ is the mass flux, $x$ the thermodynamic quality and $p$ the pressure. The el
 | 4 | Heated length $L$, from $5 D$ on | $\exp\left((D/L)\, e^{2 \varepsilon}\right)$ |
 | 5 | Heat flux that changes along the channel | $q_{local}/q_{BLA}$ for $x > 0$ |
 | 6 | Heat flux that changes across the bundle | $q_{mean}/q_{max}$ for $x > 0$ |
-| 7 | Horizontal flow | $1 - e^{-\sqrt{T_1/3}}$ |
+| 7 | Horizontal flow | $1 - e^{-\sqrt{T_1/3}}$ for $x > 0$ |
 | 8 | Slow flow downward | See below |
 
-$$\varepsilon = \frac{x \rho_l}{x \rho_l + (1-x) \rho_v}, \qquad T_1 = \left(\frac{1-x}{1-\varepsilon}\right)^2 \frac{f_L\, G^2}{g\, D\, \rho_l (\rho_l - \rho_v) \sqrt{\varepsilon}}$$
+$$\varepsilon = \frac{x \rho_l}{x \rho_l + (1-x) \rho_v}, \qquad T_1 = \left(\frac{x \rho_l + (1-x) \rho_v}{\rho_v}\right)^2 \frac{f_L\, G^2}{g\, D\, \rho_l (\rho_l - \rho_v) \sqrt{\varepsilon}}$$
 
 $\varepsilon$ is the void fraction when both phases have the same speed, $\rho_l$ and $\rho_v$ are the densities at saturation. $K_g$ is the loss coefficient of the spacer, $f_L$ the friction factor of the channel. $q_{BLA}$ is the average heat flux from the point of saturation to the place of interest.
 
-**Factor 8** acts for $-400 < G < 0$ kg/(m²·s) and $x \ge 0$. It replaces the table value by a straight line between the table and pool boiling:
+**Factor 8** acts for $-400 < G < 0$ kg/(m²·s) and $x \ge 0$. It mixes the table value at the actual mass flux with the value for pool boiling. The shares are linear in the mass flux:
 
 $$\frac{|G|}{400}\, q_{table}(|G|, x, p) + \left(1 - \frac{|G|}{400}\right) K_8\, q_{table}(0, 0, p), \qquad K_8 = (1 - \varepsilon)\, C_1$$
 
@@ -94,6 +96,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **The factors are approximations.** The source calls 2 and 6 tentative. It says that factor 1 has not been confirmed for the channels of a bundle, and that factor 3 was tested for few spacers [IAEA2001].
 - **Factor 4 is not used when factor 3 is on,** because the spacer factor already holds the effect of the length.
 - **Factor 7** takes the void fraction above; the source takes one from another correlation. Without flow the factor is 0 as soon as there is steam.
+- **Factor 8:** the source does not say at which mass flux the table value is taken. The block takes the actual one.
 - **Factor 8 makes steps,** at a quality of 0 and where the flow turns upward. At 70 bar and −100 kg/(m²·s) the step at a quality of 0 is 24 %.
 
 ## Use
@@ -103,6 +106,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **Connect** `P`, `x_th` and `G` as signals or set them by equations. `y` is the critical heat flux in W/m². The library SDF, which reads the table, must be installed.
 - **Tube of another diameter:** turn on factor 1. For a short heated length also factor 4.
 - **Rod bundle:** factors 1, 2 and 3, and 5 and 6 when the heat flux is uneven. `Pitch` and `D_htr` are the distance and the diameter of the rods, `D_hyd` is the hydraulic diameter of the channel between them.
+- **Set the inputs of each factor you turn on.** Factors 4, 7 and 8 need both densities, factor 7 also `f_L`. For factor 2 a pitch below the rod diameter stops the run. Factors 5 and 6 need a heat flux other than zero.
 - **`L_sp` is the distance to the last spacer upstream,** not the distance between two spacers.
 - **Use the thermodynamic quality.** It is negative in subcooled water.
 - **Margin:** the block compares at given flow and quality. More power also raises the quality, so a power that is higher by the factor $q_{crit}/q$ is already above the critical one.

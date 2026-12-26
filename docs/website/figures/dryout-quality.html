@@ -19,7 +19,7 @@ function draw(){const [p,h]=PH[+$('dqP').value],L=+$('dqL').value,D=+$('dqD').va
  for(const [n,f,c,d] of K){const w=s?(n==='EPRI'?0:n==='Biasi'?68:86):150;o+=`<path d="M${k} 12h22" stroke="${c}" stroke-width="3"${d?` stroke-dasharray="${d}"`:''}/><text x="${k+26}" y="16">${n}</text>`;k+=w}
  $('dqv').innerHTML=o;$('dqPO').textContent=p+' bar';$('dqLO').textContent=L.toFixed(1)+' m';$('dqDO').textContent=(D*1e3).toFixed(1)+' mm';$('dqGO').textContent=G+' kg/(m²·s)';
  const v=K.map(([n,f])=>[n,f(G,p,L,D,h)]),q=x=>x*G*D*h/(4*L)/1e3;
- $('dqO').innerHTML='At this mass flux: '+v.map(([n,x])=>x>1?`${n} not reached`:`${n} <b>${x.toFixed(2)}</b> with ${q(x).toFixed(0)} kW/m²`).join(', ')+'.'+(v[1][1]<=1&&q(v[1][1])>1200?" <b>Kon'kov is outside its range, 1200 kW/m².</b>":'')}
+ $('dqO').innerHTML='At this mass flux: '+v.map(([n,x])=>x>1?`${n} not reached`:`${n} <b>${x.toFixed(2)}</b> with ${q(x).toFixed(0)} kW/m²`).join(', ')+'.'+(v[1][1]<=1&&q(v[1][1])>1200?" <b>Kon'kov is outside its range, 1200 kW/m².</b>":'')+(v[2][1]>.75?' <b>EPRI is outside its range, a quality of 0.75.</b>':'')}
 for(const i of['dqP','dqL','dqD','dqG'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

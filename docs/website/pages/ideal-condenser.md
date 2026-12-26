@@ -10,7 +10,7 @@ scope:
   validation: No measurement compared yet
 none:
   calculation: No refinement of the time step has been recorded. The vessel is not divided and its pressure is constant, so only the error in time of the liquid volume is left.
-  validation: No measurement has been compared yet. The model calculates balances at a given pressure, so a measurement would test the pressure that you give.
+  validation: No measurement has been compared yet. The model calculates balances at a given pressure, so compare the heat flow rate and the change of the liquid volume with your data at the same pressure.
 checks:
 - kind: code
   what: "Liquid volume, heat flow rate and mass in a vessel that fills at 0.2 bar"
@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: volume-energy-balance
 - kind: code
-  what: "Heat flow rate, and enthalpy that leaves at the drain, with `set_m_flow = true` and wet steam that falls to half its flow"
+  what: "Heat flow rate, and enthalpy flow rate at the drain, with `set_m_flow = true` and wet steam that falls to half its flow"
   reference: Balances of mass and energy, by hand
   test: TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
@@ -47,7 +47,7 @@ The vessel of the volume $V$ holds saturated liquid (l) and saturated vapor (v) 
 
 $$m = \rho_l V_l + \rho_v (V - V_l), \qquad U = \rho_l h_l V_l + \rho_v h_v (V - V_l) - p V$$
 
-The balances of mass and energy, with the steam flow $\dot m_s$ and its enthalpy $h_s$, and the flow $\dot m_d$ at the drain, give the volume of the liquid and the heat flow rate. All flows are positive into the vessel:
+The balances of mass and energy, with the steam flow $\dot m_s$ and its enthalpy $h_s$, and the flow $\dot m_d$ at the drain, give the volume of the liquid and the heat flow rate. All flows are positive into the vessel. For steam that flows in and liquid that flows out:
 
 $$\frac{d V_l}{d t} = \frac{\dot m_s + \dot m_d}{\rho_l - \rho_v}, \qquad Q = \frac{d U}{d t} - \dot m_s h_s - \dot m_d h_l$$
 
@@ -62,7 +62,7 @@ $Q$ is `Q_total`. It is negative when heat is removed.
 
 ## Use
 
-- **Pressure:** `p` has no default. It is a parameter, so it is constant during a run.
+- **Pressure:** `p` has no default. It is a parameter, so it is constant during a run. It has to lie between the triple point and the critical point of the medium.
 - **Drain,** at `port_b`, with `set_m_flow`:
     - `false` (default): the port is at the pressure `p`. Connect it to a component that gives the flow, such as a pump. The liquid volume rises and falls with the difference to the steam flow.
     - `true`: the drain takes what enters, so the liquid volume is constant. The port then gives a flow and needs a component that holds a pressure behind it, such as a boundary or a volume. The pressure there can be higher than `p`: the model acts as a pump without power. A pump in your cycle must then not set the flow too.

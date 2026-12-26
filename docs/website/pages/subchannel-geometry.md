@@ -3,13 +3,12 @@ title: Geometry of a coolant channel between fuel rods
 class: TRANSFORM.Nuclear.ClosureRelations.Geometry.Models.CoreSubchannels.Assembly
 kind: component
 summary: These parameter sets give a core channel its flow area, wetted perimeter and heated surface, and the dimensions of the fuel rods in it. There is one for a whole bundle in a duct, one for a single channel of a square lattice and one for values of your own.
-limit: Rods that overlap are not detected in a square lattice. Check that the pitch is larger than the diameter of the rod.
+limit: Rods that overlap are not detected in a square lattice. Check that the pitch is larger than the diameter of the rod, and `gap_PW` larger than its radius.
 scope:
   code: Areas, perimeters and heated surfaces of ducts and lattice channels
   validation: Does not apply, the shape is given
 not_applicable:
   calculation: The shapes are formulas. Nothing is divided in space or time.
-none:
   validation: A shape has no measurement of its own. The pages of the friction and heat transfer models show how well those that use the shape meet measurements.
 checks:
 - kind: code
@@ -19,7 +18,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: reactor-kinetics
 - kind: code
-  what: "Hexagonal duct with 61 fuel rods with wire and others without, rods of 6 to 7 mm: flow area, wetted perimeter, heated surface"
+  what: "Hexagonal duct of 75 mm, 61 fuel rods with a wire of 1.1 mm and 6.5 others without, rods of 6 to 7 mm in diameter: flow area, wetted perimeter, heated surface"
   reference: Hand calculation
   test: TRANSFORMTest.Nuclear.Assembly_PowerProfile
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
@@ -78,10 +77,11 @@ $$D_h = \frac{4 A}{P}, \qquad S = 2 \pi r L\, n$$
 ## Use
 
 - **Numbers for one channel:** `nPins` and `nPins_nonFuel` count the rods of one duct. The number of ducts is `nParallel` of the core channel.
-- **Lattice:** `nPins` of `SquareSubChannel` is fixed by `channelType`. For a core of rods without ducts, take `Center` and set `nParallel` to the number of heated rods.
-- **`Generic`:** give `crossArea` with `perimeter`, or `crossArea` with `dimension`. With `dimension` and `perimeter` alone the flow area is that of a circle, and a warning says so. The perimeter contains all wetted walls, also those without heat.
+- **Lattice:** `nPins` of `SquareSubChannel` is fixed by `channelType`. For a core of rods without ducts, take `Center` and set `nParallel` to the number of heated rods. This leaves out the flow along the edge of the core and around rods without heat; `nPins_nonFuel` has no effect here.
+- **`Generic`:** give `crossArea` with `perimeter`, or `crossArea` with `dimension`. With `dimension` and `perimeter` alone the flow area is that of a circle, and a warning says so when the two differ from a circle by more than 1 %. The perimeter contains all wetted walls, also those without heat.
 - **Rod:** `rs_outer` holds the outer radius of each layer from the center out, for example of fuel, gap and cladding. `nRs` holds the number of nodes along the radius of each layer. More nodes in the fuel give a better average temperature, see [core channel](../../../../CoreSubchannels/Regions_3.html).
 - **Along the channel:** `nV` volumes, at least 2, share `length` equally. `angle` is 0, a horizontal channel, by default.
+- Keep `nSurfaces = 1`. The core channels heat only the first surface.
 - The default sizes belong to no reactor. Set all of them.
 
 ## Example
