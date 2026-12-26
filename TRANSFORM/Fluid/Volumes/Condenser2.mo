@@ -132,7 +132,13 @@ equation
     mCb[i] =portSteamFeed.m_flow*actualStream(portSteamFeed.C_outflow[i]) +
       portFluidDrain.m_flow*actualStream(portFluidDrain.C_outflow[i]);
   end for;
-  V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  if use_VaporMass then
+    V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  else
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it, and only saturated liquid is left.
+    // Written this way, a tool that is given the pressure does not look for m in it.
+    medium.d = mediaProps.rho_lsat;
+  end if;
   // Boundary Conditions
   m_flow =portSteamFeed.m_flow;
   portSteamFeed.p = medium.p;

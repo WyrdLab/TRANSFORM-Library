@@ -105,7 +105,13 @@ equation
       actualStream(drain.C_outflow[i]) + steam.m_flow*actualStream(steam.C_outflow[
       i]);
   end for;
-  V =(1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  if use_VaporMass then
+    V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  else
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it, and only saturated liquid is left.
+    // Written this way, a tool that is given the pressure does not look for m in it.
+    medium.d = mediaProps.rho_lsat;
+  end if;
   Q_flow_WExt = alpha_external*geometry.surfaceArea_outer*(Twall - T_external);
   Q_flow_WInt = alpha_internal*geometry.surfaceArea*(Twall - medium.T);
   // Boundary conditions
