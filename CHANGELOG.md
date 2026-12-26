@@ -574,6 +574,11 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Who is affected: models that choose one of these characteristics and keep its default curve. Curves given by the user give the same results. Test: `TRANSFORMTest.Fluid.Machines.Pump_DefaultPower`. Upgrade: for the old results set `W_curve = {0, 1, 2}*W_nominal` or `eta_curve = {0, 1, 0.5}`, in `QuadraticCurve_table` `table = [0, 0; V_flow_nominal, 1; 1.5*V_flow_nominal, 0.5]` (in a pump `pump`, write `pump.W_nominal` and `pump.V_flow_nominal`).
 - Pump heads (`head`, `head_start`, `head_curve`) in `Fluid.Machines`, in both packages of pump characteristics and in their obsolete versions are typed as `SI.Length` instead of `SI.Height`, which must not be negative. The head is negative past the end of a head curve and where the flow goes forward through a slow pump, and tools gave a false warning there. No result changes. Upgrade: nothing to change.
 
+- `Media.Fluids`: `ConstantPropertyLiquidSodium`, `ConstantPropertyLiquidFLiBe`, `ConstantPropertyLiquidNaFNaBF4` and `ConstantPropertyLiquidPbLi` stored too little heat, 14 % (sodium) or 25 % (the others). Their heat capacity at constant volume was below that at constant pressure, but the density is constant, so the two are equal, as in the constant water of the Modelica Standard Library and in `ConstantPropertyLiquidLithium`.
+  - 1 m3 of sodium at 700 K heated with 1 MW for 100 s reaches 792.6 K, before 807.7 K. Liquid that flows into a vessel of its own temperature no longer heats it.
+  - Who is affected: transients with these four liquids, which were too fast. Steady states do not change; `specificInternalEnergy`, `specificEntropy`, `specificHeatCapacityCv` and `isentropicExponent` (now 1) do. In the library: the start-up of the examples in `Fluid.Pipes.Examples.FluidConduction`, `Fluid.Examples.TritiumExamples.HumTest`, and the examples in `Examples.SodiumFastReactor`.
+  - Upgrade: nothing to change in models. A `cp_const` of your own now sets `cv_const` too, unless you give both. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat`.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added

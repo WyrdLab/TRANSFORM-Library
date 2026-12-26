@@ -11,10 +11,11 @@ package ConstantPropertyLiquidNaFNaBF4 "NaFNaBF4i: Molten fluoroborate salt (inc
     each iupacName="nafnabf4",
     each molarMass=0.104363);
 
+  // The density is constant, so cv = cp: with another cv_const the internal energy, cv_const*(T - T0), does not match the enthalpy
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidNaFNaBF4",
     cp_const=1507,
-    cv_const=1130,
+    cv_const=cp_const,
     d_const=1871,
     eta_const=0.00138,
     lambda_const=0.4,
