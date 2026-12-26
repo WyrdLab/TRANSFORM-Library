@@ -4,7 +4,7 @@ import Modelica.Fluid.Types.Dynamics;
 
 extends PartialIsotopes(
   final isConstant={use_noGen and TRANSFORM.Math.exists(j, i_noGen) for j in 1:nC},
-  rhos_start = {-data.sigmasA[j]*mCs_start[j]/SigmaA_start for j in 1:nC});
+  rhos_start = {if TRANSFORM.Math.exists(j, data.actinideIndex) then 0 else -data.sigmasA[j]*mCs_start[j]/SigmaA_start for j in 1:nC});
 
     //todo: steady-state calculation for start?
   //    parameter SIadd.ExtraPropertyExtrinsic mCs_start2[nC]=
