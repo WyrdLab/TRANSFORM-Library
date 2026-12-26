@@ -13,6 +13,7 @@ protected
   Real r "(1 - x_abs)/(1 - alpha), written so that it has a value at x_abs = 1";
   Real T_1;
 algorithm
+  assert(rho_lsat > rho_vsat, "Factor 7 needs the densities of saturated liquid and vapor: give rho_lsat and rho_vsat, with rho_lsat > rho_vsat");
   // This alpha should be changed to the correlation of Premoli et al. (1970)
   alpha := x_abs*rho_lsat/(x_abs*rho_lsat + (1 - x_abs)*rho_vsat);
   r := (x_abs*rho_lsat + (1 - x_abs)*rho_vsat)/rho_vsat;

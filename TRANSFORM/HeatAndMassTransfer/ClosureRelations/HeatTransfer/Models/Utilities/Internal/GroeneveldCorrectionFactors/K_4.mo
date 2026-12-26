@@ -9,6 +9,7 @@ function K_4 "Heated length factor"
 protected
   Real alpha;
 algorithm
+  assert(rho_lsat > rho_vsat, "Factor 4 needs the densities of saturated liquid and vapor: give rho_lsat and rho_vsat, with rho_lsat > rho_vsat");
   alpha := x_abs*rho_lsat/(x_abs*rho_lsat + (1 - x_abs)*rho_vsat);
   if L_htd/D_hyd >= 5 then
     K := exp(D_hyd/L_htd*exp(2*alpha));

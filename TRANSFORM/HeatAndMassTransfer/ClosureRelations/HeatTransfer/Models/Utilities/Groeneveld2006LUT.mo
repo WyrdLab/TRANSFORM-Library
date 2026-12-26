@@ -95,6 +95,14 @@ protected
   constant SItf.MassFlux G_low=400 "Downward mass flux below which factor 8 acts";
   Modelica.Blocks.Interfaces.RealInput q_pool_y(unit="W/m2") "Value of q_pool, 0 without factor 8";
 equation
+  assert(not (use_Ks[1] or use_Ks[3] or use_Ks[4] or use_Ks[7]) or noEvent(D_hyd < 1),
+    "Factors 1, 3, 4 and 7 use D_hyd, which is 1 m (its default) or more: give the hydraulic diameter of the subchannel", AssertionLevel.warning);
+  assert(not use_Ks[2] or noEvent(D_htr < 1 and Pitch < 1),
+    "Factor 2 uses D_htr and Pitch, of which one is 1 m (its default) or more: give both", AssertionLevel.warning);
+  assert(not use_Ks[5] or noEvent(abs(q_BLA) > 1 and abs(q_local) > 1),
+    "Factor 5 uses q_BLA and q_local, of which one is 1 W/m2 (its default) or less: give both", AssertionLevel.warning);
+  assert(not use_Ks[6] or noEvent(abs(q_rc_avg) > 1 and abs(q_rc_max) > 1),
+    "Factor 6 uses q_rc_avg and q_rc_max, of which one is 1 W/m2 (its default) or less: give both", AssertionLevel.warning);
   q_table = noEvent(max(0, q.y));
   Ks[1] = if not use_Ks[1] then 1.0 else
     Internal.GroeneveldCorrectionFactors.K_1(D_hyd);
@@ -202,6 +210,7 @@ equation
 <li>Element 8 acts only on downward flow of less than 400 kg/(m2.s), which needs a negative <code>G</code>.</li>
 <li>With element 8 on, the critical heat flux has steps: at a quality of 0, because the source leaves the table unchanged for subcooled water but does not say where that begins (24 % at 7 MPa and -100 kg/(m2.s)), and where the flow turns from downward to upward.</li>
 <li>The table covers 0.1 to 21 MPa, 0 to 8000 kg/(m2.s) and thermodynamic qualities of -0.5 to 1. Outside, it is extrapolated linearly, but not below 0.</li>
+<li>A factor needs its inputs: their defaults of 1 only fill the dialog.</li>
 </ul>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
