@@ -15,14 +15,7 @@ protected
   SItf.NonDim K_turb;
   SI.ReynoldsNumber Re_center=3.5e3 "Re smoothing transition center";
   SI.ReynoldsNumber Re_width=200 "Re smoothing transition width";
-  // From Re = 2000 to 3000 a straight line between the points of the table can fall faster than Re^-2, so
-  // that the loss, K*Re^2, falls while the flow rises. There K follows Re^-1.9 through the point at 3000
-  constant SI.ReynoldsNumber Re_A=2000 "Start of the interval of the table";
-  constant SI.ReynoldsNumber Re_B=3000 "End of the interval of the table";
-  constant Real n=1.9 "Exponent of the steepest fall allowed";
-  SItf.NonDim K_A=K_suddenExpansion_LaminarAndTransition(crossAreas, Re_A, CFs[1]);
-  SItf.NonDim K_B=max(K_suddenExpansion_LaminarAndTransition(crossAreas, Re_B, CFs[1]), K_A*(Re_A/Re_B)^n)
-    "Value at Re_B; above the table where the table itself falls faster, at area ratios above 0.5";
+  constant SI.ReynoldsNumber Re_B=3000 "Last point of the table before the turbulent equation takes over";
 algorithm
   K_lam := K_suddenExpansion_LaminarAndTransition(
     crossAreas,
@@ -34,11 +27,9 @@ algorithm
     K_lam,
     Re - Re_center,
     Re_width);
-  // The loss always rises, at least with Re^0.1, so that every pressure difference has one flow
-  if Re >= Re_B then
-    K := max(K, K_B*(Re_B/Re)^n);
-  elseif Re > Re_A then
-    K := min(K_A + (K_B - K_A)*(Re - Re_A)/(Re_B - Re_A), K_B*(Re_B/Re)^n);
+  // The loss, K*Re^2, always rises, at least with Re^0.1, so that every pressure difference has one flow
+  if Re > Re_B then
+    K := max(K, K_suddenExpansion_LaminarAndTransition(crossAreas, Re_B, CFs[1])*(Re_B/Re)^1.9);
   end if;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Loss coefficient of a sudden expansion for laminar to turbulent flow [Idelchik2007, Diagram 4.1]: <code>K = (1 - A0/A1)^2</code> in turbulent flow, with the smaller area <code>A0</code> and the larger area <code>A1</code>; a table over the area ratio and the Reynolds number below. The loss of total pressure is <code>K*rho*v^2/2</code> with the velocity <code>v</code> in the smaller area.</p>
