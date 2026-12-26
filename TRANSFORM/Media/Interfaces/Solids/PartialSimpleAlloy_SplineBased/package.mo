@@ -36,11 +36,11 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
 
   redeclare function extends density
     "Return density as a function of the thermodynamic state record"
-  protected
-    Temperature T=if use_constantDensity then T_density else state.T;
   algorithm
+    // The choice stands in the call: with a protected variable for it Dymola 2026x returned d = 0 without a
+    // warning for a constant state (test: TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy in TRANSFORM-UnitTests).
     d := TRANSFORM.Math.cspline(
-        T,
+        if use_constantDensity then T_density else state.T,
         x_d,
         y_d,
         d_d);
