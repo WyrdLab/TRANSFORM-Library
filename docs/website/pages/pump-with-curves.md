@@ -139,7 +139,7 @@ $$h_b = h_a + \frac{W}{\dot m}$$
 - Give `dp_nominal`, `m_flow_nominal`, `N_nominal` and `d_nominal`. By default `d_nominal` is the density of the start values, so that a new start value changes the pump.
 - `FlowChar` is the head curve, by default a smooth curve through 2, 1 and 0 times the nominal head at 0, 1 and 1.5 times the nominal flow. Enter your points as volume flow in m³/s and head in m, in rising order of flow.
 - `EfficiencyChar` is by default a constant efficiency of 1. `PowerChar` is by default a constant power of 0 W, so choose one if you set `use_powerCharacteristic = true`.
-- Set `useSpeedScaling = true` in `Efficiency.QuadraticCurve` when the speed changes. Without it the flow is not scaled to the nominal speed before the efficiency is read.
+- `Efficiency.QuadraticCurve` follows the speed: it is read at the flow divided by the relative speed. `useSpeedScaling = false` reads it at the flow itself.
 
 ### Set point
 

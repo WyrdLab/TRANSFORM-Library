@@ -3,7 +3,7 @@ title: PID controller
 class: TRANSFORM.Controls.LimPID
 kind: component
 summary: These controllers move an output, such as a heater power or a valve opening, until a measurement reaches its set point. `LimPID` works as P, PI, PD or PID controller and keeps its output between two limits. It also has a feed forward input, an output bias and a reset.
-limit: The defaults for `k`, `Ti` and `Td` fit no plant, so set them. A controller with a derivative part also needs a start value; without one, its output jumps at the start of the run, which can shift the integral part for a long time.
+limit: The defaults for `k`, `Ti` and `Td` fit no plant, so set them.
 scope:
   code: Closed loop next to the controller of the Modelica Standard Library, start at a given output or integral
   calculation: No refinement of the time step recorded
@@ -42,11 +42,25 @@ checks:
   test: TRANSFORMTest.Controls.Integral_StartAndOff
   vars: ["unitTests.x[4]"]
   page: pid-controllers
+- kind: code
+  what: "Output of `LimPID` as PID and PD controller and without a derivative time, and of `PID_Control2`, with the default start: the measurement starts at 499 and rises steadily, for 3 s"
+  reference: Solution of the equations by hand
+  test: TRANSFORMTest.Controls.PID_DerivativeStart
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[4]", "unitTests.x[5]"]
+  unit: "1"
+  page: pid-controllers
+- kind: code
+  what: "The same with a given `xd_start`"
+  reference: Solution of the equations by hand
+  test: TRANSFORMTest.Controls.PID_DerivativeStart
+  vars: ["unitTests.x[3]", "unitTests.x[6]"]
+  unit: "1"
+  page: pid-controllers
 not_covered: |
   - `LimPID` that starts with `InitialOutput` or `SteadyState`.
   - The output at its limits, together with the default `derMeas = true`.
   - The value after a reset, and the feed forward input.
-  - A PD controller, and the factor `k_m` with a derivative part.
+  - A PD controller in a closed loop.
 references:
 - {key: Astrom1995, text: "K. J. Åström, T. Hägglund. *PID Controllers: Theory, Design, and Tuning.* Instrument Society of America, 2nd edition, 1995. Chapter 3."}
 ---
@@ -112,12 +126,12 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 
 | `initType` | Start |
 | --- | --- |
-| `NoInit` (default) | `xi_start` and `xd_start` are only proposals. If nothing else fixes the states, the run starts from them. |
+| `NoInit` (default) | $I$ starts from `xi_start` if nothing else fixes it. The derivative part is 0, unless you give an `xd_start` other than 0. |
 | `InitialState` | $I$ is `xi_start`, and $z$ belongs to `xd_start`. |
 | `InitialOutput` | The output is `y_start`, and the derivative part is 0. Choose a value between the limits; at a limit the integral part is not determined. Needs an integral part, otherwise the run does not start. |
 | `SteadyState` | No part of the controller changes. With an integral part, and away from the limits, the control error is then 0, and the plant must leave a state free for this. |
 
-**A controller with a derivative part starts with a jump when nothing is set.** The filter starts at `xd_start = 0`, so the controller sees the whole measurement as a sudden change. For a temperature of 499 K with `k = 2` and `Nd = 10`, the output without limits starts at -9978 in place of 2. With limits the jump also shifts the integral part, by up to about $k_m u_m\, T_d/(N_i T_i)$, and that error goes away only slowly. Use `InitialOutput`, or `InitialState` with `xd_start` equal to the start value of $k_m u_m$. With `derMeas = false`, `xd_start` is the start value of $w_d k_s u_s - k_m u_m$ in `LimPID` and of the control error in `PID_Control2`.
+`xd_start` is a value of the input of the derivative part: of $k_m u_m$ with `derMeas = true`; with `derMeas = false` of $w_d k_s u_s - k_m u_m$ in `LimPID` and of the control error in `PID_Control2`. A value that does not belong to the first measurement makes the output jump by up to $k N_d$ times the difference. With limits the jump also shifts the integral part, and that error goes away only slowly.
 
 ### Feed forward and reset
 

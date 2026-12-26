@@ -69,6 +69,12 @@ checks:
   test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
   vars: ["unitTests.x[2]", "unitTests.x[5]"]
   page: pump-flow-curve-check-valve
+- kind: code
+  what: "`Efficiency.QuadraticCurve` while speed and flow fall together to zero, and with a constant flow driven through a pump that slows down"
+  reference: Affinity laws and the parabola through three points, by hand
+  test: TRANSFORMTest.Fluid.Machines.PumpEfficiency_LowSpeed
+  vars: ["unitTests.x[1]", "unitTests.x[4]"]
+  page: pump-efficiency-curves
 not_covered: |
   - Measurements of a real pump.
   - A head curve that first rises with flow.
@@ -112,7 +118,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 
   With `Trimmed` the exponent 4 becomes 0. $H_0$ must be above $H_{nom}$. Below `V_flow_small`, 1 % of the nominal flow, the second term becomes linear in the flow.
 
-- **`Efficiency.QuadraticCurve`.** $f_\eta$ is the quadratic through three points. By default it is read without the division by $n$; `useSpeedScaling = true` adds it and keeps the efficiency between 0 and 1.
+- **`Efficiency.QuadraticCurve`.** $f_\eta$ is the quadratic through three points. The efficiency is kept between 0 and 1. With `useSpeedScaling = false` it is read without the division by $n$ and without these limits.
 - **`Power.PerformanceCurve`.** With `useDensityScaling = true`, $W$ is also multiplied by $\rho/\rho_{nom}$, with the density of the fluid in the pump.
 
 ## Assumptions and limits
@@ -149,7 +155,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 | `Power.PerformanceCurve` | 1.5, 1 and 0.75 times the nominal hydraulic power |
 
 - `Efficiency.Constant` is 1 and `Power.Constant` is 0 W unless you set them.
-- Set `useDensityScaling = true` when the density of the fluid changes, and `useSpeedScaling = true` when the speed changes.
+- Set `useDensityScaling = true` when the density of the fluid changes.
 
 ## Example
 

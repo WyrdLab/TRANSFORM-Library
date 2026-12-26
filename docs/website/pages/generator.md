@@ -144,7 +144,7 @@ A grid of fixed frequency gives the start speed too. Do not fix a speed there wi
 
 ### `Generator_Basic`
 
-Enter `omega_nominal` in rad/s. The default, 314 rad/s, is 2998.5 rpm and not exactly 3000. It fixes the angle of the shaft at 0 at the start, so no other part of the shaft may fix it. Do not connect a second component that sets the speed.
+Enter `omega_nominal` in rad/s. The default is 3000 rpm. The component fixes the angle of the shaft at 0 at the start, so no other part of the shaft may fix it. Do not connect a second component that sets the speed.
 
 ## Example
 

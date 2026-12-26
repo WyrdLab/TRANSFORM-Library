@@ -104,7 +104,7 @@ For a cooler do not use a negative `k` with `directActing = true`: the controlle
 
 Switching off does not reset the integral part. While the controller is off, the integral part only moves until the hidden output lies within the limits, so in the example it rises to about `yMin/k`. The next start adds the proportional part to what is there. In the example the first start gives 0.51 and not 0.3. For the lowest output at each start, use a P controller with a small `k`.
 
-The start values work as in [`LimPID`](LimPID.html), and a controller with a derivative part needs them. With `InitialOutput`, `y_start` must lie between `yMin` and `yMax`, although the output is 0 while the controller is off.
+The start values work as in [`LimPID`](LimPID.html). With `InitialOutput`, `y_start` must lie between `yMin` and `yMax`, although the output is 0 while the controller is off.
 
 ## Example
 

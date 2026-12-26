@@ -162,7 +162,7 @@ The rows for metals are from [Tanabe1984] and [Causey2012]; for Sieverts' law, t
 | Partial pressure | Not an input: the coefficients do not depend on it | |
 
 - **`ExponentialInverseTemperature`** has rows that are fitted to those of `ExponentialTemperature`. They are equal at 800 and 1000 K, 17 % lower (hydrogen) and 20 % higher (hydrogen fluoride) at 700 K, and 11 % lower and 12 % higher at 1100 K. Use the original.
-- **Atoms or molecules.** The rows for Sieverts' law count moles of H₂. Use solubilities of both sides of an interface that count the same; counted in atoms the values are twice as large. Row 9, nickel, is not certain: its source does not say what it counts, and at 1000 K it is three times row 16.
+- **Atoms or molecules.** The rows for Sieverts' law count moles of H₂. Use solubilities of both sides of an interface that count the same; counted in atoms the values are twice as large. Row 9, nickel, is less certain: its source does not say what it counts. It is read as atoms, which agrees within 6 % with the permeability of [Louthan1975]. At 1000 K it is 1.6 times row 16.
 - **Vanadium,** row 13, does not follow Sieverts' law exactly, because the coefficient rises with the content. The row is 34 to 40 % low at 50 to 185 ppm of hydrogen by weight, from 1073 to 1273 K [Charlot1972].
 - **Tritium with data for hydrogen.** The rows for metals belong to hydrogen. A heavier isotope diffuses more slowly. No correction is made.
 - **Surface.** Oxide layers and a slow surface reaction can reduce the flow through a wall. They are not part of these models.
