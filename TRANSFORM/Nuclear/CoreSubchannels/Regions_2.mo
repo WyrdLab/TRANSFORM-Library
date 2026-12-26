@@ -160,8 +160,7 @@ model Regions_2
   // Fuel Initialization
   parameter SI.Temperature T_start_1=Material_1.T_default "Fuel temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
-  // The layers of a pin share the nodes at their boundaries, so all start temperatures default to that of the fuel
-  parameter SI.Temperature T_start_2=Material_1.T_default "Cladding temperature"
+  parameter SI.Temperature T_start_2=Material_2.T_default "Cladding temperature"
     annotation (Dialog(tab="Fuel Element Initialization",group="Reference Temperatures for Start Values"));
   parameter SI.Temperature Ts_start_1[geometry.nRs[1],geometry.nV]=fill(
       T_start_1,
