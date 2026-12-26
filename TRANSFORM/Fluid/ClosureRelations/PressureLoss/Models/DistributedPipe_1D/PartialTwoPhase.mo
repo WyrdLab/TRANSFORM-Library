@@ -27,7 +27,7 @@ partial model PartialTwoPhase "Base pipe flow model for two-phase media"
 //     annotation (Placement(transformation(extent={{-80,-100},{-60,-80}})));
   TRANSFORM.Fluid.ClosureRelations.VoidFraction.HeldFluid heldFluid(
     redeclare final package Medium = Medium,
-    redeclare final model VoidFraction = VoidFraction,
+    redeclare model VoidFraction = VoidFraction,
     final n=nHeld,
     final ps=ps_held,
     final hs=hs_held,

@@ -1,7 +1,7 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model NominalLoss "Quadratic pressure loss model set by a nominal operating point"
   extends BaseClasses.PartialResistance(
-    x_flow=if from_dp then dp else m_flow,
+    x_flow=if from_dp then dp/dp_unit else m_flow/m_flow_unit,
     x_flow_smooth=if from_dp then 1e-3 else 1e-6);
   parameter Boolean from_dp=true "= true to use m_flow = f(dp), false dp = f(m_flow)"
     annotation (Dialog(tab="Advanced"));
@@ -19,6 +19,9 @@ model NominalLoss "Quadratic pressure loss model set by a nominal operating poin
     "Nominal inlet temperature";
   SI.Density d(start=100.0) "Inlet density";
   SI.Temperature T(start=T_nominal) "Inlet temperature";
+protected
+  constant SI.PressureDifference dp_unit=1 "Takes the unit off dp";
+  constant SI.MassFlowRate m_flow_unit=1 "Takes the unit off m_flow";
 initial equation
   // Only with the default p_nominal and T_nominal: a rated state that is given may be far from the start
   assert(abs(p_nominal - 1e5) > 1 or abs(T_nominal - 298.15) > 1e-3 or (d < 5*d_nominal and d > d_nominal/5), "NominalLoss: d_nominal is more than 5 times larger or smaller than the density of the arriving fluid. By default it is the density at 1 bar and 25 degC. Set p_nominal and T_nominal, or d_nominal, to the state in which m_flow_nominal gives dp_nominal.",
