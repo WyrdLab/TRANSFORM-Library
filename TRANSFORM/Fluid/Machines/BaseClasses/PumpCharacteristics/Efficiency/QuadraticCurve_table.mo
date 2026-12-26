@@ -21,7 +21,7 @@ equation
 
   // Outside the data the flow is held at the nearest end, so eta holds its end value. The limit is for a pump at rest
   eta = max(0.0,min(1.0,affinityLaw_efficiency*TRANSFORM.Math.quadraticCurve(
-    noEvent(min(max(V_flow/(max(abs(N/N_nominal), 1e-6)*(diameter/diameter_nominal)^n_D), min(V_flow_curve)), max(V_flow_curve))),
+    noEvent(min(max(V_flow/((if abs(N/N_nominal) < 1e-6 then 1e-6 else N/N_nominal)*(diameter/diameter_nominal)^n_D), min(V_flow_curve)), max(V_flow_curve))),
     V_flow_curve,
     eta_curve)));
 

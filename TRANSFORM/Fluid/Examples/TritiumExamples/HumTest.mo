@@ -84,10 +84,8 @@ model HumTest "Tritium extraction from FLiBe through a permeator tube wall"
         origin={10,70})));
   TRANSFORM.Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation
     kS(
-    kS0=0.953,
-    deltaH=10.7e3,
     T=973.15,
-    iTable={9}) "kS0=0.953,deltaH= 10.7e3"
+    iTable={9}) "Hydrogen in nickel"
     annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
   TRANSFORM.Media.ClosureModels.HenrysLawCoefficient.Models.ExponentialTemperature
     kH(iTable={1}, T=973.15)

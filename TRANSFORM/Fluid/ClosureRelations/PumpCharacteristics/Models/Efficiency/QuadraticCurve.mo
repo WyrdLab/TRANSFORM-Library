@@ -21,7 +21,7 @@ equation
     // useSpeedScaling, to the nominal speed (flow ~ N, with a lower limit for a pump at rest).
     // Outside the data the flow is held at the nearest end, so eta holds its end value.
     eta = if useSpeedScaling then max(0.0, min(1.0, TRANSFORM.Math.quadraticCurve(noEvent(min(max(
-      V_flow/(max(abs(N/N_nominal), 1e-6)*(diameter/diameter_nominal)^n_D), min(V_flow_curve)), max(V_flow_curve))),
+      V_flow/((if abs(N/N_nominal) < 1e-6 then 1e-6 else N/N_nominal)*(diameter/diameter_nominal)^n_D), min(V_flow_curve)), max(V_flow_curve))),
       V_flow_curve, eta_curve))) else TRANSFORM.Math.quadraticCurve(noEvent(min(max(V_flow/(diameter/
       diameter_nominal)^n_D, min(V_flow_curve)), max(V_flow_curve))), V_flow_curve, eta_curve);
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
