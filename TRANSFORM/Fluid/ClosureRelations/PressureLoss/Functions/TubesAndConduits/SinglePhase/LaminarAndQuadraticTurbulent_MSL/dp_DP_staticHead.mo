@@ -21,7 +21,7 @@ protected
   Real Delta = roughness/diameter "Relative roughness";
   SI.ReynoldsNumber Re1 = min(745*exp(if Delta <= 0.0065 then 1 else 0.0065/Delta), IN_con.Re_turbulent)
     "Boundary between laminar regime and transition";
-  SI.ReynoldsNumber Re2 = IN_con.Re_turbulent
+  SI.ReynoldsNumber Re2 = Internal.Re_quadratic(Re1, IN_con.Re_turbulent, Delta)
     "Boundary between transition and turbulent regime";
   SI.MassFlowRate m_flow_a
     "Upper end of regularization domain of the dp(m_flow) relation";
@@ -100,7 +100,7 @@ algorithm
 <ul>
 <li>For flows up to <code>m_flow_small</code> in either direction a smooth curve replaces the law, also with equal densities and no height. The two agree if the static heads of the two directions are equal and the loss there is proportional to the flow, as in laminar flow; if the loss rises faster than the flow, the curve gives a larger loss near zero flow. Keep <code>m_flow_small</code> well below the flows that matter. At zero flow the result is the mean of the static heads of the two directions. With the denser fluid at the upper port the curve reaches further: <code>m_flow_small</code> beyond the flow whose friction equals the difference of the two heads.</li>
 <li>There it is in general not the inverse of <code>dp_MFLOW_staticHead</code>.</li>
-<li>In smooth pipes the pressure loss falls over a part of the transition, so that several flows have the same loss: below a relative roughness of about 7e-5 with <code>Re_turbulent = 4000</code> and of about 3e-3 with 2300. Set a higher <code>Re_turbulent</code> there, or use <code>LaminarTurbulent_MSLDetailed</code>.</li>
+<li>In smooth pipes the quadratic law starts later than <code>Re_turbulent</code>, where the loss rises with the flow over the whole transition: below a relative roughness of 7.4e-5 with <code>Re_turbulent = 4000</code> (at 1e-6 from a Reynolds number of 6238 on) and below 3e-3 with 2300.</li>
 <li>The friction factor is that of an infinite Reynolds number. At moderate Reynolds numbers, above all in smooth pipes, true friction is higher.</li>
 <li>For circular pipes only: friction follows from the diameter, and the cross-sectional areas in <code>IN_con</code> are not used.</li>
 </ul>
