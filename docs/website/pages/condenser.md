@@ -33,10 +33,12 @@ checks:
   unit: "%"
   page: gravity
 - kind: code
-  what: "Pressure at the drain of `Condenser2`, while the gravity changes"
-  reference: Static head, density times gravity times level
+  what: "Pressure at the drain of `Condenser2` above that of the steam, while gravity doubles"
+  reference: "$\\rho g$ times the level, by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly
-  result: "Within 10⁻⁶ of the head."
+  vars: ["unitTests.x[2]"]
+  scale: 100
+  unit: "%"
   page: gravity
 - kind: code
   what: "Pressure in `Condenserold`, lying and standing, while steam flow and coolant temperature change"
