@@ -16,7 +16,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
   constant SpecificEntropy reference_s
     "Specific entropy in reference conditions";
   constant Boolean constantJacobian
-    "= true to take specificHeatCapacityCv at reference_T, false at the temperature of the state";
+    "= true to take specificHeatCapacityCv at reference_T and reference_d, false at the temperature and density of the state";
 
   redeclare record ThermodynamicState
     "A selection of variables that uniquely defines the thermodynamic state"
@@ -266,7 +266,7 @@ one, which would require a numeric solution.
 <li>The specific heat capacity at constant pressure (cp) is constant</li>
 <li>The slopes of the density in temperature and in pressure are constant</li>
 <li>Pressure and temperature are used as states</li>
-<li>The influence of density on specific enthalpy (h), entropy (s) and heat capacity (cv) at constant volume is neglected.</li>
+<li>The influence of density on specific enthalpy (h) and entropy (s) is neglected.</li>
 </ul>
 <p>
 That means that the density is a linear function in temperature and in pressure. Its derivatives are constant: -beta_const*reference_d
@@ -303,7 +303,7 @@ the assumptions above.</li>
 <li>The functions density_derp_h, density_derh_p, density_derp_T and density_derT_p are the exact derivatives of the
 linear density. They do not depend on the state, so they can be evaluated at compile time.</li>
 <li>If the flag <b>constantJacobian</b> is set to true in the package, specificHeatCapacityCv is evaluated at the reference
-temperature and is constant too; with false it is evaluated at the temperature of the state.</li>
+temperature and density and is constant too; with false it is evaluated at the temperature and density of the state.</li>
 <li>For inverse functions using other inputs than the states (e.g pressure p and specific enthalpy h),
 the inversion is using the reference state whenever that is necessary to achieve a symbolic inversion.</li>
 </ul>
