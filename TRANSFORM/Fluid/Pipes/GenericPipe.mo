@@ -287,36 +287,26 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
       exposeState_a and exposeState_b then {m_flows_start[i] for i in 1:nV}/nParallel elseif
       exposeState_a and not exposeState_b then {m_flows_start[i] for i in 2:nV + 1}/nParallel
        else {m_flows_start[i] for i in 2:nV}/nParallel "Start mass flow rate of each flow segment, one pipe";
+  // Each wall temperature starts at the value of the volume that it equals: a tool may take the start of either
+  final parameter SI.Temperature[nV] Ts_wall_start=if use_Ts_start then Ts_start else {Medium.temperature_phX(
+      ps_start[i],
+      hs_start[i],
+      Xs_start[i, 1:Medium.nXi]) for i in 1:nV} "Start wall temperatures";
   final parameter SI.Temperature[nFM + 1] Ts_wallFM_start=if useLumpedPressure then if not
-      exposeState_a and not exposeState_b then cat(
+      exposeState_a and not exposeState_b then {Ts_wall_start[1],Ts_wall_start[iLumped],Ts_wall_start[nV]}
+       elseif exposeState_a and exposeState_b then {Ts_wall_start[1],Ts_wall_start[nV]} elseif
+      exposeState_a then {Ts_wall_start[iLumped],Ts_wall_start[nV]} else {Ts_wall_start[1],Ts_wall_start[iLumped]}
+       else if not exposeState_a and not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) elseif not exposeState_a then cat(
       1,
-      {T_a_start},
-      {T_b_start}) else if not exposeState_a and not exposeState_b then if nV == 1 then cat(
+      {Ts_wall_start[1]},
+      Ts_wall_start) elseif not exposeState_b then cat(
       1,
-      {T_a_start},
-      {0.5*(T_a_start + T_b_start)},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) elseif not exposeState_a and exposeState_b then if nV == 1 then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {T_a_start},
-      {Ts_start[i] for i in 1:nV}) elseif exposeState_a and not exposeState_b then if nV == 1
-       then cat(
-      1,
-      {T_a_start},
-      {T_b_start}) else cat(
-      1,
-      {Ts_start[i] for i in 1:nV},
-      {T_b_start}) else {Ts_start[i] for i in 1:nV} "Start wall temperatures for flowModel";
+      Ts_wall_start,
+      {Ts_wall_start[nV]}) else Ts_wall_start "Start wall temperatures for flowModel";
   Medium.ThermodynamicState state_a "State defined by the volume outside port_a";
   Medium.ThermodynamicState state_b "State defined by the volume outside port_b";
   // Flow quantities
@@ -328,7 +318,7 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
     "Trace substance flow rates across segment boundaries";
   SI.Velocity[nV] vs={0.5*(m_flows[i] + m_flows[i + 1])/mediums[i].d/geometry.crossAreas[i]
       for i in 1:nV} "Mean velocity in each volume";
-  SI.Temperature[nV] Ts_wall(start=Ts_start)
+  SI.Temperature[nV] Ts_wall(start=Ts_wall_start)
     "Wall temperature, or fluid temperature without heat transfer";
   SI.Power[nV] Wb_flows "Mechanical power, p*der(V) etc.";
   HeatAndMassTransfer.Interfaces.HeatPort_Flow heatPorts[nV] if use_HeatTransfer "Heat ports at the heat transfer surfaces" annotation (
