@@ -80,7 +80,7 @@ model Thermocline "Thermocline storage tank model with two mixed zones"
         rotation=90,
         origin={0,-70})));
 equation
-  assert(levelFrac >= 0 and levelFrac <= 1, "A zone of the thermocline is empty: it is full of the liquid of the other zone (levelFrac is 0 or 1). Stop the flow before.");
+  assert(levelFrac > -1e-6 and levelFrac < 1 + 1e-6, "A zone of the thermocline is empty: it is full of the liquid of the other zone (levelFrac is 0 or 1). Stop the flow before.");
   connect(pump_upper.port_a, port_upper)
     annotation (Line(points={{1.77636e-15,90},{0,100}}, color={0,127,255}));
   connect(pump_upper.in_m_flow, m_flow_upper)

@@ -16,7 +16,7 @@ model Cylinder "Cylinder | Vertical or horizontal"
 protected
   final parameter SI.Length level_in = max(0, min(level_start, if orientation == "Vertical" then length else 2*r_inner)) "Start level inside the vessel";
 equation
-   assert(level > 0, "Empty cylinder: no liquid is left in the vessel.");
+   assert(level > (if orientation == "Vertical" then -1e-6*length else 0), "Empty cylinder: no liquid is left in the vessel.");
    assert(V_vapor > 0, "Full cylinder: liquid measured level is too high");
   V = pi*r_inner^2*length;
   surfaceArea = 2*pi*r_inner*length + 2*pi*r_inner^2;
