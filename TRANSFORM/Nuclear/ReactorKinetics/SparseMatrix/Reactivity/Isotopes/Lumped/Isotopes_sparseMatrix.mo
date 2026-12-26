@@ -34,7 +34,8 @@ protected
 
   final parameter Real SigmaA_start=TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Functions.fissileAmount(
     sum(data.nus[1]*data.sigmasF[k]*mCs_start[data.actinideIndex[k]] for k in 1:data.nA)) "SigmaA at the start; the function stops the run if it is zero";
-  Real SigmaA = sum({data.nus[1]*data.sigmasF[k]*mCs[data.actinideIndex[k]] for k in 1:data.nA});
+  Real SigmaA = TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Functions.fissileAmount(
+    sum({data.nus[1]*data.sigmasF[k]*mCs[data.actinideIndex[k]] for k in 1:data.nA})) "The function stops the run when the fuel is used up";
 
 equation
   for j in 1:nC loop
