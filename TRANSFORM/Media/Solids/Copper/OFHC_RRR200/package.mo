@@ -81,13 +81,13 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
-    redeclare function extends linearExpansionCoefficient
+    redeclare replaceable function extends linearExpansionCoefficient
       "Linear expansion coefficient"
     algorithm
       alpha := 17.7e-6;
     end linearExpansionCoefficient;
 
-    redeclare function extends electricalResistivity
+    redeclare replaceable function extends electricalResistivity
       "Electrical resistivity: cubic spline through the table, held at its end points outside it"
     algorithm
       // The former degree-2 polynomial fit of this table was 41 % low at 50 K (0.033e-8 instead

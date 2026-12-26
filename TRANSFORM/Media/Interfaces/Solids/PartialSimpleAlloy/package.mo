@@ -27,7 +27,7 @@ partial package PartialSimpleAlloy "Material properties based on tables"
     MM = MM_const;
   end BaseProperties;
 
-  redeclare function extends setState_T
+  redeclare replaceable function extends setState_T
     "Returns state record, given temperature"
   algorithm
     state := ThermodynamicState(T=T);
@@ -36,7 +36,7 @@ partial package PartialSimpleAlloy "Material properties based on tables"
     annotation (Inline=true, smoothOrder=3);
   end setState_T;
 
-  redeclare function extends setSmoothState
+  redeclare replaceable function extends setSmoothState
     "Return thermodynamic state so that it smoothly approximates: if x > 0 then state_a else state_b"
   algorithm
     state := ThermodynamicState(T=Modelica.Media.Common.smoothStep(
@@ -47,21 +47,21 @@ partial package PartialSimpleAlloy "Material properties based on tables"
     annotation (Inline=true, smoothOrder=3);
   end setSmoothState;
 
-  redeclare function extends temperature
+  redeclare replaceable function extends temperature
     "Return temperature as a function of the thermodynamic state record"
   algorithm
     T := state.T;
     annotation (Inline=true, smoothOrder=2);
   end temperature;
 
-  redeclare function extends specificInternalEnergy
+  redeclare replaceable function extends specificInternalEnergy
     "Return specific internal energy as a function of the thermodynamic state record"
   algorithm
     u := specificEnthalpy(state);
     annotation (Inline=true, smoothOrder=2);
   end specificInternalEnergy;
 
-  redeclare function extends molarMass "Molar mass"
+  redeclare replaceable function extends molarMass "Molar mass"
   algorithm
     MM := MM_const;
     annotation (Inline=true, smoothOrder=2);
@@ -70,9 +70,22 @@ partial package PartialSimpleAlloy "Material properties based on tables"
 <p>Base of a solid material whose properties depend only on the temperature. To make a material, extend it and give</p>
 <ul>
 <li><code>mediumName</code>, <code>T_min</code> and <code>T_max</code>: a model stops with a message when the temperature leaves this range;</li>
-<li>the functions <code>density</code>, <code>specificHeatCapacityCp</code>, <code>specificEnthalpy</code> and <code>thermalConductivity</code> of <code>state.T</code>, written as <code>redeclare function extends</code>.</li>
+<li>the functions <code>density</code>, <code>specificHeatCapacityCp</code>, <code>specificEnthalpy</code> and <code>thermalConductivity</code> of <code>state.T</code>, written as <code>redeclare replaceable function extends</code>.</li>
 </ul>
 <p>The enthalpy is the integral of the heat capacity from <code>T_reference</code> (25 &deg;C) plus <code>h_reference</code> (0). The internal energy is equal to the enthalpy.</p>
+<p>To change one property of a material, extend the material and give the function anew, in full:</p>
+<pre>package IrradiatedUO2
+  extends TRANSFORM.Media.Solids.UO2(mediumName=\"IrradiatedUO2\");
+  redeclare function thermalConductivity
+    extends Modelica.Icons.Function;
+    input ThermodynamicState state;
+    output ThermalConductivity lambda;
+  algorithm
+    lambda := 1/(0.12 + 2.5e-4*state.T);
+    annotation (Inline=true, smoothOrder=2);
+  end thermalConductivity;
+end IrradiatedUO2;</pre>
+<p>With another heat capacity give the enthalpy that belongs to it too.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The molar mass is 0.1 kg/mol unless the material sets <code>MM_const</code>.</li>

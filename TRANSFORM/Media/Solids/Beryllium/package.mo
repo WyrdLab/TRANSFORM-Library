@@ -18,7 +18,7 @@ package Beryllium "Pure natural Beryllium"
     constant Real G[2] = { 30.06007,  40.76178};
     constant Real H[2] = {  0.000000,  0.000000};
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   protected
             Real t = state.T/1000;
@@ -29,20 +29,20 @@ package Beryllium "Pure natural Beryllium"
     h := h_reference + TRANSFORM.Math.spliceTanh(h_hi,h_lo,state.T-trans,100)*1000/MM_const; // h_lo and h_hi are in kJ/mol
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 1850;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): the value at 0 K is held below it (see SS316).
     lambda := 202.5 - 0.1723*max(state.T, 0) + 5.467e-5*max(state.T, 0)^2;
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   protected
             Real t = state.T/1000;

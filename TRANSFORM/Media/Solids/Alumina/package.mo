@@ -8,7 +8,7 @@ package Alumina "Alumina Al2-O3"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     // Integral of the heat capacity below
@@ -16,13 +16,13 @@ package Alumina "Alumina Al2-O3"
       + 411/0.006*(exp(-0.006*(state.T-273.15)) - exp(-0.006*(T_reference-273.15)));
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 3950; //kg/m^3
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): below 0 K this fit divides by zero at -243 K and is negative below it, where a solver searching for a start
@@ -31,7 +31,7 @@ package Alumina "Alumina Al2-O3"
     lambda := 5.85 + 15360*exp(-0.002*(max(state.T, 0)-273.15))/((max(state.T, 0)-273.15)+516); //W/m*K
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 1117+0.14*(state.T-273.15)-411*exp(-0.006*(state.T-273.15)); //(J/kg*k)

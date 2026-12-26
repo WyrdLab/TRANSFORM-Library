@@ -13,13 +13,13 @@ package ZircHydride "ZrH1.89"
     constant Real B = 0.1166;
     constant Real C = -4.54e-5;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + (A*(state.T - T_reference) + B/2*(state.T^2 - T_reference^2) + C/3*(state.T^3 - T_reference^3))/MM_const;
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
     //Uses function for X>1.6
     //For X<1.6, use d:=1/(0.1541+0.0145*X)
@@ -27,14 +27,14 @@ package ZircHydride "ZrH1.89"
     d := 1/(0.1706 + 0.0042*X)*1000;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): the value at 0 K is held below it (see SS316).
     lambda := 1000/(31.147 - 7.678e-3*max(state.T, 0) + 2.1452e-5*max(state.T, 0)^2);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := (A + B*state.T + C*state.T^2)/MM_const;

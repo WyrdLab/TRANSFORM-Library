@@ -17,13 +17,13 @@ package UN "UN: Uranium Mononitride"
     constant Real h0 = (51.14*theta)/(exp(theta/T_reference)-1)+4.746e-3*T_reference^2+1.4609e7*exp(-18081/T_reference)
       "Integral of the heat capacity at T_reference in J/mol";
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + ((51.14*theta)/(exp(theta/state.T)-1)+4.746e-3*state.T^2+1.4609e7*exp(-18081/state.T)-h0)/MM_const;
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -32,13 +32,13 @@ package UN "UN: Uranium Mononitride"
     d:= (14.42-2.779e-4*T-4.897e-8*T^2)*1000;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     lambda := min(1.864*exp(-2.14*porosity)*state.T^0.361,29.5);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := (51.14*(theta/state.T)^2*exp(theta/state.T)/(exp(theta/state.T)-1)^2+9.491e-3*state.T+2.6415e11/state.T^2*exp(-18081/state.T))/MM_const;

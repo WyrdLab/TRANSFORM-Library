@@ -30,7 +30,7 @@ partial package PartialSimpleAlloy_TableBased "Material properties based on tabl
       tableConductivity[:, 2],
       npolConductivity) else zeros(npolConductivity + 1);
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Return density as a function of the thermodynamic state record"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;

@@ -34,7 +34,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
       y=y_lambda,
       ensureMonotonicity=false);
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Return density as a function of the thermodynamic state record"
   algorithm
     // The choice stands in the call: with a protected variable for it Dymola 2026x returned d = 0 without a
@@ -47,7 +47,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
     annotation (Inline=true, smoothOrder=1);
   end density;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
   algorithm
     // Written with functions that take the whole tables, never slices such as y_cp[1:i]: for a fixed T
@@ -66,7 +66,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity at constant volume (or pressure) of medium"
   algorithm
     cp := TRANSFORM.Math.cspline(
@@ -77,7 +77,7 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
     annotation (Inline=true, smoothOrder=1);
   end specificHeatCapacityCp;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Return thermal conductivity as a function of the thermodynamic state record"
   algorithm
     // max(state.T, 0): below 0 K this fit is extrapolated (Molybdenum and Tungsten tables start at 0 W/(m.K) at 0 K and go negative), where a solver searching for a start

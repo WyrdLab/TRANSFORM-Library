@@ -10,26 +10,26 @@ package Rhenium "Pure natural Rhenium"
     constant Real A = 3.023e-2;
     constant Real B = 5.81e-6;
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + (A*(state.T - T_reference) + B/2*(state.T^2 - T_reference^2))*4186.8;
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 20800;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): the value at 0 K is held below it, away from the pole at -150 K (see SS316).
     lambda := 31.424 + 6.266e-3*max(state.T, 0) + 1.2609e-6*max(state.T, 0)^2 + 6542/(max(state.T, 0) + 150);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := (A + B*state.T)*4186.8;
