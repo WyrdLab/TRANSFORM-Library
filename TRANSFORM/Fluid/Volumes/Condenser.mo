@@ -276,7 +276,7 @@ equation
 <ul>
 <li>The vapor above the liquid holds no mass or energy unless <code>use_VaporMass=true</code>. Without it, steady states are right, but with little liquid the pressure changes too fast.</li>
 <li>With <code>use_VaporMass=true</code> the tubes are taken as above the liquid: their volume is not filled with vapor. The level does not depend on them.</li>
-<li>The coolant in the tubes is one mixed volume: its outlet temperature drives the heat transfer, not a log mean temperature difference. This gives too little heat transfer when the coolant warms up much.</li>
+<li>The coolant in the tubes is one mixed volume: its outlet temperature drives the heat transfer, not a log mean temperature difference. This gives too little heat transfer, and so too high a pressure, when the coolant warms up much. <code>Condenser2</code> is closer in a steady state.</li>
 </ul>
 <h4>Use</h4>
 <ul>

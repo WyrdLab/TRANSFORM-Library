@@ -29,13 +29,19 @@ checks:
   vars: ["unitTests.x[4]"]
   page: parallel-components
 - kind: code
+  what: "Concentration of two substances in four parallel volumes fed by `MassFlow`"
+  reference: Mole balance, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_GivenProperties
+  vars: ["unitTests.x[8]", "unitTests.x[9]"]
+  page: lumped-solids
+- kind: code
   what: "Concentration behind a resistance that ends at a closed port, `AdiabaticMass_multi` and `Concentration`"
   reference: Concentration of the other side
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Convection_GivenCoefficients
   vars: ["unitTests.x[3]"]
   page: given-coefficients
 not_covered: |
-  - `MassFlow` and `AdiabaticMass` with one port. Their equations are those of the classes with several ports.
+  - `MassFlow` with an input signal, and `AdiabaticMass` with one port.
 ---
 ## Choosing
 
@@ -65,23 +71,23 @@ For each substance, $C$ is the concentration in mol/m³ and $J$ the molar flow i
 ## Assumptions and limits
 
 - **Unit.** Despite the name, `MassFlow` takes mol/s, not kg/s. Divide a mass flow by the molar mass.
-- **Sign.** A positive `n_flow` flows **into the connected component**.
-- **No limit on the amount.** `MassFlow` with a negative value takes a substance out even when none is left; the concentration then goes below zero and the run goes on. OpenModelica writes a line to its log.
+- **Sign.** A positive `n_flow` or `n_flow_ext` flows **into the connected component**. In the result, `port.n_flow` of the boundary then is negative.
+- **No limit on the amount.** `MassFlow` with a negative value takes a substance out even when none is left; the concentration of a volume then goes below zero and the run goes on.
 - **Which material the concentration belongs to.** A concentration of a gas at the port of a solid is taken as that in the solid. Place a [SolubilityInterface](../../Resistances/Mass/Plane.html) between them.
 - **Trace substances only.** For the fluid itself use the boundaries of `TRANSFORM.Fluid`.
 
 ## Use
 
-- **`nC`** has to be the number of substances of the connected component. The default is 1, in `CounterFlow` 2.
+- **`nC`** has to be the number of substances of the connected component. The default is 1. In `CounterFlow` set both `n`, the number of ports, and `nC`; the defaults are 1 and 2.
 - With `use_port = true` the values come from `C_ext` or `n_flow_ext`, one for each substance, and the parameter is ignored.
 - In the classes with `_multi` the row of the values is the port and the column the substance: `C = {{1,2},{3,4}}` gives port 1 the concentrations 1 and 2.
 - A perfect sink, such as a vacuum or a fast purge gas, is `Concentration` with its default of 0.
 - **`Concentration` directly at a volume:** with a fixed start concentration of the volume the run does not start. Put a resistance between them.
-- **`ParallelFlow`:** `port_1` has the flow of all parts and `port_n` that of one. Components with their own `nParallel` do not need it.
+- **`ParallelFlow`:** `port_1` has the flow of all parts and `port_n` that of one. Components with their own `nParallel` carry the flow of all at their ports: connect them to each other directly, and to a part that stands for one through `ParallelFlow`.
 
 ## Example
 
-A layer of 1 liter takes up two substances from a source and loses them through a film to a purge gas. The gas already holds some of the second substance. Copy the model into a new file and run it.
+A layer of 1 liter takes up two substances from a source and loses them through a film to a purge gas. The gas already holds some of the second substance. The concentration of the gas and the coefficient are given on the side of the layer, so no `SolubilityInterface` is needed. Copy the model into a new file and run it.
 
 {{code mass-boundaries.mo}}
 

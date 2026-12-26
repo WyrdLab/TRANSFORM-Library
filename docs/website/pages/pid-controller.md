@@ -14,7 +14,7 @@ not_applicable:
   validation: A controller is a rule for a signal. There is nothing to measure. Measurements belong to the plant that it controls.
 checks:
 - kind: code
-  what: "`LimPID` with a positive and a negative gain, and three relatives, each in a loop with a plant of second order, after a step of the set point and of the load. Squared difference of the measurements, integrated over 80 s"
+  what: "`LimPID` with a positive and a negative gain, the obsolete `LimPIDold` and the two controllers with hysteresis while on, each in a loop with a plant of second order, after a step of the set point and of the load. Sum of the squared differences of the measurements, integrated over 80 s"
   reference: The same loop with the PID controller of the Modelica Standard Library
   test: TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement
   vars: ["unitTests.x[6]"]
@@ -37,6 +37,7 @@ checks:
   relative_to: 3
   page: pid-controllers
 not_covered: |
+  - `LimPID` that starts with `InitialOutput` or `SteadyState`.
   - The output at its limits, together with the default `derMeas = true`.
   - The value after a reset, and the feed forward input.
   - A PD controller, and the factor `k_m` with a derivative part.
@@ -67,7 +68,7 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 - $k$ is the gain, $T_i$ the integral time and $T_d$ the derivative time (`k`, `Ti`, `Td`).
 - $y_b$ is a fixed bias (`yb`). $u_{ff}$ is a feed forward signal: an estimate of the output that you know in advance.
 - $w_p$ is the weight of the set point (`wp`).
-- The last term of $I$ acts only at a limit. It stops the integral part from growing further (anti-windup) with the time constant $N_i T_i$ (`Ni`).
+- The last term of $I$ acts only at a limit. It pulls the integral part back toward the value that belongs to the limit (anti-windup), with the time constant $N_i T_i$ (`Ni`).
 - $z$ is the measurement behind a filter with the time constant $T_d/N_d$ (`Nd`). With `derMeas = false`, $w_d k_s u_s - k_m u_m$ takes the place of $-k_m u_m$.
 
 `PID_Control2` has the same three parts without limits, without the weight $w_p$ and without feed forward. Its gain is `k`, or `-k` with `directActing = false`. With `derMeas = false` it uses the derivative of the control error.
@@ -77,28 +78,28 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 - **Continuous in time.** The controller has no sampling time and no delay. Add them outside if the real controller has them.
 - **No limit on the rate.** Only the value of the output is limited.
 - **No limits by default.** `yMax` is infinite, and `yMin` is `-yMax`. For a heater, a valve or a pump, set both.
-- **Limits in the wrong order**, or a start value `y_start` outside them, stop the run with a message.
+- **Limits in the wrong order** stop the run with a message. So does a start value `y_start` outside the limits with `InitialOutput`.
 - **Gain of zero.** With an integral part, `k = 0` stops the run with a division by zero.
 
 ## Use
 
 ### Choosing k, Ti and Td
 
-{{figure pid-step | A LimPID with yMin = 0 and default settings otherwise, on a plant with two time constants, 10 s and 2 s, and a gain of 1. At 0 s the set point rises from 0 to 1. From 50 s a load takes 0.5 away from the controller output. The thin gray line is the start setting of the figure.}}
+{{figure pid-step | A LimPID with yMin = 0 on a plant with two time constants, 10 s and 2 s, and a gain of 1. At 0 s the set point rises from 0 to 1. From 50 s a load takes 0.5 away from the controller output. The thin gray line is the start setting of the figure.}}
 
 - `controllerType` chooses the parts. The default is `PID`.
 
 | `controllerType` | Effect |
 | --- | --- |
-| `P` | Leaves a remaining error. In the figure it is 9 % with `k = 10`. |
+| `P` | Leaves a remaining error. In the figure it is 9 % with `k = 10` before the load step. |
 | `PI` | No remaining error, but more overshoot at the same gain. |
-| `PD`, `PID` | The derivative part damps the loop, so a larger gain is possible. It also amplifies noise: a jump of the measurement gives a peak of `k*Nd` times its height. |
+| `PD`, `PID` | The derivative part damps the loop, so a larger gain is possible. It also amplifies noise: a jump of the measurement gives this part a peak of `k*Nd` times its height. |
 
-- Start with `P` and wide limits, and raise `k` until the loop begins to swing. Change to `PI` with a somewhat smaller `k` and with `Ti` near the period of the swing. Add `Td` only if the loop has to be faster. Set the limits last.
+- Start with `P` and wide limits, and raise `k` until the answer gets no better. Change to `PI`, with `Ti` near the period of the swings that remain, and adjust both. Add `Td` only if the loop has to be faster. Then set the limits of the device and check the loop again. The help page of the block in the Modelica Standard Library describes these steps.
 - **Set `Ti` for your plant.** The defaults, 0.5 s for `Ti` and 0.1 s for `Td`, are far too short for a plant with time constants of minutes, and the loop can swing without end.
-- `k` has the unit of the output divided by the unit of the measurement, for example W/K. To work with relative values, set `k_s` and `k_m` to the same factor, 1 over the nominal value. With two different factors the measurement settles at $u_s k_s/k_m$.
+- `k` has the unit of the output divided by the unit of the measurement, for example W/K. To work with relative values, set `k_s` and `k_m` to the same factor, 1 over the nominal value. The unit of `k` is then that of the output. With two different factors a controller with an integral part settles at $u_m = u_s k_s/k_m$.
 - Where a larger output lowers the measurement, as with a cooling flow, `k` must be negative. With the wrong sign the output runs to a limit and stays there.
-- `wp` below 1 makes the answer to a set point step softer and leaves the answer to a load as it is. It needs an integral part.
+- `wp` below 1 makes the answer to a set point step softer and leaves the answer to a load as it is. Without an integral part it changes the remaining error.
 - With `derMeas = false` also set `wd = 1` for the derivative of the control error. With the default `wd = 0` the set point has no part in the derivative.
 
 ### Start of a run
@@ -107,10 +108,10 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 | --- | --- |
 | `NoInit` (default) | `xi_start` and `xd_start` are only proposals. If nothing else fixes the states, the run starts from them. |
 | `InitialState` | $I$ is `xi_start`, and $z$ belongs to `xd_start`. |
-| `InitialOutput` | The output is `y_start`, and the derivative part is 0. Needs an integral part, otherwise the run does not start. |
-| `SteadyState` | The control error is 0. The plant must leave a state free for this. |
+| `InitialOutput` | The output is `y_start`, and the derivative part is 0. Choose a value between the limits; at a limit the integral part is not determined. Needs an integral part, otherwise the run does not start. |
+| `SteadyState` | No part of the controller changes. With an integral part, and away from the limits, the control error is then 0, and the plant must leave a state free for this. |
 
-**A controller with a derivative part starts with a jump when nothing is set.** The filter starts at `xd_start = 0`, so the controller sees the whole measurement as a sudden change. For a temperature of 499 K with `k = 2` and `Nd = 10`, the output without limits starts at -9978 in place of 2. With limits the jump also shifts the integral part, by up to about $k_m u_m\, T_d/(N_i T_i)$, and that error goes away only slowly. Use `InitialOutput`, or `InitialState` with `xd_start` equal to the start value of $k_m u_m$. With `derMeas = false` its sign is reversed.
+**A controller with a derivative part starts with a jump when nothing is set.** The filter starts at `xd_start = 0`, so the controller sees the whole measurement as a sudden change. For a temperature of 499 K with `k = 2` and `Nd = 10`, the output without limits starts at -9978 in place of 2. With limits the jump also shifts the integral part, by up to about $k_m u_m\, T_d/(N_i T_i)$, and that error goes away only slowly. Use `InitialOutput`, or `InitialState` with `xd_start` equal to the start value of $k_m u_m$. With `derMeas = false`, `xd_start` is the start value of $w_d k_s u_s - k_m u_m$ in `LimPID` and of the control error in `PID_Control2`.
 
 ### Feed forward and reset
 

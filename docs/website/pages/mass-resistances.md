@@ -3,14 +3,14 @@ title: Resistances for diffusion and mass transfer
 class: TRANSFORM.HeatAndMassTransfer.Resistances.Mass.Plane
 kind: component
 summary: These models give the flow of trace substances through a wall, a tube, a ball or a boundary layer, in mol/s, from the concentrations at both sides. `SolubilityInterface` adds the jump of the concentration at the surface between two materials.
-limit: The resistances compare the two concentrations directly. Between a fluid and a solid that is wrong by the ratio of the solubilities. Place a `SolubilityInterface` there.
+limit: The resistances compare the two concentrations directly. Between a fluid and a solid the concentration jumps, and the flow is wrong without a message. Place a `SolubilityInterface` there.
 scope:
   code: Layers, given coefficients, two substances
   calculation: Slab of 20 volumes and plane resistances
   validation: Deuterium through palladium
 checks:
 - kind: code
-  what: "Molar flow of one of two substances through a layer, `Plane`"
+  what: "Molar flow of one of two substances through a layer into one of three pipes, `Plane`"
   reference: Diffusion through the layer, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallMass_GivenCoefficients
   vars: ["unitTests.x[6]"]
@@ -22,13 +22,13 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: given-coefficients
 - kind: code
-  what: "Molar flow with given coefficients in two segments and with the default area of a tube, `ConvectionMedia`"
+  what: "Molar flow with given coefficients: second substance in the second of two segments, and a tube with the default area, `ConvectionMedia`"
   reference: Coefficient times area times difference of concentrations, by hand
   tests: [TRANSFORMTest.HeatAndMassTransfer.Resistances.Convection_GivenCoefficients, TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Defaults]
   vars: ["unitTests.x[4]"]
   page: given-coefficients
 - kind: code
-  what: "Concentrations in front of three paths of five parallel resistances each, `Specified_Resistance`"
+  what: "Concentration of one substance in front of the first and of another in front of the third of three paths, five parallel resistances each, `Specified_Resistance`"
   reference: Resistance of each path, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.BoundaryConditions.ParallelCounter_HeatAndMass
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -40,11 +40,11 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: lumped-solids
 - kind: validation
-  what: "Flow of deuterium through palladium foils of 25 and 50 µm at 825 and 865 K, 0.00024 to 0.2 Pa, 24 points, `SolubilityInterface` at both faces"
+  what: "Flow of deuterium for each m² of palladium foil, 50 µm at 825 K and 25 µm at 825 and 865 K, 0.00024 to 0.12 Pa, 24 points, `SolubilityInterface` at both faces"
   reference: Measured flow [Kizu2001]
   test: TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium
   vars: ["thick_825.J_fitted", "thin_825.J_fitted", "thin_865.J_fitted"]
-  note: "The law for the uptake was fitted to this experiment by others, so this is no prediction. With textbook data for clean palladium the flow is 2.7 to 90 times too high, over all pressures up to 3.4 Pa."
+  note: "The law for the uptake was fitted to this experiment by others, so this is no prediction. Up to 3.4 Pa the flow is up to 2.1 times too high. With textbook data for clean palladium the flow is 2.7 to 90 times too high, over all pressures up to 3.4 Pa."
   page: experiments/deuterium-palladium
 not_covered: |
   - `Cylinder` and `Sphere`.
@@ -110,17 +110,17 @@ with the solubility coefficients `Ka` and `Kb` and the exponent `nb`.
 - `Ka` and `Kb` are 1 by default. Coefficients from `TRANSFORM.Media.ClosureModels` have the units of the table.
 - **Count the same thing on both sides.** The flow is equal at both ports. If the gas is counted in molecules of H₂, the concentration in the metal has to be in mol of H₂ too.
 
-{{figure solubility-jump | Hydrogen before, in and behind a wall of stainless steel, with the data of the example. At a pressure 100 times lower the flow falls only by a factor of 10.}}
+{{figure solubility-jump | Hydrogen before, in and behind a wall of stainless steel 316, with the data of the example. At a pressure 100 times lower the flow falls only by a factor of 10.}}
 
 ### Values to set
 
 - `nC` is the number of substances. `D_ab`, `alphaM` and `R_val` have one value for each, in the same order as in the connected components.
-- `ConvectionMedia` needs the temperature of the wall, the state, the flow and the size, as in [convection of heat](../Heat/Convection.html), because the mole ports do not carry them. Its default model `Ideal` has no resistance. The others need the diffusion coefficient `Ds_ab` in the redeclaration.
+- `ConvectionMedia` needs the temperature of the wall, the state, the flow and the size, as in [convection of heat](../Heat/Convection.html), because the mole ports do not carry them. The default temperature of the fluid is that of its medium package, not of any port. The default model for the coefficient, `Ideal`, has no resistance. The others need the diffusion coefficient `Ds_ab` in the redeclaration.
 - A mass transfer coefficient of the literature often belongs to a certain driving force. Here it is the concentration in mol/m³.
 
 ## Example
 
-Hydrogen at 1 bar and 600 °C stands before 1 m² of stainless steel, 2 mm thick. Solubility and diffusion coefficient are from [Tanabe1984], as in the tables of the library. Copy the model into a new file and run it.
+Hydrogen at 1 bar and 600 °C stands before 1 m² of stainless steel 316, 2 mm thick. Solubility and diffusion coefficient are from [Tanabe1984], row 2 of `SievertsLawCoefficient` and row 3 of `MassDiffusionCoefficient` in `TRANSFORM.Media.ClosureModels`, model `ArrheniusEquation`. Copy the model into a new file and run it.
 
 {{code mass-resistances.mo}}
 
@@ -128,4 +128,4 @@ Hydrogen at 1 bar and 600 °C stands before 1 m² of stainless steel, 2 mm thick
 
 ## Implementation
 
-- **Near zero concentration** `SolubilityInterface` replaces the power by a cubic, below $C_b/K_b$ = 10⁻¹⁰, so that the slope stays finite and small negative values do not stop the run. `nb` can be at most 3.
+- **Near zero concentration** `SolubilityInterface` replaces the power by a cubic while $C_b/K_b$ is between −10⁻¹⁰ and 10⁻¹⁰, so that the slope stays finite. A negative concentration gives a negative result and does not stop the run. `nb` can be at most 3.

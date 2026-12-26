@@ -10,7 +10,7 @@ function draw(){const q=+$('rpQ').value,g=+$('rpG').value,n=+$('rpN').value,sm=b
  let o='';for(const[a,b,c]of[[0,rf,'var(--model)'],[d.r2,d.r3,'var(--mute)']])o+=`<rect x="${X(a)}" y="${y1}" width="${X(b)-X(a)}" height="${y0-y1}" fill="${c}" opacity=".12"/>`;
  for(let T=500;T<=top;T+=500)o+=`<path d="M${x0} ${Y(T)}H${x1}" stroke="var(--rule)"/><text x="${x0-6}" y="${Y(T)+5}" text-anchor="end">${T}</text>`;
  for(let r=0;r<=4;r++)o+=`<path d="M${X(r)} ${y0}v5" stroke="var(--mute)"/><text x="${X(r)}" y="${y0+20}" text-anchor="middle">${r}</text>`;
- o+=`<text x="${(x0+x1)/2}" y="${y0+38}" text-anchor="middle">Radius in mm</text><text x="4" y="16">K</text><text x="${X(1.4)}" y="22" text-anchor="middle">Pellet</text><text x="${X(rf)-6}" y="22" text-anchor="end">Gap</text><path d="M${X(rf)-3} 24L${X((rf+d.r2)/2)} ${y1+8}" stroke="var(--mute)"/><text x="${x1}" y="22" text-anchor="end">Cladding</text>`;
+ o+=`<text x="${(x0+x1)/2}" y="${y0+38}" text-anchor="middle">Radius in mm</text><text x="4" y="16">K</text><text x="${X(1.4)}" y="22" text-anchor="middle">Pellet</text><text x="${X(rf)-(sm?28:6)}" y="22" text-anchor="end">Gap</text><path d="M${X(rf)-(sm?25:3)} 20L${X((rf+d.r2)/2)} ${y1+8}" stroke="var(--mute)"/><text x="${x1}" y="22" text-anchor="end">Cladding</text>`;
  let p='';for(let i=0;i<=60;i++){const r=rf*i/60;p+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(d.Tf+d.c*(1-(r/rf)**2)).toFixed(1)}p+=`L${X(d.r2)} ${Y(d.Tc)}L${X(d.r3)} ${Y(Ts)}`;
  o+=`<path d="M${x0} ${Y(d.mean)}H${X(rf)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/><path d="${p}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
  for(const[r,T]of d.N)o+=`<circle cx="${X(r)}" cy="${Y(T)}" r="5" fill="var(--bg)" stroke="var(--model)" stroke-width="2.5"/>`;

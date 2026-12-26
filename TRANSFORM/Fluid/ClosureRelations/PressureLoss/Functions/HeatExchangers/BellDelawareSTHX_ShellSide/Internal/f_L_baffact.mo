@@ -1,14 +1,14 @@
 within TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide.Internal;
 function f_L_baffact "Factor for leakage through the gaps at a baffle"
-  input Real gamma;
-  input SI.Length D_l;
-  input SI.Length D_i;
-  input SI.Length d_B;
-  input SI.Length d_o;
-  input Real n_T;
-  input Real n_W;
-  input SI.Area A_E;
-  output Real f_L;
+  input Real gamma "Central angle of the baffle cut in degrees";
+  input SI.Length D_l "Baffle diameter";
+  input SI.Length D_i "Inside shell diameter";
+  input SI.Length d_B "Diameter of holes in baffles";
+  input SI.Length d_o "Outer diameter of tubes";
+  input Real n_T "Total number of tubes (including blind and support)";
+  input Real n_W "Number of tubes in both windows, upper plus lower";
+  input SI.Area A_E "Cross flow area between two baffles";
+  output Real f_L "Leakage factor, 1 without gaps";
 protected
   SI.Area A_GSB;
   SI.Area A_SG;

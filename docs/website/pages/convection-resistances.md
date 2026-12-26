@@ -37,7 +37,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[8]"]
   page: conduction-parts
 not_covered: |
-  - `ConvectionMedia` with a correlation. The correlations have checks of their own on [their page](../../ClosureRelations/HeatTransfer/Models/Nus_SinglePhase_2Region.html).
+  - `ConvectionMedia` and `ConvectionMedia_singleNode` with a correlation. The correlations have checks of their own on [their page](../../ClosureRelations/HeatTransfer/Models/Nus_SinglePhase_2Region.html).
 ---
 ## Choosing
 
@@ -66,9 +66,9 @@ The equations of the [heat transfer models](../../ClosureRelations/HeatTransfer/
 
 - **No storage** in the film between surface and fluid.
 - **One coefficient for the whole area** of a segment.
-- **`Ideal`**, the default of `HeatTransferCoeff`, gives surface and fluid the same temperature. The resistance is then zero, whatever the flow.
+- **`Ideal`**, the default of `HeatTransferCoeff`, gives surface and fluid the same temperature. This holds for any flow and any area.
 - **The range of the correlation** is that of the chosen model. The resistance adds no check.
-- **No flow, no area or no coefficient:** with `alpha = 0` or an area of 0 no heat passes. The correlations for a tube keep a lower limit at rest.
+- **No flow, no area or no coefficient:** with `alpha = 0` or an area of 0 no heat passes, except with `Ideal`. The correlations for a tube keep a lower limit at rest.
 
 ## Use
 
@@ -85,8 +85,9 @@ The equations of the [heat transfer models](../../ClosureRelations/HeatTransfer/
 | Length along the flow | `dlength` | `dlengths` | 1 m each |
 | Areas, when the channel is not round | From `crossArea` and `perimeter` | `crossAreas`, `surfaceAreas` | Those of a round tube |
 
-- **The pressure matters for water.** At 400 K and the default of 1 bar the fluid is steam. In a tube of 20 mm at 1 m/s, a wall at 420 K then gives off 1.2 W for each 0.1 m in place of 1034 W at 10 bar. There is no message.
-- **Take the values from the neighbor.** When the fluid is a volume, set `state = volume.medium.state` and its flow, so that both follow the run.
+- **The pressure matters for water.** At 400 K and the default of 1 bar the fluid is steam. In the tube of the example, with a wall at 420 K, 1.2 W pass in place of 1034 W at 10 bar. There is no message.
+- **Take the values from the neighbor.** When the fluid is a volume, set `state = volume.medium.state` and its flow, so that both follow the run. The state must have the temperature of `port_b`: the properties come from the state, the temperature difference from the ports.
+- **A channel that is not round** needs a laminar Nusselt number for its shape, too. The default belongs to a round tube.
 - **Order of the segments:** segment 1 is at the inlet when the flow is positive.
 
 ### Your own coefficient

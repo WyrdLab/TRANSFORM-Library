@@ -10,7 +10,7 @@ model LimPID_Hysteresis
          SimpleController.PID "Type of controller";
   parameter Boolean derMeas = true "= true for the derivative of u_m only, false with wd*u_s" annotation(Evaluate=true,Dialog(enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
-  parameter Real k = 1 "Gain, negative if a larger y lowers the measurement" annotation(Dialog(group="Parameters: Tuning Controls"));
+  parameter Real k = 1 "Gain; for a device that lowers the measurement keep it positive and set directActing = false" annotation(Dialog(group="Parameters: Tuning Controls"));
   parameter SI.Time Ti(min=Modelica.Constants.small)=0.5
     "Integral time" annotation (Dialog(group="Parameters: Tuning Controls",enable=
           controllerType == SimpleController.PI or
@@ -180,7 +180,7 @@ Documentation(info="<html>
 <li><code>eOn</code> and <code>eOff</code> are in the unit of the measurement: the factors <code>k_s</code> and <code>k_m</code> do not act on them.</li>
 <li>For a device that lowers the measurement, such as a cooler, set <code>directActing = false</code> and keep <code>k</code> and the limits positive. The controller then is on while the measurement is above the set point: <code>eOn</code> and <code>eOff</code> are values of <code>u_m - u_s</code>.</li>
 <li>The switching does not depend on the sign of <code>k</code>. With a negative <code>k</code> and <code>directActing = true</code> the controller still switches on only below the set point, where its output is negative, as for a heater whose heat counts as negative.</li>
-<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before.</li>
+<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before. While off, the integral moves only until the hidden output lies between <code>yMin</code> and <code>yMax</code>.</li>
 </ul>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>

@@ -553,6 +553,12 @@ Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
           smooth=Smooth.None,
           visible=DynamicSelect(true,showDesignFlowDirection))}),
     Documentation(info="<html>
-<p>Region 1 is the fuel, region 2 the gap and region 3 the cladding. The gap is a solid layer that only conducts, so give it a material with the effective conductivity of the gap. For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</p>
+<p>Region 1 is the fuel, region 2 the gap and region 3 the cladding. The gap is a solid layer that only conducts, so give it a material with the effective conductivity of the gap. </p>
+<h4>Use</h4>
+<ul>
+<li>Choose <code>HeatTransfer</code>: with the default, <code>Ideal</code>, the surface of the pin has the temperature of the coolant.</li>
+<li>Set the nodes <code>nRs</code> of the geometry: with 3 nodes in the fuel, the default, the average fuel temperature for the feedback is too low by 12.5 % of its rise above the surface of the fuel, with 6 nodes by 2 %.</li>
+<li>For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</li>
+</ul>
 </html>"));
 end Regions_3;

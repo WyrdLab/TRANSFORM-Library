@@ -30,7 +30,7 @@ checks:
   vars: ["unitTests.x[8]"]
   page: fin-efficiencies
 not_covered: |
-  - The areas, `eta_overall` of `RectangleAnnular`, and the resistance `Fin` with heat flowing. The example on this page compares one flat fin with a hand calculation.
+  - The areas, `eta_overall` of `RectangleAnnular`, and the resistance `Fin`. The example on this page compares one flat fin with a hand calculation.
   - `use_NonDimensional = true`.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 3."}
@@ -81,7 +81,7 @@ $$\eta = \frac{\eta_0 + a}{(1 + (mL)^2\, a\, \eta_0)(1 + a)}$$
 
 ## Assumptions and limits
 
-- **Thin fins.** The temperature is uniform over the thickness. This holds while $\alpha\, th/\lambda$ is much smaller than 1. There is no check.
+- **Thin fins.** The temperature is uniform over the thickness. This holds while $\alpha\, th/\lambda$, for a pin $\alpha D/\lambda$, is much smaller than 1. There is no check.
 - **One coefficient** for the whole fin, and one temperature of the fluid.
 - **Steady state.** The fin follows its base at once and stores no heat.
 - **The tip.** `StraightRectangular`, `SpineRectangular` and `GenericFin` by default give off no heat at the tip. `RectangleAnnular` includes the outer edge. The narrow side edges of flat fins are never included.
@@ -97,13 +97,13 @@ $$\eta = \frac{\eta_0 + a}{(1 + (mL)^2\, a\, \eta_0)(1 + a)}$$
 
 - `surfaceArea` of the efficiency model is the area of **one** fin. Multiply it by the number of fins for `Fin`.
 - **The wall between the fins** gives off heat too. Add a `Convection` beside `Fin` with the free area.
-- With `RectangleAnnular` there is a second way that needs no `Convection`: `eta_overall` together with `surfaceArea_total`, the area of one fin and of the open tube up to the next. Do not mix the two pairs.
-- **Heat at the tip:** add half the thickness to `L` of a flat fin, or a quarter of the diameter to `L` of a round pin. In `GenericFin` set `use_adiabaticTip = false`, and leave `L` as it is.
+- With `RectangleAnnular` there is a second way that needs no `Convection`: `eta_overall` together with `surfaceArea_total`, the area of one fin and of the open tube up to the next, $A_t = A_f + 2 \pi r_1 (pitch - th)$. Its efficiency is $1 - (1 - \eta) A_f/A_t$, with the area $A_f$ of the fin. Do not mix the two pairs. `pitch` is the distance from center to center and cannot be smaller than `th`.
+- **Heat at the tip:** add half the thickness to `L` of `StraightRectangular`, or a quarter of the diameter to `L` of `SpineRectangular`. In `GenericFin` set `use_adiabaticTip = false`, and leave `L` as it is.
 
 ### Values
 
 - Give the same `alpha` to the efficiency model and to `Fin`.
-- `use_NonDimensional = true` takes `mL` as an input, for the ring `mr_inner` and `mr_outer`. The sizes are still needed for the area.
+- `use_NonDimensional = true` opens `mL` in the dialog, for the ring `mr_inner` and `mr_outer`. The sizes are still needed for the area. In a text model a value for `mL` counts with either setting.
 
 ## Example
 
@@ -115,4 +115,4 @@ The efficiency is 0.916. The fins give off 134.1 W and the wall between them 9.6
 
 ## Implementation
 
-- **No heat transfer.** At $mL = 0$ the formulas are 0/0. Below $mL = 10^{-3}$ the models use the first terms of the series, and the ring uses 1 below $m r_c = 10^{-4}$. The difference is below $10^{-7}$.
+- **No heat transfer.** At $mL = 0$ all formulas but the one of `StraightParabolic` are 0/0. Below $mL = 10^{-3}$ the models use the first terms of the series, and the ring uses 1 below $m r_c = 10^{-4}$. The difference is below $10^{-7}$.

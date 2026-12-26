@@ -17,7 +17,7 @@ function draw(){const m=+$('sfM').value,dp=+$('sfP').value*1e5,N=speed(m,dp),s=b
  Q.forEach((q,i)=>{if(q*rho<=90)o+=`<circle cx="${X(q*rho)}" cy="${Y(rho*g*HD[i])}" r="5" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/>`});
  o+=`<path d="M${L} ${Y(dp)}H${X(m)}V${B}" fill="none" stroke="var(--ink)" stroke-dasharray="3 4"/><circle cx="${X(m)}" cy="${Y(dp)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
  o+=`<text x="${R}" y="16" text-anchor="end">${s?'dashed: 1450 rpm':'dashed: head curve at 1450 rpm, circles: its data'}</text>`;
- $('sfV').innerHTML=o;$('sfMO').textContent=m+' kg/s';$('sfPO').textContent=(dp/1e5).toFixed(1)+' bar';$('sfR').innerHTML=`Speed <b>${N.toFixed(0)} rpm</b>: the solid curve passes through the wanted point. ${N>N0?'This is above the speed of the data; check that the pump may run so fast.':''}`}
+ $('sfV').innerHTML=o;$('sfMO').textContent=m+' kg/s';$('sfPO').textContent=(dp/1e5).toFixed(1)+' bar';$('sfR').innerHTML=`Speed <b>${N.toFixed(0)} rpm</b>: the solid curve passes through the wanted point. ${N>N0?'This is above the speed of the data; check that the pump may run so fast. ':''}${m/rho*N0/N>.075?'<b>The point lies beyond the last flow of the data.</b>':''}`}
 $('sfM').oninput=$('sfP').oninput=draw;draw();small.addEventListener('change',draw);
 }
 </script>

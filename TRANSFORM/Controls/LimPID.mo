@@ -285,7 +285,7 @@ P = wp*k_s*u_s - k_m*u_m</pre>
 <h4>Use</h4>
 <ul>
 <li>Set <code>k</code>, <code>Ti</code> and <code>Td</code> for your plant, and <code>yMin</code> and <code>yMax</code> for your device: by default there are no limits.</li>
-<li>With a derivative part, use <code>initType = InitialOutput</code>, or <code>InitialState</code> with <code>xd_start</code> equal to the start value of <code>k_m*u_m</code>. Otherwise the output starts with a jump of <code>k*Nd*k_m*u_m</code>, which also shifts the integral part at a limit.</li>
+<li>With a derivative part, use <code>initType = InitialOutput</code>, or <code>InitialState</code> with <code>xd_start</code> equal to the start value of <code>k_m*u_m</code>, or of <code>wd*k_s*u_s - k_m*u_m</code> with <code>derMeas = false</code>. Otherwise the output starts with a jump of <code>k*Nd*k_m*u_m</code>, which also shifts the integral part at a limit.</li>
 <li><code>InitialOutput</code> needs a PI or PID controller.</li>
 <li>Where a larger output lowers the measurement, as with a cooling flow, <code>k</code> must be negative.</li>
 <li>With <code>derMeas = true</code> the derivative part uses <code>-k_m*u_m</code> only and <code>wd</code> has no effect. With <code>derMeas = false</code> it uses <code>wd*k_s*u_s - k_m*u_m</code>: for the derivative of the control error also set <code>wd = 1</code>.</li>

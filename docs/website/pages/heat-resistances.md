@@ -12,7 +12,7 @@ none:
   validation: No measurement has been compared yet. The formulas are exact for a constant conductivity, so the error of a real case lies in the conductivity, the contact and the heat that takes another way.
 checks:
 - kind: code
-  what: "Heat flow through two plates, one with a conductivity that rises during the run, `Plane`"
+  what: "Heat flow through a plate whose conductivity rises during the run, into a gas in a pipe and into a gas in a volume, `Plane`"
   reference: Conduction through a plate, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface
   vars: ["unitTests.x[8]", "unitTests.x[9]"]
@@ -24,7 +24,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: utilities-and-sensors
 - kind: code
-  what: "Heat flow and resistance 50 and 100 s after a step of the surface temperature by 100 K, `SemiInfinitePlane`"
+  what: "Heat flow and resistance 50.001 and 100.001 s after a step of the surface temperature by 100 K, `SemiInfinitePlane`"
   reference: Exact solution for a semi-infinite solid
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -70,7 +70,7 @@ $\lambda$ is the thermal conductivity.
 - **No storage.** The heat flow is the same at both ports at every moment.
 - **One direction.** Heat flows straight through the wall or along the radius. Edges and supports need a path of their own.
 - **A solid cylinder or sphere** joins the temperature at its center to that of its surface, for heat that is made evenly inside. It is not a resistance for heat that passes through.
-- **`SemiInfinitePlane`** is exact for a surface temperature that changes once and then stays. It does not remember what happened before. It ends when the heat reaches the far side, at a depth of about $4\sqrt{a t}$: 89 mm after 100 s in steel with $a$ = 5·10⁻⁶ m²/s.
+- **`SemiInfinitePlane`** is exact for a surface temperature that changes once and then stays. It does not remember what happened before. It holds until the heat reaches the far side of the solid, at a depth of about $4\sqrt{a t}$: 89 mm after 100 s in steel with $a$ = 5·10⁻⁶ m²/s. The run goes on after that without a message.
 - **Limits of the sizes.** An area of 0 passes no heat. A resistance of 0 joins both ports at one temperature. An outer radius that is not larger than the inner one stops the run with a message.
 
 ## Use
@@ -78,7 +78,7 @@ $\lambda$ is the thermal conductivity.
 - **Conductivity that depends on the temperature:** give `lambda` as an expression with the mean of the two port temperatures, for example `lambda = 10 + 0.015*0.5*(wall.port_a.T + wall.port_b.T)` in a component named `wall`. For a conductivity that changes in proportion to the temperature this is exact, in a plane, a tube and a ball. With other laws it is close as long as the change across the wall is small.
 - **All values are inputs.** They can change during the run, for example a layer that grows.
 - **`Contact`** needs `Rc_pp` in m²K/W, for 1 m². `Specified_Resistance` needs `R_val` in K/W, for the whole area.
-- **`SemiInfinitePlane`** counts the time from the time 0 of the run. For a step at another time `t_step` set `t = max(0, time - t_step) + 1e-3`. The added millisecond (`t_0` in the default) keeps the first heat flow finite.
+- **`SemiInfinitePlane`** has the surface at one port. Keep the other port at the temperature that the solid had at the start. The model counts the time from the time 0 of the run. For a step at another time `t_step` set `t = max(0, time - t_step) + 1e-3`. The added millisecond (`t_0` in the default) keeps the first heat flow finite.
 - **Several equal walls** side by side: multiply the area, or the length of a `Cylinder`, by their number.
 
 {{figure insulation-loss | Pipe with an outer radius of 10 mm at 100 °C in air at 20 °C. A `Cylinder` for the insulation and a `Convection` outside, in a row. Insulation also makes the outer surface larger, so a thin layer of a poor insulator around a thin pipe raises the loss.}}

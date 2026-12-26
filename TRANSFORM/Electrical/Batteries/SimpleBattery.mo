@@ -151,8 +151,9 @@ equation
 <p>Battery without losses that takes up or supplies the power <code>W_setpoint</code> as far as its limits allow: a positive set point charges it, a negative one discharges it. The stored energy <code>E</code> is the integral of the power at the port.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>A set point above a maximum power gives the maximum; one that is not above the minimum power gives zero, not the minimum.</li>
-<li>When the battery is full or empty the power at the port drops to zero: read <code>port.W</code>, not the set point, for the power delivered.</li>
+<li>The limits hold for the size of the set point. Above the maximum power it gives the maximum; not above the minimum power it gives zero, not the minimum.</li>
+<li>A full battery does not charge and an empty one does not discharge: the power at the port is then zero. Read <code>port.W</code>, not the set point, for the actual power, which is negative while the battery supplies power.</li>
+<li>The capacities are in W.h, the stored energy <code>E</code> in J. By default the battery starts full and has no maximum power.</li>
 </ul>
 </html>"));
 end SimpleBattery;

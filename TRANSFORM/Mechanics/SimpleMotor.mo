@@ -3,7 +3,7 @@ model SimpleMotor
   "DC motor model (based on DriveLib model)"
   parameter Modelica.Units.SI.Resistance Rm=10 "Armature resistance";
   parameter Modelica.Units.SI.Inductance Lm=1 "Armature inductance";
-  parameter Real kT=1 "Torque constant [N.m/A]";
+  parameter Real kT=1 "Torque constant [N.m/A], also the back voltage per speed [V.s/rad]";
   parameter Modelica.Units.SI.Inertia Jm=10 "Rotor inertia";
   parameter Real dm(
     final unit="N.m.s/rad",
@@ -73,6 +73,7 @@ equation
               fillColor={0,0,0})}),
     Documentation(info="<html>
 <p>DC motor with the resistance and inductance of its armature, the inertia of its rotor and viscous damping. <code>inPort</code> is the armature voltage, not a speed: the speed settles where the torque of the motor and the load balance. For a shaft at a set speed, use <a href=\"modelica://TRANSFORM.Mechanics.Rotational.Sources.VariableSpeed\">VariableSpeed</a>.</p>
+<p>The starting current is limited by the resistance and inductance only. There are no parameters for the start: set the start values of <code>J.phi</code>, <code>J.w</code> and <code>L.i</code> with modifiers.</p>
 </html>"),
     Diagram(coordinateSystem(
         preserveAspectRatio=false,

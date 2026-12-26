@@ -31,5 +31,17 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>One flow channel between pins in a square lattice: at the center it has the surface of one whole pin, at the edge of half a pin and in the corner of a quarter. The core models do not exchange coolant between neighboring channels.</p>
+<h4>Equations</h4>
+<p>With the outer pin radius <code>r = rs_outer[end]</code>:</p>
+<pre>
+Center: crossArea = pitch^2 - pi*r^2,           perimeter = 2*pi*r
+Edge:   crossArea = pitch*gap_PW - pi*r^2/2,    perimeter = pitch + pi*r
+Corner: crossArea = gap_PW^2 - pi*r^2/4,        perimeter = 2*gap_PW + pi*r/2
+</pre>
+<h4>Use</h4>
+<ul>
+<li>The pitch must be larger than the pin diameter, and <code>gap_PW</code>, from the pin center to the wall, larger than the radius.</li>
+<li><code>channelType</code> fixes <code>nPins</code>. For a core of pins without ducts take <code>Center</code>, with the number of heated pins as <code>nParallel</code> of the core model.</li>
+</ul>
 </html>"));
 end SquareSubChannel;

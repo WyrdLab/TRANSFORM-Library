@@ -80,24 +80,24 @@ The gain $K_c$ is `k`, or `-k` with `directActing = false`. $y_b$ is the bias `y
 
 ### Limits of the device
 
-{{figure integral-windup | A pump with a largest flow fills a tank of 2 m² from which 0.02 m³/s flows out. At 0 s the set point of the level rises. Both controllers have k = 0.04 m²/s and Ti = 200 s.}}
+{{figure integral-windup | A pump with a largest flow fills a tank of 2 m² from which 0.02 m³/s flows out. At 0 s the set point of the level rises. Both are PI controllers with k = 0.04 m²/s and Ti = 200 s.}}
 
 ### Settings
 
-- `directActing = true` (default): the output rises when the measurement is below the set point. Use it for a device that raises the measurement. Set `false` for one that lowers it, such as a cooling flow or a drain.
-- `k` has the unit of the output divided by the unit of the measurement. To work with relative values, set `k_s` and `k_m` to the same factor, 1 over the nominal value.
+- `directActing = true` (default): with a positive `k` the output rises when the measurement is below the set point. Use it for a device that raises the measurement. Set `false` for one that lowers it, such as a cooling flow or a drain.
+- `k` has the unit of the output divided by the unit of the measurement. To work with relative values, set `k_s` and `k_m` to the same factor, 1 over the nominal value; `k` then has the unit of the output.
 - `Ti` is 1 s by default. Set it for your plant.
 
 ### Start of a run
 
-- With the default `NoInit`, `PI_Control` and `PI_Control2` normally start with an integral of 0. The first output is then $y_b + K_c\,e$. Set `yb` to the output that you expect at the start, or use the next option.
+- With the default `NoInit`, `PI_Control` and `PI_Control2` start from the integral `x_start` or `xi_start`, 0 by default, if nothing else fixes it. The first output is then $y_b + K_c\,e$. If the run starts at the set point, set `yb` to the output that is needed there. Otherwise use the next option.
 - `initType = InitialOutput` starts at `y_start`, and the integral part follows from it. Needs a gain other than 0.
 - `initType = InitialState` starts from a given integral: `x_start` is $x$ in `PI_Control`, and `xi_start` is $I = x/T_i$ in `PI_Control2`.
 - `initType = SteadyState` asks for a control error of 0 at the start. The plant must leave a state free for this.
 
 ### Drain of a tank
 
-Give `TankLevelControl` the level, the two limits and the output of the open drain. The output has no unit, so connect it to an input that takes a flow, such as that of a [mass flow source](../Fluid/BoundaryConditions/MassFlowSource_T.html).
+Give `TankLevelControl` the level, the two limits and the output of the open drain. `level_min` must be smaller than `level_max`, otherwise the run stops with a message. The output has no unit. A [mass flow source](../Fluid/BoundaryConditions/MassFlowSource_T.html) with `use_m_flow_in = true` can take it, in kg/s and with a negative sign, because a positive flow would fill the tank.
 
 ## Example
 

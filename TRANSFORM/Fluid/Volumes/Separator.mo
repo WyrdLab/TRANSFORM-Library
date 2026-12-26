@@ -16,7 +16,7 @@ model Separator "Volume model with separation of liquid from the inflow"
         for i in 1:Medium.nC});
   input SI.Efficiency eta_sep(
     min=0,
-    max=1) = 1.0 "Fraction of the liquid in the inflow that is separated" annotation(Dialog(group="Inputs"));
+    max=1) = 1.0 "Fraction of the inflowing liquid that is separated, at the steam quality of the volume" annotation(Dialog(group="Inputs"));
   parameter Boolean portMixed = false "= true to count the net inflow of a port, false each inflow" annotation(Dialog(tab="Advanced"));
   SI.MassFlowRate m_flow_liquid "Mass flow rate at port_Liquid";
   SI.MassFlowRate m_flow_a_inflow "Inflow at port_a used for the separation";
@@ -58,6 +58,7 @@ equation
 <p>Two-phase volume that takes a part of the incoming liquid out through <code>port_Liquid</code>. The liquid in the inflow is found from the steam quality of the volume, not from that of the inflow.</p>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>In steady flow the volume is drier than the inflow, because liquid is taken out of it. Less liquid is then separated than the fraction <code>eta_sep</code> of what flows in. <code>MoistureSeparator</code> separates that fraction.</li>
 <li>The fluid that leaves through <code>port_a</code> and <code>port_b</code> has the mixed state of the volume, so it carries liquid even with <code>eta_sep=1</code>. <code>MoistureSeparator</code> sends out the dried steam instead.</li>
 <li>Only inflow drives <code>port_Liquid</code>: it does not drain liquid that is already in the volume, whatever pressure is connected to it.</li>
 </ul>

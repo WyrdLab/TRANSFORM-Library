@@ -122,6 +122,12 @@ equation
           pattern=LinePattern.None,
           lineColor={0,0,0})}),
     Documentation(info="<html>
-<p>For what <code>Power_in</code> and the heat ports count, and for the limits of the model, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
+<p>Temperatures along the radius and the length of a cylindrical rod of one material, such as bare fuel. The heat is made evenly over the cross section and leaves through the outer surface.</p>
+<h4>Use</h4>
+<ul>
+<li><code>Power_in</code> is the power in W of each axial volume of all <code>nParallel</code> rods together; so is the heat flow at <code>heatPorts_b</code>.</li>
+<li>The default of 3 nodes gives good temperatures at the center and the surface, but an average fuel temperature that is too low by 12.5 % of its rise above the surface of the fuel; with 8 nodes it is 1 %.</li>
+</ul>
+<p>For hollow fuel, volumes of unequal height, start values and the border between two regions, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
 </html>"));
 end Regions_1_FD2DCyl;

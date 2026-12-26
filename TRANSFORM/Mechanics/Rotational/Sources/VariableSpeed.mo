@@ -31,5 +31,6 @@ equation
           Text(extent={{-116.0,-40.0},{128.0,-16.0}}, textString="%w_fixed")}),
       Documentation(info="<html>
 <p>Turns the flange at a set speed, whatever torque that takes. For a motor whose speed depends on the load, use <a href=\"modelica://TRANSFORM.Mechanics.SimpleMotor\">SimpleMotor</a>.</p>
+<p>With an inertia on the shaft <code>w_ext</code> must not jump, because the torque would be infinite: use a ramp or a filter.</p>
 </html>"));
 end VariableSpeed;

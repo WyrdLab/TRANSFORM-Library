@@ -37,7 +37,8 @@ This form gives too little heat. The missing share is $x^2/(1+x^2)$ with $x = (T
 ## Assumptions and limits
 
 - **Gray surfaces.** One emissivity for all wavelengths, which is also the absorptivity.
-- **Two bodies only.** There is no view factor. A surface that sees several others needs one `Radiation` for each, with the matching effective emissivity.
+- **Two bodies only.** There is no view factor. For several black surroundings use one `Radiation` for each, with its view factor as `epsilon`. Between several gray surfaces the reflections count as well: calculate the exchange for the whole enclosure.
+- **`epsilon` from 0 to 1.** A value outside this range, such as 80 for 80 %, stops the run with a message.
 - **Nothing in between.** Steam, carbon dioxide and dust absorb and emit; the model does not know them.
 - **Temperatures in kelvin.** The ports always carry kelvin.
 - **`epsilon` = 0** passes no heat, like an area of 0.
@@ -51,9 +52,9 @@ Give the value for the pair of surfaces as `epsilon`, and the area of surface 1 
 | Pair | `epsilon` |
 | --- | --- |
 | Small surface 1 in large surroundings | $\varepsilon_1$ |
-| Two parallel plates close together | $\dfrac{1}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$ |
+| Two parallel plates, large compared with their distance | $\dfrac{1}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$ |
 | Two long tubes, 1 inside 2 | $\dfrac{1}{1/\varepsilon_1 + (A_1/A_2)(1/\varepsilon_2 - 1)}$ |
-| Black surface that sees only a part $F$ of a black one | $F$ |
+| Two black surfaces; the share $F$ of the radiation from 1 reaches 2 | $F$ |
 
 Two plates with an emissivity of 0.8 have an effective one of 0.67.
 

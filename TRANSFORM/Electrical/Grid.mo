@@ -64,5 +64,10 @@ equation
               fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
 <p>Grid that takes up or supplies any amount of power. Its frequency is <code>f_nominal</code> while no power flows, and higher by the fraction <code>droop</code> while it receives <code>Q_nominal</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The grid has no inertia: its frequency follows the power at once.</li>
+<li>There is no limit on the power and no message for a frequency far from the nominal one.</li>
+</ul>
 </html>"));
 end Grid;

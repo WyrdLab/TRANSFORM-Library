@@ -1,0 +1,20 @@
+<svg id="sdv" viewBox="0 0 760 330" role="img" aria-label="Steam quality at the outlet against steam quality at the inlet"></svg>
+<div class="ctl"><label for="sdE">Separated fraction <code>eta_sep</code>: <b id="sdEO"></b><input id="sdE" type="range" min="0" max="1" step="0.05" value="0.95"></label><label for="sdX">Steam quality at the inlet: <b id="sdXO"></b><input id="sdX" type="range" min="0.5" max="1" step="0.01" value="0.9"></label></div>
+<p class="read" id="sdO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const wet=(y,e)=>e<1e-9?y:((1+e)-Math.sqrt((1+e)*(1+e)-4*e*y))/(2*e);
+const sep=(x,e)=>{const w=wet(1-x,e);return{x:1-w,m:100*w*e}},dry=(x,e)=>{const y=1-x,d=1-y*e;return{x:1-y*(1-e)/d,m:100*y*e}};window.separatorFigure={sep,dry};
+function draw(){const e=+$('sdE').value,x=+$('sdX').value,s=box('sdv',330,330),x0=s?44:60,x1=s?346:560,y0=280,y1=16,X=v=>x0+(v-.5)/.5*(x1-x0),Y=v=>y0-(v-.5)/.5*(y0-y1);let o='';
+ for(const v of[.5,.6,.7,.8,.9,1])o+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(v)+5}" text-anchor="end">${v.toFixed(1)}</text><text class="m" x="${X(v)}" y="${y0+20}" text-anchor="middle">${v.toFixed(1)}</text>`;
+ o+=`<text class="m" x="${(x0+x1)/2}" y="${y0+42}" text-anchor="middle">Steam quality at the inlet</text>`;
+ const P=f=>{let p='';for(let i=0;i<=50;i++){const v=.5+i/100;p+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}return p};
+ o+=`<path d="${P(v=>v)}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5"/><path d="${P(v=>sep(v,e).x)}" fill="none" stroke="var(--port)" stroke-width="3"/><path d="${P(v=>dry(v,e).x)}" fill="none" stroke="var(--model)" stroke-width="3"/>`;
+ const a=sep(x,e),b=dry(x,e);o+=`<circle cx="${X(x)}" cy="${Y(a.x)}" r="6" fill="var(--port)"/><rect x="${X(x)-6}" y="${Y(b.x)-6}" width="12" height="12" fill="var(--model)"/>`;
+ const kx=s?170:590,ky=s?190:60,g=s?24:34;o+=`<rect x="${kx}" y="${ky-10}" width="12" height="12" fill="var(--model)"/><text x="${kx+20}" y="${ky+1}">MoistureSeparator</text><circle cx="${kx+6}" cy="${ky+g-4}" r="6" fill="var(--port)"/><text x="${kx+20}" y="${ky+g+1}">Separator</text><path d="M${kx-4} ${ky+2*g-4}h20" stroke="var(--mute)" stroke-dasharray="5 5"/><text x="${kx+20}" y="${ky+2*g+1}">Not separated</text>`;
+ $('sdv').innerHTML=o;$('sdEO').textContent=e.toFixed(2);$('sdXO').textContent=x.toFixed(2);
+ $('sdO').innerHTML=`Of 100 kg/s with ${(100*(1-x)).toFixed(0)} kg/s of liquid, <code>MoistureSeparator</code> takes out <b>${b.m.toFixed(1)} kg/s</b> and its steam leaves at a quality of <b>${b.x.toFixed(3)}</b>. <code>Separator</code> takes out <b>${a.m.toFixed(1)} kg/s</b>, with <b>${a.x.toFixed(3)}</b>.`}
+for(const i of['sdE','sdX'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

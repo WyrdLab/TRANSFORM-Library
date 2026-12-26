@@ -9,7 +9,7 @@ model Generator_Basic "Generator that holds a shaft at a fixed speed"
     "Angular acceleration of the shaft, 0";
   parameter Real efficiency=0.99 "Power given out per power taken in, in both directions; with 0 there is no electrical power";
   parameter SI.AngularVelocity omega_nominal=50*2*3.14
-    "Fixed speed of the shaft";
+    "Fixed speed of the shaft, in rad/s";
   Modelica.Units.SI.Power power "Electrical power generated, negative if taken";
 equation
   // Assumes that the rotational inertia rotates with a fixed speed, i.e. the acceleration is 0

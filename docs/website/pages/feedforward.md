@@ -39,6 +39,7 @@ checks:
   page: pid-controllers
 not_covered: |
   - Flow coefficients given as Av or Cv.
+  - A valve near zero pressure drop, and the agreement with the valve model itself.
   - The use together with a controller.
 ---
 ## Choosing
@@ -56,7 +57,7 @@ A parabola is fitted to the head curve by least squares, with the head $H$ (`hea
 
 $$g\,H = A\,q^2 + B\,q + C$$
 
-The affinity laws move it to the speed $N$. With the wanted mass flow $\dot m$ (`m_flow_ref`), the density $\rho$ (`d_inlet`) and the pressure rise $\Delta p$ (`dp`), the model solves for $N$ and takes the larger of the two solutions:
+The affinity laws move it to the speed $N$. With the wanted mass flow $\dot m$ (`m_flow_ref`), the density $\rho$ (`d_inlet`) and the pressure rise $\Delta p$ (`dp`), the model solves for $N$ and takes the larger of the two solutions, if the fitted head at zero flow is positive:
 
 $$\frac{\Delta p}{\rho} = A \left(\frac{\dot m}{\rho}\right)^2 + B\, \frac{\dot m}{\rho}\, \frac{N}{N_{nom}} + C \left(\frac{N}{N_{nom}}\right)^2$$
 
@@ -71,8 +72,8 @@ For $z$ much larger than $b$ this is $\dot m = f(o)\, A_v \sqrt{\rho\, \Delta p}
 ## Assumptions and limits
 
 - **Steady state.** Inertia of the pump, a slow valve and the filling of volumes are not included.
-- **Head curve as a parabola.** With more than three points it does not pass through all of them. At least three different flows are needed.
-- **Small pressure drop over the valve.** The opening is too large by the factor $\sqrt{1 + b/z}$: 0.5 % at the nominal pressure drop, 5 % at a tenth of it, 41 % at a hundredth. Set `b` smaller if you need this range. At a pressure drop of 0 there is no solution, and the run fails.
+- **Head curve as a parabola.** With more than three points it does not pass through all of them. With fewer than three different flows the parabola is not determined, and the model gives a speed without a message.
+- **Small pressure drop over the valve.** The factor $f(o)$ is too large by $\sqrt{1 + b/|z|}$. For a linear valve the opening is then 0.5 % too large at the nominal pressure drop, 5 % at a tenth of it and 41 % at a hundredth. Set `b` smaller if you need this range. At a pressure drop of 0 no opening is determined, and the run fails.
 - **No speed exists** for some points with a negative pressure rise. The run then stops with a numerical error.
 - **Liquids.** The density at the inlet stands for the whole device. Boiling and choked flow in a valve are not included.
 
@@ -83,12 +84,12 @@ For $z$ much larger than $b$ this is $\dot m = f(o)\, A_v \sqrt{\rho\, \Delta p}
 ### Inputs
 
 - Set the inputs `m_flow_ref`, `dp` and the density as modifiers of the component. They may change with time.
-- For `dp`, give the difference that belongs to the wanted flow, for example the static height plus the loss at that flow. The present `dp` of the pump belongs to the present flow. Using it makes the speed depend on the state of the circuit, and the loop may swing.
+- For `dp`, give the difference that belongs to the wanted flow, in Pa: for a pump the rise, for example that of the static height plus the loss at that flow; for a valve the drop, with the same sign as the flow. The present `dp` of the pump belongs to the present flow. Using it makes the speed depend on the state of the circuit, and the loop may swing.
 - The flow is that of one pump. For pumps in parallel, divide the total flow by their number.
 
 ### Data
 
-- Always give `q_nom`, `head_nom` and `omega_RPM_nom`. The defaults belong to a small pump of 1 kg/s.
+- Always give `q_nom`, `head_nom` and `omega_RPM_nom`, with a point at zero flow and points on both sides of your operating range. The defaults belong to a small pump of 1 kg/s.
 - For the valve use the data and the `valveCharacteristic` of the [control valve](../../Fluid/Valves/ValveIncompressible.html). `CvData` chooses between `Av`, `Kv`, `Cv` and the nominal point.
 - With the nominal point (default), `m_flow_nom` is the flow of the **fully open** valve at `dp_nom`. If the valve has an `opening_nominal` below 1, this is more than its nominal flow. With the default `m_flow_nom = 0` the valve passes nothing and the run fails.
 - Keep `explicitCalculation = true`. Otherwise the tool solves the equation from a start value and can find the smaller solution.

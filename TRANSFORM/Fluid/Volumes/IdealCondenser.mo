@@ -142,5 +142,11 @@ equation
     Documentation(revisions="<html>
 </html>", info="<html>
 <p>Condenser that stays at the pressure <code>p</code> and turns the steam that enters at <code>port_a</code> into saturated liquid at <code>port_b</code>, whatever heat flow that takes. That heat flow rate is <code>Q_total</code>, which is negative when heat is removed; it is not passed to any port. The vapor in the vessel is saturated; steam that enters superheated gives off its superheat at once. <code>Condenser</code> has coolant tubes and computes its pressure.</p>
+<h4>Use</h4>
+<ul>
+<li>With <code>set_m_flow=false</code>, <code>port_b</code> is at the pressure <code>p</code> and what is connected to it sets the flow, for example a pump. With <code>true</code> the drain takes what enters, and what is connected to it has to hold a pressure.</li>
+<li>The height of the liquid does not add to the pressure at <code>port_b</code>.</li>
+<li>Set <code>massDynamics=FixedInitial</code> to start at <code>V_liquid_start</code>. The default comes from a <code>Modelica.Fluid.System</code> named <code>system</code>, not from <code>systemTF</code>.</li>
+</ul>
 </html>"));
 end IdealCondenser;

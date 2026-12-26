@@ -11,6 +11,7 @@ model FuelAndXenon "Use of U-235 and build-up of xenon in a small reactor in 30 
     redeclare model Reactivity =
         RK.SparseMatrix.Reactivity.Isotopes.Lumped.Isotopes_sparseMatrix (
         redeclare record Data = RK.SparseMatrix.Data.Isotopes.Isotopes_TeIXeU,
+        traceDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
         mCs_start={0,0,0,N0}));
   annotation(experiment(StopTime=2592000, Interval=3600, Tolerance=1e-6));
 end FuelAndXenon;

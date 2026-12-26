@@ -47,6 +47,7 @@ checks:
   vars: ["unitTests.x[2]"]
   page: utilities-and-sensors
 not_covered: |
+  - The input signals of `Temperature_multi` and `HeatFlow_multi`.
   - `Adiabatic`, `Adiabatic_multi` and the sensor `Temperature`, each of which is one equation.
 ---
 ## Choosing
@@ -85,9 +86,9 @@ $T$ is the temperature and $Q$ the heat flow into the component at a port.
 
 ## Assumptions and limits
 
-- **Sign.** A positive `Q_flow` of the boundary flows **into the connected component**. A sensor `HeatFlowRate` is positive from `port_a` to `port_b`.
+- **Sign.** A positive `Q_flow` or `Q_flow_ext` of the boundary flows **into the connected component**. In the result, `port.Q_flow` of the boundary then is negative. A sensor `HeatFlowRate` is positive from `port_a` to `port_b`.
 - **No storage and no resistance** in any of them. The sensors have no delay and take no heat.
-- **Two fixed temperatures** cannot be connected directly. `Temperature` directly at a volume overrides the start temperature of the volume; with `FixedInitial` the run does not start. Put a resistance between them.
+- **Two fixed temperatures** cannot be connected directly. `Temperature` directly at a `UnitVolume`, or at another port that has the temperature of a volume, overrides the start temperature; with `FixedInitial` the run does not start. Put a resistance between them.
 - **An open heat port** passes no heat, so it needs no `Adiabatic`. The component shows the intention.
 
 ## Use
@@ -106,7 +107,7 @@ Set `n` to the number of volumes. It does not follow from the connections, and t
 
 ### Equal parts in parallel
 
-Connect the side with the heat of all to `port_1` and the one modeled part to `port_n`. The other way around the heat is wrong by $N^2$ without a message. Components with a parameter `nParallel` of their own, such as pipes and walls, already carry the heat of all at their ports and need no `ParallelFlow`. The same component for a [fluid](../../../Fluid/FittingsAndResistances/ParallelFlow.html) has a page with more on this.
+Connect the side with the heat of all to `port_1` and the one modeled part to `port_n`. The other way around the heat is wrong by $N^2$ without a message. Components with a parameter `nParallel` of their own, such as pipes and walls, already carry the heat of all at their ports: connect them to each other directly, and to a part that stands for one through `ParallelFlow`. In a balance of the whole, multiply the heat of the one part by $N$; in the example the air takes three times the heat of `film`. The same joint for a [fluid](../../../Fluid/Pipes/parallelFlow.html) has its own page.
 
 ### Sensors
 

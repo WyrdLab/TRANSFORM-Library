@@ -22,7 +22,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Outside the table the result goes on along the straight line of the first or last interval. With <code>useBound = true</code> it keeps the first or last value.</li>
-<li><code>x</code> must be strictly increasing. This is not checked.</li>
+<li><code>x</code> must be strictly increasing. The run stops with a message where it reads an interval that is not.</li>
 <li>The slope jumps at every point of the table. <a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a> gives a curve with a continuous slope.</li>
 </ul>
 </html>"));

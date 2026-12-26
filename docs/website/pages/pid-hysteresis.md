@@ -5,7 +5,7 @@ kind: component
 summary: This controller drives a device that has a lowest output, such as a burner that runs between 30 and 100 % or not at all. It is a `LimPID` that switches on at one control error and off at another, so that it does not switch back and forth. A second model also keeps the device off for a minimum time.
 limit: The thresholds `eOn` and `eOff` are in the unit of the measurement. The factors `k_s` and `k_m` do not act on them, so a relative value such as 0.05 can make the device switch all the time.
 scope:
-  code: Times of switching and output of on-off loops
+  code: Outputs, their integrals and temperatures of on-off loops
   calculation: No refinement of the time step recorded
   validation: Not applicable
 none:
@@ -45,6 +45,7 @@ checks:
   page: pid-controllers
 not_covered: |
   - Switching with an integral or a derivative part. The checks above use P controllers.
+  - The outputs `tOn`, `tOff` and `on`.
   - `derMeas = false`, and factors `k_s` and `k_m` other than 1.
 ---
 ## Choosing
@@ -65,7 +66,7 @@ $$e = u_s - u_m \quad (\texttt{directActing = true}), \qquad e = u_m - u_s \quad
 - The controller turns on when $e$ rises above `eOn`, and off when $e$ falls below `eOff`. Between the two it keeps its state.
 - While on, the output is that of a [`LimPID`](LimPID.html) with the same parameters. Its gain is `k`, or `-k` with `directActing = false`.
 - While off, the output is 0, also when `yMin` is larger. The `LimPID` inside gets the measurement as its set point, so that its error is 0.
-- `LimPID_HysteresisTimer` turns on only when `minOffTime` has passed since $e$ last fell below `eOff`. Its outputs `on`, `tOn` and `tOff` give the state and the time since it began.
+- `LimPID_HysteresisTimer` also waits: the output stays 0 until `minOffTime` has passed since $e$ last asked it to turn off. Its outputs `on`, `tOn` and `tOff` give the state and the time since it began.
 
 ## Assumptions and limits
 
@@ -81,7 +82,7 @@ $$e = u_s - u_m \quad (\texttt{directActing = true}), \qquad e = u_m - u_s \quad
 
 - `eOn` is 1 by default and `eOff` is `-eOn`, in the unit of the measurement. A wider band gives fewer starts and a larger swing.
 - Set `yMin` to the lowest output of the device and `yMax` to the highest. By default there are no limits.
-- `pre_y_start = true` starts the run with the controller on, if $e$ lies between the thresholds.
+- `pre_y_start = true` starts the run with the controller on, if $e$ lies between the thresholds. `LimPID_HysteresisTimer` still waits for `minOffTime`.
 
 ### Direction
 
@@ -95,7 +96,9 @@ For a cooler do not use a negative `k` with `directActing = true`: the controlle
 
 ### Integral part
 
-Switching off does not reset the integral part, so the next start begins with what was left. If that gives too much output at each start, use a P controller or a larger `Ti`. The start values work as in [`LimPID`](LimPID.html), and a controller with a derivative part needs them.
+Switching off does not reset the integral part. While the controller is off, the integral part only moves until the hidden output lies within the limits, so it rises to about `yMin/k` if it was lower. The next start adds the proportional part to what is there. In the example the first start gives 0.51 and not 0.3. For the lowest output at each start, use a P controller with a small `k`.
+
+The start values work as in [`LimPID`](LimPID.html), and a controller with a derivative part needs them. With `InitialOutput`, `y_start` must lie between `yMin` and `yMax`, although the output is 0 while the controller is off.
 
 ## Example
 
@@ -103,4 +106,4 @@ A burner that runs at 30 to 100 % of 20 kW, or not at all, keeps a tank of 500 k
 
 {{code pid-hysteresis.mo}}
 
-With 3 kW the burner switches. The temperature swings between 57 and 63 °C, and the burner is off for 4180 s each time. This is the time in which 3 kW cools the tank by 6 K. With 12 kW the burner keeps running and the temperature settles at 60 °C with an output of 0.6.
+With 3 kW the burner switches. The temperature swings between 57 and 63 °C, and after the first start the burner is off for 4180 s each time. This is the time in which 3 kW cools the tank by 6 K. With 12 kW the burner keeps running and the temperature settles at 60 °C with an output of 0.6.
