@@ -595,6 +595,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids.NaClKClMgCl2.LinearNaClKClMgCl2_30_20_50_pT_option2`: the molar mass is that of the salt its data were measured with, 21.6-40.9-37.5 mol %: 0.0788 kg/mol, before 0.0800 for 30-20-50 mol %. Test: `TRANSFORMTest.Media.Fluids.MolarMasses`. Upgrade: nothing to change in models; a model of yours that reads `MM`, `R_s` or `molarMass` of this medium changes by 1.5 %.
 
+- `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 13 (hydrogen in vanadium): `kS0` is 0.22 mol/(m3.Pa^0.5), before 0.438, twice the measured solubility. The new value follows the equation of Edwards and Veleckis in BNWL-SA-4473 within 10 %. Test: `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients`. Upgrade: nothing to change in models; with `iTable = 13` the dissolved amount halves. No model of the library uses this row.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
