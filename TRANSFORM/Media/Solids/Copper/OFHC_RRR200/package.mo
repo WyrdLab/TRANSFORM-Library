@@ -10,9 +10,10 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
      npolDensity=0,
      npolHeatCapacity=0,
      tableDensity=[298.15,8917],
-     tableHeatCapacity=[298.15,385],
+     tableHeatCapacity=[298.15,386.9],
      tableConductivity=[50,1100; 55,911; 60,783; 70,625; 80,543; 90,498; 100,
-         471; 125,434; 150,424; 200,411; 250,404; 300,399; 400,415; 500,431]);
+         471; 125,434; 150,424; 200,411; 250,404; 300,399; 400,393; 500,386; 600,
+         379; 700,373; 800,366]);
 
   // Conductivity: a cubic spline through tableConductivity, held at the end points outside it.
   // The inherited degree-2 polynomial fit could not follow the steep rise below 100 K: it was
@@ -25,6 +26,12 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
       x=x_lambda,
       y=y_lambda,
       ensureMonotonicity=false) "Spline derivatives at the support points";
+
+  // Heat capacity: two Einstein terms and a linear term. No polynomial follows the fall below
+  // 200 K and stays positive. tableHeatCapacity only holds the value at 298.15 K.
+  constant Real a_cp[2]={324.7,65.91} "Heat capacity of the Einstein terms [J/(kg.K)]";
+  constant Real theta_cp[2]={257.4,118.4} "Temperatures of the Einstein terms [K]";
+  constant Real b_cp=0.05575 "Slope of the linear term [J/(kg.K2)]";
 
   final constant Real tableResistivity[:,2]=[50,0.057; 55,0.076; 60,0.098; 70,0.15; 80,0.22; 90,
          0.29; 100,0.36; 125,0.54; 150,0.72; 200,1.06; 250,1.39; 300,1.73; 400,2.49;
@@ -51,6 +58,29 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
     annotation (Inline=true);
   end thermalConductivity;
 
+  redeclare replaceable function specificHeatCapacityCp
+    "Specific heat capacity: two Einstein terms and a linear term"
+    extends Modelica.Icons.Function;
+    input ThermodynamicState state "Thermodynamic state record";
+    output SpecificHeatCapacity cp "Specific heat capacity";
+  algorithm
+    // max(state.T, 1): held below 1 K, away from the division by zero
+    cp := sum(a_cp[i]*(theta_cp[i]/max(state.T, 1))^2*exp(theta_cp[i]/max(state.T, 1))/(exp(
+      theta_cp[i]/max(state.T, 1)) - 1)^2 for i in 1:2) + b_cp*max(state.T, 1);
+    annotation (Inline=true, smoothOrder=2);
+  end specificHeatCapacityCp;
+
+  redeclare replaceable function specificEnthalpy
+    "Specific enthalpy: integral of the heat capacity from T_reference"
+    extends Modelica.Icons.Function;
+    input ThermodynamicState state "Thermodynamic state record";
+    output SpecificEnthalpy h "Specific enthalpy";
+  algorithm
+    h := h_reference + sum(a_cp[i]*theta_cp[i]*(1/(exp(theta_cp[i]/max(state.T, 1)) - 1) - 1/(
+      exp(theta_cp[i]/T_reference) - 1)) for i in 1:2) + b_cp/2*(state.T^2 - T_reference^2);
+    annotation (Inline=true, smoothOrder=2);
+  end specificEnthalpy;
+
     redeclare function extends linearExpansionCoefficient
       "Linear expansion coefficient"
     algorithm
@@ -72,18 +102,22 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
   annotation (Documentation(info="<html>
 <p>Oxygen-free copper of high conductivity with a residual resistivity ratio of 200, for conduction at low temperature.</p>
 <ul>
-<li><code>d = 8917</code> kg/m3 and <code>cp = 385</code> J/(kg.K), constant</li>
-<li>Conductivity and electrical resistivity: spline through a table from 50 to 500 K, held at the last value outside it.</li>
+<li><code>d = 8917</code> kg/m3, constant</li>
+<li><code>cp = 324.7*E(257.4/T) + 65.91*E(118.4/T) + 0.05575*T</code> J/(kg.K), with <code>E(y) = y^2*exp(y)/(exp(y) - 1)^2</code> and <code>T</code> in K</li>
+<li>Conductivity: spline through a table from 50 to 800 K, held at the last value outside it.</li>
+<li>Electrical resistivity: spline through a table from 50 to 500 K, held at the last value outside it.</li>
 <li><code>alpha = 17.7e-6</code> 1/K, linear expansion</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>Heat capacity: a value for room temperature. Copper has about 255 J/(kg.K) at 100 K and 96 at 50 K [NIST], so this package suits steady cases at low temperature, not transients.</li>
-<li>Conductivity: from 60 to 300 K within 3 % of the values for ratios of 150 and 300 [NIST].</li>
-<li>Above 300 K the table rises to 431 W/(m.K) at 500 K, where [IAEA2008] gives 386.</li>
+<li>Heat capacity: within 1.3 % of [NIST] from 20 to 300 K and of [NIST-JANAF] from 298 to 800 K.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
+<li>Conductivity: from 60 to 300 K within 3 % of the values for ratios of 150 and 300 [NIST], from 400 K the recommended values for pure copper [Ho1972].</li>
+<li>Below 50 K the conductivity is held, whereas that of copper still rises.</li>
 </ul>
 <h4>References</h4>
 <p>[NIST] National Institute of Standards and Technology. <i>Cryogenic Material Properties: OFHC Copper</i>.</p>
-<p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>[NIST-JANAF] Chase, M. W. <i>NIST-JANAF Thermochemical Tables</i>, 4th ed., table Cu-001. J. Phys. Chem. Ref. Data, Monograph 9, 1998.</p>
+<p>[Ho1972] Ho, C. Y., Powell, R. W. and Liley, P. E. <i>Thermal Conductivity of the Elements</i>. J. Phys. Chem. Ref. Data 1, 279, 1972.</p>
 </html>"));
 end OFHC_RRR200;
