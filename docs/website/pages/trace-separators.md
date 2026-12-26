@@ -48,7 +48,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: adsorber-beds
 not_covered: |
-  - Reverse flow, for which the models are not made.
+  - Fluid and carrier of `TraceSeparator` that flow backward at the same time.
 ---
 ## Choosing
 
@@ -77,7 +77,7 @@ Enthalpy and composition of each fluid do not change, and neither does the press
 
 ## Assumptions and limits
 
-- **Design direction only.** Both fluids must enter at `port_a` and `port_a_carrier`. In reverse flow the concentrations have no meaning, and a warning says so.
+- **Design direction only.** Both fluids must enter at `port_a` and `port_a_carrier`. If one of them flows backward, nothing is taken out: each fluid keeps its substances, and a warning says so.
 - **No heat** passes between the two fluids, and neither loses pressure.
 - **The carrier does not get heavier.** A trace substance has no mass of its own. If you remove much of a fluid, model it as a component of a mixture.
 - **Little or no carrier flow.** Below `m_flow_small_carrier` ($10^{-9}$ kg/s) less than `eta` goes over, and nothing at rest. What is not taken over stays in the fluid.

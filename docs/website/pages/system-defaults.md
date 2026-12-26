@@ -59,8 +59,15 @@ checks:
   scale: 100
   unit: "%"
   page: gravity
+- kind: code
+  what: "Same gravity: static head of `TransportDelayPipe`, and at the bottom of `Condenser2`"
+  reference: "$\\rho g h$ by hand"
+  test: TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  scale: 100
+  unit: "%"
+  page: gravity
 not_covered: |
-  - `TransportDelayPipe` and `Condenser2` under this gravity: their test runs in Dymola only.
   - A flow that gravity turns around.
   - The start values for the pressure at the ports of the expansion tanks.
   - The settings for convenience, the colors, `TRANSFORM.Fluid.System` and `TemporaryBlock_Fluid`.

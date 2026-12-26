@@ -93,7 +93,7 @@ $$m = \rho V, \qquad \frac{d m}{d t} = \sum \dot m_i$$
 
 $$\frac{d (m u)}{d t} = \sum \dot m_i h_i + Q - p \frac{d V}{d t}$$
 
-$h_i$ is the specific enthalpy of what flows in. What flows out has the enthalpy of the volume. $Q$ is the heat at `heatPort` plus `Q_gen`. The last term is the work of a volume that changes in time; it is left out for a medium with `singleState = true`, whose density does not depend on the pressure. Species and trace substances have a balance of the same form as the mass.
+$h_i$ is the specific enthalpy of what flows in. What flows out has the enthalpy of the volume. $Q$ is the heat at `heatPort` plus `Q_gen`. The last term is the work of a volume that changes in time. For a medium with `singleState = true`, whose internal energy does not follow the pressure, $\rho (h - u)$ of the fluid in the volume takes the place of $p$: a liquid that enters at the temperature of the volume does not change it. Species and trace substances have a balance of the same form as the mass.
 
 The pressure $p$ is that at half height. The ports differ from it by the weight of half the fluid column, with $\Delta z$ = `dheight` of the geometry:
 

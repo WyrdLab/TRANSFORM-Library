@@ -107,7 +107,7 @@ $$V = V_0 + A L, \qquad m = \rho V, \qquad \frac{d m}{d t} = \sum \dot m_i$$
 
 $$\frac{d (m u)}{d t} = \sum \dot m_i h_i + Q - p_s \frac{d V}{d t}$$
 
-$\dot m_i$ is the mass flow rate into the tank, $h_i$ the specific enthalpy of what flows in, $u$ the specific internal energy and $Q$ the heat from `heatPort` and `Q_gen`. The last term is the work of the rising surface against the surface pressure $p_s$; it is left out for a medium with `singleState = true`. What flows out has the enthalpy of the tank. Species and trace substances have a balance of the same form as the mass.
+$\dot m_i$ is the mass flow rate into the tank, $h_i$ the specific enthalpy of what flows in, $u$ the specific internal energy and $Q$ the heat from `heatPort` and `Q_gen`. The last term is the work of the rising surface against the surface pressure $p_s$. For a medium with `singleState = true`, whose internal energy does not follow the pressure, $\rho (h - u)$ of the liquid in the tank takes the place of $p_s$. What flows out has the enthalpy of the tank. Species and trace substances have a balance of the same form as the mass.
 
 The pressure at the bottom and at the port of `ExpansionTank_1Port`, with $\Delta z$ = `dheight`:
 
@@ -134,7 +134,8 @@ $$p_b = p_s + \rho g L, \qquad p_{port} = p_s + \rho g (L + \Delta z)$$
 
 - For a start at exactly `level_start` and `T_start`, set `massDynamics = FixedInitial`, in `DumpTank` `energyDynamics = FixedInitial`, and `p_start` equal to the surface pressure at the start. The default takes level and temperature as guesses.
 - **Tank connected directly to a component that holds a pressure,** such as a volume or a pipe end that exposes its state: set `massDynamics = DynamicFreeInitial` there and start the tank fixed. Otherwise the tank may take over the start pressure of the other component as its level.
-- **`ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`** hold the mass and the energy of the liquid. At a constant surface pressure, level, temperature and the pressure at the port then stay the same. Use this to give a closed loop its pressure. Mass and heat that enter and do not leave are lost, with a warning.
+- **`ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`** hold level and temperature at their start values. At a constant surface pressure, the pressure at the port then stays the same. Use this to give a closed loop its pressure. Mass and heat that enter and do not leave are lost, with a warning.
+- **Species and trace substances of such a tank:** `ExpansionTank` has the mixture of what flows in, and `X_start` and `C_start` while nothing flows in. `ExpansionTank_1Port` always has `X_start` and `C_start`. Set `C_start` to the concentration of the loop, because its default is 0. To follow the content of the tank, choose another `massDynamics`.
 - `DumpTank` with `massDynamics = SteadyState` lets the same mass flow in and out. The level, and with it the mass in the tank, then follows from the pressure at `port_b`.
 
 ## Example

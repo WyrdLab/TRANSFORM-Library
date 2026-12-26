@@ -170,7 +170,7 @@ $$h(T) = \int_{298.15\,\mathrm{K}}^{T} c_p\, dT$$
 | `Inconel690` | 0 to 1500 | Conductivity: 100 to 1000 °C, within 0.5 %. Heat capacity: 25 to 1100 °C, within 0.2 % |
 | `AlloyN`, `Hastelloy_N_Haynes` | 0 to 1500 | Conductivity: 200 to 700 °C. Heat capacity: 100 to 700 °C for `Hastelloy_N_Haynes`, 280 to 760 °C for `AlloyN`. The alloy melts from 1300 to 1400 °C [Haynes] |
 
-- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on with a warning. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
+- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD`, the fuel rods made of it and the solids of `ModelicaMethod` go on with a warning. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
 - **Melting** is not included, neither the heat nor the change of properties.
 - **Constant heat capacity.** At 700 °C `SS316_TRACE` has 588 J/(kg·K). `SS316` keeps 500 and so warms up 18 % faster there.
 - **Alloy N above 800 °C.** Conductivity and the heat capacity of `AlloyN` rise steeply there. The curves are extrapolated.

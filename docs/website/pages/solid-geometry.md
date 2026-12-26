@@ -115,7 +115,7 @@ Volumes and areas in a plane wall are products of the lengths. The conduction mo
 ### Sizes
 
 - Give the overall size and the number of volumes, for example `r_inner`, `r_outer`, `length_z` and `nR`. All volumes then have the same thickness.
-- For volumes of different thickness set the arrays, for example `nR = 4` and `drs = {0.004, 0.003, 0.002, 0.001}` in `Cylinder_1D_r`. In 2-D and 3-D they have one value for every volume. They replace the overall size: with `drs` given, `r_outer` has no effect. `Cylinder_2D_r_z` also takes an inner radius for each height, `rs_inner`; `drs` then gives the thickness.
+- For volumes of different thickness set the arrays, for example `nR = 4` and `drs = {0.004, 0.003, 0.002, 0.001}` in `Cylinder_1D_r`. In 2-D and 3-D they have one value for every volume. They replace the overall size: with `drs` given, `r_outer` has no effect. `Cylinder_2D_r_z` also takes an inner radius for each height, `rs_inner`. The volumes at each height then reach from there to `r_outer`, unless you give `drs`.
 - A solid body has `r_inner = 0`, the default. Use exactly 0, not a small number, and leave the port at the axis open.
 - For half a tube set `angle_theta = Modelica.Constants.pi`. By symmetry this can halve the number of volumes.
 

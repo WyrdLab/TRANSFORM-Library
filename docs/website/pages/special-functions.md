@@ -184,7 +184,7 @@ $$S(t) = \sum_j w_j \cos(2 \pi h_j t)$$
 | `gamma_Lanczos` | | Below 171.6, not 0 and not a negative whole number. Below about -170 the result is 0. |
 | `psi` | | Not 0 and not a negative whole number |
 | `factorial` | | 0 to 170 |
-| `hypergeometric2F1` | `c` not 0 and not a negative whole number | $\lvert z \rvert < 1$; also 1 if $c > a + b$, and -1 if $c > a + b - 1$; any if `a` or `b` is 0 or a negative whole number |
+| `hypergeometric2F1` | `c` not 0 and not a negative whole number, unless `a` or `b` is one too and closer to 0 | $\lvert z \rvert < 1$; also 1 if $c > a + b$, and -1 if $c > a + b - 1$; any if `a` or `b` is 0 or a negative whole number |
 
 - **Poles.** At 0 and at negative whole numbers the gamma function and `psi` have no value. Do not call them there: `gamma_Lanczos` then stops or gives a large number without meaning.
 - **Outside the other limits** the Bessel functions, `factorial`, `pochhammer` and `hypergeometric2F1` stop the run with a message. Results that are too large for a computer are infinite, without a message.

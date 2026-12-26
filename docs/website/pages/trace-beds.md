@@ -48,7 +48,7 @@ checks:
   page: adsorber-beds
 not_covered: |
   - The warming of the bed over time (`energyDynamics` other than `SteadyState`).
-  - Reverse flow, for which the models are not made.
+  - Trace substances in reverse flow, for which the models are not made.
 ---
 ## Choosing
 
@@ -106,7 +106,7 @@ A substance without parents is exact with any number of volumes. A daughter deca
 ### Heat
 
 - `use_HeatPort = true` adds one heat port for each volume, at the temperature of the adsorber.
-- With `energyDynamics = SteadyState` the bed takes its final temperature at once. Otherwise it warms up with the heat capacity of the adsorber, from a straight line between `T_a_start` and `T_b_start`. With `FixedInitial` it starts exactly on this line; with one volume, at the mean.
+- With `energyDynamics = SteadyState` the bed takes its final temperature at once. Without flow and without heat from its port, that is the start temperature. Otherwise it warms up with the heat capacity of the adsorber, from a straight line between `T_a_start` and `T_b_start`. With `FixedInitial` it starts exactly on this line; with one volume, at the mean.
 
 ## Example
 
