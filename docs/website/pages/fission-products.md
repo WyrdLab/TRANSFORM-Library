@@ -145,7 +145,7 @@ This is the absorption relative to the neutrons made by fission, with $\bar\nu$ 
 
 ### Equilibrium
 
-At constant power every balance is zero. For xenon with the default data:
+At constant power every balance is zero. For xenon with `fissionProducts_TeIXe_U235` [Stacey2007]:
 
 $$N_{Xe} = \frac{(\gamma_{Te} + \gamma_{Xe}) F}{\lambda_{Xe} + \sigma_{Xe} \phi}$$
 
@@ -189,7 +189,7 @@ While the power is lower, fewer neutrons remove xenon, but the iodine made befor
 - With `traceDynamics = FixedInitial` the run begins with `mCs_start`, by default the equilibrium at `Q_fission_start`.
 - For fresh fuel set `mCs_start` to zeros.
 
-### Decay heat
+### Heat from the decay
 
 - `FissionProducts_withDecayHeat` only calculates the heat. Add `Qs_near` and `Qs_far` to the parts of your model that absorb it.
 - Leave the decay heat out of `w_f_start`. With `fissionProducts_cut6_U235_Pu239` it is 13.2 MeV per thermal fission of U-235 and 10.9 MeV for Pu-239.

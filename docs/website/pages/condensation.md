@@ -13,14 +13,14 @@ none:
   validation: No measurement has been compared yet. The textbook compares the theory with measurements for water. It fits up to a film Reynolds number of about 7, and is up to about 20 % too low before the film becomes turbulent at about 400 [Lienhard2024].
 checks:
 - kind: code
-  what: "Coefficient on a plate of 0.3 m at 90 °C, steam at 1 atm with 0 to 100 K of superheat"
-  reference: Equation 8.62b of the textbook, by hand [Lienhard2024]
+  what: "Coefficient on a plate of 0.3 m at 90 °C, steam at 1 atm: superheat of 0 to 100 K changes nothing"
+  reference: The equations below, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat
   vars: ["unitTests.x[1]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "The same with 50 K of superheat and a wall that cools from 90 to 70 °C"
-  reference: Equation 8.62b of the textbook, by hand [Lienhard2024]
+  what: "The same with a wall that cools from 90 to 70 °C, properties of the film held at 95 °C"
+  reference: The equations below, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat
   vars: ["unitTests.x[2]"]
   page: heat-transfer-correlations
@@ -51,7 +51,7 @@ The function also returns $Nu$, $h'_{fg}$ (`h_fgp`) and the Jakob number $Ja$.
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Film Reynolds number $Re_{film}$ at the lower edge | Up to about 7 | The formula goes on, without a warning. Ripples raise the real coefficient, by about 20 % just before 400, where the film becomes turbulent [Lienhard2024] |
-| Wall temperature | Below saturation | The difference is held at 0.001 K: the coefficient is then at its highest, not zero |
+| Wall temperature | Below saturation | $T_{sat} - T_w$ in the Nusselt number is never less than 0.001 K: at saturation and above, the coefficient is large and has no meaning, and is not zero |
 
 The function does not calculate $Re_{film}$. It follows from the heat flux $q$, the flow of condensate for each meter of width over the viscosity:
 
@@ -59,6 +59,7 @@ $$Re_{film} = \frac{q\, L}{h'_{fg}\, \mu_l}, \qquad q = \alpha\, (T_{sat} - T_w)
 
 Many books use four times this number.
 
+- **One wall temperature** over the whole height. A new film starts at the upper edge, so do not use the function for each segment of a plate: with four segments the result is 41 % too high.
 - **Pure vapor at rest.** With 1 % of air by mass in steam the coefficient can fall by a factor of two [Lienhard2024]. Vapor that flows fast along the film changes it too.
 - **Superheated vapor:** the coefficient still belongs to $T_{sat} - T_w$, not to the temperature of the vapor.
 - **Not for liquid metals:** the theory does not hold for Prandtl numbers far below 1 [Lienhard2024].
@@ -68,7 +69,7 @@ Many books use four times this number.
 
 {{figure condensate-film | Steam at 1 atm on a vertical plate, with the properties of the film held at 95 °C. The figure uses the equations of the function and, for the kind of film, the limits of the film Reynolds number.}}
 
-- **Properties of the film:** take those of the liquid at the mean of saturation and wall temperature, as in the example.
+- **Properties of the liquid:** take all at the mean of saturation and wall temperature, as in the example.
 - **`lambda` and `lambda_fsat`** are both the conductivity of the liquid. The first turns $Nu$ into $\alpha$, the second is in the formula. Give both the same value.
 - **`T_state` and `mu_gsat`** have no effect on the result.
 - **Heat flow:** multiply `alpha` by the area and by $T_{sat} - T_w$. A pipe model multiplies its coefficient by the difference to the temperature of the fluid. In saturated vapor that is the same; in superheated vapor it is not.

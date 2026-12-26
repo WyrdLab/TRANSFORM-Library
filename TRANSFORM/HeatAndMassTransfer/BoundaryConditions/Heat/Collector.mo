@@ -1,11 +1,9 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
-model Collector
+model Collector "Joins several heat ports to one"
   parameter Integer n(min=1)=1 "# of collected heat flows";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.HeatPort_Flow port_a[n]
-    annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.HeatPort_Flow port_b
-    annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+  Interfaces.HeatPort_Flow port_a[n] "Heat ports that are joined" annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
+  Interfaces.HeatPort_Flow port_b "Heat port with the sum of the heat flows" annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
   port_b.Q_flow + sum(port_a.Q_flow) = 0;
   port_a.T = fill(port_b.T, n);

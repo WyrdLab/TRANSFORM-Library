@@ -95,6 +95,6 @@ equation
 on user selection")}),
     Documentation(info="<html>
 <p>PID controller built from blocks, without limits on the output and without anti-windup compensation; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> has both.</p>
-<p>With <code>initType = InitialOutput</code> the output starts at <code>y_start</code>, 0 by default, the derivative part starts at 0 and the integral part follows from both: <code>xi_start</code> and <code>xd_start</code> are not used.</p>
+<p>With <code>initType = InitialOutput</code> the output starts at <code>y_start</code>, 0 by default, the derivative part starts at 0 and the integral part follows from both: <code>xi_start</code> and <code>xd_start</code> are not used. With <code>NoInit</code> and <code>xd_start = 0</code> the output starts with a jump, because the derivative part takes the whole measurement for a sudden change.</p>
 </html>"));
 end PID_Control2;

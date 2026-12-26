@@ -13,22 +13,28 @@ none:
   validation: No measured heat transfer has been compared with these functions yet.
 checks:
 - kind: code
-  what: "Nusselt number of a rough pipe, 30 diameters from the start of heating, Prandtl number 5, Reynolds numbers 1500, 6150 and 10 800"
+  what: "Rough pipe at constant heat flux, 30 diameters from the start of heating, Prandtl number 5, Reynolds numbers 1500, 6150 and 10 800"
   reference: The formulas, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
   vars: ["unitTests.x[6]"]
   page: single-phase-nusselt
 - kind: code
-  what: "The same in laminar flow, 400 diameters from the start of heating, Reynolds number 800 to 2100"
+  what: "Laminar flow in a smooth pipe at constant wall temperature, 400 diameters from the start of heating, Prandtl number 0.71, Reynolds number 800 to 2100"
   reference: The formula, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
   vars: ["unitTests.x[8]"]
   page: single-phase-nusselt
 - kind: code
-  what: "Heat transfer coefficient with `Nu_Turbulent_Local_Developed` and a smooth wall in a convection model, liquid water at 530 K and steam at 610 K, 70 bar"
+  what: "Heat transfer coefficient with `Nu_Turbulent_Local_Developed` and a smooth wall in a convection model, liquid water at 530 K and 70 bar"
   reference: The formula with the properties of an independent code
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
-  vars: ["unitTests.x[2]", "unitTests.x[4]"]
+  vars: ["unitTests.x[2]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "The same with steam at 610 K and 70 bar"
+  reference: The formula with the properties of an independent code
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
+  vars: ["unitTests.x[4]"]
   page: heat-transfer-correlations
 not_covered: |
   - Measured heat transfer.
@@ -37,7 +43,7 @@ not_covered: |
 references:
 - {key: VDI2010, text: "*VDI Heat Atlas*, 2nd edition, 2010, section G1."}
 - {key: Nellis2009, text: "G. Nellis, S. Klein. *Heat Transfer*, 2009."}
-- {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. Section 7.3. [ahtt.mit.edu](https://ahtt.mit.edu)"}
+- {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. Sections 7.3 and 7.5. [ahtt.mit.edu](https://ahtt.mit.edu)"}
 ---
 ## Choosing
 
@@ -80,7 +86,7 @@ $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\
 | Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: above 0.6 [Lienhard2024] | The formula goes on, without a warning. On a rough wall the result is much too high at 0.1 and can be negative. Not for liquid metals |
 | Distance `x` | Above 0 | At 0 the run stops with a division by zero |
 
-- **Roughness has two steps only.** Below 0.09 mm its value has no effect, whatever the diameter. A wall at 0.11 mm has a Nusselt number 57 % higher than one at 0.09 mm in a pipe of 20 mm at a Reynolds number of 100 000 and a Prandtl number of 3.
+- **Roughness below 0.09 mm has no effect,** whatever the diameter. Above 0.11 mm the result rises with it, and in between it jumps: a wall at 0.11 mm has a Nusselt number 57 % higher than one at 0.09 mm in a pipe of 20 mm at a Reynolds number of 100 000 and a Prandtl number of 3.
 - **Smooth walls between 2300 and 10 000:** the turbulent formula alone is higher than that of Gnielinski, by about 30 % at 4000 and 10 % at 10 000. Gnielinski's is made for this range too [Lienhard2024].
 - **Developed velocity** at the start of heating. If heating starts at the inlet of the pipe, its shape matters.
 - **Properties** do not change across the pipe. With a wall much hotter or colder than the fluid, see the [corrections for the wall](Nu_DittusBoelter.html).
@@ -90,9 +96,9 @@ $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\
 {{figure nusselt-regimes | Local Nusselt number in a pipe of 20 mm at constant wall temperature. The figure uses the equations of the functions.}}
 
 - **Set `roughness`** in meters. The default, 0.025 mm, counts as smooth.
-- **`x` is a place, not the length of the pipe.** In a model with segments, use the middle of each segment, counted from the side where the fluid enters.
-- **`constantTwall`** acts on laminar flow only.
-- **Ducts that are not round:** in turbulent flow use the hydraulic diameter as `dimension`; the error is then within about 20 % [Lienhard2024]. In laminar flow this does not work.
+- **`x` is a place, not the length of the pipe.** In a model with segments, use the middle of each segment, counted from the start of heating in the direction of the flow.
+- **`constantTwall`** changes the laminar part, and with it the join up to a Reynolds number of 10 000.
+- **Ducts that are not round:** in turbulent flow use the hydraulic diameter as `dimension`; the error is then generally within 20 %, and larger with sharp corners or on the inner wall of an annulus [Lienhard2024]. In laminar flow this does not work.
 
 ## Example
 

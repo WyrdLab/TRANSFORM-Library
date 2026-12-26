@@ -34,7 +34,7 @@ checks:
   page: turbine-energy-balance
 - kind: code
   what: "Flow of air sized from a start enthalpy and by density, and of a flue gas sized by temperature"
-  reference: Nominal flow times the ratio of the arcs
+  reference: Nominal flow
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[7]"]
   page: turbine-energy-balance

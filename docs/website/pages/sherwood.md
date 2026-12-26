@@ -25,7 +25,7 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: wall-mass-transfer
 - kind: code
-  what: "Laminar Sherwood number of long pipes, alone and in the model, forward, at rest and backward"
+  what: "Laminar Sherwood number of long pipes, by the function and in the model, and a molar flow, forward, at rest and backward"
   reference: "Equation of Sieder and Tate, and 3.66 where it gives less, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_LongPipe
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[8]"]
@@ -37,7 +37,7 @@ checks:
   vars: ["unitTests.x[9]"]
   page: wall-mass-transfer
 - kind: code
-  what: "Bed of 4 mm spheres in water: Sherwood number and coefficient, Reynolds number 33 to 6667, Schmidt numbers 500 and 1"
+  what: "Bed of 4 mm spheres in water: Sherwood number for the Schmidt numbers 500 and 1, coefficient for 500, Reynolds number 33 to 6667"
   reference: Equation of Whitaker, calculated outside Modelica [Sassanis2021]
   test: TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_BedAndTransition
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
@@ -49,10 +49,10 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: wall-mass-transfer
 - kind: code
-  what: "Molar flow of two substances with given coefficients, `AlphasM`"
-  reference: Coefficient times area times difference of concentrations, by hand
+  what: "Molar flow and Sherwood number of one substance with given coefficients, `AlphasM`"
+  reference: "Coefficient times area times difference of concentrations; coefficient times diameter over diffusion coefficient; by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Convection_GivenCoefficients
-  vars: ["unitTests.x[5]"]
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: given-coefficients
 not_covered: |
   - Measurements.
@@ -83,7 +83,7 @@ Models, the choices of `MassTransferCoeff` in the convection resistance for mass
 | Pipe, coefficient from the flow | `Shs_SinglePhase_Overall` |
 | The Sherwood number is known | `Shs` |
 | The coefficient is known | `AlphasM` |
-| The resistance does not matter. This is the default | `Ideal` |
+| No resistance: both sides have the same concentration. This is the default | `Ideal` |
 
 A pipe model has its [own set](../../../../../../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html).
 
@@ -99,7 +99,7 @@ $$Sh_{laminar} = \max\left(1.86\left(Re\, Sc\, \frac{D}{L}\right)^{1/3},\ 3.66\r
 
 $$Sh_{transition} = 0.015\, Re^{0.83} Sc^{0.42}, \qquad Sh_{turbulent} = 0.023\, Re^{0.8} Sc^{0.4}$$
 
-`Shs_SinglePhase_Overall` uses the laminar equation up to $Re$ 2300 and the turbulent one from 4000 on, with a smooth curve in between. It does not use the transition equation.
+`Shs_SinglePhase_Overall` uses the laminar equation up to $Re$ 2300 and the turbulent one from 4000 on, with a smooth curve in between. It does not use the transition equation. The laminar equation takes the size of $Re$, and its maximum is rounded where the two values are closer than 0.02, which adds at most 0.0034.
 
 **Bed of spheres** with the diameter $d$, the void fraction $\varepsilon$ and the velocity $v$ that the fluid would have without the spheres. The equation is that of [Whitaker1972] for heat, with the definitions given by [Sassanis2021]:
 
@@ -117,6 +117,7 @@ $$Sh = \left(0.5\, Re^{1/2} + 0.2\, Re^{2/3}\right) Sc^{1/3}, \qquad Re = \frac{
 - **The three equations for pipes do not meet** at the ends of their ranges. A model that changes from one to the other needs a smooth join.
 - **Mean value:** the laminar equation is the mean over the whole pipe. In `Shs_SinglePhase_Overall` the first segments do not get a higher value.
 - **Small amounts:** the substance changes neither the mass nor the properties of the fluid.
+- **Reversed flow:** the laminar function and the models take the size of $Re$. The other functions stop the run at a negative $Re$.
 - **`Shs` and `AlphasM`** do not follow the flow. `Shs` has the default 7.54, for developed laminar flow between wide parallel plates.
 
 ## Use
@@ -124,12 +125,15 @@ $$Sh = \left(0.5\, Re^{1/2} + 0.2\, Re^{2/3}\right) Sc^{1/3}, \qquad Re = \frac{
 {{figure sherwood-functions | Sherwood number in a pipe, by the model `Shs_SinglePhase_Overall` and by the transition equation. The gray band is the joining curve of the model. The figure uses the equations of the classes.}}
 
 - **Set `Ds_ab`,** one value for each segment and substance, in the choice of the model. The medium does not have it.
-- **`AlphasM`** passes nothing until you set `alphaM0`, whose default is 0.
+- **Set the flow in the resistance:** `states`, `Ts_wall`, `m_flows` and the geometry. The ports carry only the substances. The default mass flow is 0, which gives the value for a fluid at rest.
+- **`Ideal`** cannot stand between two given concentrations: it makes both equal.
+- **`AlphasM`** passes nothing until you set `alphaM0`, or `alphasM0` for each segment. Both are 0 by default.
+- **`Shs` divides by the diameter** of the resistance. For a Sherwood number with another length, set `use_DefaultDimension = false` and `dimension0`.
 - **Another equation in the model:** set `Shs_lam` or `Shs_turb`. They can use `Res[i]` and `Scs[i,j]`.
 - **Bed of spheres,** with the definitions above:
 
 ```modelica
-Re = rho*v*d/(mu*(1 - eps));
+Re = rho*abs(v)*d/(mu*(1 - eps));
 Sh = Sh_Overall_Local_Developed_Sphere_Stempien(Re, mu/(rho*D_ab));
 alphaM = Sh*D_ab/d*(1 - eps)/eps;
 ```

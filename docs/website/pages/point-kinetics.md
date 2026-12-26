@@ -153,7 +153,7 @@ The source $G_{ij}$ (`mC_gens`) goes to the fluid volumes, which add what the fl
 
 At once the power jumps by the factor $\beta/(\beta - \rho)$. After that the delayed neutrons set the pace, and the generation time hardly matters. For a step close to `Beta` or above it, the power grows within milliseconds: use the right `Lambda_start` and an output interval that shows it.
 
-### Reactivity
+### Settings for the reactivity
 
 - `rho_input` is a plain fraction. 100 pcm is 0.001, and one dollar is the value of `Beta`.
 - A feedback with a negative coefficient lowers the reactivity when its value rises. The default reference value is 1, so set `vals_feedback_reference` for every feedback. For a steady start it is the value at the start power.
@@ -173,7 +173,7 @@ At once the power jumps by the factor $\beta/(\beta - \rho)$. After that the del
 - With decay heat groups, `w_f_start` must be the energy of a fission without the decay heat. With the usual 200 MeV and the eleven groups, enter 200/1.07 = 187 MeV. Otherwise the calculated neutron flux is about 7 % too low.
 - Decay energies in the fission product data are not added to `Q_total`.
 
-### Fuel that flows
+### Connection to the salt
 
 - Add `mC_gens`, `fissionProducts.mC_gens` and `fissionProducts.mC_gens_TR` to the volumes of the core. They already contain the decay. Volumes outside the core need the decay from you.
 - Give `mCs`, `mCs_FP`, `mCs_TR` and `Vs` for all parallel channels together.

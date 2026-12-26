@@ -1,0 +1,19 @@
+<svg id="clv" viewBox="0 0 760 330" role="img" aria-label="Parts of a core channel model: kinetics, split of the power, fuel pins and coolant, with the feedback to the kinetics"></svg>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+function draw(){const s=small.matches;$('clv').setAttribute('viewBox',s?'0 0 360 520':'0 0 760 330');$('clv').style.setProperty('--fs',s?'15px':'14px');
+ const B=(x,y,w,h,c,L)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--bg)" stroke="${c}" stroke-width="2.5"/>`+L.map((t,i)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(L.length-1)/2)*20}" text-anchor="middle"${i?'':' font-weight="700"'}>${t}</text>`).join('');
+ const A=(d,c,x,y,r)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M0 0l-11 -6v12z" fill="${c}" transform="translate(${x} ${y}) rotate(${r})"/>`,T=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,m='var(--model)',p='var(--port)',h='#dc2626',g='var(--mute)';
+ $('clv').innerHTML=s?
+  B(70,20,190,64,m,['Point kinetics','one power for all'])+B(70,140,190,64,m,['Split of the power','a share per volume'])+B(70,260,190,64,h,['Fuel pins','nParallel × nPins'])+B(70,400,190,64,p,['Coolant channels','nParallel'])
+  +A('M165 84V138',m,165,140,90)+T(175,117,'total power','start')+A('M165 204V258',m,165,260,90)+T(175,237,'power of volumes','start')+A('M165 324V398',h,165,400,90)+T(175,367,'heat','start')
+  +A('M260 292H340V62H262',g,260,62,180)+A('M260 418H352V42H262',g,260,42,180)+T(306,284,'fuel T')+T(306,442,'coolant T')
+  +A('M4 52H68',m,70,52,0)+T(2,40,'rho_input','start')+A('M4 432H68',p,70,432,0)+T(4,420,'port_a','start')+A('M165 464V508',p,165,510,90)+T(175,494,'port_b','start')
+ :B(130,30,190,64,m,['Point kinetics','one power for all'])+B(500,30,190,64,m,['Split of the power','a share per volume'])+B(500,140,190,64,h,['Fuel pins','nParallel × nPins'])+B(500,250,190,64,p,['Coolant channels','nParallel'])
+  +A('M320 62H498',m,500,62,0)+T(410,52,'total power')+A('M595 94V138',m,595,140,90)+T(605,121,'power of volumes','start')+A('M595 204V248',h,595,250,90)+T(605,231,'heat','start')
+  +A('M500 172H260V96',g,260,94,-90)+T(380,162,'average fuel temperature')+A('M500 268H190V96',g,190,94,-90)+T(345,258,'average coolant temperature')
+  +A('M20 62H128',m,130,62,0)+T(70,52,'rho_input')+A('M330 298H498',p,500,298,0)+T(370,318,'port_a')+A('M690 282H750',p,752,282,0)+T(724,304,'port_b')}
+small.addEventListener('change',draw);draw();
+}
+</script>

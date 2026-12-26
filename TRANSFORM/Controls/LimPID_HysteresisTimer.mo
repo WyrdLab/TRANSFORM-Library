@@ -56,7 +56,7 @@ model LimPID_HysteresisTimer
   parameter Boolean strict=false "= true, if strict limits with noEvent(..)"
     annotation (Evaluate=true, choices(checkBox=true), Dialog(tab="Advanced"));
   parameter Real minOffTime=600
-    "Minimum time off before the controller can turn on"
+    "Minimum time off before the controller can turn on [s]"
       annotation (Dialog(group="Hysteresis"));
   parameter Boolean directActing=true
     "= true for y to rise with u_s - u_m, false for y to fall: on while the measurement is above the set point, as for a cooler"

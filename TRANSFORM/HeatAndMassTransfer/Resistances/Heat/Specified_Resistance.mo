@@ -11,6 +11,6 @@ equation
           textString="Set R")}),
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Thermal resistance using a user defined thermal resistance.</p>
+<p>Thermal resistance given by the user, in K/W for the whole area. It can change during the run.</p>
 </html>"));
 end Specified_Resistance;

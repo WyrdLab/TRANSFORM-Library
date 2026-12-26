@@ -11,6 +11,6 @@ equation
           textString="Set R")}),
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Mass transfer resistance using a user defined mass transfer resistance.</p>
+<p>Mass transfer resistance given by the user, in s/m3 for the whole area, one value for each substance.</p>
 </html>"));
 end Specified_Resistance;

@@ -12,6 +12,6 @@ equation
                                                                  Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Thermal contact resistance at the interface between two solids that touch.</p>
+<p>Thermal contact resistance at the interface between two solids that touch, <code>R = Rc_pp/surfaceArea</code>. <code>Rc_pp</code> is the resistance of 1 m2 in m2.K/W.</p>
 </html>"));
 end Contact;

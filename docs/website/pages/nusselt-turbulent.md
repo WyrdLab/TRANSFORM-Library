@@ -3,7 +3,7 @@ title: Turbulent Nusselt numbers for tubes
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.InternalFlow.Nu_DittusBoelter
 kind: correlation
 summary: These functions calculate the Nusselt number of developed turbulent flow in a smooth tube from the Reynolds and Prandtl numbers. Two of them add a correction for a wall that is much hotter or colder than the fluid, one for liquids and one for gases.
-limit: For turbulent flow only, above a Reynolds number of about 10 000. There is no message below it.
+limit: For turbulent flow only, above a Reynolds number of about 10 000, for hydrogen and helium with `Nu_McCarthyWolf` above 4000. There is no message below it.
 scope:
   code: Formulas for air, a hot gas and a liquid
   validation: No measurement compared yet beyond those behind the formulas
@@ -13,7 +13,7 @@ none:
   validation: No measured heat transfer has been compared with these functions yet. The figure under Use shows how far they are from a newer correlation.
 checks:
 - kind: code
-  what: "Heat flow and Nusselt number with `Nu_DittusBoelter` in a pipe model, air, warm and cool wall, forward and backward"
+  what: "`Nu_DittusBoelter` in a pipe model with air, exponent 0.4: heat flow at a warm and at a cool wall, Nusselt number at the cool one"
   reference: The formula, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
@@ -39,7 +39,7 @@ checks:
 not_covered: |
   - Measured heat transfer.
   - Which factor of Sieder-Tate, 0.027 or 0.023, is the better one.
-  - `Nu_DittusBoelter` with coefficients other than the defaults.
+  - `Nu_DittusBoelter` with coefficients other than the defaults, so also not with 0.3 for a cooled fluid.
 references:
 - {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. Section 7.3. [ahtt.mit.edu](https://ahtt.mit.edu)"}
 - {key: McCarthy1960, text: "J. R. McCarthy, H. Wolf. *The Heat Transfer Characteristics of Gaseous Hydrogen and Helium.* Report RR-60-12, 1960. [osti.gov/biblio/4842792](https://www.osti.gov/biblio/4842792)"}
@@ -75,7 +75,7 @@ $Re$ and $Pr$ are the Reynolds and Prandtl numbers, $\mu$ is the viscosity and $
 | --- | --- | --- |
 | Reynolds number | Above about 10 000. McCarthy-Wolf: 4000 to 1 500 000 [McCarthy1960] | The formulas go on, without a warning. At zero flow the result is 0. A negative value stops the run |
 | Prandtl number | 0.67 to 100 for Dittus-Boelter [Lienhard2024] | The formula goes on, without a warning. Not for liquid metals |
-| McCarthy-Wolf: gas and wall | Hydrogen and helium, wall at 1.6 to 11.1 times the temperature of the gas [McCarthy1960] | The formula goes on, without a warning. For a wall colder than the gas set `TemperatureRatio = 1` |
+| McCarthy-Wolf: gas and wall | Hydrogen and helium, wall at 1.6 to 11.1 times the temperature of the gas [McCarthy1960] | The formula goes on, without a warning. A wall colder than the gas is outside; `TemperatureRatio = 1` switches the correction off there |
 
 - **Error:** formulas of this kind had errors of up to +25 % and −40 % [Lienhard2024].
 - **Developed flow:** close behind the inlet the heat transfer is higher. Only `Nu_McCarthyWolf` has a factor for it, the constant `B`. Its default, 1.06, is the value 10 diameters from the inlet.
@@ -93,7 +93,7 @@ $Re$ and $Pr$ are the Reynolds and Prandtl numbers, $\mu$ is the viscosity and $
 
 ## Example
 
-Water at 300 K in a tube with a wall at 400 K, and helium at 300 K in a tube with a wall at 900 K. Each is calculated without and with the correction for the wall.
+Water at 300 K in a tube with a wall at 400 K, and helium at 300 K in a tube with a wall at 900 K. Each is calculated without and with the correction for the wall. Sieder-Tate has the factor 0.023 of the textbook, McCarthy-Wolf `B = 1`; both are not the defaults.
 
 {{code nusselt-turbulent.mo}}
 

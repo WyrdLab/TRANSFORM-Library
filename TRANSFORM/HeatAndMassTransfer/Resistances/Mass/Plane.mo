@@ -16,6 +16,6 @@ equation
               "modelica://TRANSFORM/Resources/Images/Icons/Plane.jpg")}),
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Diffusion resistance across a plane wall.</p>
+<p>Diffusion resistance across a plane wall, <code>R = L/(D_ab*crossArea)</code> for each substance. The concentrations at both ports are those in the wall; at a surface to a fluid or gas put a <code>SolubilityInterface</code>.</p>
 </html>"));
 end Plane;

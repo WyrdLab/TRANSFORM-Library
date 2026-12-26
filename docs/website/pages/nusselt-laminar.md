@@ -3,9 +3,9 @@ title: Laminar Nusselt numbers for pipes and rectangular ducts
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.InternalFlow.Nu_Laminar_Local_Developed_Circular
 kind: correlation
 summary: Two functions for laminar flow. One calculates the local Nusselt number in a round pipe at a distance from the point where heating or cooling starts. The other gives the value of developed flow in a rectangular duct.
-limit: A hydraulic diameter does not correct for the shape in laminar flow. The value of a round pipe is less than half of that between parallel plates.
+limit: A hydraulic diameter does not correct for the shape in laminar flow. At constant wall temperature the value is 3.66 in a round pipe and 7.54 between parallel plates.
 scope:
-  code: Ducts of all side ratios, round pipe at 30 and 400 diameters
+  code: Ducts with three ratios of the sides, round pipe at 30 and 400 diameters
   validation: No measurement compared yet
 not_applicable:
   calculation: The functions evaluate formulas. Nothing is divided in space or time.
@@ -73,7 +73,7 @@ $$Nu_T = 7.541\,(1 - 2.610 a + 4.970 a^2 - 5.119 a^3 + 2.702 a^4 - 0.548 a^5)$$
 
 $$Nu_H = 8.235\,(1 - 2.042 a + 3.085 a^2 - 2.477 a^3 + 1.058 a^4 - 0.186 a^5)$$
 
-The length in $Nu$ is the hydraulic diameter, four times the cross section over the wetted perimeter.
+The length in $Nu$ is the hydraulic diameter, four times the cross section over the wetted perimeter. The coefficients for constant wall temperature have not been compared with the printed book; the results of both formulas agree with a numerical solution, see the checks below.
 
 ## Assumptions and limits
 
@@ -86,14 +86,14 @@ The length in $Nu$ is the hydraulic diameter, four times the cross section over 
 
 - **Developed velocity:** the velocity profile is developed where heating starts. If both start at the inlet of the pipe, the heat transfer there is higher.
 - **Error of the fit:** against a numerical solution of the energy equation, made for this page, the round pipe is up to 6 % too high at constant wall temperature. At constant heat flux it is between 4 % too low and 3 % too high.
-- **Constant heat flux in a duct** means the same flux along the duct and one wall temperature around it, as in a wall that conducts well [Lienhard2024].
+- **Constant heat flux in a duct** means heat from all four sides, the same flux along the duct and one wall temperature around it, as in a wall that conducts well [Lienhard2024]. A heater on one side is not covered.
 - **Natural convection** and properties that change across the flow are not included.
 
 ## Use
 
 {{figure laminar-inlet | Local Nusselt number in a round pipe. The figure uses the equations of the function.}}
 
-- **Wall condition:** the default is constant wall temperature. Set `constantTwall = false` for an electric heater or a wall with a given heat flux.
+- **Wall condition:** the default is constant wall temperature. Set `constantTwall = false` for a wall with a given heat flux, such as an electric heater around a pipe.
 - **Local value:** `Nu_Laminar_Local_Developed_Circular` belongs to the place `x`. In a model with segments, use the middle of each segment.
 - **Long inlets:** in oil the final value is often not reached at all. A pipe model with a constant laminar Nusselt number then gives too little heat transfer.
 

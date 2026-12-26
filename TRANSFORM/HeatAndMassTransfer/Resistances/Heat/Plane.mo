@@ -12,6 +12,10 @@ equation
               "modelica://TRANSFORM/Resources/Images/Icons/Plane.jpg")}),
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Conduction resistance across a plane wall.</p>
+<p>Conduction resistance across a plane wall, <code>R = L/(lambda*crossArea)</code>. It stores no heat.</p>
+<h4>Use</h4>
+<ul>
+<li>For a conductivity that depends on the temperature, give <code>lambda</code> as an expression with the mean of the two port temperatures.</li>
+</ul>
 </html>"));
 end Plane;

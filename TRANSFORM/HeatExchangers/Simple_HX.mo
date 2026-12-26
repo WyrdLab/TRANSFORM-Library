@@ -8,7 +8,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   replaceable package Medium_2 = Modelica.Media.Interfaces.PartialMedium "Fluid 2 medium"
     annotation (choicesAllMatching=true);
 
-    parameter Integer nV = 1 "# of fluid volumes on each side";
+    parameter Integer nV = 1 "Number of fluid volumes on each side";
 
   parameter Boolean counterCurrent=true
     "= true for counter flow, false for parallel flow; inlets at port a"

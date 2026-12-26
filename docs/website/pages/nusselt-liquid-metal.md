@@ -58,12 +58,12 @@ The ranges are those of [Pfrang2007]; that of `Nu_modifiedSchad` is from its hel
 | Case | Class | $P/D$ | Peclet number |
 | --- | --- | --- | --- |
 | Rod bundle, constant value at low flow | `Nu_Borishanskii` | 1.1 to 1.5 | Up to 2200 |
-| Rod bundle, wide rods | `Nu_GraberRieger` | 1.2 to 2.0 | 150 to 4000 |
-| Rod bundle, low estimate | `Nu_FFTF` | 1.1 to 1.4 | 10 to 5000 |
+| Rod bundle, wide spacing | `Nu_GraberRieger` | 1.2 to 2.0 | 150 to 4000 |
+| Rod bundle, widest range of the Peclet number | `Nu_FFTF` | 1.1 to 1.4 | 10 to 5000 |
 | Rod bundle | `Nu_modifiedSchad` | Not above 1.46 | Up to 1000 |
-| Round tube | `Nu_LiquidMetal_Developed_Circular` | | See below |
+| Round tube | `Nu_LiquidMetal_Developed_Circular` | | Tested from 150 to 4000 |
 
-Of the first three, `Nu_FFTF` gives the lowest heat transfer at a ratio of 1.41 [Pfrang2007].
+Of the first three, `Nu_FFTF` gives the lowest heat transfer at a ratio of 1.409, just outside its range [Pfrang2007]. It is not the lowest everywhere: at 1.1 and a Peclet number of 200 it gives 5.12, Borishanskii 4.25.
 
 ## Equations
 
@@ -91,10 +91,10 @@ $$Nu_T = 5 + 0.025\, Pe^{0.8}, \qquad Nu_H = 7 + 0.025\, Pe^{0.8}$$
 
 ## Assumptions and limits
 
-- **Outside the ranges** of the table the formulas go on, without a warning. `Nu_modifiedSchad` falls above a ratio of 1.46 and is negative above 1.95. A negative Reynolds number stops the run in most of them.
+- **Outside the ranges** of the table the formulas go on, without a warning. Only `Nu_Borishanskii` stops, at a ratio of 2.66 and above, where its logarithm has no value. `Nu_modifiedSchad` falls above a ratio of 1.46 and is negative above 1.95. A negative Reynolds number stops the run in most of them.
 - **Triangular arrangement** and developed flow. Wire wraps and spacer grids are not included.
 - **Low flow:** measurements scatter widely at low Peclet numbers. Below 500 to 700 `Nu_GraberRieger` is lower than part of its own measurements with heated rods [Pfrang2007].
-- **Tube with constant heat flux:** newer measurements lie lower. The formula recommended by [Lienhard2024], $4.82 + 0.0185\, Pe^{0.827}$, holds 68 % of the accepted data within 20 %. `constantTwall = false` is 41 % above it at a Peclet number of 100 and 27 % above it at 1000; the default is 6 % and 8 % above it.
+- **Tube with constant heat flux:** newer measurements lie lower. The formula recommended by [Lienhard2024], $4.82 + 0.0185\, Pe^{0.827}$, holds 68 % of the accepted data within 20 %. `constantTwall = false` is 41 % above it at a Peclet number of 100 and 27 % above it at 1000.
 
 ## Use
 
@@ -102,7 +102,7 @@ $$Nu_T = 5 + 0.025\, Pe^{0.8}, \qquad Nu_H = 7 + 0.025\, Pe^{0.8}$$
 
 - **Length in $Re$ and $Nu$:** for a bundle, the hydraulic diameter of the channel between the rods, as in the example. For a tube, its diameter.
 - **Velocity:** that between the rods, not that in front of the bundle.
-- **In a pipe model,** choose `Nus` or `Nus_SinglePhase_2Region` as `HeatTransfer` and set its Nusselt numbers with one of these functions and the `Res[i]` and `Prs[i]` of the model. The default correlations of the pipe models are not for liquid metals.
+- **In a pipe model,** choose `Nus_SinglePhase_2Region` as `HeatTransfer` and set both `Nus_turb` and `Nus_lam`, or choose `Nus` and set `Nus0`. The functions take the `Res[i]` and `Prs[i]` of the model. The defaults, 4.36 and Dittus-Boelter, are not for liquid metals.
 - **Laminar flow in a tube:** `Nu_LiquidMetal_Developed_Circular` does not end at the laminar values, 3.66 and 4.36.
 
 ## Example

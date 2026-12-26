@@ -2,7 +2,7 @@ within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass;
 model AdiabaticMass "Boundary condition without mass flow"
   parameter Integer nC = 1 "# of substances";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.MolePort_Flow port(nC=nC) annotation (Placement(transformation(
+  Interfaces.MolePort_Flow port(nC=nC) "Mole port without flow" annotation (Placement(transformation(
           extent={{90,-10},{110,10}}), iconTransformation(extent={{90,-10},{110,
             10}})));
 equation

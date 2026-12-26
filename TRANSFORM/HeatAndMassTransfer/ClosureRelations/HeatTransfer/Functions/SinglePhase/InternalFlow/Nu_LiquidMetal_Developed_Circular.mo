@@ -25,7 +25,7 @@ algorithm
 <p>Nusselt number of liquid metal in fully developed turbulent flow in a round tube [ElWakil1993], for constant heat flux (Lyon-Martinelli) or constant wall temperature (Seban-Shimazaki). For liquid metal along rod bundles, use the functions in <code>ExternalFlow.LiquidMetal</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>With <code>constantTwall = false</code> the result is higher than newer measurements at constant heat flux: 41 % above the formula recommended by [Lienhard2024, Eq. 7.55] at a Peclet number of 100, 27 % at 1000. The default is 6 % and 8 % above it.</li>
+<li>With <code>constantTwall = false</code> the result is higher than newer measurements at constant heat flux: 41 % above the formula recommended by [Lienhard2024, Eq. 7.55] at a Peclet number of 100, 27 % at 1000.</li>
 <li>It does not end at the values of laminar flow, 3.66 and 4.36.</li>
 </ul>
 <h4>References</h4>

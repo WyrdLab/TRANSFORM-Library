@@ -5,10 +5,8 @@ model CounterFlow
   parameter Boolean counterCurrent=false
     "Swap temperature and flux vector order";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.HeatPort_Flow port_a[n]
-    annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.HeatPort_Flow port_b[n]
-    annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+  Interfaces.HeatPort_Flow port_a[n] "Heat ports in the order of the first component" annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
+  Interfaces.HeatPort_Flow port_b[n] "Heat ports in the same or in reversed order" annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
   if not counterCurrent then
     for i in 1:n loop

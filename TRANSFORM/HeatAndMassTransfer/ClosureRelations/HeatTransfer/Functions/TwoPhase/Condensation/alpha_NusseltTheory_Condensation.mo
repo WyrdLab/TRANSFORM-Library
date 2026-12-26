@@ -5,7 +5,7 @@ function alpha_NusseltTheory_Condensation
   input SI.Length L_c "Height of the plate";
   // Variables
   input SI.ThermalConductivity lambda "Liquid thermal conductivity that turns Nu into alpha";
-  input SI.Density rho_fsat "Saturated liquid density";
+  input SI.Density rho_fsat "Liquid density";
   input SI.DynamicViscosity mu_fsat "Liquid dynamic viscosity";
   input SI.ThermalConductivity lambda_fsat "Liquid thermal conductivity";
   input SI.SpecificHeatCapacity cp_fsat
@@ -39,7 +39,8 @@ algorithm
 <li>For a smooth film, up to a film Reynolds number of about 7: flow of condensate for each meter of width over its viscosity, <code>alpha*(T_sat - T_wall)*L_c/(h_fgp*mu_fsat)</code>. Ripples raise the coefficient, by about 20 % just before the film becomes turbulent at about 400 [Lienhard2024, Sec. 8.5]. There is no message.</li>
 <li>Not for a horizontal tube, which uses the diameter and a factor of 0.728 in place of 0.943 [Lienhard2024, Eq. 8.67].</li>
 <li>The liquid properties belong to the film: take them at the mean of <code>T_sat</code> and <code>T_wall</code> [Lienhard2024, Sec. 8.5]. <code>lambda</code> and <code>lambda_fsat</code> are the same conductivity.</li>
-<li>It does not switch off: with a wall at <code>T_sat</code> or warmer, the temperature difference is held at 0.001 K and the coefficient is at its highest. Use another coefficient there.</li>
+<li>It does not switch off: with a wall at <code>T_sat</code> or warmer, the temperature difference is held at 0.001 K and the coefficient is large, without a meaning. Use another coefficient there.</li>
+<li>For one wall temperature over the whole height. Used for each segment of a plate, it would start a new film in each and give too much.</li>
 </ul>
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>

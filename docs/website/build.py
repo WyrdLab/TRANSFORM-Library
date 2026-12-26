@@ -156,6 +156,11 @@ def page(f):
         h=md(t); h=re.sub(r'<p>HOLD(\d+)X</p>',lambda m:hold[int(m[1])],h)
         h=re.sub(r'<h3>(.*?)</h3>',lambda m:f'<h3 id="{slug(m[1])}">{m[1]}</h3>',h); return cite(h,refs)
     out={n:fill(t) for n,t in sec.items()}
+    used=set()                                                # the same heading in two sections: the later one gets the section's name in front
+    for n in out:
+        def one(m):
+            i=m[1] if m[1] not in used else slug(n)+'-'+m[1]; used.add(i); return f'<h3 id="{i}">'
+        out[n]=re.sub(r'<h3 id="([^"]*)">',one,out[n])
     # evidence
     cs=[check(p,dict(c)) for c in P.get('checks',[])]; na=P.get('not_applicable',{}); glance=''; rep=any(c['state']=='none' for c in cs)
     ev=(f'<p>For a check, the result is the deviation that comes closest to its limit, over all conditions listed and in both {TOOLS}; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.'+(' A <b>reported comparison</b> comes from the linked analysis; its automatic test sets no limit on the agreement.' if rep else '')+'</p>' if cs else '')+'<p><a href="{ROOT}guide.html#evidence">How to read this section</a></p>'
@@ -224,6 +229,7 @@ for g in GROUPS:
 box='<label class="find" for="af">Find a class <input id="af" type="search" autocomplete="off" placeholder="for example Pressurizer"></label><p class="small" id="afn" aria-live="polite"></p><ul class="idx" id="afl"></ul>'
 js='{const A='+json.dumps(find,ensure_ascii=False).replace('</','<\\/')+""",q=document.getElementById('af'),n=document.getElementById('afn'),l=document.getElementById('afl');q.oninput=()=>{const w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);l.textContent='';n.textContent='';if(!w.length)return;const last=x=>x[0].split('.').pop().toLowerCase(),r=A.filter(x=>w.every(k=>(x[0]+' '+x[2]+' '+x[3]).toLowerCase().includes(k))).sort((a,b)=>w.some(k=>last(b).includes(k))-w.some(k=>last(a).includes(k)));n.textContent=r.length+(r.length===1?' class':' classes')+' found'+(r.length>30?', the first 30 shown':'');for(const x of r.slice(0,30)){const i=document.createElement('li'),a=document.createElement('a'),c=document.createElement('code'),p=document.createElement('p');a.href=x[1];a.textContent=x[0].split('.').pop();c.textContent=x[0];p.textContent=x[2];i.append(a,c,p);l.append(i)}}}"""
 write('index.html','TRANSFORM documentation','',''.join(f'<a href="#{slug(g)}">{esc(g)}</a>' for g in GROUPS if any(x[0]==g for x in INDEX)),'<h1 class="first">TRANSFORM documentation</h1><p class="lead">TRANSFORM is a Modelica library for thermal-hydraulic and nuclear systems. A page describes one class or a family of related ones, and all pages have the same sections in the same order.</p><p><a href="guide.html">How to read these pages</a></p>'+box+rows,js)
+plain_text=lambda x:re.sub(r'(?:\b1|([\d.]+))?·?10[-−](\d+)',lambda m:f"{m[1] or 1}e-{m[2]}",x) if isinstance(x,str) and re.fullmatch(r'(below )?([\d.]+·)?10[-−]\d+( \S+)?',x) else x
 with open(OUT+'/evidence.csv','w',newline='') as o:
-    w=csv.writer(o); w.writerow('class,category,quantity and conditions,compared with,limit,result,state,test,variables,tools,library commit,tests commit,date'.split(',')); w.writerows(TRACE)
+    w=csv.writer(o); w.writerow('class,category,quantity and conditions,compared with,limit,result,state,test,variables,tools,library commit,tests commit,date'.split(',')); w.writerows([[plain_text(x) for x in r] for r in TRACE])
 print(len(TRACE),'rows of evidence')

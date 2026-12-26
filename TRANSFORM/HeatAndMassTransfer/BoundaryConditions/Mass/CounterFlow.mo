@@ -6,10 +6,8 @@ model CounterFlow
   parameter Boolean counterCurrent=false
     "Swap concentration and flux vector order";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
-  Interfaces.MolePort_Flow port_a[n](each nC=nC)
-    annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.MolePort_Flow port_b[n](each nC=nC)
-    annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+  Interfaces.MolePort_Flow port_a[n](each nC=nC) "Mole ports in the order of the first component" annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
+  Interfaces.MolePort_Flow port_b[n](each nC=nC) "Mole ports in the same or in reversed order" annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
   if not counterCurrent then
     for i in 1:n loop

@@ -16,9 +16,7 @@ equation
    T = port.T;
   annotation (
     Documentation(info="<html>
-<p>This is an ideal absolute temperature sensor which returns the temperature of the connected port in Kelvin as an output signal.</p>
-<p>The sensor itself has no thermal interaction with whatever it is connected to.  </p>
-<p>Furthermore, no thermocouple-like lags are associated with this sensor model.</p>
+<p>Ideal sensor for the temperature at the connected port, in K. It takes no heat and has no delay. <code>iconUnit</code> and <code>precision</code> change only the number on the icon.</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
             100,100}})),

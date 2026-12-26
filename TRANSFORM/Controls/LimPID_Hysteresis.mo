@@ -177,6 +177,7 @@ Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> that switches itself on and off: on when <code>u_s - u_m</code> rises above <code>eOn</code>, off when it falls below <code>eOff</code>. While it is off the output is zero, also when <code>yMin</code> is larger, as for a device that runs between 0.3 and 1 or not at all.</p>
 <h4>Use</h4>
 <ul>
+<li><code>eOn</code> and <code>eOff</code> are in the unit of the measurement: the factors <code>k_s</code> and <code>k_m</code> do not act on them.</li>
 <li>For a device that lowers the measurement, such as a cooler, set <code>directActing = false</code> and keep <code>k</code> and the limits positive. The controller then is on while the measurement is above the set point: <code>eOn</code> and <code>eOff</code> are values of <code>u_m - u_s</code>.</li>
 <li>The switching does not depend on the sign of <code>k</code>. With a negative <code>k</code> and <code>directActing = true</code> the controller still switches on only below the set point, where its output is negative, as for a heater whose heat counts as negative.</li>
 <li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before.</li>

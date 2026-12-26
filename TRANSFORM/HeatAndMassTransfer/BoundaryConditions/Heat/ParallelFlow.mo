@@ -1,13 +1,13 @@
 within TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
 model ParallelFlow "Scale flow variables for nParallel streams"
   extends TRANSFORM.Fluid.Interfaces.Records.Visualization_showName;
-  parameter Real nParallel = 1 "Flow variable is divided by nParallel";
+  parameter Real nParallel = 1 "Number of equal parts";
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   TRANSFORM.HeatAndMassTransfer.Interfaces.HeatPort_Flow port_1
-    "Connector single flow" annotation (Placement(transformation(extent={{-110,
+    "Heat port with the heat of all nParallel parts" annotation (Placement(transformation(extent={{-110,
             -10},{-90,10}}, rotation=0)));
   TRANSFORM.HeatAndMassTransfer.Interfaces.HeatPort_Flow port_n
-    "Connector for nParallel flows" annotation (Placement(transformation(
+    "Heat port with the heat of one part" annotation (Placement(transformation(
           extent={{110,-10},{90,10}}, rotation=0), iconTransformation(extent={
             {110,-10},{90,10}})));
 equation

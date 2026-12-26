@@ -102,6 +102,7 @@ equation
 <ul>
 <li>The heat ports carry only a temperature and a heat flow rate: the fluid's pressure and flow reach the heat transfer model only through the inputs, not from the volume the port is connected to.</li>
 <li>The segment is taken to start at the inlet: a correlation that depends on the distance from the inlet sees half of <code>dlength</code>.</li>
+<li>The defaults are 1 bar and no flow, without a message. For water above 100 &deg;C the pressure has to be given: at 1 bar the fluid is steam.</li>
 </ul>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
