@@ -72,7 +72,7 @@ algorithm
   end while;
   annotation (Documentation(info="<html>
 <p>Returns the molar mass (kg/mol) of a chemical formula.</p>
-<p>For example, calling the function with &quot;CF3CH2F&quot; returns 0.102031066 kg/mol.</p>
+<p>For example, calling the function with &quot;CF3CH2F&quot; returns 0.102030893 kg/mol.</p>
 <p>The formula consists of element symbols and whole numbers, without brackets. An element without a standard atomic weight, such as Tc or Pu, stops the run, because its mass depends on the isotope.</p>
 </html>"));
 end CalculateMolarMass;
