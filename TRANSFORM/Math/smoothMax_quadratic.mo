@@ -11,8 +11,14 @@ protected
   Real k = dx;
   Real h;
 algorithm
-  h :=max(k - abs(x1 - x2), 0);
-  y :=max(x1,x2) + h^2/(4*k);
+  // One branch for max() and abs(), so that the derivative is right at x1 = x2 too
+  if x1 >= x2 then
+    h :=max(k - (x1 - x2), 0);
+    y :=x1 + h^2/(4*k);
+  else
+    h :=max(k - (x2 - x1), 0);
+    y :=x2 + h^2/(4*k);
+  end if;
    annotation (smoothOrder=1, Documentation(info="<html>
 <p>An implementation of the smooth maximum using a quadratic term approach.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/smoothMax.jpg\"/></p>

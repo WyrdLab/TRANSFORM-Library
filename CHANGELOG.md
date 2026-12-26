@@ -564,6 +564,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Math.besselK` and `besselI`: a high order with a large argument no longer gives 0 where the result is a very small number (K of order 1000 at 1000 is 1.298e-233). Other results are the same. Test: `TRANSFORMTest.Math.Selections_Orders`.
 - Functions of `Math` that returned a meaningless value for an input outside their definition now stop with a message: `indexFilter` if an element of `target` is not in `source` (before, a 0 in the result), `factorial` and `pochhammer` for a negative `n` (before, 1), `hypergeometric2F1` for `abs(z) > 1` where the series has no sum. `max_len_seq_sine` names a largest harmonic below 2, and no longer stops with a division by zero where the sum of the cosines is exactly 0: such a sample has the lower level.
 - `Math.sigmoid`: its time derivative no longer stops the run with a division of infinite numbers far from the step (`k*x` below -355). It comes from the new function `sigmoid_der`. Values are the same. Test: `TRANSFORMTest.Math.Derivatives_Joints`.
+- `Math.smoothMax_quadratic`, `smoothMax_cubic`, `smoothMin_quadratic` and `smoothMin_cubic`: the time derivative is right also where both values are exactly equal; there it was that of one of the two values instead of their mean. Values are the same. Test: `TRANSFORMTest.Math.Derivatives_Joints`.
 
 ## [1.3.0] - 2026-11-18
 
