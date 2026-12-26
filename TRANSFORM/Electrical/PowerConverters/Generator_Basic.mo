@@ -8,8 +8,8 @@ model Generator_Basic "Generator that holds a shaft at a fixed speed"
   SI.AngularAcceleration a
     "Angular acceleration of the shaft, 0";
   parameter Real efficiency=0.99 "Power given out per power taken in, in both directions; with 0 there is no electrical power";
-  parameter SI.AngularVelocity omega_nominal=50*2*3.14
-    "Fixed speed of the shaft";
+  parameter SI.AngularVelocity omega_nominal=50*2*Modelica.Constants.pi
+    "Fixed speed of the shaft, by default 3000 rpm";
   Modelica.Units.SI.Power power "Electrical power generated, negative if taken";
 equation
   assert(efficiency >= 0 and efficiency <= 1, "The efficiency of the generator is " + String(efficiency) + ". Set it from 0 to 1.");
