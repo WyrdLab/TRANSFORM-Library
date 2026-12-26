@@ -45,12 +45,12 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
   SI.Volume V "Liquid volume";
   SI.Mass m(start=m_start) "Liquid mass";
   SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
-  Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
+  Medium.SpecificEnthalpy h(start=h_start, stateSelect=if massDynamics == Dynamics.SteadyState and Medium.nXi > 0 then StateSelect.default else StateSelect.prefer)
     "Liquid specific enthalpy";
   Medium.AbsolutePressure p(start=p_start) "Bottom pressure";
   SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
     "Trace substance mass-specific value";
@@ -149,8 +149,14 @@ equation
       actualStream(port_b.h_outflow) + Q_flow_internal + Q_gen) <= 1e-3*m,
       "The flows or the heat of a tank with massDynamics = SteadyState do not balance. It holds the level and the temperature: the difference of mass and energy is lost. Choose another massDynamics to follow them.",
       AssertionLevel.warning);
-    der(m) = 0;
-    der(U) = 0;
+    if Medium.nXi > 0 then
+      // Energy and density follow from the mass fractions, which can change.
+      der(level) = 0;
+      h = Medium.specificEnthalpy_pTX(p_surface, Medium.temperature(state_start), Xi);
+    else
+      der(m) = 0;
+      der(U) = 0;
+    end if;
   else
     der(m) = port_a.m_flow + port_b.m_flow;
     // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
