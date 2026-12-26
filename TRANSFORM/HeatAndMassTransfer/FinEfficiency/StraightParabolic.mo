@@ -7,11 +7,11 @@ model StraightParabolic "Parabolic straight fin efficiency model"
   input SI.Length th "Fin thickness at the base" annotation(Dialog(group="Inputs"));
   input SI.Length L "Fin length" annotation(Dialog(group="Inputs"));
   input SI.Length W "Fin width along the wall" annotation(Dialog(group="Inputs"));
-  input SItf.NonDim mL = sqrt(abs(2*alpha/(lambda*th)))*L "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SItf.NonDim mL = noEvent(if alpha >= -1e-6 and lambda > 0 then sqrt(abs(2*alpha/(lambda*th)))*L else -1) "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
   SItf.NonDim c1 = sqrt(1+(th/L)^2);
   SI.Area surfaceArea=W*(c1*L + L^2/th*log(th/L + c1)) "Fin surface area that eta refers to";
 equation
-  assert(use_NonDimensional or (alpha >= 0 and lambda > 0), "alpha and lambda have to be given, or set use_NonDimensional = true");
+  assert(mL >= -1e-6, "alpha and lambda have to be given, or mL with use_NonDimensional = true");
   eta = 2/(sqrt(4*(mL)^2+1)+1);
   annotation (defaultComponentName="finEfficiency",Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-100,-100},{100,100}}, fileName=

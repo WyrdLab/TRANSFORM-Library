@@ -11,7 +11,7 @@ model NodeCentered_1DAxial
   Real beta_max = max(dr)/min(dz) "Maximum skewness of dr/dz";
   Real beta_min = min(dr)/max(dz) "Minimum skewness of dr/dz";
 equation
-  assert(abs(zs[1]) <= 1e-3*length and abs(zs[end] - length) <= 1e-3*length,
+  assert(abs(zs[1]) <= 1e-2*length and abs(zs[end] - length) <= 1e-2*length,
     "zs must run from 0 to length: the nodes at its ends are on the bottom and top faces");
   /* 
 

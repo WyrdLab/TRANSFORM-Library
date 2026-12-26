@@ -7,10 +7,10 @@ model StraightTriangular "Triangular straight fin efficiency model"
   input SI.Length th "Fin thickness at the base" annotation(Dialog(group="Inputs"));
   input SI.Length L "Fin length" annotation(Dialog(group="Inputs"));
   input SI.Length W "Fin width along the wall" annotation(Dialog(group="Inputs"));
-  input SItf.NonDim mL = sqrt(abs(2*alpha/(lambda*th)))*L "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SItf.NonDim mL = noEvent(if alpha >= -1e-6 and lambda > 0 then sqrt(abs(2*alpha/(lambda*th)))*L else -1) "Non-dimensional fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
   SI.Area surfaceArea = 2*W*sqrt(L^2 + (0.5*th)^2) "Fin surface area that eta refers to";
 equation
-  assert(use_NonDimensional or (alpha >= 0 and lambda > 0), "alpha and lambda have to be given, or set use_NonDimensional = true");
+  assert(mL >= -1e-6, "alpha and lambda have to be given, or mL with use_NonDimensional = true");
   // Near mL = 0 the formula is 0/0: first terms of its series
   eta = noEvent(if mL > 1e-3 then TRANSFORM.Math.besselI(1,2*mL)/(mL*TRANSFORM.Math.besselI(0,2*mL)) else 1 - mL^2/2);
   annotation (defaultComponentName="finEfficiency",Icon(coordinateSystem(preserveAspectRatio=false), graphics={

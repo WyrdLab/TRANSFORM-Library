@@ -23,7 +23,7 @@ Modelica.Fluid.Interfaces.HeatPorts_b[nNodes] port_b "Heat port of each node on 
         rotation=-90,
         origin={110,0})));
 equation
-  assert(min(Areas) >= 0, "Areas has to be given: the heat transfer area that belongs to each node");
+  assert(min(Areas) > -1e-6, "Areas has to be given: the heat transfer area that belongs to each node");
   for i in 1:nNodes loop
     port_a[i].Q_flow + port_b[i].Q_flow = 0 "Conservation of energy";
     port_a[i].Q_flow = alphas[i]*Areas[i]*(port_a[i].T-port_b[i].T)

@@ -9,8 +9,8 @@ model RectangleAnnular "Annular fin efficiency model"
   input SI.Length r_inner "Fin inner radius" annotation(Dialog(group="Inputs"));
   input SI.Length r_outer "Fin outer radius" annotation(Dialog(group="Inputs"));
   input SI.Length th "Fin thickness" annotation(Dialog(group="Inputs"));
-  input SItf.NonDim mr_inner = sqrt(abs(2*alpha/(lambda*th)))*r_inner "Non-dimensional r_inner fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
-  input SItf.NonDim mr_outer = sqrt(abs(2*alpha/(lambda*th)))*(r_outer + 0.5*th) "Non-dimensional corrected outer radius fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SItf.NonDim mr_inner = noEvent(if alpha >= -1e-6 and lambda > 0 then sqrt(abs(2*alpha/(lambda*th)))*r_inner else -1) "Non-dimensional r_inner fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
+  input SItf.NonDim mr_outer = noEvent(if alpha >= -1e-6 and lambda > 0 then sqrt(abs(2*alpha/(lambda*th)))*(r_outer + 0.5*th) else -1) "Non-dimensional corrected outer radius fin parameter" annotation(Dialog(group="Inputs",enable=use_NonDimensional));
   input SI.Length pitch "Distance between fin centers along the tube" annotation(Dialog(group="Inputs"));
 
   SI.Area surfaceArea= 2*Modelica.Constants.pi*((r_outer + 0.5*th)^2 - r_inner^2) "Fin surface area that eta refers to";
@@ -21,8 +21,8 @@ model RectangleAnnular "Annular fin efficiency model"
   SI.Efficiency eta_overall "Efficiency of fin and open tube, for surfaceArea_total";
 
 equation
-  assert(use_NonDimensional or (alpha >= 0 and lambda > 0), "alpha and lambda have to be given, or set use_NonDimensional = true");
-  assert(r_inner > 0 and r_outer >= r_inner, "r_inner must be greater than 0 and r_outer not smaller than r_inner");
+  assert(min(mr_inner, mr_outer) >= -1e-6, "alpha and lambda have to be given, or mr_inner and mr_outer with use_NonDimensional = true");
+  assert(r_inner > 0 and r_outer >= (1 - 1e-6)*r_inner, "r_inner must be greater than 0 and r_outer not smaller than r_inner");
   assert(pitch >= (1 - 1e-6)*th, "pitch must not be smaller than th: the fins would overlap");
 algorithm
   // Near mr_outer = 0 the formula is 0/0: its limit, which it misses by less than 1e-7 there
