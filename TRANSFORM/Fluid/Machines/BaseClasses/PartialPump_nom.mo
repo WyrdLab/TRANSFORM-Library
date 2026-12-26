@@ -102,7 +102,7 @@ partial model PartialPump_nom "Base model for centrifugal pumps with flow from h
       /d_start "Start head";
 
   parameter SI.MassFlowRate m_flow_small(min=0)=0.01*m_flow_nominal
-    "Without storage (V = 0) and with use_powerCharacteristic = true the enthalpy rise is regularized where |m_flow| is below this value, and with V = 0 the heat and trace substances of the optional ports; 0 for none (dh is then singular at zero flow)"
+    "Without storage (V = 0) and with use_powerCharacteristic = true the enthalpy rise is regularized where |m_flow| is below this value, and with V = 0 the heat and trace substances of the optional ports; with an efficiency the shaft power changes sign at -m_flow_small. 0 for none (dh is then singular at zero flow)"
     annotation (Dialog(tab="Advanced"));
 
   NonSI.AngularVelocity_rpm N(start=N_nominal) "Shaft rotational speed";
@@ -157,13 +157,11 @@ equation
       + String(eta_is) + ", for example at zero or reverse flow), and the shaft power follows from it. "
       + "Use a power characteristic (use_powerCharacteristic = true) or an efficiency curve with "
       + "positive values at these flows, or the pump Fluid.Machines.Pump_FourQuadrant.");
-    if V > 0 then
-      // Shaft power from the efficiency, positive in both flow directions as without storage
-      W*eta_is = abs(m_flow)*dh_ideal;
-    else
-      // The enthalpy rise follows from the efficiency, and the energy balance gives W
+    // The sign changes at -m_flow_small, not at zero flow, so that a pump on a shaft stays at zero flow after a
+    // trip; see PartialPump
+    W*eta_is = W_ideal*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
+    if not V > 0 then
       dh*eta_is = dh_ideal;
-      0 = Ub;
     end if;
   end if;
 
