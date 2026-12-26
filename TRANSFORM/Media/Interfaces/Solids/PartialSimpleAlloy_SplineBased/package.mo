@@ -90,40 +90,17 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
     annotation (Inline=true, smoothOrder=2);
   end thermalConductivity;
   annotation (Documentation(info="<html>
-<p>
-This is the base package for medium models of incompressible fluids based on
-tables. The minimal data to provide for a useful medium description is tables
-of density and heat capacity as functions of temperature.
-</p>
-
-<p>It should be noted that incompressible media only have 1 state per control volume (usually T),
-but have both T and p as inputs for fully correct properties. The error of using only T-dependent
-properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true, the
-enumeration Choices.independentVariables  is set to  Choices.independentVariables.T otherwise
-it is set to Choices.independentVariables.pT.</p>
-
-<h4>Using the package TableBased</h4>
-<p>
-To implement a new medium model, create a package that <b>extends</b> TableBased
-and provides one or more of the constant tables:
-</p>
-
-<pre>
-tableDensity        = [T, d];
-tableHeatCapacity   = [T, Cp];
-tableConductivity   = [T, lam];
-tableViscosity      = [T, eta];
-tableVaporPressure  = [T, pVap];
-</pre>
-
-<p>
-The table data is used to fit constant polynomials of order <b>npol</b>, the
-temperature data points do not need to be same for different properties. Properties
-like enthalpy, inner energy and entropy are calculated consistently from integrals
-and derivatives of d(T) and Cp(T). The minimal
-data for a useful medium model is thus density and heat capacity. Transport
-properties and vapor pressure are optional, if the data tables are empty the corresponding
-function calls can not be used.
-</p>
+<p>Base of a solid material from tables, with a smooth curve through every row. To make a material, extend it and give <code>mediumName</code>, <code>T_min</code>, <code>T_max</code> and three tables with one row for each temperature in K, at least two, with increasing temperatures:</p>
+<ul>
+<li><code>tableDensity = [T, d]</code></li>
+<li><code>tableHeatCapacity = [T, cp]</code></li>
+<li><code>tableConductivity = [T, lambda]</code></li>
+</ul>
+<p>The curves are cubic splines (<a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a>). The enthalpy is the integral of the curve of the heat capacity from <code>T_reference</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Outside the rows the curves go on as straight lines, down to 0 K for the conductivity.</li>
+<li>Rows with scatter give a curve with waves; <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_TableBased\">PartialSimpleAlloy_TableBased</a> smooths them with a polynomial.</li>
+</ul>
 </html>"));
 end PartialSimpleAlloy_SplineBased;

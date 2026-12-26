@@ -67,40 +67,17 @@ partial package PartialSimpleAlloy "Material properties based on tables"
     annotation (Inline=true, smoothOrder=2);
   end molarMass;
   annotation (Documentation(info="<html>
-<p>
-This is the base package for medium models of incompressible fluids based on
-tables. The minimal data to provide for a useful medium description is tables
-of density and heat capacity as functions of temperature.
-</p>
-
-<p>It should be noted that incompressible media only have 1 state per control volume (usually T),
-but have both T and p as inputs for fully correct properties. The error of using only T-dependent
-properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true, the
-enumeration Choices.independentVariables  is set to  Choices.independentVariables.T otherwise
-it is set to Choices.independentVariables.pT.</p>
-
-<h4>Using the package TableBased</h4>
-<p>
-To implement a new medium model, create a package that <b>extends</b> TableBased
-and provides one or more of the constant tables:
-</p>
-
-<pre>
-tableDensity        = [T, d];
-tableHeatCapacity   = [T, Cp];
-tableConductivity   = [T, lam];
-tableViscosity      = [T, eta];
-tableVaporPressure  = [T, pVap];
-</pre>
-
-<p>
-The table data is used to fit constant polynomials of order <b>npol</b>, the
-temperature data points do not need to be same for different properties. Properties
-like enthalpy, inner energy and entropy are calculated consistently from integrals
-and derivatives of d(T) and Cp(T). The minimal
-data for a useful medium model is thus density and heat capacity. Transport
-properties and vapor pressure are optional, if the data tables are empty the corresponding
-function calls can not be used.
-</p>
+<p>Base of a solid material whose properties depend only on the temperature. To make a material, extend it and give</p>
+<ul>
+<li><code>mediumName</code>, <code>T_min</code> and <code>T_max</code>: a model stops with a message when the temperature leaves this range;</li>
+<li>the functions <code>density</code>, <code>specificHeatCapacityCp</code>, <code>specificEnthalpy</code> and <code>thermalConductivity</code> of <code>state.T</code>, written as <code>redeclare function extends</code>.</li>
+</ul>
+<p>The enthalpy is the integral of the heat capacity from <code>T_reference</code> (25 &deg;C) plus <code>h_reference</code> (0). The internal energy is equal to the enthalpy.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The molar mass is 0.1 kg/mol unless the material sets <code>MM_const</code>.</li>
+<li><code>use_constantDensity = true</code> asks for the density at <code>T_density</code>, by default the middle of the range. It acts only if the function <code>density</code> of the material reads it.</li>
+<li><a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_TableBased\">PartialSimpleAlloy_TableBased</a> and <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_SplineBased\">PartialSimpleAlloy_SplineBased</a> take tables instead of functions.</li>
+</ul>
 </html>"));
 end PartialSimpleAlloy;
