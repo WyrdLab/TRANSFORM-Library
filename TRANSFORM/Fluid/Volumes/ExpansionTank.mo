@@ -159,9 +159,10 @@ equation
     end if;
   else
     der(m) = port_a.m_flow + port_b.m_flow;
-    // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
+    // Work of the liquid surface, d*(h - u)*der(V): p*der(V), but with singleState u does not follow p.
     der(U) = port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
-      actualStream(port_b.h_outflow)+Q_flow_internal+Q_gen - (if Medium.singleState then 0 else p_surface*der(V));
+      actualStream(port_b.h_outflow)+Q_flow_internal+Q_gen - (if Medium.singleState then Medium.density(state_liquid)*(h -
+      Medium.specificInternalEnergy(state_liquid)) else p_surface)*der(V);
   end if;
   // Species Balance
   if massDynamics == Dynamics.SteadyState then

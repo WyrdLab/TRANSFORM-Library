@@ -76,7 +76,8 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start_2=T_a1_start_2 "Temperature at the outer face of the second wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start_2=T_a2_start
+  // As in the first wall once a temperature of the second is given; without one it follows the first wall
+  parameter SI.Temperature T_a2_start_2=if abs(T_a1_start_2 - T_a1_start) + abs(T_b1_start_2 - T_a1_start) > 0 then 0.5*(T_a1_start_2 + T_b1_start_2) else T_a2_start
     "Temperature at the port_a end of the second wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start_2=T_a2_start_2 "Temperature at the port_b end of the second wall"

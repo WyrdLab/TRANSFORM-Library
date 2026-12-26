@@ -66,8 +66,8 @@ required from medium model \"" + mediumName + "\".
     //       p,
     //       T,
     //       Region);
-    // Without - p/d: the volumes leave out the work p*der(V) for media with singleState = true,
-    // so filling at equal temperature keeps the temperature only if u = h.
+    // Without - p/d, as singleState = true promises an energy without pressure. The volumes take the work
+    // of a change of size as d*(h - u)*der(V), so filling at equal temperature keeps the temperature.
     u = h;
     annotation (Documentation(info="<html>
 <p>
