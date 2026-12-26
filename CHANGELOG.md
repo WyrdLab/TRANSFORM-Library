@@ -557,6 +557,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Utilities.Strings.fillNumString`: the copies no longer contain line breaks (`"PreGroup_1"`, before `"PreGroup_\n1\n"`), so a search for a name of the precursor and decay heat groups finds it. No other result changes. Test: `TRANSFORMTest.Utilities.Visualizers.Displays_Limits`.
 - `Utilities.Visualizers.PlotMap.PlotMap_2D` and `PlotMap_2D_2points`: a value that reaches 0 on a logarithmic y-axis, or -1 on a logarithmic x-axis from 0, no longer stops the run; the dot lies beyond the end of the axis, as it already did for 0 on other logarithmic x-axes. Test: `TRANSFORMTest.Utilities.Visualizers.Displays_Limits`.
 - `Utilities.Visualizers.Functions.scalarToColor`, with it `IconColorMap`, `IconColorMap_1D` and the icon colors of the `GenericDistributed_HX*` heat exchangers: equal ends of the color scale give the first color instead of stopping the run (also with `showColors = false`), and a scale whose first value is the larger one is read upside down, as in the bars and curves; before, it gave the first color for every value. Test: `TRANSFORMTest.Utilities.Visualizers.Displays_Limits`.
+- `Math.psi`: the digamma function is right to 2e-11 of its value. The series was cut without a correction: with the default `nk = 10` psi(2) was 0.339 for 0.423, psi(10) 1.67 for 2.25 and psi(100) 2.34 for 4.60. `nk` is now the least number of terms and no longer decides the accuracy. No library model uses the function. Test: `TRANSFORMTest.Math.Digamma_Roots`.
 
 ## [1.3.0] - 2026-11-18
 
