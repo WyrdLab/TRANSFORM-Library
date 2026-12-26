@@ -46,7 +46,7 @@ model LimPID_Hysteresis
                 enable=controllerType==SimpleController.PI or
                        controllerType==SimpleController.PID));
   parameter Real xd_start=0
-    "Start or guess value of the state of the derivative part"
+    "Start value of the state of the derivative part; with NoInit, 0 = start without a derivative part"
     annotation (Dialog(tab="Initialization",
                          enable=controllerType==SimpleController.PD or
                                 controllerType==SimpleController.PID));
