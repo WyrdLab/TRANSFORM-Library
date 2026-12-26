@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates pressure, level and temperatures of a drum that separates the steam of a boiler from its water. It has ports for risers, downcomers, feedwater, steam and blowdown, and a wall that stores heat. Water and steam share one pressure, but each has its own temperature.
 limit: The separation of steam and water follows a formula with one exponent, not the design of your separators. Water that is carried along with the steam to the turbine is not a result to rely on.
 scope:
-  code: Start, wall heat loss, surface condensation, static head, shapes
+  code: Start, wall heat loss, trace substance, static head, shapes
   calculation: No refinement of the time step recorded
   validation: No measurement compared yet
 none:
@@ -56,6 +56,7 @@ checks:
   page: vessel-shapes
 not_covered: |
   - The separation of the riser flow, and boiling in the water.
+  - The rates of condensation and heat transfer at the surface of the water.
   - Heat between the wall and the two regions, and the heat ports.
   - Trace substances with flow through the ports.
 ---
@@ -77,13 +78,13 @@ Water (index l) and steam (v) share the pressure $p$ and fill the drum. Each has
 
 $$\dot m_{r,v} = \dot m_r \frac{x_r}{x_{sep}}, \qquad x_{sep} = 1 - \left(\frac{\rho_v}{\rho_l}\right)^{\eta_{sep}}$$
 
-$\rho$ is the density of each region and $\eta_{sep}$ is `eta_sep`. A larger exponent means drier steam. At 70 bar and $\eta_{sep} = 1$, $x_{sep}$ is 0.95. Riser steam that is drier than $x_{sep}$ goes to the vapor completely.
+$\rho$ is the density of each region and $\eta_{sep}$ is `eta_sep`. A larger exponent means drier steam. At 70 bar and $\eta_{sep} = 1$, $x_{sep}$ is 0.95. Riser steam that is drier than $x_{sep}$ goes to the vapor completely. When the flow turns, the risers draw liquid.
 
 **Between the regions.** Bubbles leave boiling water, drops leave wet steam, and steam condenses at the surface $A$ of water below the boiling temperature $T_s$:
 
 $$\dot m_{bubbles} = \frac{x_l m_l}{\tau_e}, \qquad \dot m_{drops} = \frac{(1 - x_v) m_v}{\tau_c}, \qquad \dot m_{surface} = \alpha_M A (T_s - T_l)$$
 
-$x_l$ and $x_v$ are the steam qualities of the regions. $\tau_e$, $\tau_c$ and $\alpha_M$ are `tau_eBulk`, `tau_cBulk` and `alphaM_VL`.
+$x_l$ and $x_v$ are the steam qualities of the regions. $\tau_e$, $\tau_c$ and $\alpha_M$ are `tau_eBulk`, `tau_cBulk` and `alphaM_VL`. Heat into the water, $\alpha_{VL} A (T_v - T_s)$ with $\alpha_{VL}$ = `alpha_VL`, passes only from superheated steam.
 
 **Wall** with one temperature $T_w$ and the heat capacity $C_w$:
 
@@ -95,7 +96,7 @@ $A_l$ and $A_v$ are the inner areas in contact with water and steam, $A_o$ is th
 
 - **Water and steam are each mixed.** Feedwater cools all the water at once.
 - **Bubbles below the surface** swell the level only through the steam quality of the water region. Separate rise of the bubbles is not calculated beyond the time constant.
-- **The steam at `steamPort` is wet.** It has the steam quality of the vapor region, 0.98 in the example below. Steam dryers are not included.
+- **The steam at `steamPort`** has the state of the vapor region. In the example below it is wet, with a steam quality of 0.98. Steam dryers are not included.
 - **One pure two-phase fluid.** Trace substances move with the mass, also with the steam. A substance that stays in the water, such as boron, is carried into the steam too.
 - **Empty or full drum:** the run stops with a message.
 
@@ -112,7 +113,7 @@ $A_l$ and $A_v$ are the inner areas in contact with water and steam, $A_o$ is th
 
 ### Data
 
-- **Wall:** give `d_wall`, `cp_wall` and the wall thickness `th_wall` in `Geometry`. Set `Twall_start` near the boiling temperature: a wall that starts at the default of 20 °C condenses the steam.
+- **Wall:** set the density `d_wall` and the heat capacity `cp_wall` of the drum, and the wall thickness `th_wall` in its `Geometry`. All three must be above zero. Set `Twall_start` near the boiling temperature: a wall that starts at the default of 20 °C condenses the steam.
 - **Heat to the wall:** `alpha_WL` and `alpha_WV` are 200 W/(m²·K). Condensing steam and boiling water reach much higher values. `alpha_external` is 0, so the drum loses no heat until you set it.
 - **Surface:** `alphaM_VL` and `alpha_VL` are 0, so nothing passes at the surface.
 - **Heaters or losses of your own:** `use_LiquidHeatPort` and `use_VaporHeatPort` add heat ports.

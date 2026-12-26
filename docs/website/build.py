@@ -63,7 +63,7 @@ def check(p,c):
                 if not q['passed']: c['failed']=True
     _,e,l,rel=worst; u='%' if rel else c.get('unit') or stop(p,f"unit missing: {c['what']}"); f=100 if rel else c.get('scale',1)
     if c.get('relative_to'): u='%'; f=100/c['relative_to']
-    if 'value' in c: c['limit_h']=f"{num(c['lohi'][0])} to {num(c['lohi'][1])}"; c['result_h']=' to '.join(sorted({num(x,3) for x in c['value']}))
+    if 'value' in c: c['limit_h']=f"{num(c['lohi'][0],3)} to {num(c['lohi'][1],3)}"; c['result_h']=' to '.join(dict.fromkeys(num(x,3) for x in (min(c['value']),max(c['value']))))
     else:
         c['limit_h']=f"{num(l*f)}{' ' if u else ''}{u}"; c['result_h']=(f"{num(e*f)} {u}" if e>=l/20 else f"below {num(l*f/20)} {u}").strip()
     c['state']='missed' if c.get('failed') else 'met'; return c
@@ -81,7 +81,7 @@ MARK={'ok':ic('<circle cx="8" cy="8" r="7" fill="currentColor"/>'),'part':ic(C+'
 # ---- ports and parameters ----------------------------------------------------------------------------------------
 def tables(d,main):
     u=lambda x:esc(x).replace('.','·') if x and x!='1' else ''
-    row=lambda r,dflt:f"<tr role=row><td role=cell><code>{esc(r['name'])}</code></td><td role=cell>{esc(r['comment'])}</td><td role=cell data-l=Unit>{u(r['unit'])}</td>"+(f"<td role=cell data-l=Default>{'<code>'+esc(r['default'])+'</code>' if r['default'] else 'must be set'}</td>" if dflt else '')+'</tr>'
+    row=lambda r,dflt:f"<tr role=row><td role=cell><code>{esc(r['name'])}</code></td><td role=cell>{esc(r['comment'])}</td><td role=cell data-l=Unit>{u(r['unit'])}</td>"+(f"<td role=cell data-l=Default>{'<code>'+esc(r['default'])+'</code>' if r['default'] else 'calculated' if r.get('calculated') else 'must be set'}</td>" if dflt else '')+'</tr>'
     head=lambda dflt:'<thead><tr role=row><th role=columnheader>Name</th><th role=columnheader>Meaning</th><th role=columnheader>Unit</th>'+('<th role=columnheader>Default</th>' if dflt else '')+'</tr></thead>'
     tab=lambda g,dflt:f'<div class="t"><table class="io" role=table>{head(dflt)}<tbody>{"".join(row(r,dflt) for r in g["rows"])}</tbody></table></div>'
     G=sorted(d['groups'],key=lambda g:(g['title'].startswith('Visual'))*3 or (g['title'].startswith('Advanced'))*2 or (g['title'].startswith('Init'))*1); o=''
@@ -157,7 +157,7 @@ def page(f):
     out={n:fill(t) for n,t in sec.items()}
     # evidence
     cs=[check(p,dict(c)) for c in P.get('checks',[])]; na=P.get('not_applicable',{}); glance=''; rep=any(c['state']=='none' for c in cs)
-    ev=(f'<p>For a check, the result is the largest deviation over all conditions listed, in both {TOOLS}; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.'+(' A <b>reported comparison</b> comes from the linked analysis; its automatic test sets no limit on the agreement.' if rep else '')+'</p>' if cs else '')+'<p><a href="{ROOT}guide.html#evidence">How to read this section</a></p>'
+    ev=(f'<p>For a check, the result is the deviation that comes closest to its limit, over all conditions listed and in both {TOOLS}; for a convergence study it is the observed order. The limit is the one the automatic test applies. Whether it is small enough for your use is for you to judge.'+(' A <b>reported comparison</b> comes from the linked analysis; its automatic test sets no limit on the agreement.' if rep else '')+'</p>' if cs else '')+'<p><a href="{ROOT}guide.html#evidence">How to read this section</a></p>'
     if kind!='package':
         for k,title,q in KINDS:
             mine=[c for c in cs if c['kind']==k]; st,tx=status(mine,na.get(k)); sc=P['scope'].get(k) or na.get(k) or ''

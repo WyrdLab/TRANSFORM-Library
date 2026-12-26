@@ -7,7 +7,7 @@ model Charge "Hot salt fills a storage tank from the top"
     A=20, length=10,
     levelFrac_start=0.1,
     T_start_upper=838.15,
-    T_start_lower=563.15,
+    T_start_lower=573.15,
     m_flow_upper=50);
 
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT hot(
@@ -15,7 +15,7 @@ model Charge "Hot salt fills a storage tank from the top"
     p=2e5, T=838.15, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT cold(
     redeclare package Medium = Salt,
-    p=2e5, T=563.15, nPorts=1);
+    p=2e5, T=573.15, nPorts=1);
 
 equation
   connect(hot.ports[1], tank.port_upper);

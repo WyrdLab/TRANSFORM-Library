@@ -38,13 +38,13 @@ checks:
   page: plate-heat-exchanger-channels
 - kind: code
   what: "Laminar pressure loss in the channels of flat plates"
-  reference: Hand calculation with the friction factor of a round pipe
+  reference: Hand calculation of the laminar friction
   test: TRANSFORMTest.HeatExchangers.PlateChannels_Layouts
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: plate-heat-exchanger-channels
 - kind: code
   what: "Laminar pressure loss in the channels of a printed circuit"
-  reference: Hand calculation with the friction factor of a round pipe
+  reference: Hand calculation of the laminar friction
   test: TRANSFORMTest.HeatExchangers.PrintedCircuit_Layouts
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: plate-heat-exchanger-channels

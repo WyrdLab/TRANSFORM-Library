@@ -42,7 +42,7 @@ def walk(d,out):
         else: out.append(e)
     return out
 def one(d):
-    MOD.clear(); E=walk(d,[]); ports=[];ins=[];outs=[];G={}; seen=set()
+    MOD.clear(); E=walk(d,[]); ports=[];ins=[];outs=[];fields=[];G={}; seen=set()
     for e in E:
         p=e.get('prefixes') or {}; t=e.get('type'); n=e.get('name')
         if (n in MOD and MOD[n][1]) or n in seen or p.get('public') is False or p.get('final') or e['$kind'] not in('component','class'): continue
@@ -54,6 +54,7 @@ def one(d):
         dv=MOD[n][0] if n in MOD else src or (expr(b) if b is not None else '')      # as written in the source; the outermost change holds
         if n not in MOD and src and b is not None and names(expr(b))-names(src)-{'fill','else','if','then','e'} and not isinstance(b,(int,float,str,bool,list)): ODD.append((d['name'],n,src[:60],expr(b)[:60]))
         r=dict(name=nm,comment=e.get('comment') or cc or WHAT.get(n,''),unit=unit(t) or (raw.get('unit','').strip('"') if isinstance(raw,dict) and isinstance(raw.get('unit'),str) else ''),default=re.sub(r'\s+',' ',str(dv)))
+        if isinstance(raw,dict) and str(raw.get('fixed')).strip()=='false': r['calculated']=True      # solved at the start, not entered
         res=t.get('restriction') if isinstance(t,dict) else ''; seen.add(n)
         if 'connector' in str(res): ports.append(r)
         elif d['restriction']=='function' and p.get('direction')=='input': ins.append(r)
@@ -61,8 +62,10 @@ def one(d):
         elif p.get('variability')=='parameter' or p.get('direction')=='input' or (p.get('replaceable') and e['$kind']=='class'):
             if e['$kind']=='class': r['default']=(t.get('name') if isinstance(t,dict) else '') or str((e.get('baseClass') or ''))
             tab=dl.get('tab') or 'General'; g=dl.get('group') or 'Parameters'; G.setdefault((tab,g),[]).append(r)
+        elif 'record' in str(d['restriction']) and e['$kind']=='component': fields.append(r)
     o=dict(ports=[],groups=[dict(title=(g if t=='General' else f'{t}: {g}' if g!='Parameters' else t),rows=x) for (t,g),x in G.items()])
     if ports: o['ports'].append(dict(title='Ports',default=False,rows=ports))
+    if fields: o['ports'].append(dict(title='Fields',default=True,rows=fields))
     if ins: o['ports'].append(dict(title='Inputs',default=True,rows=ins))
     if outs: o['ports'].append(dict(title='Output',default=False,rows=outs))
     return o

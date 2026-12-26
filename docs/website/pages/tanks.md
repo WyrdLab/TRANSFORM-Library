@@ -13,10 +13,16 @@ none:
   validation: No measurement has been compared yet. What a measurement would test is the assumption that the liquid is mixed, and that depends on your tank.
 checks:
 - kind: code
-  what: "Temperature rise of a tank that is heated, filled and emptied: water in `ExpansionTank_1Port`, air in `ExpansionTank`, a liquid of constant density in `DumpTank`"
+  what: "Temperature rise of water at 100 bar in `ExpansionTank_1Port` that is heated, filled and emptied"
   reference: Balance of enthalpy, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  vars: ["unitTests.x[1]"]
+  page: volume-energy-balance
+- kind: code
+  what: "The same for air in `ExpansionTank` and a liquid of constant density in `DumpTank`"
+  reference: Balance of enthalpy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork
+  vars: ["unitTests.x[2]", "unitTests.x[3]"]
   page: volume-energy-balance
 - kind: code
   what: "Level in the same three tanks"
@@ -25,16 +31,28 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: volume-energy-balance
 - kind: code
-  what: "Level and energy of water in a closed vessel below air at 20 bar"
-  reference: Change of state of the air at constant entropy, and the energy of the water that enters
+  what: "Water level in a closed vessel below air at 20 bar, while it is filled and emptied"
+  reference: Change of state of the air at constant entropy
   test: TRANSFORMTest.Fluid.Volumes.GasVolume_Compression
-  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  vars: ["unitTests.x[3]"]
   page: volume-energy-balance
 - kind: code
-  what: "Temperature and enthalpy in `DumpTank` with a steady balance of energy, of mass, and of both"
+  what: "Energy that water and air of this vessel gain together while it is filled"
+  reference: Enthalpy of the water that enters, by hand
+  test: TRANSFORMTest.Fluid.Volumes.GasVolume_Compression
+  vars: ["unitTests.x[4]"]
+  page: volume-energy-balance
+- kind: code
+  what: "Temperature in `DumpTank` with flows at top and bottom: water that is heated, and molten salt"
   reference: Balances solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances
-  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[7]"]
+  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[7]"]
+  page: volume-energy-balance
+- kind: code
+  what: "Enthalpy in `DumpTank` with a steady mass balance, while the surface pressure rises from 100 to 150 bar"
+  reference: Balance of enthalpy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances
+  vars: ["unitTests.x[5]"]
   page: volume-energy-balance
 - kind: code
   what: "Water content of humid air in the three tanks while they fill"
@@ -94,7 +112,7 @@ $$p_b = p_s + \rho g L, \qquad p_{port} = p_s + \rho g (L + \Delta z)$$
 ## Assumptions and limits
 
 - **The liquid is mixed.** Hot liquid that enters heats all of it at once.
-- **Constant cross-section.** For a lying cylinder or a round bottom, use a model with a `Geometry`, such as [`BoilerDrum`](BoilerDrum.html).
+- **Constant cross-section.** A lying cylinder or a round bottom has another relation between level and volume.
 - **No height of the tank.** The level can rise without end. Compare `level` with the height of your tank after the run.
 - **An empty tank** ends the run with a message.
 - **Evaporation, boiling and gas dissolved in the liquid** are not calculated.
@@ -108,9 +126,9 @@ $$p_b = p_s + \rho g L, \qquad p_{port} = p_s + \rho g (L + \Delta z)$$
 
 ### Start
 
-- For a start at exactly `level_start` and `T_start`, set `massDynamics = FixedInitial`; in `DumpTank` set `energyDynamics = FixedInitial`. The default takes them as guesses.
+- For a start at exactly `level_start` and `T_start`, set `massDynamics = FixedInitial`, in `DumpTank` `energyDynamics = FixedInitial`, and `p_start` equal to the surface pressure at the start. The default takes level and temperature as guesses.
 - **Tank connected directly to a component that holds a pressure,** such as a volume or a pipe end that exposes its state: set `massDynamics = DynamicFreeInitial` there and start the tank fixed. Otherwise the tank may take over the start pressure of the other component as its level.
-- `DumpTank` with `massDynamics = SteadyState` lets the same mass flow in and out. The level then follows from the pressure at `port_b`.
+- `DumpTank` with `massDynamics = SteadyState` lets the same mass flow in and out. The level, and with it the mass in the tank, then follows from the pressure at `port_b`.
 
 ## Example
 

@@ -25,7 +25,7 @@ Three kinds of evidence are kept apart. They follow the definitions of ASME and 
 
 ### Checks and reported comparisons
 
-A **check** has a limit, and a test applies it automatically each time. The table shows the largest deviation in all tools of the run record; for a convergence study it shows the observed order. Each tool must pass on its own.
+A **check** has a limit, and a test applies it automatically each time. The table shows the deviation that comes closest to its limit, in all tools of the run record; for a convergence study it shows the observed order. Each tool must pass on its own.
 
 A **reported comparison** comes from a separate analysis, usually of measurements. The table gives its result in words and links to the analysis. No limit is set on the agreement, so read it before you rely on the model.
 

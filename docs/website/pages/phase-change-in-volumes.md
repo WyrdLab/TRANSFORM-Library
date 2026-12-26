@@ -20,10 +20,16 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: phase-separation
 - kind: code
-  what: "Steam that leaves boiling water through its surface, from saturation to a void fraction of 0.8"
+  what: "Steam that leaves water at 70 bar through its surface, up to a void fraction of 0.74"
   reference: Formula of [Smith1986], p. 30, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.PhaseSeparation_BubbleRelease
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  vars: ["unitTests.x[1]"]
+  page: phase-separation
+- kind: code
+  what: "The same at 20 bar, up to a void fraction of 0.81"
+  reference: Formula of [Smith1986], p. 30, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.PhaseSeparation_BubbleRelease
+  vars: ["unitTests.x[2]"]
   page: phase-separation
 - kind: code
   what: "Drops that fall out of wet steam, for two heights and two velocities"
@@ -38,10 +44,16 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: wall-heat-transfer-models
 - kind: code
-  what: "Heat and mass through the surface of water that warms under steam"
-  reference: The three formulas by hand, saturation pressure of another code
+  what: "Heat and mass from given coefficients through the surface of water that warms under steam"
+  reference: Formulas by hand
   test: TRANSFORMTest.Fluid.Volumes.PhaseInterface_GivenCoefficients
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: phase-separation
+- kind: code
+  what: "Mass from the pressure difference through the same surface"
+  reference: Formula by hand, saturation pressure of IAPWS-IF97
+  test: TRANSFORMTest.Fluid.Volumes.PhaseInterface_GivenCoefficients
+  vars: ["unitTests.x[3]"]
   page: phase-separation
 - kind: code
   what: "Mass through the surface and drops, models of `Fluid.ClosureRelations`"
@@ -50,7 +62,7 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: phase-separation
 not_covered: |
-  - Bubbles larger than the range of Stokes' law, among them the default of 1 mm.
+  - The real velocity of bubbles outside the range of Stokes' law, among them the default of 1 mm. The checks compare the formula only, at 70 bar also outside its range.
   - The assumption about the void fraction at the surface.
 references:
 - {key: Smith1986, text: "O. L. Smith et al. *A PWR Hybrid Computer Model for Assessing the Safety Implications of Control Systems.* NUREG/CR-4449, ORNL/TM-9868, 1986. Pages 28 and 30. [Report](https://www.osti.gov/servlets/purl/5832266)"}
@@ -96,13 +108,13 @@ $$\dot m = \alpha_M A (T_v - T_l), \qquad \dot m = f A \sqrt{\frac{M}{2 \pi R T_
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Reynolds number of the bubble, $\rho_l v d / \mu_l$ | Below 1: in water up to 0.05 mm at 1 bar and 0.03 mm at 70 bar | The velocity is too high, without a message |
-| Enthalpy of the liquid region | Between boiling liquid and dry steam | No bubbles leave |
+| Enthalpy of the liquid region | Between boiling liquid and dry steam | Below: no bubbles leave. Above: none from the bubble size, $m/\tau$ from the time constant. |
 | Enthalpy of the vapor region | Below that of dry steam | No drops leave |
 | Fraction `f` | 0 to 1 | The formula goes on, without a message |
 
 - **Gravity** is the standard value, also when `systemTF` gives another one.
-- **Smallest exchange by default:** the coefficients at the surface are 0 and the time constants are 1 000 000 s, so hardly anything passes until you set them.
-- **`f = 1` is an upper bound** and gives a large flow. Already with `f = 0.04`, a pressure difference of 5.6 bar drives 48 kg/s through 2.5 m² for steam at 10 bar and 465 K.
+- **Defaults:** the heat and mass coefficients at the surface are 0 and the time constants are 1 000 000 s, so hardly anything passes until you set them.
+- **`f` is 1 by default,** the upper bound, and gives a large flow. Already with `f = 0.04`, a pressure difference of 5.6 bar drives 48 kg/s through 2.5 m² for steam at 10 bar and 465 K.
 
 ## Use
 
@@ -117,4 +129,4 @@ A pool of 2000 kg of water at 70 bar is at its boiling point and heated with 500
 
 {{code phase-change-in-volumes.mo}}
 
-At first the steam stays in the water. The void fraction rises until as much steam leaves as the heat makes: 0.338 kg/s at a void fraction of 0.26. By hand, 0.0038 m/s times 5 m² times 36.5 kg/m³ times 1.9 times 0.258 gives 0.338 kg/s.
+At first the steam stays in the water. The void fraction rises until the steam that leaves carries the heat away: 0.338 kg/s at a void fraction of 0.258. By hand, 0.00378 m/s times 5 m² times 36.5 kg/m³ times 1.9 times 0.258 gives 0.338 kg/s.

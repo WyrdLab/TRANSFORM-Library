@@ -3,7 +3,7 @@ title: Pressurizer
 class: TRANSFORM.Fluid.Volumes.Pressurizer
 kind: component
 summary: This model calculates pressure and level of a closed vessel with water below its steam. Liquid and vapor share one pressure, but each has its own temperature. Water can enter and leave at the bottom, steam at the top, with spray, heaters and heat to the wall.
-limit: The liquid has one temperature. Cold water that enters at the bottom counts as mixed at once with the hot water at the surface, so the exchange at the surface must stay off in that case.
+limit: The liquid has one temperature. Cold water that enters at the bottom counts as mixed at once with the hot water at the surface. If it stays below in your vessel, switch the exchange at the surface off.
 scope:
   code: Energy of the spray, vessel shapes, static head
   calculation: No refinement of the time step recorded
@@ -22,7 +22,9 @@ checks:
   what: "Energy that the fluid gains from subcooled, two-phase and superheated spray"
   reference: Energy that the spray brings
   test: TRANSFORMTest.Fluid.Volumes.Pressurizer_Spray
-  result: Difference 0.1 % of the energy of the spray
+  vars: ["unitTests.x[6]"]
+  scale: 100
+  unit: "%"
   page: pressurizer-spray
 - kind: code
   what: "Level in the shapes with round ends, from empty to full"
@@ -85,11 +87,11 @@ references:
 
 Liquid (index l) and vapor (v) share the pressure $p$ and fill the vessel, $V_l + V_v = V$. Each has a balance of mass $m$ and internal energy $m u$. For the liquid:
 
-$$\frac{d m_l}{d t} = \dot m_{surge} + \dot m_{spray,l} + \dot m_{drops} - \dot m_{bubbles} + \dot m_{surface}$$
+$$\frac{d m_l}{d t} = \dot m_{surge} + \dot m_{spray,l} + \dot m_{condensed} + \dot m_{drops} - \dot m_{bubbles} + \dot m_{surface}$$
 
 $$\frac{d (m_l u_l)}{d t} = \sum \dot m_i h_i + Q_{heater} + Q_{wall,l} + Q_{surface} - p \frac{d V_l}{d t}$$
 
-The vapor has the same form. What leaves one region enters the other. The flows between the regions are:
+The vapor has the same form. What leaves one region enters the other. $\dot m_{spray,l}$ is the liquid part of the spray. The flows between the regions are:
 
 - **Bubbles** leave a boiling liquid with steam quality $x_l$, and **drops** leave wet vapor with steam quality $x_v$, within the time constants $\tau$:
 
@@ -107,7 +109,7 @@ The pressure at `surgePort` is $p$ plus the weight of the liquid up to the level
 ## Assumptions and limits
 
 - **One temperature in each region.** Hot water that floats on cold water, and layers in the vapor, are not calculated.
-- **Spray reaches the boiling point as it enters.** There is no delay for the fall of the drops.
+- **Spray acts at once.** Subcooled spray reaches the boiling point as it enters, without a delay for the fall of the drops. Two-phase spray splits into liquid and vapor, and superheated spray joins the vapor.
 - **Flat ends take no heat.** The wall area is that of the side and of round caps. In `Integral`, the wall of the lower cylinder does not count either.
 - **A vessel that runs full:** the pressure rises steeply until the run stops at the limit of the steam tables. The shapes with a round top also stop with a message when there is more liquid than volume.
 - **One pure two-phase fluid,** without trace substances.
@@ -129,7 +131,7 @@ Every closure model has to be chosen. They are in `Fluid.Volumes.BaseClasses.Bas
 | `MassTransfer_VL`, `HeatTransfer_VL` | `alphaD0` and `alpha0` at the surface | 0: nothing passes |
 
 - **Heat to the wall decides** in a small vessel. In the experiment below, steam that condenses on the steel (10 000 W/(m²·K)) keeps the pressure below 9 bar. Without this heat it would reach 23 bar.
-- **Exchange at the surface:** leave it at 0 when cold water enters at the bottom. With 0.001 kg/(s·m²·K) and 100 W/(m²·K) the pressure of the same case falls to 0.55 bar, where 8.5 bar were measured.
+- **Exchange at the surface:** leave it at 0 when cold water enters at the bottom and stays below the hot water. With 0.001 kg/(s·m²·K) and 100 W/(m²·K) the pressure of the same case falls to 0.55 bar, where 8.5 bar were measured.
 
 ### Connections and start
 
@@ -137,7 +139,8 @@ Every closure model has to be chosen. They are in `Fluid.Volumes.BaseClasses.Bas
 - **Heaters:** connect a heat source to `liquidHeater`.
 - **Closed ports:** leave `sprayPort` or `steamPort` open when it carries no flow.
 - **Defaults of the start** come from `inner TRANSFORM.Fluid.System system`. Set `p_start` and `Vfrac_liquid_start`, and `energyDynamics` and `massDynamics` to `FixedInitial`. Both regions then start at the boiling point.
-- **`Pressurizer_withWall`:** set the start temperature of the wall with `Capacitance_wall(T(start=600, fixed=true))`. Otherwise the wall starts at 20 °C and condenses the steam.
+- **`Pressurizer_withWall`:** set the start temperature of the wall with `Capacitance_wall(T(start=600, fixed=true))`. Otherwise it starts near 20 °C and cools the steam. The steam port is `reliefPort`, and `heatTransfer_wall` is the outside of the wall.
+- **`Pressurizer_Simple`** has no closure models. Set `V_total`, `p_start` and the share of vapor `alphaV_start`, and give the heaters with `Q_heaters`.
 
 ## Example
 

@@ -13,8 +13,8 @@ none:
   validation: No measurement has been compared yet. A measured outlet temperature of a real tank would show how much the spread of the boundary matters.
 checks:
 - kind: code
-  what: "Pressure at the bottom of the lower zone above that of the surface, while gravity doubles"
-  reference: "$\\rho g$ times the height of both zones, by hand"
+  what: "Pressure at the bottom of the tank above that of the surface, while gravity doubles"
+  reference: "$g(\\rho_u L_u + \\rho_l L_l)$ for the heights $L$ of the zones, by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_Tanks
   vars: ["unitTests.x[4]"]
   scale: 100
@@ -28,22 +28,22 @@ not_covered: |
 
 The upper zone and the lower zone are two [mixed tanks](ExpansionTank.html) of the same cross-section $A$, one on top of the other. Each has a balance of mass and energy. No heat and no mass pass between them.
 
-`m_flow_upper` gives the mass flow rate $\dot m_u$ into the top. The model lets the same volume out at the bottom, so that the tank stays full:
+`m_flow_upper` gives the mass flow rate $\dot m_u$ into the top. The model lets the same volume out at the bottom:
 
 $$\dot m_l = \dot m_u \frac{\rho_l}{\rho_u}$$
 
-$\rho_u$ and $\rho_l$ are the densities of the liquid that passes the upper and the lower port. The boundary between the zones, as a fraction $f$ of the tank volume, and the stored heat are
+$\rho_u$ and $\rho_l$ are the densities of the liquid that passes the upper and the lower port. The tank stays full as long as each zone keeps its temperature. The boundary between the zones, as a fraction $f$ of the volume, and the heat stored in the upper zone are
 
 $$f = \frac{V_u}{V_u + V_l}, \qquad E = m_u \left(h_u - h(T_{l,start})\right)$$
 
-In the model these are `levelFrac` and `Q_storage`, with `Q_storage_MWt_h` in MWh.
+In the model these are `levelFrac` and `Q_storage`, with `Q_storage_MWt_h` in MWh. The heat counts from the start temperature of the lower zone. A change of temperature in the lower zone is not part of it.
 
 ## Assumptions and limits
 
 {{figure thermocline-charge | The tank of the example while it is charged with 50 kg/s of salt at 565 °C.}}
 
 - **Sharp boundary.** Heat conduction, mixing by the inlet jet and heat that flows down the wall are not calculated.
-- **Each zone is mixed.** If the inlet temperature changes during the charge, the whole hot zone takes the mean.
+- **Each zone is mixed.** If the inlet temperature changes during the charge, the whole hot zone takes the mean. Its volume then changes with the density: compare `V_total` with $A$ times `length`.
 - **No heat loss** through the wall or the roof.
 - **The lighter liquid belongs on top.** The model does not check this, and it does not turn the layers over.
 - **A zone that is empty** ends the run with a message. Stop the flow while `levelFrac` is between 0 and 1.
@@ -59,8 +59,8 @@ In the model these are `levelFrac` and `Q_storage`, with `Q_storage_MWt_h` in MW
 
 ## Example
 
-A tank of 20 m² and 10 m holds nitrate salt: a tenth at 565 °C, the rest at 290 °C. For one hour, 50 kg/s of salt at 565 °C enter at the top. Copy the model into a new file and run it.
+A tank of 20 m² and 10 m holds nitrate salt: a tenth at 565 °C, the rest at 300 °C. For one hour, 50 kg/s of salt at 565 °C enter at the top. Copy the model into a new file and run it.
 
 {{code thermocline.mo}}
 
-The boundary moves from 10 % to 62 % of the tank, and the stored heat rises from 4.0 to 24.9 MWh. At the bottom 55.1 kg/s leave, more than enter, because cold salt is denser. By hand, 180 t of salt cooled from 565 to 290 °C give 418 kJ/kg, or 20.9 MWh.
+The boundary moves from 10 % to 62 % of the tank, and the stored heat rises from 3.9 to 24.0 MWh. At the bottom 54.9 kg/s leave, more than enter, because cold salt is denser. By hand, 180 t of salt cooled from 565 to 300 °C give 403 kJ/kg, or 20.1 MWh.

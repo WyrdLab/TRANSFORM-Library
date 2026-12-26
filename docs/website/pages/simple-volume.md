@@ -19,10 +19,16 @@ checks:
   vars: ["unitTests.x[2]"]
   page: lumped-volume-annulus
 - kind: code
-  what: "Temperature and pressure of water at 10 bar, heated with 50 kW, while more flows in than out"
+  what: "Temperature of water, heated with 50 kW, while more flows in than out"
   reference: Balances of mass and energy, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy
-  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  vars: ["unitTests.x[1]"]
+  page: volume-energy-balance
+- kind: code
+  what: "Pressure of the same water, which rises from 10 to 265 bar"
+  reference: Balances of mass and energy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy
+  vars: ["unitTests.x[2]"]
   page: volume-energy-balance
 - kind: code
   what: "Temperature and pressure of air in `MixingVolume` that fills and then empties"
@@ -49,7 +55,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   page: volume-energy-balance
 - kind: code
-  what: "Pressure at the ports of all three models, 2 m high, while gravity doubles"
+  what: "Pressure difference over the height of all three models, 2 m high, while gravity doubles"
   reference: "$\\rho g \\Delta z$ by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_FittingsAndVolumes
   vars: ["unitTests.x[2]"]
@@ -107,20 +113,20 @@ $$p_a = p + \tfrac{1}{2} \rho g \Delta z, \qquad p_b = p - \tfrac{1}{2} \rho g \
 
 - **Size:** always set `V` in `Geometry`, or choose a shape there such as `Cylinder`. The volume must be above zero.
 - **Height:** `dheight` is the height of `port_b` above `port_a`. In `SimpleVolume_1Port` the port is half of `dheight` below the middle; a negative value puts it at the top.
-- **Connections:** a port gives the pressure of the volume. Connect it to a component that gives a flow, such as a valve, a pump, or the end of a pipe with `exposeState` off. Two volumes joined without a resistance share one pressure, and a pressure boundary connected directly replaces the pressure of the volume.
+- **Connections:** a port gives the pressure of the volume. Connect it to a component that gives a flow, such as a valve, a pump, or the end of a pipe with `exposeState` off. If two volumes are joined without a resistance, the pressures at the joined ports are equal, and the start pressures cannot both hold. A pressure boundary connected directly sets the pressure at that port.
 - **`MixingVolume`:** each connection takes one element of `port_a` or `port_b`. A graphical editor sets `nPorts_a` and `nPorts_b` when you connect; in text, set them yourself.
-- **Heat and trace substances:** set `use_HeatPort` or `use_TraceMassPort`. `Q_gen` and `mC_gen` add a source without a port.
+- **Heat and trace substances:** set `use_HeatPort` or `use_TraceMassPort`. `Q_gen` and `mC_gen` add a source without a port. `traceMassPort` counts in mol: set the molar masses `MMs`, which are 1 by default.
 
 ### Start
 
 | `energyDynamics` | Start |
 | --- | --- |
 | `DynamicFreeInitial` (default) | `p_start` and `T_start` are guesses. A connected component may change them. |
-| `FixedInitial` | Exactly `p_start` and `T_start`. Fails if a connected component also fixes the pressure: then choose `massDynamics = DynamicFreeInitial`. |
+| `FixedInitial` | Exactly `p_start` and `T_start`; only `T_start` for a liquid of constant density. Fails if a connected component also fixes the pressure: then choose `massDynamics = DynamicFreeInitial`. |
 | `SteadyStateInitial` | The run starts in a steady state. |
 
 - To start from an enthalpy, for example from boiling water, set `use_T_start = false` and `h_start`.
-- With `energyDynamics = SteadyState` and another `massDynamics` the volume still stores energy, because its mass can change. Only if both are `SteadyState` does it store nothing.
+- With `energyDynamics = SteadyState` and another `massDynamics` the volume still stores energy, because its mass can change. Only if both are `SteadyState` does it store nothing. `massDynamics = SteadyState` alone stops the run with a message, except for a liquid of constant density.
 
 ## Example
 
