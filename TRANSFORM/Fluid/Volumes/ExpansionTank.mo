@@ -47,7 +47,7 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
   SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=if massDynamics == Dynamics.SteadyState and Medium.nXi > 0 then StateSelect.default else StateSelect.prefer)
     "Liquid specific enthalpy";
-  Medium.AbsolutePressure p(start=p_start) "Bottom pressure";
+  Medium.AbsolutePressure p(start=p_start + Medium.density(state_start)*g_n_start*level_start) "Bottom pressure";
   SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
   SI.MassFraction Xi[Medium.nXi](each stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=X_start[1:Medium.nXi])

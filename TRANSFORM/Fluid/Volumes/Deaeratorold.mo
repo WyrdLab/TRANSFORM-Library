@@ -43,9 +43,9 @@ model Deaeratorold "Deaerator model with a heat port and built-in dimensions"
         iconTransformation(extent={{-10,-90},{10,-70}})));
   BaseClasses.Summary_Deaerator summary(
     p=medium.p,
-    h_in=actualStream(feed.h_outflow),
-    h_out_steam=actualStream(steam.h_outflow),
-    h_out_condensate=actualStream(drain.h_outflow),
+    h_in=noEvent(actualStream(feed.h_outflow)),
+    h_out_steam=noEvent(actualStream(steam.h_outflow)),
+    h_out_condensate=noEvent(actualStream(drain.h_outflow)),
     m_flow_in=feed.m_flow,
     m_flow_out_steam=-steam.m_flow,
     m_flow_out_condensate=-drain.m_flow,

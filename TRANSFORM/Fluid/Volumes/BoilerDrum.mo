@@ -199,13 +199,13 @@ equation
   end for;
   // Trace substance moves with the mass between the regions: vapor that condenses, in the bulk or at
   // the surface, takes C_vapor to the liquid, as in the mass balance above.
-  mCb_vapor = m_flow_riser_vapor*actualStream(riserPort.C_outflow) +
-    m_flow_eBulk*C_liquid + steamPort.m_flow*actualStream(steamPort.C_outflow) -
+  mCb_vapor = m_flow_riser_vapor*noEvent(actualStream(riserPort.C_outflow)) +
+    m_flow_eBulk*C_liquid + steamPort.m_flow*noEvent(actualStream(steamPort.C_outflow)) -
     (m_flow_cBulk + m_flow_cSurface)*C_vapor;
-  mCb_liquid = feedwaterPort.m_flow*actualStream(feedwaterPort.C_outflow) +
-    m_flow_riser_liquid*actualStream(riserPort.C_outflow) + (m_flow_cBulk +
-    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*actualStream(downcomerPort.C_outflow)
-     + blowdownPort.m_flow*actualStream(blowdownPort.C_outflow) - m_flow_eBulk*
+  mCb_liquid = feedwaterPort.m_flow*noEvent(actualStream(feedwaterPort.C_outflow)) +
+    m_flow_riser_liquid*noEvent(actualStream(riserPort.C_outflow)) + (m_flow_cBulk +
+    m_flow_cSurface)*C_vapor + downcomerPort.m_flow*noEvent(actualStream(downcomerPort.C_outflow))
+     + blowdownPort.m_flow*noEvent(actualStream(blowdownPort.C_outflow)) - m_flow_eBulk*
     C_liquid;
   m_flow_eBulk = mediaProps_liquid.x_abs*medium_liquid.d*V_liquid/tau_eBulk;
   m_flow_cBulk = (1 - mediaProps_vapor.x_abs)*medium_vapor.d*V_vapor/tau_cBulk;
