@@ -39,7 +39,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
     T = state.T;
     MM = MM_const;
     R_s = 8.3144/MM;
-    assert(beta_const == 0 or reference_T*beta_const^2 < cp_const*kappa_const*reference_d, "beta_const, kappa_const, cp_const and reference_d of the medium "
+    assert(abs(beta_const) <= 0 or reference_T*beta_const^2 < cp_const*kappa_const*reference_d, "beta_const, kappa_const, cp_const and reference_d of the medium "
       + mediumName + " do not fit each other: the heat capacity at constant volume at reference_T, cp_const - reference_T*beta_const^2/(kappa_const*reference_d), is not above zero. Change kappa_const together with beta_const.",
       AssertionLevel.warning);
   end BaseProperties;

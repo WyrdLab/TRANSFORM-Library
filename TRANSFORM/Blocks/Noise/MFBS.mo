@@ -7,11 +7,13 @@ model MFBS "Multi-frequency binary sequence"
   extends Modelica.Blocks.Interfaces.SO;
   parameter Real bias = 0 "Added to the levels of the sequence before amplitude" annotation (Dialog(group="Sequence"));
   parameter Integer use_SetWeight = 1 "Select predefined weight or set weights manually" annotation (Dialog(group="Sequence"),choices(choice=1 "x_a: for low frequency systems", choice=2 "x_b: most efficient/uniform amplitudes",choice=3 "x_c: for high frequency systems"));
-  parameter Real weights[:]=if use_SetWeight == 1 then {1,1,1,1,1,1,1} elseif use_SetWeight == 2 then {1,-1,1,-1,1,-1,1} elseif use_SetWeight == 3 then {0.5,1,1,1.2,1.8,1.8,2} else fill(0,1) "Amplitude of the cosine at each harmonic" annotation (Dialog(group="Sequence"));
+  parameter Real weights[:]=if use_SetWeight >= 1 and use_SetWeight <= 3 then weightSets[use_SetWeight, :] else fill(0,1) "Amplitude of the cosine at each harmonic" annotation (Dialog(group="Sequence"));
   parameter Integer harmonics[size(weights, 1)]={1,2,4,8,16,32,64} "Frequencies as multiples of 1/period, one for each weight" annotation (Dialog(group="Sequence"));
   final parameter SI.Time mls_t[:]= TRANSFORM.Math.max_len_seq__sine_time(weights, harmonics, bias) "Switching times as fractions of period, then first level";
   final parameter Real mls0 = mls_t[end] "First level with bias";
 protected
+  // A table: OpenModelica 1.28 refuses an if-expression that picks one of several lists for weights[:]
+  constant Real weightSets[3, 7]=[1,1,1,1,1,1,1; 1,-1,1,-1,1,-1,1; 0.5,1,1,1.2,1.8,1.8,2] "Predefined weights, one row for each set";
   Real dy;
   final parameter Integer nS=size(mls_t, 1) - 2 "Number of changes in a period";
   Integer count "Number of the current period, -1 before startTime";
