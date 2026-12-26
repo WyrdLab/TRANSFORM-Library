@@ -179,6 +179,14 @@ partial model PartialPump "Base model for centrifugal pumps"
 protected
   parameter Boolean torqueFromEfficiency=false
     "= true where the shaft torque comes from an efficiency; the shaft-driven classes set it";
+  NonSI.AngularVelocity_rpm N_shaft=N
+    "Speed of the shaft; Pump_wShaft limits N to positive values";
+  SI.Power W_curve "Shaft power from the characteristics";
+  // A pump at rest has no shaft power, whatever its characteristics give, and the fluid takes no more than the
+  // shaft gives. Below 5 % of N_nominal the power falls with the square of the speed; see the shaft torque in
+  // Pump_wShaft
+  Real r_W=noEvent(if abs(N_shaft) >= 0.05*N_nominal then 1 else (N_shaft/(0.05*N_nominal))^2)
+    "Part of W_curve that the pump takes, 1 in normal running";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
   // Without storage (V = 0) the balances are algebraic and at zero flow do not fix the pump's
@@ -223,7 +231,7 @@ equation
     AssertionLevel.warning);
   W_ideal = m_flow/d_b*dp;
   if use_powerCharacteristic then
-    W = powerChar.W;
+    W_curve = powerChar.W;
     // 1 %: a curve that is exact at the nominal point follows the density. A power of 0 W, the
     // default of Power.Constant, is a pump whose power is not asked for.
     assert(noEvent(not (N >= 0.05*N_nominal and m_flow > m_flow_small and dp > 0 and abs(W) >
@@ -243,8 +251,9 @@ equation
     // Positive in forward and in reverse flow, but the sign changes at -m_flow_small, not at zero flow: a pump
     // on a shaft stays at zero flow after a trip only if a small reverse flow speeds the shaft up. With
     // abs(m_flow) it would slow the shaft down, and rounding errors would end in full reverse flow
-    W = W_ideal/eta*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
+    W_curve = W_ideal/eta*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
   end if;
+  W = r_W*W_curve;
   head = flowChar.head;
   dp = d_b*g_n*head;
   if exposeState_a and exposeState_b then

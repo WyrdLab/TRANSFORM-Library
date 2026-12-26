@@ -18,7 +18,7 @@ package Machines "Pumps and turbines"
 </table>
 <p><code>Pump</code>, <code>Pump_wShaft</code>, <code>Pump_Controlled</code> and <code>Pump_Mechanical</code> are for normal running: forward rotation at more than 5 % of <code>N_nominal</code>, and flow from <code>port_a</code> to <code>port_b</code>. Outside this range they go on with a warning, but they do not behave as a real pump:</p>
 <ul>
-<li>At rest and near zero speed most head curves give no resistance to flow, and the shaft torque is no longer the power over the speed: below 5 % of <code>N_nominal</code> it falls to zero with the speed, so that a shaft can start from rest. At rest the shaft then gives no power, while the fluid still takes the power of the curve (or gives it up, when flow is driven through the pump), and the two do not balance. A pump with a fluid volume can then need very many steps or stop.</li>
+<li>At rest and near zero speed most head curves give no resistance to flow, and below 5 % of <code>N_nominal</code> the shaft torque and power are not those of the curves: they fall to zero with the speed, so that a shaft can start from rest and a pump at rest gives the fluid no power.</li>
 <li>In reverse rotation the curves hold no data.</li>
 <li>In reverse flow the shaft power taken from a curve is not that of a pump.</li>
 <li>At zero flow a shaft-driven pump whose power comes from an efficiency takes no torque, so after a trip it keeps turning instead of coasting down, until a reverse flow of more than <code>m_flow_small</code> takes torque.</li>
