@@ -106,7 +106,8 @@ protected
   final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   // noEvent: in steady operation the two flows of the tank are equal but for rounding
   SI.MassFlowRate m_flows_in[2]=noEvent({max(port_a.m_flow, 0),max(port_b.m_flow, 0)}) "Mass flow rates into the tank";
-  SI.MassFlowRate m_flow_mix=noEvent(max({sum(m_flows_in),sum(m_flows_in) - port_a.m_flow - port_b.m_flow,m_flow_small}))
+  SI.MassFlowRate m_flow_mix=noEvent(max(sum(m_flows_in), m_flow_small)) "Inflow, filled up with the start content to m_flow_small";
+  SI.MassFlowRate m_flow_max=noEvent(max(m_flow_mix, sum(m_flows_in) - port_a.m_flow - port_b.m_flow))
     "Larger one of the flows into and out of the tank, at least m_flow_small";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
@@ -158,7 +159,8 @@ equation
   end if;
   // Species Balance
   if massDynamics == Dynamics.SteadyState then
-    // Mixture of what flows in, filled up with the start content: a balance of the flows alone is 0 = 0 without flow.
+    // Mixture of what flows in: a mass that the tank takes up or adds has the content of the tank. A balance of the flows,
+    // 0 = mXib, would give a wrong content with unequal flows and 0 = 0 without flow.
     for i in 1:Medium.nXi loop
       Xi[i] = (m_flows_in[1]*inStream(port_a.Xi_outflow[i]) + m_flows_in[2]*inStream(port_b.Xi_outflow[i])
          + (m_flow_mix - sum(m_flows_in))*X_start[i])/m_flow_mix;
@@ -168,10 +170,10 @@ equation
   end if;
   // Trace Balance. Steady only with a steady mass: see BaseClasses.PartialVolume
   if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then
-    // As the species
+    // As the species. What the tank generates spreads over the larger flow, so that not more than that leaves.
     for i in 1:Medium.nC loop
-      C[i] = (m_flows_in[1]*inStream(port_a.C_outflow[i]) + m_flows_in[2]*inStream(port_b.C_outflow[i]) + mC_gen[i] + mC_flow_internal[i]
-         + (m_flow_mix - sum(m_flows_in))*C_start[i])/m_flow_mix;
+      C[i] = (m_flows_in[1]*inStream(port_a.C_outflow[i]) + m_flows_in[2]*inStream(port_b.C_outflow[i])
+         + (m_flow_mix - sum(m_flows_in))*C_start[i])/m_flow_mix + (mC_gen[i] + mC_flow_internal[i])/m_flow_max;
     end for;
   else
     // C is the state: see BaseClasses.PartialVolume
@@ -229,7 +231,7 @@ equation
 <li>The balance of the trace substances is steady only when both <code>traceDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores them also with <code>traceDynamics=SteadyState</code>.</li>
 </ul>
 <h4>Use</h4>
-<p>With <code>massDynamics=SteadyState</code> the tank holds its level and its temperature at the start values, and with them the pressure at its ports. It does not balance the flows: mass or heat that enters and does not leave is lost, with a warning. Use another <code>massDynamics</code> to follow them. The mass fractions, and with <code>traceDynamics=SteadyState</code> the trace substances, are those of the mixture of the inflows. What leaves beyond the inflow has the start values, and so has a tank at rest.</p>
+<p>With <code>massDynamics=SteadyState</code> the tank holds its level and its temperature at the start values, and with them the pressure at its ports. It does not balance the flows: mass or heat that enters and does not leave is lost, with a warning. Use another <code>massDynamics</code> to follow them. The mass fractions, and with <code>traceDynamics=SteadyState</code> the trace substances, are those of the mixture of the inflows, also for a mass that the tank takes up or adds. Without inflow the tank has its start values <code>X_start</code> and <code>C_start</code>: set them where a loop can come to rest.</p>
 <p>When a port connects directly to a component that holds a pressure (a volume, or a pipe end that exposes its state), that pressure ties the tank's level and temperature to it, and a tool keeps only some of them as states. With a free start (<code>massDynamics=DynamicFreeInitial</code>), the tank may then start from the other component's start pressure instead of its own start values. Start the tank with <code>massDynamics=FixedInitial</code> and that component with <code>massDynamics=DynamicFreeInitial</code>, or join the two through a flow resistance.</p>
 </html>"));
 end ExpansionTank;
