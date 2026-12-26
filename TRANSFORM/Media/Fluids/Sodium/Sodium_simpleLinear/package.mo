@@ -20,7 +20,6 @@ Properties have been calculated based on a weighted average basis between T_min 
     a_T_coef={-0.54835,2.7331e3},
     cp_const=1251,
     cv_const=cp_const,
-    cv_T_coef=cp_T_coef,
     d_const=863,
     eta_const=2.9957e-4,
     lambda_const=71.016,
