@@ -1,6 +1,8 @@
 within TRANSFORM.HeatExchangers;
 model LMTD_HX_UA "Steady log mean heat exchanger model that calculates UA"
   extends TRANSFORM.HeatExchangers.BaseClasses.Partial_LMTD_HX(UA(start=1e5),
+    // The temperatures follow from Q_flow0, so no solver needs the smoothing of the log mean, which would make UA too large
+    final small_dT=1e-6,
     // 1 K instead of 0 lets the run go on with the warning below, not stop at a division by zero
     dT_UA=noEvent(if abs(dT_LM) > 0 then dT_LM else 1));
 

@@ -25,7 +25,7 @@ protected
   algorithm
     dT := if dT_in >= 0 and min(dT_a, dT_b) < 0 then slope*min(dT_a, dT_b)
       elseif dT_in < 0 and max(dT_a, dT_b) > 0 then slope*max(dT_a, dT_b) else dT_LM;
-    annotation (smoothOrder=1);
+    annotation (smoothOrder=0);
   end dT_search;
 
 equation

@@ -20,11 +20,11 @@ equation
   end if;
   abs(Q_flow) = U*surfaceArea*dT_lm;
   UA = U*surfaceArea;
-  assert(noEvent(dTs[1]*dTs[2] > 0 or abs(dTs[2] - dTs[1]) <= 1e-4), "The temperatures of the hot and the cold side cross or meet, so there is no log mean temperature difference: Ts_h - Ts_c is "
+  assert(noEvent(dTs[1]*dTs[2] > 0), "The temperatures of the hot and the cold side cross or meet, so there is no log mean temperature difference: Ts_h - Ts_c is "
      + String(dTs[1]) + " K at the hot inlet end and " + String(dTs[2]) + " K at the hot outlet end. Check Ts_h, Ts_c and counterCurrent.");
-  // Equal end differences give 0/0 in the log mean; its limit is their mean. For crossed temperatures the value only lets the message above appear.
-  dT_lm = noEvent(if abs(dTs[2] - dTs[1]) <= 1e-4 then 0.5*(dTs[1] + dTs[2])
-     elseif dTs[1]*dTs[2] <= 0 then abs(dTs[2] - dTs[1])
+  // Equal end differences give 0/0 in the log mean; its limit is their mean. For crossed temperatures 1 K only lets the message above appear.
+  dT_lm = noEvent(if dTs[1]*dTs[2] <= 0 then 1
+     elseif abs(dTs[2] - dTs[1]) <= 1e-6*abs(dTs[1]) then 0.5*(dTs[1] + dTs[2])
      else (dTs[2] - dTs[1])/log(dTs[2]/dTs[1]));
   if counterCurrent then
     dTs[1] = Ts_h[1] - Ts_c[2];
