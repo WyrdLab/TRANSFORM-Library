@@ -577,6 +577,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.Volumes.Pressurizer_withWall`: the wall starts at the saturation temperature, or at the new parameter `T_wall_start`. It started at 293 K unless a modifier set it, so a hot vessel cooled down to heat its wall. Models that set the start of `Capacitance_wall.T` or join a given temperature to `heatTransfer_wall` do not change. Test: `TRANSFORMTest.Fluid.Volumes.Pressurizer_WallStart`.
 - `HeatAndMassTransfer.Volumes.SimpleWall`, `SimpleWall_Cylinder` and `UnitVolume_withMedia` kept `T_start` only where the tool took the temperature as the state. In OpenModelica the tubes of `Fluid.Volumes.Condenser` and `Condenser2` started at 298.15 K whatever `T_start_wall` said; they now start at `T_start_wall`. Test: `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant`.
 - `Fluid.Volumes.Condenser2` and `Condenserold` with a coolant that has species: they did not translate with a medium whose state has no enthalpy, such as moist air, and took the default composition for the coolant temperatures. They now use the composition that flows in. Coolants without species give the same results. Test: `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant`.
+- `Fluid.Volumes.MoistureSeparator` with a `dheight` other than 0: `port_b` had the pressure at mid-height, so the ports differed by half the static head. It now has the pressure at its own height, as in `SimpleVolume`. Test: `TRANSFORMTest.Fluid.Volumes.MoistureSeparator_Head`.
 
 ## [1.3.0] - 2026-11-18
 
