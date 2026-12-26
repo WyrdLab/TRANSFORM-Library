@@ -10,9 +10,16 @@ protected
 
 algorithm
 
+  assert(min(x_i) > -1e-10, "Mole fractions must not be negative");
   assert(abs(1.0 - sum(x_i)) < 1e-10, "Mole fraction must sum to 1");
 
-  molarMass :=sum({CalculateMolarMass(chemicalFormula[i])*x_i[i] for i in 1:n});
+  // A substance that is not there may be one without a molar mass, such as PuF3
+  molarMass := 0;
+  for i in 1:n loop
+    if abs(x_i[i]) > 1e-10 then
+      molarMass := molarMass + CalculateMolarMass(chemicalFormula[i])*x_i[i];
+    end if;
+  end for;
 
   annotation (Documentation(info="<html>
 <p>Returns the molar mass (kg/mol) of a chemical formula with mole fraction weighting.</p>

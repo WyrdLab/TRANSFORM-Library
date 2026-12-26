@@ -5,7 +5,7 @@ model Winding_12D "Two parallel heated windings cooled at inner and top surfaces
   TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Conduction_12D
     winding(
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     use_dim2=true,
     T_a1_start(displayUnit="K") = 320,
     T_a2_start(displayUnit="K") = 320,

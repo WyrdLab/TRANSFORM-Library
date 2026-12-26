@@ -4,7 +4,7 @@ model Winding_12D "Two parallel heated windings cooled at inner and top surfaces
   extends TRANSFORM.Icons.Example;
   DiscritizedModels.Conduction_2D winding(
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     redeclare model Geometry =
         TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_2D_r_z (
         nR=nNodes_1.k,

@@ -11,6 +11,13 @@ partial model PartialDistributedVolume
   // Inputs provided to the volume model
   input SI.Volume Vs[nV](each min=0) "Size of each volume"
     annotation (Dialog(group="Inputs"));
+  parameter Boolean use_slipMass=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Evaluate=true, Dialog(tab="Advanced"));
+  input SI.Density ds_slip[if use_slipMass then nV else 0]
+    "Density of the held fluid less that of the medium" annotation (Dialog(group="Inputs", enable=use_slipMass));
+  input SI.EnergyDensity us_slip[if use_slipMass then nV else 0]
+    "Internal energy per volume of the held fluid less that of the same mass of the medium" annotation (Dialog(group="Inputs", enable=use_slipMass));
   // Initialization
   parameter Dynamics energyDynamics=Dynamics.DynamicFreeInitial
     "Formulation of energy balances"
@@ -154,9 +161,19 @@ equation
     Dynamics.SteadyState) or Medium.singleState,
     "Bad combination of dynamics options and Medium not conserving mass if fluidVolumes are fixed.");
   // Total Quantities
+  // With slip the state of the medium is that of the flowing mixture: its enthalpy is the one the flow carries
+  if use_slipMass then
+    for i in 1:nV loop
+      ms[i] = Vs[i]*(mediums[i].d + ds_slip[i]);
+      Us[i] = ms[i]*mediums[i].u + Vs[i]*us_slip[i];
+    end for;
+  else
+    for i in 1:nV loop
+      ms[i] = Vs[i]*mediums[i].d;
+      Us[i] = ms[i]*mediums[i].u;
+    end for;
+  end if;
   for i in 1:nV loop
-    ms[i] = Vs[i]*mediums[i].d;
-    Us[i] = ms[i]*mediums[i].u;
     mXis[i, :] = ms[i]*mediums[i].Xi;
     mCs[i, :] = ms[i] .* Cs[i, :];
   end for;

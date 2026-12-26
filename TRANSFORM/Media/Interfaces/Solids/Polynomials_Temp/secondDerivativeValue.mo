@@ -8,12 +8,16 @@ function secondDerivativeValue
   output Real y "Value of 2nd derivative of polynomial at u";
 protected
   Integer n=size(p, 1);
+  Real y_last;
 algorithm
-  y := p[1]*(n - 1)*(n - 2);
-  for j in 2:size(p, 1) - 2 loop
-    y := p[j]*(n - j)*(n - j - 1) + u*y;
+  // OpenModelica 1.27 differentiates y := f(y) with the new y, and size() as if it changed with p:
+  // two variables, and n only in an index
+  y := 0;
+  for k in n - 1:-1:2 loop
+    y_last := y;
+    y := p[n - k]*k*(k - 1) + u*y_last;
   end for;
-  annotation (Documentation(info="<html>
+  annotation (smoothOrder=2, Documentation(info="<html>
 <p>Second derivative, with respect to <code>u</code>, of the polynomial <code>p[1]*u^(n-1) + ... + p[n-1]*u + p[n]</code>, where <code>n</code> is the number of coefficients. The polynomial needs at least three coefficients.</p>
 </html>"));
 end secondDerivativeValue;

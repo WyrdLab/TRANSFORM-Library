@@ -47,17 +47,17 @@ equation
 
 // Normalize input to give values between 0 and 1 when within nominal range
   if log_scale[1] then
-    // An axis from 0 or below has no logarithm at its start: log10(x + 1) then. The limit on x only
-    // keeps a value of 0 off the left end of the image.
+    // An axis from 0 or below has no logarithm at its start: log10(x + 1) then. The limits on x and y only
+    // keep a value of 0 off the left or lower end of the image.
     x_scaled = if x_scale[1] > 0 then
       log10(max(x, Modelica.Constants.eps*x_scale[1])/x_scale[1])/log10(x_scale[2]/x_scale[1])
-      else (log10(x + 1) - log10(x_scale[1] + 1))/(log10(x_scale[2] + 1) - log10(x_scale[1] + 1));
+      else (log10(max(x + 1, Modelica.Constants.eps)) - log10(x_scale[1] + 1))/(log10(x_scale[2] + 1) - log10(x_scale[1] + 1));
   else
     x_scaled = (x - x_scale[1])/(x_scale[2] - x_scale[1]);
   end if;
 
   if log_scale[2] then
-    y_scaled = (log10(y)  - log10(y_scale[1])) /(log10(y_scale[2])  -
+    y_scaled = (log10(max(y, Modelica.Constants.eps*y_scale[1]))  - log10(y_scale[1])) /(log10(y_scale[2])  -
       log10(y_scale[1]));
   else
     y_scaled = (y - y_scale[1])/(y_scale[2] - y_scale[1]);

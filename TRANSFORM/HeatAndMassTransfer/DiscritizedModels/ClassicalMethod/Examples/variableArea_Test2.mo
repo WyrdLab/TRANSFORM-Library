@@ -10,7 +10,7 @@ model variableArea_Test2 "Heated winding whose inner surface meets two zones of 
     use_q_ppp=true,
     Tref(displayUnit="K") = 320,
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     nR=30,
     rs=linspace(
             Winding.r_inner,

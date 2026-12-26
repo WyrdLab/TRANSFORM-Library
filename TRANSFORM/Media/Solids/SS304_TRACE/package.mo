@@ -6,13 +6,13 @@ package SS304_TRACE "SS304: Stainless steel 304 from TRACE"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(3000));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 4184*(0.1122*(state.T - T_reference) + 0.5*3.222e-5*(state.T^2 - T_reference^2));
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   protected
     Temperature T = if use_constantDensity then T_density else state.T;
@@ -20,7 +20,7 @@ package SS304_TRACE "SS304: Stainless steel 304 from TRACE"
     d := 7984 - 2.651e-1*T - 1.158e-4*T^2;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): below 0 K this fit reaches zero at -502 K, where a solver searching for a start
@@ -29,7 +29,7 @@ package SS304_TRACE "SS304: Stainless steel 304 from TRACE"
     lambda := 8.116 + 1.618e-2*max(state.T, 0);
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 4184*(0.1122 + 3.222e-5*state.T);

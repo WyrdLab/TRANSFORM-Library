@@ -8,26 +8,26 @@ package Hastelloy_N_Haynes "Hastelloy-N from Haynes International"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 409.9*(state.T - T_reference) + 0.142/2*(state.T^2 - T_reference^2) +
       39.25*(sqrt((state.T - 845)^2 + 100) - sqrt((T_reference - 845)^2 + 100));
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 8860;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     lambda := 1.928571e-5*state.T^2 - 7.407214e-3*state.T + 1.235864e1;
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     // Straight line with a smooth step of 78.5 J/(kg.K) at 845 K (572 degC)

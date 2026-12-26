@@ -5,7 +5,7 @@ function sigmoid "Logistic function, a smooth step from 0 to 1"
   output Real y "Sigmoid result";
 algorithm
   y :=1/(1 + exp(-k*x));
-  annotation (Documentation(info="<html>
+  annotation (derivative=TRANSFORM.Math.sigmoid_der, Documentation(info="<html>
 <p>Logistic function, a smooth step from 0 to 1 that passes 0.5 at <code>x = 0</code>.</p>
 <h4>Equations</h4>
 <pre>y = 1/(1 + exp(-k*x))</pre>

@@ -5,9 +5,9 @@ package Cr225Mo1 "Chrome-Moly Steel: 2-1/4 Cr - 1 Mo steel"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500),
     npolDensity=0,
-    npolHeatCapacity=0,
-    tableDensity=[298.15,7990],
-    tableHeatCapacity=[298.15,500],
+    tableDensity=[298.15,7800],
+    tableHeatCapacity=[293.15,458; 373.15,474; 473.15,507; 573.15,555; 673.15,617; 773.15,694;
+        873.15,786; 973.15,893; 1073.15,1015; 1173.15,1152; 1273.15,1303; 1373.15,1469],
     tableConductivity=[294.26,36.17; 310.93,36.35; 338.71,36.69; 366.48,36.86;
         394.26,37.04; 422.04,37.21; 449.82,37.21; 477.59,37.21; 505.37,37.21;
         533.15,37.04; 560.93,36.86; 588.71,36.52; 616.48,36.17; 644.26,35.83;
@@ -31,8 +31,21 @@ package Cr225Mo1 "Chrome-Moly Steel: 2-1/4 Cr - 1 Mo steel"
   end thermalConductivity;
 
 annotation (Documentation(info="<html>
-<p>Source: http://www.osti.gov/scitech/servlets/purl/455553/</p>
-<p><br>Metals design handbook.</p>
-<p><br>Important density and specific heat capacity are taken from SS316 as no data was yet found.</p>
+<p>Steel with 2.25 % chromium and 1 % molybdenum. <code>T</code> in K:</p>
+<ul>
+<li><code>d = 7800</code> kg/m3 [IAEA2008, Table 6.10]</li>
+<li><code>cp = 482.2 - 0.298*T + 7.41e-4*T^2</code> J/(kg.K), a fit to a table for steels with 2 % chromium [IAEA2008, Table 6.13]</li>
+<li><code>lambda = 32.058 + 0.022743*T - 2.6083e-5*T^2</code> W/(m.K), a fit to a table [Betts]. Above 1088.71 K it stays at 25.90</li>
+</ul>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Conductivity: within 3 % of the table from 21 to 816 &deg;C.</li>
+<li>Density: the value for a steel with 1 % chromium; other low-alloy steels have 7810 to 7830 kg/m3.</li>
+<li>Heat capacity: from 20 to 1100 &deg;C, extrapolated up to <code>T_max</code>, 1500 &deg;C. The peak near 750 &deg;C, where the structure of the steel changes, is not included.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
+</ul>
+<h4>References</h4>
+<p>[Betts] Betts, W. S. <i>Metals Design Handbook</i>. DOE/HTGR-88106, General Atomics. https://www.osti.gov/biblio/455553</p>
+<p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
 </html>"));
 end Cr225Mo1;

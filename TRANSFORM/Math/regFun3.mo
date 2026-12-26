@@ -30,8 +30,6 @@ protected
   Real const3 "Integration constant of right cubic";
   Real aux01;
   Real aux02;
-  Boolean useSingleCubicPolynomial=false
-    "Indicate to override further logic and use single cubic";
 algorithm
   // Check arguments: Data point position
   assert(x1 <x2,  "regFun3(): Data points not sorted appropriately (x0 = " +
@@ -70,14 +68,8 @@ algorithm
     aux01 := 0.25*sign(Delta0)*min(abs(omega), abs(Delta0))
       "Slope c if not using plain cubic S0";
     if abs(y1d -y2d)  <= 100*Modelica.Constants.eps then
-      // y0 == y1 (value and sign equal) -> resolve indefinite 0/0
-      aux02 :=y1d;
-      if y2 >y1  +y1d *(x2 -x1) then
-        // If y1 is above the linear extension through (x0/y0)
-        // with slope y0d (when slopes are identical)
-        //  -> then always used single cubic polynomial
-        useSingleCubicPolynomial := true;
-      end if;
+      // Equal slopes: the limit of the expression below, in which 2*(y1d - Delta0) cancels
+      aux02 := (3*Delta0 - y1d)/2;
     elseif abs(y2d +y1d  - 2*Delta0) < 100*Modelica.Constants.eps then
       // (y1d+y0d-2*Delta0) approximately 0 -> avoid division by 0
       aux02 := (6*Delta0*(y2d +y1d  - 3/2*Delta0) -y2d *y1d -y2d ^2 -y1d ^2)*(
@@ -104,8 +96,7 @@ algorithm
     //       (c < Delta0 / 10)
     //
     if (((mu > 0) and (eta < h0) and (Delta0*omega <= 0)) or (abs(aux01) < abs(
-        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) and
-        not useSingleCubicPolynomial then
+        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) then
       // NOT monotonic using plain cubic S0, use piecewise function S0 tilde instead
       c := aux01;
       // Avoid saddle points that are co-monotonic but lead to integrator contraction
@@ -116,26 +107,32 @@ algorithm
         c := 0.1*Delta0;
       end if;
       theta0 := (y1d*mu +y2d *eta)/h0;
-      if abs(theta0 - c) < 1e-6 then
+      if abs(theta0 - c) < 1e-6*abs(c) then
         // Slightly reduce c in order to avoid ill-posed problem
         c := (1 - 1e-6)*theta0;
       end if;
-      rho := 3*(Delta0 - c)/(theta0 - c);
-      mu_tilde := rho*mu;
-      eta_tilde := rho*eta;
-      xi1 :=x1  + mu_tilde;
-      xi2 :=x2  - eta_tilde;
-      a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
-      a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
-      const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
-      const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
-      // Do actual interpolation
-      if (x < xi1) then
-        y := a1/3*(x - xi1)^3 + c*x + const12;
-      elseif (x < xi2) then
-        y := c*x + const12;
+      if mu <= 0 or eta <= 0 then
+        // Inflection point outside the interval: the slope of S0 goes steadily from y1d to y2d, so that S0 is
+        // monotonic, and the piecewise function would not reach both points
+        y :=y1  + (x-x1)*(y1d + (x-x1)/h0*( (-2*y1d-y2d+3*Delta0) + (x-x1)*(y1d+y2d-2*Delta0)/h0));
       else
-        y := a2/3*(x - xi2)^3 + c*x + const3;
+        rho := 3*(Delta0 - c)/(theta0 - c);
+        mu_tilde := rho*mu;
+        eta_tilde := rho*eta;
+        xi1 :=x1  + mu_tilde;
+        xi2 :=x2  - eta_tilde;
+        a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
+        a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
+        const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
+        const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
+        // Do actual interpolation
+        if (x < xi1) then
+          y := a1/3*(x - xi1)^3 + c*x + const12;
+        elseif (x < xi2) then
+          y := c*x + const12;
+        else
+          y := a2/3*(x - xi2)^3 + c*x + const3;
+        end if;
       end if;
     else
       // Cubic S0 is monotonic, use it as is
@@ -146,7 +143,9 @@ algorithm
          +y1d;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(revisions="<html>
+  // Inline=false: with constant points OpenModelica 1.27 otherwise evaluates the output c alone and then builds a
+  // time derivative of y that does not compile (test: TRANSFORMTest.Math.RegFun3_PerformanceCurve in TRANSFORM-UnitTests)
+  annotation (Inline=false, smoothOrder=1, Documentation(revisions="<html>
 <ul>
 <li><i>May 2008</i> by Michael Sielemann:<br/>Designed and implemented.</li>
 <li><i>February 2011</i> by Michael Sielemann:<br/>If the inflection point of the cubic S0 was at +/- infinity, the test criteria of <i>[Gasparo and Morandi, 1991]</i> result in division by zero. This case is handled properly now.</li>
@@ -159,7 +158,7 @@ algorithm
 <li>The function is co-monotone with the given data points.</li>
 </ul>
 <p>In this region, a continuation is constructed from the given points <span style=\"font-family: Courier New;\">(x1, y1)</span>, <span style=\"font-family: Courier New;\">(x2, y2)</span> and the respective derivatives. For this purpose, a single polynomial of third order or two cubic polynomials with a linear section in between are used <i>[Gasparo and Morandi, 1991]</i>. This algorithm was extended with two additional conditions to avoid saddle points with zero/infinite derivative that lead to integrator step size reduction to zero. </p>
-<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs.</p>
+<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs, and must not point against the direction from the first point to the second.</p>
 <p>This function was developed for pressure loss correlations properly addressing the static head on top of the established requirements for monotonicity and smoothness. In this case, the present function allows to implement the exact solution in the limit of <span style=\"font-family: Courier New;\">x2-x1 -&gt; 0</span> or <span style=\"font-family: Courier New;\">y2-y1 -&gt; 0</span>. </p>
 <p>Typical screenshots for two different configurations are shown below. The first one illustrates five different settings of <span style=\"font-family: Courier New;\">xi</span> and <span style=\"font-family: Courier New;\">yid</span>: </p>
 <p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"regFun3_a.png\"/> </p>

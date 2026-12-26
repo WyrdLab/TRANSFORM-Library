@@ -1,6 +1,8 @@
 within TRANSFORM.Fluid.ClosureRelations.PressureLoss.Models.DistributedPipe_1D;
 partial model PartialTwoPhase "Base pipe flow model for two-phase media"
   extends PartialMomentumBalance(
+      ds_slip=y_ds_slip,
+      us_slip=y_us_slip,
       redeclare replaceable package Medium =
         Modelica.Media.Water.StandardWater
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium);
@@ -23,7 +25,24 @@ partial model PartialTwoPhase "Base pipe flow model for two-phase media"
 //       Medium =
 //         Medium, state=states_film) "Film fluid properties"
 //     annotation (Placement(transformation(extent={{-80,-100},{-60,-80}})));
+  TRANSFORM.Fluid.ClosureRelations.VoidFraction.HeldFluid heldFluid(
+    redeclare final package Medium = Medium,
+    redeclare final model VoidFraction = VoidFraction,
+    final n=nHeld,
+    final ps=ps_held,
+    final hs=hs_held,
+    final ds=ds_held) if nHeld > 0 "Mass and energy held in the volumes with slip"
+    annotation (Placement(transformation(extent={{-70,-100},{-50,-80}})));
+protected
+  Modelica.Blocks.Interfaces.RealOutput y_ds_slip[nHeld] "From heldFluid, which is there only if nHeld > 0";
+  Modelica.Blocks.Interfaces.RealOutput y_us_slip[nHeld] "From heldFluid, which is there only if nHeld > 0";
+initial equation
+  assert(nHeld > 0 or noEvent(abs(mediaProps[1].voidFraction.S - 1) < 1e-6), "The slip ratio of the void model is not 1: friction and static head use it,
+but the volumes of the pipe hold the mass of a mixture without slip. Set use_slipMass = true in the pipe (Advanced tab),
+or use_slipMass_shell or use_slipMass_tube in a heat exchanger.", AssertionLevel.warning);
 equation
+  connect(heldFluid.ds_slip, y_ds_slip);
+  connect(heldFluid.us_slip, y_us_slip);
   for i in 1:nFM loop
     Res[i] =0.5 .* (dimensions[i] + dimensions[i + 1]) .* abs(m_flows[i]) ./ (
       0.25*(crossAreas[i] + crossAreas[i + 1]) .* (mus_mix[i] +

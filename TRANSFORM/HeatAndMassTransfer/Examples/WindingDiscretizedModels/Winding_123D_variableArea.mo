@@ -23,7 +23,7 @@ model Winding_123D_variableArea "Heated winding whose radii and length change, t
         DiscritizedModels.BaseClasses.Dimensions_3.VolumetricHeatGeneration (
           q_ppp=6e5),
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500)
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Sources.IntegerConstant nNodes_1(k=10)
     annotation (Placement(transformation(extent={{-98,88},{-90,96}})));

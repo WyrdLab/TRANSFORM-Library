@@ -9,6 +9,7 @@ protected
   Integer nT = size(target,1);
   Integer j = 0;
   Integer val;
+  constant String message="indexFilter: every element of target must be in source, and none twice";
 algorithm
   assert(nS>nT,"source array must be larger than target array");
   for i in 1:nS loop
@@ -16,15 +17,18 @@ algorithm
     if contained then
       if val > 0 then
         j := j + 1;
+        assert(j <= size(result, 1), message);
         result[j] :=source[i];
       end if;
     else
       if val == 0 then
         j := j + 1;
+        assert(j <= size(result, 1), message);
         result[j] :=source[i];
       end if;
     end if;
   end for;
+  assert(j == size(result, 1), message);
   annotation (Documentation(info="<html>
 <p>Elements of <code>source</code> that are in <code>target</code>, or with <code>contained = false</code> those that are not, in the order of <code>source</code>.</p>
 <p>For <code>source = {1,2,4,8,3}</code> and <code>target = {3,1,8}</code> the result is <code>{1,8,3}</code>, and <code>{2,4}</code> with <code>contained = false</code>.</p>

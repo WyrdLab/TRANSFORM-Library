@@ -13,6 +13,7 @@ function flowPastEnds
 protected
   SI.Length dh "Head past the end, positive";
   SI.VolumeFlowRate dV "Flow past the end, positive";
+  SI.VolumeFlowRate dV_line "dV of the straight line";
   Real g(unit="s/m2") "Slope of the line, head per flow";
   SI.VolumeFlowRate a "Flow past the end where the resistance starts";
   SItf.NonDim r=if abs(r_N) >= r_N_small then 1 else 2*abs(r_N)*r_N_small/(r_N^2 + r_N_small^2)
@@ -20,14 +21,16 @@ protected
 algorithm
   if head > heads[2] or head < heads[1] then
     dh := if head > heads[2] then head - heads[2] else heads[1] - head;
-    dV := r*abs(V_flow_line - (if head > heads[2] then V_flows[2] else V_flows[1]));
+    dV_line := r*abs(V_flow_line - (if head > heads[2] then V_flows[2] else V_flows[1]));
+    dV := dV_line;
     // From the flow a on, the head k_res*(dV - a)^2 of the resistance adds to the line dh = g*dV, with the same slope
     // at a. Above the last head it starts no earlier than at zero flow: it is the resistance to reverse flow
-    if 2*k_res*dV^2 > dh then
-      g := dh/dV;
+    if 2*k_res*dV_line^2 > dh then
+      g := dh/dV_line;
       a := if head > heads[2] then max(g/(2*k_res), V_flows[2]) else g/(2*k_res);
-      if dV > a then
-        dV := a + 2*g*(dV - a)/(g + sqrt(g^2 + 4*k_res*g*(dV - a)));
+      if dV_line > a then
+        // Two variables: OpenModelica 1.27 differentiates y := f(y) with the new y
+        dV := a + 2*g*(dV_line - a)/(g + sqrt(g^2 + 4*k_res*g*(dV_line - a)));
       end if;
     end if;
     V_flow := if head > heads[2] then V_flows[2] - dV else V_flows[1] + dV;
