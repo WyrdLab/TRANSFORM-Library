@@ -8,7 +8,7 @@ equation
   assert(r_in >= -1e-6*r_out and r_out >= (1 - 1e-6)*r_in, "r_in must not be negative and r_out not smaller than r_in: the resistance would be wrong or negative");
   // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
   for i in 1:nC loop
-    R[i] = if r_in > 0 then 1/max(Modelica.Constants.eps^2, 4*pi*D_ab[i])*(1/max(r_in, Modelica.Constants.small) - 1/r_out) else 1/max(Modelica.Constants.eps^2, 8*pi*r_out*D_ab[i]);
+    R[i] = if r_in > 0 then 1/max(Modelica.Constants.eps^2, 4*pi*D_ab[i])*(1/max(r_in, Modelica.Constants.small) - 1/max(r_out, r_in)) else 1/max(Modelica.Constants.eps^2, 8*pi*r_out*D_ab[i]);
   end for;
   annotation (defaultComponentName="sphere",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(

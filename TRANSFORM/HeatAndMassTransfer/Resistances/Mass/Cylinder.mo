@@ -11,7 +11,7 @@ equation
   assert(r_in >= -1e-6*r_out and r_out >= (1 - 1e-6)*r_in, "r_in must not be negative and r_out not smaller than r_in: the resistance would be wrong or negative");
   // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
   for i in 1:nC loop
-    R[i] = if r_in > 0 then log(r_out/max(r_in, Modelica.Constants.small))/max(Modelica.Constants.eps^2, 2*pi*L*D_ab[i]) else 1/max(Modelica.Constants.eps^2, 4*pi*L*D_ab[i]);
+    R[i] = if r_in > 0 then log(max(r_out, r_in)/max(r_in, Modelica.Constants.small))/max(Modelica.Constants.eps^2, 2*pi*L*D_ab[i]) else 1/max(Modelica.Constants.eps^2, 4*pi*L*D_ab[i]);
   end for;
   annotation (defaultComponentName="cylinder",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={
