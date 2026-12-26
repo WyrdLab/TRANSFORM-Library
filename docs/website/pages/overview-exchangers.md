@@ -1,0 +1,39 @@
+---
+title: Choosing a heat exchanger
+class: TRANSFORM.HeatExchangers
+kind: package
+group: Heat exchangers
+summary: These models pass heat between two fluids. They differ in what you have to know, the geometry or only a conductance, and in whether they store heat.
+---
+## Choosing
+
+**Start with `EffectivenessNTU_HX`** if you know the conductance and only the steady heat balance matters. If you know the geometry, start with `GenericDistributed_HX`.
+
+| You know | You want | Take | Reason |
+| --- | --- | --- | --- |
+| Geometry | Temperatures in time, wall included | [`GenericDistributed_HX`](../HeatExchangers/GenericDistributed_HX.html) | Both fluids and the wall in volumes |
+| Geometry, fouling as a resistance | The same, thin wall | [`GenericDistributed_HX_Rwall`](../HeatExchangers/GenericDistributed_HX.html) | The wall stores no heat |
+| Geometry, tritium in one fluid | What passes through the wall | [`GenericDistributed_HX_withMass`](../HeatExchangers/GenericDistributed_HX.html) | Heat and diffusion in the wall |
+| Conductance, volume of the fluids | Temperatures in time | [`Simple_HX`](../HeatExchangers/Simple_HX.html) | Stored heat without a geometry |
+| Conductance | Steady heat flow | [`EffectivenessNTU_HX`](../HeatExchangers/EffectivenessNTU_HX.html) | Also cross flow and several passes |
+| Heat flow | Conductance | [`LMTD_HX_UA`](../HeatExchangers/LMTD_HX_UA.html) | From the four end temperatures |
+| Heat flow, both coefficients | Area | [`LMTD_HX_A`](../HeatExchangers/LMTD_HX_UA.html) | The same method |
+| Four temperatures, no circuit | Area and one flow | [`Sizing_EffectivenessNTU`](../HeatExchangers/EffectivenessNTU_HX.html) | A calculation beside the model |
+
+Boiling or condensation inside the exchanger needs `GenericDistributed_HX`. The methods with four end temperatures give a wrong conductance there.
+
+### What fits together
+
+| `GenericDistributed_HX` | Tube side | Shell side |
+| --- | --- | --- |
+| Water to water, shell with baffles | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html) | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) for heat, and [the same name](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) for pressure |
+| Steam generator, boiling in the tubes | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) with [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) | `Nus_SinglePhase_2Region` |
+
+- **Always choose both heat transfer models.** The default has no resistance, and the heat flow comes out too high.
+- **Shape:** [`ShellAndTubeHX`](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html), `ConcentricTubeHX`, `CompactPlateHX` or `PrintedCircuitHX`, with `nR` of 2 or more.
+- **Ports:** in the exchangers with volumes `port_a` gives a pressure and `port_b` a flow on both sides, as in a [pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html).
+- **Heat loss of the shell:** [`WallAndInsulationHX`](../HeatExchangers/Components/WallAndInsulationHX.html) at `heatPorts_addShell`.
+
+### Not in this group
+
+Condensers and feedwater vessels with a level are [volumes](overview-volumes.html). For one fluid beside a wall take a [pipe with walls](../Fluid/Pipes/GenericPipe_withWall.html).

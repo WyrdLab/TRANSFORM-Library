@@ -26,7 +26,7 @@ checks:
   unit: " "
   page: utilities-and-sensors
 - kind: code
-  what: "Lines of `printToFile` every 0.3 s, with an output point every 0.25 s: their number and the sums of their times and values"
+  what: "Lines of `printToFile` every 0.3 s up to 3.3 s, with an output point every 0.25 s: their number and the sums of their times and values"
   reference: By hand
   test: TRANSFORMTest.Utilities.PrintToFile_Lines
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
@@ -78,17 +78,20 @@ and `Error_rmsRel` the same from the relative errors. The test passes while $e_{
 | Case | What happens |
 | --- | --- |
 | `threshold = 0`, the default of `AssertInequality` | Equal signals stop the run too |
-| Before `startTime`, counted from the start of the run | `AssertEquality` and `AssertInequality` check nothing |
-| `UnitTests` without `errorCalcs = true` | Nothing is compared. The errors are infinite, but `allPassed` is true. |
+| Up to `startTime`, counted from the start of the run | `AssertEquality` and `AssertInequality` check nothing |
+| `UnitTests` without `errorCalcs = true` | Nothing is compared. The errors are `Modelica.Constants.inf`, but `allPassed` is true. |
+| `t_check` after the end of the run | `allPassed` is true without a comparison |
 | `UnitTests` with variables of different size | Pressures in Pa hide errors of temperatures, because the verdict uses the absolute errors |
+| `UnitTests` with many variables | One large error is spread over all of them by the mean |
+| An error up to `tolerance`, by default 2·10<sup>-14</sup> | Counts as zero |
 | A reference that is zero, within `tolerance` | The relative error is the value $x_i$ itself |
 | `index` does not find the string | The result is 0. Upper and lower case count as different. |
 
 ## Use
 
-- **A limit that a model must not cross:** connect the signal and the limit to `AssertInequality`, and write in `message` what the user should do. The message also shows the time and both signals.
+- **A limit that a model must not cross:** use `AssertInequality`. For an upper limit connect the limit to `u1` and the signal to `u2`, for a lower limit the other way round. Write in `message` what the user should do. The message also shows the time and both signals.
 - **Late start:** set `startTime` to skip a transient at the start. For `UnitTests` this is `t_check`, which is a point in time, not a duration.
-- **`allPassed` of `UnitTests`** judges the whole run. Once false, it stays false. Give each group of variables of one size its own block, or divide by a typical size first.
+- **`allPassed` of `UnitTests`** judges the run from `t_check` on. Once false, it stays false. Give each group of variables of one size its own block, or divide by a typical size first.
 - **Regression test:** list the variables in `x` and set `n`. Reference values are not needed for that.
 - **`printToFile` adds lines** to a file that exists: delete it before a new run. With an empty `fileName` the lines go to the message window. The solver stops at each line. Time and value have six significant digits.
 - **Names with numbers:** `fillNumString(3, "group")` gives group_1, group_2 and group_3. Spaces in the string are removed, except with `number = false`.

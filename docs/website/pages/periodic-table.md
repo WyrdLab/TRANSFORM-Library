@@ -5,7 +5,7 @@ kind: function
 summary: These functions calculate the molar mass of a substance from its chemical formula, or of a mixture from formulas and mole fractions. A table and one record for each element hold the atomic number, the name and the molar mass.
 limit: The molar masses are those of the elements as found in nature. They do not hold for enriched uranium, separated lithium-7 or heavy water.
 scope:
-  code: Two mixtures of ten substances
+  code: One mixture of gases and one of salts
 none:
 not_applicable:
   calculation: The functions add molar masses. Nothing is divided in space or time.
@@ -24,7 +24,7 @@ checks:
   vars: ["unitTests.x[2]"]
   page: utilities-and-sensors
 not_covered: |
-  - The molar masses of the elements that these two mixtures do not hold.
+  - The molar mass of each element by itself. Most elements are in neither mixture.
   - The messages for a wrong formula and for mole fractions that do not add up to 1.
 references:
 - {key: Baum2009, text: "E. M. Baum, M. C. Ernesti, H. D. Knox, T. R. Miller, A. M. Watson. *Nuclides and Isotopes: Chart of the Nuclides*, 17th edition. Bechtel Marine Propulsion Corporation, 2009. Inside cover."}
@@ -36,7 +36,7 @@ references:
 | Molar mass of a substance with a formula | `CalculateMolarMass` |
 | Molar mass of a mixture with known mole fractions | `CalculateMolarMass_MoleFractionBased` |
 | Data of one element | A record of `Elements`, such as `Elements.U` |
-| Data of all elements as arrays | `SimpleTable` |
+| Data of the elements 1 to 112 as arrays | `SimpleTable` |
 
 ## Equations
 
@@ -50,8 +50,8 @@ $n_k$ is the number of atoms of element $k$ in the formula, $M_k$ its molar mass
 | --- | --- |
 | Elements without a standard atomic weight: Tc, Pm, Po to Ac, and Np to Cn | The functions stop with a message. In the table and in the records, `MM` is the placeholder 999 kg/mol. |
 | Parentheses, spaces between elements, charges, or numbers that are not whole, as in `Ca(OH)2` or `UO2.02` | Stop with a message |
-| Isotopes, such as D or T | Not known. The functions stop with a message. |
-| Mole fractions that do not add up to 1 within 10<sup>-10</sup> | Stop with a message |
+| Isotopes | `D` and `T` stop with a message. `U235` is read as 235 atoms of uranium, without a message. |
+| Mole fractions that do not add up to 1 within 10<sup>-10</sup> | Stop with a message. A single negative fraction does not stop them. |
 | An empty formula | 0 kg/mol, without a message |
 
 ## Use

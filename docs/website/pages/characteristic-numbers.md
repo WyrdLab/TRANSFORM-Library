@@ -91,7 +91,7 @@ The Biot number and the three time constants also exist as models in the package
 | `GrashofNumber_buoyancy` | $Gr = g\, \lvert \beta\, \Delta T \rvert\, L^3 \rho^2/\mu^2$ | Expansion coefficient $\beta$, temperature difference $\Delta T$ between surface and fluid |
 | `JakobNumber` | $Ja = c_p \lvert T_s - T_{sat} \rvert/h_{fg}$ | Surface and saturation temperature, latent heat $h_{fg}$ |
 | `BondNumber` | $Bo = g\, (\rho_l - \rho_v)\, L^2/\sigma$ | Densities of liquid and vapor, surface tension $\sigma$ |
-| `CoefficientOfFriction` | $C_f = \tau_s/(\rho v^2/2)$ | Shear stress $\tau_s$ |
+| `CoefficientOfFriction` | $C_f = \tau_s/(\rho v^2/2)$ | Shear stress $\tau_s$ at the wall. The Darcy friction factor of a pipe is four times $C_f$. |
 | `BiotNumber` | $Bi = \alpha L/\lambda$ | Conductivity of the solid |
 | `KnudsenNumber` | $Kn = L_{ms}/L_{char}$ | Distance between interactions over the size of the system |
 | `DiffusiveHeatTimeConstant` | $\tau = L^2/(4 a)$ | Thermal diffusivity $a = \lambda/(\rho c_p)$ |
@@ -104,8 +104,8 @@ The Biot number and the three time constants also exist as models in the package
 
 | Case | What happens |
 | --- | --- |
-| Flow or temperature difference reversed | $Re$, $Gr$ and $Ja$ stay positive. The other numbers take the sign of what you give. |
-| Fluid at rest | $Re = 0$. A correlation that divides by it fails. |
+| Flow or temperature difference reversed | $Re$, $Gr$ and $Ja$ stay positive. $C_f$ takes the sign of the shear stress. |
+| Fluid at rest | $Re = 0$. $C_f$ divides by zero, and so does a correlation that divides by $Re$. |
 | A length, property or resistance of zero in a denominator | Division by zero. There is no message that names the function. |
 | The value is outside the range of a correlation | No message. The functions do not know the correlation. |
 
@@ -118,13 +118,13 @@ The two time constants with $L^2$ are estimates of when a change arrives at the 
 - **Conductivity:** $Nu$ takes that of the fluid, $Bi$ that of the solid. The formula is the same, so a mix-up gives no message.
 - **Diffusion in `PecletNumber`:** give the Schmidt number as the input `Pr`.
 - **Area in `ReynoldsNumber_m_flow`:** `A` belongs to the whole mass flow rate. For several parallel tubes give the flow of one tube, or the area of all.
-- **The models** have switches such as `use_alpha_d` for a different set of inputs. The inputs that the switch leaves out still need a value, which is not used.
+- **Switches of the models,** such as `use_alpha_d`, only open another field in the parameter window. Set the new input too: without a value it is still calculated from the others. The others need a value in any case.
 - **Do not use `GrashofNumber`.** It is deprecated and returns a Jakob number.
 
 ## Example
 
-Water at about 300 K flows at 0.3 kg/s through a steel tube of 20 mm with a wall of 2 mm. The question is whether one temperature is enough for the wall.
+Water at about 300 K flows at 0.3 kg/s through a steel tube of 20 mm with a wall of 2 mm. The question is whether one temperature is enough for the wall. The heat transfer is that of developed turbulent flow in a smooth tube.
 
 {{code characteristic-numbers.mo}}
 
-The result is a Reynolds number of 22 470, a Prandtl number of 5.82 and a heat transfer coefficient of 4300 W/(m²·K). The Biot number is 0.54: the resistance in the wall is about half of that at its surface, so the wall does not have one temperature. A change needs about 0.25 s to pass it.
+The result is a Reynolds number of 22 470, a Prandtl number of 5.82 and a heat transfer coefficient of 4300 W/(m²·K). The Biot number is 0.54: the resistance in the wall is about half of that at its surface, so the difference of temperature in the wall is not small beside the one between wall and water. A change needs about 0.25 s to pass the wall. Both numbers treat the wall as flat.

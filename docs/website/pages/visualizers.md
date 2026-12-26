@@ -3,7 +3,7 @@ title: Displays for the diagram
 class: TRANSFORM.Utilities.Visualizers.DynamicGraph
 kind: component
 summary: These models show values of a run in the diagram of a model, as a graph, a bar, a number, a profile, a color or a dot on a picture. One of them is a field to type a number.
-limit: The graph and the two maps with a trace make the solver stop at every point of their curve. That costs time and moves the results of the model within the tolerance of the solver.
+limit: The graph and the two maps with a trace make the solver stop at every point of their curve. That costs time and can change the results of the model slightly.
 scope:
   code: Numbers that the pictures are drawn from
 none:
@@ -24,7 +24,7 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: utilities-and-sensors
 - kind: code
-  what: "Filled part of bars, also with a value outside the scale and with a scale upside down"
+  what: "Position on the scale of bars, also with a value outside the scale and with a scale upside down"
   reference: By hand
   test: TRANSFORMTest.Utilities.Visualizers.Displays_Values
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[10]"]
@@ -42,13 +42,13 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]"]
   page: utilities-and-sensors
 - kind: code
-  what: "Grays of two values on a map of six colors, one of them above the range (`IconColorMap_1D`)"
+  what: "Sum of the grays of two values on a map of six colors, one of them above the range (`IconColorMap_1D`)"
   reference: By hand
   test: TRANSFORMTest.Utilities.Visualizers.Displays_Values
   vars: ["unitTests.x[7]"]
   page: utilities-and-sensors
 - kind: code
-  what: "Dots on a map with linear axes, each with its own scale"
+  what: "Horizontal position of one dot, and sum of both positions of a second dot with its own scale, on linear axes"
   reference: By hand
   test: TRANSFORMTest.Utilities.Visualizers.Displays_Values
   vars: ["unitTests.x[8]", "unitTests.x[9]"]
@@ -94,16 +94,16 @@ A logarithmic x-axis that starts at 0 uses $\log_{10}(u + 1)$ in place of $\log_
 
 The color is row $1 + \lfloor (n - 1)\, s \rfloor$ of a table with $n$ colors (`n_colors`).
 
-{{figure rod-displays | The displays of the example below at any time of the run. The scales go from 300 to 400 K. The figure uses the exact solution of the example and the equations of the classes.}}
+{{figure rod-displays | The displays of the example below at any time of the run. The scales go from 300 to 400 K. The circle stands for an icon that uses the color. The figure uses the exact solution of the example and the equations of the classes.}}
 
 ## Assumptions and limits
 
 | Case | What happens |
 | --- | --- |
 | Value outside the scale | Graph, bar and color stay at the end of the scale and do not show it. Points of `SpatialPlot` and dots of a map go outside the frame. |
-| `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. `DynamicGraph` and the maps stop the run with a message. |
+| `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. Color: always the first of the table. `DynamicGraph` and the maps stop the run with a message. |
 | Both ends equal | Bar, `SpatialPlot` and color count as at the low end. `DynamicGraph` and the maps stop the run with a message. |
-| Logarithmic axis, value of 0 or below | The dot is far to the left of the picture, or far below it |
+| Logarithmic axis that starts above 0, value of 0 or below | The dot is far to the left of the picture, or far below it |
 | Logarithmic y-axis that starts at 0 | No logarithm. Give a start above 0. |
 | Before the start of the graph | The curve is empty |
 
@@ -112,10 +112,12 @@ No equation of the model reads a display, so the others do not change a result. 
 ## Use
 
 - **The scale does not follow the values.** Set both ends of each axis.
-- **Units:** the displays show the plain number in SI units. For degrees Celsius subtract 273.15. A `unitLabel` is only text.
-- **Time in `DynamicGraph`:** set `t_end` to the end of the run. The default is 1 s. The curve has a point every `dt`, by default a hundredth of the time shown.
+- **Units:** the displays show the number as it is given, and a variable of a model is in SI units. For degrees Celsius subtract 273.15. A `unitLabel` is only text.
+- **`SpatialPlot2`:** each curve has its own axes, written in its color. Set both pairs alike to compare the curves by eye.
+- **Time in `DynamicGraph`:** set `t_end` to the end of the run. The default is 1 s. The curve has a point every `dt`, by default a hundredth of the time shown, and ends one interval before the present time.
 - **`tau` of `DynamicGraph`** smooths the curve with a time constant of 0.01 s by default. This adds a state to the model. Set `tau = 0` for the variable itself.
-- **Results that count:** leave out the graph and the traces, or give them few points.
+- **Traces of the maps:** `plotControl` chooses between `f`, by default one point per second, and `dt`. The other of the two has no effect.
+- **Results that count:** leave out the graph and the traces, or give them few points. The solver goes on stopping after `t_end`.
 - **`Outputs.Bar`** has a connector `Value`. With `hideConnector = true` it shows `input_Value` in its place.
 - **Map with your own picture:** extend `PlotMap_2D`, set `imageName`, the corners `lowerLeft` and `upperRight` of the axes in the picture (0 to 100 over its width and height) and the values `x_scale` and `y_scale` at these corners. The yellow dots then lie on the corners. Set `showAnchors = false` when they do.
 - **`IconColorMap` changes nothing by itself.** Extend it in your component and use `dynColor` in the icon.

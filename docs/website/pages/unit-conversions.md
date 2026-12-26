@@ -60,7 +60,7 @@ checks:
   vars: ["unitTests.x[29]", "unitTests.x[30]"]
   page: unit-conversions
 - kind: code
-  what: "Prefixes from yocto to yotta"
+  what: "Prefixes from yocto to yotta, once `to_X` plus twice `from_X`"
   reference: Powers of ten
   test: TRANSFORMTest.Units.Conversions_Prefixes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]", "unitTests.x[10]", "unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]", "unitTests.x[16]", "unitTests.x[17]", "unitTests.x[18]", "unitTests.x[19]", "unitTests.x[20]", "unitTests.x[21]"]
@@ -71,7 +71,7 @@ not_covered: |
 ---
 ## Choosing
 
-There is one package for each quantity. The end of its name is the SI unit, for example `Pressure_Pa`. In it, `from_X` converts from the unit X to the SI unit, and `to_X` from the SI unit to X.
+There is one package for each quantity. The end of its name is the SI unit, for example `Pressure_Pa`. In it, `from_X` converts from the unit X to the SI unit, and `to_X` from the SI unit to X. Only `from_psi_to_mH2O` and `from_mH2O_to_psi` go directly between psi and meters of water.
 
 | Quantity | Units besides SI |
 | --- | --- |
@@ -91,7 +91,7 @@ There is one package for each quantity. The end of its name is the SI unit, for 
 | `Activity_Bq` | Ci |
 | `PrefixMultipliers` | The prefixes yocto to yotta: `to_milli(0.005)` gives 5 |
 
-An underscore in the name of a unit means per: `btu_hrft2degF` is Btu/(h·ft²·°F). Every package also has the SI unit itself, such as `to_Pa`, which returns the number unchanged. It serves where a model needs some function.
+An underscore in the name of a unit means per: `btu_hrft2degF` is Btu/(h·ft²·°F). Each package also has functions that return the number unchanged, such as `to_Pa` or `to_none`. It serves where a model needs some function.
 
 For a signal, use the model `Units.Conversions.Models.Conversion`.
 
@@ -124,7 +124,8 @@ These units exist in several versions. The functions use:
 ## Use
 
 - **Temperature or difference:** `Temperature_K` adds an offset. For a rise, an error band or a subcooling use `TemperatureDifference_dK`. The wrong one is off by 255 K for degrees Fahrenheit and 273 K for degrees Celsius.
-- **Gauge pressure:** `from_psi` gives the pressure of the number itself. Models of TRANSFORM need absolute pressures, so add the pressure of the surroundings, for example `from_atm(1)`.
+- **Gauge pressure:** `from_psi` gives the pressure of the number itself. The pressure of a fluid in TRANSFORM is absolute, so add the pressure of the surroundings to a gauge pressure, for example `from_atm(1)`. A pressure difference or a loss needs no such term.
+- **Prefixes of areas and volumes:** a prefix function acts once. `from_centi` is wrong for cm².
 - **Direction:** a parameter of a model needs SI units, so data go in with `from_X`. Results come out with `to_X`.
 - **Data with a year of 365.25 days,** such as half-lives, are 0.07 % longer. Multiply `from_yr` by 365.25/365.
 - **`Conversion`:** choose the function with `redeclare function convert = ...`. Without a choice the model does not translate. The factor `k` acts after the offset.

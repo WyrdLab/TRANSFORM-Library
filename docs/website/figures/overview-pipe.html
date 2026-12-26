@@ -1,0 +1,27 @@
+<svg id="opV" viewBox="0 0 760 205" role="img" aria-label="A pipe with four volumes, its wall, its two ports, and the parts that you choose"></svg>
+<script>
+{
+const small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;document.getElementById(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);document.getElementById(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${x}" y="${y}" text-anchor="${an}">${t}</text>`;
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='',w=1.5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+function draw(){const s=box('opV',205,222),x=s?50:190,w=s?260:380,y=80,h=54,v=w/4;let o='';
+ o+=`<rect x="${x}" y="${y-28}" width="${w}" height="20" fill="var(--rule)" stroke="var(--mute)"/>`;
+ o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--model)" fill-opacity=".14" stroke="var(--model)" stroke-width="3"/>`;
+ for(let i=1;i<4;i++)o+=ln(x+i*v,y,x+i*v,y+h,'var(--model)','5 4');
+ for(let i=0;i<4;i++){const c=x+(i+.5)*v;o+=`<path d="M${c} ${y-18}V${y+10}M${c-5} ${y+3}L${c} ${y+11}L${c+5} ${y+3}" fill="none" stroke="#dc2626" stroke-width="2"/>`}
+ for(let i=1;i<4;i++){const c=x+i*v;o+=`<path d="M${c-13} ${y+33}H${c+13}M${c+6} ${y+28}L${c+14} ${y+33}L${c+6} ${y+38}" fill="none" stroke="var(--ink)" stroke-width="2"/>`}
+ o+=`<circle cx="${x}" cy="${y+h/2}" r="10" fill="#fff" stroke="#007fff" stroke-width="3"/><circle cx="${x+w}" cy="${y+h/2}" r="10" fill="#007fff" stroke="#007fff" stroke-width="3"/>`;
+ // parts above
+ const a=x+v*.5,b=x+v*3.2;
+ o+=ln(a,y-4,a-(s?0:14),26)+tx(a-(s?10:14),18,'HeatTransfer: heat between wall and fluid'.slice(0,s?12:99),s?'middle':'middle');
+ o+=ln(b,y-20,b+(s?0:14),26)+tx(b+(s?0:14),18,s?'Wall (other class)':'Wall: in GenericPipe_withWall','middle');
+ // parts below
+ const c=x+v*.35,d=x+2*v,e=x+w-v*.3;
+ o+=ln(c,y+h-10,c-(s?0:14),y+h+(s?48:26))+tx(c-(s?6:14),y+h+(s?64:42),s?'Medium':'Medium: the fluid','middle');
+ o+=ln(d,y+41,d,y+h+26)+tx(d,y+h+42,s?'FlowModel':'FlowModel: friction, height, losses','middle');
+ o+=ln(e,y+h,e+(s?0:14),y+h+(s?48:26))+tx(e+(s?0:24),y+h+(s?64:42),s?'Geometry':'Geometry: sizes, nV','middle');
+ o+=s?tx(4,y+h/2-20,'port_a','start')+tx(356,y+h/2-20,'port_b','end'):tx(x-22,y+h/2-2,'port_a:','end')+tx(x-22,y+h/2+16,'gives a pressure','end')+tx(x+w+22,y+h/2-2,'port_b:','start')+tx(x+w+22,y+h/2+16,'gives a flow','start');
+ document.getElementById('opV').innerHTML=o}
+draw();small.addEventListener('change',draw);
+}
+</script>
