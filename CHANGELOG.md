@@ -289,6 +289,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids.NaFZrF4`: the heat capacity was that of KF-ZrF4 (1051 instead of 1172 J/(kg.K)), so that temperature changes were 12 % too large; the reference enthalpy follows. The `mediumName` of `LinearNaFZrF4_pT` and `LinearKFZrF4_pT` was that of FLiNaK. Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: a start value given as a specific enthalpy needs the new heat capacity.
 
+- `Media.Solids.FiberGlassGeneric`: the heat capacity was 234 J/(kg.K), about a third of that of glass fiber. It is now 837 J/(kg.K), 0.20 Btu/(lb.degF) in the Handbook of Thermal Insulation Applications, NCEL CR 83.005. Test: `TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity`. Upgrade: nothing to change in models; insulation of this material, the default of `GenericPipe_withWallAndInsulation` and `WallAndInsulationHX`, warms up 3.6 times more slowly. Steady results do not change.
+
 - `Media.Fluids.PbLi.ConstantPropertyLiquidPbLi`: the thermal conductivity was in W/(cm.K), 100 times too small (0.165 instead of 16.4 W/(m.K)). Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: nothing to change in models.
 
 - `Media.Fluids.NaFNaBF4.ConstantPropertyLiquidNaFNaBF4`: the viscosity (1.60e-3 instead of 1.38e-3 Pa.s) and the conductivity (0.5 instead of 0.4 W/(m.K)) were 16 % and 25 % above the measured values. Test: `TRANSFORMTest.Media.Fluids.Salts_Sources`. Upgrade: nothing to change in models.

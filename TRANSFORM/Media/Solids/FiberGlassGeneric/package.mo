@@ -8,7 +8,7 @@ package FiberGlassGeneric "Fiber Glass: Generic"
   redeclare function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
-    h := h_reference + 234.4511*(state.T - T_reference);
+    h := h_reference + 837*(state.T - T_reference);
   end specificEnthalpy;
 
   redeclare function extends density
@@ -29,22 +29,23 @@ package FiberGlassGeneric "Fiber Glass: Generic"
   redeclare function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
-    cp := 234.4511;
+    cp := 837;
   end specificHeatCapacityCp;
   annotation (Documentation(info="<html>
 <p>Glass fiber insulation. <code>T</code> in K:</p>
 <ul>
 <li><code>d = 72.083</code> kg/m3</li>
-<li><code>cp = 234.4511</code> J/(kg.K)</li>
+<li><code>cp = 837</code> J/(kg.K) [NCEL1983, Table 3-4]</li>
 <li><code>lambda = 1.03001e-4*T + 2.86571e-3</code> W/(m.K), which is 0.034 at 300 K and 0.065 at 600 K</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The source of these values is not known.</li>
-<li>The heat capacity is low: cellular glass has about 770 J/(kg.K) [OwensCorning]. It affects only how fast the insulation warms up, not the heat loss in steady state.</li>
+<li>The source of the density and the conductivity is not known.</li>
+<li>Heat capacity: 0.20 Btu/(lb.&deg;F), for batts and loose fill at room temperature. Bonded boards have about 960 J/(kg.K) [NCEL1983, Table 3-14]; for glass wool [IAEA2008, Table 1.4] gives 660. It affects only how fast the insulation warms up, not the heat loss in steady state.</li>
 <li><code>T_max</code> is 1500 &deg;C, above the limit of use of glass fiber.</li>
 </ul>
 <h4>References</h4>
-<p>[OwensCorning] Owens Corning. <i>FOAMGLAS ONE Insulation</i>. Product data sheet.</p>
+<p>[NCEL1983] Croy, D. E. et al. <i>Handbook of Thermal Insulation Applications</i>. CR 83.005, Naval Civil Engineering Laboratory, 1983.</p>
+<p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
 </html>"));
 end FiberGlassGeneric;
