@@ -7,11 +7,17 @@ function besselI "Modified Bessel function of the first kind, integer order"
 protected
   Real term "Current term of the series";
   Integer k "Index of the current term";
+  constant Real big=2.0^800 "Scale that keeps small terms in the range of numbers";
+  Integer m=0 "Times that term and y are scaled";
 algorithm
   assert(n >= 0, "besselI: the order n must be >= 0");
   term := 1;
   for j in 1:n loop
     term := term*(abs(x)/2)/j;
+    if term < 1/big then
+      term := term*big;
+      m := m + 1;
+    end if;
   end for;
   y := term;
   k := 0;
@@ -19,7 +25,15 @@ algorithm
     k := k + 1;
     term := term*((x/2)^2/(k*(k + n)));
     y := y + term;
+    if y > big and m > 0 then
+      y := y/big;
+      term := term/big;
+      m := m - 1;
+    end if;
   end while;
+  for i in 1:m loop
+    y := y/big;
+  end for;
   // I_n(-x) = (-1)^n*I_n(x)
   if x < 0 and mod(n, 2) == 1 then
     y := -y;
