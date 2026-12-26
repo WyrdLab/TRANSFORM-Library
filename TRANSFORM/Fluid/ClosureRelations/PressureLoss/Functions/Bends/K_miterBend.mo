@@ -11,7 +11,7 @@ protected
   Real s=sin(0.5*abs(angle)) "sin(angle/2)";
 algorithm
   K := 0.42*s + 2.56*s^3;
-  annotation (smoothOrder=2, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient for a single-joint <b>mitered (sharp) pipe bend</b> per Rennels &amp; Hudson (2012):</p>
 <blockquote><code>K = 0.42 sin(&alpha;/2) + 2.56 sin&sup3;(&alpha;/2)</code></blockquote>
 <p>referenced to the pipe velocity head, valid for deflection angles up to about 150&deg;. A mitered bend has no

@@ -121,8 +121,9 @@ algorithm
         eta_tilde := rho*eta;
         xi1 :=x1  + mu_tilde;
         xi2 :=x2  - eta_tilde;
-        a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps);
-        a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps);
+        // The floor avoids a division by zero. On a short interval it follows the length, else it would break the curve
+        a1 := (y1d - c)/max(mu_tilde^2, 100*Modelica.Constants.eps*min(1, h0^2));
+        a2 := (y2d - c)/max(eta_tilde^2, 100*Modelica.Constants.eps*min(1, h0^2));
         const12 :=y1  - a1/3*(x1 - xi1)^3 - c*x1;
         const3 :=y2  - a2/3*(x2 - xi2)^3 - c*x2;
         // Do actual interpolation

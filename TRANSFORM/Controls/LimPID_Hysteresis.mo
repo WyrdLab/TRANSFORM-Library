@@ -84,7 +84,8 @@ model LimPID_Hysteresis
     final strict=strict,
     derMeas=derMeas,
     yb=yb,
-    k_s=k_s,
+    // With k_s = 0 no set point could make up for u_m while off: a factor of 1 and gain_on instead
+    k_s=if abs(k_s) > 0 then k_s else 1,
     k_m=k_m) "Controller used while on"
     annotation (Placement(transformation(extent={{-30,-2},{-10,18}})));
   Modelica.Blocks.Logical.Hysteresis hys(
@@ -102,7 +103,10 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Sources.Constant zer(final k=0) "Zero signal"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
-  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else 1)
+  Modelica.Blocks.Math.Gain gain_on(final k=if abs(k_s) > 0 then 1 else 0)
+    "Set point while on, 0 for k_s = 0"
+    annotation (Placement(transformation(extent={{12,62},{24,74}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else k_m)
     "Set point while off, which gives the inner controller no control error"
     annotation (Placement(transformation(extent={{12,46},{24,58}})));
   Modelica.Blocks.Logical.Switch swi1 "Set point, or the measurement while off"
@@ -137,9 +141,12 @@ equation
   connect(sigErr.y, hys.u) annotation (Line(
       points={{-33.4,60},{-32,60}},
       color={0,0,127}));
-  connect(u_s, swi1.u1) annotation (Line(
-      points={{-120,1.11022e-15},{-80,1.11022e-15},{-80,80},{20,80},{20,68},{38,
+  connect(u_s, gain_on.u) annotation (Line(
+      points={{-120,1.11022e-15},{-80,1.11022e-15},{-80,80},{4,80},{4,68},{10.8,
           68}},
+      color={0,0,127}));
+  connect(gain_on.y, swi1.u1) annotation (Line(
+      points={{24.6,68},{38,68}},
       color={0,0,127}));
   connect(hys.y, swi1.u2) annotation (Line(
       points={{-9,60},{38,60}},

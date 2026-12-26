@@ -48,6 +48,7 @@ protected
     "Volume weighted thermal conductivity";
   SI.SpecificHeatCapacity[nR,nZ] cp_volavg
     "Volume weighted heat capacity";
+  SI.Volume V_nodes = sum(Vs) "Volume of all nodes; not exactly V_total if their positions are rounded";
 initial equation
   Vs_start = Vs;
   if energyDynamics == Dynamics.SteadyStateInitial then
@@ -68,7 +69,7 @@ end if;
   for i in 1:nR loop
     for j in 1:nZ loop
     Q_gen[i,j] =q_ppp[i, j]*Vs[i, j];
-    T_volavg[i,j] =Ts[i, j]*Vs[i, j]/V_total;
+    T_volavg[i,j] =Ts[i, j]*Vs[i, j]/V_nodes;
   end for;
 end for;
 Q_gen_total = sum(Q_gen);
@@ -86,9 +87,9 @@ Q_flow_bottomTotal = sum(heatPorts_bottom.Q_flow);
       d[i, j] = Material.density_T(T=Material.T_reference)*(Vs_start[i, j]/Vs[i, j]);
     lambda[i,j] =Material.thermalConductivity_T(T=Ts[i, j]);
     cp[i,j] =Material.specificHeatCapacityCp_T(T=Ts[i, j]);
-      d_volavg[i, j] = Material.density_T(T=Ts[i, j])*Vs[i, j]/V_total;
-    lambda_volavg[i,j] =lambda[i, j]*Vs[i, j]/V_total;
-    cp_volavg[i,j] =cp[i, j]*Vs[i, j]/V_total;
+      d_volavg[i, j] = Material.density_T(T=Ts[i, j])*Vs[i, j]/V_nodes;
+    lambda_volavg[i,j] =lambda[i, j]*Vs[i, j]/V_nodes;
+    cp_volavg[i,j] =cp[i, j]*Vs[i, j]/V_nodes;
   end for;
 end for;
   d_effective = sum(d_volavg);

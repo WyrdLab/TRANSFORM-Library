@@ -30,19 +30,22 @@ equation
 
   assert(x_scale_2[2] > x_scale_2[1], "x_scale_2[2] must be greater than x_scale_2[1]");
   assert(y_scale_2[2] > y_scale_2[1], "y_scale_2[2] must be greater than y_scale_2[1]");
+  assert(not log_scale[1] or x_scale_2[1] > -1, "With a logarithmic x-axis, log_scale[1] = true, x_scale_2[1] must be greater than -1");
+  assert(not log_scale[2] or y_scale_2[1] > 0, "With a logarithmic y-axis, log_scale[2] = true, y_scale_2[1] must be greater than 0");
 
 // Normalize input to give values between 0 and 1 when within nominal range
+  // max(..., small) keeps the logarithms from stopping the run before the messages above
   if log_scale[1] then
     x_scaled_2 = if x_scale_2[1] > 0 then
       log10(max(x_2, Modelica.Constants.eps*x_scale_2[1])/x_scale_2[1])/log10(x_scale_2[2]/x_scale_2[1])
-      else (log10(max(x_2 + 1, Modelica.Constants.eps)) - log10(x_scale_2[1] + 1))/(log10(x_scale_2[2] + 1) - log10(x_scale_2[1] + 1));
+      else (log10(max(x_2 + 1, Modelica.Constants.eps)) - log10(max(x_scale_2[1] + 1, Modelica.Constants.small)))/(log10(x_scale_2[2] + 1) - log10(max(x_scale_2[1] + 1, Modelica.Constants.small)));
   else
     x_scaled_2 = (x_2 - x_scale_2[1])/(x_scale_2[2] - x_scale_2[1]);
   end if;
 
   if log_scale[2] then
-    y_scaled_2 = (log10(max(y_2, Modelica.Constants.eps*y_scale_2[1]))  - log10(y_scale_2[1])) /(log10(y_scale_2[2])  -
-      log10(y_scale_2[1]));
+    y_scaled_2 = (log10(max(y_2, Modelica.Constants.eps*max(y_scale_2[1], Modelica.Constants.small)))  - log10(max(y_scale_2[1], Modelica.Constants.small))) /(log10(y_scale_2[2])  -
+      log10(max(y_scale_2[1], Modelica.Constants.small)));
   else
     y_scaled_2 = (y_2 - y_scale_2[1])/(y_scale_2[2] - y_scale_2[1]);
   end if;
