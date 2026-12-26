@@ -1,6 +1,6 @@
 within TRANSFORM.Electrical.PowerConverters;
 model Generator "Synchronous generator driven by a shaft"
-  parameter SI.Efficiency eta=1.0 "Power given out per power taken in, in both directions";
+  parameter SI.Efficiency eta=1.0 "Power given out per power taken in, in both directions; with 0 there is no electrical power";
   parameter SI.MomentOfInertia J=0 "Moment of inertia, 0 to neglect it";
   parameter Integer nPoles(min=1)=2 "# of pole pairs, half the # of poles";
   parameter SI.Frequency f_start=60 "Start frequency, which gives the start speed of the shaft"
@@ -26,17 +26,20 @@ model Generator "Synchronous generator driven by a shaft"
   Modelica.Mechanics.Rotational.Interfaces.Flange_a shaft(phi(start=0)) "Shaft that drives the generator" annotation (Placement(
         transformation(extent={{-110,-10},{-90,10}}, rotation=0),
         iconTransformation(extent={{-110,-10},{-90,10}})));
+protected
+  parameter SI.Frequency f_initial(fixed=false, start=f_start) "Frequency at the start";
 initial equation
+  f_initial = f;
   if momentumDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial then
     der(omega_m) = 0;
   end if;
-initial algorithm
-  // A message and no initial equation for the speed: at a source of fixed frequency that is one too many, and Dymola then stops
-  assert(momentumDynamics <> Modelica.Fluid.Types.Dynamics.FixedInitial or abs(omega_m*nPoles/(2*Modelica.Constants.pi) - f_start) <= 1e-3*abs(f_start),
-    "The generator starts at " + String(omega_m*nPoles/(2*Modelica.Constants.pi)) + " Hz and not at f_start = " + String(f_start) + " Hz: another component or start value sets the speed.",
-    level=AssertionLevel.warning);
 equation
-  assert(eta > 0 and eta <= 1, "The efficiency eta of the generator is " + String(eta) + ". Set it above 0 and up to 1.");
+  // A message and no initial equation for the speed: at a source of fixed frequency that is one too many, and Dymola then stops.
+  // It reads f_initial: with the speed itself in an assert or algorithm at the start, tools can lose its start value and begin at 0.
+  assert(momentumDynamics <> Modelica.Fluid.Types.Dynamics.FixedInitial or abs(f_initial - f_start) <= 1e-3*abs(f_start),
+    "The generator starts at " + String(f_initial) + " Hz and not at f_start = " + String(f_start) + " Hz: another component or start value sets the speed.",
+    level=AssertionLevel.warning);
+  assert(eta >= 0 and eta <= 1, "The efficiency eta of the generator is " + String(eta) + ". Set it from 0 to 1.");
   assert(nPoles >= 1, "The number of pole pairs nPoles of the generator is " + String(nPoles) + ". Set it to 1 or more.");
   omega_m =der(shaft.phi)   "Mechanical boundary condition";
   omega_e = omega_m*nPoles;
@@ -50,7 +53,7 @@ equation
     Q_loss = 0;
   end if;
   // Energy balance: the power taken is larger than the power given by the factor 1/eta
-  Q_elec = smooth(0, noEvent(if Q_mech - Q_loss >= 0 then eta*(Q_mech - Q_loss) else (Q_mech - Q_loss)/eta));
+  Q_elec = smooth(0, noEvent(if Q_mech - Q_loss >= 0 or eta <= 0 then eta*(Q_mech - Q_loss) else (Q_mech - Q_loss)/eta));
   // Boundary Conditions
   f =port.f;
   Q_elec =-port.W;
@@ -85,9 +88,10 @@ equation
 <p><code>momentumDynamics</code> chooses how the speed starts:</p>
 <ul>
 <li><code>DynamicFreeInitial</code> (default): the start speed is that of <code>f_start</code>, unless another component sets the speed or gives another start value.</li>
-<li><code>FixedInitial</code>: the same, with a warning if the generator starts at another frequency. To fix the speed, set <code>omega_m(fixed=true)</code>.</li>
+<li><code>FixedInitial</code>: the same, with a warning if the generator starts at another frequency.</li>
 <li><code>SteadyStateInitial</code>: the speed does not change at the start.</li>
-<li><code>SteadyState</code>: the inertia <code>J</code> is neglected all the time. The grid must then set the frequency; with a load of fixed power alone there is no solution.</li>
+<li><code>SteadyState</code>: the inertia <code>J</code> is neglected all the time. The speed is then the one at which the powers of shaft, grid and load balance: that of the grid, or with a load alone the speed at which the shaft gives its power. A shaft of constant power and a load of constant power have no such speed.</li>
 </ul>
+<p>Where the grid fixes the frequency, it gives the start speed too: do not fix a speed with <code>fixed=true</code> there, neither <code>omega_m</code> nor that of a rotor on the shaft. At a load or a grid with droop, <code>omega_m(fixed=true)</code> fixes the start speed.</p>
 </html>"));
 end Generator;
