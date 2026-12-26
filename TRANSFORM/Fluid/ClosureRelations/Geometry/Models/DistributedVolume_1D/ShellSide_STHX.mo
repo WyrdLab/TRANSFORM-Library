@@ -4,7 +4,7 @@ model ShellSide_STHX
   parameter Real nTubes(min=0)=1 "# of parallel tubes";
   input SI.Length length_shell = 1.0 "Overall shell side length"
     annotation (Dialog(group="Inputs"));
-  input SI.Diameter D_o_shell=4*crossAreaEmpty_shell/perimeterEmpty_shell "Outer diameter of the empty shell-side flow area"
+  input SI.Diameter D_o_shell=0.5*(perimeterEmpty_shell/pi + 4*crossAreaEmpty_shell/perimeterEmpty_shell) "Outer diameter of the empty shell-side flow area"
     annotation (Dialog(group="Inputs"));
   input SI.Diameter D_i_shell=0  "Inner diameter of the empty shell-side flow area, if an annulus"
     annotation (Dialog(group="Inputs"));

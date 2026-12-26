@@ -6,7 +6,7 @@ model ShellSide_STHX
   parameter Boolean isAnnulus=false
     "= true to enter the empty shell area, false its diameters"
     annotation(Dialog(group="General"));
-  parameter SI.Diameter D_o_shell=if isAnnulus then 4*crossAreaEmpty_shell/perimeterEmpty_shell else 0  "Outer diameter of shell"
+  parameter SI.Diameter D_o_shell=if isAnnulus then 0.5*(perimeterEmpty_shell/pi + 4*crossAreaEmpty_shell/perimeterEmpty_shell) else 0  "Outer diameter of shell"
     annotation(Dialog(group="General",enable=not isAnnulus));
   parameter SI.Diameter D_i_shell=0  "Inner diameter of shell"
     annotation(Dialog(group="General",enable=not isAnnulus));
