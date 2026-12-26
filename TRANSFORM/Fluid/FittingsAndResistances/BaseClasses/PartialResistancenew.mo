@@ -14,10 +14,10 @@ partial model PartialResistancenew "Base class for flow resistances with the ups
 
   parameter SI.MassFlowRate m_flow_start=0 "Initial mass flow rate"
     annotation (Dialog(tab="Initialization"));
-  parameter SI.MassFlowRate m_flow_smooth=0.001
-    "Not used; dp_smooth sets the smoothing"
+  parameter SI.MassFlowRate m_flow_smooth=1e-6
+    "Mass flow rate below which the two port states are blended, where the flow and not dp chooses the state"
     annotation (Dialog(tab="Advanced"));
-  parameter SI.MassFlowRate dp_smooth=0.001
+  parameter SI.PressureDifference dp_smooth=0.001
     "Pressure difference below which the two port states are blended"
     annotation (Dialog(tab="Advanced"));
   parameter SI.ReynoldsNumber Re_lam(max=Re_turb) = 2300
@@ -30,6 +30,9 @@ partial model PartialResistancenew "Base class for flow resistances with the ups
   SI.PressureDifference dp "Pressure drop, port_a.p - port_b.p";
   SI.MassFlowRate m_flow(start=m_flow_start) "Mass flow rate from port_a to port_b";
 protected
+  // A class whose flow does not follow dp, such as one with a static head, modifies these two
+  Real x_flow=dp "Quantity with the sign of the flow, chooses between state_a and state_b";
+  parameter Real x_flow_smooth=dp_smooth "Value of x_flow below which the two port states are blended";
   final parameter SI.ReynoldsNumber Re_center=0.5*(Re_lam + Re_turb)
     "Re smoothing transition center";
   final parameter SI.ReynoldsNumber Re_width=Re_turb - Re_center
@@ -47,10 +50,10 @@ equation
     inStream(port_b.h_outflow),
     inStream(port_b.Xi_outflow));
   state = Medium.setSmoothState(
-    dp,
+    x_flow,
     state_a,
     state_b,
-    dp_smooth);
+    x_flow_smooth);
   // Stream variables balance
   port_a.h_outflow = inStream(port_b.h_outflow);
   port_b.h_outflow = inStream(port_a.h_outflow);
@@ -68,7 +71,7 @@ equation
                                              fileName="modelica://TRANSFORM/Resources/Images/Icons/Resistance_Fluid.jpg")}),
       Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Base of the fittings with a loss coefficient: no mass or energy is stored, the enthalpy passes unchanged, and the fluid properties are those at the port with the higher pressure.</p>
+<p>Base of the fittings with a loss coefficient: no mass or energy is stored, the enthalpy passes unchanged, and the fluid properties are those at the port the flow comes from.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The pressure difference between the ports is the loss alone. Where the flow area changes, the static pressure also changes with the velocity; this part is not included.</li>
