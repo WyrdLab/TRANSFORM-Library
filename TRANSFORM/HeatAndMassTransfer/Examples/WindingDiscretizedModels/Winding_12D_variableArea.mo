@@ -5,7 +5,7 @@ model Winding_12D_variableArea "Heated winding whose radii and length change, tw
   DiscritizedModels.Conduction_2D winding(
     exposeState_a1=true,
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     exposeState_b1=true,
     exposeState_b2=true,
     T_a1_start(displayUnit="K") = 320,

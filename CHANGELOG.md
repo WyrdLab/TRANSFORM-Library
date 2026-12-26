@@ -135,6 +135,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - `Media.Fluids.Sodium.LinearSodium_pTold`, with a viscosity about 25 % too high at 800 K: use `LinearSodium_pT`.
   - `HeatAndMassTransfer.Interfaces.Records.InitialConditions.BaseClasses.Ts3Dold`: use `Ts3D`.
   - In `Examples.LightWaterReactor_PWR_Westinghouse`: `NSSS_old`, use `NSSS`; `Components.dataold`, use `Data.Data_Basic`.
+- **Deprecated:** `Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500` is now called `Lambda_28_5_d_7000_cp_680`: its density and heat capacity were always 7000 kg/m3 and 680 J/(kg.K). The old name keeps these values, gives a warning and goes in 1.5.0; the conversion script renames it. For 7990 and 500 use one of the other solids with these numbers.
 
 ### Removed
 

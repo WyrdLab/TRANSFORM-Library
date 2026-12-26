@@ -13,7 +13,7 @@ model Winding_123D "Heated winding cooled at its inner and top surfaces, three-d
         nTheta=nNodes_2.k,
         nZ=nNodes_3.k),
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     T_a1_start(displayUnit="K") = 320,
     T_a2_start(displayUnit="K") = 320,
     T_a3_start(displayUnit="K") = 320,

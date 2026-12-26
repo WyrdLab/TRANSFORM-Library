@@ -121,3 +121,5 @@ convertModifiers({"TRANSFORM.HeatExchangers.EffectivenessNTU_HX"},
                  {"T_1_hot", "T_1_cold", "T_2_hot", "T_2_cold", "m_flow_1", "m_flow_2", "NTU", "epsilon"}, fill("", 0), true);
 // Bar was written anew without this inner block. Use input_Value instead of realExpression.y.
 convertModifiers({"TRANSFORM.Utilities.Visualizers.Outputs.Bar"}, {"realExpression"}, fill("", 0), true);
+// Density 7000 and heat capacity 680, as before; the old name gave 7990 and 500 and goes in 1.5.0.
+convertClass("TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500", "TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680");

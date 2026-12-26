@@ -9,7 +9,7 @@ model Winding_VariableSpacing "Heated winding cooled at its inner and top surfac
     use_q_ppp=true,
     Tref(displayUnit="K") = 320,
     redeclare package Material =
-        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7990_cp_500,
+        TRANSFORM.Media.Solids.CustomSolids.Lambda_28_5_d_7000_cp_680,
     nR=30,
     nZ=40,
     rs={0.01,0.010571429,0.011142857,0.011714286,0.012285714,0.012857143,0.013428571,
