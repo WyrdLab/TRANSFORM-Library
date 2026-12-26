@@ -25,6 +25,21 @@ model PerformanceCurve
 protected
   Real r_D_flow=(diameter/diameter_nominal)^n_D
     "Affinity law: how flow scales with the impeller diameter";
+  // Of the start equation, as in Modelica.Fluid.Machines.BaseClasses.PartialPump. To the nominal flow without a
+  // start flow, since a flat line has no flow for a given head
+  final parameter SI.VolumeFlowRate V_flow_secant=if abs(V_flow_start) > 0.01*V_flow_nominal then V_flow_start
+       else V_flow_nominal "Flow at the second point of the line";
+  final parameter Real dhead_dV(unit="s/m2")=(TRANSFORM.Math.PerformanceCurve(
+      V_flow_secant,
+      V_flow_curve,
+      head_curve,
+      d_curve,
+      1) - TRANSFORM.Math.PerformanceCurve(
+      0,
+      V_flow_curve,
+      head_curve,
+      d_curve,
+      1))/V_flow_secant "Slope of the line through the head at zero flow and at V_flow_secant";
   // Past the ends of the curve
   final parameter Integer n=size(V_flow_curve, 1) "Number of points";
   final parameter Real k_res(unit="s2/m5")=max(Modelica.Constants.eps, abs(head_curve[n] - head_curve[1]))/max(
@@ -63,7 +78,7 @@ equation
             V_flow_curve,
             head_curve,
             d_curve,
-            N/N_nominal) + head_start*V_flow));
+            N/N_nominal) + dhead_dV*V_flow/r_D_flow));
   else
     head = homotopy(affinityLaw*
       TRANSFORM.Math.PerformanceCurve(
@@ -77,7 +92,7 @@ equation
             V_flow_curve,
             head_curve,
             d_curve,
-            N/N_nominal) + head_start*V_flow));
+            N/N_nominal) + dhead_dV*V_flow/r_D_flow));
   end if;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),

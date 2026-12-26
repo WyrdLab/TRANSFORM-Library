@@ -564,6 +564,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`: with both the shaft and the fluid at rest at the start, the run did not start in Dymola. The curves were divisions by the squares of speed and flow; they are now multiplications. Other results are the same.
 - `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`, output `region`: for reverse flow `TurboPump` gave -3 to 0 where `TurboPump_homologouscurves` gives 5 to 8, and 5 instead of 4 at the end of the fourth region. Both now number the regions 1 to 8. No other result changes. Test: `TRANSFORMTest.Fluid.Machines.TurboPump_Regions`.
 - Pump efficiencies `eta_actual` and `eta_curve` of `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`, `eta_is` of `Pump_Controlled` and `Pump_Mechanical` and `eta` of `Pump` and `Pump_wShaft` are typed as dimensionless numbers instead of `SI.Efficiency`, which must not be negative: they are negative where a pump brakes or is driven, and tools gave a false warning there. No result changes.
+- `Fluid.Machines.Pump` and `Pump_wShaft` with `Head.PerformanceCurve`: the simplified head line for the start of a run (homotopy) rose with the flow, by the start head for every m3/s, instead of falling as the curve does. In a loop whose start needs homotopy the first guess was twice the solution (107 kg/s for 50 kg/s). It is now the line through the head at zero flow and at the start flow. Only the way to the start values changes.
 
 ## [1.3.0] - 2026-11-18
 
