@@ -5,6 +5,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
         Modelica.Media.Water.WaterIF97_ph
       constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium,
     final V=V_hotwell + length*pi*diameter^2/4,
+    level(min=level_min),
+    level_start(min=level_min),
     use_T_start=false,
     T_start=Medium.saturationTemperature(p_start),
     h_start=Medium.bubbleEnthalpy(Medium.setSat_p(p_start)));
@@ -135,10 +137,9 @@ equation
     mCb[i] = feed.m_flow*actualStream(feed.C_outflow[i]) + drain.m_flow*
       actualStream(drain.C_outflow[i]);
   end for;
-  level = noEvent(if V_liquid < V_hotwell then (V_liquid - V_hotwell)/A_hotwell
-     else if DrumOrientation == 0 then (V_liquid - V_hotwell - length*diameter^2
-    /4*acos((diameter - 2*level)/diameter))/sqrt(diameter*level - level^2)/
-    length + diameter/2 else (V_liquid - V_hotwell)/(pi*diameter^2/4));
+  // Hotwell below level zero, above it the shell: a segment of the circle if it lies
+  V_liquid - V_hotwell = noEvent(if level <= 0 then A_hotwell*level else if DrumOrientation == 0 then length*(diameter^2/4*
+    acos(max(-1, 1 - 2*level/diameter)) - (diameter/2 - level)*sqrt(max(0, level*(diameter - level)))) else pi*diameter^2/4*level);
   V_liquid =(1 - mediaProps.x_abs)*m/mediaProps.rho_lsat
                                                       "Liquid volume";
   // Boundary Conditions
