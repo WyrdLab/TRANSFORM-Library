@@ -17,5 +17,6 @@ equation
 <li>It is for droplets in vapor. It does not describe bubbles that leave a liquid region, which take the vapor mass <code>x*m</code> with them.</li>
 <li>With the default <code>tau</code> practically nothing passes: set it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/ConstantTimeDelay.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end ConstantTimeDelay;

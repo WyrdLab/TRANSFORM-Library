@@ -71,6 +71,7 @@ equation
 <ul>
 <li>Set <code>m_flow_nominal</code>, which is 0 by default, or give the flow at <code>in_m_flow</code> in kg/s with <code>use_input = true</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_SimpleMassFlow.html\">Pump with curves, flow from head</a> (web page).</p>
 </html>",
         revisions="<html>
 <ul>

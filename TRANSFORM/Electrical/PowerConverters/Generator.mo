@@ -98,5 +98,6 @@ equation
 <li>Without a grid, connected to a load such as <a href=\"modelica://TRANSFORM.Electrical.Sources.PowerSource\">PowerSource</a>, the generator sets the frequency. Give it or its shaft an inertia, and a speed above zero at the start: at rest the torque is not defined.</li>
 <li><code>J</code> is the inertia of the rotor. Leave it at 0 when the shaft holds an inertia that already includes it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/PowerConverters/Generator.html\">Generator</a> (web page).</p>
 </html>"));
 end Generator;

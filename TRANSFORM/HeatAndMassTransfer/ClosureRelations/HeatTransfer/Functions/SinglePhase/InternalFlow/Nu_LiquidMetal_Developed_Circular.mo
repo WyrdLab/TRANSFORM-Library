@@ -31,5 +31,6 @@ algorithm
 <h4>References</h4>
 <p>[ElWakil1993] El-Wakil, M. M. <i>Nuclear Heat Transport</i>. 1993.</p>
 <p>[Lienhard2024] Lienhard, J. H. V and Lienhard, J. H. IV. <i>A Heat Transfer Textbook</i>, 6th edition. Phlogiston Press, 2024. https://ahtt.mit.edu</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_LiquidMetal_Developed_Circular.html\">Nusselt numbers of liquid metals</a> (web page).</p>
 </html>"));
 end Nu_LiquidMetal_Developed_Circular;

@@ -55,5 +55,6 @@ equation
 <li>The default 7.54 is for developed laminar flow between wide parallel plates of one temperature. Set <code>Nu0</code> for the shape of your volume.</li>
 <li>With <code>use_DefaultDimension = false</code> set <code>dimension0</code>, and with <code>use_LambdaState = false</code> set <code>lambda0</code>: both are zero by default.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/Lumped/Nus.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Nus;

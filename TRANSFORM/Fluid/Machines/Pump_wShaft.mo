@@ -36,5 +36,6 @@ equation
 <li>Set <code>d_nominal</code>: by default it is the density of the start values, so a new start value would change the pump.</li>
 <li>The pump is for normal running, see the page of <a href=\"modelica://TRANSFORM.Fluid.Machines\">Fluid.Machines</a>. For a start from rest or a trip use <code>Pump_FourQuadrant</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_wShaft.html\">Pump with curves, head from flow</a> (web page).</p>
 </html>"));
 end Pump_wShaft;

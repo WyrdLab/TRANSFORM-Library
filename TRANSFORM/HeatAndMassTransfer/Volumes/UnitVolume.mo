@@ -74,5 +74,6 @@ equation
 <li>The mass is fixed: <code>d*V</code> at the start of the run. Give <code>d</code> as the density at the size that <code>V</code> gives, not as an expression of the temperature. A <code>d</code> or <code>V</code> that changes during the run neither adds nor removes material.</li>
 <li><code>cp</code> may be an expression of <code>T</code>: the heat capacity of the volume is <code>m*cp</code> at each moment. <code>U = m*cp*(T - T_reference)</code> is then not the stored energy, whose changes are the integral of the heat flow rate into the volume, <code>Q_gen</code> included.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/UnitVolume.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end UnitVolume;

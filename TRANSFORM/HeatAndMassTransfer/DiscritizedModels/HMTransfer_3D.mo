@@ -523,5 +523,6 @@ end for;
 <ul>
 <li>The heat side is that of <code>Conduction_3D</code>: the substances enter neither the energy balance nor the material properties.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/HMTransfer_3D.html\">Heat conduction and diffusion of substances in a solid</a> (web page).</p>
 </html>"));
 end HMTransfer_3D;

@@ -70,5 +70,6 @@ equation
 <li>The fluid that leaves through <code>port_a</code> and <code>port_b</code> has the mixed state of the volume. In steady flow it holds the liquid that was not separated, as behind <code>MoistureSeparator</code>. After a change of the inflow it follows with a delay.</li>
 <li>Only inflow drives <code>port_Liquid</code>: it does not drain liquid that is already in the volume, whatever pressure is connected to it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Separator.html\">Steam separators</a> (web page).</p>
 </html>"));
 end Separator;

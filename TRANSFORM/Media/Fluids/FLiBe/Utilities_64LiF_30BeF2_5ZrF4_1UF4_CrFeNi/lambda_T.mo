@@ -14,5 +14,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Compere1975] Compere, E. L. et al. <i>Fission Product Behavior in the Molten Salt Reactor Experiment</i>. ORNL-4865, 1975.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/FLiBe/Utilities_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi/lambda_T.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end lambda_T;

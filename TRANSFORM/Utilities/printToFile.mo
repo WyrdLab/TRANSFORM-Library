@@ -17,6 +17,7 @@ equation
 <li>Lines are added to an existing file: delete it before a new run.</li>
 <li>Time and <code>x</code> are written with six significant digits.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/printToFile.html\">Checks, errors and text output</a> (web page).</p>
 </html>"), Icon(graphics={Ellipse(
           extent={{-100,100},{100,-100}},
           lineColor={0,0,0},

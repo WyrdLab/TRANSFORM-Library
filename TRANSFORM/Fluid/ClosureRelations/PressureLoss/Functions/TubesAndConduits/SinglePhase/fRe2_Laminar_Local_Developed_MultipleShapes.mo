@@ -52,5 +52,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Shah1978] Shah, R. K. and London, A. L. <i>Laminar Flow Forced Convection in Ducts</i>. Academic Press, 1978.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/fRe2_Laminar_Local_Developed_MultipleShapes.html\">Friction factors of pipes and ducts</a> (web page).</p>
 </html>"));
 end fRe2_Laminar_Local_Developed_MultipleShapes;

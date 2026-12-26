@@ -55,5 +55,6 @@ equation
 <li>If the loss follows from a shape, use the fitting for it, such as <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Elbow\">Elbow</a> or <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Orifice\">Orifice</a>.</li>
 <li><a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance\">SpecifiedResistance</a> has a loss in proportion to the flow, <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.PressureLoss\">PressureLoss</a> a loss that does not depend on it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/NominalLoss.html\">Resistances from given data</a> (web page).</p>
 </html>"));
 end NominalLoss;

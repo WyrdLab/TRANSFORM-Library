@@ -24,5 +24,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Place one between a system and one of several equal components in parallel: <code>singleFlow</code> takes the total power and <code>parallelFlow</code> the power of one component.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/parallelElecPower.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"));
 end parallelElecPower;

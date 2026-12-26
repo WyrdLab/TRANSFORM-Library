@@ -42,5 +42,6 @@ end thermalConductivity;
 </ul>
 <h4>References</h4>
 <p>[IAPWS-IF97] <i>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Water/LinearWaterHot_pT.html\">Hot water with a linear density</a> (web page).</p>
 </html>"));
 end LinearWaterHot_pT;

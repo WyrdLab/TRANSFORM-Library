@@ -89,5 +89,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[WikipediaLFSR] Wikipedia, <i>Linear-feedback shift register</i>, section \"Some polynomials for maximal LFSRs\", https://en.wikipedia.org/wiki/Linear-feedback_shift_register.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Noise/PRBS.html\">Test signals with two or three levels</a> (web page).</p>
 </html>"));
 end PRBS;

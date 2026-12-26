@@ -300,6 +300,7 @@ equation
 <li>Give the coolant outlet a realistic flow resistance, with <code>R_b_coolant</code> or in the pipe that follows. The default is next to none: the coolant pressure then follows every change at once, and OpenModelica can take thousands of extra steps.</li>
 <li><code>BaseClasses.PartialVolume_wlevel</code> says what the start options fix.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Condenser.html\">Condenser with coolant tubes</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}})));

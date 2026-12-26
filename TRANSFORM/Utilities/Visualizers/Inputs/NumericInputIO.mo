@@ -44,5 +44,6 @@ model NumericInputIO "Field in the diagram to type a number during a run"
 <li>Dymola ignores a binding, <code>Value = ...</code>, without a message and keeps the start value. OpenModelica needs a binding or an outside equation. For the same number in both, write <code>Value(start = 5) = 5</code>.</li>
 <li><code>min</code> and <code>max</code> limit the number only if <code>max</code> is the larger one.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Inputs/NumericInputIO.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end NumericInputIO;

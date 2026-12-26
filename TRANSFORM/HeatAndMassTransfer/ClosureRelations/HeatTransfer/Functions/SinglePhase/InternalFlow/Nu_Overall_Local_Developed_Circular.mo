@@ -34,5 +34,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p><code>Nu_Laminar_Local_Developed_Circular</code> and <code>Nu_Turbulent_Local_Developed</code>, joined smoothly between Reynolds numbers of 2300 and 10000. In between, the result is a joining curve, not a correlation. Their limits are on their pages.</p>
 <p>The model <code>HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region</code> joins the same functions between <code>Re_lam</code> and <code>Re_turb</code>, 2300 and 4000 by default: between 2300 and 10000 the two give different values.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Overall_Local_Developed_Circular.html\">Nusselt number of a pipe from laminar to turbulent flow</a> (web page).</p>
 </html>"));
 end Nu_Overall_Local_Developed_Circular;

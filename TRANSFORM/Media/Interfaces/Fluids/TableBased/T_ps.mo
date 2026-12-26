@@ -18,5 +18,6 @@ algorithm
     function f_nonlinear(s=s), T_min, T_max);
   annotation (Documentation(info="<html>
 <p>Temperature at which <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased.s_T\">s_T</a> gives the specific entropy <code>s</code>. It is found by iteration between <code>T_min</code> and <code>T_max</code> of the medium, so the entropy must lie between its values at these two temperatures. The pressure has no effect.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/T_ps.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end T_ps;

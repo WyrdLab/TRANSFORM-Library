@@ -21,5 +21,6 @@ model GenericDuct "Rectangular duct | Values for each volume"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Duct between an outer and an inner rectangle. The area of transfer surface 1 is that of all the inner and outer walls together; set <code>surfaceAreas</code> when only some of them transfer heat.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/GenericDuct.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end GenericDuct;

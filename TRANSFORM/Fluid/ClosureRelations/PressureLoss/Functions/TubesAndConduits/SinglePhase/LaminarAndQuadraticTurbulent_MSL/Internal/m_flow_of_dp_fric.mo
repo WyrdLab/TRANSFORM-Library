@@ -95,5 +95,6 @@ Laminar region:
 <li>In very smooth pipes the flow jumps if <code>Re2</code> is so small that the quadratic loss there is below the loss at the end of laminar flow. With <code>Re2</code> from <code>Re_quadratic</code> this does not happen.</li>
 <li>In very rough pipes the flow falls over a part of the transition while the pressure loss rises: above a relative roughness of about 0.02 with <code>Re2 = 4000</code>, and in smoother pipes if <code>Re2</code> is higher.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/Internal/m_flow_of_dp_fric.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end m_flow_of_dp_fric;

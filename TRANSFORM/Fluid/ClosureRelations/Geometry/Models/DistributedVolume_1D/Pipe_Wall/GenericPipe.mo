@@ -20,5 +20,6 @@ model GenericPipe "Generic with wall | Values for each volume"
 <li>The wall has one inner radius over its whole length, the mean of all volumes. Where the bore changes, or the section is not round, the wall is that of a round pipe with the same mean wetted perimeter; set <code>r_inner</code> for another radius.</li>
 <li>With <code>drs</code> given, the wall is as thick as their sum, and <code>ths_wall</code> does not follow: give both.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wall/GenericPipe.html\">Shape of a pipe with walls</a> (web page).</p>
 </html>"));
 end GenericPipe;

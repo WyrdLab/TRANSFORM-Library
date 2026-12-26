@@ -5,5 +5,6 @@ algorithm
   y := u*1055.0558526/3600;
   annotation (Documentation(info="<html>
 <p>Converts a power from Btu per hour to watts: <code>y = u*1055.0558526/3600</code>. The Btu is that of the International Table, 1055.05585262 J.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Power_W/from_btu_hr.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end from_btu_hr;

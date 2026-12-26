@@ -17,5 +17,6 @@ algorithm
 <ul>
 <li><code>n</code> is the number of radii, which is one more than the number of rings, and at least 2.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/radialspace.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end radialspace;

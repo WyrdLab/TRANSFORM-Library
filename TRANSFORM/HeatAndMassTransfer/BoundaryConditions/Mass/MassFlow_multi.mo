@@ -59,5 +59,6 @@ equation
 <li>Element <code>i</code> has to be the same substance here and in the connected component.</li>
 <li>With <code>use_port = true</code> the values come from the input <code>n_flow_ext</code>, and the parameter is ignored.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/MassFlow_multi.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"));
 end MassFlow_multi;

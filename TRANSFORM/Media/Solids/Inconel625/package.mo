@@ -31,5 +31,6 @@ annotation (Documentation(info="<html>
 </ul>
 <h4>References</h4>
 <p>[SpecialMetals] Special Metals. <i>INCONEL alloy 625</i>. Product bulletin.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Inconel625.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end Inconel625;

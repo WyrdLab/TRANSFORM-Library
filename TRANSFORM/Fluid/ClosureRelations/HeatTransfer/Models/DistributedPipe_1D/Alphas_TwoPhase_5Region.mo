@@ -113,5 +113,6 @@ equation
 <li>After dryout the vapor coefficient is too high, so the wall comes out too cold.</li>
 <li>The other limits are those of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_5Region\">the model of the same kind for several surfaces</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D/Alphas_TwoPhase_5Region.html\">Wall heat transfer of a boiling fluid in pipes</a> (web page).</p>
 </html>"));
 end Alphas_TwoPhase_5Region;

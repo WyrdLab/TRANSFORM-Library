@@ -26,5 +26,6 @@ equation
 <p>Round pipe, or a pipe of slightly irregular section that is treated as round. Give either the diameter or, with <code>use_Dimension = false</code>, the flow area and the wetted perimeter.</p>
 <p>The factors on the laminar and the turbulent friction factor of a round pipe are 1 unless <code>k_lam</code> and <code>k_turb</code> are set.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_Geometry_PipeLoss_Circle.jpg\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/Circle.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end Circle;

@@ -15,5 +15,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Williams2006a] Williams, D. F., Toth, L. M. and Clarno, K. T. <i>Assessment of Candidate Molten Salt Coolants for the Advanced High-Temperature Reactor (AHTR)</i>. ORNL/TM-2006/12, 2006.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/FLiNaK/Utilities/lambda_T.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end lambda_T;

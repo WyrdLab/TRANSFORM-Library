@@ -114,5 +114,6 @@ algorithm
   dm_flow_ddp_fric := crossArea/diameter*mu*dRe_ddp;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Mass flow rate by the equations of <code>dp_MFLOW</code> and its derivative with respect to the friction pressure loss: the inside of <code>dp_MFLOW_staticHead</code>, which needs the slope where it joins the two flow directions.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_MSLDetailed/Internal/m_flow_of_dp_fric.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end m_flow_of_dp_fric;

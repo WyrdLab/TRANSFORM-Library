@@ -41,6 +41,7 @@ defaultComponentName="offTim",
 <ul>
 <li>For the time since a trip or a start, connect a signal that becomes <i>false</i> at this event.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/OffTimer.html\">Timers and hold blocks</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

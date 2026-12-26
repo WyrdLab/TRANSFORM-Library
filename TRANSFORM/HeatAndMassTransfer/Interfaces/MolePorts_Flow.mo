@@ -4,6 +4,7 @@ connector MolePorts_Flow
   extends MolePort;
   annotation (Documentation(info="<html>
 <p>Array form of <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Interfaces.MolePort_Flow\">MolePort_Flow</a>, with a tall icon that gives room for several connections.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/MolePorts_Flow.html\">Connectors</a> (web page).</p>
 </html>"),
     defaultComponentName="molePorts_a",
        Icon(coordinateSystem(

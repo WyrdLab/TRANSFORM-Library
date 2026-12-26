@@ -75,5 +75,6 @@ equation
 <li>The grid has no inertia: its frequency follows the power at once.</li>
 <li>There is no limit on the power and no message for a frequency far from the nominal one.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Grid.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"));
 end Grid;

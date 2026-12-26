@@ -32,5 +32,6 @@ algorithm
 <h4>References</h4>
 <p>[Olver2010] Olver, F. W. J. et al. (eds.) <i>NIST Handbook of Mathematical Functions</i>. Cambridge University Press, 2010.</p>
 <p>Lecture notes of H. Haber, http://scipp.ucsc.edu/~haber/ph116A/psifun_11.pdf</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/psi.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end psi;

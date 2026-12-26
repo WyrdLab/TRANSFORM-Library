@@ -154,5 +154,6 @@ equation
 <li>The correlation of the post-CHF coefficient is for 34 to 215 bar. Below that range it is an extrapolation, and below about 10 bar one of its factors is held: set <code>alphas_PostCHF</code> there.</li>
 <li>Only the first elements of <code>HT_smooth</code> and <code>HT_width</code> have an effect. The others are kept so that models still translate, and go in 2.0.0.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html\">Wall heat transfer of a boiling fluid in pipes</a> (web page).</p>
 </html>"));
 end Alphas_TwoPhase_4Region;

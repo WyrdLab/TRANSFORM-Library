@@ -232,5 +232,6 @@ equation
 <li>The pipe has no start values of its own: at the start its contents change linearly between what arrives at the two ports. The outlet therefore starts with the temperature of the component behind it.</li>
 <li>In OpenModelica 1.27 the simulation can stop when the flow turns after it has flushed the pipe many times, or near rest. Just after a turn, the values that leave at a port can also be wrong by orders of magnitude at a single output point; the simulation goes on correctly. Both come from the operator <code>spatialDistribution</code> itself and depend on the tolerance: another one, such as 1e-8, can help.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/TransportDelayPipe.html\">Pipe with transport delay</a> (web page).</p>
 </html>"));
 end TransportDelayPipe;

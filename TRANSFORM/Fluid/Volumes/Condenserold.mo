@@ -262,6 +262,7 @@ equation
 <li>Set <code>alpha</code>, the heat transfer coefficient at the outside of the tubes: its default is only a placeholder.</li>
 <li><code>level</code> and <code>level_start</code> count from the bottom of the cylinder and are negative while the liquid stays in the hotwell.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Condenserold.html\">Condenser with coolant tubes</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(
         preserveAspectRatio=false,

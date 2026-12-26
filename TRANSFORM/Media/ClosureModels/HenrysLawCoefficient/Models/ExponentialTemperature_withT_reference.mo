@@ -37,5 +37,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Henry's law coefficient that depends on temperature by <code>kHs = kH0*exp(B*(T - T_reference))</code>, for a fit made from a reference temperature. <a href=\"modelica://TRANSFORM.Media.ClosureModels.HenrysLawCoefficient.Models.ExponentialTemperature\">ExponentialTemperature</a> is the same without it, and its page lists the rows of the data table. These rows need <code>T_reference = 0</code>, the default.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/HenrysLawCoefficient/Models/ExponentialTemperature_withT_reference.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ExponentialTemperature_withT_reference;

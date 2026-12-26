@@ -24,5 +24,6 @@ Nu = 4.496*(-16.15 + 24.96*PDratio - 8.55*PDratio^2)*(max(Pe, 150)/150)^0.3
 </ul>
 <h4>References</h4>
 <p>[Waltar2012] Waltar, A. E., Todd, D. R. and Tsvetkov, P. V. <i>Fast Spectrum Reactors</i>. Springer, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_modifiedSchad.html\">Nusselt numbers of liquid metals</a> (web page).</p>
 </html>"));
 end Nu_modifiedSchad;

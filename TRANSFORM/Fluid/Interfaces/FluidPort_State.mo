@@ -31,5 +31,6 @@ connector FluidPort_State
 <li><a href=\"modelica://TRANSFORM.Fluid.Interfaces.FluidPort_Flow\">FluidPort_Flow</a> has the same variables and differs only in its look, so the tool does not check that the right kinds are connected. <a href=\"modelica://TRANSFORM.UsersGuide.Connectors\">Connectors</a> explains which ones belong together.</li>
 <li>It also connects to the ports of <code>Modelica.Fluid</code> components, if both use the same medium.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Interfaces/FluidPort_State.html\">Connectors</a> (web page).</p>
 </html>"));
 end FluidPort_State;

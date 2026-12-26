@@ -9,5 +9,6 @@ algorithm
   Sh := alphaM.*D./D_ab;
   annotation (Documentation(info="<html>
 <p>Dimensionless mass transfer coefficient, <code>Sh = alphaM*D/D_ab</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/SherwoodNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end SherwoodNumber;

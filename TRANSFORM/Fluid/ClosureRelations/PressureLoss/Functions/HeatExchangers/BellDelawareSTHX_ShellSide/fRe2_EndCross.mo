@@ -73,5 +73,6 @@ algorithm
      + Re*Re_pos*epsilon*n_MRE*df_B;
   annotation (Documentation(info="<html>
 <p>Friction of the cross flow through the tube bundle between a tube sheet and the next baffle, by the Bell-Delaware method in the form of the VDI Heat Atlas. The equations, their range and the meaning of the dimensions are on the page of the package.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/fRe2_EndCross.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end fRe2_EndCross;

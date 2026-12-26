@@ -102,5 +102,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Shell and tube sides of a heat exchanger, divided into the same number of volumes. The tube-side values are those of one tube, the shell-side values those of the whole shell with all <code>nTubes</code> tubes in it. In counter flow the first shell volume lies next to the last tube volume; the exchanger sets <code>counterCurrent</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/GenericHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end GenericHX;

@@ -53,5 +53,6 @@ equation
 <ul>
 <li>The elements of <code>SF_start</code> should add up to 1 and those of <code>dSF</code> to 0. The run stops with a message when the sum of both differs from 1 by more than rounding, so divide a shape of rounded numbers by its sum. Only this sum is checked: a negative share gives no message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/ShapeFactor.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end ShapeFactor;

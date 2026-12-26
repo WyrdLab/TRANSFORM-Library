@@ -20,5 +20,6 @@ algorithm
 <p>Area through which fluid leaks past one single-segmental baffle [Gaddis2010, pp. 1092-1105]: <code>pi/4*(D_i^2 - D_l^2)*(1 - gamma/(2*pi))</code> to the shell and <code>(n_T - n_W/2)*pi/4*(d_B^2 - d_o^2)</code> to the tubes that pass through the baffle.</p>
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Functions/crossArea_BaffleGaps.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end crossArea_BaffleGaps;

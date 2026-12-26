@@ -49,5 +49,6 @@ equation
 <ul>
 <li>The shares must add up to 1. With another sum the volumes together make more or less than the total power. A warning says so from a difference of 0.001 on.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/PowerProfiles/GenericPowerProfile.html\">Power profile from given shares</a> (web page).</p>
 </html>"));
 end GenericPowerProfile;

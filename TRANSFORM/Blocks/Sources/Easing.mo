@@ -46,5 +46,6 @@ equation
     Documentation(info="<html>
 <p>Smooth step from <code>offset + neg</code> to <code>offset + pos</code>. It begins at <code>startTime</code> and takes <code>2*dt</code>, with <code>dt</code> greater than zero; its shape is chosen with <code>Easing</code>. The shapes <code>Back</code> and <code>Elastic</code> go beyond one or both end values: do not use them for a value with a limit, such as a valve opening.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/easing.jpg\" alt=\"Shapes of the easing functions\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Sources/Easing.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end Easing;

@@ -35,5 +35,6 @@ Properties have been calculated based on a weighted average basis between T_min 
 <li>Below 850 K and above 1050 K the run stops with a message.</li>
 <li>The density does not change with temperature, so there is no natural circulation. <a href=\"modelica://TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT\">LinearFLiBe_pT</a> has it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/FLiBe/ConstantPropertyLiquidFLiBe.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end ConstantPropertyLiquidFLiBe;

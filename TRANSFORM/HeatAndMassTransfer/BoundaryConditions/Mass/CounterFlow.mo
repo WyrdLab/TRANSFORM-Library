@@ -49,5 +49,6 @@ port_a[n + 1 - i] joined to port_b[i]       counterCurrent = true
 <ul>
 <li>Set <code>n</code> to the number of volumes and <code>nC</code> to the number of substances; they do not follow from the connections. The order of the substances is never changed.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/CounterFlow.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"));
 end CounterFlow;

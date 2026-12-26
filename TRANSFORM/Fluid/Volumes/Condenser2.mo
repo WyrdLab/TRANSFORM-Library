@@ -259,6 +259,7 @@ equation
 <li>Always set <code>alphaInt_WExt</code>, as in <code>Condenser</code>.</li>
 <li>The coefficient inside the tubes comes from a correlation for single-phase flow.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Condenser2.html\">Condenser with coolant tubes</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}})));

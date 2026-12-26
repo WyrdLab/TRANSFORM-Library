@@ -158,5 +158,6 @@ equation
 <li>A wall with mass (<code>d_wall</code>, <code>cp_wall</code>) starts at <code>Twall_start</code>, 293.15 K unless given, with <code>energyDynamics = FixedInitial</code>, and then takes heat from a hotter fluid until it is warm.</li>
 <li><code>BaseClasses.PartialVolume_wlevel</code> says what the start options fix.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Deaerator.html\">Deaerator</a> (web page).</p>
 </html>"));
 end Deaerator;

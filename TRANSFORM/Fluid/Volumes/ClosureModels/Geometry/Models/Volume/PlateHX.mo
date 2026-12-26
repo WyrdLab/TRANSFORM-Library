@@ -34,5 +34,6 @@ surfaceArea_total = L*W*(2*nParallel - nAreas_NoHT)</pre>
 <ul>
 <li>The plates are flat: chevrons and other patterns, which enlarge the area, are not included.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Volume/PlateHX.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end PlateHX;

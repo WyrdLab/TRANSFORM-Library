@@ -38,5 +38,6 @@ C3 = (z - 1)/2*deltax^(z - 3)</pre>
 <li><code>deltax</code> must not be zero. Its sign does not matter.</li>
 <li><code>z</code> must be greater than 0. Above 3 the power itself is flat enough at zero and is used there too.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regExponent_cinterp.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regExponent_cinterp;

@@ -20,5 +20,6 @@ equation
 <ul>
 <li>With <code>r_in = 0</code> the cylinder is solid, and <code>R</code> joins its centerline temperature to its surface temperature for heat generated uniformly inside it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Cylinder.html\">Conduction and contact resistances</a> (web page).</p>
 </html>"));
 end Cylinder;

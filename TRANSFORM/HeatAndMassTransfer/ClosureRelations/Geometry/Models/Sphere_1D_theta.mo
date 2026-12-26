@@ -115,5 +115,6 @@ l_theta = r_m*sin(phi_m)*dtheta
 <li>In a whole circle, connect <code>port_a1</code> to <code>port_b1</code>, volume by volume. With these ports open, no heat flows between the last sector and the first.</li>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Sphere_1D_theta.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Sphere_1D_theta;

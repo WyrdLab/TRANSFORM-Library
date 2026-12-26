@@ -19,5 +19,6 @@ record Option1 "Calculate: T_1_cold, T_2_hot, Q_flow, epsilon, NTU"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Choice for <a href=\"modelica://TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU\">Sizing_EffectivenessNTU</a> when the heat exchanger is known: given are both inlet temperatures, both mass flow rates, the heat transfer coefficient and the area; calculated are both outlet temperatures, the heat flow rate, the effectiveness and NTU. This is for stream 1 as the hotter one; with <code>hotStream1 = false</code> the given temperatures are the outlets and the calculated ones the inlets.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Sizing/Records/EffectivenessNTU_CalcType/Option1.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end Option1;

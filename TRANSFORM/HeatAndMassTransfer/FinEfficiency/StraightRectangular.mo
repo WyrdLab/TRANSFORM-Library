@@ -20,5 +20,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Efficiency of a flat fin of constant thickness on a flat wall. No heat leaves at the tip and the narrow side edges, and <code>surfaceArea</code> leaves them out. To include the tip, add half the thickness to <code>L</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/StraightRectangular.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end StraightRectangular;

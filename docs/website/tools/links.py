@@ -10,7 +10,7 @@ for f,p in P.items():
     for c in p['classes']:
         q=plan.path(c); raw=open(q,'rb').read(); t=raw.decode('utf-8'); nl='\r\n' if '\r\n' in t else '\n'
         # the documentation of the class itself is the last one in the file; functions inside a package have their own
-        M=list(re.finditer(r'Documentation\(\s*info\s*=\s*"((?:[^"\\]|\\.)*)"',t))
+        M=list(re.finditer(r'Documentation\(\s*(?:revisions\s*=\s*"(?:[^"\\]|\\.)*"\s*,\s*)?info\s*=\s*"((?:[^"\\]|\\.)*)"',t))
         if not M: n['no_help'].append(c); continue
         m=M[-1]; i=m[1]; line=f'<p>Equations, use, example and checks: <a href=\\"{BASE}{c.replace(".","/")}.html\\">{title}</a> (web page).</p>'
         bare=LINE.sub('',i); k=bare.rfind('</html>'); new=(bare[:k].rstrip()+nl+line+nl+bare[k:]) if k>=0 else bare.rstrip()+nl+line+nl

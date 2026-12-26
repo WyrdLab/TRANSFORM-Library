@@ -14,5 +14,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Williams2006b] Williams, D. F. <i>Assessment of Candidate Molten Salt Coolants for the NGNP/NHI Heat-Transfer Loop</i>. ORNL/TM-2006/69, 2006.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaFZrF4/Utilities/d_T.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end d_T;

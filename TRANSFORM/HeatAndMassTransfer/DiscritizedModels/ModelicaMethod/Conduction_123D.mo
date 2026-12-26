@@ -632,5 +632,6 @@ Q_flow = lambda*A*(T_a - T_b)/l
 <li><code>use_dim1</code>, <code>use_dim2</code> and <code>use_dim3</code> choose the dimensions along which heat flows. Without one, the volumes that lie side by side in that dimension exchange no heat and have no ports there.</li>
 <li><code>Q_gen</code> is the heat generated in each volume, for all parallel components together.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ModelicaMethod/Conduction_123D.html\">Heat conduction built from volumes and resistances (older models)</a> (web page).</p>
 </html>"));
 end Conduction_123D;

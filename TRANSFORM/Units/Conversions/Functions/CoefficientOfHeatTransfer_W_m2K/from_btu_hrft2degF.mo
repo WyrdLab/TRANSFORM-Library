@@ -6,5 +6,6 @@ algorithm
   y := u*5.678263398;
   annotation (Documentation(info="<html>
 <p>Converts a heat transfer coefficient from Btu/(h.ft2.degF) to W/(m2.K): <code>y = u*5.678263398</code>. The Btu is that of the International Table, 1055.05585262 J.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/CoefficientOfHeatTransfer_W_m2K/from_btu_hrft2degF.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end from_btu_hrft2degF;

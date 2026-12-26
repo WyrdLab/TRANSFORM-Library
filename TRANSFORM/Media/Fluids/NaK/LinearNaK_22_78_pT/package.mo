@@ -42,5 +42,6 @@ package LinearNaK_22_78_pT "NaK | NaK 22%-78% | Linear compressibility"
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaK/LinearNaK_22_78_pT.html\">Liquid sodium, sodium-potassium and lead-lithium</a> (web page).</p>
 </html>"));
 end LinearNaK_22_78_pT;

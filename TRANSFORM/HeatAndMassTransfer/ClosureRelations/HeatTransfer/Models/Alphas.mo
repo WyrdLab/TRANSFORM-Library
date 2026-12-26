@@ -19,5 +19,6 @@ equation
 <pre>
 Nu = alpha*dimension/lambda
 </pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Alphas.html\">Heat transfer models for a convection resistance</a> (web page).</p>
 </html>"));
 end Alphas;

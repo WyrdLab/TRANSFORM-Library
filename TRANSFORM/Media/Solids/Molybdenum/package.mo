@@ -52,5 +52,6 @@ package Molybdenum "Mo: Molybdenum"
 <p>[TPRC] Touloukian, Y. S. et al. <i>Thermophysical Properties of Matter, The TPRC Data Series</i>, 1970-1971.</p>
 <p>[Chase1998] Chase, M. W. <i>NIST-JANAF Thermochemical Tables</i>, 4th edition. J. Phys. Chem. Ref. Data, Monograph 9, 1998.</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Molybdenum.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end Molybdenum;

@@ -7,5 +7,6 @@ record DistributedVolume_solid3D "Material and start temperatures of a 3-D discr
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Material and start temperatures of a solid divided in three directions. The port temperatures are <code>T_reference</code> of the material by default, and every volume starts at their mean.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/Records/InitialConditions/DistributedVolume_solid3D.html\">Connectors</a> (web page).</p>
 </html>"));
 end DistributedVolume_solid3D;

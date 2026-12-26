@@ -41,5 +41,6 @@ equation
 <li>Give <code>val</code>, or set <code>use_port = true</code> and connect <code>u</code>.</li>
 <li><code>unitLabel</code> is only text: the number is shown in the unit in which it is given, so a pressure in Pa needs a factor to be shown in bar.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/displayReal.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end displayReal;

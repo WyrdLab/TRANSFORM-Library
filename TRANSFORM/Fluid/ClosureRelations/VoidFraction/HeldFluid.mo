@@ -108,5 +108,6 @@ U = m*u + V*us_slip</pre>
 <li>Without slip, in subcooled liquid and in superheated vapor both results are zero.</li>
 <li>The tools differentiate the void fraction with respect to time. A slip ratio that depends on the mass flow rate can therefore fail to translate, or make it a state.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/VoidFraction/HeldFluid.html\">Void fraction</a> (web page).</p>
 </html>"));
 end HeldFluid;

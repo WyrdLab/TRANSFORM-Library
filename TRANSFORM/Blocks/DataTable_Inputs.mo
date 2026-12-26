@@ -36,5 +36,6 @@ block DataTable_Inputs
             100,100}})),
     Documentation(info="<html>
 <p>The same as <a href=\"modelica://TRANSFORM.Blocks.DataTable\">DataTable</a>, but the values may change during a run.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/DataTable_Inputs.html\">Tables of values</a> (web page).</p>
 </html>"));
 end DataTable_Inputs;

@@ -9,5 +9,6 @@ algorithm
   Pr := mu.*cp./lambda;
   annotation (Documentation(info="<html>
 <p>Ratio of momentum diffusivity to thermal diffusivity, <code>Pr = mu*cp/lambda</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/PrandtlNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end PrandtlNumber;

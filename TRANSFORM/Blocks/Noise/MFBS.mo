@@ -79,5 +79,6 @@ equation
 <li>The weights must add up to more than zero: the sequence begins with the upper level.</li>
 <li>Every change is an event, and there are at most <code>2*max(harmonics)</code> of them in a period.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Noise/MFBS.html\">Test signals with two or three levels</a> (web page).</p>
 </html>"));
 end MFBS;

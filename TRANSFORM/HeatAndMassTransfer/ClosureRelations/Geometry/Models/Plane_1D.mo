@@ -73,5 +73,6 @@ A_3 = dx*dy            each of the two sides at constant z
 <ul>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Plane_1D.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Plane_1D;

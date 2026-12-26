@@ -158,5 +158,6 @@ equation
 <li>A full battery does not charge and an empty one does not discharge: the power at the port is then zero. Read <code>port.W</code>, not the set point, for the actual power, which is negative while the battery supplies power.</li>
 <li>The capacities are in W.h, the stored energy <code>E</code> in J. By default the battery starts full and has no maximum power.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Batteries/SimpleBattery.html\">Battery</a> (web page).</p>
 </html>"));
 end SimpleBattery;

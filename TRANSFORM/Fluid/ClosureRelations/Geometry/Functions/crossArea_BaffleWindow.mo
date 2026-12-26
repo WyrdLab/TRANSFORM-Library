@@ -17,5 +17,6 @@ algorithm
 <p>Area between the shell and the cut edge of a baffle, less the tubes in it [Gaddis2010, pp. 1092-1105]: <code>D_i^2*gamma/8 - (D_l - 2*H)*D_l*sin(gamma/2)/4 - pi/4*d_o^2*n_W/2</code> with the central angle of the cut, <code>gamma = 2*acos(1 - 2*H/D_l)</code>.</p>
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Functions/crossArea_BaffleWindow.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end crossArea_BaffleWindow;

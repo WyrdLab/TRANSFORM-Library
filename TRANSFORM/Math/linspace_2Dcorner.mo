@@ -68,5 +68,6 @@ algorithm
 <tr><td>-3.75</td><td>1.25</td><td>6.25</td></tr>
 <tr><td>-5</td><td>0</td><td>5</td></tr>
 </table>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspace_2Dcorner.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspace_2Dcorner;

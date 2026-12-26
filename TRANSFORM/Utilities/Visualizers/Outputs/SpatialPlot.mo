@@ -61,5 +61,6 @@ model SpatialPlot "Curve in a frame, such as a profile along a pipe"
 <li>Before a run an example curve is shown in the default color; the values and <code>color</code> appear with a result.</li>
 <li>The numbers have no unit. Convert them before, if they should be shown in another unit.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Outputs/SpatialPlot.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end SpatialPlot;

@@ -117,5 +117,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Grimison1937] Grimison, E. D. <i>Correlation and Utilization of New Data on Flow Resistance and Heat Transfer for Cross Flow of Gases over Tube Banks</i>. Transactions of the ASME 59, 583-594, 1937. https://doi.org/10.1115/1.4020557</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/FlowAcrossTubeBundles_Grimison.html\">Heat transfer across a tube bank (Grimison)</a> (web page).</p>
 </html>"));
 end FlowAcrossTubeBundles_Grimison;

@@ -30,5 +30,6 @@ equation
 <li>Set <code>alphaM0</code>: with the default, nothing flows.</li>
 <li>The pressures on the two sides must be set by the components connected there.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/MassTranportCoefficient.html\">Vapor flow to and from a liquid surface</a> (web page).</p>
 </html>"));
 end MassTranportCoefficient;

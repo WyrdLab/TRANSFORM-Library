@@ -726,6 +726,7 @@ equation
     defaultComponentName="pipe",
     Documentation(info="<html>
 <p>Older form of <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> with one heat transfer surface in each volume, kept for existing models. It is to be removed in favor of that model, so use that one in new models. The page of that model explains the balances and the parameters that both have. Side fluid ports and heat conduction in the fluid are only there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe.html\">Pipe with heat transfer</a> (web page).</p>
 </html>", revisions="<html>
 <ul>
 <li><i>5 Dec 2008</i>

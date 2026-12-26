@@ -129,5 +129,6 @@ equation
 <li>The average fuel temperature needs more nodes than the default of 3. In steady solid fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 1 % with 8.</li>
 </ul>
 <p>For hollow fuel, volumes of unequal height, start values and the border between two regions, see <a href=\"modelica://TRANSFORM.Nuclear.FuelModels\">FuelModels</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/FuelModels/Regions_1_FD2DCyl.html\">Fuel rod with one to three layers</a> (web page).</p>
 </html>"));
 end Regions_1_FD2DCyl;

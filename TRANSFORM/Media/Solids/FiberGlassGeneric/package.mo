@@ -47,5 +47,6 @@ package FiberGlassGeneric "Fiber Glass: Generic"
 <h4>References</h4>
 <p>[NCEL1983] Croy, D. E. et al. <i>Handbook of Thermal Insulation Applications</i>. CR 83.005, Naval Civil Engineering Laboratory, 1983.</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/FiberGlassGeneric.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end FiberGlassGeneric;

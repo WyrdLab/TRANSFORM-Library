@@ -8,5 +8,6 @@ algorithm
   annotation (Inline=true,
     Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.PartialSimpleMedium_other.density_T\">density_T</a>: the slope <code>d_T_coef[1]</code> times <code>der_T</code>, the time derivative of the temperature. A tool uses it when it differentiates the property; a model does not call it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/PartialSimpleMedium_other/density_T_der.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end density_T_der;

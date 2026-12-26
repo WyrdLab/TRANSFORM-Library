@@ -50,5 +50,6 @@ UA = surfaceArea/(1/alpha_1 + 1/alpha_2)
 <ul>
 <li>Both coefficients refer to the same area, and the resistance of the wall and of fouling is not included.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/LMTD_HX_A.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end LMTD_HX_A;

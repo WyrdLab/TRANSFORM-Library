@@ -27,6 +27,7 @@ equation
   annotation (defaultComponentName="sensorW",
                      Documentation(info="<html>
 <p>Power that flows from <code>port_a</code> to <code>port_b</code>, without loss; it is negative when it flows the other way. The frequency is the same at both ports.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Sensors/PowerSensor.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"),
     Icon(graphics={
         Text(

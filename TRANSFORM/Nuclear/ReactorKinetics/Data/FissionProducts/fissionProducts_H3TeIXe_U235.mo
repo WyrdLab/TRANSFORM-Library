@@ -37,5 +37,6 @@ record fissionProducts_H3TeIXe_U235
 <h4>References</h4>
 <p>[Stacey2007] Stacey, W. M. <i>Nuclear Reactor Physics</i>. Wiley-VCH, 2007, Chapter 6. Source of the yields and the cross-section, named in the code.</p>
 <p>[ENDF] Brown, D. A., et al. <i>ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library</i>. Nuclear Data Sheets 148, 1, 2018.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/FissionProducts/fissionProducts_H3TeIXe_U235.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end fissionProducts_H3TeIXe_U235;

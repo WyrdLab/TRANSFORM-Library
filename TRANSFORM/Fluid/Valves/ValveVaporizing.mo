@@ -96,6 +96,7 @@ equation
 <ul>
 <li>Give the flow coefficient: <code>Av</code>, or <code>Kv</code> or <code>Cv</code> with <code>CvData</code> set to it. It cannot be calculated from the operating point, so the simulation stops if it is missing.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveVaporizing.html\">Control valves with a flow coefficient</a> (web page).</p>
 </html>",
       revisions="<html>
 <ul>

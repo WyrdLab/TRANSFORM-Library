@@ -71,5 +71,6 @@ equation
 <li>The trace has points at even intervals from <code>t_start</code> to <code>t_end</code>: <code>f</code> points per second, or one every <code>dt</code>. If <code>t_end - t_start</code> is not a multiple of the interval, the interval is adjusted. There are always points at the start and the end. The solver keeps stopping at this interval after <code>t_end</code>.</li>
 <li>The solver stops at every point, so it takes more steps than without the trace, and results of the model can change slightly.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/PlotMap/PlotMap_2D_withTrace.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PlotMap_2D_withTrace;

@@ -51,5 +51,6 @@ package TableBasedTherminol66 "Therminol 66 | polynomials fitted to tables, 0 to
 </ul>
 <h4>References</h4>
 <p>[Solutia1998] Solutia. <i>Therminol 66: High Performance Highly Stable Heat Transfer Fluid</i>. 1998.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Therminol_66/TableBasedTherminol66.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end TableBasedTherminol66;

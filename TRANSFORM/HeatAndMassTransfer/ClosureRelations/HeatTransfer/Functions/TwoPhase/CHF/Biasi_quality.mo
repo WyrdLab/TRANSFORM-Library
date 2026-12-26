@@ -56,5 +56,6 @@ algorithm
 <h4>References</h4>
 <p>[Jauregui2017] Jauregui Chavez, V., Imke, U., Jimenez, J. and Sanchez-Espinoza, V. <i>Implementation and validation of CHF models in the two-phase flow porous media code TWOPORFLOW</i>. 17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-17), 2017. https://publikationen.bibliothek.kit.edu/1000079291</p>
 <p>[Jauregui2022] Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. <i>Implementation and validation of CHF-models in the two-phase porous-media code TWOPORFLOW</i>. Nuclear Engineering and Design 388, 111631, 2022. https://doi.org/10.1016/j.nucengdes.2021.111631</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/CHF/Biasi_quality.html\">Critical heat flux and dryout quality</a> (web page).</p>
 </html>"));
 end Biasi_quality;

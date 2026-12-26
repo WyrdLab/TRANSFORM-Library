@@ -32,5 +32,6 @@ algorithm
 <ul>
 <li>The result can be above 1, where no quality is critical, or below 0, where the heat flux is critical already in subcooled water.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/CHF/EPRI_quality.html\">Critical heat flux and dryout quality</a> (web page).</p>
 </html>"));
 end EPRI_quality;

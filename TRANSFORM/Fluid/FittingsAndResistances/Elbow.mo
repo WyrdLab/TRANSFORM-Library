@@ -56,5 +56,6 @@ equation
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
 <p>Cross-checked against: Bell, C. <i>fluids</i>, <code>fluids.fittings.bend_rounded</code> (method \"Rennels\").</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Elbow.html\">Pipe bends</a> (web page).</p>
 </html>"));
 end Elbow;

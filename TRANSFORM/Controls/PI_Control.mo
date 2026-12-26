@@ -41,6 +41,7 @@ equation
 <li>The state <code>x</code> is the plain time integral of the control error, while that of <code>PI_Control2</code> is already divided by <code>Ti</code>: <code>xi_start</code> there corresponds to <code>x_start/Ti</code> here.</li>
 <li>A steady state start needs a control error of zero at the start, which other start values can contradict; see <a href=\"modelica://Modelica.Blocks.Continuous\">Modelica.Blocks.Continuous</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/PI_Control.html\">P and PI controllers without limits, and on-off control of a tank</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={

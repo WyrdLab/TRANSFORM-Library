@@ -24,5 +24,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Serghides1984] Serghides, T. K. <i>Estimate friction factor accurately</i>. Chemical Engineering 91(5), 63-64, 1984.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/fRe2_Turbulent_Local_Developed_Serghides.html\">Friction factors of pipes and ducts</a> (web page).</p>
 </html>"));
 end fRe2_Turbulent_Local_Developed_Serghides;

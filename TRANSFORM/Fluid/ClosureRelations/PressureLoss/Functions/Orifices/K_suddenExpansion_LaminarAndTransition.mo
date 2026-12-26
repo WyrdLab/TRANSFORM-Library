@@ -82,5 +82,6 @@ algorithm
 <h4>References</h4>
 <p>[Idelchik1966] Idelchik, I. E. <i>Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction</i>. AEC-tr-6630, U.S. Atomic Energy Commission, 1966.</p>
 <p>[Idelchik2007] Idelchik, I. E. and Ginevskiy, A. S. <i>Handbook of Hydraulic Resistance</i>. Begell House, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Orifices/K_suddenExpansion_LaminarAndTransition.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end K_suddenExpansion_LaminarAndTransition;

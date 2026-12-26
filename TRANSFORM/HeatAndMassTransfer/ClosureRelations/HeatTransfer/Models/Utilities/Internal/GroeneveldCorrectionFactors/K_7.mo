@@ -41,5 +41,6 @@ alpha = x_abs*rho_lsat/(x_abs*rho_lsat + (1 - x_abs)*rho_vsat)</pre>
 <p><code>(1 - x_abs)/(1 - alpha)</code> is written as <code>(x_abs*rho_lsat + (1 - x_abs)*rho_vsat)/rho_vsat</code>. It is the same number and has the value <code>rho_lsat/rho_vsat</code> at <code>x_abs = 1</code>, where the first form is 0/0.</p>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Utilities/Internal/GroeneveldCorrectionFactors/K_7.html\">Critical heat flux from the 2006 look-up table</a> (web page).</p>
 </html>"));
 end K_7;

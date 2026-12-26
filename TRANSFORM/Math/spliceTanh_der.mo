@@ -34,5 +34,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Derivative of spliceTanh. See spliceTanh.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/spliceTanh_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end spliceTanh_der;

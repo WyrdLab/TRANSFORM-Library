@@ -68,5 +68,6 @@ f(inputs)"),
 <pre>dp/d = A*(m_flow_ref/d)^2 + B*(m_flow_ref/d)*(y/omega_RPM_nom) + C*(y/omega_RPM_nom)^2</pre>
 <p>The head curve needs at least three different flows. If no speed gives the pressure rise, for example a negative one without flow, the run stops.</p>
 <p>For pumps in parallel, <code>m_flow_ref</code> is the flow of one pump. Give the <code>dp</code> that belongs to the wanted flow, not the present one of the pump.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/FeedForward/getRPM_centrifugalPump.html\">Pump speed and valve opening for a wanted flow</a> (web page).</p>
 </html>"));
 end getRPM_centrifugalPump;

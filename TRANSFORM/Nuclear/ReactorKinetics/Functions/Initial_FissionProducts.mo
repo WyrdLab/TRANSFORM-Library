@@ -82,5 +82,6 @@ mCs[j] = (F*yield[j] + sum(lambda[i]*parents[j,i]*mCs[i], i &lt;&gt; j))/(lambda
 <li>A product that neither decays nor absorbs neutrons has no equilibrium: the result is 0.</li>
 <li>Atoms lost by absorption do not become another product.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Functions/Initial_FissionProducts.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end Initial_FissionProducts;

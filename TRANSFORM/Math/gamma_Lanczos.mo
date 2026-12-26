@@ -49,5 +49,6 @@ algorithm
 <p>Below 0.5 the function uses the reflection <code>gamma(z)*gamma(1 - z) = pi/sin(pi*z)</code>.</p>
 <h4>References</h4>
 <p>[WikipediaLanczos] Wikipedia, <i>Lanczos approximation</i>, https://en.wikipedia.org/wiki/Lanczos_approximation.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/gamma_Lanczos.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end gamma_Lanczos;

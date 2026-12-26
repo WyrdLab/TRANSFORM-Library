@@ -77,5 +77,6 @@ algorithm
           pattern=LinePattern.Dash),
         Line(points={{-52,-18}}, color={0,0,0})}), Documentation(info="<html>
 <p>Vessel with a cylinder between two caps. The caps are full hemispheres, so they add <code>r_1</code> and <code>r_3</code> to the height of the vessel.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/Traditional.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end Traditional;

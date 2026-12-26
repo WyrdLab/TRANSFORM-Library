@@ -45,5 +45,6 @@ Corner: crossArea = gap_PW^2 - pi*r^2/4,        perimeter = 2*gap_PW + pi*r/2
 <li>The pitch must not be smaller than the pin diameter (not used by <code>Corner</code>), and <code>gap_PW</code>, from the pin center to the wall, not smaller than the radius (not used by <code>Center</code>).</li>
 <li><code>channelType</code> fixes <code>nPins</code>. For a core of pins without ducts take <code>Center</code>, with the number of heated pins as <code>nParallel</code> of the core model.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ClosureRelations/Geometry/Models/CoreSubchannels/SquareSubChannel.html\">Geometry of a coolant channel between fuel rods</a> (web page).</p>
 </html>"));
 end SquareSubChannel;

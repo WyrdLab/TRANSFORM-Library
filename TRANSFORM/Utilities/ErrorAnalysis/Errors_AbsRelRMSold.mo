@@ -106,5 +106,6 @@ equation
     Documentation(info="<html>
 <p>Obsolete: use <a href=\"modelica://TRANSFORM.Utilities.ErrorAnalysis.AbsRelRMS\">AbsRelRMS</a>, which gives the same errors as a function. In this model <code>passedTest</code> can fail, depending on <code>errorExpected</code>.</p>
 <p>Where <code>abs(x_2[i])</code> is not above <code>tolerance</code> times the machine precision, the relative error is <code>x_1[i]</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/ErrorAnalysis/Errors_AbsRelRMSold.html\">Checks, errors and text output</a> (web page).</p>
 </html>"));
 end Errors_AbsRelRMSold;

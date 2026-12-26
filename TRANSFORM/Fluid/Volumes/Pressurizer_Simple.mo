@@ -352,5 +352,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Frick2018] Frick, K. <i>Modeling and Design of a Sensible Heat Thermal Energy Storage System for Small Modular Reactors</i>. North Carolina State University, 2018.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Pressurizer_Simple.html\">Pressurizer</a> (web page).</p>
 </html>"));
 end Pressurizer_Simple;

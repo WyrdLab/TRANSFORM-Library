@@ -80,5 +80,6 @@ equation
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
 <p>[Tanabe1984] Tanabe, T., Yamanishi, Y., Sawada, K. and Imoto, S. <i>Hydrogen Transport in Stainless Steels</i>. Journal of Nuclear Materials 122 &amp; 123, 1568-1572, 1984.</p>
 <p>[Causey2012] Causey, R. A., Karnesky, R. A. and San Marchi, C. <i>Tritium Barriers and Tritium Diffusion in Fusion Reactors</i>. In: Konings, R. J. M. (Ed.), Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/MassDiffusionCoefficient/Models/ArrheniusEquation.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ArrheniusEquation;

@@ -352,5 +352,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>A <a href=\"modelica://TRANSFORM.HeatExchangers.Simple_HX\">Simple_HX</a> with <code>UA</code> calculated from the area and a heat transfer coefficient for each fluid. Its notes on <code>nV</code> and on the pressure drop hold here too. Both coefficients refer to the same <code>surfaceArea</code>, and the resistance of the wall and of fouling is not included.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Simple_HX_A.html\">Heat exchanger with given conductance and stored heat</a> (web page).</p>
 </html>"));
 end Simple_HX_A;

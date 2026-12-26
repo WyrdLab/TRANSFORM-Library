@@ -12,5 +12,6 @@ equation
 <ul>
 <li>The heat transfer coefficient and the Nusselt number are reported as infinite. Do not use them in other equations.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Ideal.html\">Heat transfer models for a convection resistance</a> (web page).</p>
 </html>"));
 end Ideal;

@@ -223,5 +223,6 @@ Q_flow = epsilon*C_min*(T_in_1 - T_in_2)
 <li><code>Crossflow</code> asks whether the stream with the smaller or the larger heat capacity rate is mixed, not which side. Set it for the rates of your case; it does not follow if the rates change places.</li>
 <li>Give either <code>UA</code>, or <code>U</code> and <code>surfaceArea</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/EffectivenessNTU_HX.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end EffectivenessNTU_HX;

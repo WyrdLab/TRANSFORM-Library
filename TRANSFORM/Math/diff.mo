@@ -10,5 +10,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Differences between neighboring elements: <code>y[i] = u[i+1] - u[i]</code>. The result has one element less than <code>u</code>.</p>
 <p>For <code>u = {1,2,5,10,20}</code> the result is <code>{1,3,5,10}</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/diff.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end diff;

@@ -51,5 +51,6 @@ algorithm
 <li>A negative order stops the run with a message.</li>
 <li>The function grows with <code>exp(abs(x))</code>. For the order 0 the result is infinite above <code>abs(x) = 713.9</code>, without a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/besselI.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end besselI;

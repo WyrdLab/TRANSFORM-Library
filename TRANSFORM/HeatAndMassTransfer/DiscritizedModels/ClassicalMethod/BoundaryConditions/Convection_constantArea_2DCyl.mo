@@ -147,5 +147,6 @@ equation
         Line(points={{54,34},{74,24}}, color={191,0,0})}),
     Documentation(info="<html>
 <p>Convection at one face of a cylinder, with the area of each node calculated from the dimensions. The nodes have to be evenly spaced; for other spacings use <code>Convection_FD</code> with the area of each node.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/BoundaryConditions/Convection_constantArea_2DCyl.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end Convection_constantArea_2DCyl;

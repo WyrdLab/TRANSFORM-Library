@@ -46,5 +46,6 @@ package AlloyN "AlloyN: Material properties for Alloy-N (R)"
 <h4>References</h4>
 <p>[Haynes] Haynes International. <i>HASTELLOY N alloy</i>. Brochure H-2052.</p>
 <p>[GeorgiaTech] Georgia Institute of Technology. <i>Thermophysical Properties Database of Gen3 CSP Materials: Hastelloy N</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/AlloyN.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end AlloyN;

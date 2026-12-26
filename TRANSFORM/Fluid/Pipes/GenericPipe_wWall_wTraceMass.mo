@@ -413,5 +413,6 @@ Icon(coordinateSystem(preserveAspectRatio=false), graphics={
 <li>The concentration jumps between the fluid and the wall, as <code>Ka</code>, <code>Kb</code> and <code>nb</code> describe; <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface\">SolubilityInterface</a> has the equation.</li>
 <li>The wall counts the substances in moles per volume, the fluid per mass of fluid. Set <code>MMs</code> in <code>TraceMassTransfer</code> to convert between the two.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_wWall_wTraceMass.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"));
 end GenericPipe_wWall_wTraceMass;

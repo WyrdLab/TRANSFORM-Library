@@ -42,5 +42,6 @@ package EngineOilUnused "Engine Oil: Generic | Unused"
 <li><span style=\"font-family: sans-serif; background-color: #ffffff;\">Bejan, A., 2004, Convection Heat Transfer, 3rd ed., John Wiley &AMP; Sons, New York, NY.</span></li>
 <li><span style=\"font-family: sans-serif; background-color: #ffffff;\">Faghri Amir , Zhang Yuwen , Howell John, 2010, Advanced Heat and Mass Transfer, Global Digital Press, Columbia, MO</span></li>
 </ol>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Incompressible/EngineOilUnused.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end EngineOilUnused;

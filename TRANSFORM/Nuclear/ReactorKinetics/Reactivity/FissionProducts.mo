@@ -204,5 +204,6 @@ equation
 <p>The model gives the additional substances, such as boron in the coolant beside the fuel, the neutron flux of the fuel. Their reactivity is <code>-sigmasA_add*mCs_add/(nu_bar*SigmaF*V)</code>, with the same fuel volume <code>V</code>: it depends on the number of atoms, not on the volume that holds them.</p>
 <h4>Use</h4>
 <p>Give <code>V_start</code> and <code>SigmaF_start</code> of the fuel and <code>Q_fission_start</code>, the power at the start; the defaults belong to no reactor. The shares <code>fissionSources_start</code> and each row of <code>fissionTypes_start</code> must add up to 1; a warning says when they do not.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Reactivity/FissionProducts.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end FissionProducts;

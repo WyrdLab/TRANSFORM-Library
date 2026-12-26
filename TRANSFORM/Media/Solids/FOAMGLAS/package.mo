@@ -42,5 +42,6 @@ annotation (Documentation(info="<html>
 </ul>
 <h4>References</h4>
 <p>[Owens] Owens Corning. <i>FOAMGLAS ONE insulation</i>, data sheet. https://www.foamglas.com/en-us/products/blocks/one-standard-us</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/FOAMGLAS.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end FOAMGLAS;

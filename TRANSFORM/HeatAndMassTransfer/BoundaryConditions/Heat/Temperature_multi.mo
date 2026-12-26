@@ -58,6 +58,7 @@ equation
 <li>With <code>use_port = true</code> the value comes from the input <code>T_ext</code> in K, and the parameter is ignored.</li>
 <li>Do not connect it directly to a volume with a fixed start temperature or to another fixed temperature. Put a resistance between them.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/Temperature_multi.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end Temperature_multi;

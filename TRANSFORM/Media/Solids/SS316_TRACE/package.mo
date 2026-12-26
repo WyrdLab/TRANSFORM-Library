@@ -51,5 +51,6 @@ package SS316_TRACE "SS316: Stainless steel 316 from TRACE"
 <h4>References</h4>
 <p>[Kim1975] Kim, C. S. <i>Thermophysical Properties of Stainless Steels</i>. ANL-75-55, 1975.</p>
 <p>[TRAC1986] <i>TRAC-PF1/MOD1: An Advanced Best-Estimate Computer Program for Pressurized Water Reactor Thermal-Hydraulic Analysis</i>. NUREG/CR-3858, LA-10157-MS, 1986, Tables B-II and B-III.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/SS316_TRACE.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end SS316_TRACE;

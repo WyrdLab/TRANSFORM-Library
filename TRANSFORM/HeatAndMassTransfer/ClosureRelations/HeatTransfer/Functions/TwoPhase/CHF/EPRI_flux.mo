@@ -56,5 +56,6 @@ algorithm
 <h4>References</h4>
 <p>[Reddy1983] Reddy, D. G. and Fighetti, C. F. <i>Parametric Study of CHF Data, Volume 2: A Generalized Subchannel CHF Correlation for PWR and BWR Fuel Assemblies</i>. EPRI NP-2609, 1983.</p>
 <p>[Cheng2003] Cheng, X. and M&uuml;ller, U. <i>Review on Critical Heat Flux in Water Cooled Reactors</i>. Forschungszentrum Karlsruhe, FZKA 6825, 2003.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/CHF/EPRI_flux.html\">Critical heat flux and dryout quality</a> (web page).</p>
 </html>"));
 end EPRI_flux;

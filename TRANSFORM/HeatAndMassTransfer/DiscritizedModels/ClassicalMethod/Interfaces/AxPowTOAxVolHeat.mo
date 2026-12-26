@@ -103,5 +103,6 @@ end for;
           extent={{-100,-100},{100,100}})),
     Documentation(info="<html>
 <p>For the <code>AxVolCentered</code> methods; <code>AxialPowToNodeVolHeat_2DCyl</code> is the one for the <code>NodeCentered</code> methods. The axial sections have equal heights, and the power of a section is spread evenly over its cross section.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Interfaces/AxPowTOAxVolHeat.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end AxPowTOAxVolHeat;

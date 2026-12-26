@@ -30,5 +30,6 @@ port_1.C = port_n.C
 <ul>
 <li>A component whose own <code>nParallel</code> has the same value belongs at <code>port_1</code>, because its ports carry the flow of all, and never at <code>port_n</code>, where that flow would be multiplied by <code>nParallel</code> again.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/ParallelFlow.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"));
 end ParallelFlow;

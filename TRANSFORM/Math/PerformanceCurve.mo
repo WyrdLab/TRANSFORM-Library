@@ -89,5 +89,6 @@ r_R = r_N                               for r_N &gt; delta
 <ul>
 <li>Calculate the slopes <code>d</code> once, as a <code>final parameter</code> with <a href=\"modelica://TRANSFORM.Math.splineDerivatives\">splineDerivatives</a>. The default calculates them in every call.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/PerformanceCurve.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end PerformanceCurve;

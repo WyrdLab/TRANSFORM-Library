@@ -39,5 +39,6 @@ Nu = 8.235*(1 - 2.042*AR + 3.085*AR^2 - 2.477*AR^3 + 1.058*AR^4 - 0.186*AR^5)   
 <h4>References</h4>
 <p>[Nellis2009] Nellis, G. and Klein, S. <i>Heat Transfer</i>. 2009.</p>
 <p>[Lienhard2024] Lienhard, J. H. V and Lienhard, J. H. IV. <i>A Heat Transfer Textbook</i>, 6th edition. Phlogiston Press, 2024. https://ahtt.mit.edu</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Laminar_Local_Developed_Rectangular.html\">Laminar Nusselt numbers for pipes and rectangular ducts</a> (web page).</p>
 </html>"));
 end Nu_Laminar_Local_Developed_Rectangular;

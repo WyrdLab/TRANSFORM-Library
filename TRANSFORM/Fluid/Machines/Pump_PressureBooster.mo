@@ -73,6 +73,7 @@ equation
 <ul>
 <li>The pressure at <code>port_b</code> is <code>p_nominal</code>, or <code>in_p</code> in Pa with <code>use_input = true</code>. Put a resistance or a pipe between this port and a volume.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_PressureBooster.html\">Pump with curves, flow from head</a> (web page).</p>
 </html>",
         revisions="<html>
 <ul>

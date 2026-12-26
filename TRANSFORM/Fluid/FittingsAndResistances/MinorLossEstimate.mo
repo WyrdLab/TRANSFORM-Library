@@ -25,5 +25,6 @@ equation
 <li><code>dp</code> has the same sign in both directions of <code>v</code>.</li>
 <li><code>K</code> belongs to the flow area at which <code>v</code> is taken.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/MinorLossEstimate.html\">Resistances from given data</a> (web page).</p>
 </html>"));
 end MinorLossEstimate;

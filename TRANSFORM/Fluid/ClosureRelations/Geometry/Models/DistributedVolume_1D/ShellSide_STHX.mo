@@ -36,5 +36,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Shell side of a shell-and-tube heat exchanger whose tubes may be longer than the shell: the cross section and perimeter of the tubes are scaled by <code>length_tube/length_shell</code>, so the shell keeps its length and the right fluid volume. The flow area is that along the tubes, not across them between baffles. Use <code>StraightPipe</code> for the tube side.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/ShellSide_STHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end ShellSide_STHX;

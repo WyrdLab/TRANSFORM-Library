@@ -88,5 +88,6 @@ equation
 <ul>
 <li>It only separates for flow from <code>port_a</code> to <code>port_b</code>. A reversed flow passes with all its substances, with a warning. The flow may be zero: then nothing is removed.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/SimpleSeparator.html\">Separators for trace substances</a> (web page).</p>
 </html>"));
 end SimpleSeparator;

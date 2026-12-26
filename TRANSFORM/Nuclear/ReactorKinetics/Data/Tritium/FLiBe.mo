@@ -25,5 +25,6 @@ record FLiBe "Li-6, Li-7, Be-9 and He-6 of FLiBe salt"
 </ul>
 <h4>References</h4>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>, Table 2.1. PhD thesis, Massachusetts Institute of Technology, 2015.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/Tritium/FLiBe.html\">Fission products and tritium in flowing salt</a> (web page).</p>
 </html>"));
 end FLiBe;

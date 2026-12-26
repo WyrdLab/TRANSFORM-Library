@@ -134,5 +134,6 @@ equation
           textString="C")}),
     Documentation(info="<html>
 <p>Supplies a set mass flow at a set specific enthalpy, whatever the pressure at the port, for fluid in any phase. When the enthalpy, the composition and the trace substances have an effect, and what to connect, is on the page of <a href=\"modelica://TRANSFORM.Fluid.BoundaryConditions\">BoundaryConditions</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/BoundaryConditions/MassFlowSource_h.html\">Mass flow source</a> (web page).</p>
 </html>"));
 end MassFlowSource_h;

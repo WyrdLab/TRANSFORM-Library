@@ -549,5 +549,6 @@ equation
 <li>The shares <code>fissionSources_start</code> and each row of <code>fissionTypes_start</code> must add up to 1; with fission products a warning says when they do not.</li>
 <li>With fission products, give <code>V</code> and <code>SigmaF_start</code> of the fuel: they set the neutron flux and the reactivity of the products. The precursors <code>Cs</code> are in watts: multiply by <code>Lambda*nu_bar/w_f</code> for atoms.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/PointKinetics_L1_powerBased.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end PointKinetics_L1_powerBased;

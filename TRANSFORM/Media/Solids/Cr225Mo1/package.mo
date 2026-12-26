@@ -47,5 +47,6 @@ annotation (Documentation(info="<html>
 <h4>References</h4>
 <p>[Betts] Betts, W. S. <i>Metals Design Handbook</i>. DOE/HTGR-88106, General Atomics. https://www.osti.gov/biblio/455553</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Cr225Mo1.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end Cr225Mo1;

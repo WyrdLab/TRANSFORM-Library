@@ -7,5 +7,6 @@ record EnergyDynamics "Choice of the energy balance formulation"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Adds the parameter <code>energyDynamics</code>, the choice of dynamic or steady energy balance and of its start condition.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/Records/EnergyDynamics.html\">Connectors</a> (web page).</p>
 </html>"));
 end EnergyDynamics;

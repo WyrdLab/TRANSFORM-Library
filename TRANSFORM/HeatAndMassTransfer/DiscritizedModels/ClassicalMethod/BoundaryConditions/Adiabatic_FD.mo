@@ -41,6 +41,7 @@ equation
           thickness=0.5)}),
     Documentation(info="<html>
 <p>This model defines an adiabatic boundary condition (Q_flow = 0) for all nodes.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/BoundaryConditions/Adiabatic_FD.html\">Finite difference cylinder</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}}), graphics={
         Rectangle(

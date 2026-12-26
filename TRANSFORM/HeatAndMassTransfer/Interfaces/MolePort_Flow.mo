@@ -10,6 +10,7 @@ connector MolePort_Flow
 <li>Element <code>i</code> of <code>n_flow</code> and <code>C</code> has to be the same substance in all connected components: the ports carry no names.</li>
 <li>A connection makes the concentrations on both sides equal. Where the concentration jumps, as between a fluid and a wall, place <code>Resistances.Mass.SolubilityInterface</code> between them.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Interfaces/MolePort_Flow.html\">Connectors</a> (web page).</p>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
             100,100}}), graphics={Rectangle(
           extent={{40,80},{80,40}},

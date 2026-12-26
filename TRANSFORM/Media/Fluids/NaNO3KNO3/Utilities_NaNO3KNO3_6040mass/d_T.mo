@@ -15,5 +15,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Zavoico2001] Zavoico, A. B. <i>Solar Power Tower Design Basis Document</i>. SAND2001-2100, 2001.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaNO3KNO3/Utilities_NaNO3KNO3_6040mass/d_T.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end d_T;

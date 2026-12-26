@@ -35,5 +35,6 @@ algorithm
 <li>The weights must not add up to zero. Two changes that are extremely close can be missed; <a href=\"modelica://TRANSFORM.Math.cosineSum_signChanges\">cosineSum_signChanges</a> gives the limit.</li>
 <li><code>bias</code> only shifts the levels, not the times.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/max_len_seq__sine_time.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end max_len_seq__sine_time;

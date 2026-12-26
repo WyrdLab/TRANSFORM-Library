@@ -41,5 +41,6 @@ end thermalConductivity;
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/FLiNaK/LinearFLiNaK_pT.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end LinearFLiNaK_pT;

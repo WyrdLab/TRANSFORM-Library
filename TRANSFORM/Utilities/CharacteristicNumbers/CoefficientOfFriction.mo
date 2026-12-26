@@ -12,5 +12,6 @@ algorithm
 <ul>
 <li>Cf = tau_s/(rho*v^2/2)</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/CoefficientOfFriction.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end CoefficientOfFriction;

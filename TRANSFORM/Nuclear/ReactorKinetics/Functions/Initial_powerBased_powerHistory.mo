@@ -130,5 +130,6 @@ der(Es) = efs*P - lambdas_dh*Es</pre>
 <li>The history starts from <code>Cs_0</code> and <code>Es_0</code>. If these are zero, let it begin long before the time of interest, compared with the slowest group.</li>
 <li>With <code>includeDH = true</code> the power of the history is fission power and decay heat together. A power below the decay heat stops the run with a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Functions/Initial_powerBased_powerHistory.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end Initial_powerBased_powerHistory;

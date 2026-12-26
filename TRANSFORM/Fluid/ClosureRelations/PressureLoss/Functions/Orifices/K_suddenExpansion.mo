@@ -54,5 +54,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Idelchik2007] Idelchik, I. E. and Ginevskiy, A. S. <i>Handbook of Hydraulic Resistance</i>. Begell House, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Orifices/K_suddenExpansion.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end K_suddenExpansion;

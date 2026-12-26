@@ -99,5 +99,6 @@ equation
 <ul>
 <li>The default points are 2, 1 and 0 times the nominal head at 0, 1 and 1.5 times the nominal flow. Only the nominal point follows from your data.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Head/PerformanceCurve.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end PerformanceCurve;

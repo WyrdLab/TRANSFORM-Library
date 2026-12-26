@@ -17,5 +17,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[IAPWS2008] <i>Release on the IAPWS Formulation 2008 for the Viscosity of Ordinary Water Substance</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Water/Utilities_WaterHot/eta_T.html\">Hot water with a linear density</a> (web page).</p>
 </html>"));
 end eta_T;

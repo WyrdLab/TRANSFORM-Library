@@ -126,5 +126,6 @@ equation
 <li><code>x_scale</code> and <code>y_scale</code> are the values of the axes at these corners.</li>
 <li>A logarithmic x-axis that starts at 0 is drawn as <code>log10(x + 1)</code>, which is close to a logarithmic axis only for values far above 1. A logarithmic y-axis must start above 0.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/PlotMap/PlotMap_2D.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PlotMap_2D;

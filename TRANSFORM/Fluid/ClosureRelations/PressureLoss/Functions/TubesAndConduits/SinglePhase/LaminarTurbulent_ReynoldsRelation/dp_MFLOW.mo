@@ -32,5 +32,6 @@ algorithm
   M_FLOW := crossArea/diameter*mu*(if dp >= 0 then Re else -Re);
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Mass flow rate from the pressure loss for a loss coefficient given as a function of the Reynolds number, without static head: the exact inverse of <code>dp_DP</code>. The meaning and the range of <code>A</code>, <code>B</code> and <code>C</code> are on the page of <code>LaminarTurbulent_ReynoldsRelation</code>. The density and the viscosity are those at the port the fluid comes from.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/dp_MFLOW.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_MFLOW;

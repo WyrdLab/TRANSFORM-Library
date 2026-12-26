@@ -71,5 +71,6 @@ P = sum(phi[i]*nu*sum(sigmasF*N_fuel))</pre>
 <li>Every volume needs fissile atoms, also one without a share of the power. Without them, and without isotopes that release the energy <code>w_c</code> when they absorb neutrons, the neutron flux is undefined and the run stops with a message.</li>
 <li>With <code>use_noGen = true</code> the isotopes in <code>i_noGen</code> have no source and no loss. Use it to keep the fuel constant.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Reactivity/Isotopes/Distributed/Isotopes_external_sparseMatrix.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_external_sparseMatrix;

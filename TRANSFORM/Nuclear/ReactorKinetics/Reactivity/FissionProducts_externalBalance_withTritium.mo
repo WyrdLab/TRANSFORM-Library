@@ -206,5 +206,6 @@ equation
 <li>Give <code>mCs</code>, <code>mCs_TR</code> and <code>Vs</code> for all parallel channels together. The amounts are atoms. Without <code>mCs_TR</code> the salt makes no tritium.</li>
 <li>The shares <code>SF_Q_fission</code> must add up to 1; a warning says when they do not.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Reactivity/FissionProducts_externalBalance_withTritium.html\">Fission products and tritium in flowing salt</a> (web page).</p>
 </html>"));
 end FissionProducts_externalBalance_withTritium;

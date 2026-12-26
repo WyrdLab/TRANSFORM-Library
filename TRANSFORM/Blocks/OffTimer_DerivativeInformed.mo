@@ -52,6 +52,7 @@ equation
     defaultComponentName="offTim",
     Documentation(info="<html>
 <p>Like <a href=\"modelica://TRANSFORM.Blocks.OffTimer\">OffTimer</a>, but the time is set back to zero only while the signal <code>s</code> rises, or with <code>positiveDerivative = false</code> only while it falls. The reset comes at the instant from which both hold: when the input becomes false while <code>s</code> already rises, or when <code>s</code> begins to rise while the input is false. <code>s</code> must be a signal that can be differentiated.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/OffTimer_DerivativeInformed.html\">Timers and hold blocks</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

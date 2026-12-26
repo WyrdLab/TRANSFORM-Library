@@ -23,5 +23,6 @@ record Isotopes_null "Placeholder isotope to be replaced"
     transitionMT=fill(0,size(f_sigmasA_col,1)));
   annotation (Documentation(info="<html>
 <p>One isotope without a name, decay or absorption, as default of the models. Replace it with a record of real isotopes; the molar mass of zero and the cross-section for fission of 1 m2 are placeholders.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Data/Isotopes/Isotopes_null.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_null;

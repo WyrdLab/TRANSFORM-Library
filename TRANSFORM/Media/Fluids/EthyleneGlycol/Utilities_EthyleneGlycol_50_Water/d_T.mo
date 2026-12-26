@@ -15,5 +15,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[MEGlobal] MEGlobal. <i>Ethylene Glycol Product Guide</i>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/EthyleneGlycol/Utilities_EthyleneGlycol_50_Water/d_T.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end d_T;

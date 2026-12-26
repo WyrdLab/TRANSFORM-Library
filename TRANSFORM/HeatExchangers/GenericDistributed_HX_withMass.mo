@@ -927,5 +927,6 @@ equation
 <li>The wall counts a substance in moles, the fluids carry it per mass of fluid. Set <code>MMs</code> in both transfer models to convert between them.</li>
 <li><code>Ka</code>, <code>Kb</code> and <code>nb</code> of each side set the step in concentration between fluid and wall, as explained on <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface\">SolubilityInterface</a>. Without them the concentration is the same on both sides.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/GenericDistributed_HX_withMass.html\">Heat exchanger divided along its length</a> (web page).</p>
 </html>"));
 end GenericDistributed_HX_withMass;

@@ -17,5 +17,6 @@ equation
 <ul>
 <li>With <code>r_in = 0</code> the sphere is solid, and <code>R</code> joins its center temperature to its surface temperature for heat generated uniformly inside it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Sphere.html\">Conduction and contact resistances</a> (web page).</p>
 </html>"));
 end Sphere;

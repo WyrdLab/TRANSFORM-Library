@@ -694,5 +694,6 @@ equation
 <li>For fouling or a wall of several layers, set <code>R_tubeWall</code>. It is the resistance of one tube in each volume, not that of all tubes.</li>
 <li>The wall has no balance, so <code>energyDynamics[3]</code> has no effect.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/GenericDistributed_HX_Rwall.html\">Heat exchanger divided along its length</a> (web page).</p>
 </html>"));
 end GenericDistributed_HX_Rwall;

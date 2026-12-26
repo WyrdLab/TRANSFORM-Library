@@ -31,5 +31,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Boundary that delivers a given active power at any frequency; a negative power makes it a load. The frequency at the port comes from the component it is connected to.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Sources/PowerSource.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"));
 end PowerSource;

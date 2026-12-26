@@ -49,5 +49,6 @@ algorithm
 <li>The closer <code>abs(z)</code> is to 1, the more terms are needed. For <code>2F1(1, 1; 2; z)</code>, <code>n = 10</code> gives a result that is 0.005 % too small at <code>z = 0.5</code> and 7 % too small at <code>z = 0.9</code>.</li>
 <li><code>c</code> must not be zero or a negative whole number, because the terms are then divided by zero, unless <code>a</code> or <code>b</code> ends the series before that.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/hypergeometric2F1.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end hypergeometric2F1;

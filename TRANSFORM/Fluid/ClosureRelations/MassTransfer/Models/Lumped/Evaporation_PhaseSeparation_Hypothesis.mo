@@ -37,5 +37,6 @@ c = 0.9 + 0.1*alphaV        for alphaV &gt; 0.5</pre>
 </ul>
 <h4>References</h4>
 <p>[NUREG/CR-4449] Smith, O. L. et al. <i>A PWR Hybrid Computer Model for Assessing the Safety Implications of Control Systems</i>. NUREG/CR-4449, ORNL/TM-9868, 1986. https://www.osti.gov/servlets/purl/5832266</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/Evaporation_PhaseSeparation_Hypothesis.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end Evaporation_PhaseSeparation_Hypothesis;

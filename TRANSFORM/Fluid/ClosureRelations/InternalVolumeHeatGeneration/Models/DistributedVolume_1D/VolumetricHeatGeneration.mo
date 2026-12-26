@@ -20,5 +20,6 @@ equation
 <li><code>q_ppps</code> gives each volume its own value: use the average of the heat generation over that volume.</li>
 <li><code>UsersGuide.nParallel</code> has the rule for parallel components.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/InternalVolumeHeatGeneration/Models/DistributedVolume_1D/VolumetricHeatGeneration.html\">Heat and trace substances that form in the fluid</a> (web page).</p>
 </html>"));
 end VolumetricHeatGeneration;

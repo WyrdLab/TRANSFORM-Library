@@ -32,5 +32,6 @@ algorithm
 <li><a href=\"modelica://TRANSFORM.Math.splineDerivatives\">splineDerivatives</a> calculates slopes <code>d</code> from the points. Calculate them once, as a parameter.</li>
 <li>The slope is continuous, the curvature is not.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cspline.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end cspline;

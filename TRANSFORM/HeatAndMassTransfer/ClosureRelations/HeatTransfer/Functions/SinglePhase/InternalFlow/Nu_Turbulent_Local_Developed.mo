@@ -41,5 +41,6 @@ algorithm
 <p>[VDI2010] <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
 <p>[Nellis2009] Nellis, G. and Klein, S. <i>Heat Transfer</i>. 2009.</p>
 <p>[Incropera2007] Incropera, F. P., DeWitt, D. P., Bergman, T. L. and Lavine, A. S. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition. Wiley, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_Turbulent_Local_Developed.html\">Nusselt number of a pipe from laminar to turbulent flow</a> (web page).</p>
 </html>"));
 end Nu_Turbulent_Local_Developed;

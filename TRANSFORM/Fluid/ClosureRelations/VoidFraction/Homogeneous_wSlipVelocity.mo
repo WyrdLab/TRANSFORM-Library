@@ -9,5 +9,6 @@ equation
 <p>In a pipe the slip ratio acts on friction and static head. The volumes hold the mass that goes with it only with <code>use_slipMass = true</code> in the pipe.</p>
 <h4>Equations</h4>
 <pre>alphaV = rho_p*x_abs/(S*rho_s*(1 - x_abs) + rho_p*x_abs)</pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/VoidFraction/Homogeneous_wSlipVelocity.html\">Void fraction</a> (web page).</p>
 </html>"));
 end Homogeneous_wSlipVelocity;

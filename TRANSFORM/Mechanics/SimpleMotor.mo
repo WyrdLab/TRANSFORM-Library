@@ -74,6 +74,7 @@ equation
     Documentation(info="<html>
 <p>DC motor with the resistance and inductance of its armature, the inertia of its rotor and viscous damping. <code>inPort</code> is the armature voltage, not a speed: the speed settles where the torque of the motor and the load balance. For a shaft at a set speed, use <a href=\"modelica://TRANSFORM.Mechanics.Rotational.Sources.VariableSpeed\">VariableSpeed</a>.</p>
 <p>The starting current is limited by the resistance and inductance only. There are no parameters for the start: set the start values of <code>J.phi</code>, <code>J.w</code> and <code>L.i</code> with modifiers.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Mechanics/SimpleMotor.html\">DC motor and speed source</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(
         preserveAspectRatio=false,

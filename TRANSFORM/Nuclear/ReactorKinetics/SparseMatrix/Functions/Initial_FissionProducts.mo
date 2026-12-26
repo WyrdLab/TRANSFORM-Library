@@ -80,5 +80,6 @@ algorithm
   assert(error <= error_min, "The equilibrium amounts of the isotopes were not found in " + String(itmax) + " passes. Check the parents in the data, or give mCs_start.", AssertionLevel.warning);
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Functions/Initial_FissionProducts.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Initial_FissionProducts;

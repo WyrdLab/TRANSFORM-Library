@@ -59,5 +59,6 @@ surfaceArea_VL = pi*(r_2^2 - z^2)</pre>
 <ul>
 <li>A liquid volume larger than the vessel stops the run with a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/Traditional_topcap.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end Traditional_topcap;

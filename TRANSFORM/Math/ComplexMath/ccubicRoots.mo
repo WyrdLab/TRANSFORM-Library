@@ -88,5 +88,6 @@ algorithm
 <ul>
 <li><code>re</code> and <code>im</code> hold the same roots as arrays of real numbers. Use them in a model that must also run in OpenModelica, which cannot take an array of complex numbers from a function: <code>(, nRoots, re, im) = ccubicRoots(a, b, c, d);</code></li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/ComplexMath/ccubicRoots.html\">Roots of a cubic equation</a> (web page).</p>
 </html>"));
 end ccubicRoots;

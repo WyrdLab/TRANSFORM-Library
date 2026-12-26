@@ -14,5 +14,6 @@ connector FluidPort
     "Properties c_i/m close to the connection point if m_flow < 0";
   annotation (Documentation(info="<html>
 <p>Variables of a fluid port, without an icon. In a component use <a href=\"modelica://TRANSFORM.Fluid.Interfaces.FluidPort_Flow\">FluidPort_Flow</a> or <a href=\"modelica://TRANSFORM.Fluid.Interfaces.FluidPort_State\">FluidPort_State</a>; the second one explains the variables and their signs.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Interfaces/FluidPort.html\">Connectors</a> (web page).</p>
 </html>"));
 end FluidPort;

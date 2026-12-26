@@ -13,5 +13,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Convection resistance between a surface and a fluid for a given heat transfer coefficient, <code>R = 1/(alpha*surfaceArea)</code>. <code>alpha</code> can be an expression that changes during the run. <code>ConvectionMedia</code> instead computes the coefficient with a heat transfer model chosen from a list and the fluid's properties.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Convection.html\">Convection between a surface and a fluid</a> (web page).</p>
 </html>"));
 end Convection;

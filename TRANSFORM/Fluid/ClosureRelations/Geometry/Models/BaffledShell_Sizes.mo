@@ -24,5 +24,6 @@ equation
   assert(R_B <= 0.5, "Baffled shell: the bypass area R_B is outside the range of the method, at most 0.5.", level=AssertionLevel.warning);
   annotation (defaultComponentName="shellSizes", Documentation(info="<html>
 <p>Flow areas that follow from a <code>BaffledShell</code> record, and checks of its entries. The heat transfer and flow models <code>BaffledShell_BellDelaware</code> contain it: entries that cannot belong together stop the run, and proportions outside the range of the method give a warning.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/BaffledShell_Sizes.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end BaffledShell_Sizes;

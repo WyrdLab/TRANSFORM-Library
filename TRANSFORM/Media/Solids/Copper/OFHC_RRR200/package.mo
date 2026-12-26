@@ -120,5 +120,6 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
 <p>[NIST] National Institute of Standards and Technology. <i>Cryogenic Material Properties: OFHC Copper</i>.</p>
 <p>[NIST-JANAF] Chase, M. W. <i>NIST-JANAF Thermochemical Tables</i>, 4th ed., table Cu-001. J. Phys. Chem. Ref. Data, Monograph 9, 1998.</p>
 <p>[Ho1972] Ho, C. Y., Powell, R. W. and Liley, P. E. <i>Thermal Conductivity of the Elements</i>. J. Phys. Chem. Ref. Data 1, 279, 1972.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Copper/OFHC_RRR200.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end OFHC_RRR200;

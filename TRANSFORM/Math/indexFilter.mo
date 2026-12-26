@@ -47,5 +47,6 @@ algorithm
 <li>Every element of <code>target</code> must be in <code>source</code>, and none may be there twice: the length of the result follows from the lengths of the two lists alone.</li>
 <li><code>source</code> must be longer than <code>target</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/indexFilter.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end indexFilter;

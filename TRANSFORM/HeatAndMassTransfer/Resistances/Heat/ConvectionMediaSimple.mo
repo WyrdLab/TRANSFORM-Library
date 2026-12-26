@@ -77,6 +77,7 @@ Q_flow = alpha*surfaceArea*(port_a.T - port_b.T)
 <ul>
 <li>Only <code>alpha</code> and <code>surfaceArea</code> set the heat flow rate: the medium, <code>p</code>, <code>state</code>, <code>v</code> and <code>dimension</code> do not enter it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/ConvectionMediaSimple.html\">Convection between a surface and a fluid</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={

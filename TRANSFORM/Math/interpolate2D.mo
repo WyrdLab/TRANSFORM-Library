@@ -35,5 +35,6 @@ algorithm
 <li>Outside the table the result goes on along the straight line of the last interval. With <code>useBound = true</code> it keeps the value at the edge.</li>
 <li>The second output, <code>temp</code>, holds the values at <code>yi</code> for each <code>x</code> of the table.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/interpolate2D.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end interpolate2D;

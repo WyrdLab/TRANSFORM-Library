@@ -36,5 +36,6 @@ algorithm
 <p>Compares two divisions of the same area, for example the two fluid zones of a vessel, whose areas change with the level, and the nodes of its wall, whose areas are fixed. Both start at the same end and must have the same total, or the function stops with a message; a relative difference up to 1e-6, as from rounding, is spread over the variable areas. <code>f[i,j]</code> is the overlap of <code>variable[i]</code> and <code>fixed[j]</code>, divided by <code>fixed[j]</code>, so each column adds up to 1 and the heat of the fixed areas is shared out completely:</p>
 <p><code>Q_flows_variable[i] = -f[i,:]*Q_flows_fixed</code>, for a heat flux that is uniform over each fixed area.</p>
 <p><a href=\"modelica://TRANSFORM.Math.meanFactor\">meanFactor</a> gives the shares of the variable areas, for the mean temperature of each.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/variableFactor.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end variableFactor;

@@ -17,5 +17,6 @@ equation
 <ul>
 <li>For a conductivity that depends on the temperature, give <code>lambda</code> as an expression with the mean of the two port temperatures.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Plane.html\">Conduction and contact resistances</a> (web page).</p>
 </html>"));
 end Plane;

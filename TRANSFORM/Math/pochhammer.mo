@@ -26,5 +26,6 @@ algorithm
 <ul>
 <li><code>n</code> must not be negative.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/pochhammer.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end pochhammer;

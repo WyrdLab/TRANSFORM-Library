@@ -536,5 +536,6 @@ Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
 <li>Set the nodes <code>nRs</code> of the geometry: the average fuel temperature for the feedback needs more than the default of 3 in the fuel. In steady fuel of constant conductivity its rise above the surface is too low by 12.5 % with 3 nodes and by 2 % with 6.</li>
 <li>For how pins, channels and powers are counted, see <a href=\"modelica://TRANSFORM.Nuclear.CoreSubchannels\">CoreSubchannels</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/CoreSubchannels/Regions_1.html\">Reactor core channel with fuel rods and kinetics</a> (web page).</p>
 </html>"));
 end Regions_1;

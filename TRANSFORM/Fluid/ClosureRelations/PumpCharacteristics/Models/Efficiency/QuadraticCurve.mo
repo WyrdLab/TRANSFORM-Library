@@ -35,5 +35,6 @@ nearest end.</p>
 points), and <code>eta</code> is kept between 0 and 1. With <code>useSpeedScaling = false</code> the flow
 is scaled to <code>diameter_nominal</code> only, so at another speed the efficiency is read at the same
 flow as at <code>N_nominal</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Efficiency/QuadraticCurve.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end QuadraticCurve;

@@ -14,5 +14,6 @@ equation
 <li>The heat flow follows from the balances of wall and fluid. <code>alphas</code> and <code>Nus</code> are only a very large number.</li>
 <li>A fixed temperature or a heat capacity directly at the wall also sets the temperature of the fluid, so only one side can have a prescribed start temperature.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D/Ideal.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Ideal;

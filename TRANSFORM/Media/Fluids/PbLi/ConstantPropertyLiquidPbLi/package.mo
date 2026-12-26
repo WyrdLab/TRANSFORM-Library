@@ -37,5 +37,6 @@ Properties have been calculated at 470C (743K)
 <h4>References</h4>
 <p>[Favuzza2024] Favuzza, P. <i>Chemistry and relevant thermophysical properties of Pb84.3Li15.7 liquid solutions: Updated view and identification of new and coherent values</i>. Results in Materials 23, 100622, 2024.</p>
 <p>[Zinkle1998] Zinkle, S. J. <i>Summary of Physical Properties for Lithium, Pb-17Li, and (LiF)n-BeF2 Coolants</i>. APEX Study Meeting, 1998.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/PbLi/ConstantPropertyLiquidPbLi.html\">Liquid sodium, sodium-potassium and lead-lithium</a> (web page).</p>
 </html>"));
 end ConstantPropertyLiquidPbLi;

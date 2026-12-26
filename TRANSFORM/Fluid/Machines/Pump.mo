@@ -79,6 +79,7 @@ equation
 <li>Set <code>d_nominal</code>: by default it is the density of the start values, so a new start value would change the pump.</li>
 <li><code>controlType = \"pressure\"</code> sets the pressure at the port whose state the pump exposes: the outlet with <code>exposeState_b = true</code>, the inlet with <code>exposeState_a = true</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump.html\">Pump with curves, head from flow</a> (web page).</p>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},
             {100,100}})));
 end Pump;

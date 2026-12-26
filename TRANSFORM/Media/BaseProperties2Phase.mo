@@ -98,6 +98,7 @@ d = alphaV*rho_vsat + (1 - alphaV)*rho_lsat   between the saturated states</pre>
 <li><code>mu</code> and <code>lambda</code> of a mixture are what the medium returns for that state, which is not a property of a real mixture; use the values of the saturated states.</li>
 <li>The saturated states exist only below the critical pressure. Above it <code>x_abs</code> is 1.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/BaseProperties2Phase.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Ellipse(
           extent={{-100,100},{100,-100}},

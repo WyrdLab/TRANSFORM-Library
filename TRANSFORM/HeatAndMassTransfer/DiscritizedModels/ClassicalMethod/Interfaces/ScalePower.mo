@@ -61,5 +61,6 @@ heatPorts_b[j].T = heatPorts_a[i].T
 <ul>
 <li>Connect the modeled element to <code>heatPorts_a</code>. For new models, <code>HeatAndMassTransfer.BoundaryConditions.Heat.ParallelFlow</code> scales a single port and <code>CounterFlow</code> reverses the order.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Interfaces/ScalePower.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end ScalePower;

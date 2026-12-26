@@ -546,5 +546,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Heat conduction in two dimensions of a solid that is divided into a grid of volumes. Unlike <code>Conduction_1D</code>, it does not yet support moving material: there is no <code>velocity_1</code>. Behavior shared by the discretized models is in <code>UsersGuide.DiscretizedModels</code>. The replaceable <code>ConductionModel</code> sets how heat flows between volumes; the choices are described there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/Conduction_2D.html\">Heat conduction in a solid</a> (web page).</p>
 </html>"));
 end Conduction_2D;

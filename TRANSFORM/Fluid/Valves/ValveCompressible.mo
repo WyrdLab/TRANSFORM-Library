@@ -96,6 +96,7 @@ equation
 <li>With an operating point (<code>CvData = OpPoint</code>) set <code>rho_nominal</code> to the density at the inlet. Its default belongs to the default state of the medium, for water a cold liquid, and gives a valve of the wrong size.</li>
 <li>With the ratio <code>x_T</code> of a data sheet, <code>Fxt_full</code> is <code>x_T</code> times the isentropic exponent of the gas over 1.4.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveCompressible.html\">Control valves with a flow coefficient</a> (web page).</p>
 </html>",
     revisions="<html>
 <ul>

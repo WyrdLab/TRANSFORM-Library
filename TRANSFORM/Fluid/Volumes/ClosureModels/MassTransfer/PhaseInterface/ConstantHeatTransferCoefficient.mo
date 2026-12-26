@@ -14,5 +14,6 @@ equation
 <ul>
 <li>Set <code>alpha0</code>: with the default, no heat passes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/PhaseInterface/ConstantHeatTransferCoefficient.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end ConstantHeatTransferCoefficient;

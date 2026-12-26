@@ -770,5 +770,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Heat conduction in three dimensions of a solid that is divided into a grid of volumes. Unlike <code>Conduction_2D</code>, there is no external port: heat enters or leaves only through the boundary ports and <code>InternalHeatModel</code>. It does not yet support moving material. Behavior shared by the discretized models is in <code>UsersGuide.DiscretizedModels</code>. The replaceable <code>ConductionModel</code> sets how heat flows between volumes; the choices are described there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/Conduction_3D.html\">Heat conduction in a solid</a> (web page).</p>
 </html>"));
 end Conduction_3D;

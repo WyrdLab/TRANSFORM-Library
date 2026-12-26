@@ -17,6 +17,7 @@ equation
   annotation (
     Documentation(info="<html>
 <p>Ideal sensor for the temperature at the connected port, in K. It takes no heat and has no delay. <code>iconUnit</code> and <code>precision</code> change only the number on the icon.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Sensors/Temperature.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
             100,100}})),

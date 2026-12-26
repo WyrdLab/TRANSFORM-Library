@@ -73,5 +73,6 @@ algorithm
   dfRe2_dm_flow := (if Re > 1e-9 then 2*Re*dRe*f*f_z + Re*Re*(df*f_z + f*df_z) else dRe*Re_pos*f*f_z)*f_L;
   annotation (Documentation(info="<html>
 <p>Friction of the flow through one baffle window, by the Bell-Delaware method in the form of the VDI Heat Atlas. The equations, their range and the meaning of the dimensions are on the page of the package.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/fRe2_Window.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end fRe2_Window;

@@ -60,5 +60,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.HeatExchangers.Utilities.Functions.logMean\">logMean</a> for a constant <code>small_dT</code> and <code>tol</code>. A tool uses it by itself where it needs the derivative.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Utilities/Functions/logMean_der.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end logMean_der;

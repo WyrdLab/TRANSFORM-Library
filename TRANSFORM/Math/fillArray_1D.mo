@@ -14,5 +14,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Matrix with <code>n</code> equal rows, each the vector <code>val</code>, for example the same start mass fractions in every volume of a pipe.</p>
 <p>For <code>val = {-1,2,3}</code> and <code>n = 2</code> the result is <code>[-1,2,3; -1,2,3]</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/fillArray_1D.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end fillArray_1D;

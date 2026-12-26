@@ -40,5 +40,6 @@ velocity head. The branch-angle dependence enters through <code>F</code> (linear
 (<code>K_branchConverging_Crane(0.1023,0.1023,0.018917,0.00633,90&deg;) = -0.0404</code>).</p>
 <h4>References</h4>
 <p>Crane Co. <i>Flow of Fluids Through Valves, Fittings, and Pipe</i> (Technical Paper No. 410), 2009.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Tees/K_branchConverging_Crane.html\">Tees and wyes</a> (web page).</p>
 </html>"));
 end K_branchConverging_Crane;

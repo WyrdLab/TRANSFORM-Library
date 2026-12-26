@@ -38,5 +38,6 @@ equation
 <ul>
 <li>With <code>use_adiabaticTip = false</code>, the tip gives off heat with the same coefficient as the sides, and its area is part of <code>surfaceArea</code>. Do not add it again.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/GenericFin.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end GenericFin;

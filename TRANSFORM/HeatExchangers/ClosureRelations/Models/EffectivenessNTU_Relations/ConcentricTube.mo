@@ -33,5 +33,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Incropera2007] Incropera, F. P. and DeWitt, D. P. <i>Fundamentals of Heat and Mass Transfer</i>, 6th edition, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/ClosureRelations/Models/EffectivenessNTU_Relations/ConcentricTube.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end ConcentricTube;

@@ -29,5 +29,6 @@ Icon(coordinateSystem(preserveAspectRatio=false), graphics={
 <ul>
 <li>Connect it to components that set the power, not to a second component that sets the frequency.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Sources/FrequencySource.html\">Electric grid, power sources and sensors</a> (web page).</p>
 </html>"));
 end FrequencySource;

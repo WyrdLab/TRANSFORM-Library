@@ -46,5 +46,6 @@ algorithm
   ddp_fric_dm_flow := (mu^2)/(2*diameter^2*rho)*dfLDplusK_Re2_dm_flow;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Pressure loss by the equation of <code>dp_DP</code> and its derivative with respect to the mass flow rate: the inside of <code>dp_DP_staticHead</code>, which needs the slope where it joins the two flow directions. At zero flow the slope has a value only for <code>C</code> up to 1.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/Internal/dp_fric_of_m_flow.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_fric_of_m_flow;

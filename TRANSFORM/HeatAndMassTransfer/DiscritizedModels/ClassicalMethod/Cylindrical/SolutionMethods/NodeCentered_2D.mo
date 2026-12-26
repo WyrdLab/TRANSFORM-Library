@@ -338,5 +338,6 @@ end if;
 <li>The nodes of a surface are not at the centers of the volumes of a pipe, and there is one more of them; connect the two through <code>ClassicalMethod.Interfaces.NodeToVolumeHeatPort</code>, or use <code>AxVolCentered_2D</code>.</li>
 <li><code>zs</code> has to run from 0 to <code>length</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/NodeCentered_2D.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end NodeCentered_2D;

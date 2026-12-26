@@ -50,5 +50,6 @@ equation
 <ul>
 <li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one sets a flow of its own from the full density difference.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Buoyancy_withFriction.html\">Height and buoyancy without a pipe</a> (web page).</p>
 </html>"));
 end Buoyancy_withFriction;

@@ -7,5 +7,6 @@ record dp_IN_var "Fluid properties at both ports, input record of dp_DP and dp_M
   SI.DynamicViscosity mu_b "Dynamic viscosity at port_b";
   annotation (Documentation(info="<html>
 <p>Input of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_MSLDetailed.dp_DP\">dp_DP</a> and <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_MSLDetailed.dp_MFLOW\">dp_MFLOW</a>: density and viscosity at both ends of the pipe. Which end counts depends on the direction of flow.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_MSLDetailed/dp_IN_var.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_IN_var;

@@ -163,5 +163,6 @@ equation
 <li>It only separates while both fluids flow in the design direction. When one is reversed, with a warning, or at rest, nothing goes over and each fluid keeps its substances.</li>
 <li>From the carrier flow <code>m_flow_small_carrier</code> on, the full fraction <code>eta</code> goes over. Below it the share <code>x&sup2;(3 - 2x)</code> of <code>eta</code> does, with <code>x = port_a_carrier.m_flow/m_flow_small_carrier</code>, so that the transfer ends smoothly. What leaves the first fluid always arrives in the carrier. A very small carrier flow holds the substances at a very high concentration; a larger <code>m_flow_small_carrier</code> limits it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/TraceSeparator.html\">Separators for trace substances</a> (web page).</p>
 </html>"));
 end TraceSeparator;

@@ -51,5 +51,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Passes smoothly from <code>u2</code> to <code>u1</code> as <code>x</code> rises: the output is <code>u2</code> for <code>x &lt;= -deltax</code> and <code>u1</code> for <code>x &gt;= deltax</code>. The transition is centered on <code>x = 0</code>; subtract the switching point from the signal before it is connected to <code>x</code>. With <code>deltax = 0</code> the output jumps at <code>x = 0</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/SmoothTransition.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end SmoothTransition;

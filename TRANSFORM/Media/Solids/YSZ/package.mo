@@ -39,5 +39,6 @@ package YSZ "YSZ: Yttria stabilized zirconia"
 <li>The molar mass is that of pure <code>ZrO2</code>; yttria changes it by about 1 %.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/YSZ.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end YSZ;

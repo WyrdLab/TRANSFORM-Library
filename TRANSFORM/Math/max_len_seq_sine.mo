@@ -25,5 +25,6 @@ algorithm
 <ul>
 <li>There are <code>max(abs(harmonics))^2</code> samples, so the largest harmonic must be at least 2. The changes of level lie on this grid.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/max_len_seq_sine.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end max_len_seq_sine;

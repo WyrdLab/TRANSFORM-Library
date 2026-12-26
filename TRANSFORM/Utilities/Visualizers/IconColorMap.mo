@@ -20,5 +20,6 @@ protected
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>To be extended by a model whose icon shows a variable as a color: bind <code>val</code> and its range, and use <code>dynColor</code> in the graphics of the icon where <code>showColors</code> is true. On its own it changes no color. <a href=\"modelica://TRANSFORM.Utilities.Visualizers.IconColorMap_1D\">IconColorMap_1D</a> does this for an array.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/IconColorMap.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end IconColorMap;

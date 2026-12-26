@@ -48,5 +48,6 @@ port_a[n + 1 - i] joined to port_b[i]       counterCurrent = true
 <ul>
 <li>Set <code>n</code> to the number of volumes; it does not follow from the connections.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/CounterFlow.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end CounterFlow;

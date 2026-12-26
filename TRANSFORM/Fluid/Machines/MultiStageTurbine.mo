@@ -209,5 +209,6 @@ equation
 <li>Every entry of <code>T_nominal</code> must be on the vapor side. One below saturation sizes the stage at liquid density and almost closes it.</li>
 <li>Set <code>use_vapourBackflow_b = true</code> when the exhaust volume can push flow back into the turbine (see <code>ReverseVapourEnthalpy</code>).</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/MultiStageTurbine.html\">Steam turbine</a> (web page).</p>
 </html>"));
 end MultiStageTurbine;

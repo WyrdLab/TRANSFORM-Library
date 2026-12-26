@@ -34,6 +34,7 @@ equation
           visible=showName)}),
     Documentation(info="<html>
 <p>Closed boundary: no trace substance flows through its port (<code>n_flow</code> = 0 for each).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/AdiabaticMass.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end AdiabaticMass;

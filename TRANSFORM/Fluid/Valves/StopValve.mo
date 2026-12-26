@@ -42,5 +42,6 @@ equation
 <li>The default is closed. Set <code>stopValve = false</code> to open the path.</li>
 <li>Closed, it needs a given pressure on both sides, from a boundary, or from a volume if the density of the medium depends on the pressure. Open, it needs a resistance on one side: it makes the pressures at both ports equal.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/StopValve.html\">Simple valves: linear, on-off and stop</a> (web page).</p>
 </html>"));
 end StopValve;

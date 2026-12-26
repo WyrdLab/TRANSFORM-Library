@@ -23,5 +23,6 @@ equation
 <ul>
 <li>With <code>r_in = 0</code> the cylinder is solid, and <code>R</code> joins its centerline concentration to its surface concentration for a substance generated uniformly inside it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Cylinder.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Cylinder;

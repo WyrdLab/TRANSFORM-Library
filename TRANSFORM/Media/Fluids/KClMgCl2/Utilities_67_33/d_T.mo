@@ -13,5 +13,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Sohal2010] Sohal, M. S. et al. <i>Engineering Database of Liquid Salt Thermophysical and Thermochemical Properties</i>. INL/EXT-10-18297, 2010.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/KClMgCl2/Utilities_67_33/d_T.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end d_T;

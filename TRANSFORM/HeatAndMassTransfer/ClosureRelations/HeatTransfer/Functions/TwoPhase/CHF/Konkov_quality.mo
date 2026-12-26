@@ -38,5 +38,6 @@ q = C*x_CHF^(-8)*G^(-2.664)*(1000*D)^(-0.56)*exp(b*p),   q in kW/m2, p in bar
 </ul>
 <h4>References</h4>
 <p>[IA0003] Koehler, W. and Hein, D. <i>Influence of the Wetting State of a Heated Surface on Heat Transfer and Pressure Loss in an Evaporator Tube</i>. NUREG/IA-0003, 1986.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/CHF/Konkov_quality.html\">Critical heat flux and dryout quality</a> (web page).</p>
 </html>"));
 end Konkov_quality;

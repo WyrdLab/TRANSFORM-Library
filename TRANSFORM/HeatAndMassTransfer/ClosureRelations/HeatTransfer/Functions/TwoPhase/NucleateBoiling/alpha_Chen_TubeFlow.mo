@@ -110,5 +110,6 @@ algorithm
 <h4>References</h4>
 <p>[Chen1966] Chen, J. C. <i>Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow</i>. Industrial and Engineering Chemistry Process Design and Development 5, 322-329, 1966. https://doi.org/10.1021/i260019a023</p>
 <p>[Chen1962] Chen, J. C. <i>A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow</i>. Brookhaven National Laboratory, BNL-6672, 1962. https://doi.org/10.2172/4636495</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/NucleateBoiling/alpha_Chen_TubeFlow.html\">Boiling heat transfer in a tube (Chen)</a> (web page).</p>
 </html>"));
 end alpha_Chen_TubeFlow;

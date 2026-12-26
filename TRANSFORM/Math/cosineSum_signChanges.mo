@@ -81,5 +81,6 @@ algorithm
 </ul>
 <h4>Implementation</h4>
 <p>The sum cannot fall to zero faster than with the slope <code>2*pi*sum(abs(weights[j]*harmonics[j]))</code>. The search therefore goes ahead by the value of the sum over this slope, and near zero by the smallest step that causes the limit above. A fixed grid could miss two changes that lie between its points. Each change is then found by halving the interval. There are at most <code>2*max(harmonics)</code> changes, because the sum is a polynomial of the degree <code>max(harmonics)</code> in <code>cos(2*pi*t)</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cosineSum_signChanges.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end cosineSum_signChanges;

@@ -40,5 +40,6 @@ end thermalConductivity;
 <li>Density: agrees with the function of <a href=\"modelica://TRANSFORM.Media.Fluids.FLiBe.Utilities_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi\">Utilities_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi</a> over its range.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/FLiBe/LinearFLiBe_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi.html\">Molten fluoride salts (FLiBe, FLiNaK and others)</a> (web page).</p>
 </html>"));
 end LinearFLiBe_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi;

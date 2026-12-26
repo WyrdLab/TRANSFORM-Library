@@ -122,5 +122,6 @@ record fissionProducts_cut6_U235_Pu239
 <h4>References</h4>
 <p>[LA-7452] Yarnell, J. L., and P. J. Bendt. <i>Calorimetric Fission Product Decay Heat Measurements for 239Pu, 233U, and 235U</i>. LA-7452-MS (NUREG/CR-0349), Los Alamos Scientific Laboratory, 1978, Tables XI and XII.</p>
 <p>[ENDF] Brown, D. A., et al. <i>ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library</i>. Nuclear Data Sheets 148, 1, 2018.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/FissionProducts/fissionProducts_cut6_U235_Pu239.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end fissionProducts_cut6_U235_Pu239;

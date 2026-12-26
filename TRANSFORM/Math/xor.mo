@@ -16,5 +16,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Compares two lists of zeros and ones element by element: 1 where they differ, 0 where they are equal. Any other number stops the run with a message.</p>
 <p>For <code>x1 = {1,0,1,0,0}</code> and <code>x2 = {0,1,1,0,1}</code> the result is <code>{1,1,0,0,1}</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/xor.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end xor;

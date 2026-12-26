@@ -15,5 +15,6 @@ dxs = lengths/sum(lengths)</pre>
 <li>For round sections give <code>dimensions</code>. For others set <code>use_Dimensions = false</code> and give <code>crossAreas</code> and <code>perimeters</code>.</li>
 <li>All values are those of one path; <code>nParallel</code> is the number of equal paths.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Flow/Generic.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end Generic;

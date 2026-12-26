@@ -8,5 +8,6 @@ algorithm
   y := x;
   annotation (Inline=false, smoothOrder=3, Documentation(info="<html>
 <p>Passes on a sum over the fissile isotopes that the kinetics divide by. Where it is zero or less, the run stops with a message that says which amounts are missing. Without the function the tool would report a division by zero, or go on with a negative amount of fuel.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Functions/fissileAmount.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end fissileAmount;

@@ -210,5 +210,6 @@ equation
 <p>Liquid tank under a cover gas at pressure <code>p_surface</code>, with one port at its bottom. The port pressure is <code>p_surface</code> plus the liquid head over <code>level + dheight</code>, where <code>dheight</code> is any height between the tank bottom and the port. The limits of <code>ExpansionTank</code>, and what its page says about starting the tank, apply here too.</p>
 <h4>Use</h4>
 <p><code>massDynamics=SteadyState</code> holds the level, the temperature and the mass fractions at their start values, and with <code>traceDynamics=SteadyState</code> the trace substances too, as nothing flows through a tank with one port. A flow or heat that still enters or leaves is lost, and so are trace substances that <code>mC_gen</code> or <code>traceMassPort</code> give or take, with a warning. A loop that breathes into the tank therefore needs its own concentrations as <code>C_start</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ExpansionTank_1Port.html\">Tanks with a liquid level</a> (web page).</p>
 </html>"));
 end ExpansionTank_1Port;

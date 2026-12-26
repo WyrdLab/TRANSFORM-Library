@@ -334,5 +334,6 @@ end if;
 <ul>
 <li>Set <code>zs</code> to the centers of the axial volumes, the first at half a volume height above the bottom; the volumes have to add up to <code>length</code>. The default of <code>zs</code>, nodes from 0 to <code>length</code>, does not fit and stops the run with a message.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/AxVolCentered_2D.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end AxVolCentered_2D;

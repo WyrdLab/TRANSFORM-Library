@@ -46,5 +46,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Steady log mean heat exchanger that calculates the <code>UA</code> needed for a given heat flow, <code>UA = Q_flow/dT_LM</code>. The sign of the heat flow and where the log mean fails are on <a href=\"modelica://TRANSFORM.HeatExchangers.BaseClasses.Partial_LMTD_HX\">Partial_LMTD_HX</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/LMTD_HX_UA.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end LMTD_HX_UA;

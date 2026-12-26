@@ -32,5 +32,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Place one at each end of a component to model one of several equal parallel streams: <code>port_1</code> takes the total flow, <code>port_n</code> one stream. Heat at the component between them is then that of one stream. <a href=\"modelica://TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface\">GenericPipe_MultiTransferSurface</a> needs no such pair: it has <code>nParallel</code> itself.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/parallelFlow.html\">Link to one of several equal streams</a> (web page).</p>
 </html>"));
 end parallelFlow;

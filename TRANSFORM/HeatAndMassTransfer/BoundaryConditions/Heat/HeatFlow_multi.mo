@@ -51,5 +51,6 @@ equation
 <li>A positive value flows out of the boundary, into the connected component.</li>
 <li>With <code>use_port = true</code> the value comes from the input <code>Q_flow_ext</code> in W, and the parameter is ignored.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/HeatFlow_multi.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end HeatFlow_multi;

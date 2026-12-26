@@ -20,5 +20,6 @@ equation
           textColor={0,0,0},
           textString="s")}), Documentation(info="<html>
 <p>Specific entropy of the fluid that arrives at a connection. It is a one port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/SpecificEntropy.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end SpecificEntropy;

@@ -28,5 +28,6 @@ algorithm
 <ul>
 <li>With the default <code>eps = 0</code> a calculated number is often not found, because of its rounding.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/exists.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end exists;

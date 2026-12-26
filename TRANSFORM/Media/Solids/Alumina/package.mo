@@ -50,5 +50,6 @@ annotation (Documentation(info="<html>
 </ul>
 <h4>References</h4>
 <p>[Auerkari1996] Auerkari, P. <i>Mechanical and Physical Properties of Engineering Alumina Ceramics</i>. VTT Research Notes 1792, 1996, Eqs. 3 and 5.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Alumina.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end Alumina;

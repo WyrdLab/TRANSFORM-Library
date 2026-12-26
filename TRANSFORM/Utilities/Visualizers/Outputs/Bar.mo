@@ -51,5 +51,6 @@ equation
 </ul>
 <h4>Use</h4>
 <p>Connect <code>Value</code>, or set <code>hideConnector = true</code> and give <code>input_Value</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Outputs/Bar.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end Bar;

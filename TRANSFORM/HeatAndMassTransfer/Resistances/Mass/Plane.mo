@@ -20,5 +20,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Diffusion resistance across a plane wall, <code>R = L/(D_ab*crossArea)</code> for each substance. The concentrations at both ports are those in the wall; at a surface to a fluid or gas put a <code>SolubilityInterface</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Plane.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Plane;

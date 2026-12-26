@@ -95,5 +95,6 @@ equation
           fillColor={0,127,255})}),
     Documentation(info="<html>
 <p>Fluid boundary with constant values: the pressure or the density, and the temperature or the specific enthalpy. With the density given, the pressure follows from the density and the temperature or enthalpy, so these then change the pressure that the system sees. When the composition and the trace substances have an effect, and what to connect, is on the page of <a href=\"modelica://TRANSFORM.Fluid.BoundaryConditions\">BoundaryConditions</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/BoundaryConditions/FixedBoundary.html\">Pressure boundary</a> (web page).</p>
 </html>"));
 end FixedBoundary;

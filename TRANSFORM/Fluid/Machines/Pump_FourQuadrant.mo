@@ -597,5 +597,6 @@ pressure state; with <code>V</code> &gt; 0 the pressure of the fluid it holds, a
 is a state. Put a flow element (a resistance or a pipe) between the pump and a volume, not the volume
 directly. A set pressure at a port is <code>pressure_a</code> or <code>pressure_b</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Pump_FourQuadrant.html\">Four-quadrant pump</a> (web page).</p>
 </html>"));
 end Pump_FourQuadrant;

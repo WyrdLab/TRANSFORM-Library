@@ -285,5 +285,6 @@ equation
 <li>The drum starts at <code>level_start</code> with saturated liquid and saturated vapor, unless <code>T_liquid_start</code> is below or <code>T_vapor_start</code> above the boiling point, or the start enthalpies are given.</li>
 <li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none. The run then stops at the start with <code>energyDynamics=FixedInitial</code>; with a free start the wall has the temperature at which its heat flows balance, which not every tool can start.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/BoilerDrum.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end BoilerDrum;

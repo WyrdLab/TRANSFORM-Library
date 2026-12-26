@@ -74,5 +74,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Fritsch1980] Fritsch, F. N. and Carlson, R. E. <i>Monotone piecewise cubic interpolation</i>. SIAM Journal on Numerical Analysis 17 (1980) 238-246, https://doi.org/10.1137/0717021.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/splineDerivatives.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end splineDerivatives;

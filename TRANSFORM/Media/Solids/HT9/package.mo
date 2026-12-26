@@ -55,5 +55,6 @@ package HT9 "HT9: Material properties for HT9 a series 400 type stainless steel"
 </ul>
 <h4>References</h4>
 <p>[Leibowitz1988] Leibowitz, L., Blomquist, R. A. <i>Thermal Conductivity and Thermal Expansion of Stainless Steels D9 and HT9</i>. International Journal of Thermophysics 9, 873, 1988.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/HT9.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end HT9;

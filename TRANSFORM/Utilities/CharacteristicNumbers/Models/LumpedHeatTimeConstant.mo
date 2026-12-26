@@ -36,5 +36,6 @@ algorithm
 <ul>
 <li>With <code>use_C = true</code> set <code>C</code>. The inputs <code>d</code>, <code>cp</code> and <code>V</code> still need a value, which is not used.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/Models/LumpedHeatTimeConstant.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end LumpedHeatTimeConstant;

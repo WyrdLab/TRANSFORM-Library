@@ -47,5 +47,6 @@ algorithm
 <li>The first <code>n</code> derivatives are continuous. The function declares one, which holds for every <code>n</code>.</li>
 <li><code>deltax</code> is the whole width of the step and must be greater than zero.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/spliceCosN.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end spliceCosN;

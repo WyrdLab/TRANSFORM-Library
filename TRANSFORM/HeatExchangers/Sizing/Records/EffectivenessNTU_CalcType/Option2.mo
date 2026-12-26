@@ -19,5 +19,6 @@ record Option2 "Calculate: m_flow_1, Q_flow, surfaceArea, epsilon, NTU"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Choice for <a href=\"modelica://TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU\">Sizing_EffectivenessNTU</a> when the area is sought: given are all four temperatures, the mass flow rate of stream 2 and the heat transfer coefficient; calculated are the mass flow rate of stream 1, the heat flow rate, the area, the effectiveness and NTU. Which temperatures are the inlets depends on <code>hotStream1</code>. The default temperatures are for counter flow or cross flow: the cold stream leaves hotter than the hot one, which parallel flow cannot do.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Sizing/Records/EffectivenessNTU_CalcType/Option2.html\">Heat exchanger with given conductance, effectiveness method</a> (web page).</p>
 </html>"));
 end Option2;

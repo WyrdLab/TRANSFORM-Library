@@ -20,5 +20,6 @@ algorithm
      - max(x1, x2))/dx) + exp(4*(x2 - max(x1, x2))/dx))*ddx);
   annotation (Documentation(info="<html>
 <p>Derivative of <a href=\"modelica://TRANSFORM.Math.smoothMax_exponential\">smoothMax_exponential</a> for the derivatives <code>dx1</code> and <code>dx2</code> of the two values and <code>ddx</code> of the width of the transition. Each value counts with its share of the sum of the two exponential functions.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/smoothMax_exponential_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end smoothMax_exponential_der;

@@ -81,5 +81,6 @@ equation
 <ul>
 <li>For areas that are not round set <code>use_Dimension = false</code> and give <code>crossAreas_ab</code> and <code>perimeters_ab</code>. Otherwise the areas are those of circles, also when <code>dimensions_ab</code> holds hydraulic diameters.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/SharpEdgedAdaptor.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end SharpEdgedAdaptor;

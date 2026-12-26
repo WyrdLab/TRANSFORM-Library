@@ -24,5 +24,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Math.regExponent_cinterp\">regExponent_cinterp</a> for a constant <code>deltax</code> and <code>z</code>. A tool uses it by itself where it needs the derivative.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regExponent_cinterp_der.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regExponent_cinterp_der;

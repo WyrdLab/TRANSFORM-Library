@@ -41,5 +41,6 @@ package Lambda_fT_d_7763_cp_fT "Custom: lambda = f(T) | d = 7763 | cp = f(T)"
 <p>The material, the source of the three lines and their range are not known. The conductivity resembles that of plain carbon steel, which falls linearly up to 800 &deg;C and is constant at 27.3 W/(m.K) from there to 1200 &deg;C [EN1993]. The line is held from 800 &deg;C on in the same way, at 26.5 W/(m.K).</p>
 <h4>References</h4>
 <p>[EN1993] EN 1993-1-2:2005, <i>Eurocode 3: Design of steel structures, Part 1-2: General rules, Structural fire design</i>, clause 3.4.1.3.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/CustomSolids/Lambda_fT_d_7763_cp_fT.html\">Solids with constant properties and materials of your own</a> (web page).</p>
 </html>"));
 end Lambda_fT_d_7763_cp_fT;

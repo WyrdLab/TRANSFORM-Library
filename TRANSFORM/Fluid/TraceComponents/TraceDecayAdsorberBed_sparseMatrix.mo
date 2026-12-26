@@ -231,6 +231,7 @@ The daughters that form in a volume leave it with the flow and decay in the volu
 <li>The medium holds the precursor groups of <code>Data_PG</code> first and then the isotopes of <code>Data_ISO</code>.</li>
 <li>By default <code>Qs_decay</code> is the near and the far energy per decay of the two records. In the default records these are zero. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/TraceDecayAdsorberBed_sparseMatrix.html\">Adsorber beds with decay</a> (web page).</p>
 </html>"), 
     defaultComponentName="adsorberBed",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={

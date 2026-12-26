@@ -89,5 +89,6 @@ equation
 <p>[Kearns1967] Kearns, J. J. <i>Terminal solubility and partitioning of hydrogen in the alpha phase of zirconium, Zircaloy-2 and Zircaloy-4</i>. Journal of Nuclear Materials 22, 292-303, 1967 (relation of pressure and content in the abstract). https://doi.org/10.1016/0022-3115(67)90047-5.</p>
 <p>[Douglas1963] Douglas, T. B. <i>High-Temperature Thermodynamic Functions for Zirconium and Unsaturated Zirconium Hydrides</i>. Journal of Research of the National Bureau of Standards 67A, 403-426, 1963.</p>
 <p>[SanMarchi2007] San Marchi, C. <i>Technical Reference on Hydrogen Compatibility of Materials: Aluminum Alloys, Non-Heat Treatable Alloys: Pure Aluminum (code 3001)</i>. SAND2007-0458P, 2007. https://www.osti.gov/biblio/1724464.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/SievertsLawCoefficient/Models/ArrheniusEquation.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ArrheniusEquation;

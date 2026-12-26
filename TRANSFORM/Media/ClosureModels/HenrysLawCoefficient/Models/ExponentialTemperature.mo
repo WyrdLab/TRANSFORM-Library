@@ -47,5 +47,6 @@ equation
 </table>
 <h4>References</h4>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/HenrysLawCoefficient/Models/ExponentialTemperature.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ExponentialTemperature;

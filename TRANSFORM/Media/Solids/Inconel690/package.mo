@@ -30,5 +30,6 @@ package Inconel690 "IN690: Inconel 690"
 </ul>
 <h4>References</h4>
 <p>[SpecialMetals] Special Metals. <i>INCONEL alloy 690</i>. Product bulletin SMC-079.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Inconel690.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end Inconel690;

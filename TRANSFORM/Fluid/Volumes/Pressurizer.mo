@@ -363,6 +363,7 @@ equation
 <li>The closure models with a constant coefficient exchange nothing until that coefficient is given a value.</li>
 <li>Connect <code>heatPort_WL</code> and <code>heatPort_WV</code> when their heat transfer coefficient is zero. Left open, the wall temperature there is undetermined and the run fails.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Pressurizer.html\">Pressurizer</a> (web page).</p>
 </html>",
         revisions="<htm_liquid>
 <ul>

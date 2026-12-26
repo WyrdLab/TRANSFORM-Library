@@ -36,5 +36,6 @@ algorithm
   u :=min(u_max, max(u_min, u));
   annotation (Documentation(info="<html>
 <p>Returns only one real root between the bounds specified by the user. The bounds belong to the interval. If it holds no root or more than one, equal roots included, the run stops.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cubicRoots_SingleReal.html\">Roots of a cubic equation</a> (web page).</p>
 </html>"));
 end cubicRoots_SingleReal;

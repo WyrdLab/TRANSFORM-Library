@@ -99,5 +99,6 @@ l_theta = 1/2*(r_a + r_b)*dtheta
 <li>In a full ring, connect <code>port_a1</code> and <code>port_b1</code> of the conduction model to each other. With both ports open, no heat flows between the last node and the first.</li>
 <li><code>PartialGeometry_1D</code> has the rules that all geometries share: node sizes given as arrays, angles, and sides a and b.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/Geometry/Models/Cylinder_1D_theta.html\">Geometry of divided solids</a> (web page).</p>
 </html>"));
 end Cylinder_1D_theta;

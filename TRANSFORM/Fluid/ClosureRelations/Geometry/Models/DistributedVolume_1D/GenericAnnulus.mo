@@ -15,5 +15,6 @@ model GenericAnnulus "Annulus | Values for each volume"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Annular channel between an inner and an outer wall. The area of transfer surface 1 is that of both walls together; set <code>surfaceAreas</code> when only one of them transfers heat.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/GenericAnnulus.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end GenericAnnulus;

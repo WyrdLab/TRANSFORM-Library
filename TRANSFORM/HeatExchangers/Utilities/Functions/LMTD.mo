@@ -28,5 +28,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Log mean temperature difference from the inlet and outlet temperatures of the two fluids. <a href=\"modelica://TRANSFORM.HeatExchangers.Utilities.Functions.logMean\">logMean</a> takes the two end differences instead and is meant for equations, where these may become equal or change sign while the tool solves.</p>
 <p>If the temperatures of the two fluids cross, so that the two end differences have opposite signs, there is no log mean: the function returns 0 with a warning.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Utilities/Functions/LMTD.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end LMTD;

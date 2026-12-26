@@ -32,5 +32,6 @@ algorithm
 <li><code>x1</code> must be smaller than <code>x2</code>. This is not checked.</li>
 <li>The curve can go beyond the two values between the points, if the slopes are steep against the line that joins them.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cubicHermiteSplineLinearExtrapolation.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end cubicHermiteSplineLinearExtrapolation;

@@ -5,5 +5,6 @@ algorithm
   y := u;
   annotation (Documentation(info="<html>
 <p>Returns a density in kilograms per cubic meter unchanged, <code>y = u</code>, for places where a conversion has to be chosen and none is needed.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Density_kg_m3/to_kg_m3.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_kg_m3;

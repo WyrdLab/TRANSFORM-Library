@@ -28,5 +28,6 @@ model StraightPipe "Straight pipe with wall | Constant cross section"
 <li>Give <code>th_wall</code>, or <code>dr</code> for radial nodes of unequal thickness; the wall is then as thick as their sum.</li>
 <li>The radius does not depend on <code>surfaceArea</code>: the wetted wall may be divided over several transfer surfaces.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wall/StraightPipe.html\">Shape of a pipe with walls</a> (web page).</p>
 </html>"));
 end StraightPipe;

@@ -38,5 +38,6 @@ equation
 <li><code>surfaceArea_WL</code> is the part of the inner wall below the level, with the ends. <code>surfaceArea_VL</code> is the free surface.</li>
 <li><code>surfaceArea_outer</code> is the whole outer surface: the end plates have the thickness <code>th_wall</code> of the shell, so the outer length is <code>length + 2*th_wall</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/Volume_withLevel/Cylinder.html\">Shape of a vessel with a level</a> (web page).</p>
 </html>"));
 end Cylinder;

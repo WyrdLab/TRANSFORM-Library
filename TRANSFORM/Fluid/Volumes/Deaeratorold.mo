@@ -117,5 +117,6 @@ equation
 <li>Set <code>rint</code> and <code>L</code>; their defaults of zero give no volume. <code>rext</code> is not used.</li>
 <li><code>level</code> and <code>level_start</code> count from the centerline, up to <code>rint</code> or, standing, <code>L/2</code> to both sides.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Deaeratorold.html\">Deaerator</a> (web page).</p>
 </html>"));
 end Deaeratorold;

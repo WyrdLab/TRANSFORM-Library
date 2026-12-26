@@ -110,6 +110,7 @@ equation
 <li>The mole ports carry only concentrations and molar flow rates: the fluid's state and flow and the wall temperature reach the mass transfer model only through the inputs, not from the volume the port is connected to.</li>
 <li>Every mass transfer model except <code>Ideal</code> needs the diffusion coefficient <code>Ds_ab</code>, set in its redeclare: the medium does not provide it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/ConvectionMedia.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={

@@ -21,5 +21,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[McCarthy1960] McCarthy, J. R. and Wolf, H. <i>The Heat Transfer Characteristics of Gaseous Hydrogen and Helium</i>. Report RR-60-12, 1960. https://www.osti.gov/biblio/4842792</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_McCarthyWolf.html\">Turbulent Nusselt numbers for tubes</a> (web page).</p>
 </html>"));
 end Nu_McCarthyWolf;

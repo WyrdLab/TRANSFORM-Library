@@ -51,5 +51,6 @@ record SimpleTable "Atomic number, symbol, name and molar mass of the elements"
 <p>Source, inside cover of:</p>
 <p>Baum EM, Ernesti MC, Knox HD, Miller TR, Watson AM (2009) Chart of the Nuclides: Nuclides and Isotopes 17th Edition, Seventeenth. Bechtel Marine Propulsion Corporation</p>
 <p>Molar masses: standard atomic weights of 2005, Wieser ME (2006) Pure and Applied Chemistry 78:2051-2066. For Zn, Ge, Se and Mo, whose values were revised since by more than their uncertainty: standard atomic weights of 2021, Commission on Isotopic Abundances and Atomic Weights, https://www.ciaaw.org/atomic-weights.htm.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/PeriodicTable/SimpleTable.html\">Periodic table and molar masses</a> (web page).</p>
 </html>"));
 end SimpleTable;

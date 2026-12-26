@@ -208,5 +208,6 @@ end if;
 <tr><td>-5</td><td>2.1875</td><td>6.25</td></tr>
 <tr><td>-5</td><td>5</td><td>7.5</td></tr>
 </table>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspace_2Dedge.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspace_2Dedge;

@@ -24,5 +24,6 @@ equation
 <li><code>mC_ppps</code> gives each volume its own values, one for each trace substance.</li>
 <li><code>UsersGuide.nParallel</code> has the rule for parallel components.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/InternalTraceGeneration/Models/DistributedVolume_Trace_1D/VolumetricTraceGeneration.html\">Heat and trace substances that form in the fluid</a> (web page).</p>
 </html>"));
 end VolumetricTraceGeneration;

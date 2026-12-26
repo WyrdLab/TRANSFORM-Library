@@ -395,5 +395,6 @@ mC_gens[i,j] = betas[j]*Q_fission*SF_Q_fission[i]/ws_f_nu_bar[i] - lambdas[j]*mC
 <li>The atoms of the fissile isotopes come from the fluid, so set them in its start values; <code>mCs_start</code> here is only a guess value. Without fissile atoms in every volume the run stops with a message.</li>
 <li>Decay heat needs both <code>includeDH</code> and the <code>Reactivity</code> model with decay heat.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/PointKinetics_L1_atomBased_external_sparseMatrix.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end PointKinetics_L1_atomBased_external_sparseMatrix;

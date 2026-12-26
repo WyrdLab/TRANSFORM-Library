@@ -32,6 +32,7 @@ equation
           visible=showName)}),
     Documentation(info="<html>
 <p>Closed boundary: no heat flows through its port (<code>Q_flow</code> = 0). A heat port that is left open passes no heat either; this component shows the intention.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/Adiabatic.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{
             100,100}})));
 end Adiabatic;

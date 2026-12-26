@@ -12,5 +12,6 @@ record precursorGroups_6_TRACEdefault
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>The values of <code>alphas</code> are those of the table and add up to 0.999999, so <code>sum(betas)</code> is smaller than <code>Beta</code> by one part in a million.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/PrecursorGroups/precursorGroups_6_TRACEdefault.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end precursorGroups_6_TRACEdefault;

@@ -18,5 +18,6 @@ equation
 <p>The particles cross the whole tissue with the same <code>dE_dx</code>, so apply it to layers much thinner than the range of the particles.</p>
 <h4>Use</h4>
 <p>Give <code>dE_dx</code> as a negative number, the energy change of a particle along its path; a positive value stops the run with a message. It is the value per length, not per mass, as the model divides by the density.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/DoseCalculations/Dose_ChargedParticleBeam.html\">Absorbed dose from a source, an emitter in tissue or a beam</a> (web page).</p>
 </html>"));
 end Dose_ChargedParticleBeam;

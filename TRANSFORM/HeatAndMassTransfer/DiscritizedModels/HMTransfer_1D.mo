@@ -227,5 +227,6 @@ end for;
 <li>The heat side is that of <code>Conduction_1D</code>: the substances enter neither the energy balance nor the material properties.</li>
 <li>Material moved with <code>velocity_1</code> carries heat but not the substances.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/HMTransfer_1D.html\">Heat conduction and diffusion of substances in a solid</a> (web page).</p>
 </html>"));
 end HMTransfer_1D;

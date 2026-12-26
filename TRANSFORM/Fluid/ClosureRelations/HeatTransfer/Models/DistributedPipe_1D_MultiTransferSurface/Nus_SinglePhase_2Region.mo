@@ -39,5 +39,6 @@ alphas = Nus*lambda/L_char</pre>
 <li>The defaults have no factor for the entrance length, where the heat transfer is higher. <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.InternalFlow.Nu_Turbulent_Local_Developed\">Nu_Turbulent_Local_Developed</a> has one for turbulent flow, <a href=\"modelica://TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.InternalFlow.Nu_McCarthyWolf\">Nu_McCarthyWolf</a> a constant one.</li>
 <li>Between <code>Re_lam</code> and <code>Re_turb</code> the value is a joining curve, not a correlation.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html\">Wall heat transfer of a liquid or a gas in pipes</a> (web page).</p>
 </html>"));
 end Nus_SinglePhase_2Region;

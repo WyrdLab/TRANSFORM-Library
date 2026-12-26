@@ -28,6 +28,7 @@ algorithm
 <li>The function holds for one speed, impeller diameter and density; scale the flow and the power outside it.</li>
 <li>Two of the three flows must not be equal. A warning appears if the power falls over the whole range.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Power/power_quadraticCurve.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>", revisions="<html>
 </html>"));
 end power_quadraticCurve;

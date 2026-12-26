@@ -19,5 +19,6 @@ algorithm
   end for;
   annotation (smoothOrder=2, Documentation(info="<html>
 <p>Second derivative, with respect to <code>u</code>, of the polynomial <code>p[1]*u^(n-1) + ... + p[n-1]*u + p[n]</code>, where <code>n</code> is the number of coefficients. The polynomial needs at least three coefficients.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/secondDerivativeValue.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end secondDerivativeValue;

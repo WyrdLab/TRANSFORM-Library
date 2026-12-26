@@ -36,5 +36,6 @@ surfaceArea = 2*pi*r*length*nPins</pre>
 <li>The wire counts as straight along the pin.</li>
 <li>The pins without fuel have the same outer radius as the fuel pins and no wire wrap.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ClosureRelations/Geometry/Models/CoreSubchannels/Assembly.html\">Geometry of a coolant channel between fuel rods</a> (web page).</p>
 </html>"));
 end Assembly;

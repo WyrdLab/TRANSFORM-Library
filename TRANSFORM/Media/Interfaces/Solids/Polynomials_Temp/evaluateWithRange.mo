@@ -29,5 +29,6 @@ algorithm
       zeroDerivative=uMax) = evaluateWithRange_der,
     Documentation(info="<html>
 <p>Value of a polynomial as in <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.Polynomials_Temp.evaluate\">evaluate</a> from <code>uMin</code> to <code>uMax</code>. Outside this range it goes on along the tangent at the limit, so that value and slope stay continuous and a fit does not run away beyond its data.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/evaluateWithRange.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end evaluateWithRange;

@@ -135,5 +135,6 @@ equation
 <ul>
 <li>Set <code>dp_nominal</code>, <code>m_flow_nominal</code> and <code>d_nominal</code>: by default they follow the start values, so a new start value would change the pump.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/TurboPump_homologouscurves.html\">Pump with four-quadrant curves on a shaft</a> (web page).</p>
 </html>"));
 end TurboPump_homologouscurves;

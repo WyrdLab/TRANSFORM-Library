@@ -539,5 +539,6 @@ record fissionProducts_91_U235_Pu239 "91 fission products of U-235 and Pu-239 | 
 <li>From Pm-148m to Gd-155 all absorption cross-sections are 0. The poisoning by samarium is missing.</li>
 <li>There is no decay from I-135 to Xe-135: the yield of Xe-135 already contains it. The xenon is right at steady power, but it has no peak after a shutdown and does not follow a change of power. For that, use <a href=\"modelica://TRANSFORM.Nuclear.ReactorKinetics.Data.FissionProducts.fissionProducts_TeIXe_U235\">fissionProducts_TeIXe_U235</a>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/FissionProducts/fissionProducts_91_U235_Pu239.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end fissionProducts_91_U235_Pu239;

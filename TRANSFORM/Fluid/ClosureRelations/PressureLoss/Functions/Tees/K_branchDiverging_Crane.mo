@@ -59,5 +59,6 @@ a 90&deg; tee). Validated against Crane Example 7-36
 </ul>
 <h4>References</h4>
 <p>Crane Co. <i>Flow of Fluids Through Valves, Fittings, and Pipe</i> (Technical Paper No. 410), 2009.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Tees/K_branchDiverging_Crane.html\">Tees and wyes</a> (web page).</p>
 </html>"));
 end K_branchDiverging_Crane;

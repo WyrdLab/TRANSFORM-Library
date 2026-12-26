@@ -41,5 +41,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Shell side of a shell-and-tube heat exchanger whose tubes may be longer than the shell: the tube cross section and wetted perimeter are scaled by <code>length_tube/length_shell</code>, so the shell keeps its length and the right fluid volume. Use <code>StraightPipe</code> for the tube side.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Volume/ShellSide_STHX.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end ShellSide_STHX;

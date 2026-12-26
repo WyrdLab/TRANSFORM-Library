@@ -63,5 +63,6 @@ algorithm
           color={0,0,0},
           pattern=LinePattern.Dash)}), Documentation(info="<html>
 <p>Vessel with two cylinders of different radius and a hemispherical cap, for a pressurizer that is part of the reactor vessel. The wall of the lower cylinder is not counted in the wall areas, so no heat passes through it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/DrumTypes/Integral.html\">Boiler drum</a> (web page).</p>
 </html>"));
 end Integral;

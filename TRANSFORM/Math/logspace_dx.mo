@@ -25,5 +25,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Differences between neighbors in the vector of <a href=\"modelica://TRANSFORM.Math.logspace\">logspace</a>, for example the thicknesses of layers that grow by a constant ratio.</p>
 <p>For <code>start = 1</code>, <code>stop = 100</code> and <code>n = 3</code>: <code>dx = {9,90}</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/logspace_dx.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end logspace_dx;

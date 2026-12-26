@@ -69,5 +69,6 @@ referenced to the velocity head in the smaller (inlet) cross-section, i.e. used 
 </ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Diffusers/K_conicalDiffuser.html\">Changes of flow area</a> (web page).</p>
 </html>"));
 end K_conicalDiffuser;

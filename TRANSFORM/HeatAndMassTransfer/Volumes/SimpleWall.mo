@@ -72,5 +72,6 @@ equation
 <ul>
 <li>With <code>exposeState_a</code> and <code>exposeState_b</code> both false, each port is joined to the wall temperature through half of <code>R</code>. With one of them true, that port is at the wall temperature and the other is joined to it through all of <code>R</code>; with both true, <code>R</code> is not used. <code>R</code> has the conductivity at the mean temperature of the wall: with one of them true that is the mean of the two ports, otherwise the wall temperature.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/SimpleWall.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end SimpleWall;

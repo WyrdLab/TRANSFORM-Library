@@ -67,6 +67,7 @@ Documentation(info="<html>
 <ul>
 <li>Choking is not calculated: where the flow would choke, the valve passes too much. Use <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveCompressible\">ValveCompressible</a> for gases and <a href=\"modelica://TRANSFORM.Fluid.Valves.ValveVaporizing\">ValveVaporizing</a> for liquids that may boil in the valve.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveIncompressible.html\">Control valves with a flow coefficient</a> (web page).</p>
 </html>",
   revisions="<html>
 <ul>

@@ -47,5 +47,6 @@ equation
 port_b.Q_flow + sum(port_a.Q_flow) = 0
 port_a[i].T = port_b.T
 </pre>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/Collector.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end Collector;

@@ -32,5 +32,6 @@ perimeter_shell = perimeterEmpty_shell + pi*D_o_tube</pre>
 <li><code>D_o_shell</code> is the inner diameter of the outer tube.</li>
 <li>Heat passes only through the wall of the inner tube. The wall of the outer tube wets the shell-side flow but is not part of the heat exchanger.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/ConcentricTubeHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end ConcentricTubeHX;

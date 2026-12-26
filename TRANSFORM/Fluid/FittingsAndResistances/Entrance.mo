@@ -46,5 +46,6 @@ equation
 <h4>References</h4>
 <p>[Idelchik] Idelchik, I. E. <i>Handbook of Hydraulic Resistance</i>. Begell House.</p>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Entrance.html\">Pipe entrance and pipe exit</a> (web page).</p>
 </html>"));
 end Entrance;

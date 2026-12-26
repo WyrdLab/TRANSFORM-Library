@@ -42,5 +42,6 @@ equation
 <li>For a round pipe give <code>dimension</code>, the diameter. For another section give <code>crossArea</code> together with <code>perimeter</code> or <code>dimension</code>, the hydraulic diameter. Do not give <code>dimension</code> and <code>perimeter</code> alone: the area is then that of a circle, and a warning says so.</li>
 <li><code>surfaceArea</code> and <code>dheight</code> are those of the whole pipe; each volume gets an equal share.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightPipe.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end StraightPipe;

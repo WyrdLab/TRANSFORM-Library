@@ -273,5 +273,6 @@ equation
 <ul>
 <li>The wall starts at <code>T_wall_start</code>, the saturation temperature unless given, if nothing connected to it fixes its temperature.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Pressurizer_withWall.html\">Pressurizer</a> (web page).</p>
 </html>"));
 end Pressurizer_withWall;

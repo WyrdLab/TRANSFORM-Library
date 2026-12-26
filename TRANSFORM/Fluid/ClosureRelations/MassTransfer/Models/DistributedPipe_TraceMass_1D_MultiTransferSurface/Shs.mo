@@ -48,5 +48,6 @@ equation
 <li>The default 7.54 is for developed laminar flow between wide parallel plates of one concentration.</li>
 <li>With <code>use_DefaultDimension = false</code> set <code>dimension0</code>: it is zero by default.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs.html\">Transfer of trace substances between a pipe wall and the fluid</a> (web page).</p>
 </html>"));
 end Shs;

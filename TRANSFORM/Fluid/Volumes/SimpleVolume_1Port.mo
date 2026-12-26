@@ -69,5 +69,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p><code>SimpleVolume</code> with one port. The port is half of <code>geometry.dheight</code> below mid-height, so a negative <code>dheight</code> puts it at the top.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/SimpleVolume_1Port.html\">Mixed fluid volume</a> (web page).</p>
 </html>"));
 end SimpleVolume_1Port;

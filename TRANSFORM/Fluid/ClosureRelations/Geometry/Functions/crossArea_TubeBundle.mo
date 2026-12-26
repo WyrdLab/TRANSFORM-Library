@@ -13,5 +13,6 @@ algorithm
 <p>Flow area at the center line of the shell between two neighboring baffles [Gaddis2010, pp. 1092-1105]: <code>S*(2*e1 + nes*e)</code>.</p>
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Functions/crossArea_TubeBundle.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end crossArea_TubeBundle;

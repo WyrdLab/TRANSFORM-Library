@@ -41,5 +41,6 @@ dimensions = 2*(r_outer - r_inner)</pre>
 <ul>
 <li>The area of transfer surface 1 is that of both walls together. Set <code>surfaceArea</code> when only one of them transfers heat, or to give each wall its own surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/StraightAnnulus.html\">Shape of a pipe, annulus or duct</a> (web page).</p>
 </html>"));
 end StraightAnnulus;

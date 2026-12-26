@@ -26,5 +26,6 @@ option 2: lambda = 7.151e-7*t^2 - 1.066e-3*t + 0.811</pre>
 <h4>References</h4>
 <p>[Petroski2009] Petroski, R., Hejzlar, P. and Todreas, N. E. Thermal hydraulic design of a liquid salt-cooled flexible conversion ratio fast reactor. <i>Nuclear Engineering and Design</i> 239 (2009), 2612-2625.</p>
 <p>[Zhao2020] Zhao, Y. <i>Molten Chloride Thermophysical Properties, Chemical Optimization, and Purification</i>. NREL/TP-5500-78047, 2020.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaClKClMgCl2/Utilities_30_20_50/lambda_T.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end lambda_T;

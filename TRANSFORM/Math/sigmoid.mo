@@ -15,5 +15,6 @@ algorithm
 <li>It goes from 0.1 to 0.9 between <code>x = -2.2/k</code> and <code>x = 2.2/k</code>, and never fully reaches 0 or 1. <a href=\"modelica://TRANSFORM.Math.spliceSigmoid\">spliceSigmoid</a> ends the step.</li>
 <li><code>k</code> has the inverse unit of <code>x</code>. A negative one gives a step from 1 to 0.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/sigmoid.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end sigmoid;

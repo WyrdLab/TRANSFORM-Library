@@ -122,5 +122,6 @@ equation
 <ul>
 <li>The component sets the flow at both ports. <code>m_flow_upper</code> moves the same volume in at the top as out at the bottom; a negative value reverses both flows.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Thermocline.html\">Thermocline storage tank</a> (web page).</p>
 </html>"));
 end Thermocline;

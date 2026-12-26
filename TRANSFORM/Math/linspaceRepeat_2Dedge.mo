@@ -28,5 +28,6 @@ algorithm
   end for;
   annotation (smoothOrder=2, Documentation(info="<html>
 <p><a href=\"modelica://TRANSFORM.Math.linspace_2Dedge\">linspace_2Dedge</a> for several quantities at once, for example the start concentrations of several trace substances: <code>y[:,:,m]</code> is the matrix from the edge values <code>x1[m]</code> to <code>x4[m]</code>. <code>exposeState</code> holds for all of them.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/linspaceRepeat_2Dedge.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end linspaceRepeat_2Dedge;

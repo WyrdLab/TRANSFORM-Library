@@ -19,5 +19,6 @@ algorithm
 <h4>References</h4>
 <p>[Waltar2012] Waltar, A. E., Todd, D. R. and Tsvetkov, P. V. <i>Fast Spectrum Reactors</i>. Springer, 2012.</p>
 <p>[Pfrang2007] Pfrang, W. and Struwe, D. <i>Assessment of Correlations for Heat Transfer to the Coolant for Heavy Liquid Metal Cooled Core Designs</i>. Forschungszentrum Karlsruhe, FZKA 7352, 2007. https://publikationen.bibliothek.kit.edu/270069901</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_GraberRieger.html\">Nusselt numbers of liquid metals</a> (web page).</p>
 </html>"));
 end Nu_GraberRieger;

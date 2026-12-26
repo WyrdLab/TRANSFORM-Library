@@ -108,5 +108,6 @@ heatPorts_Fixed[j].Q_flow = -sum(fA[i, j]*heatPorts_Var[i].Q_flow for i in 1:nVa
 <li>A zone sees the mean temperature of the wall it covers, and its heat is spread evenly over its area.</li>
 <li>Zones and wall areas must have the same total area; otherwise the run stops with a message. A zone may be empty: it then has the temperature of the wall at its border, and heat given to it goes there.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Interfaces/VariableArea.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end VariableArea;

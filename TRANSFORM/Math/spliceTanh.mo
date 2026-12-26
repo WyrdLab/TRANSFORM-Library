@@ -33,5 +33,6 @@ algorithm
 <li>Both <code>neg</code> and <code>pos</code> are calculated for every <code>x</code>, so both need a finite value everywhere.</li>
 <li>If <code>neg</code> and <code>pos</code> are far apart at <code>x = 0</code>, the result can rise and fall within the change although both laws only rise.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/spliceTanh.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end spliceTanh;

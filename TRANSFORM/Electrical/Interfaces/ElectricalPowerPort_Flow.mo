@@ -22,5 +22,6 @@ connector ElectricalPowerPort_Flow
           pattern=LinePattern.None)}),
   Documentation(info="<html>
 <p>Electrical connection that carries the active power <code>W</code> and the frequency <code>f</code> only: voltage, current, phases and reactive power are not modeled. As for every flow variable, <code>W</code> is positive into the component, so a source has a negative <code>W</code> at its port. Each group of connected ports needs a component that sets the frequency, such as <a href=\"modelica://TRANSFORM.Electrical.Grid\">Grid</a>, <a href=\"modelica://TRANSFORM.Electrical.Sources.FrequencySource\">FrequencySource</a> or a generator. Two components that fix it, such as two frequency sources, cannot be connected to each other.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Electrical/Interfaces/ElectricalPowerPort_Flow.html\">Connectors</a> (web page).</p>
 </html>"));
 end ElectricalPowerPort_Flow;

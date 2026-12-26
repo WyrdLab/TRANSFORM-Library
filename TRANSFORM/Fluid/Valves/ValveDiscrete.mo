@@ -42,6 +42,7 @@ annotation (
 <ul>
 <li>A closed valve can cut a part of the circuit off from every given pressure. Give that part a boundary, or a volume if the density of the medium depends on the pressure, or set a small <code>opening_min</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/ValveDiscrete.html\">Simple valves: linear, on-off and stop</a> (web page).</p>
 </html>",
     revisions="<html>
 <ul>

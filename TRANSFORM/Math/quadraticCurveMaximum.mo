@@ -22,5 +22,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Returns the highest value that <a href=\"modelica://TRANSFORM.Math.quadraticCurve\">quadraticCurve</a> takes within the range of <code>x_curve</code>. It can lie between two points, above all three values of <code>y_curve</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/quadraticCurveMaximum.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end quadraticCurveMaximum;

@@ -37,6 +37,7 @@ annotation (defaultComponentName="massFraction",
         Line(points={{0,-26},{0,-100}}, color={0,127,255})}),
   Documentation(info="<html>
 <p>Mass fraction of one substance in the fluid that arrives at a connection. <code>substanceName</code> must be one of the <code>Medium.nXi</code> independent mass fractions. In a medium where the fractions are reduced by one, the last substance is the rest to one and cannot be chosen. It is a one port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/MassFractions.html\">Fluid sensors</a> (web page).</p>
 </html>", revisions="<html>
 <ul>
 <li>2011-12-14: Stefan Wischhusen: Initial Release.</li>

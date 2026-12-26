@@ -50,5 +50,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Log mean calculation from four given temperatures and a given heat flow, without fluid ports: it gives the overall coefficient of a known area, or the area for a known coefficient. The temperatures and the heat flow are not checked against each other. For an exchanger in a fluid loop, use <a href=\"modelica://TRANSFORM.HeatExchangers.LMTD_HX_A\">LMTD_HX_A</a> or <a href=\"modelica://TRANSFORM.HeatExchangers.LMTD_HX_UA\">LMTD_HX_UA</a>; for cross flow or several shells, <a href=\"modelica://TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU\">Sizing_EffectivenessNTU</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/UAdT_lm.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end UAdT_lm;

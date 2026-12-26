@@ -30,5 +30,6 @@ package Lambda_20_d_8000_cp_625 "Custom: lambda = 20 | d = 8000 | cp = 625"
   end specificHeatCapacityCp;
   annotation (Documentation(info="<html>
 <p>Solid with constant properties: conductivity 20 W/(m.K), density 8000 kg/m3, heat capacity 625 J/(kg.K). For tests and estimates; not data of a real material.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/CustomSolids/Lambda_20_d_8000_cp_625.html\">Solids with constant properties and materials of your own</a> (web page).</p>
 </html>"));
 end Lambda_20_d_8000_cp_625;

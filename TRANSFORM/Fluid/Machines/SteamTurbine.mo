@@ -83,6 +83,7 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Cooke1985] Cooke, D. H. <i>On Prediction of Off-Design Multistage Turbine Pressures by Stodola's Ellipse</i>. Journal of Engineering for Gas Turbines and Power, 107(3), 596-606, 1985. doi:10.1115/1.3239778</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/SteamTurbine.html\">Steam turbine</a> (web page).</p>
 </html>", revisions="<html>
 </html>"));
 end SteamTurbine;

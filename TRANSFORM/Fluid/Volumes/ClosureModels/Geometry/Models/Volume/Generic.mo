@@ -19,5 +19,6 @@ height_b = height_a + sum(dheights)</pre>
 <li>Give <code>surfaceAreas</code> when only a part of the wall transfers heat.</li>
 <li>The inputs are those of one path. Results whose name ends in <code>_parallel</code> or <code>_total</code> are for all <code>nParallel</code> paths.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/Geometry/Models/Volume/Generic.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end Generic;

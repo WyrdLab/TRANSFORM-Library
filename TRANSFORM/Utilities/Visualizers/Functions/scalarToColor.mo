@@ -38,5 +38,6 @@ Use it only for display: a value that feeds back into the model must not jump wi
 <a href=\"modelica://TRANSFORM.Utilities.Visualizers.IconColorMap_1D\">IconColorMap_1D</a>,
 <a href=\"modelica://Modelica.Mechanics.MultiBody.Visualizers.Colors.ColorMaps\">Modelica.Mechanics.MultiBody.Visualizers.Colors.ColorMaps</a>.
 </p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/Functions/scalarToColor.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end scalarToColor;

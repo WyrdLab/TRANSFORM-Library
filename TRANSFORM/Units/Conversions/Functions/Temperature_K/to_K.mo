@@ -5,5 +5,6 @@ algorithm
   y := u;
   annotation (Documentation(info="<html>
 <p>Returns a temperature in kelvins unchanged, <code>y = u</code>, for places where a conversion has to be chosen and none is needed.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Temperature_K/to_K.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end to_K;

@@ -45,5 +45,6 @@ end thermalConductivity;
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaNO3KNO3/LinearNaNO3KNO3_6040mass_pT.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end LinearNaNO3KNO3_6040mass_pT;

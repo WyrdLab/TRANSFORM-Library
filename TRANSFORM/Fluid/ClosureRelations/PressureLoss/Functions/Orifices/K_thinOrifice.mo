@@ -24,5 +24,6 @@ additional bore-friction term would apply; this function is the thin-plate limit
 <p>The square root is that of the translation of 1966; the third edition (1994, diagram 4-14) has the exponent 0.375 in its place, which gives a somewhat larger loss.</p>
 <h4>References</h4>
 <p>Idelchik, I. E. <i>Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction</i>. AEC-tr-6630, U.S. Atomic Energy Commission, 1966, p. 139.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Orifices/K_thinOrifice.html\">Orifice and perforated plate</a> (web page).</p>
 </html>"));
 end K_thinOrifice;

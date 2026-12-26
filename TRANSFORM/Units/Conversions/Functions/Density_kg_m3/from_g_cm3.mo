@@ -5,5 +5,6 @@ algorithm
   y := u*1000;
   annotation (Documentation(info="<html>
 <p>Converts a density from grams per cubic centimeter to kilograms per cubic meter: <code>y = u*1000</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Units/Conversions/Functions/Density_kg_m3/from_g_cm3.html\">Unit conversions</a> (web page).</p>
 </html>"));
 end from_g_cm3;

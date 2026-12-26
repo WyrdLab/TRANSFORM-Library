@@ -30,5 +30,6 @@ surfaceArea = 2*W*sqrt(L^2 + (th/2)^2)</pre>
 <li>The temperature is uniform over each cross section, which holds for a thin fin with <code>alpha*th/lambda</code> much smaller than 1.</li>
 <li>The narrow side edges are not in <code>surfaceArea</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/StraightTriangular.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end StraightTriangular;

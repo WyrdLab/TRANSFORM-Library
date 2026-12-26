@@ -81,5 +81,6 @@ model StraightPipeHX "Generic heat exchanger | Constant cross sections"
 <li>For each side give the dimension alone if the section is round, else the area together with the perimeter or the dimension.</li>
 <li>Give the thickness of the tube wall as <code>th_wall</code>. For radial nodes of unequal thickness set <code>drs</code>; the wall is then as thick as their sum.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end StraightPipeHX;

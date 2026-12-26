@@ -93,5 +93,6 @@ lambda = 0.25/log10(roughness/(3.7*D) + 5.74/Re^0.9)^2         turbulent [Swamee
 </ul>
 <h4>References</h4>
 <p>[Swamee1976] Swamee, P. K. and Jain, A. K. <i>Explicit equations for pipe-flow problems</i>. Journal of the Hydraulics Division, ASCE 102(5), 657-664, 1976.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/TwoPhase/LaminarTurbulent_MSLDetailed/dp_DP.html\">Pressure drop in pipe models, boiling and condensing</a> (web page).</p>
 </html>"));
 end dp_DP;

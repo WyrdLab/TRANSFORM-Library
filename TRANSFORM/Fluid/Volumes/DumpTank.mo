@@ -235,5 +235,6 @@ equation
 <li>The energy balance is steady only when both <code>energyDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores energy also with <code>energyDynamics=SteadyState</code>, which then only leaves the start temperature free. The same holds for <code>traceDynamics</code> and the trace substances.</li>
 <li>With <code>massDynamics=SteadyState</code> the flows balance and the level follows from the pressure at <code>port_b</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/DumpTank.html\">Tanks with a liquid level</a> (web page).</p>
 </html>"));
 end DumpTank;

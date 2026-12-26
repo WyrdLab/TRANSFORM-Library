@@ -19,5 +19,6 @@ equation
 <li>Set <code>alpha0</code> or <code>alphas0</code>: with the default, no heat passes.</li>
 <li>The Nusselt number is only reported. It is based on the characteristic dimension of the geometry.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/Lumped/Alphas.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Alphas;

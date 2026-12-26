@@ -47,5 +47,6 @@ equation
 <tr><td>2</td><td>HF_LiFBeF2_66_34</td><td>2.46214e-06</td><td>3439.28</td></tr>
 </table>
 <p>The rows are not measured data for this form. They are fitted to the rows of <a href=\"modelica://TRANSFORM.Media.ClosureModels.HenrysLawCoefficient.Models.ExponentialTemperature\">ExponentialTemperature</a>, <code>kH0*exp(B*T)</code>, and equal to them at 800 and 1000 K. Between these temperatures they differ by up to 5 %, at 700 K by -17 % (H2) and +20 % (HF), at 1100 K by -11 % and +12 %. For this data <code>ExponentialTemperature</code> is the better choice.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/HenrysLawCoefficient/Models/ExponentialInverseTemperature.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end ExponentialInverseTemperature;

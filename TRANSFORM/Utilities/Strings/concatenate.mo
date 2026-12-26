@@ -18,5 +18,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Joins strings into one, with <code>delimeter</code> between them. <code>delimeterBound</code> can add it at one or both ends too: <code>concatenate({&quot;p&quot;,&quot;T&quot;}, &quot;, &quot;)</code> gives <code>p, T</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Strings/concatenate.html\">Checks, errors and text output</a> (web page).</p>
 </html>"));
 end concatenate;

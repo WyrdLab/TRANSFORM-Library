@@ -50,5 +50,6 @@ package Hastelloy_N_Haynes "Hastelloy-N from Haynes International"
 <h4>References</h4>
 <p>[Haynes] Haynes International. <i>HASTELLOY N alloy</i>. Brochure H-2052.</p>
 <p>[INL2011] Sabharwall, P. et al. <i>Feasibility Study of Secondary Heat Exchanger Concepts for the Advanced High Temperature Reactor</i>. INL/EXT-11-23076, Idaho National Laboratory, 2011. Reprints the table of the supplier.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Hastelloy_N_Haynes.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end Hastelloy_N_Haynes;

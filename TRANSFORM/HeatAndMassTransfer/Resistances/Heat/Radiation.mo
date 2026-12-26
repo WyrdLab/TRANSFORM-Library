@@ -28,5 +28,6 @@ equation
 <li>Two gray bodies with one emissivity and no view factor. <code>epsilon</code> is the emissivity of the surface for large surroundings. For two parallel plates it is <code>1/(1/eps1 + 1/eps2 - 1)</code>.</li>
 <li><code>useExact = false</code> uses the mean temperature <code>T_bar</code> and gives too little heat: 1 % between 330 and 270 K, 20 % between 900 and 300 K.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Radiation.html\">Radiation between a surface and its surroundings</a> (web page).</p>
 </html>"));
 end Radiation;

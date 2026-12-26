@@ -228,6 +228,7 @@ another port on that volume.
 <li><code>HeatTransfer</code> is <code>Ideal</code> by default, with the inner face as hot as the fluid.</li>
 <li>The two ends of the wall are adiabatic: no heat flows along the wall into the next pipe.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_withWall.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"),
   Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Ellipse(

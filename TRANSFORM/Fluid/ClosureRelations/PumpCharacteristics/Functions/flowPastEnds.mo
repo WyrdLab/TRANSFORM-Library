@@ -43,5 +43,6 @@ algorithm
 <pre>dh = dV/s + k_res*max(0, dV - a)^2,    a = 1/(2*k_res*s)</pre>
 <p>Here <code>dh</code> is the head past the end of the curve, <code>dV</code> the flow past it and <code>s</code> the slope of the straight line. The function solves this for <code>dV</code> and returns the whole flow, not a correction. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. Above the head of a last point that lies above zero flow, <code>a</code> is at least the flow of that point: the straight line goes on at least to zero flow. <code>headPastEnds</code> is the same law for a curve that gives the head.</p>
 <p>By the affinity laws <code>s</code> grows with one over the speed. Below <code>r_N_small</code> it is held near its value there, so that the flow of a stopped pump also changes smoothly at zero head.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Functions/flowPastEnds.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end flowPastEnds;

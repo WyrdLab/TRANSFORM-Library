@@ -24,5 +24,6 @@ algorithm
 <ul>
 <li>The points may be in any order, but no two may have the same <code>x</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/quadraticCoefficients.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end quadraticCoefficients;

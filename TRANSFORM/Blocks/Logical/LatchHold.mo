@@ -41,5 +41,6 @@ equation
             color={255,0,255})}),
     Documentation(info="<html>
 <p>The output follows the input while <code>trigger</code> is false. When <code>trigger</code> becomes true, the output holds the value that the input had just before, until <code>trigger</code> is false again. If <code>trigger</code> is true at the start, it holds the start value of the input.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Logical/LatchHold.html\">Timers and hold blocks</a> (web page).</p>
 </html>"));
 end LatchHold;

@@ -62,5 +62,6 @@ equation
 <li>The default 7.54 is for developed laminar flow between wide parallel plates of one temperature. For a round tube, developed laminar flow has 3.66 at a uniform wall temperature and 4.36 at a uniform heat flux.</li>
 <li>With <code>use_DefaultDimension = false</code> set <code>dimension0</code>, and with <code>use_LambdaState = false</code> set <code>lambda0</code>: both are zero by default.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Nus;

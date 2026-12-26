@@ -32,5 +32,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[NUREG4449] Smith, O. L. et al. <i>A PWR Hybrid Computer Model for Assessing the Safety Implications of Control Systems</i>. NUREG/CR-4449, ORNL/TM-9868, 1986.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/Evaporation/PhaseSeparationHypothesis.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end PhaseSeparationHypothesis;

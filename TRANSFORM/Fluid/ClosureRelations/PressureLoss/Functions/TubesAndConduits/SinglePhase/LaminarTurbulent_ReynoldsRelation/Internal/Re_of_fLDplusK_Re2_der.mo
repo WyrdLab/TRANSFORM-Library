@@ -26,5 +26,6 @@ algorithm
 <p>Derivative of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation.Internal.Re_of_fLDplusK_Re2\">Re_of_fLDplusK_Re2</a> with respect to its first input, times dfLDplusK_Re2:</p>
 <p>dRe = dfLDplusK_Re2 / (2&middot;A&middot;Re + (2-C)&middot;B&middot;Re<sup>1-C</sup>)</p>
 <p>At zero Reynolds number the slope is 1/B for C = 1, zero for 1 &lt; C &lt; 2, and infinite for C &lt; 1 or B = 0; the function returns <code>Modelica.Constants.inf</code> times dfLDplusK_Re2 there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/Internal/Re_of_fLDplusK_Re2_der.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end Re_of_fLDplusK_Re2_der;

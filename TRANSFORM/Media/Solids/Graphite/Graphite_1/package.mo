@@ -50,5 +50,6 @@ package Graphite_1 "Graphite | fluence = 0.2e25 [n/m2]"
 </ul>
 <h4>References</h4>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/Graphite/Graphite_1.html\">Pure metals, graphite, ceramics, insulation and gap materials</a> (web page).</p>
 </html>"));
 end Graphite_1;

@@ -124,5 +124,6 @@ to specify system properties.",
 <li>In components of <code>Modelica.Fluid</code>, <code>m_flow_small</code> and <code>dp_small</code> are absolute limits below which the flow is smoothed. They do not fit models with small flows or pressure drops. With <code>use_eps_Re = true</code> the limit follows from the nominal flow of each component, <code>m_flow_small = eps_m_flow*m_flow_nominal</code>.</li>
 <li>In an own component, give a local parameter the setting as its default, so that a user can still change it for one component.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/System.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end System;

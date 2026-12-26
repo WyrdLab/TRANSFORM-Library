@@ -80,5 +80,6 @@ equation
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
 <p>[Cieslinski2026] Cieslinski, J. T. et al. <i>Heat Transfer and Pressure Drop in a Shell-and-Tube Heat Exchanger with Segmental Baffles</i>. Energies 19(7), 1760, 2026. https://doi.org/10.3390/en19071760</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end BaffledShell_BellDelaware;

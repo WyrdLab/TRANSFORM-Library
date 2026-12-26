@@ -36,5 +36,6 @@ equation
         Line(points={{-70,18},{-40,18}})}),
     Documentation(info="<html>
 <p>Pressure at <code>port_a</code> minus the pressure at <code>port_b</code>. It is a relative sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/RelativePressure.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end RelativePressure;

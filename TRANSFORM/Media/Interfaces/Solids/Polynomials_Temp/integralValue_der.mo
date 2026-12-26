@@ -12,5 +12,6 @@ algorithm
   dintegral := evaluate(p, u_high)*du_high - evaluate(p, u_low)*du_low;
   annotation (Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Media.Interfaces.Solids.Polynomials_Temp.integralValue\">integralValue</a> when the limits change at the rates <code>du_high</code> and <code>du_low</code>: the value of the polynomial at each limit times its rate, that of the lower limit subtracted. The coefficients are constant.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/integralValue_der.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end integralValue_der;

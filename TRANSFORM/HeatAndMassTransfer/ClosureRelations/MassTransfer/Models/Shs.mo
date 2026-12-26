@@ -44,5 +44,6 @@ alphaM = Sh*D_ab/L
 <li>Set the diffusion coefficients of the substances in the fluid, <code>Ds_ab</code> [m2/s], in the redeclaration: the medium does not provide them.</li>
 <li>The length <code>L</code> has to be the one the Sherwood number was defined with. It is the dimension of the geometry, for a channel its hydraulic diameter, unless <code>use_DefaultDimension = false</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/MassTransfer/Models/Shs.html\">Sherwood numbers and mass transfer coefficients</a> (web page).</p>
 </html>"));
 end Shs;

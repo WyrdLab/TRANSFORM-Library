@@ -38,5 +38,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Rennels2012] Rennels, D. C. and Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. Wiley, 2012.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/MiterBend.html\">Pipe bends</a> (web page).</p>
 </html>"));
 end MiterBend;

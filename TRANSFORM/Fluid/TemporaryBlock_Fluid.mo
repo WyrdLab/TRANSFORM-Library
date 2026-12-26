@@ -51,5 +51,6 @@ equation
 <ul>
 <li>It joins the pressures on both sides. Between two components that both define a pressure, such as volumes, use a flow resistance instead.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TemporaryBlock_Fluid.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end TemporaryBlock_Fluid;

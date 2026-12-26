@@ -17,5 +17,6 @@ algorithm
 <li>The largest <code>n</code> is 170: beyond it the result is larger than the largest number of a computer.</li>
 </ul>
 <p><a href=\"modelica://TRANSFORM.Math.gamma_Lanczos\">gamma_Lanczos</a> extends the factorial to numbers that are not whole.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/factorial.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end factorial;

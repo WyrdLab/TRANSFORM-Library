@@ -111,5 +111,6 @@ heatPorts_DynP[i].Q_flow = -(heatPorts_FD[i].Q_flow + heatPorts_FD[i + 1].Q_flow
 <li>A node inside gives half of its heat flow rate to each of its two volumes, which is right for evenly spaced nodes.</li>
 <li>There is one node more than volumes. The missing equation is that the first node gives half of the heat of the first volume. This holds where the heat flux is the same at the first two nodes, and is an approximation elsewhere. Nothing similar is set at the last node, so a profile and its mirror image do not give mirrored results.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Interfaces/NodeToVolumeHeatPort.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end NodeToVolumeHeatPort;

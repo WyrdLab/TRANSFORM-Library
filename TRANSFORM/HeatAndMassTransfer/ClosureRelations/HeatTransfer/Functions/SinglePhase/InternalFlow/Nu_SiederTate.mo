@@ -26,5 +26,6 @@ Nu = A*Re^alpha*Pr^beta*R_mu^delta
 <h4>References</h4>
 <p>[Lienhard2024] Lienhard, J. H. V and Lienhard, J. H. IV. <i>A Heat Transfer Textbook</i>, 6th edition. Phlogiston Press, 2024. https://ahtt.mit.edu</p>
 <p>[Rohsenow1998] Rohsenow, W. M., Hartnett, J. P. and Cho, Y. I. <i>Handbook of Heat Transfer</i>, 3rd edition. McGraw-Hill, 1998, as quoted by the Python library <code>ht</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/InternalFlow/Nu_SiederTate.html\">Turbulent Nusselt numbers for tubes</a> (web page).</p>
 </html>"));
 end Nu_SiederTate;

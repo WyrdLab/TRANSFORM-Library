@@ -51,5 +51,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>Idelchik, I. E. <i>Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction</i>. AEC-tr-6630, U.S. Atomic Energy Commission, 1966, p. 139.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/Orifice.html\">Orifice and perforated plate</a> (web page).</p>
 </html>"));
 end Orifice;

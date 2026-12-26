@@ -32,5 +32,6 @@ algorithm
 <li>The result is proportional to <code>L</code>: take the length that the limit you compare it with is defined for, for example the volume of the body over its surface.</li>
 <li><code>lambda</code> is the conductivity of the solid. With that of the fluid the same expression is the Nusselt number.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/Models/BiotNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end BiotNumber;

@@ -41,5 +41,6 @@ equation
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_Trapezoid.jpg\"/></p>
 <p>The factors are those of a rectangle with the mean width <code>0.5*(a1 + a2)</code> and the height <code>h</code>; either may be the longer side. Without given angles the two sides slope equally; with <code>theta1</code> alone <code>theta2</code> follows from the other sizes.</p>
 <p>The flatter the sides slope, the more the laminar factor is too high: 13 % for a section about twice as wide as high, half for sides that slope by 11 deg. Give <code>k_lam</code> with <code>Generic</code> there.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/Trapezoid.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end Trapezoid;

@@ -47,5 +47,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>One unit, as in <code>CompactPlateHX</code>, with channels that are half circles in the faces of the plates. Every channel transfers heat through its whole wall, flat and curved. This holds while the metal conducts well against the heat transfer of the fluids; with high heat transfer coefficients, or channels that nearly touch, the outer channels of a unit of three transfer less. The wall between the two sides is flat, with the pitch as width and the average plate thickness that the channels leave, times <code>CF_th_wall</code>. Heat passes through one wall between neighboring channels. A pair of Tube-Shell stands for a pair in a stack, with a wall on both sides of each channel.</p><p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Geometry_PrintedCircuitHX.jpg\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/PrintedCircuitHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end PrintedCircuitHX;

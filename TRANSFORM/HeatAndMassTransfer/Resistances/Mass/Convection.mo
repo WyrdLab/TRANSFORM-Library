@@ -26,5 +26,6 @@ n_flow[i] = (port_a.C[i] - port_b.C[i])/R[i]
 <ul>
 <li>The substances do not affect each other.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Convection.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Convection;

@@ -39,5 +39,6 @@ end for;
 <li>The laminar default is for a round pipe with constant wall temperature. For other cases, set <code>Nus_lam</code>, for example with <code>Nu_Laminar_Local_Developed_Rectangular</code> or with <code>constantTwall = false</code>.</li>
 <li>Limits of the default Nusselt numbers are on the pages of <code>Nu_Laminar_Local_Developed_Circular</code> and <code>Nu_Turbulent_Local_Developed</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Models/Nus_SinglePhase_2Region.html\">Heat transfer models for a convection resistance</a> (web page).</p>
 </html>"));
 end Nus_SinglePhase_2Region;

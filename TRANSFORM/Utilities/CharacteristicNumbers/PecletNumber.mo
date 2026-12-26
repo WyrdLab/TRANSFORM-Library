@@ -17,5 +17,6 @@ algorithm
 <ul>
 <li>Pe = Re*Pr</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/PecletNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end PecletNumber;

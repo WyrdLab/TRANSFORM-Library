@@ -9,5 +9,6 @@ algorithm
   Sc := mu./(d.*D_ab);
   annotation (Documentation(info="<html>
 <p>Ratio of momentum diffusivity to mass diffusivity, <code>Sc = mu/(d*D_ab)</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/CharacteristicNumbers/SchmidtNumber.html\">Characteristic numbers and time constants</a> (web page).</p>
 </html>"));
 end SchmidtNumber;

@@ -43,5 +43,6 @@ algorithm
 <ul>
 <li><code>eta</code> and the output <code>y</code> belong to <code>surfaceArea</code> of one fin. <code>eta_overall</code> belongs to <code>surfaceArea_total</code>, one fin with the open tube up to the next fin. Do not mix the pairs.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/RectangleAnnular.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end RectangleAnnular;

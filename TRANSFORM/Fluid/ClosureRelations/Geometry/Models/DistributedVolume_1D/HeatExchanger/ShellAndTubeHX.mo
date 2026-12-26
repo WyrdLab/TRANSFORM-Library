@@ -35,5 +35,6 @@ equation
 <li><code>D_o_shell</code> is the inner diameter of the shell. <code>D_i_shell</code> is 0 unless the tubes lie around a core.</li>
 <li>Tubes longer than the shell are allowed. Their cross section and perimeter are scaled by <code>length_tube/length_shell</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/ShellAndTubeHX.html\">Shape of a heat exchanger</a> (web page).</p>
 </html>"));
 end ShellAndTubeHX;

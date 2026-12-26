@@ -41,5 +41,6 @@ algorithm
 <li>If <code>nRoots</code> is 2, two or all three of the roots are equal, and all three elements are given.</li>
 <li>The roots are not sorted.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cubicRoots_Real.html\">Roots of a cubic equation</a> (web page).</p>
 </html>"));
 end cubicRoots_Real;

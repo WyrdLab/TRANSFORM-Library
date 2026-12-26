@@ -48,5 +48,6 @@ equation
             100,100}})),
     Documentation(info="<html>
 <p>Total time for which the input has been true: the output grows while <code>u</code> is true and keeps its value while <code>u</code> is false. <a href=\"modelica://Modelica.Blocks.Logical.Timer\">Modelica.Blocks.Logical.Timer</a> starts again from zero each time.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/TimerTotal.html\">Timers and hold blocks</a> (web page).</p>
 </html>"));
 end TimerTotal;

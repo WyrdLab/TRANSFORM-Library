@@ -83,5 +83,6 @@ equation
 <li><code>R</code> is split between the ports, and its conductivity taken, as in <code>SimpleWall</code>.</li>
 <li>The two ports are treated alike, so either can be connected at the inner surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/SimpleWall_Cylinder.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end SimpleWall_Cylinder;

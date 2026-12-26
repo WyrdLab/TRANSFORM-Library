@@ -161,5 +161,6 @@ algorithm
 <h4>References</h4>
 <p>[Gasparo1991] Gasparo, M. G. and Morandi, R. <i>Piecewise cubic monotone interpolation with assigned slopes</i>. Computing 46 (1991) 355-365.</p>
 <p>Adapted from <code>Modelica.Fluid.Utilities.regFun3</code>, designed by Michael Sielemann.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regFun3.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regFun3;

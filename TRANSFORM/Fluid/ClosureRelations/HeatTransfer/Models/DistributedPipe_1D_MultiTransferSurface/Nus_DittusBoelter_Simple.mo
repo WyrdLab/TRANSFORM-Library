@@ -35,5 +35,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>The Dittus-Boelter form for turbulent pipe flow, with your own factor and exponents. It is used at every Reynolds number and gives no heat transfer at zero flow. Where the flow can be laminar or stop, use <code>Nus_SinglePhase_2Region</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_DittusBoelter_Simple.html\">Wall heat transfer of a liquid or a gas in pipes</a> (web page).</p>
 </html>"));
 end Nus_DittusBoelter_Simple;

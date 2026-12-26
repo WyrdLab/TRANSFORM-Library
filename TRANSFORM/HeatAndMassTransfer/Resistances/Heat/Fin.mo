@@ -19,5 +19,6 @@ equation
 <li>Take the efficiency <code>eta</code> from a model in <code>FinEfficiency</code>. <code>surfaceArea</code> is the area of that model times the number of fins.</li>
 <li>The free wall between the fins is not included. Add a <code>Convection</code> beside this component.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/Fin.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end Fin;

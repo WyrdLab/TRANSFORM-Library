@@ -38,5 +38,6 @@ algorithm
 <h4>Equations</h4>
 <pre>DP = (A + B*Re^(-C))*m_flow*abs(m_flow)/(2*rho*crossArea^2),  Re = abs(m_flow)*D/(crossArea*mu)</pre>
 <p><code>rho</code> and <code>mu</code> are those at the port the fluid comes from, <code>D</code> and <code>crossArea</code> the means of the two ports.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_ReynoldsRelation/dp_DP.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_DP;

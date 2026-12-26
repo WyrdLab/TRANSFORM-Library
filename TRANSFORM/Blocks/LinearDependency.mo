@@ -24,5 +24,6 @@ equation
           extent={{-94,26},{8,-30}},
           textString="%k0")}), Documentation(info="<html>
 <p>Linear combination of the two inputs: <code>y = k0*(k1*u1 + k2*u2)</code></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/LinearDependency.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end LinearDependency;

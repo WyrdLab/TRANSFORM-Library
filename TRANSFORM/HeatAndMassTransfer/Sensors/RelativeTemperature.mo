@@ -31,5 +31,6 @@ equation
         Line(points={{70,0},{100,0}}, color={191,0,0})}),
     Documentation(info="<html>
 <p>Ideal sensor for the temperature difference <code>port_a.T - port_b.T</code>, in K. It takes no heat: connect it beside the path of the heat, not into it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Sensors/RelativeTemperature.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end RelativeTemperature;

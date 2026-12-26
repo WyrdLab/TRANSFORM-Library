@@ -54,5 +54,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Drag coefficient of one tube row in cross flow and its derivative with respect to the mass flow rate, as used inside <code>fRe2_CentralCross</code> and <code>fRe2_EndCross</code>. The equations are on the page of <code>BellDelawareSTHX_ShellSide</code>. With <code>aux1 = 1</code> the second result is the derivative with respect to the Reynolds number. The Reynolds number must be above zero.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/DragCoeff.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end DragCoeff;

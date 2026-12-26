@@ -55,5 +55,6 @@ package SS316 "SS316: Stainless steel 316"
 <h4>References</h4>
 <p>[AKSteel] AK Steel. <i>316/316L Stainless Steel</i>. Product data bulletin.</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/SS316.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end SS316;

@@ -43,5 +43,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Same flow regimes as <code>SinglePhase_Developed_2Region_NumStable</code>, but the friction factor is an input: give <code>fRe2</code>, the friction factor times Re^2, to use another correlation. It belongs to <code>Res</code>, which has the mean viscosity of the two neighboring volumes; the density for friction is that of the upstream volume. The pressure drop always follows from the mass flow rate, so <code>from_dp</code> has no effect.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/SinglePhase_Developed_2Region_Simple.html\">Pressure drop in pipe models, single phase</a> (web page).</p>
 </html>"));
 end SinglePhase_Developed_2Region_Simple;

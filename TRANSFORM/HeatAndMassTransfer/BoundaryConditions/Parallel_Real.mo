@@ -17,5 +17,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Divides a signal by <code>nParallel</code>: <code>port_n = port_1/nParallel</code>. Use it for a value that belongs to several equal components together, such as their total power, where only one of them is modeled.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Parallel_Real.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end Parallel_Real;

@@ -77,5 +77,6 @@ equation
     Documentation(info="<html>
 <p>PI controller built from blocks, without limits on the output and without anti-windup compensation; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> has both. Use that one if the device behind the controller can reach a limit: here the integral part would go on growing.</p>
 <p>With <code>initType = InitialOutput</code> the output starts at <code>y_start</code>, 0 by default, and the integral part follows from it: <code>xi_start</code> is not used. To start from <code>xi_start</code>, use <code>InitialState</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/PI_Control2.html\">P and PI controllers without limits, and on-off control of a tank</a> (web page).</p>
 </html>"));
 end PI_Control2;

@@ -27,5 +27,6 @@ else
 end if;
   annotation (Documentation(info="<html>
 <p>Factor by which the flow that leaks through the gaps at a baffle, between baffle and shell and between the tubes and their holes, lowers the pressure loss: 1 without gaps, smaller with them. It is used inside <code>fRe2_CentralCross</code> and <code>fRe2_Window</code>. The equation is on the page of <code>BellDelawareSTHX_ShellSide</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/HeatExchangers/BellDelawareSTHX_ShellSide/Internal/f_L_baffact.html\">Pressure loss in a shell with baffles, Bell-Delaware</a> (web page).</p>
 </html>"));
 end f_L_baffact;

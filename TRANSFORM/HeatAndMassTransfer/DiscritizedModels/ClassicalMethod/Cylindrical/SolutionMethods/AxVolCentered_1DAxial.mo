@@ -293,5 +293,6 @@ d*cp*V*der(T) = lambda*A*(T_below - T)/dz_a + lambda*A*(T_above - T)/dz_b + q_pp
 </pre>
 <p>The conductivity between two nodes is the mean of the two.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/NonPowerPoint/FiniteDifference/FD_AxVolCentered_2DCyl.PNG\" alt=\"Finite-difference stencil for a 2-D cylinder, volume-centered in the axial direction\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/AxVolCentered_1DAxial.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end AxVolCentered_1DAxial;

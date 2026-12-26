@@ -13,5 +13,6 @@ algorithm
 <p>Gap between two neighboring tubes that limits the flow across a tube bundle: the one between two tubes of a row, <code>s1 - d_o</code>, or, for staggered tubes whose rows are close together, the one to a tube of the next row, <code>sqrt((s1/2)^2 + s2^2) - d_o</code>. The second applies for <code>s2/d_o &lt; 0.5*sqrt(2*s1/d_o + 1)</code>, where two such gaps are narrower than one in the row [Gaddis2010, pp. 1092-1105].</p>
 <h4>References</h4>
 <p>[Gaddis2010] Gaddis, E. S. and Gnielinski, V. In: <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Functions/gap_TubeRow.html\">Sizes of a shell with baffles</a> (web page).</p>
 </html>"));
 end gap_TubeRow;

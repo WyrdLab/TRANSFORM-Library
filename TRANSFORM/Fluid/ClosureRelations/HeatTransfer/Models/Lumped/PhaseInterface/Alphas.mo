@@ -16,5 +16,6 @@ equation
 <li>Set <code>alpha0</code>: with the default, no heat passes.</li>
 <li>The heat flow is positive from the liquid to the vapor. The temperatures are those at the two ports, not those of the states.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/Lumped/PhaseInterface/Alphas.html\">Wall heat transfer with a given coefficient</a> (web page).</p>
 </html>"));
 end Alphas;

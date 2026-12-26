@@ -96,5 +96,6 @@ M_FLOW = A*mu/D*Re, with the sign of dp</pre>
 </ul>
 <h4>References</h4>
 <p>[Colebrook1939] Colebrook, C. F. <i>Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws</i>. Journal of the Institution of Civil Engineers 11, 133-156, 1939.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarTurbulent_MSLDetailed/dp_MFLOW.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_MFLOW;

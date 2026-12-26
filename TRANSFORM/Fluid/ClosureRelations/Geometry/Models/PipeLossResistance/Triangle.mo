@@ -34,5 +34,6 @@ equation
     Documentation(info="<html>
 <p>Pipe whose section is a triangle with two equal sides. The factors on the friction factor of a round pipe with the same hydraulic diameter are interpolated in a table over <code>beta</code>, the angle between the height and one of the equal sides.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_Triangle.jpg\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/Triangle.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end Triangle;

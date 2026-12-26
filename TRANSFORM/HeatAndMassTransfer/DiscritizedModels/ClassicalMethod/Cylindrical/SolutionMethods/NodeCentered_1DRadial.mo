@@ -288,5 +288,6 @@ d*cp*V*der(T) = lambda*A_a*(T_inside - T)/dr_a + lambda*A_b*(T_outside - T)/dr_b
 </pre>
 <p>The conductivity between two nodes is the mean of the two.</p>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/NonPowerPoint/FiniteDifference/FD_NodeCentered_2DCyl.PNG\" alt=\"Finite-difference stencil for a 2-D cylinder, node-centered\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/Cylindrical/SolutionMethods/NodeCentered_1DRadial.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end NodeCentered_1DRadial;

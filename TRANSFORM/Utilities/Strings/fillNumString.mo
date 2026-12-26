@@ -24,5 +24,6 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Copies a string <code>n</code> times and can add a running number to each copy, for example to name groups of precursors. With <code>number = true</code> all spaces in the string are removed.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Strings/fillNumString.html\">Checks, errors and text output</a> (web page).</p>
 </html>"));
 end fillNumString;

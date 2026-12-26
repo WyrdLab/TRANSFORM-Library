@@ -17,5 +17,6 @@ dheight = length*sin(angle)</pre>
 <ul>
 <li>Set <code>dimension</code>: the volume is zero with the default.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/LumpedVolume/Cylinder_specifyDiameter.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end Cylinder_specifyDiameter;

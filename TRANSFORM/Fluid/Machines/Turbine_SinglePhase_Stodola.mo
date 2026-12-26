@@ -101,5 +101,6 @@ equation
 </ul>
 <h4>References</h4>
 <p>[Dixon1998] Dixon, S. L. <i>Fluid Mechanics and Thermodynamics of Turbomachinery</i>. 4th ed., Butterworth-Heinemann, 1998.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Machines/Turbine_SinglePhase_Stodola.html\">Turbine for gases</a> (web page).</p>
 </html>"));
 end Turbine_SinglePhase_Stodola;

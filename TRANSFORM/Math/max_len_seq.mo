@@ -34,5 +34,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[WikipediaLFSR] Wikipedia, <i>Linear-feedback shift register</i>, section \"Some polynomials for maximal LFSRs\", https://en.wikipedia.org/wiki/Linear-feedback_shift_register.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/max_len_seq.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end max_len_seq;

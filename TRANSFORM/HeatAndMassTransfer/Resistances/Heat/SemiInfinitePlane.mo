@@ -24,5 +24,6 @@ R = sqrt(pi*alpha_d*t)/(lambda*crossArea)
 <li>Exact for a surface temperature that changes once, at <code>t</code> = 0, and stays constant. The model does not remember earlier heat flow: for a surface temperature that keeps changing, use <code>Conduction_1D</code>.</li>
 <li>It holds until the heat reaches the far side, at a depth of about <code>4*sqrt(alpha_d*t)</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Heat/SemiInfinitePlane.html\">Conduction and contact resistances</a> (web page).</p>
 </html>"));
 end SemiInfinitePlane;

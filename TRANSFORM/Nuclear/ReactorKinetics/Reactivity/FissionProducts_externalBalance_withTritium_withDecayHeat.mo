@@ -56,5 +56,6 @@ Qs_far[i] = sum(w_far_decay*lambdas*mCs[i,:])</pre>
 <li>Leave the decay energy of the products out of <code>w_f_start</code>, or it counts twice.</li>
 <li>The decay of the tritium contributors gives no heat.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Reactivity/FissionProducts_externalBalance_withTritium_withDecayHeat.html\">Fission products and tritium in flowing salt</a> (web page).</p>
 </html>"));
 end FissionProducts_externalBalance_withTritium_withDecayHeat;

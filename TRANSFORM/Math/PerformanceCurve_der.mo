@@ -80,5 +80,6 @@ algorithm
 The curve arrays <code>x_curve</code>, <code>y_curve</code>, the precomputed spline-tangent array <code>d</code>,
 and the smoothing width <code>delta</code> are treated as parameters (<code>zeroDerivative</code> in the parent annotation),
 so only the time-varying inputs <code>x</code> and <code>r_N</code> contribute.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/PerformanceCurve_der.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end PerformanceCurve_der;

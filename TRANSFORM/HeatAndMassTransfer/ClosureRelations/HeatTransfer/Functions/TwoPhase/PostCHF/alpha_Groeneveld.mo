@@ -47,5 +47,6 @@ Y = 1 - 0.1*((rho_lsat/rho_vsat - 1)*(1 - x_abs))^0.4,  G = abs(m_flow)/crossAre
 <h4>References</h4>
 <p>[VDI2010] <i>VDI Heat Atlas</i>, 2nd edition, 2010.</p>
 <p>[IAEA2001] <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, International Atomic Energy Agency, 2001.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/TwoPhase/PostCHF/alpha_Groeneveld.html\">Heat transfer after dryout (Groeneveld)</a> (web page).</p>
 </html>"));
 end alpha_Groeneveld;

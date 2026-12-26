@@ -104,5 +104,6 @@ to specify system properties.",
 <li>Pumps keep the standard gravity of the earth, because their head curves are given in meters at that gravity.</li>
 <li>The boiling, condensation and bubble rise correlations keep the standard gravity of the earth.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/SystemTF.html\">Settings for a whole model</a> (web page).</p>
 </html>"));
 end SystemTF;

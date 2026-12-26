@@ -17,5 +17,6 @@ algorithm
 <h4>Equations</h4>
 <pre>dh = slope*dV + k_res*max(0, dV - a)^2,    a = slope/(2*k_res)</pre>
 <p>Here <code>dV</code> is the flow past the end of the curve and <code>dh</code> the head past it. Below a first point above zero flow, <code>a</code> is at least the flow of that point: the straight line goes on at least to zero flow. The function gives the second term only, with its sign. Add it to the head of the straight line. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. <code>flowPastEnds</code> is the same law for a curve that gives the flow.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Functions/headPastEnds.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end headPastEnds;

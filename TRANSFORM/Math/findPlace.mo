@@ -38,5 +38,6 @@ algorithm
 <ul>
 <li>The elements must increase; the function does not check it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/findPlace.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end findPlace;

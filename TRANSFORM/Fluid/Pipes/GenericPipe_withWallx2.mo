@@ -418,5 +418,6 @@ another port on that volume.
 <li>The walls touch without resistance where <code>Rc_pps</code> is zero. The change of <code>Rc_pps</code> during a run, <code>dRc_pps</code>, has an effect only if at least one value of <code>Rc_pps</code> is above zero, so give it a small value for a gap that opens later.</li>
 <li><code>heatPorts_addWall</code> are on the outer face of the inner wall, inside the contact resistance.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Pipes/GenericPipe_withWallx2.html\">Pipe with walls and insulation</a> (web page).</p>
 </html>"));
 end GenericPipe_withWallx2;

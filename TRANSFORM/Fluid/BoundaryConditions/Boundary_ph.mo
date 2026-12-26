@@ -124,5 +124,6 @@ equation
           textString="C")}),
     Documentation(info="<html>
 <p>Fluid boundary at a set pressure and specific enthalpy, for fluid in any phase. When the enthalpy, the composition and the trace substances have an effect, and what to connect, is on the page of <a href=\"modelica://TRANSFORM.Fluid.BoundaryConditions\">BoundaryConditions</a>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/BoundaryConditions/Boundary_ph.html\">Pressure boundary</a> (web page).</p>
 </html>"));
 end Boundary_ph;

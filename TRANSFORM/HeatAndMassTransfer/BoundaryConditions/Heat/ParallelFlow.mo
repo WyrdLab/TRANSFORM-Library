@@ -35,5 +35,6 @@ port_1.T = port_n.T
 <ul>
 <li>A component whose own <code>nParallel</code> has the same value belongs at <code>port_1</code>, because its ports carry the heat of all, and never at <code>port_n</code>, where that heat would be multiplied by <code>nParallel</code> again.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Heat/ParallelFlow.html\">Heat boundaries, joints and sensors</a> (web page).</p>
 </html>"));
 end ParallelFlow;

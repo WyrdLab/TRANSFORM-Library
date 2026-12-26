@@ -42,5 +42,6 @@ algorithm
 <li>The curve can go beyond the two values between the points, if the slopes are steep against the line that joins them.</li>
 <li>With <code>x1 = x2</code> the result is the mean of <code>y1</code> and <code>y2</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cubicHermiteSpline.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end cubicHermiteSpline;

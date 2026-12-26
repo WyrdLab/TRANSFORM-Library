@@ -22,5 +22,6 @@ model GenericVolume "Generic | Volume given directly"
 <ul>
 <li>Set <code>dheight</code> for a height change between the ports. <code>angle</code> alone has no effect here, because no length is known; it acts in the shapes built on this one.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/LumpedVolume/GenericVolume.html\">Shape of a mixed volume</a> (web page).</p>
 </html>"));
 end GenericVolume;

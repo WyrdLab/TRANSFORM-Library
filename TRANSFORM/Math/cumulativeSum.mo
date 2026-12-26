@@ -13,5 +13,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Running sum of a vector: <code>y[i] = u[1] + ... + u[i]</code>. The last element is the sum of all.</p>
 <p>For <code>u = {0.2,0.3,0.1}</code> the result is <code>{0.2,0.5,0.6}</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/cumulativeSum.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end cumulativeSum;

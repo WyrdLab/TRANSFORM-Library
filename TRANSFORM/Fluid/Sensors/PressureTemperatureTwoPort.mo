@@ -74,5 +74,6 @@ p = port_a.p;
           textString="p")}),
     Documentation(info="<html>
 <p>Absolute pressure in a line and temperature of the fluid that passes. It is a two port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/PressureTemperatureTwoPort.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end PressureTemperatureTwoPort;

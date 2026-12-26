@@ -60,5 +60,6 @@ package ZircHydride "ZrH1.89"
 <p>[LANL2024] Smith, T. et al. <i>Structure and Thermophysical Properties of Delta and Epsilon Zry4Hx</i>. LA-UR-24-23049, Los Alamos National Laboratory, 2024.</p>
 <p>[INL2024] <i>MARVEL Reactor Fuel Performance Report</i>. INL/RPT-22-68555 Rev. 2, Idaho National Laboratory, 2024. Heat capacity after Yamanaka (2001), diffusivity after Tsuchiya (2001).</p>
 <p>[LANL2025] <i>Advanced Moderator Material Handbook (FY25)</i>. LA-UR-25-30471, Los Alamos National Laboratory, 2025.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/ZircHydride.html\">Nuclear fuels, cladding and zirconium hydride</a> (web page).</p>
 </html>"));
 end ZircHydride;

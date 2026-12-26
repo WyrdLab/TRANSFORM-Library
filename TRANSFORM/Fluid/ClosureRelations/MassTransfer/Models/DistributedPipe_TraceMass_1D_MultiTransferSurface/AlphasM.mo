@@ -23,5 +23,6 @@ equation
 <li>Set <code>alphaM0</code> or <code>alphasM0</code>: with the default, nothing passes.</li>
 <li>The Sherwood number is only reported; <code>DiffusionCoeff</code> has no effect on the transfer.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/AlphasM.html\">Transfer of trace substances between a pipe wall and the fluid</a> (web page).</p>
 </html>"));
 end AlphasM;

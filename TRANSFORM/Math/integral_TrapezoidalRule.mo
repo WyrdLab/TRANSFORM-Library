@@ -22,5 +22,6 @@ algorithm
 <li>The points must be in order. With decreasing <code>x</code> the integral changes its sign.</li>
 <li>A single point gives zero.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/integral_TrapezoidalRule.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end integral_TrapezoidalRule;

@@ -43,5 +43,6 @@ Qs_far[i] = sum(w_far_decay*lambdas*mCs[i,:])</pre>
 <li>With <code>includeDH = true</code> the kinetics model adds <code>Qs_near</code> to its power. Add <code>Qs_far</code> yourself where the gamma rays are absorbed.</li>
 <li>Leave the decay energy of the isotopes out of <code>w_f</code> of the data, or it counts twice.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Reactivity/Isotopes/Distributed/Isotopes_external_withDecayHeat_sparseMatrix.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_external_withDecayHeat_sparseMatrix;

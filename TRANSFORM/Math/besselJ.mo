@@ -154,5 +154,6 @@ algorithm
 <p>For whole orders J_0 and J_1 are the polynomial approximations 9.4.1 and 9.4.4 (|x| &le; 3) and 9.4.3 and 9.4.6 (|x| &gt; 3) of [Abramowitz1964]. Higher orders come from the upward recurrence 9.1.27 where |x| &gt; k and otherwise from the downward recurrence of Miller, normalized by 9.1.46, with J_k(-x) = J_(-k)(x) = (-1)^k J_k(x). Other orders come from the same downward recurrence, normalized by 9.1.87. For a negative one the recurrence goes on below order 0, which is stable, because the function grows there.</p>
 <h4>References</h4>
 <p>[Abramowitz1964] Abramowitz, M. and Stegun, I. A. <i>Handbook of Mathematical Functions</i>. National Bureau of Standards, 1964, chapter 9.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/besselJ.html\">Bessel, gamma and other special functions</a> (web page).</p>
 </html>"));
 end besselJ;

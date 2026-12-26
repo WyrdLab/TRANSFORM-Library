@@ -42,5 +42,6 @@ algorithm
 <li>If one difference is below 1 % of <code>small_dT</code> (or 1 % of the other difference, if that is less), a smooth curve goes from the log mean to zero at a difference of zero. With the default <code>small_dT</code> the change begins at 0.01 K.</li>
 <li>If the two differences have opposite signs, so that the temperatures of the fluids would cross, the result is zero: no heat exchanger can do that.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/Utilities/Functions/logMean.html\">Heat exchanger with log mean temperature difference</a> (web page).</p>
 </html>"));
 end logMean;

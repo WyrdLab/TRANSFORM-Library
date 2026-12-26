@@ -13,5 +13,6 @@ algorithm
 <ul>
 <li>The primary phase must move forward: a run stops where <code>v_p</code> is zero or negative.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/VoidFraction/Functions/SlipRatio/S_simpleVelocity.html\">Void fraction</a> (web page).</p>
 </html>"));
 end S_simpleVelocity;

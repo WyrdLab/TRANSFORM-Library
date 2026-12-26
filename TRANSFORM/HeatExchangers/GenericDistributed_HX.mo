@@ -724,5 +724,6 @@ equation
 <li>One exchanger is one shell with <code>nTubes</code> tubes; <code>nParallel</code> counts exchangers. The port flows are those of all exchangers.</li>
 <li>The shell wall is not included. To add one, set <code>nSurfaces_shell = 2</code> in the geometry, give the second surface the area of the shell, and connect a wall such as <a href=\"modelica://TRANSFORM.HeatExchangers.Components.WallAndInsulationHX\">WallAndInsulationHX</a> to <code>heatPorts_addShell</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatExchangers/GenericDistributed_HX.html\">Heat exchanger divided along its length</a> (web page).</p>
 </html>"));
 end GenericDistributed_HX;

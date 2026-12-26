@@ -10,5 +10,6 @@ algorithm
  annotation(smoothOrder=1,
     Documentation(info="<html>
 <p>Time derivative of <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.TableBased.s_T\">s_T</a>: the heat capacity at <code>T</code> divided by <code>T</code>, times <code>dT</code>, the time derivative of the temperature. A tool uses it when it differentiates the entropy; a model does not call it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Fluids/TableBased/s_T_der.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end s_T_der;

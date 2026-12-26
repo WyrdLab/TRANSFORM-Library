@@ -22,5 +22,6 @@ Sh = alphaM*d/D_ab*eps/(1 - eps)</pre>
 <p>[Stempien2015] Stempien, J. D. <i>Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR)</i>. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727.</p>
 <p>[Whitaker1972] Whitaker, S. <i>Forced convection heat transfer correlations for flow in pipes, past flat plates, single cylinders, single spheres, and for flow in packed beds and tube bundles</i>. AIChE Journal 18, 361-371, 1972. https://doi.org/10.1002/aic.690180219</p>
 <p>[Sassanis2021] Sassanis, V., Gamet, L., Rolland, M., Ma, R. and Pozzobon, V. <i>Numerical determination of the volumetric heat transfer coefficient in fixed beds of wood chips</i>. Chemical Engineering Journal 417, 128009, 2021. https://doi.org/10.1016/j.cej.2020.128009</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/ClosureRelations/MassTransfer/Functions/SinglePhase/ExternalFlow/Sh_Overall_Local_Developed_Sphere_Stempien.html\">Sherwood numbers and mass transfer coefficients</a> (web page).</p>
 </html>"));
 end Sh_Overall_Local_Developed_Sphere_Stempien;

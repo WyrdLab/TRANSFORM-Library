@@ -33,5 +33,6 @@ algorithm
 <ul>
 <li>At least two points, with <code>x</code> strictly increasing. This is not checked.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/csplineIntegral.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end csplineIntegral;

@@ -27,5 +27,6 @@ algorithm
 <li>The transition is the cubic polynomial of <code>dp_fric_of_m_flow</code>, which has the loss and the slope of the laminar law at <code>Re1</code> and those of the quadratic law at the result.</li>
 <li>With <code>Re_turbulent = 4000</code> the result is larger below a relative roughness of 7.4e-5, for example 6238 at 1e-6; with 2300 below 3e-3.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/Internal/Re_quadratic.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end Re_quadratic;

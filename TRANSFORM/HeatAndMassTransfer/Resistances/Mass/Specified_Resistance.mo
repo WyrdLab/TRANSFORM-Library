@@ -12,5 +12,6 @@ equation
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Mass transfer resistance given by the user, in s/m3 for the whole area, one value for each substance.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Resistances/Mass/Specified_Resistance.html\">Resistances for diffusion and mass transfer</a> (web page).</p>
 </html>"));
 end Specified_Resistance;

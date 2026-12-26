@@ -63,6 +63,7 @@ equation
 <li>Do not connect it directly to a volume with a fixed start concentration. Put a resistance between them.</li>
 <li>With <code>use_port = true</code> the values come from the input <code>C_ext</code>, and the parameter is ignored.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/BoundaryConditions/Mass/Concentration.html\">Boundaries for trace substances</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}})));

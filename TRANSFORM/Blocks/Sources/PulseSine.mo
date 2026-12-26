@@ -39,5 +39,6 @@ equation
 <ul>
 <li>A <code>phase</code> between 0 and pi starts within a pulse, so the output jumps at <code>startTime</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/Sources/PulseSine.html\">Signals and smooth steps</a> (web page).</p>
 </html>"));
 end PulseSine;

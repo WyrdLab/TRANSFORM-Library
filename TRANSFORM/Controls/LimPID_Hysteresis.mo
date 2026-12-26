@@ -195,6 +195,7 @@ Documentation(info="<html>
 <li>The switching does not depend on the sign of <code>k</code>. With a negative <code>k</code> and <code>directActing = true</code> the controller still switches on only below the set point, where its output is negative, as for a heater whose heat counts as negative.</li>
 <li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before. While the controller is off, the integral moves only while the output it gives is outside <code>yMin</code> ... <code>yMax</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID_Hysteresis.html\">PID controller with hysteresis</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

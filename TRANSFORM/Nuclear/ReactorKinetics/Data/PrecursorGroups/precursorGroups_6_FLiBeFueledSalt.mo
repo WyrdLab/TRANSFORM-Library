@@ -19,5 +19,6 @@ record precursorGroups_6_FLiBeFueledSalt "6 groups | FLiBe fuel salt, longest-li
 </ul>
 <h4>References</h4>
 <p>[Zhou2015] Zhou, H. et al. <i>Measurements of effective delayed neutron fraction in a fast neutron reactor using the perturbation method</i>. arXiv:1510.06276, 2015.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/PrecursorGroups/precursorGroups_6_FLiBeFueledSalt.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end precursorGroups_6_FLiBeFueledSalt;

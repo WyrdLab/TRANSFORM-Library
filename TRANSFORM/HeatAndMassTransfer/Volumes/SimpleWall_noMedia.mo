@@ -75,5 +75,6 @@ equation
 <li>Give <code>d</code>, <code>cp</code> and <code>lambda</code> for the material of the wall. The defaults are those of <a href=\"modelica://TRANSFORM.Media.Solids.CustomSolids.Lambda_fT_d_7763_cp_fT\">Lambda_fT_d_7763_cp_fT</a>.</li>
 <li><code>R</code> is split between the ports as in <code>SimpleWall</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/SimpleWall_noMedia.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end SimpleWall_noMedia;

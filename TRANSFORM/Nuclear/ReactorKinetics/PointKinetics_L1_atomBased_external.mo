@@ -474,5 +474,6 @@ equation
 <li>Fission products and tritium contributors count with their full reactivity, not the change since the start, so a steady start needs a <code>rho_input</code> that offsets it. It also has to make up for the delayed neutrons of precursors that decay outside the core: the steady <code>rho</code> is above zero.</li>
 <li><code>Qs</code> contains the fission power and the near-field decay power; add <code>fissionProducts.Qs_far</code> where the gamma rays are absorbed. With fission product decay energies in <code>Data_FP</code>, leave them out of <code>w_f_start</code>; otherwise they count twice.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/PointKinetics_L1_atomBased_external.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end PointKinetics_L1_atomBased_external;

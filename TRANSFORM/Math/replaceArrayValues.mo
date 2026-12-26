@@ -16,5 +16,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Copy of a vector in which some elements have new values: <code>value[i]</code> goes to the place <code>index[i]</code>.</p>
 <p>For <code>orig = {1,2,1,2,1,2}</code>, <code>index = {3,1}</code> and <code>value = {-1,-2}</code> the result is <code>{-2,2,-1,2,1,2}</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/replaceArrayValues.html\">Functions for arrays and test sequences</a> (web page).</p>
 </html>"));
 end replaceArrayValues;

@@ -55,5 +55,6 @@ equation
 <ul>
 <li>Start from wet or dry steam: set <code>p_start</code>, <code>use_T_start=false</code> and <code>h_start</code>. The default start is cold liquid, which stops the run.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/Separator_2phaseOnly.html\">Steam separators</a> (web page).</p>
 </html>"));
 end Separator_2phaseOnly;

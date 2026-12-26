@@ -25,5 +25,6 @@ algorithm
 <li><code>x</code> must be strictly increasing. The run stops with a message where it reads an interval that is not.</li>
 <li>The slope jumps at every point of the table. <a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a> gives a curve with a continuous slope.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/interpolate_wLimit.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end interpolate_wLimit;

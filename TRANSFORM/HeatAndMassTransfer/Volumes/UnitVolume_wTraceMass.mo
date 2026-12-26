@@ -54,5 +54,6 @@ Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
 <li>Concentrations are in mol per m3 of the solid. Where the concentration jumps at the surface, as between a metal and a liquid, put a <code>SolubilityInterface</code> there.</li>
 <li>Decay and other losses are not included: give them as a negative <code>nC_gen</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/UnitVolume_wTraceMass.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end UnitVolume_wTraceMass;

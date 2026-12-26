@@ -18,5 +18,6 @@ record MediaProps1Phase "Properties of a fluid as a record, without equations"
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Record with the quantities of <a href=\"modelica://TRANSFORM.Media.BaseProperties1Phase\">BaseProperties1Phase</a>, for a model that passes them on to another one. It has no equations: the model that declares it must set every quantity.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/MediaProps1Phase.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end MediaProps1Phase;

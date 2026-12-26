@@ -14,5 +14,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>[Solutia1998] Solutia. <i>Therminol 66: High Performance Highly Stable Heat Transfer Fluid</i>. 1998.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/Therminol_66/Utilities_Therminol_66/vaporPressure_T.html\">Heat transfer oils, glycol and engine oil</a> (web page).</p>
 </html>"));
 end vaporPressure_T;

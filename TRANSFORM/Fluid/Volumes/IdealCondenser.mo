@@ -163,5 +163,6 @@ equation
 <li>Trace substances are mixed evenly over the liquid and the vapor.</li>
 <li>The default of <code>massDynamics</code> comes from a <code>Modelica.Fluid.System</code> named <code>system</code>, not from <code>systemTF</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/IdealCondenser.html\">Condenser at a given pressure</a> (web page).</p>
 </html>"));
 end IdealCondenser;

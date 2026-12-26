@@ -47,5 +47,6 @@ record Isotopes_TeIXeU
 </ul>
 <h4>References</h4>
 <p>[ENDF] Brown, D. A., et al. <i>ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library</i>. Nuclear Data Sheets 148, 1, 2018.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/SparseMatrix/Data/Isotopes/Isotopes_TeIXeU.html\">Point kinetics with a list of isotopes</a> (web page).</p>
 </html>"));
 end Isotopes_TeIXeU;

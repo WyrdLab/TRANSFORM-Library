@@ -110,5 +110,6 @@ port_a[i].Q_flow = alphas[i]*Areas[i]*(port_a[i].T - port_b[i].T)
 <ul>
 <li>Set <code>Areas</code> to the area that belongs to each node, not to the area of the whole surface. A <code>Cylinder_FD</code> calculates these areas, for example <code>solutionMethod.A_outer</code> for its outer surface.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ClassicalMethod/BoundaryConditions/Convection_FD.html\">Finite difference cylinder</a> (web page).</p>
 </html>"));
 end Convection_FD;

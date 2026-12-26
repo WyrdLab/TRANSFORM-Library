@@ -16,5 +16,6 @@ equation
 <li>The saturation temperature plays no part: the flow stops when both regions have the same temperature.</li>
 <li><code>alphaM0</code> is a mass flow rate per area and kelvin, not a mass transfer coefficient in m/s. With the default, nothing passes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/MassTransfer/Models/Lumped/PhaseInterface/Interface_MassTransportCoefficient.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end Interface_MassTransportCoefficient;

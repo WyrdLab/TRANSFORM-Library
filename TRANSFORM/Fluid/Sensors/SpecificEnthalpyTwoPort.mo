@@ -34,5 +34,6 @@ equation
         Line(points={{-100,0},{-50,0}}, color={0,128,255})}),
     Documentation(info="<html>
 <p>Specific enthalpy of the fluid that passes. It is a two port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/SpecificEnthalpyTwoPort.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end SpecificEnthalpyTwoPort;

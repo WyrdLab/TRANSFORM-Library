@@ -58,5 +58,6 @@ equation
 <ul>
 <li>Set <code>R</code>, or put another resistance in the same path. The default is practically zero, so between two given pressures the flow would be absurdly large.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Valves/CheckValve.html\">Check valve</a> (web page).</p>
 </html>"));
 end CheckValve;

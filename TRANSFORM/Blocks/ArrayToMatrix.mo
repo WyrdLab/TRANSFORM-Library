@@ -35,5 +35,6 @@ equation
 <ul>
 <li>Set <code>n</code>, <code>nrows</code> and <code>ncolumns</code> together, with <code>n = nrows*ncolumns</code>. Elements of a longer vector are left out, with a warning.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Blocks/ArrayToMatrix.html\">Tables of values</a> (web page).</p>
 </html>"));
 end ArrayToMatrix;

@@ -25,5 +25,6 @@ option 2: d = 1974 - 0.5878*t</pre>
 <h4>References</h4>
 <p>[Raseman1960] Raseman, C. J. et al. <i>Engineering Experience at Brookhaven National Laboratory in Handling Fused Chloride Salts</i>. BNL-627, 1960.</p>
 <p>[Zhao2020] Zhao, Y. <i>Molten Chloride Thermophysical Properties, Chemical Optimization, and Purification</i>. NREL/TP-5500-78047, 2020.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Fluids/NaClKClMgCl2/Utilities_30_20_50/d_T.html\">Molten chloride and nitrate salts, solar salt</a> (web page).</p>
 </html>"));
 end d_T;

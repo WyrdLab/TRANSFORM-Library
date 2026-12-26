@@ -17,5 +17,6 @@ algorithm
   annotation (derivative(zeroDerivative=p) = integralValue_der,
     Documentation(info="<html>
 <p>Integral of the polynomial <code>p[1]*u^(n-1) + ... + p[n-1]*u + p[n]</code>, where <code>n</code> is the number of coefficients, from <code>u_low</code> to <code>u_high</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Interfaces/Solids/Polynomials_Temp/integralValue.html\">Building blocks for media, and lithium</a> (web page).</p>
 </html>"));
 end integralValue;

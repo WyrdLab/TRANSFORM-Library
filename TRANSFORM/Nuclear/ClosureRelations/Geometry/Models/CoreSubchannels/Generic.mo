@@ -38,5 +38,6 @@ equation
 <ul>
 <li><code>surfaceArea</code> is the heated surface, that of the fuel pins; <code>perimeter</code> is the wetted one and includes the unheated pins and walls.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ClosureRelations/Geometry/Models/CoreSubchannels/Generic.html\">Geometry of a coolant channel between fuel rods</a> (web page).</p>
 </html>"));
 end Generic;

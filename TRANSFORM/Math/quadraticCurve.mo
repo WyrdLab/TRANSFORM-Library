@@ -32,5 +32,6 @@ algorithm
 Outside the range of <code>x_curve</code> it continues along the tangent of that quadratic at the
 end <code>x</code> leaves. Where the slope rises with <code>x</code> (a convex curve) the
 result is not less than 0.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/quadraticCurve.html\">Curves and tables through given points</a> (web page).</p>
 </html>"));
 end quadraticCurve;

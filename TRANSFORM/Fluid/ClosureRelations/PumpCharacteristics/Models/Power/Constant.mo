@@ -13,5 +13,6 @@ algorithm
 <li>Set <code>W_constant</code>: with its default of 0 the pump raises the pressure without power.</li>
 <li>The power does not fall with the speed, so a pump that slows down still takes it, down to 5 % of <code>N_nominal</code>. Below that the pump lowers it, to 0 at rest. Use <code>PerformanceCurve</code> for a pump whose speed changes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Power/Constant.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end Constant;

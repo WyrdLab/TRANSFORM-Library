@@ -305,6 +305,7 @@ P = wp*k_s*u_s - k_m*u_m</pre>
 </ul>
 <h4>References</h4>
 <p>[Astrom1995] &Aring;str&ouml;m, K. J. and H&auml;gglund, T. <i>PID Controllers: Theory, Design, and Tuning</i>. Instrument Society of America, 2nd edition, 1995.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID.html\">PID controller</a> (web page).</p>
 </html>"),
     Diagram(graphics={         Text(
           extent={{-98,106},{-158,96}},

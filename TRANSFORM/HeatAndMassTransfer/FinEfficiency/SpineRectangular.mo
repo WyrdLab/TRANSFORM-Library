@@ -19,5 +19,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Efficiency of a round pin of constant diameter: <code>Rectangular</code> is the shape of its lengthwise section. No heat leaves at the tip, and <code>surfaceArea</code> leaves it out. To include the tip, add a quarter of the diameter to <code>L</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/FinEfficiency/SpineRectangular.html\">Fins and their efficiency</a> (web page).</p>
 </html>"));
 end SpineRectangular;

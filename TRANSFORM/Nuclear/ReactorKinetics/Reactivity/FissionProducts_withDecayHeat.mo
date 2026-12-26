@@ -53,5 +53,6 @@ Qs_far = sum(w_far_decay*lambdas*mCs)</pre>
 <li>The model only calculates the heat: add <code>Qs_near</code> and <code>Qs_far</code> to the energy balances where they are absorbed.</li>
 <li>Leave the decay energy of the products out of <code>w_f_start</code>, or it counts twice.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Reactivity/FissionProducts_withDecayHeat.html\">Fission products and xenon</a> (web page).</p>
 </html>"));
 end FissionProducts_withDecayHeat;

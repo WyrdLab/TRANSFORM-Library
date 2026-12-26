@@ -26,5 +26,6 @@ ks[2] = 1</pre>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_Ellipse.jpg\"/></p>
 <h4>References</h4>
 <p>Idelchik, I. E. and Ginevskii, A. S. <i>Handbook of Hydraulic Resistance</i>, diagram 2.6. Begell House, 2007.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/Ellipse.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end Ellipse;

@@ -74,5 +74,6 @@ equation
 <ul>
 <li>The second dot can have its own axes, <code>x_scale_2</code> and <code>y_scale_2</code>, on the same place in the image. <code>log_scale</code> holds for both dots.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Visualizers/PlotMap/PlotMap_2D_2points.html\">Displays for the diagram</a> (web page).</p>
 </html>"));
 end PlotMap_2D_2points;

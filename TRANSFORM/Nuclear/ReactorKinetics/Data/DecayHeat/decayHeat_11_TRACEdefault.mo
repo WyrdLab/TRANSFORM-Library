@@ -20,5 +20,6 @@ record decayHeat_11_TRACEdefault
 <li>There are no groups for U-239 and Np-239, which add decay heat in fuel with U-238.</li>
 <li>The kinetics model starts by default with the groups filled as after long operation at constant power. After short operation the slow groups hold less.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Nuclear/ReactorKinetics/Data/DecayHeat/decayHeat_11_TRACEdefault.html\">Point kinetics of a reactor</a> (web page).</p>
 </html>"));
 end decayHeat_11_TRACEdefault;

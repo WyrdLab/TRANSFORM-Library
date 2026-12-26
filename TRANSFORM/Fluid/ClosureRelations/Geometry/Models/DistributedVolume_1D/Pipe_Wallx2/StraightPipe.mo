@@ -28,5 +28,6 @@ model StraightPipe "Straight pipe with two walls | Constant cross section"
 <ul>
 <li>The outer wall has the thickness <code>th_wall</code> unless <code>th_wall_2</code> or <code>dr_2</code> is set, also where the inner wall is given by <code>dr</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wallx2/StraightPipe.html\">Shape of a pipe with walls</a> (web page).</p>
 </html>"));
 end StraightPipe;

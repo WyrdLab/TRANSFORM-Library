@@ -80,5 +80,6 @@ algorithm
 <li>The formula consists of element symbols and whole numbers, without brackets or charges. Write <code>CaO2H2</code> for calcium hydroxide. Spaces may stand between elements, but a number directly follows its element: <code>CaSO4 2H2O</code> stops the run, write <code>CaSO4H4O2</code>. A number 0 counts as no atom.</li>
 <li>An element without a standard atomic weight, such as Tc or Pu, stops the run, because its mass depends on the isotope.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/PeriodicTable/CalculateMolarMass.html\">Periodic table and molar masses</a> (web page).</p>
 </html>"));
 end CalculateMolarMass;

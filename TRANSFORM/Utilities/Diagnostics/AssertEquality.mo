@@ -14,6 +14,7 @@ annotation (
 defaultComponentName="check",
 Documentation(info="<html>
 <p>Stops the simulation unless <code>abs(u1 - u2) &lt; threshold</code>. With <code>threshold = 0</code> equal inputs also stop it.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Utilities/Diagnostics/AssertEquality.html\">Checks, errors and text output</a> (web page).</p>
 </html>",
 revisions="<html>
 </html>"),

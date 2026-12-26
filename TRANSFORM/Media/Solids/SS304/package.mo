@@ -49,5 +49,6 @@ package SS304 "SS304: Stainless steel 304"
 <h4>References</h4>
 <p>[AKSteel] AK Steel. <i>304/304L Stainless Steel</i>. Product data bulletin.</p>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/Solids/SS304.html\">Steels and nickel alloys</a> (web page).</p>
 </html>"));
 end SS304;

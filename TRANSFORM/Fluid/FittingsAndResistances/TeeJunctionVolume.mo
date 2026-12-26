@@ -64,6 +64,7 @@ of the modeller.
 <li><a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.TeeJunctionVolume_withResistances\">TeeJunctionVolume_withResistances</a> has a resistance of your choice on each leg, for example an adaptor to a smaller pipe.</li>
 <li><a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.MultiPort\">MultiPort</a> has no volume and only shares the port of a component that has one.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/TeeJunctionVolume.html\">Tees and wyes</a> (web page).</p>
 </html>"),
 Icon(coordinateSystem(
         preserveAspectRatio=true,

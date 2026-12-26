@@ -37,5 +37,6 @@ equation
 <li>The table ends at <code>beta</code> = 90 deg, a half circle. A larger sector takes the factors of the half circle.</li>
 </ul>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_CircleSector.jpg\"/></p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/PipeLossResistance/CircleSector.html\">Section of a pipe with friction only</a> (web page).</p>
 </html>"));
 end CircleSector;

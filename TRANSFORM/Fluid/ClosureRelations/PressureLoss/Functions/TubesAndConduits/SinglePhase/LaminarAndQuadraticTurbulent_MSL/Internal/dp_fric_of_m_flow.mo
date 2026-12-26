@@ -94,5 +94,6 @@ Laminar region:
 <ul>
 <li>The loss rises with the flow over the whole transition only if <code>Re2</code> is at least the value of <code>Re_quadratic</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/TubesAndConduits/SinglePhase/LaminarAndQuadraticTurbulent_MSL/Internal/dp_fric_of_m_flow.html\">Pressure drop and flow of a pipe</a> (web page).</p>
 </html>"));
 end dp_fric_of_m_flow;

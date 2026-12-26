@@ -23,6 +23,7 @@ drs = th_wall/nR</pre>
 <ul>
 <li>For radial nodes of unequal thickness set <code>dr</code>; their sum must be the thickness of the pipe size.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/Pipe_Wall/StandardPipe.html\">Shape of a pipe with walls</a> (web page).</p>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)));
 end StandardPipe;

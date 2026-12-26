@@ -30,5 +30,6 @@ equation
 <li>In evaporation the fluid carries the enthalpy that the component on the liquid side gives. If that is the enthalpy of the liquid, the heat of evaporation is missing on the vapor side.</li>
 <li>One pure fluid: <code>M</code> is that of the first substance of the medium, and the port pressures are total pressures.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/GasKineticTheory.html\">Vapor flow to and from a liquid surface</a> (web page).</p>
 </html>"));
 end GasKineticTheory;

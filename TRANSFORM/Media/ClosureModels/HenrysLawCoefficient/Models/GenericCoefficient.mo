@@ -13,5 +13,6 @@ Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
     Documentation(info="<html>
 <p>Henry's law coefficients given by the user, in mol/(m3.Pa): <code>kH0</code> for all substances, or <code>kHs0</code> for each. Both are inputs and may change in time, for example with <code>T</code>.</p>
 <p>The default is zero: the gas does not dissolve.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Media/ClosureModels/HenrysLawCoefficient/Models/GenericCoefficient.html\">Solubility and diffusion of gases in liquids and metals</a> (web page).</p>
 </html>"));
 end GenericCoefficient;

@@ -22,5 +22,6 @@ algorithm
 <li>The slope is continuous, the curvature is not.</li>
 </ul>
 <p>Adapted from <code>Modelica.Fluid.Utilities.regStep</code>.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regStep.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regStep;

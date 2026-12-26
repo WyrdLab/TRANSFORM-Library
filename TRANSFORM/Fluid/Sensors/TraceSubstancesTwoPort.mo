@@ -46,5 +46,6 @@ equation
         Line(points={{50,0},{100,0}}, color={0,128,255})}),
     Documentation(info="<html>
 <p>One trace substance in the fluid that passes. The amount is per mass of fluid, not per volume. It is a two port sensor; <a href=\"modelica://TRANSFORM.Fluid.Sensors\">Sensors</a> compares the kinds.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Sensors/TraceSubstancesTwoPort.html\">Fluid sensors</a> (web page).</p>
 </html>"));
 end TraceSubstancesTwoPort;

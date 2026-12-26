@@ -235,5 +235,6 @@ equation
 <ul>
 <li>Outside the range of the material, <code>Material.T_lowest</code> to <code>Material.T_highest</code>, the run goes on with a warning and extrapolated properties. <code>DiscritizedModels.Conduction_1D</code> stops there.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/DiscritizedModels/ModelicaMethod/Conduction_1D.html\">Heat conduction built from volumes and resistances (older models)</a> (web page).</p>
 </html>"));
 end Conduction_1D;

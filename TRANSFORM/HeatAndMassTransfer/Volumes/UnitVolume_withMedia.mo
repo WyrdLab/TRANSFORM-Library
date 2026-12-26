@@ -80,5 +80,6 @@ equation
 <ul>
 <li>The mass is fixed: <code>V</code> at the start of the run times <code>d_reference</code>, by default the density at the reference temperature of <code>Material</code>. A density that changes with temperature, or a <code>V</code> that changes in time, neither adds nor removes material.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/HeatAndMassTransfer/Volumes/UnitVolume_withMedia.html\">Solid volumes and walls with one temperature</a> (web page).</p>
 </html>"));
 end UnitVolume_withMedia;

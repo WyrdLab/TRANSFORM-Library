@@ -100,5 +100,6 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p><code>SimpleVolume</code> with any number of connections on each side. All connections of <code>port_a</code> are at one height, and all of <code>port_b</code> at another, <code>geometry.dheight</code> higher.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/MixingVolume.html\">Mixed fluid volume</a> (web page).</p>
 </html>"));
 end MixingVolume;

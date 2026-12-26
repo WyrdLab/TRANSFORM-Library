@@ -239,6 +239,7 @@ info="<html>
 <ul>
 <li>The time also counts from the start of the simulation: the controller cannot switch on during the first <code>minOffTime</code> of a run, also with <code>pre_y_start = true</code>.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/LimPID_HysteresisTimer.html\">PID controller with hysteresis</a> (web page).</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"));

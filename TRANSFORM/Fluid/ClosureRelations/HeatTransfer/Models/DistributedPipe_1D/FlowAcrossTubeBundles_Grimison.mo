@@ -106,5 +106,6 @@ equation
 <li>Set the tube diameter <code>D</code> and the pitches <code>S_T</code> and <code>S_L</code>; they have no default.</li>
 <li>The flow area of the geometry has to be the frontal area without tubes: the model scales the velocity up to the gap between the tubes.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D/FlowAcrossTubeBundles_Grimison.html\">Heat transfer across a tube bank (Grimison)</a> (web page).</p>
 </html>"));
 end FlowAcrossTubeBundles_Grimison;

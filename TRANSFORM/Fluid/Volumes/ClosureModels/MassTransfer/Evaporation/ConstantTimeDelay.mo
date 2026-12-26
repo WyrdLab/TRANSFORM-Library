@@ -14,5 +14,6 @@ equation
 <ul>
 <li>With the default <code>tau</code> practically nothing passes: set it.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/Volumes/ClosureModels/MassTransfer/Evaporation/ConstantTimeDelay.html\">Bubbles, drops and the liquid surface in a volume</a> (web page).</p>
 </html>"));
 end ConstantTimeDelay;

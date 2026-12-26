@@ -32,5 +32,6 @@ annotation(derivative(zeroDerivative=deltax) = regRoot_cinterp_der, Documentatio
 <li>Between <code>-deltax</code> and <code>deltax</code> the result is not the root: choose <code>deltax</code> well below the values that matter.</li>
 <li><code>deltax</code> must not be zero. Its sign does not matter.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Math/regRoot_cinterp.html\">Smooth transitions, limits and powers</a> (web page).</p>
 </html>"));
 end regRoot_cinterp;

@@ -23,5 +23,6 @@ algorithm
 </ul>
 <h4>References</h4>
 <p>Rennels, D. C. &amp; Hudson, H. M. <i>Pipe Flow: A Practical and Comprehensive Guide</i>. John Wiley &amp; Sons (2012).</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PressureLoss/Functions/Bends/K_miterBend.html\">Pipe bends</a> (web page).</p>
 </html>"));
 end K_miterBend;

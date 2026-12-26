@@ -185,6 +185,7 @@ The daughters that form in a volume leave it with the flow and decay in the volu
 <li>For a bed of known mass set <code>mAdsorber</code>; the residence times then follow the flow. With <code>tau_res</code> the mass is calculated from the present flow, so it changes with the flow and the residence time does not.</li>
 <li>Set <code>lambdas</code>, <code>parents</code> and <code>Qs_decay</code> in the order of the trace substances of the medium. An energy in J per decay needs concentrations in atoms per kg.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/TraceComponents/TraceDecayAdsorberBed.html\">Adsorber beds with decay</a> (web page).</p>
 </html>"), 
     defaultComponentName="adsorberBed",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={

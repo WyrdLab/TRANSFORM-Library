@@ -99,6 +99,7 @@ of the modeller. Increase nPorts_b to add an additional port.
 <li>All <code>ports_b</code> must flow in the same direction. While fluid enters through some of them and leaves through others, energy, species and trace substances are not conserved: <code>port_a</code> carries only the net flow, and the leaving fluid has the state of the volume. A warning says so when more than 1e-4 kg/s flow against each other. For such flows use a volume with several ports, such as <a href=\"modelica://TRANSFORM.Fluid.Volumes.MixingVolume\">MixingVolume</a>.</li>
 <li>With <code>nPorts_b = 0</code> it closes the port: no fluid flows.</li>
 </ul>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/FittingsAndResistances/MultiPort.html\">Several connections at one port</a> (web page).</p>
 </html>"),
     Diagram(coordinateSystem(extent={{-60,-60},{60,60}})));
 end MultiPort;

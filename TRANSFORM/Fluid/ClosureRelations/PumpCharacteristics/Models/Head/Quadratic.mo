@@ -49,5 +49,6 @@ equation
 <h4>Equations</h4>
 <pre>head = head_shutoff*r_N*|r_N|*r_D^2 - k_res*V_flow*|V_flow|/r_D^(2*n_D - 2)</pre>
 <p>Here <code>r_N = N/N_nominal</code>, <code>r_D = diameter/diameter_nominal</code>, and <code>n_D</code> is 3 for a similar pump and 1 for a trimmed impeller.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Fluid/ClosureRelations/PumpCharacteristics/Models/Head/Quadratic.html\">Pump characteristics, head from flow</a> (web page).</p>
 </html>"));
 end Quadratic;
