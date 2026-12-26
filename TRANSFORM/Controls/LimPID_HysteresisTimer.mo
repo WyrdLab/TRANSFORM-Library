@@ -91,7 +91,8 @@ model LimPID_HysteresisTimer
     final strict=strict,
     derMeas=derMeas,
     yb=yb,
-    k_s=k_s,
+    // With k_s = 0 no set point could make up for u_m while off: a factor of 1 and gain_on instead
+    k_s=if abs(k_s) > 0 then k_s else 1,
     k_m=k_m)             "Controller used while on"
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
   TRANSFORM.Blocks.OffTimer offHys "Time since the control error fell below eOff"
@@ -125,7 +126,10 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Logical.Not not1
     annotation (Placement(transformation(extent={{-20,30},{0,50}})));
-  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else 1)
+  Modelica.Blocks.Math.Gain gain_on(final k=if abs(k_s) > 0 then 1 else 0)
+    "Set point while on, 0 for k_s = 0"
+    annotation (Placement(transformation(extent={{-66,-48},{-54,-36}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else k_m)
     "Set point while off, which gives the inner controller no control error"
     annotation (Placement(transformation(extent={{-66,-64},{-54,-52}})));
   Modelica.Blocks.Logical.Switch switch1
@@ -178,8 +182,11 @@ equation
       points={{81,6.10623e-16},{90,6.10623e-16},{90,-20},{-60,-20},{-60,-50},{
           -42,-50}},
       color={255,0,255}));
-  connect(u_s, switch1.u1) annotation (Line(
-      points={{-120,1.11022e-15},{-92,1.11022e-15},{-92,-42},{-42,-42}},
+  connect(u_s, gain_on.u) annotation (Line(
+      points={{-120,1.11022e-15},{-92,1.11022e-15},{-92,-42},{-67.2,-42}},
+      color={0,0,127}));
+  connect(gain_on.y, switch1.u1) annotation (Line(
+      points={{-53.4,-42},{-42,-42}},
       color={0,0,127}));
   connect(u_m, gain_off.u) annotation (Line(
       points={{-1.11022e-15,-120},{-1.11022e-15,-90},{-80,-90},{-80,-58},{-67.2,
