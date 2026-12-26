@@ -583,6 +583,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids.Water.LinearWaterHot_pT`: the compressibility was that of water at 600 K, 5.04e-9 1/Pa. It is now that at the reference state of the medium, 550 K and 15.5 MPa: 1.79e-9 1/Pa (IAPWS-IF97). At 550 K the density at 10 MPa was 1.8 % too low and at 20 MPa 1.5 % too high; the velocity of sound was 522 m/s, now 925 (water has 1090). At 15.5 MPa the density does not change. Test: `TRANSFORMTest.Media.Fluids.HotWater_Properties`. Upgrade: nothing to change in models; pressure transients become faster.
 
+- `Media.Interfaces.Fluids.PartialSimpleMedium_other` and so `Media.Fluids.Sodium.Sodium_simpleLinear`: `isobaricExpansionCoefficient` returned 0 although the density falls with temperature. It now is `-(dd/dT)/d`, 2.8e-4 1/K for sodium at 600 K. Test: `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties`. Upgrade: nothing to change in models; only models that call this function change, none in the library.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
