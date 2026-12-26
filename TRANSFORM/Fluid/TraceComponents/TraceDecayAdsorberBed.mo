@@ -103,7 +103,7 @@ equation
   end if;
   //Cout = Cin.*exp(-lambdas.*mCarbon.*K./V_flow); //Basic equation
   // In concentrations, not in flow rates: with these the outlet would be 0/0 without flow
-  assert(m_flow >= -m_flow_small, "The flow through the adsorber bed is reversed. The trace substances are only calculated for flow from port_a to port_b",
+  assert(noEvent(m_flow >= -m_flow_small), "The flow through the adsorber bed is reversed. The trace substances are only calculated for flow from port_a to port_b",
     AssertionLevel.warning);
   Cs[1, :] = inStream(port_a.C_outflow);
   for i in 2:nV + 1 loop

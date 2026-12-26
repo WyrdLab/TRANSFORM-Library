@@ -13,7 +13,7 @@ model PhaseSeparationHypothesis "Phase separation | Bubble rise at terminal velo
       medium2.rho_vsat,
       medium2.mu_lsat) "Bubble terminal velocity";
 equation
-  assert(medium2.rho_lsat*v_bub*d_e/medium2.mu_lsat < 1,
+  assert(noEvent(medium2.rho_lsat*v_bub*d_e/medium2.mu_lsat < 1),
     "The bubble diameter d_e is too large for Stokes' law (Reynolds number above 1): the bubbles rise too fast.", AssertionLevel.warning);
   m_flow = noEvent(
              if medium2.h > medium2.h_lsat and medium2.h < medium2.h_vsat then

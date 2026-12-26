@@ -57,7 +57,8 @@ equation
   assert(cardinality(port_1) <= 1, "port_1 can at most be connected to one component.");
   assert(cardinality(port_2) <= 1, "port_2 can at most be connected to one component.");
   assert(cardinality(port_3) <= 1, "port_3 can at most be connected to one component.");
-  assert(abs(port_1.m_flow) >= 0.99*max(abs(port_2.m_flow), abs(port_3.m_flow)) - m_flow_reg, "TeeJunctionVolumeLoss: port_1 does not carry the sum of the flows of the other two ports, so the loss coefficients do not hold. Connect the leg with the largest flow to port_1.",
+  // noEvent: the limit is passed where the combined flow reverses, and a restart of the solver there can stop the run
+  assert(noEvent(abs(port_1.m_flow) >= 0.99*max(abs(port_2.m_flow), abs(port_3.m_flow)) - m_flow_reg), "TeeJunctionVolumeLoss: port_1 does not carry the sum of the flows of the other two ports, so the loss coefficients do not hold. Connect the leg with the largest flow to port_1.",
     AssertionLevel.warning);
 
   // Reported (direction-selected) coefficients

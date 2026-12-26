@@ -145,8 +145,8 @@ equation
   mC = m*C;
   if massDynamics == Dynamics.SteadyState then
     // The tank holds its level and temperature and so gives a closed loop its pressure.
-    assert(abs(port_a.m_flow + port_b.m_flow) <= 1e-6*m and abs(port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
-      actualStream(port_b.h_outflow) + Q_flow_internal + Q_gen) <= 1e-3*m,
+    assert(noEvent(abs(port_a.m_flow + port_b.m_flow) <= 1e-6*m and abs(port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
+      actualStream(port_b.h_outflow) + Q_flow_internal + Q_gen) <= 1e-3*m),
       "The flows or the heat of a tank with massDynamics = SteadyState do not balance. It holds the level and the temperature: the difference of mass and energy is lost. Choose another massDynamics to follow them.",
       AssertionLevel.warning);
     if Medium.nXi > 0 then

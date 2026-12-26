@@ -26,7 +26,7 @@ model SimpleSeparator "Separator model that removes trace substances from the fl
 
 equation
   assert(min(eta) >= -1e-6 and max(eta) <= 1 + 1e-6, "Each fraction eta that the separator removes must be between 0 and 1");
-  assert(port_a.m_flow >= -1e-9, "The flow through the separator is reversed. It only separates for flow from port_a to port_b",
+  assert(noEvent(port_a.m_flow >= -1e-9), "The flow through the separator is reversed. It only separates for flow from port_a to port_b",
     AssertionLevel.warning);
   mC_flows = port_a.m_flow*actualStream(port_a.C_outflow);
 //   for i in 1:Medium.nC loop

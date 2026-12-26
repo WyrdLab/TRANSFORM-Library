@@ -153,11 +153,12 @@ initial equation
     AssertionLevel.warning);
   assert(CvData <> CvTypes.Cv or abs(Cv) > Modelica.Constants.small, "The valve passes no fluid: CvData asks for Cv, but Cv is not given or zero",
     AssertionLevel.warning);
-  // Only with the default rho_nominal: one that is given may be far from the start
-  assert(CvData <> CvTypes.OpPoint or abs(rho_nominal/Medium.density_pTX(Medium.p_default, Medium.T_default, Medium.X_default) - 1) > 1e-6
-    or (Medium.density(state_a) < 5*rho_nominal and Medium.density(state_a) > rho_nominal/5), "The valve is sized with rho_nominal, more than 5 times larger or smaller than the density of the fluid at its inlet. By default it is the density at the default pressure and temperature of the medium. Set rho_nominal to the density at the inlet at the nominal operating point.",
-    AssertionLevel.warning);
 equation
+  // Only with the default rho_nominal: one that is given may be far from the start.
+  // Not among the initial equations: there it makes a tool solve the flow for the start, which can fail at zero flow
+  assert(noEvent(CvData <> CvTypes.OpPoint or abs(rho_nominal/Medium.density_pTX(Medium.p_default, Medium.T_default, Medium.X_default) - 1) > 1e-6
+    or (Medium.density(state_a) < 5*rho_nominal and Medium.density(state_a) > rho_nominal/5)), "The valve is sized with rho_nominal, more than 5 times larger or smaller than the density of the fluid at its inlet. By default it is the density at the default pressure and temperature of the medium. Set rho_nominal to the density at the inlet at the nominal operating point.",
+    AssertionLevel.warning);
   // Isenthalpic state transformation (no storage and no loss of energy)
   port_a.h_outflow = inStream(port_b.h_outflow);
   port_b.h_outflow = inStream(port_a.h_outflow);
