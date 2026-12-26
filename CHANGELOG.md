@@ -595,7 +595,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Fluids.NaClKClMgCl2.LinearNaClKClMgCl2_30_20_50_pT_option2`: the molar mass is that of the salt its data were measured with, 21.6-40.9-37.5 mol %: 0.0788 kg/mol, before 0.0800 for 30-20-50 mol %. Test: `TRANSFORMTest.Media.Fluids.MolarMasses`. Upgrade: nothing to change in models; a model of yours that reads `MM`, `R_s` or `molarMass` of this medium changes by 1.5 %.
 
-- `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 13 (hydrogen in vanadium): `kS0` is 0.22 mol/(m3.Pa^0.5), before 0.438, twice the measured solubility. The new value follows the equation of Edwards and Veleckis in BNWL-SA-4473 within 10 %. Test: `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients`. Upgrade: nothing to change in models; with `iTable = 13` the dissolved amount halves. No model of the library uses this row.
+- `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 13 (hydrogen in vanadium): `kS0` is 0.138 mol/(m3.Pa^0.5), before 0.438, 3.2 times as much. The new value is that of Veleckis and Edwards as quoted in INL/JOU-24-80797. Test: `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients`. Upgrade: nothing to change in models; with `iTable = 13` less hydrogen dissolves. No model of the library uses this row.
 
 - `Media.ClosureModels`: a warning if a model of a diffusion, Henry's law or Sieverts' law coefficient has `use_RecordData = false` and no coefficient is entered, so that nothing diffuses or dissolves. `MassDiffusionCoefficient.Models.PowerLawTemperature` has `use_RecordData = false` by default. Results do not change.
 
