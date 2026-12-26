@@ -31,7 +31,7 @@ partial model SteamTurbineBase "Base model for steam turbines"
   parameter Integer nUnits = 1 "# of turbine units, e.g., high pressure and low pressure" annotation(Dialog(tab="Advanced"));
   parameter Dynamics energyDynamics = Dynamics.SteadyState "Formulation of the unit power balances" annotation(Dialog(tab="Advanced"));
   parameter SI.Time taus[nUnits] = fill(1,nUnits) "Time constant of each unit's power" annotation(Dialog(tab="Advanced"));
-  parameter SItf.NonDim Q_fracs[nUnits] = fill(1/nUnits,nUnits) "Fraction of the total power from each unit" annotation(Dialog(tab="Advanced"));
+  parameter SItf.NonDim Q_fracs[nUnits] = fill(1/nUnits,nUnits) "Fraction of the total power from each unit, 1 in sum" annotation(Dialog(tab="Advanced"));
   parameter SI.Power Q_units_start[nUnits] = fill(m_flow_start*(h_a_start - h_b_start)/nUnits,nUnits) "Start power of each unit" annotation(Dialog(tab="Initialization"));
   parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small)=1
     "Shaft speed below which the efficiency falls to 0 with the speed, so that the torque stays finite at rest"
@@ -145,6 +145,8 @@ equation
   h_in - h_out = eta_is*(h_in - h_is)*omega*perSpeed "Computation of outlet enthalpy";
   Q_mech = eta_mech*m_flow*(h_in - h_out)  "Mechanical power from the steam";
   tau = -sum(Q_units)*perSpeed "Mechanical power balance";
+  assert(abs(sum(Q_fracs) - 1) < 1e-6, "The shares Q_fracs of the units add up to " + String(sum(Q_fracs))
+    + ", not to 1: the shaft gets only this share of the turbine's power.", AssertionLevel.warning);
   // Mechanical shaft power output per unit
   Qbs = eta_mech*m_flow*eta_is*(h_in - h_is)*Q_fracs - Q_units;
   if energyDynamics == Dynamics.SteadyState then
