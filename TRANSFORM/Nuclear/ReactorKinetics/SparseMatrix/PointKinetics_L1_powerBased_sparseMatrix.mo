@@ -152,9 +152,10 @@ model PointKinetics_L1_powerBased_sparseMatrix "Point kinetics model with an iso
     annotation (Placement(transformation(extent={{-96,84},{-84,96}})));
 
 initial equation
+  // Without use_history the table is not used, so nothing in it may stop the run
   (Cs_start_history,Es_start_history) =
     TRANSFORM.Nuclear.ReactorKinetics.Functions.Initial_powerBased_powerHistory(
-    history,
+    if use_history then history else zeros(size(history, 1), 2),
     lambdas_start,
     alphas_start,
     Beta_start,

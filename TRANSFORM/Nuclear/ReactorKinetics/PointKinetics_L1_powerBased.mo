@@ -266,9 +266,10 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     annotation (Dialog(tab="Advanced"));
 initial equation
   V_start = V;
+  // Without use_history the table is not used, so nothing in it may stop the run
   (Cs_start_history,Es_start_history) =
     TRANSFORM.Nuclear.ReactorKinetics.Functions.Initial_powerBased_powerHistory(
-    history,
+    if use_history then history else zeros(size(history, 1), 2),
     lambdas_start,
     alphas_start,
     Beta_start,
