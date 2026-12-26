@@ -49,29 +49,19 @@ partial package PartialSimpleAlloy_SplineBased "Material properties based on tab
 
   redeclare function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
-  protected
-    Integer iPlace=TRANSFORM.Math.findPlace(state.T, x_cp);
-    Real integral "Trapezoidal integral of cp over T";
-    SI.Temperature T_lo "Lower temperature of the current interval";
-    SI.SpecificHeatCapacity cp_lo "cp at T_lo";
   algorithm
-    // Trapezoidal rule over T = {T_reference, x_cp[1:iPlace], state.T}, same arithmetic as
-    // TRANSFORM.Math.integral_TrapezoidalRule. Keep it a loop. The earlier form built these
-    // arrays with cat() and slices (y_cp[1:iPlace]) and called that function: Dymola 2026x then
-    // returned h = 0 without a warning when T was a fixed value (test:
-    // TRANSFORMTest.Media.Solids.AlloyEnthalpy_FixedT in TRANSFORM-UnitTests), and
-    // OpenModelica 1.27.1 generated C that did not compile. Copying the tables or using
-    // {x_cp[i] for i in 1:iPlace} instead of the slice fixes OpenModelica but not Dymola.
-    integral := 0;
-    T_lo := T_reference;
-    cp_lo := specificHeatCapacityCp(setState_T(T_reference));
-    for i in 1:iPlace loop
-      integral := integral + 0.5*(x_cp[i] - T_lo)*(y_cp[i] + cp_lo);
-      T_lo := x_cp[i];
-      cp_lo := y_cp[i];
-    end for;
-    integral := integral + 0.5*(state.T - T_lo)*(specificHeatCapacityCp(state) + cp_lo);
-    h := h_reference + integral;
+    // Written with functions that take the whole tables, never slices such as y_cp[1:i]: for a fixed T
+    // Dymola 2026x returned h = 0 without a warning for the slices, and OpenModelica 1.27.1 generated C
+    // that did not compile (test: TRANSFORMTest.Media.Solids.AlloyEnthalpy_FixedT in TRANSFORM-UnitTests).
+    h := h_reference + TRANSFORM.Math.csplineIntegral(
+        state.T,
+        x_cp,
+        y_cp,
+        d_cp) - TRANSFORM.Math.csplineIntegral(
+        T_reference,
+        x_cp,
+        y_cp,
+        d_cp);
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
