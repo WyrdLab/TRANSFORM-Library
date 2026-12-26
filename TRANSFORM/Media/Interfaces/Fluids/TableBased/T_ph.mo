@@ -11,14 +11,14 @@ protected
     input AbsolutePressure p "Pressure";
     input SpecificEnthalpy h "Specific enthalpy";
   algorithm
-    y := specificEnthalpyOfT(p=p, T=u) - h;
+    y := specificEnthalpyOfT(p=p, T=u, densityOfT=densityOfT) - h;
   end f_nonlinear;
 
 algorithm
   T := Modelica.Math.Nonlinear.solveOneNonlinearEquation(
     function f_nonlinear(p=p, h=h), T_min, T_max);
-  annotation(Inline=false, LateInline=true, inverse(h=specificEnthalpyOfT(p,T)),
+  annotation(Inline=false, LateInline=true, inverse(h=specificEnthalpyOfT(p,T,densityOfT)),
     Documentation(info="<html>
-<p>Temperature from pressure and specific enthalpy. It is found by iteration between <code>T_min</code> and <code>T_max</code> of the medium, so the enthalpy must lie between its values at these two temperatures. The pressure matters only if the medium sets <code>enthalpyOfT = false</code>.</p>
+<p>Temperature from pressure and specific enthalpy. It is found by iteration between <code>T_min</code> and <code>T_max</code> of the medium, so the enthalpy must lie between its values at these two temperatures. The pressure matters only if the medium sets <code>enthalpyOfT = false</code>. The first argument is the pressure, the second the enthalpy; in <a href=\"modelica://TRANSFORM.Media.Interfaces.Fluids.PartialLinearFluid.T_ph\">PartialLinearFluid.T_ph</a> it is the other way round, so call both with the names of the arguments.</p>
 </html>"));
 end T_ph;

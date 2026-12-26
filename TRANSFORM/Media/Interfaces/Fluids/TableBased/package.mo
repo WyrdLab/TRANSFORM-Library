@@ -252,14 +252,14 @@ which is only exactly true for a fluid with constant density d=d0.
   redeclare function extends specificEnthalpy
     "Return specific enthalpy as a function of the thermodynamic state record"
   algorithm
-    h := specificEnthalpyOfT(state.p, state.T);
+    h := specificEnthalpyOfT(state.p, state.T, densityOfT);
    annotation(Inline=true,smoothOrder=2);
   end specificEnthalpy;
 
   redeclare function extends specificInternalEnergy
     "Return specific internal energy as a function of the thermodynamic state record"
   algorithm
-    u := specificEnthalpyOfT(state.p,state.T) - (if singleState then reference_p else state.p)/density(state);
+    u := specificEnthalpyOfT(state.p, state.T, densityOfT) - (if singleState then reference_p else state.p)/density(state);
    annotation(Inline=true,smoothOrder=2);
   end specificInternalEnergy;
 
