@@ -34,7 +34,7 @@ model MassFlowSource_h
   Modelica.Blocks.Interfaces.RealInput h_in              if use_h_in
     "Prescribed fluid specific enthalpy"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}}), iconTransformation(extent={{-140,20},{-100,60}})));
-  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX]
+  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX](each unit="1")
                                                      if use_X_in
     "Prescribed fluid composition"
     annotation (Placement(transformation(extent={{-140,-60},{-100,-20}})));
@@ -43,11 +43,11 @@ model MassFlowSource_h
     "Prescribed boundary trace substances"
     annotation (Placement(transformation(extent={{-120,-100},{-80,-60}}), iconTransformation(extent={{-120,-100},{-80,-60}})));
 protected
-  Modelica.Blocks.Interfaces.RealInput m_flow_in_internal
+  Modelica.Blocks.Interfaces.RealInput m_flow_in_internal(unit="kg/s")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput h_in_internal
+  Modelica.Blocks.Interfaces.RealInput h_in_internal(unit="J/kg")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX]
+  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX](each unit="1")
     "Needed to connect to conditional connector";
   Modelica.Blocks.Interfaces.RealInput C_in_internal[Medium.nC]
     "Needed to connect to conditional connector";
