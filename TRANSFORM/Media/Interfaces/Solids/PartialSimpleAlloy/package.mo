@@ -1,7 +1,8 @@
 within TRANSFORM.Media.Interfaces.Solids;
 partial package PartialSimpleAlloy "Material properties based on tables"
   extends TRANSFORM.Media.Interfaces.Solids.PartialAlloy(Temperature(min=T_min,
-        max=T_max),T_density=0.5*(T_min+T_max));
+        max=T_max),T_density=0.5*(T_min+T_max),
+        T_lowest=T_min, T_highest=T_max);
   // Constants to be set in actual Medium
   constant Modelica.Units.SI.Temperature T_min
     "Minimum temperature valid for medium model";
