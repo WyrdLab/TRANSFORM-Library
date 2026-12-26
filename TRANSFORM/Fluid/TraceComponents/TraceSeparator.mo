@@ -22,8 +22,13 @@ model TraceSeparator "Separator model that moves trace substances to a carrier f
         Medium_carrier, m_flow(max=0)) "Carrier fluid outlet, with the separated substances"
     annotation (Placement(transformation(extent={{90,-70},{110,-50}}),
         iconTransformation(extent={{90,-70},{110,-50}})));
+  parameter Boolean use_port_sepFluid=true
+    "= false without port_sepFluid: no fluid is separated" annotation (Evaluate=true, HideResult=true, choices(checkBox=true));
   Interfaces.FluidPort_Flow port_sepFluid(redeclare package Medium = Medium,
-      m_flow(max=0)) "Outlet of the fluid given by m_flow_sepFluid"
+      m_flow(max=0)=-m_flow_sep,
+      h_outflow=port_b.h_outflow,
+      Xi_outflow=port_b.Xi_outflow,
+      C_outflow=port_b.C_outflow) if use_port_sepFluid "Outlet of the fluid given by m_flow_sepFluid"
     annotation (Placement(transformation(extent={{90,-10},{110,10}}),
         iconTransformation(extent={{90,-10},{110,10}})));
   parameter Integer iSep[:]={2,3}
@@ -35,7 +40,7 @@ model TraceSeparator "Separator model that moves trace substances to a carrier f
     annotation (Dialog(group="Inputs"));
   input SI.MassFlowRate m_flow_sepFluid=0
     "Mass flow rate of fluid leaving at port_sepFluid"
-    annotation (Dialog(group="Inputs"));
+    annotation (Dialog(group="Inputs", enable=use_port_sepFluid));
   parameter SI.MassFlowRate m_flow_small_carrier(min=Modelica.Constants.eps)=1e-9
     "Carrier flow below which less goes over, down to nothing at rest"
     annotation (Dialog(tab="Advanced"));
@@ -60,6 +65,7 @@ model TraceSeparator "Separator model that moves trace substances to a carrier f
 protected
   SItf.ExtraProperty[Medium_carrier.nC] Cs_in_carrier=inStream(port_a_carrier.C_outflow)
     "Trace substances flowing in at port_a_carrier";
+  SI.MassFlowRate m_flow_sep=if use_port_sepFluid then m_flow_sepFluid else 0 "Flow that leaves at port_sepFluid";
   SItf.NonDim x_carrier=port_a_carrier.m_flow/m_flow_small_carrier;
   Real share_per_flow(unit="s/kg")=smooth(0, noEvent(if x_carrier >= 1 then 1/max(port_a_carrier.m_flow, m_flow_small_carrier) elseif x_carrier > 0 then x_carrier*(3 - 2*x_carrier)/m_flow_small_carrier else 0.0))
     "share_carrier/port_a_carrier.m_flow, without 0/0 at rest";
@@ -67,7 +73,7 @@ equation
   assert(min(eta) >= -1e-6 and max(eta) <= 1 + 1e-6, "Each fraction eta that the separator removes must be between 0 and 1");
   assert(port_a.m_flow >= -1e-9 and port_a_carrier.m_flow >= -1e-9, "The flow of a fluid through the separator is reversed. It only separates for flow from port_a to port_b and from port_a_carrier to port_b_carrier",
     AssertionLevel.warning);
-  assert(m_flow_sepFluid >= -1e-9 and m_flow_sepFluid <= max(port_a.m_flow, 0) + 1e-9, "m_flow_sepFluid is larger than the flow into port_a, so that fluid is drawn in through port_b, or negative",
+  assert(m_flow_sep >= -1e-9 and m_flow_sep <= max(port_a.m_flow, 0) + 1e-9, "m_flow_sepFluid is larger than the flow into port_a, so that fluid is drawn in through port_b, or negative",
     AssertionLevel.warning);
   for i in 1:nSep loop
     assert(sum(if iSep[j] == iSep[i] then 1 else 0 for j in 1:nSep) == 1, "Each trace substance may stand only once in iSep");
@@ -84,8 +90,7 @@ equation
   Cs_notSep = eta_notSep .* inStream(port_a.C_outflow);
   port_a.p = port_b.p;
   port_a_carrier.p = port_b_carrier.p;
-  port_a.m_flow + port_b.m_flow + port_sepFluid.m_flow = 0;
-  port_sepFluid.m_flow + m_flow_sepFluid = 0;
+  port_a.m_flow + port_b.m_flow = m_flow_sep;
   port_a_carrier.m_flow + port_b_carrier.m_flow = 0;
   port_a.h_outflow = inStream(port_b.h_outflow);
   port_b.h_outflow = inStream(port_a.h_outflow);
@@ -98,9 +103,6 @@ equation
   port_a_carrier.Xi_outflow = inStream(port_b_carrier.Xi_outflow);
   port_b_carrier.Xi_outflow = inStream(port_a_carrier.Xi_outflow);
   port_a_carrier.C_outflow = inStream(port_b_carrier.C_outflow);
-  port_sepFluid.h_outflow = port_b.h_outflow;
-  port_sepFluid.Xi_outflow = port_b.Xi_outflow;
-  port_sepFluid.C_outflow = port_b.C_outflow;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
           extent={{-100,100},{100,-100}},
@@ -155,7 +157,7 @@ equation
 <p>Moves trace substances from one fluid to a carrier fluid, such as a gas that strips them. The fraction <code>eta</code> of each substance listed in <code>iSep</code> goes over and arrives as the substance of <code>Medium_carrier</code> at the same position in <code>iCar</code>. Several substances may go to the same one of the carrier: their flows are added. The two fluids exchange no heat.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>m_flow_sepFluid</code> is fluid that leaves through <code>port_sepFluid</code>, not into the carrier, with the composition of the fluid after the separation.</li>
+<li><code>m_flow_sepFluid</code> is fluid that leaves through <code>port_sepFluid</code>, not into the carrier, with the composition of the fluid after the separation. Without separated fluid set <code>use_port_sepFluid = false</code>: a port that is shown must be connected.</li>
 <li>Both fluids must flow in the design direction. Either flow may be zero: then nothing goes over, and each fluid keeps its substances.</li>
 <li>From the carrier flow <code>m_flow_small_carrier</code> on, the full fraction <code>eta</code> goes over. Below it the share <code>x&sup2;(3 - 2x)</code> of <code>eta</code> does, with <code>x = port_a_carrier.m_flow/m_flow_small_carrier</code>, so that the transfer ends smoothly. What leaves the first fluid always arrives in the carrier. A very small carrier flow holds the substances at a very high concentration; a larger <code>m_flow_small_carrier</code> limits it.</li>
 </ul>
