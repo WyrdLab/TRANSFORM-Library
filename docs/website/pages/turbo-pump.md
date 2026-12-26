@@ -33,6 +33,7 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[7]", "unitTests.x[8]"]
   unit: of the rated value
   page: turbopump-homologous
+  note: "Limit of the rated point. At the other points it is 0.005 for the head and 0.008 for the torque."
 - kind: code
   what: "Relative head and torque of the sets Bingham and Westinghouse, both forms"
   reference: Published curves [TRACE2007]
@@ -40,6 +41,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   unit: of the rated value
   page: turbopump-homologous
+  note: "Limit of the rated point. At the other points it is 0.005 for the head and 0.008 for the torque."
 - kind: code
   what: "Head and torque of the sets Mixed and Axial at the rated point, both forms"
   reference: Rated point, density 1.25 times the rated one
@@ -63,6 +65,7 @@ not_covered: |
   - Measurements of a trip, a start or reverse flow of a real pump.
   - The published values of the sets `Mixed` and `Axial` away from the rated point.
   - The curves between their points.
+  - `Bingham` without flow in reverse rotation: the relative head is -0.1 in the set and 0 in the source.
   - A volume (`V` above 0) with balances that start in steady state.
 references:
 - {key: Wylie1978, text: "E. B. Wylie, V. L. Streeter. *Fluid Transients.* McGraw-Hill, 1978. Radial, mixed and axial pumps."}
@@ -93,7 +96,7 @@ Suter form [Wylie1978]:
 
 $$\frac{h}{\alpha^2 + v^2} = \frac{W_H(\theta)}{h_{CCF}}, \quad \frac{\beta}{\alpha^2 + v^2} = \gamma\, \frac{W_B(\theta)}{t_{CCF}}, \qquad \theta = \pi + \operatorname{atan2}(v, \alpha)$$
 
-$h_{CCF}$ and $t_{CCF}$ belong to the set and are the values of its curves at the rated point. The rated torque follows from the rated efficiency:
+$h_{CCF}$ and $t_{CCF}$ belong to the set. They are the values of its curves at the rated point, for the Suter form twice these values, because $\alpha^2 + v^2 = 2$ there. The rated torque follows from the rated efficiency:
 
 $$\tau_R = \frac{\Delta p_R\, \dot V_R}{\eta_R\, \omega_R}, \qquad p_b - p_a = \rho\, g\, H, \qquad W = \omega\, \tau$$
 
@@ -102,8 +105,8 @@ All shaft power $W$ goes into the fluid.
 ## Assumptions and limits
 
 - **Another pump.** Set the rated point and the model takes everything else from the set. The head at zero flow and the efficiency at part load are not those of your pump.
-- **Two forms, one set of data.** Between their points the forms differ, because the tables are coarse. For most sets the difference reaches 0.06 of the rated head and 0.16 of the rated torque, for `Westinghouse` 0.11 and 0.28.
-- **`Westinghouse`** has no data for reverse rotation.
+- **Two forms, one set of data.** Between their points the forms differ, because the tables are coarse. For `LOFT` and `Bingham` the difference reaches 0.06 of the rated head and 0.16 of the rated torque, for `Westinghouse` 0.11 and 0.28.
+- **`Westinghouse`** has only end points for forward flow through a pump that turns backward. Do not use it there.
 - **Near zero flow without a volume.** With `V = 0` and a flow below `m_flow_small`, the outlet temperature is not physical. `W_lost` reports the power that the flow does not carry away.
 - **Liquids.** The density at `port_a` stands for the whole pump. For gases use a compressor model.
 - **No inertia, friction or cavitation.** Connect the inertia and the friction to `shaft`.
@@ -116,7 +119,7 @@ All shaft power $W$ goes into the fluid.
 
 ### Data
 
-- Give `dp_nominal`, `m_flow_nominal`, `d_nominal`, `omega_nominal` in rad/s and `eta_nominal`. By default the first three follow the start values, so that a new start value changes the pump.
+- Give `dp_nominal`, `m_flow_nominal`, `d_nominal`, `omega_nominal` in rad/s and `eta_nominal`. All must be above 0. By default the first three follow the start values, which give no flow and no pressure rise.
 - Choose the set in `HomoSet`, or in `NonDimCurve` for `TurboPump`. For the first three take the nearest specific speed $N \sqrt{\dot V}/H^{3/4}$, with rpm, m³/s and m:
 
 | Set | Pump | Source |
@@ -135,7 +138,7 @@ All shaft power $W$ goes into the fluid.
 
 ## Example
 
-A pump drives water around a circuit whose loss grows with the square of the flow. After 5 s its motor stops.
+A pump drives water through a resistance between two boundaries of equal pressure. After 5 s the torque of its motor falls to zero.
 
 {{code turbo-pump.mo}}
 

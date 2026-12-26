@@ -13,7 +13,7 @@ none:
   validation: No measurement of a real turbine has been compared yet. Compare flow and power at part load with the map of your turbine.
 checks:
 - kind: code
-  what: "Flow at the nominal point, outlet at 50 % and 95 % of the inlet pressure, and sized by density: deviation"
+  what: "Flow of superheated steam at the nominal point, outlet at 50 % and 95 % of the inlet pressure, and sized by density: deviation"
   reference: Nominal flow
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_Nominal
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[6]"]
@@ -33,14 +33,20 @@ checks:
   vars: ["unitTests.x[5]"]
   page: turbine-energy-balance
 - kind: code
-  what: "Flow with the nominal point from a start enthalpy, and with a separate nominal temperature"
-  reference: Nominal flow, times the root of the density ratio where the temperature differs
+  what: "Flow of air sized from a start enthalpy and by density, and of a flue gas sized by temperature"
+  reference: Nominal flow times the ratio of the arcs
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart
-  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[7]"]
+  page: turbine-energy-balance
+- kind: code
+  what: "Flow of air with a separate nominal temperature"
+  reference: Nominal flow times the root of the density ratio
+  test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart
+  vars: ["unitTests.x[6]"]
   page: turbine-energy-balance
 - kind: code
   what: "Shaft power of air from 10 bar and 580 K, isentropic efficiency 0.8, mechanical efficiency from 1 to 0.8: deviation"
-  reference: Ideal gas by hand
+  reference: Ideal gas by hand, with the flow of the model
   test: TRANSFORMTest.Fluid.Machines.Turbine_MechanicalEfficiency
   vars: ["unitTests.x[4]"]
   unit: "%"
@@ -49,6 +55,7 @@ checks:
 not_covered: |
   - Measurements of a real turbine.
   - Reverse flow through the turbine.
+  - Power with a heat capacity that changes with temperature.
 references:
 - {key: Dixon1998, text: "S. L. Dixon. *Fluid Mechanics and Thermodynamics of Turbomachinery*, 4th edition. Butterworth-Heinemann, 1998. Equation 4.32."}
 ---
@@ -58,7 +65,7 @@ Flow by Stodola's law [Dixon1998], with admission over the part $a$ of the arc:
 
 $$\dot m = K_t\, a \sqrt{p_{in}\, \rho_{in}}\, \sqrt{1 - \left(\frac{p_{out}}{p_{in}}\right)^2}$$
 
-$K_t$ is calculated so that the nominal flow passes at the nominal pressures, inlet density and arc. For an ideal gas the flow is then proportional to $p_{in}/\sqrt{T_{in}}$. With `use_Stodola = false` the flow is proportional to the inlet pressure and the arc, and the outlet pressure has no effect.
+$K_t$ is calculated so that the nominal flow passes at the nominal pressures, inlet density and arc. For an ideal gas at the same pressure ratio the flow is then proportional to $p_{in}/\sqrt{T_{in}}$. With `use_Stodola = false` the flow is proportional to the inlet pressure and the arc, and the outlet pressure has no effect.
 
 Outlet enthalpy and shaft power, with $h_{is}$ behind an expansion at constant entropy:
 
@@ -68,9 +75,9 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 - **Efficiency.** `eta_is` and `eta_mech` are inputs, 1 by default. They do not follow load or speed by themselves.
 - **Partial arc.** `partialArc` lowers the flow without a loss of efficiency. For throttling put a valve before the turbine.
-- **Outlet pressure above the inlet pressure.** The flow turns backward, and the results are not those of a real turbine.
+- **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
-- **No inertia.** Connect an inertia to a shaft.
+- **No inertia.** Connect an inertia to a shaft. Give it a start speed above 0, because the torque is the power over the speed.
 - **Medium.** Any medium with the function `isentropicEnthalpy`, such as the ideal gases of `Modelica.Media`. For steam use the [steam turbine](SteamTurbine.html).
 
 ## Use
@@ -81,8 +88,8 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Data
 
-- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. The outlet pressure must be below the inlet pressure, otherwise the run stops at the start.
-- With `use_T_nominal = false` the inlet density `d_nominal` takes the place of `T_nominal`.
+- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. The outlet pressure must be below the inlet pressure.
+- With `use_T_nominal = false` the inlet density `d_nominal` takes the place of `T_nominal`. With `use_NominalInlet = false` you give $K_t$ yourself in `Kt_constant`.
 - `partialArc` is 1 when nothing is connected.
 - For an efficiency that follows the load, give `eta_is` an expression of your own.
 

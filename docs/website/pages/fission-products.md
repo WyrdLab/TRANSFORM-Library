@@ -1,0 +1,216 @@
+---
+title: Fission products and xenon
+class: TRANSFORM.Nuclear.ReactorKinetics.Reactivity.FissionProducts
+kind: component
+summary: This model calculates the amounts of fission products such as xenon-135 in fuel that stays in place, and the reactivity they take. It needs the fission power, the fuel volume and its fission cross-section. The page also covers the data records and two helpers for substances that a fluid carries.
+limit: All fuel has one neutron flux and one set of cross-sections. Give `V_start` and `SigmaF_start` of your fuel; their defaults belong to no reactor and give a wrong flux without a message.
+scope:
+  code: Iodine and xenon over time, start values, absorbers, decay heat
+  calculation: No refinement of the time step recorded
+  validation: Decay heat of the lumped record only
+none:
+  calculation: No refinement of the time step has been recorded. Nothing is divided in space, so only the error in time is left. Repeat the run with a tenfold smaller solver tolerance and compare the amounts.
+checks:
+- kind: code
+  what: "Atoms of I-135 and Xe-135 at steady power, after a fall to half power and after shutdown"
+  reference: Exact solution, matrix exponential of the decay chain
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same: reactivity of Xe-135"
+  reference: The same exact solution
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange
+  vars: ["unitTests.x[3]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Default start: a product that decays, and one that only absorbs neutrons"
+  reference: Production equals loss, by hand
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: reactor-kinetics
+- kind: code
+  what: "`Initial_FissionProducts` for twelve products in a row, three of which also absorb neutrons"
+  reference: Production equals loss, by hand
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Xe-135 and Xe-135m of `fissionProducts_cut6_U235_Pu239` at steady power and after shutdown, U-235 and Pu-239, thermal and fast fission"
+  reference: Cumulative yields and the exact solution of the chain
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield
+  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Decay heat of `fissionProducts_cut6_U235_Pu239` up to 10⁶ s after long operation, thermal fission of U-235 and Pu-239"
+  reference: "Standard ANSI/ANS-5.1-1979, with the parameters in [LA7452]"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same after a short pulse of fissions"
+  reference: The same standard
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Near and far decay heat in `FissionProducts_withDecayHeat`, over 40 s at changing power"
+  reference: The same balances, integrated outside Modelica
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_SparseAndDense
+  vars: ["unitTests.x[8]", "unitTests.x[9]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Two absorbers beside the fuel: reactivity and atoms lost"
+  reference: One flux for fuel and absorber, by hand
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: reactor-kinetics
+- kind: code
+  what: "`TraceSubstances`: flux, atoms lost and reactivity of two absorbers in two volumes"
+  reference: By hand
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Half-lives of H-3, Te-135, I-135 and Xe-135 in the data"
+  reference: ENSDF, evaluated nuclear structure data
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
+  vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: reactor-kinetics
+- kind: code
+  what: "Energy of the electrons and of the gamma rays per decay of Te-135, I-135 and Xe-135 in the data"
+  reference: Evaluated nuclear data [ENDF]
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
+  vars: ["unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[16]", "unitTests.x[17]", "unitTests.x[18]"]
+  page: reactor-kinetics
+- kind: validation
+  what: "Decay heat of `fissionProducts_cut6_U235_Pu239` after 20 000 s of operation"
+  reference: Calorimeter measurements for U-235 and Pu-239 [LA7452]
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups
+  result: "Within about 7 % for U-235 from 10 s and for Pu-239 from 20 to 40 000 s after the end of the fissions. 7 to 9 % too low near 100 000 s."
+  page: reactor-kinetics
+not_covered: |
+  - Xenon in a reactor after a change of power, against a measurement.
+  - The yields and cross-sections of `fissionProducts_TeIXe_U235` and `fissionProducts_H3TeIXe_U235`. They come from a textbook and have not been compared with evaluated data.
+  - Yields, cross-sections and decay energies of `fissionProducts_91_U235_Pu239`.
+  - A fission cross-section, yield or decay constant that changes during the run.
+references:
+- {key: Stacey2007, text: "W. M. Stacey. *Nuclear Reactor Physics*, 2nd edition. Wiley-VCH, 2007. Chapter 6. [doi:10.1002/9783527611041](https://doi.org/10.1002/9783527611041)"}
+- {key: ENDF, text: "D. A. Brown and others. *ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data Library.* Nuclear Data Sheets 148, 1, 2018."}
+- {key: LA7452, text: "J. L. Yarnell, P. J. Bendt. *Calorimetric Fission Product Decay Heat Measurements for 239Pu, 233U, and 235U.* LA-7452-MS (NUREG/CR-0349), Los Alamos Scientific Laboratory, 1978."}
+---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| Xenon and other products in fuel that stays in place | `FissionProducts`. The [point kinetics](../PointKinetics_L1_powerBased.html) contain it. |
+| The same, with the decay heat of the products | `FissionProducts_withDecayHeat` |
+| Products in fuel that flows | [`FissionProducts_externalBalance_withTritium`](FissionProducts_externalBalance_withTritium.html) |
+| Boron or another absorber in a fluid | `TraceSubstances` |
+| Names, decay constants and decay chains of all substances in a fluid, in one order | `summary_traceSubstances` |
+| Amounts at equilibrium, to calculate a start value | The function `Initial_FissionProducts` |
+
+Choose one of these records as `Data`:
+
+| Record | Content | For |
+| --- | --- | --- |
+| `fissionProducts_TeIXe_U235` | Te-135, I-135, Xe-135 | Xenon with thermal fission of U-235 |
+| `fissionProducts_H3TeIXe_U235` | The same and tritium | Tritium in a molten salt |
+| `fissionProducts_cut6_U235_Pu239` | H-3, I-135, Xe-135, Xe-135m and 21 lumped groups of U-235 and Pu-239 | Decay heat; gases and noble metals that leave the fuel |
+| `fissionProducts_91_U235_Pu239` | 91 single products | Amounts of single long-lived products. Read its [limits](#assumptions-and-limits) first. |
+| `fissionProducts_0` | None | Default |
+| `fissionProducts_test` | Invented values | Tests only |
+
+`summary_traceSubstances` also takes a record of corrosion products: `corrosionProduct_1_Cr` holds dissolved chromium, `corrosionProduct_0` nothing.
+
+## Equations
+
+### Amounts
+
+The fission power $Q$ gives the fission rate $F$ and the neutron flux $\phi$ in the fuel volume $V$:
+
+$$F = \frac{Q}{w_f}, \qquad \phi = \frac{F}{\Sigma_f V}$$
+
+$w_f$ (`w_f_start`) is the energy per fission and $\Sigma_f$ (`SigmaF_start`) the macroscopic fission cross-section of the fuel. The number of atoms $N_j$ (`mCs`) of the product $j$ follows from fission, the decay of parents, its own decay and absorption:
+
+$$\frac{d N_j}{d t} = \gamma_j F + \sum_k a_{jk} \lambda_k N_k - (\lambda_j + \sigma_j \phi)\, N_j$$
+
+$\lambda$ are the decay constants, $\sigma$ the absorption cross-sections and $a_{jk}$ (`parents`) the atoms of $j$ made by one decay of $k$. $\gamma_j$ is the yield, the atoms per fission. It is averaged over the fissile isotopes with `fissionSources_start` and over thermal and fast fission with `fissionTypes_start`.
+
+### Reactivity
+
+$$\rho_j = -\frac{\sigma_j N_j}{\bar\nu\, \Sigma_f V}$$
+
+This is the absorption relative to the neutrons made by fission, with $\bar\nu$ (`nu_bar_start`) neutrons per fission. Absorbers from another source, such as boron in the coolant (`mCs_add`), get the flux of the fuel and the same formula with the volume of the fuel.
+
+### Equilibrium
+
+At constant power every balance is zero. For xenon with the default data:
+
+$$N_{Xe} = \frac{(\gamma_{Te} + \gamma_{Xe}) F}{\lambda_{Xe} + \sigma_{Xe} \phi}$$
+
+`Initial_FissionProducts` solves these balances for any chain. Its result is the default start value.
+
+### Decay heat
+
+$$Q_{near} = \sum_j w_{near,j} \lambda_j N_j, \qquad Q_{far} = \sum_j w_{far,j} \lambda_j N_j$$
+
+The near part is the energy of the electrons, which stays in the fuel. The far part is that of the gamma rays.
+
+## Assumptions and limits
+
+- **One flux.** `SigmaF_start` and the absorption cross-sections must belong to the same spectrum of neutrons. The cross-section of Xe-135 in the records, 2.6 million barn (2.65 million in the two long records), is for thermal neutrons.
+- **Absorption ends a product.** The nucleus that forms when a product absorbs a neutron is not made. Cs-134 from Cs-133 is therefore missing.
+- **No Xe-135m in the two short records.** In reality 16.5 % of the I-135 decays through it. The amount of Xe-135 is right, but 527 keV of gamma rays for each such decay are missing.
+- **Products that neither decay nor absorb** have no equilibrium. They start from 0. `SteadyStateInitial` has no solution with such a product, and both long records have some.
+- **`fissionProducts_cut6_U235_Pu239`** gives the decay heat within 9 % of the standard from 1 s to 100 000 s after shutdown, and within about 15 % up to 1 000 000 s. Do not use it for later times.
+- **`fissionProducts_91_U235_Pu239`** is for the amounts of single products only:
+  - The short-lived products that make most of the decay heat are not in it, and the energies per decay are too large.
+  - From Pm-148m to Gd-155 all absorption cross-sections are 0, and nothing makes Sm-149. The poisoning by samarium is missing.
+  - I-135 does not decay to Xe-135. The xenon is right at steady power, but has no peak after a shutdown.
+  - 25 products are never made, such as Y-90, I-132 and Cs-133, and Kr-85 is about twice too high.
+
+## Use
+
+### Fuel data
+
+- Only the product $\Sigma_f V$ counts for flux and reactivity. It is the number of fissile atoms times their microscopic fission cross-section.
+- In `FissionProducts` alone, set `V_start` and leave `V` at its default, which follows it. Set `Q_fission_start` to the power at the start: the default start values use both. In the point kinetics set `V`; `V_start` follows.
+- With the two long records, set `fissionSources_start` and `fissionTypes_start`. By default the fissions are split evenly between U-235 and Pu-239 and between thermal and fast. For thermal fission of U-235 enter `{1,0}` and `{{1,0},{1,0}}`. The shares must add up to 1; there is no check.
+
+### Xenon after a change of power
+
+{{figure xenon-power-change | Xe-135 after long operation at full power and a sudden change at time 0, with `fissionProducts_TeIXe_U235` and 2.4 neutrons per fission. The figure uses the exact solution of the equations.}}
+
+While the power is lower, fewer neutrons remove xenon, but the iodine made before still decays to it. The peak grows with the flux.
+
+### Start
+
+- With `traceDynamics = FixedInitial` the run begins with `mCs_start`, by default the equilibrium at `Q_fission_start`.
+- For fresh fuel set `mCs_start` to zeros.
+
+### Decay heat
+
+- `FissionProducts_withDecayHeat` only calculates the heat. Add `Qs_near` and `Qs_far` to the parts of your model that absorb it.
+- Leave the decay heat out of `w_f_start`. With `fissionProducts_cut6_U235_Pu239` it is 13.2 MeV per thermal fission of U-235 and 10.9 MeV for Pu-239.
+
+### Absorbers in a fluid
+
+`TraceSubstances` gives the atoms lost and the reactivity in every fluid volume. `Vs` is the volume to which `SigmaF_start` belongs: beside solid fuel, that of the fuel. `rhos` of a volume is the reactivity of a core that is everywhere like it. Weight it with the share of the volume in the fission power before you add the volumes.
+
+### Your own data
+
+Extend `PartialFissionProduct`. Give a direct yield to a product whose parent is also in the record. A cumulative yield already contains the decay of the parents, and the product would be counted twice.
+
+## Example
+
+A reactor of 3000 MW falls to half power after one hour. Copy the model into a new file and run it.
+
+{{code fission-products.mo}}
+
+At full power the flux is 3.12·10¹⁷ 1/(m²·s), and xenon takes 2115 pcm of reactivity. The most, 2705 pcm, is reached 5.4 h after the change. At the end of the run it is 1754 pcm. By hand for the start: $-\frac{0.064}{2.4} \cdot \frac{8.11}{8.11 + 2.12} = -0.0211$, with $\sigma \phi$ and $\lambda$ of xenon in units of 10⁻⁵ 1/s.
+
+## Implementation
+
+- **Scaling.** The states are the amounts divided by `mC_nominal`. This changes no result.
+- **Search for the equilibrium.** `Initial_FissionProducts` goes through the list until nothing changes. The products may stand in any order.

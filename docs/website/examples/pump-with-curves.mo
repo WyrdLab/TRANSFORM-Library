@@ -2,6 +2,7 @@ model PumpWithCurves "Water pump with the curves of its data sheet, slowed down 
   package Medium = Modelica.Media.Water.StandardWater;
   package Curves = TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models;
   inner TRANSFORM.Fluid.System system;
+  inner TRANSFORM.Fluid.SystemTF systemTF;
 
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT lowerTank(
     redeclare package Medium = Medium, p=2e5, T=293.15, nPorts=1);

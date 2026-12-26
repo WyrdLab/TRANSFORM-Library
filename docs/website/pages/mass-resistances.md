@@ -44,7 +44,7 @@ checks:
   reference: Measured flow [Kizu2001]
   test: TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium
   vars: ["thick_825.J_fitted", "thin_825.J_fitted", "thin_865.J_fitted"]
-  note: "The law for the uptake was fitted to this experiment by others, so this is no prediction. With textbook data for clean palladium the flow is 2.7 to 90 times too high."
+  note: "The law for the uptake was fitted to this experiment by others, so this is no prediction. With textbook data for clean palladium the flow is 2.7 to 90 times too high, over all pressures up to 3.4 Pa."
   page: experiments/deuterium-palladium
 not_covered: |
   - `Cylinder` and `Sphere`.

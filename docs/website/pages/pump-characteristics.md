@@ -13,8 +13,8 @@ none:
   validation: The curves pass through the points that you give, and between and beyond these points no measurement has been compared yet. Compare the curves with points of the data sheet that you did not enter.
 checks:
 - kind: code
-  what: "Head from Math.PerformanceCurve over the values 10, 8 and 1 at three points, as a share of 10, speed from 90 % through zero to a reversed pump, flows also beyond the points"
-  reference: Cubic and affinity laws, calculated outside Modelica
+  what: "Spline curve Math.PerformanceCurve over the values 10, 8 and 1, as a share of 10: relative speed from 0.9 to -0.2, smoothed below 0.2, also beyond the points"
+  reference: Cubic, calculated outside Modelica
   test: TRANSFORMTest.Math.RegFun3_PerformanceCurve
   vars: ["unitTests.x[8]"]
   relative_to: 10
@@ -90,10 +90,10 @@ With `impellerScaling = Trimmed` the exponent 3 of $d$ in $\dot V'$ becomes 1, a
 
 $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \frac{H_0 - H_{nom}}{\dot V_{nom}^2}$$
 
-  With `Trimmed` the exponent 4 becomes 0.
+  With `Trimmed` the exponent 4 becomes 0. $H_0$ must be above $H_{nom}$. Below `V_flow_small`, 1 % of the nominal flow, the second term becomes linear in the flow.
 
-- **`Efficiency.QuadraticCurve`.** $f_\eta$ is the quadratic through three points. By default it is read without the division by $n$; `useSpeedScaling = true` adds it.
-- **`Power.PerformanceCurve`.** With `useDensityScaling = true`, $W$ is also multiplied by $\rho/\rho_{nom}$.
+- **`Efficiency.QuadraticCurve`.** $f_\eta$ is the quadratic through three points. By default it is read without the division by $n$; `useSpeedScaling = true` adds it and keeps the efficiency between 0 and 1.
+- **`Power.PerformanceCurve`.** With `useDensityScaling = true`, $W$ is also multiplied by $\rho/\rho_{nom}$, with the density of the fluid in the pump.
 
 ## Assumptions and limits
 
@@ -102,7 +102,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 | Flow, spline curves | First to last point | A straight line with the slope at the end |
 | Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end |
 | Flow, `power_quadraticCurve` | First to last point | The tangent at the end, never below 0 |
-| Speed, spline curves | Above 5 % of nominal | The curve is read as if the pump still turned, not at the similar flow. At zero speed the head is 0, so the pump has no resistance |
+| Speed, spline curves | Above 5 % of nominal | The curve is read as if the pump still turned, not at the similar flow. At zero speed the head is 0, so without a check valve the pump has no resistance |
 | Speed, `Head.Quadratic` | All | At zero speed a resistance in both directions |
 | Impeller trimmed | Small cuts | The law is an approximation. Use the curve for the trimmed diameter |
 

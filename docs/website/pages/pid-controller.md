@@ -25,6 +25,7 @@ checks:
   reference: Solution of the equations by hand
   test: TRANSFORMTest.Controls.PI_PID_InitialOutput
   vars: ["unitTests.x[2]"]
+  unit: "%"
   relative_to: 3
   page: pid-controllers
 - kind: code
@@ -32,6 +33,7 @@ checks:
   reference: Solution of the equations by hand
   test: TRANSFORMTest.Controls.PI_PID_InitialOutput
   vars: ["unitTests.x[3]"]
+  unit: "%"
   relative_to: 3
   page: pid-controllers
 not_covered: |

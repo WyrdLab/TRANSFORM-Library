@@ -3,6 +3,7 @@ model OneDataSheet "The same data sheet in Pump and in Pump_Controlled, both at 
   package HeadFromFlow = TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models;
   package FlowFromHead = TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics;
   inner TRANSFORM.Fluid.System system;
+  inner TRANSFORM.Fluid.SystemTF systemTF;
   parameter Modelica.Units.SI.VolumeFlowRate V_flow[4]={0, 0.025, 0.05, 0.075};
   parameter Modelica.Units.SI.Length head[4]={40, 37.5, 30.6, 18};
   parameter Modelica.Units.SI.Power W[4]={9e3, 14.5e3, 18.7e3, 20.4e3} "Shaft power";

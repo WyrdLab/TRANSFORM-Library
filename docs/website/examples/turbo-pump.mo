@@ -1,4 +1,4 @@
-model PumpTrip "Coolant pump that loses its motor in a closed loop"
+model PumpTrip "Coolant pump whose motor torque falls to zero"
   package Medium = Modelica.Media.Water.StandardWater;
   package Sets = TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.HomologousSets;
   inner TRANSFORM.Fluid.System system;

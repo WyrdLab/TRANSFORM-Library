@@ -5,7 +5,7 @@ kind: component
 summary: These models calculate a centrifugal pump in normal running from the curves of its data sheet. The head follows from the flow, and the affinity laws scale the curves to other speeds and impeller diameters. The pump holds a set point or follows a shaft.
 limit: For normal pumping of liquids. Below 5 % of the nominal speed and in reverse flow, a warning says that the results are not those of a real pump.
 scope:
-  code: Head and power curves, affinity laws, energy balance, start from rest
+  code: Head and power curves, affinity laws, start from rest
   calculation: No refinement of the time step recorded
   validation: No measurement of a real pump compared yet
 none:
@@ -42,14 +42,14 @@ checks:
   page: pump-power-curves
 - kind: code
   level: system
-  what: "Speed, flow and shaft torque of Pump_wShaft started from rest by a constant torque"
+  what: "Speed, flow and shaft torque of Pump_wShaft started from rest by a constant torque, quadratic head curve, efficiency 0.75"
   reference: Balances of shaft and flow, integrated outside the library
   test: TRANSFORMTest.Fluid.Machines.Pump_StartFromRest
   vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[5]"]
   page: pump-energy-balance
 - kind: code
   level: system
-  what: "Speed and flow of Pump_wShaft started from rest while water already flows forward"
+  what: "Speed and flow of Pump_wShaft started from rest while water already flows forward, same curves"
   reference: Balances of shaft and flow, integrated outside the library
   test: TRANSFORMTest.Fluid.Machines.Pump_StartInFlow
   vars: ["unitTests.x[1]", "unitTests.x[5]"]
@@ -85,14 +85,14 @@ All shaft power goes into the fluid. In steady forward flow:
 
 $$h_b = h_a + \frac{W}{\dot m}$$
 
-`Pump_wShaft` gives one pump the torque $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W \omega/\omega_s^2$, so that a shaft can start from rest.
+`Pump_wShaft` gives one pump the torque $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W \omega/\omega_s^2$, so that a shaft can start from rest. The fluid still takes $W$ then, more than the shaft gives.
 
 ## Assumptions and limits
 
-- **Normal running only.** A warning appears below 5 % of `N_nominal`, in reverse flow, and at zero flow when a shaft drives a pump with an efficiency. The run goes on.
+- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`, 1 % of the nominal flow. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest speed that the pump takes is 0.001 rpm.
 - **Efficiency must stay above 0.** The run stops when the efficiency curve gives 0 or less. The default points of the quadratic curve give 0 at zero flow.
-- **Power below the hydraulic power.** A warning appears when the power curve gives an efficiency above 1.
-- **Near zero flow without a volume.** With `V = 0` and a flow below `m_flow_small`, 1 % of the nominal flow, the outlet temperature is not physical. `W_lost` reports the power that the flow does not carry away.
+- **Power below the hydraulic power.** A warning appears in normal running when the power curve gives an efficiency above 1.01.
+- **Near zero flow without a volume.** With `V = 0` and a flow below `m_flow_small`, the outlet temperature is not physical, nor are the composition and trace substances at the outlet. `W_lost` reports the power that the flow does not carry away.
 - **Liquids.** The density at the outlet stands for the whole pump. For gases use a compressor model.
 - **No inertia and no cavitation.** Connect an inertia to `shaft`.
 
@@ -105,7 +105,7 @@ $$h_b = h_a + \frac{W}{\dot m}$$
 ### Data
 
 - Give `dp_nominal`, `m_flow_nominal`, `N_nominal` and `d_nominal`. By default `d_nominal` is the density of the start values, so that a new start value changes the pump.
-- `FlowChar` is the head curve, by default a line through 2, 1 and 0 times the nominal head. Enter your points as volume flow in m³/s and head in m, in rising order of flow.
+- `FlowChar` is the head curve, by default a smooth curve through 2, 1 and 0 times the nominal head at 0, 1 and 1.5 times the nominal flow. Enter your points as volume flow in m³/s and head in m, in rising order of flow.
 - `EfficiencyChar` is by default a constant efficiency of 1. `PowerChar` is by default a constant power of 0 W, so choose one if you set `use_powerCharacteristic = true`.
 - Set `useSpeedScaling = true` in `Efficiency.QuadraticCurve` when the speed changes. Without it the efficiency is read at the flow itself, not at the similar flow.
 
@@ -123,7 +123,7 @@ With `use_port = true` the set point comes in at `inputSignal` and is multiplied
 ### Connections
 
 - With `V` above 0 the pump holds a fluid mass, whose pressure is that at `port_a`: put a resistance or a pipe between that port and a volume. For the pressure at `port_b` set `exposeState_a = false` and `exposeState_b = true`. Both at `true` stops the run.
-- With `V = 0` the pump holds no pressure. Place it between components that do, such as volumes or boundaries.
+- With `V = 0` the pump holds no pressure. Place it between components that do, such as volumes or boundaries. A pressure that `controlType` sets must not be fixed there a second time; with `"dp"`, one of the two pressures must be free.
 - With `nParallel` pumps the flows at the ports are those of all pumps. The curves, the set point and `shaft` belong to one.
 - `checkValve = true` stops reverse flow.
 

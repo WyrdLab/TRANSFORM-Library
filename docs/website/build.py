@@ -57,11 +57,12 @@ def check(p,c):
                 if q['kind']=='points': e,l,rel=q['error'],q['limit'],q['relative']
                 else:
                     mid=(q['min']+q['max'])/2; mid=0 if abs(mid)<1e-9*(q['max']-q['min']) else mid; l=(q['max']-q['min'])/2; e=max(abs(q['lo']-mid),abs(q['hi']-mid)); rel=mid!=0 and not c.get('show')
+                    if q['min']==0 and not c.get('show'): e,l,rel=q['hi'],q['max'],None      # a size with an upper limit, such as an error
                     if rel: e/=abs(mid); l/=abs(mid)
                     if c.get('show')=='value': c.setdefault('value',[]).append((q['lo']+q['hi'])/2); c['lohi']=(q['min'],q['max'])
                 if worst is None or e/l>worst[0]: worst=(e/l,e,l,rel)
                 if not q['passed']: c['failed']=True
-    _,e,l,rel=worst; u='%' if rel else c.get('unit') or stop(p,f"unit missing: {c['what']}"); f=100 if rel else c.get('scale',1)
+    _,e,l,rel=worst; u='%' if rel else c.get('unit') or ('' if rel is None else None); u=u if u is not None else stop(p,f"unit missing: {c['what']}"); f=100 if rel else c.get('scale',1)
     if c.get('relative_to'): u='%'; f=100/c['relative_to']
     if 'value' in c: c['limit_h']=f"{num(c['lohi'][0],3)} to {num(c['lohi'][1],3)}"; c['result_h']=' to '.join(dict.fromkeys(num(x,3) for x in (min(c['value']),max(c['value']))))
     else:

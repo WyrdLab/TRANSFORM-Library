@@ -87,16 +87,16 @@ $T$ is the temperature and $Q$ the heat flow into the component at a port.
 
 - **Sign.** A positive `Q_flow` of the boundary flows **into the connected component**. A sensor `HeatFlowRate` is positive from `port_a` to `port_b`.
 - **No storage and no resistance** in any of them. The sensors have no delay and take no heat.
-- **Two fixed temperatures** cannot be connected directly, and neither can a fixed temperature and a volume with a fixed start temperature. Put a resistance between them.
+- **Two fixed temperatures** cannot be connected directly. `Temperature` directly at a volume overrides the start temperature of the volume; with `FixedInitial` the run does not start. Put a resistance between them.
 - **An open heat port** passes no heat, so it needs no `Adiabatic`. The component shows the intention.
 
 ## Use
 
 ### Values and signals
 
-- With `use_port = true` the value comes from the input `T_ext` in K or `Q_flow_ext` in W, and the parameter is ignored. A signal in °C is taken as K.
+- With `use_port = true` the value comes from the input `T_ext` in K or `Q_flow_ext` in W, and the parameter is ignored. A signal in °C without a unit is taken as K.
 - You can connect a block, or write an expression: `Q_flow_ext = 1500*min(1, time/60)`.
-- A jump of `Temperature` at a volume whose port is its own temperature is not possible. Use a resistance in between, or a ramp.
+- **A jump of the temperature directly at a volume** changes the volume at once, and the heat for it is missing in the result (seen in OpenModelica). Put a resistance between them, or use a ramp.
 
 ### Reversed order
 

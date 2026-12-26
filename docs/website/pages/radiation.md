@@ -30,7 +30,7 @@ With `useExact = false` the mean temperature $\bar T$ of both ports takes the pl
 
 $$R = \frac{1}{4\, \varepsilon\, \sigma\, A\, \bar T^3}$$
 
-This form gives too little heat. The missing share is $x^2/(1+x^2)$ with $x = (T_a - T_b)/(T_a + T_b)$: 1 % at 10 % difference around the mean, 20 % between 900 and 300 K.
+This form gives too little heat. The missing share is $x^2/(1+x^2)$ with $x = (T_a - T_b)/(T_a + T_b)$: 1 % between 330 and 270 K, 20 % between 900 and 300 K.
 
 {{figure radiation-forms | Heat from a surface with an emissivity of 0.8, both forms of the class.}}
 
@@ -52,7 +52,7 @@ Give the value for the pair of surfaces as `epsilon`, and the area of surface 1 
 | --- | --- |
 | Small surface 1 in large surroundings | $\varepsilon_1$ |
 | Two parallel plates close together | $\dfrac{1}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$ |
-| Tube 1 inside a longer tube 2 | $\dfrac{1}{1/\varepsilon_1 + (A_1/A_2)(1/\varepsilon_2 - 1)}$ |
+| Two long tubes, 1 inside 2 | $\dfrac{1}{1/\varepsilon_1 + (A_1/A_2)(1/\varepsilon_2 - 1)}$ |
 | Black surface that sees only a part $F$ of a black one | $F$ |
 
 Two plates with an emissivity of 0.8 have an effective one of 0.67.
@@ -61,7 +61,7 @@ Two plates with an emissivity of 0.8 have an effective one of 0.67.
 
 - Connect `port_a` to the surface and `port_b` to a `Temperature` boundary with the temperature of the surroundings, not to the fluid. The surroundings and the air can differ.
 - **Radiation and convection** from the same surface go side by side: both connect to the surface.
-- Keep `useExact = true`, the default. The other form needs about the same time.
+- Keep `useExact = true`, the default, unless you compare with a calculation that uses the mean temperature.
 
 ## Example
 

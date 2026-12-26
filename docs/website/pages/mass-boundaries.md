@@ -66,7 +66,7 @@ For each substance, $C$ is the concentration in mol/m³ and $J$ the molar flow i
 
 - **Unit.** Despite the name, `MassFlow` takes mol/s, not kg/s. Divide a mass flow by the molar mass.
 - **Sign.** A positive `n_flow` flows **into the connected component**.
-- **No limit on the amount.** `MassFlow` with a negative value takes a substance out even when none is left; the concentration then goes below zero without a message.
+- **No limit on the amount.** `MassFlow` with a negative value takes a substance out even when none is left; the concentration then goes below zero and the run goes on. OpenModelica writes a line to its log.
 - **Which material the concentration belongs to.** A concentration of a gas at the port of a solid is taken as that in the solid. Place a [SolubilityInterface](../../Resistances/Mass/Plane.html) between them.
 - **Trace substances only.** For the fluid itself use the boundaries of `TRANSFORM.Fluid`.
 
@@ -76,7 +76,7 @@ For each substance, $C$ is the concentration in mol/m³ and $J$ the molar flow i
 - With `use_port = true` the values come from `C_ext` or `n_flow_ext`, one for each substance, and the parameter is ignored.
 - In the classes with `_multi` the row of the values is the port and the column the substance: `C = {{1,2},{3,4}}` gives port 1 the concentrations 1 and 2.
 - A perfect sink, such as a vacuum or a fast purge gas, is `Concentration` with its default of 0.
-- **`Concentration` at a volume:** a volume with a fixed start concentration cannot be connected directly. Put a resistance between them.
+- **`Concentration` directly at a volume:** with a fixed start concentration of the volume the run does not start. Put a resistance between them.
 - **`ParallelFlow`:** `port_1` has the flow of all parts and `port_n` that of one. Components with their own `nParallel` do not need it.
 
 ## Example

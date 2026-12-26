@@ -1,0 +1,134 @@
+---
+title: Heat exchanger with log mean temperature difference
+class: TRANSFORM.HeatExchangers.LMTD_HX_UA
+kind: component
+summary: "These classes connect the heat flow of a steady heat exchanger with its conductance and its four end temperatures. One finds the conductance for a given heat flow, one the area, one the heat flow. They hold for counter flow and parallel flow."
+limit: "Conductance and heat capacities are constant along the exchanger. If a fluid starts to boil or condense inside it, the four end temperatures give a wrong conductance, without a message."
+scope:
+  code: Conductance, area, heat flow and temperatures, both arrangements
+  validation: No measurement compared yet
+not_applicable:
+  calculation: The exchanger is one formula. Nothing is divided in space or time.
+none:
+  validation: No measurement has been compared yet. The method is exact for constant properties; compare the conductance you use with data of your exchanger.
+checks:
+- kind: code
+  what: "`LMTD_HX_A`: area and outlet temperature for a given heat flow of 8 to 17 kW, counter flow"
+  reference: Temperature equations along the exchanger, solved outside Modelica
+  test: TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`LMTD_HX_UA`: conductance and outlet temperature in parallel flow, heat from side 2 to side 1"
+  reference: The same equations
+  test: TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`LMTD_HX_Q`: heat flow and outlet temperature in counter flow with equal heat capacity rates"
+  reference: Exact solution, effectiveness NTU/(1 + NTU)
+  test: TRANSFORMTest.HeatExchangers.LMTD_HX_BalancedStreams
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`UAdT_lm`: heat transfer coefficient with the same temperature difference at both ends"
+  reference: Hand calculation with that constant difference
+  test: TRANSFORMTest.HeatExchangers.LogMean_EqualEnds
+  vars: ["unitTests.x[2]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "Function `LMTD` with equal and unequal end differences"
+  reference: Log mean by hand
+  test: TRANSFORMTest.HeatExchangers.LogMean_EqualEnds
+  vars: ["unitTests.x[1]", "unitTests.x[3]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "Function `logMean` with two negative differences"
+  reference: Exact log mean
+  test: TRANSFORMTest.HeatExchangers.LogMean_Signs
+  vars: ["unitTests.x[1]"]
+  page: log-mean-and-effectiveness
+not_covered: |
+  - Measurements of a heat exchanger.
+  - Flow that reverses in the models with ports.
+  - The function `UA`. The example of it below was calculated by hand.
+references:
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
+---
+## Choosing
+
+| You know | You look for | Class |
+| --- | --- | --- |
+| Heat flow | Conductance | `LMTD_HX_UA` |
+| Heat flow, heat transfer coefficient of both sides | Area | `LMTD_HX_A` |
+| Conductance | Heat flow | `LMTD_HX_Q` |
+| Four temperatures and the heat flow, no circuit | Coefficient or area | `UAdT_lm` |
+
+Functions for your own equations: `logMean` from the two end differences (`logMean_der` is its derivative, which the tool uses), `LMTD` from the four temperatures, and `UA` for the conductance of several resistances.
+
+To find the heat flow from a conductance, the [effectiveness method](EffectivenessNTU_HX.html) is the better choice: it needs no iteration and also covers cross flow and shells with several passes.
+
+## Equations
+
+With the temperature differences $\Delta T_a$ and $\Delta T_b$ between the fluids at the two ends [Incropera2007]:
+
+$$Q = UA\, \Delta T_{LM}, \qquad \Delta T_{LM} = \frac{\Delta T_a - \Delta T_b}{\ln(\Delta T_a / \Delta T_b)}$$
+
+$Q$ is the heat flow from side 1 to side 2. For equal differences, $\Delta T_{LM}$ is that difference. The outlet temperatures follow from the energy balance of each fluid.
+
+In `LMTD_HX_A` the conductance comes from the coefficients $\alpha_1$, $\alpha_2$ and one area $A$ for both sides:
+
+$$UA = \frac{A}{1/\alpha_1 + 1/\alpha_2}$$
+
+{{figure lmtd-ends | Hot water, 1 kg/s at 360 K, is cooled by cold water at 290 K. The conductance grows without limit when one of the differences goes to zero. The figure uses the equations of the classes.}}
+
+## Assumptions and limits
+
+- **Steady state.** No heat is stored in the fluids or in a wall. For changes with time, use an [exchanger with volumes](Simple_HX.html).
+- **Counter or parallel flow.** There is no correction factor for cross flow or several passes.
+- **One phase, or phase change from inlet to outlet.** For anything between, use an exchanger [divided along its length](GenericDistributed_HX.html).
+- **Clean, thin wall in `LMTD_HX_A`:** the wall and fouling are not included. Reduce a coefficient to include them.
+- **Temperatures that cross** have no log mean. `UAdT_lm` and `LMTD` stop with a message. In the models with ports the mean goes to zero: `LMTD_HX_Q` never crosses, `LMTD_HX_UA` and `LMTD_HX_A` find no solution because the given heat flow is too large.
+
+## Use
+
+### Models with ports
+
+- `port_a1` and `port_a2` are the inlets. Set `counterCurrent` to false for parallel flow.
+- Give the heat flow as `Q_flow0`, in `LMTD_HX_UA` and `LMTD_HX_A`. The default is 0.5 MW. A negative value moves heat from side 2 to side 1.
+- `alpha_1` and `alpha_2` in `LMTD_HX_A` have the defaults 800 and 4000 W/(m²·K). Set both.
+- `R_1` and `R_2` are the pressure losses over the flow in Pa/(kg/s). The default is 1, almost no loss.
+- Set the start values of flows and temperatures so that the hot side is hotter than the cold side. The tool solves the outlet temperatures by iteration.
+
+### Without ports
+
+`UAdT_lm` finds `U` with `calcType = "U"` and the area with `calcType = "surfaceArea"`:
+
+```modelica
+TRANSFORM.HeatExchangers.UAdT_lm cooler(
+  calcType="U",
+  Ts_h={360, 317},
+  Ts_c={290, 311.5},
+  Q_flow=180e3,
+  surfaceArea_input=10);
+```
+
+The result is 490 W/(m²·K). Both lists hold the inlet first. The class does not check that the heat flow fits the temperatures.
+
+The function `UA` adds resistances. Each row is one section; the sections are in series:
+
+```modelica
+UA_total = TRANSFORM.HeatExchangers.Utilities.Functions.UA(
+  3, {true, true, false},
+  [0.001, 0.0005; 0.002, 0; 0.004, 0.004]);
+```
+
+The first row is in series, 0.0015 K/W, the last one parallel, 0.002 K/W. The result is 1 / 0.0055 = 181.8 W/K. A zero in a parallel row means no path.
+
+## Example
+
+A cooler in counter flow has to transfer 180 kW. The model finds the conductance.
+
+{{code lmtd-exchanger.mo}}
+
+The hot water leaves at 316.98 K and the cold water at 311.51 K. The differences at the ends are 48.49 K and 26.98 K and their log mean is 36.69 K, so the cooler needs 180 000 / 36.69 = 4906 W/K. The model gives the same.

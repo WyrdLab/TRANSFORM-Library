@@ -13,7 +13,7 @@ none:
   validation: No measurement of a real turbine has been compared yet. Compare the pressures at the taps and the power at part load with the heat balances of your turbine.
 checks:
 - kind: code
-  what: "Flow at the nominal point, outlet at 50 % and 95 % of the inlet pressure, and saturated steam sized by density: deviation"
+  what: "Flow at the nominal point, outlet at 50 % and 95 % of the inlet pressure, and steam 5 K above saturation: deviation"
   reference: Nominal flow
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_Nominal
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[5]"]
@@ -27,19 +27,31 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: turbine-energy-balance
 - kind: code
-  what: "Flow with the nominal point from a start enthalpy, superheated and wet steam, and with a separate nominal temperature"
-  reference: Nominal flow, times the root of the density ratio where the temperature differs
+  what: "Flow with the nominal point from a start enthalpy, superheated and wet steam"
+  reference: Nominal flow
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: turbine-energy-balance
 - kind: code
-  what: "Efficiency with the moisture correction, inlet from 37 % of moisture to superheated steam, 60 to 8 bar"
+  what: "The same with a separate nominal temperature"
+  reference: Nominal flow times the root of the density ratio
+  test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart
+  vars: ["unitTests.x[3]"]
+  page: turbine-energy-balance
+- kind: code
+  what: "Efficiency with eta_Baumann, inlet from 37 % of moisture to superheated steam, 60 to 8 bar"
   reference: Calculated with steam properties outside Modelica
   test: TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies
-  vars: ["unitTests.x[1]", "unitTests.x[3]"]
+  vars: ["unitTests.x[1]"]
   page: turbine-energy-balance
 - kind: code
-  what: "Outlet enthalpy in the same runs, and with a constant efficiency"
+  what: "Efficiency with eta_Variable, factor from 0.7 to 0.95 with the load"
+  reference: Nominal efficiency times the factor
+  test: TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies
+  vars: ["unitTests.x[3]"]
+  page: turbine-energy-balance
+- kind: code
+  what: "Outlet enthalpy in the same runs, and with a constant efficiency, use_Stodola = false"
   reference: Calculated with steam properties outside Modelica
   test: TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies
   vars: ["unitTests.x[2]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -52,10 +64,10 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: turbine-energy-balance
 - kind: code
-  what: "ReverseVapourEnthalpy: enthalpy that passes in forward flow, and of the steam behind it in backward flow"
-  reference: Balance by hand, and saturated steam from steam properties outside Modelica
+  what: "ReverseVapourEnthalpy: enthalpy in front of it, saturated steam in backward flow"
+  reference: Balance by hand, saturated steam from steam properties outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage
-  vars: ["unitTests.x[3]", "unitTests.x[5]"]
+  vars: ["unitTests.x[3]"]
   page: fitting-losses
 not_covered: |
   - Measurements of a real turbine.
@@ -64,7 +76,7 @@ not_covered: |
   - Several turbine units (`nUnits` above 1).
 references:
 - {key: Cooke1985, text: "D. H. Cooke. *On Prediction of Off-Design Multistage Turbine Pressures by Stodola's Ellipse.* Journal of Engineering for Gas Turbines and Power 107(3), 596-606, 1985. [doi:10.1115/1.3239778](https://doi.org/10.1115/1.3239778)"}
-- {key: Leyzerovich2005, text: "A. S. Leyzerovich. *Wet-Steam Turbines for Nuclear Power Plants.* PennWell, 2005. Moisture correction, p. 69."}
+- {key: Leyzerovich2005, text: "A. Leyzerovich. *Wet-Steam Turbines for Nuclear Power Plants.* PennWell, 2005. Moisture correction, p. 69."}
 ---
 ## Choosing
 
@@ -94,26 +106,28 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 | --- | --- |
 | `eta_Constant` (default) | Constant, 0.85 unless you set it |
 | `eta_Baumann` | $\eta_{nom}\, (1 - \alpha\, y)$ with the mean moisture $y$ of inlet and outlet. $\alpha$ is constant, 1 by default [Leyzerovich2005] |
-| `eta_Variable` | The same, with $\alpha$ as an input |
+| `eta_Variable` | $\eta_{nom}\, \alpha$ with $\alpha$ as an input, for example a function of the load. No correction for moisture |
 
 ## Assumptions and limits
 
 - **Efficiency** changes with moisture only, not with load, speed or pressure ratio.
 - **Partial arc.** `partialArc` lowers the flow without a loss of efficiency. For throttling put a valve before the turbine.
-- **Outlet pressure above the inlet pressure.** The flow turns backward, and the results are not those of a real turbine.
+- **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
 - **No moisture is taken out** and no loss at the outlet is calculated.
-- **No inertia.** Connect an inertia to a shaft.
+- **No inertia.** Connect an inertia to a shaft. Give it a start speed above 0, because the torque is the power over the speed.
+- **`ReverseVapourEnthalpy` does not conserve energy** in reverse flow: it turns whatever comes back into saturated steam. Use it for small and short reverse flows below the critical pressure.
 - **Steam properties.** The medium must have two phases, such as water in `Modelica.Media.Water.StandardWater`.
 
 ## Use
 
 ### Data of `SteamTurbine`
 
-- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values. The outlet pressure must be below the inlet pressure, otherwise the run stops at the start.
+- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start flow is 0 kg/s. The outlet pressure must be below the inlet pressure, and `T_nominal` on the steam side of saturation.
 - For wet or saturated steam a temperature does not fix the density. Set `use_T_nominal = false` and `d_nominal`, or start from an enthalpy (`use_T_start = false`, `h_a_start`).
 - `partialArc` is 1 when nothing is connected.
 - `eta_mech` is 1 by default.
+- In a transient with `energyDynamics` other than steady state, the shaft power follows with the time constants `taus`.
 - With `nUnits` above 1, `Q_fracs` shares the shaft power. The shares must add up to 1.
 
 ### Data of `MultiStageTurbine`
@@ -121,7 +135,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 {{figure turbine-stages | Three stages (default). The circles are the volumes at the taps, V_tap each; the lines down are the ports for extraction.}}
 
 - `p_nominal` has one entry more than there are stages, `drain_extract` one less.
-- `m_flow_nominal` is the flow through each stage: the flow at the inlet less all extractions before that stage.
+- `m_flow_nominal` is the flow through each stage: the flow at the inlet less all extractions before that stage. It only sizes the stages; what you connect to `drain_extract` sets the extraction.
 - `T_nominal` is the inlet temperature of each stage. After stage 1 the default is 5 K above saturation. For superheated steam read the temperatures from a first run and enter them. Every entry must be above saturation.
 - `eta_is` is constant and the same for all stages.
 
