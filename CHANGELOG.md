@@ -597,6 +597,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 13 (hydrogen in vanadium): `kS0` is 0.22 mol/(m3.Pa^0.5), before 0.438, twice the measured solubility. The new value follows the equation of Edwards and Veleckis in BNWL-SA-4473 within 10 %. Test: `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients`. Upgrade: nothing to change in models; with `iTable = 13` the dissolved amount halves. No model of the library uses this row.
 
+- `Media.ClosureModels`: a warning if a model of a diffusion, Henry's law or Sieverts' law coefficient has `use_RecordData = false` and no coefficient is entered, so that nothing diffuses or dissolves. `MassDiffusionCoefficient.Models.PowerLawTemperature` has `use_RecordData = false` by default. Results do not change.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
