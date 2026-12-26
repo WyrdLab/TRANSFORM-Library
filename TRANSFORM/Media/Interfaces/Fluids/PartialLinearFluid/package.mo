@@ -118,7 +118,8 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
   redeclare function extends specificInternalEnergy
     "Return the specific internal energy from the thermodynamic state"
   algorithm
-    u := specificEnthalpy(state) - state.p/reference_d;
+    // As in BaseProperties
+    u := specificEnthalpy(state) - state.p/density(state);
   end specificInternalEnergy;
 
   redeclare function extends specificGibbsEnergy
@@ -268,7 +269,7 @@ one, which would require a numeric solution.
 <li>The isobaric expansion coefficient (beta) is constant</li>
 <li>The isothermal compressibility (kappa) is constant</li>
 <li>Pressure and temperature are used as states</li>
-<li>The influence of density on specific enthalpy (h), entropy (s), inner energy (u) and heat capacity (cv) at constant volume is neglected.
+<li>The influence of density on specific enthalpy (h), entropy (s) and heat capacity (cv) at constant volume is neglected.</li>
 </ul>
 <p>
 That means that the density is a linear function in temperature and in pressure.
@@ -290,9 +291,9 @@ using the standard functions defined in a fluid package (see example in liquids 
 </p>
 <p>
 In order to avoid numerical inversion of the temperature in the T_ph and T_ps functions, the density
-is always taken to be the reference density in the computation of h, s, u and cv. For liquids (and this
+is always taken to be the reference density in the computation of h, s and cv. The internal energy is u = h - p/d with the density d of the state. For liquids (and this
 model is intended only for liquids) the relative error of doing so is 1e-3 to 1e-4 at most. The model would
-be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h,s,u
+be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h, s
 and cv would be replaced by a call to density(state). That would require a numerical solution for T_ps, while T_ph can be solved symbolically from a quadratic function. Errors from this approximation are small because liquid density varies little.</p>
 <h4>Efficiency considerations</h4>
 <p>One of the main reasons to use a simple, linear fluid model is to achieve high performance

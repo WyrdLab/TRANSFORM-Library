@@ -585,6 +585,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Interfaces.Fluids.PartialSimpleMedium_other` and so `Media.Fluids.Sodium.Sodium_simpleLinear`: `isobaricExpansionCoefficient` returned 0 although the density falls with temperature. It now is `-(dd/dT)/d`, 2.8e-4 1/K for sodium at 600 K. Test: `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties`. Upgrade: nothing to change in models; only models that call this function change, none in the library.
 
+- `Media.Interfaces.Fluids.PartialLinearFluid` and the media built on it (molten salts, sodium, NaK, thermal oils and others): the function `specificInternalEnergy` took the density at the reference state, the medium model that of the state. Both are now `u = h - p/d`. For hot water at 600 K and 15.5 MPa the function was 1.5 kJ/kg too high.
+  - Who is affected: `Fluid.Volumes.ExpansionTank`, `ExpansionTank_1Port` and `DumpTank`, which use this function, with such a medium at high pressure while their level moves. A tank with FLiNaK at 200 bar and 1100 K that is filled with 60 kg/s and heated with 200 kW warmed by 0.68 instead of 0.97 K in 50 s. Near 1 bar the change is below 0.01 K.
+  - Upgrade: nothing to change in models. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives`.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
