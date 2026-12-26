@@ -13,7 +13,7 @@ package Rhenium "Pure natural Rhenium"
   redeclare function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
-    h := h_reference + (A*state.T + B/2*state.T^2)*4186.8-3.987714e4;
+    h := h_reference + (A*(state.T - T_reference) + B/2*(state.T^2 - T_reference^2))*4186.8;
   end specificEnthalpy;
 
   redeclare function extends density
@@ -45,7 +45,7 @@ package Rhenium "Pure natural Rhenium"
 <ul>
 <li>Heat capacity: 3 % below the 138 J/(kg.K) of [IAEA2008] at 20 &deg;C; density 1 % below its 21020 kg/m3.</li>
 <li>Conductivity: within 1 % of the recommended values of [Ho1972] from 273 to 2600 K, with a minimum near 750 K. Above 2600 K it is extrapolated.</li>
-<li>Enthalpy: integral of the heat capacity. It is about -1060 J/kg at <code>T_reference</code>, not zero; only differences matter.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 </ul>
 <h4>References</h4>
 <p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
