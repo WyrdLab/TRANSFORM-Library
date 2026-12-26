@@ -162,12 +162,12 @@ The vapor pressure of Therminol 66 is $1000\, e^{17.6371 - 9094.51/(\vartheta + 
 - **Glycol mixture.** The data are for glycol and water without inhibitors. For an inhibited product with 50 % glycol by volume, [Dow2008] gives a heat capacity 5 to 6 % lower from 10 to 40 °C, a viscosity up to 10 % higher and a conductivity 12 % lower at 20 °C.
 - **The message comes from the components.** A function of a package that you call alone gives a number outside the range, without a message.
 - **Boiling** is not part of any package, and there is no message when the pressure falls below the vapor pressure.
-- **Compressibility.** $\kappa$ = 2.89 · 10⁻¹⁰ 1/Pa of the linear packages is an assumed value. It sets the velocity of sound and the pressure rise in a volume that is full of liquid and closed. Do not rely on either.
+- **Compressibility.** $\kappa$ = 2.89 · 10⁻¹⁰ 1/Pa of the linear packages is an assumed value. It sets the velocity of sound and the pressure rise in a volume that is full of liquid and closed. Do not rely on either. Above 227 °C in `LinearDOWTHERM_A_95C` and 353 °C in `LinearTherminol66_A_250C` it does not fit the thermal expansion: the velocity of sound is then 0 and the heat capacity at constant volume negative, each with a warning where a model uses it.
 
 ## Use
 
 - **Set `reference_T` to the mean temperature of your process** where you declare the package: `package Oil = TRANSFORM.Media.Fluids.Therminol_66.LinearTherminol66_A_250C(reference_T=498.15)`. Density and heat capacity are then taken there. The example shows the effect. The default start temperature stays that of the package.
-- **Set `beta_const` with it** when the density matters, as for natural circulation or an expansion tank. It is the fall of the density per kelvin over the density, both at `reference_T`. For Therminol 66 it is 8.76 · 10⁻⁴ 1/K at 225 °C and 9.15 · 10⁻⁴ 1/K at 250 °C; the default is 8.77 · 10⁻⁴.
+- **Set `beta_const` with it** when the density matters, as for natural circulation or an expansion tank. It is the fall of the density per kelvin over the density, both at `reference_T`. For Therminol 66 it is 8.76 · 10⁻⁴ 1/K at 225 °C and 9.15 · 10⁻⁴ 1/K at 250 °C; the default is 8.77 · 10⁻⁴. A much larger `beta_const` needs a larger `kappa_const` too; the medium warns at the start when the two do not fit at `reference_T`.
 - **All components of one circuit** need the same package with the same settings. Declare it once and use its name.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it.
 - **Engine oil** has no molar mass, because its composition is not set. The medium gives the placeholder 0.1 kg/mol: do not use molar quantities, and not its vapor pressure either.

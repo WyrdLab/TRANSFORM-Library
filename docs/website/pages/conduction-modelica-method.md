@@ -83,6 +83,7 @@ $\lambda$ is the conductivity at the mean of the two temperatures.
 - **Fixed mass** with the size at the start and the density at the reference temperature of the material, or the value of `d` at the start with `use_Density = true`.
 - **Curved bodies and heated walls** have an error that falls as the number of volumes rises. The steady heat flow is exact in a plane wall without a source and with constant conductivity.
 - **Rings** of a cylinder divided around its axis are closed only if you connect the `port_a` of that dimension with its `port_b`. Otherwise no heat passes from the last to the first sector.
+- **Range of the material:** outside it the run goes on with a warning, and the properties are extrapolated. The newer [`Conduction_2D`](../Conduction_1D.html) stops there. Nothing is checked when density, heat capacity and conductivity are all your own values.
 
 ## Use
 

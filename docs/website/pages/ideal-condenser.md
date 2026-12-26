@@ -42,10 +42,16 @@ checks:
   test: TRANSFORMTest.Fluid.Volumes.IdealCondenser_Trace
   result: "After 300 s 3.443 and 3.738 g/kg of the first substance, 3.443 and 3.738 g/kg by hand."
   page: trace-substances
+- kind: code
+  what: "Liquid volume and mass that start freely: at 34 bar behind a volume of steam, and at 0.2 bar"
+  reference: Given start volume, and saturated water and steam of IAPWS-IF97, by hand
+  test: TRANSFORMTest.Fluid.Volumes.IdealCondenser_FreeStart
+  result: "Within 0.001 %."
+  page: volume-energy-balance
 not_covered: |
   - Flow that turns around at either port.
   - The stops at a full and at an empty vessel.
-  - Other choices of `massDynamics` than `FixedInitial`.
+  - `massDynamics` as `SteadyStateInitial` or `SteadyState`.
 references: []
 ---
 ## Equations
@@ -76,7 +82,7 @@ $Q$ is `Q_total`. It is negative when heat is removed.
     - `true`: the drain takes what enters, so the liquid volume is constant. The port then gives a flow and needs a component that holds a pressure behind it, such as a boundary or a volume. The pressure there can be higher than `p`: the model acts as a pump without power. A pump in your cycle must then not set the flow too.
 - **The height of the liquid** does not add to the pressure at the drain. Add an elevation behind it if the pump inlet pressure matters.
 - **Heat:** `Q_total` goes to no port. To warm a cooling circuit, use it in an equation, or use the [condenser with coolant tubes](Condenser.html).
-- **Start:** `V_liquid_start` is 15 % of `V_total` by default, `C_start` of the trace substances is 0. Set `massDynamics = FixedInitial` to start there exactly. The default comes from the component `system` of the class `Modelica.Fluid.System`, not from `systemTF`.
+- **Start:** `V_liquid_start` is 15 % of `V_total` by default, `C_start` of the trace substances is 0. With `DynamicFreeInitial` these are the start values of the states; `massDynamics = FixedInitial` holds them. The default of `massDynamics` comes from the component `system` of the class `Modelica.Fluid.System`, not from `systemTF`.
 
 ## Example
 

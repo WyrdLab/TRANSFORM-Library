@@ -66,7 +66,7 @@ over a solid pellet and over a gap or cladding with the radii $r_1$ and $r_2$.
 - **Fixed size.** The radii do not follow the temperature, so the gap does not close at high power.
 - **Even heat over the radius.** The lower power inside a thick or burnt pellet is not calculated.
 - **No heat through the ends** or the wall of a central hole.
-- **No melting.** Above the melting point, 3120 K for uranium dioxide [Popov2000], the material functions go on without a message.
+- **No melting.** Above the melting point, 3120 K for uranium dioxide [Popov2000], the run goes on with a warning, and the properties are extrapolated.
 - **Symmetry.** The temperature is the same all around the rod.
 
 ## Use

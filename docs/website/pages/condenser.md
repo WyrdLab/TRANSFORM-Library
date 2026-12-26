@@ -65,8 +65,27 @@ checks:
   result: "Pressure within 0.03 %, level within 0.3 mm."
   note: "Two vessels, compared after 200 s."
   page: volume-energy-balance
+- kind: code
+  what: "Pressure and outlet temperature of the coolant while it turns round, stops or becomes warmer than the shell, `Condenser2` and `Condenserold`"
+  reference: Balances of shell, tube wall and coolant, solved outside Modelica, coefficient inside the tubes from the VDI Heat Atlas
+  test: TRANSFORMTest.Fluid.Volumes.Condensers_CoolantFlow
+  result: "Pressure within 0.1 %, temperature within 0.1 K."
+  page: volume-energy-balance
+- kind: code
+  what: "Pressure, outlet temperature and heat flow rate with coolant of 1.05 bar that comes near its boiling point, boils or boils dry, `Condenser2` and `Condenserold`"
+  reference: The same balances, with boiling at a constant temperature after the liquid part
+  test: TRANSFORMTest.Fluid.Volumes.Condensers_CoolantBoiling
+  result: "Pressure within 0.1 %, temperature within 0.05 K, heat flow rate within 0.2 %."
+  page: volume-energy-balance
+- kind: code
+  what: "Pressure of `Condenser` and `Condenser2` that start in the steady state, and their level"
+  reference: Steady energy balance of shell, tube wall and coolant, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Vessels_SteadyStart
+  result: "Pressure within 0.3 %, level as set."
+  page: volume-energy-balance
 not_covered: |
-  - Heat transfer to the coolant in `Condenser` and `Condenser2`. The same equations as in `Condenser2` are checked in `Condenserold`.
+  - Heat transfer to the coolant of `Condenser` in a transient.
+  - The coefficient for coolant that boils. Real boiling takes up more heat.
   - `Condenser2` with `use_VaporMass = true`.
   - The pressure at the drain of `Condenser2`: its test runs in Dymola only.
   - The coefficient outside the tubes, which you give.
@@ -78,8 +97,8 @@ references: []
 
 | Case | Class |
 | --- | --- |
-| Transients in which the coolant flow stops or its content matters | `Condenser` |
-| Steady states and slow changes, with coolant flow at all times | `Condenser2` |
+| Transients in which the heat stored in the coolant matters | `Condenser` |
+| Steady states and slow changes | `Condenser2` |
 | Old models with a hotwell and built-in dimensions | `Condenserold` |
 | The pressure is given and the coolant is not of interest | [`IdealCondenser`](IdealCondenser.html) |
 
@@ -98,7 +117,7 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 - $\alpha_o$ is `alphaInt_WExt`, the coefficient outside the tubes that you give. $A_o$ and $A_i$ are the outer and inner areas of all tubes.
 - $\alpha_i$ is calculated for single-phase flow in a smooth pipe.
 - $R_w$ is the thermal resistance of the tube wall.
-- $\Delta T$ is the difference between wall and coolant. In `Condenser` it is $T_w - T_{out}$, with the outlet temperature $T_{out}$ of the coolant. In `Condenser2` and `Condenserold` it is the logarithmic mean of $T_w - T_{in}$ and $T_w - T_{out}$.
+- $\Delta T$ is the difference between wall and coolant. In `Condenser` it is $T_w - T_{out}$, with the outlet temperature $T_{out}$ of the coolant. In `Condenser2` and `Condenserold` it is the logarithmic mean of $T_w - T_{in}$ and $T_w - T_{out}$ while the coolant stays liquid.
 
 {{figure condenser-pressure | Pressure in the condenser of the example: 10 kg/s of steam, 1800 tubes of 5 m, cooling water at 20 °C. The last bar lets the wall temperature change along the tubes, with the heat flow rate and the inner coefficient of `Condenser2`.}}
 
@@ -108,7 +127,8 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 - **No air.** The steam is pure. Air that leaks in raises the pressure of a real condenser.
 - **No subcooling:** the condensate leaves at the boiling point. When the vessel holds more vapor than liquid by mass, the drain takes some of the vapor too.
 - **Level:** the tubes are taken as above the liquid. A level that rises over the tubes does not reduce the heat transfer.
-- **Coolant flow:** in `Condenser2` and `Condenserold` it has to stay different from zero.
+- **Coolant flow:** it may go in either direction. In `Condenser2` and `Condenserold` coolant at rest takes up no heat.
+- **Coolant that boils** in the tubes of `Condenser2` or `Condenserold` stays at its boiling point on the rest of their area. The coefficient is still that of single-phase flow, which is too low for boiling. Once all of it is vapor, it leaves at the temperature of the wall.
 - **Empty or full:** `Condenser` and `Condenser2` stop the run with a message. `Condenserold` stops at a level of 99 % of the shell height and at a pressure below 1000 Pa. It has no stop when it is empty.
 
 ## Use
@@ -122,7 +142,7 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 
 ### Start
 
-- `energyDynamics = FixedInitial` starts at `p_start` and at `level_start`, counted from the bottom. By default the start is only a guess, but `Condenserold` starts at these values. If a boundary at the steam port holds the pressure, set `massDynamics = DynamicFreeInitial` too.
+- `energyDynamics = FixedInitial` starts at `p_start` and at `level_start`, counted from the bottom. By default these values are only a guess, but `Condenserold` starts at them. With `SteadyStateInitial`, `Condenser` and `Condenser2` start at `level_start` and at the pressure that stays constant with the flows of the start, as long as `use_VaporMass` is off. If a boundary at the steam port holds the pressure, set `massDynamics = DynamicFreeInitial` too.
 - `T_start_wall` is the start temperature of the tubes. It holds exactly with `energyDynamicsWall = FixedInitial`. The start value of the coolant is 5 K lower unless you set `T_start_coolant`.
 - `Condenserold` counts `level` and `level_start` from the top of the hotwell: they are negative while the liquid stays in the hotwell.
 

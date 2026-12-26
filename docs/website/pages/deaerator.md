@@ -127,7 +127,7 @@ $h_l$ is the enthalpy of saturated liquid, $h_f$ that of the feedwater.
 
 ### Start
 
-- `energyDynamics = FixedInitial` starts at `p_start`, at `level_start` and at `Twall_start`, as long as `massDynamics` keeps its default and follows it. By default the start is only a guess.
+- `energyDynamics = FixedInitial` starts at `p_start`, at `level_start` and at `Twall_start`, as long as `massDynamics` keeps its default and follows it. By default the start is only a guess. With `SteadyStateInitial` the vessel starts at `level_start` and at the pressure that stays constant with the flows of the start, as long as `use_VaporMass` is off.
 - A wall that starts at the default of 20 °C condenses steam until it is warm. Set `Twall_start` near the boiling temperature.
 - **`Deaeratorold`** counts `level_start` from half the height and is at `level_start` only with `energyDynamics = FixedInitial`. Set `rint` and `L`; their defaults are zero.
 

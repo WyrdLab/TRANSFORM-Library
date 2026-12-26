@@ -101,6 +101,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **Water only.**
 - **The factors are approximations.** The source calls 2 and 6 tentative. It says that factor 1 has not been confirmed for the channels of a bundle, and that factor 3 was tested for few spacers [IAEA2001].
 - **Factor 4 is not used when factor 3 is on,** because the spacer factor already holds the effect of the length.
+- **Factors 5 and 6** are 1 while $q_{BLA}$ or $q_{max}$ is not above 1 W/m², as with the heating off. They are never below 0.
 - **Factor 7** takes the void fraction above; the source takes one from another correlation. Without flow the factor is 0 as soon as there is steam.
 - **Factor 8:** the source does not say at which mass flux the table value is taken. The block takes the actual one.
 - **Factor 8 makes steps,** at a quality of 0 and where the flow turns upward. At 70 bar and −100 kg/(m²·s) the step at a quality of 0 is 24 %.

@@ -145,7 +145,7 @@ $$p_b - p_a = \frac{\dot m^2}{2 \rho} \left(\frac{1}{A_a^2} - \frac{1}{A_b^2}\ri
 - **Friction in the cone.** The coefficient of the cone holds it, so leave the cone out of the length of the neighboring pipes. Its length is $|d_b - d_a|/(2 \tan(\mathtt{angle}))$.
 - **Sections that are not round.** In `SharpEdgedAdaptor` set `use_Dimension = false` and give `crossAreas_ab` and `perimeters_ab`. With `use_Dimension = true` the areas are those of circles, also when `dimensions_ab` holds hydraulic diameters of other shapes.
 - **Direction.** Either port can be the larger one, and the flow can reverse. The coefficient changes between expansion and contraction with the direction.
-- **Correction factors.** `CFs` of `SharpEdgedAdaptor` multiplies the coefficients in the order laminar expansion, turbulent expansion, laminar contraction, turbulent contraction. The table holds for the laminar ones.
+- **Correction factors.** `CFs` of `SharpEdgedAdaptor` multiplies the coefficients in the order laminar expansion, turbulent expansion, laminar contraction, turbulent contraction. The table holds for the laminar ones. With a turbulent factor below the laminar one the loss does not drop at once: it rises slowly until it meets the turbulent equation. With 0.5 after 1 this takes from a Reynolds number of 3300 to about 5000 in an expansion, and from 9000 to 14 000 at most in a contraction.
 
 ## Example
 

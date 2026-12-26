@@ -120,7 +120,7 @@ $A_l$ and $A_v$ are the inner areas in contact with water and steam, $A_o$ is th
 
 ### Start
 
-Set `p_vapor_start`, `level_start` and `energyDynamics = FixedInitial`. Water and steam then start at the boiling point. The level counts from the bottom; its default is half the height. For colder water or hotter steam set `h_liquid_start` or `h_vapor_start`.
+Set `p_vapor_start` and `level_start`. Water and steam start at the boiling point. The level counts from the bottom; its default is half the height. For colder water or hotter steam set `T_liquid_start` or `T_vapor_start`. By default these are start values that the tool may change; `energyDynamics = FixedInitial` holds them.
 
 ## Example
 
