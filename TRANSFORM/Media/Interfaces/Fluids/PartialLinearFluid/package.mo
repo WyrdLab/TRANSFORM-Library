@@ -16,7 +16,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
   constant SpecificEntropy reference_s
     "Specific entropy in reference conditions";
   constant Boolean constantJacobian
-    "If true, entries in thermodynamic Jacobian are constant, taken at reference conditions";
+    "= true to take specificHeatCapacityCv at reference_T, false at the temperature of the state";
 
   redeclare record ThermodynamicState
     "A selection of variables that uniquely defines the thermodynamic state"
@@ -224,30 +224,26 @@ one, which would require a numeric solution.
   redeclare function extends density_derp_h
     "Return density derivative w.r.t. pressure at const specific enthalpy"
   algorithm
-    ddph := if constantJacobian then kappa_const*reference_d + (beta_const*(1
-       - reference_T*beta_const))/cp_const else kappa_const*density(state) +
-      (beta_const*(1 - temperature(state)*beta_const))/cp_const;
+    // Exact, the density is linear in p and T: d(T(p, h), p) with T as in setState_phX
+    ddph := kappa_const*reference_d + (beta_const*(1 - reference_T*beta_const))/cp_const;
   end density_derp_h;
 
   redeclare function extends density_derh_p
     "Return density derivative w.r.t. specific enthalpy at constant pressure"
   algorithm
-    ddhp := if constantJacobian then -beta_const*reference_d/cp_const else -
-      beta_const*density(state)/cp_const;
+    ddhp := -beta_const*reference_d/cp_const;
   end density_derh_p;
 
   redeclare function extends density_derp_T
     "Return density derivative w.r.t. pressure at const temperature"
   algorithm
-    ddpT := if constantJacobian then kappa_const*reference_d else kappa_const
-      *density(state);
+    ddpT := kappa_const*reference_d;
   end density_derp_T;
 
   redeclare function extends density_derT_p
     "Return density derivative w.r.t. temperature at constant pressure"
   algorithm
-    ddTp := if constantJacobian then -beta_const*reference_d else -beta_const
-      *density(state);
+    ddTp := -beta_const*reference_d;
   end density_derT_p;
 
   redeclare function extends density_derX
@@ -272,7 +268,8 @@ one, which would require a numeric solution.
 <li>The influence of density on specific enthalpy (h), entropy (s) and heat capacity (cv) at constant volume is neglected.</li>
 </ul>
 <p>
-That means that the density is a linear function in temperature and in pressure.
+That means that the density is a linear function in temperature and in pressure. Its derivatives are constant: -beta_const*reference_d
+by temperature and kappa_const*reference_d by pressure, so beta_const and kappa_const are relative to the reference density.
 In order to define the complete model, a number of constant reference values are needed which
 are computed at the reference values of the states pressure p and temperature T. The model can
 be interpreted as a linearization of a full non-linear fluid model (but it is not linear in all
@@ -302,15 +299,12 @@ Some of them can be influenced by a flag. The following rules where used in this
 <ul>
 <li>All forward evaluations (using the ThermodynamicState record as input) are exactly following
 the assumptions above.</li>
-<li>If the flag <b>constantJacobian</b> is set to true in the package, all functions that
-typically appear in thermodynamic Jacobians (specificHeatCapacityCv, density_derp_h, density_derh_p,
-density_derp_T, density_derT_p) are evaluated at reference conditions (that means using the reference
-density) instead of the density of the current pressure and temperature. This makes it possible to evaluate
-the thermodynamic Jacobian at compile time.</li>
+<li>The functions density_derp_h, density_derh_p, density_derp_T and density_derT_p are the exact derivatives of the
+linear density. They do not depend on the state, so they can be evaluated at compile time.</li>
+<li>If the flag <b>constantJacobian</b> is set to true in the package, specificHeatCapacityCv is evaluated at the reference
+temperature and is constant too; with false it is evaluated at the temperature of the state.</li>
 <li>For inverse functions using other inputs than the states (e.g pressure p and specific enthalpy h),
 the inversion is using the reference state whenever that is necessary to achieve a symbolic inversion.</li>
-<li>If <b>constantJacobian</b> is set to false, the above list of functions is computed exactly according
-to the above list of assumptions</li>
 </ul>
 <dl>
 <dt><b>Authors:</b></dt>

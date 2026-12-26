@@ -589,6 +589,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Who is affected: `Fluid.Volumes.ExpansionTank`, `ExpansionTank_1Port` and `DumpTank`, which use this function, with such a medium at high pressure while their level moves. A tank with FLiNaK at 200 bar and 1100 K that is filled with 60 kg/s and heated with 200 kW warmed by 0.68 instead of 0.97 K in 50 s. Near 1 bar the change is below 0.01 K.
   - Upgrade: nothing to change in models. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives`.
 
+- `Media.Interfaces.Fluids.PartialLinearFluid`: `density_derT_p`, `density_derp_T`, `density_derh_p` and `density_derp_h` are the derivatives of the density of the medium. They used the density of the state where the linear equation has the reference density: 10 % too small for FLiNaK at 1100 K. No class of the library calls them. `constantJacobian` now acts only on `specificHeatCapacityCv`; with `true` nothing changes. The package of the same name in the Modelica Standard Library has the old form. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives`. Upgrade: nothing to change in models.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
