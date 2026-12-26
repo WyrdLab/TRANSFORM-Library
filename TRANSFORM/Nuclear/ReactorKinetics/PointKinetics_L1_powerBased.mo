@@ -224,8 +224,8 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     "Change in decay constants for each fission product" annotation (Dialog(tab=
          "Parameter Change", group="Inputs: Fission Products"));
   parameter SI.Volume V_start(fixed=false)
-    "Fuel volume that holds the fission products"
-    annotation (Dialog(tab="Initialization"));
+    "Calculated: V at the start. Set V, not this"
+    annotation (Dialog(tab="Initialization", enable=false));
   input SI.Volume V=0.1 "Fuel volume that holds the fission products"
     annotation (Dialog(group="Inputs: Fission Products"));
   parameter SItf.ExtraPropertyExtrinsic mCs_start[nFP]=
