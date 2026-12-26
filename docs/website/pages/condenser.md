@@ -33,6 +33,12 @@ checks:
   unit: "%"
   page: gravity
 - kind: code
+  what: "Pressure at the drain of `Condenser2`, while the gravity changes"
+  reference: Static head, density times gravity times level
+  test: TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly
+  result: "Within 10⁻⁶ of the head."
+  page: gravity
+- kind: code
   what: "Pressure in `Condenserold`, lying and standing, while steam flow and coolant temperature change"
   reference: Balances of shell, tube wall and coolant, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat
@@ -99,7 +105,6 @@ not_covered: |
   - Heat transfer to the coolant of `Condenser` in a transient.
   - The coefficient for coolant that boils. Real boiling takes up more heat.
   - `Condenser2` with `use_VaporMass = true`.
-  - The pressure at the drain of `Condenser2`: its test runs in Dymola only.
   - The coefficient outside the tubes, which you give.
   - Steam that flows back out of the condenser, and `steamSpaceOutflow`.
   - The stops at an empty and at a full vessel.

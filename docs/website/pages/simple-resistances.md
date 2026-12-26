@@ -91,7 +91,7 @@ $\Delta p$ is the pressure at `port_a` minus that at `port_b`, and $\dot m$ the 
 
 ## Use
 
-- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small. While you use the defaults, a warning at the start says when the density of the arriving fluid is 5 times larger or smaller than the nominal one, or more.
+- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small. While you use the defaults, a warning says when the density of the arriving fluid is 5 times larger or smaller than the nominal one, or more.
 - **Resistance from one point.** For `SpecifiedResistance`, `R` is the pressure drop over the mass flow at that point. In turbulent flow, half the flow then has twice the real pressure drop.
 - **Changes during a run.** `R` and `dp0` can be expressions. A large `R` throttles the flow but does not stop it; use a valve for that. `R = 0` joins the two pressures.
 - **`PressureLoss` does not set the flow.** Another component of the same path must. Two given pressures with only a `PressureLoss` between them do not determine a flow. The drop also stays when the flow stops or turns around. It then drives the flow, so use the class only where the flow keeps its direction.

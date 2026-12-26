@@ -134,7 +134,7 @@ The equations are written for flow from `port_a` to `port_b`. In reverse flow, `
 
 - **`Kv`, `Cv` or `Av`:** without the chosen `Kv` or `Cv` the valve passes nothing, and a warning says so. Do not leave out `Av`: the valve then gets the size that `OpPoint` gives for a liquid, and a gas valve passes too little, by a third at a nominal $x$ of $F_{xt}$. `ValveVaporizing` stops with a message if its coefficient is missing. `dp_nominal` and `m_flow_nominal` are still needed; they set start values and the smoothing near zero flow, not the flow.
 - **`OpPoint`:** the model finds the coefficient from `m_flow_nominal`, `dp_nominal`, `opening_nominal` and `rho_nominal`, and for `ValveCompressible` also from `p_nominal`.
-- **Always set `rho_nominal` for steam and for gas under pressure.** Its default is the density at the default state of the medium, for water that of cold liquid. A steam valve sized for 10 kg/s at 60 bar and 300 °C then passes only 1.7 kg/s. While you use the default, a warning at the start says when the density at the inlet is more than 5 times larger or smaller:
+- **Always set `rho_nominal` for steam and for gas under pressure.** Its default is the density at the default state of the medium, for water that of cold liquid. A steam valve sized for 10 kg/s at 60 bar and 300 °C then passes only 1.7 kg/s. While you use the default, a warning says when the density at the inlet is more than 5 times larger or smaller:
 
 ```modelica
 TRANSFORM.Fluid.Valves.ValveCompressible valve(
