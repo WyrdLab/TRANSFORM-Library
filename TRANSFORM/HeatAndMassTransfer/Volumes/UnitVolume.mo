@@ -26,6 +26,7 @@ initial equation
     T = T_start;
   end if;
 equation
+  assert(V >= 0, "Negative volume: the inner radius is larger than the outer one, or a size is negative.");
   // Total Quantities
   U = m*cp*(T - T_reference);
   // Energy Balance

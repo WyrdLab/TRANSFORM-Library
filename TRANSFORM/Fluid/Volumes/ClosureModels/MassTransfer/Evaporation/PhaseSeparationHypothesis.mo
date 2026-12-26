@@ -13,6 +13,8 @@ model PhaseSeparationHypothesis "Phase separation | Bubble rise at terminal velo
       medium2.rho_vsat,
       medium2.mu_lsat) "Bubble terminal velocity";
 equation
+  assert(medium2.rho_lsat*v_bub*d_e/medium2.mu_lsat < 1,
+    "The bubble diameter d_e is too large for Stokes' law (Reynolds number above 1): the bubbles rise too fast.", AssertionLevel.warning);
   m_flow = noEvent(
              if medium2.h > medium2.h_lsat and medium2.h < medium2.h_vsat then
                v_bub*min(1.9*medium2.alphaV, 0.9 + 0.1*medium2.alphaV)*medium2.rho_vsat*Ac
@@ -25,7 +27,7 @@ equation
 <p><code>alphaV</code> is the mean void fraction of the region. The second factor is the void fraction at the surface, which is higher than the mean [NUREG4449, p. 30].</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The velocity follows Stokes' law, which holds for very small bubbles only. In water the default <code>d_e</code> of 1 mm is outside its range and gives too high a velocity.</li>
+<li>The velocity follows Stokes' law, which holds for very small bubbles only. In water the default <code>d_e</code> of 1 mm is outside its range and gives too high a velocity and a warning.</li>
 <li>The rate is zero unless the enthalpy of the region is between those of saturated liquid and saturated vapor.</li>
 </ul>
 <h4>References</h4>

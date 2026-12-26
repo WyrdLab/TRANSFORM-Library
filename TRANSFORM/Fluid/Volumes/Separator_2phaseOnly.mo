@@ -19,6 +19,10 @@ model Separator_2phaseOnly "Separator model for a volume that always holds vapor
     max=1) = 0.99 "Fraction of the liquid in the inflow that is separated";
   SI.MassFlowRate m_cond "Mass flow rate at port_Liquid";
   SI.MassFraction x_abs "Steam quality of the volume";
+  SI.MassFraction y_in_a[nPorts_a]={noEvent(if medium.p < p_crit then max(0, min(1, (h_vsat - inStream(port_a[i].h_outflow))/max(h_vsat - h_lsat, 1e-6))) else 0) for i in 1:nPorts_a}
+    "Liquid fraction of what flows in at port_a, at the pressure of the volume";
+  SI.MassFraction y_in_b[nPorts_b]={noEvent(if medium.p < p_crit then max(0, min(1, (h_vsat - inStream(port_b[i].h_outflow))/max(h_vsat - h_lsat, 1e-6))) else 0) for i in 1:nPorts_b}
+    "Liquid fraction of what flows in at port_b, at the pressure of the volume";
   SI.Pressure p_crit=Medium.fluidConstants[1].criticalPressure "Critical pressure";
   SI.SpecificEnthalpy h_lsat "Saturated liquid specific enthalpy";
   SI.SpecificEnthalpy h_vsat "Saturated vapor specific enthalpy";
@@ -28,8 +32,7 @@ equation
   h_lsat = Medium.specificEnthalpy(Medium.setBubbleState(Medium.setSat_p(medium.p)));
   h_vsat = Medium.specificEnthalpy(Medium.setDewState(Medium.setSat_p(medium.p)));
   assert(x_abs > 0, "Steam separator is full with liquid.");
-  m_cond = -max(0, 1 - x_abs)*(sum({max(port_a[i].m_flow, 0) for i in 1:nPorts_a}) + sum({max(port_b[i].m_flow, 0) for i in 1:nPorts_b}))*
-    eta_sep;
+  m_cond = -eta_sep*(sum({max(port_a[i].m_flow, 0)*y_in_a[i] for i in 1:nPorts_a}) + sum({max(port_b[i].m_flow, 0)*y_in_b[i] for i in 1:nPorts_b}));
   port_Liquid.m_flow = m_cond;
   port_Liquid.h_outflow = h_lsat;
   port_Liquid.Xi_outflow = medium.Xi;

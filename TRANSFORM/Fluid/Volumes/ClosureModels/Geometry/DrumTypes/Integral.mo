@@ -21,8 +21,6 @@ algorithm
   // is for rounding in an empty or full cap.
   assert(noEvent(V_liquid <= (1 + 1e-6)*V_total), "The liquid volume is larger than the vessel");
   surfaceArea_Wall_total :=A_1w + A_2w + A_3w;
-  crossArea_liquid :=1;
-  crossArea_vapor :=1;
   level :=smooth(1, noEvent(if V_liquid < V_1 then V_liquid/A_1c elseif (
     V_liquid >= V_1 and V_liquid <= V_1 + V_2) then (V_liquid - V_1)/A_2c
      + h_1 else h_2 + h_1 + 2*r_3*sin(asin(min(1, (V_liquid - V_1 - V_2)/V_3))/3)));
@@ -33,6 +31,9 @@ algorithm
   surfaceArea_WL :=smooth(1, noEvent(if V_liquid < V_1 then 0 elseif (
     V_liquid >= V_1 and V_liquid <= V_1 + V_2) then 0 + 2*pi*r_2*(level
      - h_1) else 0 + A_2w + A_3w - 2*pi*r_3*(r_3 - (level - h_2 - h_1))));
+  // Volume over height, and in a region without height the area at its boundary
+  crossArea_liquid := noEvent(if level > 1e-6*height_total then V_liquid/level else surfaceArea_VL);
+  crossArea_vapor := noEvent(if level_vapor > 1e-6*height_total then V_vapor/level_vapor else surfaceArea_VL);
   Region :=noEvent(if level < h_1 then 1 elseif (level >= h_1 and level
      <= h_2 + h_1) then 2 else 3);
   surfaceArea_WV :=surfaceArea_Wall_total - surfaceArea_WL;

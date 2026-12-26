@@ -158,7 +158,13 @@ equation
       portFluidDrain.m_flow*actualStream(portFluidDrain.C_outflow[i]);
   end for;
   // Total liquid volume
-  V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  if use_VaporMass then
+    V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  else
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it.
+    // Written this way, a tool that is given the pressure does not look for m in it.
+    medium.d = mediaProps.rho_lsat;
+  end if;
   // Boundary Conditions
   portSteamFeed.p = medium.p;
   // steamSpaceOutflow (opt-in): reverse flow out of the steam

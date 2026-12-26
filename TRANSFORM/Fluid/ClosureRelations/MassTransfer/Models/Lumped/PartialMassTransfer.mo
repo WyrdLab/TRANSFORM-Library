@@ -5,9 +5,9 @@ partial model PartialMassTransfer "Base model of mass flow between liquid and va
   input Medium.ThermodynamicState state "Thermodynamic state"
     annotation (Dialog(tab="Internal Interface", group="Inputs"));
    parameter SI.ReynoldsNumber Re_lam(max=Re_turb) = 2300
-     "Laminar transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Deprecated: not used, removed in 2.0.0" annotation (Dialog(tab="Advanced"));
    parameter SI.ReynoldsNumber Re_turb(min=Re_lam) = 4000
-     "Turbulent transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Deprecated: not used, removed in 2.0.0" annotation (Dialog(tab="Advanced"));
   SI.MassFlowRate m_flow "Mass flow rate";
 protected
   final parameter SI.ReynoldsNumber Re_center=0.5*(Re_lam + Re_turb)

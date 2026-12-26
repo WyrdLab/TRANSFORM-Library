@@ -9,7 +9,7 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
   SI.Volume V(min=0) "Liquid volume";// annotation (Dialog(group="Inputs"));
   SI.Volume V_total=V "Volume of liquid and vapor, used with use_VaporMass";
   parameter Boolean use_VaporMass=false "= true to store the mass and energy of the vapor above the liquid"
-    annotation (Dialog(tab="Advanced", group="Dynamics"));
+    annotation (Evaluate=true, Dialog(tab="Advanced", group="Dynamics"));
   // Initialization
   parameter Dynamics energyDynamics=Dynamics.DynamicFreeInitial
     "Formulation of energy balances"
