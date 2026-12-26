@@ -30,8 +30,6 @@ protected
   Real const3 "Integration constant of right cubic";
   Real aux01;
   Real aux02;
-  Boolean useSingleCubicPolynomial=false
-    "Indicate to override further logic and use single cubic";
 algorithm
   // Check arguments: Data point position
   assert(x1 <x2,  "regFun3(): Data points not sorted appropriately (x0 = " +
@@ -70,14 +68,8 @@ algorithm
     aux01 := 0.25*sign(Delta0)*min(abs(omega), abs(Delta0))
       "Slope c if not using plain cubic S0";
     if abs(y1d -y2d)  <= 100*Modelica.Constants.eps then
-      // y0 == y1 (value and sign equal) -> resolve indefinite 0/0
-      aux02 :=y1d;
-      if y2 >y1  +y1d *(x2 -x1) then
-        // If y1 is above the linear extension through (x0/y0)
-        // with slope y0d (when slopes are identical)
-        //  -> then always used single cubic polynomial
-        useSingleCubicPolynomial := true;
-      end if;
+      // Equal slopes: the limit of the expression below, in which 2*(y1d - Delta0) cancels
+      aux02 := (3*Delta0 - y1d)/2;
     elseif abs(y2d +y1d  - 2*Delta0) < 100*Modelica.Constants.eps then
       // (y1d+y0d-2*Delta0) approximately 0 -> avoid division by 0
       aux02 := (6*Delta0*(y2d +y1d  - 3/2*Delta0) -y2d *y1d -y2d ^2 -y1d ^2)*(
@@ -104,8 +96,7 @@ algorithm
     //       (c < Delta0 / 10)
     //
     if (((mu > 0) and (eta < h0) and (Delta0*omega <= 0)) or (abs(aux01) < abs(
-        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) and
-        not useSingleCubicPolynomial then
+        aux02) and aux02*Delta0 >= 0) or (abs(aux01) < abs(0.1*Delta0))) then
       // NOT monotonic using plain cubic S0, use piecewise function S0 tilde instead
       c := aux01;
       // Avoid saddle points that are co-monotonic but lead to integrator contraction
@@ -116,7 +107,7 @@ algorithm
         c := 0.1*Delta0;
       end if;
       theta0 := (y1d*mu +y2d *eta)/h0;
-      if abs(theta0 - c) < 1e-6 then
+      if abs(theta0 - c) < 1e-6*abs(c) then
         // Slightly reduce c in order to avoid ill-posed problem
         c := (1 - 1e-6)*theta0;
       end if;
@@ -159,7 +150,7 @@ algorithm
 <li>The function is co-monotone with the given data points.</li>
 </ul>
 <p>In this region, a continuation is constructed from the given points <span style=\"font-family: Courier New;\">(x1, y1)</span>, <span style=\"font-family: Courier New;\">(x2, y2)</span> and the respective derivatives. For this purpose, a single polynomial of third order or two cubic polynomials with a linear section in between are used <i>[Gasparo and Morandi, 1991]</i>. This algorithm was extended with two additional conditions to avoid saddle points with zero/infinite derivative that lead to integrator step size reduction to zero. </p>
-<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs.</p>
+<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs, and must not point against the direction from the first point to the second.</p>
 <p>This function was developed for pressure loss correlations properly addressing the static head on top of the established requirements for monotonicity and smoothness. In this case, the present function allows to implement the exact solution in the limit of <span style=\"font-family: Courier New;\">x2-x1 -&gt; 0</span> or <span style=\"font-family: Courier New;\">y2-y1 -&gt; 0</span>. </p>
 <p>Typical screenshots for two different configurations are shown below. The first one illustrates five different settings of <span style=\"font-family: Courier New;\">xi</span> and <span style=\"font-family: Courier New;\">yid</span>: </p>
 <p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"regFun3_a.png\"/> </p>
