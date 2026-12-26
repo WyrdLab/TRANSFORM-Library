@@ -18,11 +18,12 @@ algorithm
     dT_1 :=T_hi - T_ci;
     dT_2 :=T_ho - T_co;
   end if;
-  assert(dT_1*dT_2 >= 0 or abs(dT_1 - dT_2) <= 1e-4, "The temperatures of the two streams cross, so there is no log mean temperature difference and 0 is returned: the difference is "
+  assert(dT_1*dT_2 >= 0 or abs(dT_1 - dT_2) <= 1e-9, "The temperatures of the two streams cross, so there is no log mean temperature difference and 0 is returned: the difference is "
      + String(dT_1) + " K at the hot inlet end and " + String(dT_2) + " K at the hot outlet end. Check T_hi, T_ho, T_ci, T_co and counterCurrent.",
     AssertionLevel.warning);
-  dT_lm := if abs(dT_1 - dT_2) <= 1e-4 then 0.5*(dT_1 + dT_2)
-    elseif dT_1*dT_2 <= 0 then 0
+  // Equal end differences give 0/0 in the log mean; its limit is their mean.
+  dT_lm := if dT_1*dT_2 <= 0 then 0
+    elseif abs(dT_1 - dT_2) <= 1e-6*abs(dT_1) then 0.5*(dT_1 + dT_2)
     else (dT_1 - dT_2)/log(dT_1/dT_2);
   annotation (Documentation(info="<html>
 <p>Log mean temperature difference from the inlet and outlet temperatures of the two fluids. <a href=\"modelica://TRANSFORM.HeatExchangers.Utilities.Functions.logMean\">logMean</a> takes the two end differences instead and is meant for equations, where these may become equal or change sign while the tool solves.</p>
