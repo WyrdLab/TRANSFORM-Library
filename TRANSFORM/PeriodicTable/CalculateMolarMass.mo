@@ -44,8 +44,6 @@ algorithm
       index := index + 2;
     end if;
 
-    assert(periodicTable.MM[atomicNumber] < 1, where + symbol + " has no standard atomic weight. Calculate the molar mass with the mass of the isotope.");
-
     // Digit by digit: scanInteger refuses a number before an E (Er, Eu, Es), which could begin an exponent
     multiplier := 0;
     counted := false;
@@ -65,14 +63,19 @@ algorithm
         index := index + 1;
       end if;
     end while;
-    assert(multiplier > 0 or not counted, where + "a number of atoms is zero.");
+    if not counted then
+      multiplier := 1;
+    end if;
 
-    molarMass := molarMass + periodicTable.MM[atomicNumber]*(if counted then multiplier else 1);
+    // No message for an element that is there zero times
+    assert(periodicTable.MM[atomicNumber] < 1 or multiplier == 0, where + periodicTable.symbol[atomicNumber] + " has no standard atomic weight. Calculate the molar mass with the mass of the isotope.");
+
+    molarMass := molarMass + periodicTable.MM[atomicNumber]*multiplier;
 
   end while;
   annotation (Documentation(info="<html>
 <p>Returns the molar mass (kg/mol) of a chemical formula.</p>
 <p>For example, calling the function with &quot;CF3CH2F&quot; returns 0.102030893 kg/mol.</p>
-<p>The formula consists of element symbols and whole numbers, without brackets. An element without a standard atomic weight, such as Tc or Pu, stops the run, because its mass depends on the isotope.</p>
+<p>The formula consists of element symbols and whole numbers, without brackets. An element without a standard atomic weight, such as Tc or Pu, stops the run, because its mass depends on the isotope. A number 0 counts as no atom.</p>
 </html>"));
 end CalculateMolarMass;

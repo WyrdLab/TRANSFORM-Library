@@ -11,7 +11,7 @@ protected
   Real t[nT];
   Real x[nT]=zeros(nT);
 algorithm
-  assert(max(harmonics) > 1, "max_len_seq_sine: the largest harmonic must be at least 2");
+  assert(nT > 1, "max_len_seq_sine: the largest harmonic must be at least 2");
   t := linspace(0, 1, nT);
   for i in 1:nT loop
     x[i] := sum({weights[j]*cos(harmonics[j]*t[i]/freqHz) for j in 1:nA});

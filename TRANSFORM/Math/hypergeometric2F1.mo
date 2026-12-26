@@ -12,8 +12,9 @@ protected
   Real term "Current term of the series";
 
 algorithm
-  assert(abs(z) < 1 or a <= 0 and abs(a - integer(a)) <= 0 or b <= 0 and abs(b - integer(b)) <= 0
-     or abs(z) <= 1 and c > a + b + (if z < 0 then -1 else 0),
+  // The margins of 1e-10 are for inputs that are rounded
+  assert(abs(z) < 1 or a < 1e-10 and abs(a - integer(a + 0.5)) < 1e-10 or b < 1e-10 and abs(b - integer(b + 0.5)) < 1e-10
+     or abs(z) < 1 + 1e-10 and c > a + b + (if z < 0 then -1 else 0),
     "hypergeometric2F1: the series has no sum for abs(z) > 1, for z = 1 with c <= a + b and for z = -1 with c <= a + b - 1, unless a or b is zero or a negative whole number");
 
   y :=1;
