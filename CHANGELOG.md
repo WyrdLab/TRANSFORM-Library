@@ -357,7 +357,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.FittingsAndResistances.Elbow` and `MiterBend` (functions `K_smoothBend` and `K_miterBend`) with a negative angle: `MiterBend` had a negative loss and `Elbow` did not run. The sign of the angle no longer matters. Test: `TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles`. Upgrade: nothing to change.
 - `Math.spliceTanh`: a width `deltax = 0` stopped the run with a division by zero, so an `Elbow`, `SmoothAdaptor`, `PipeLoss` or pipe with `Re_lam = Re_turb` and a `TeeJunctionVolumeLoss` with `m_flow_reg = 0` did not run. The result now steps from one value to the other. Test: `TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles`. Upgrade: nothing to change.
 - `Fluid.FittingsAndResistances`, messages and wording; no result changes:
-  - `NominalLoss` warns at the start if `p_nominal` and `T_nominal` are left at 1 bar and 25 degC although the arriving fluid is more than 5 times lighter or denser than `d_nominal`. With water of 1 bar as nominal state a loss rated for 2 kg/s passes 0.12 kg/s of steam of 10 bar and 300 degC at its nominal pressure drop.
+  - `NominalLoss` warns if `p_nominal` and `T_nominal` are left at 1 bar and 25 degC although the arriving fluid is more than 5 times lighter or denser than `d_nominal`. With water of 1 bar as nominal state a loss rated for 2 kg/s passes 0.12 kg/s of steam of 10 bar and 300 degC at its nominal pressure drop.
   - `TeeJunctionVolumeLoss` warns while `port_1` does not carry the sum of the other two flows.
   - `MultiPort` with a connected `port_a` and `nPorts_b = 0` is a closed end; it stopped with a division by zero.
   - `Orifice` and `PerforatedPlate` with an opening larger than the pipe stop with a message that names the sizes.
@@ -391,7 +391,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.Valves.ValveIncompressible`, `ValveCompressible` and `ValveVaporizing`, messages for flow coefficients and fluids that do not fit:
   - `CvData` set to `Kv` or `Cv` without a value for it gives a warning: the valve passes no fluid.
   - `CvData` set to `Av` without a value for `Av` sizes the valve from the operating point, as before, but now right for a partly open valve too: with `opening_nominal = 0.5` it passed a quarter of `m_flow_nominal`. A tool warns that `Av` has no value.
-  - With `CvData = OpPoint` a warning at the start says when the default `rho_nominal`, the density of the medium at its default pressure and temperature, is more than 5 times off the density at the inlet. A steam valve rated for 10 kg/s at 60 bar passes 1.7 kg/s with that default.
+  - With `CvData = OpPoint` a warning says when the default `rho_nominal`, the density of the medium at its default pressure and temperature, is more than 5 times off the density at the inlet. A steam valve rated for 10 kg/s at 60 bar passes 1.7 kg/s with that default.
   - With `CvData = OpPoint` and `use_Re = true` a warning says when the flow at the operating point is not turbulent; the valve then passes less than `m_flow_nominal`.
   - `ValveVaporizing` warns when the fluid at `port_a` is steam, also saturated or wet steam: the flow is then wrong and can even go against the pressure.
 
