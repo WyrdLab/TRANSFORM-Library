@@ -14,7 +14,7 @@ algorithm
 
   // psi(x) = psi(x + N + 1) - sum(1/(x + k) for k in 0:N), with the asymptotic series for the first term
   for k in 0:N loop
-    if abs(x + k) <= Modelica.Constants.eps then
+    if x + k == 0 then
       sum := Modelica.Constants.inf;
     else
       sum := sum + 1/(x + k);
