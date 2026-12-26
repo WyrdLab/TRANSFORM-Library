@@ -40,7 +40,7 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
   parameter SI.Acceleration g_n_start=systemTF.g_n_start "Gravitational acceleration for the start pressures"
     annotation (Dialog(tab="Initialization"));
   Medium.ThermodynamicState state_liquid "Thermodynamic state of the liquid";
-  SI.Length level(start=level_start, stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.avoid else StateSelect.prefer)
+  SI.Length level(start=level_start, stateSelect=StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
   SI.Mass m(start=m_start) "Liquid mass";
@@ -137,9 +137,13 @@ equation
   mXi = m*Xi;
   mC = m*C;
   if massDynamics == Dynamics.SteadyState then
-    0 = port_a.m_flow + port_b.m_flow;
-    0 = port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
-      actualStream(port_b.h_outflow) + Q_flow_internal + Q_gen;
+    // The tank holds its level and temperature and so gives a closed loop its pressure.
+    assert(abs(port_a.m_flow + port_b.m_flow) <= 1e-6*m and abs(port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*
+      actualStream(port_b.h_outflow) + Q_flow_internal + Q_gen) <= 1e-3*m,
+      "The flows or the heat of a tank with massDynamics = SteadyState do not balance. It holds the level and the temperature: the difference of mass and energy is lost. Choose another massDynamics to follow them.",
+      AssertionLevel.warning);
+    der(m) = 0;
+    der(U) = 0;
   else
     der(m) = port_a.m_flow + port_b.m_flow;
     // Work of the liquid surface. A medium with singleState leaves p/d out of its energies.
@@ -211,7 +215,7 @@ equation
 <li>The balance of the trace substances is steady only when both <code>traceDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores them also with <code>traceDynamics=SteadyState</code>.</li>
 </ul>
 <h4>Use</h4>
-<p>With <code>massDynamics=SteadyState</code> the flows at the two ports balance, the heat goes to the liquid that flows through, and the level follows from the pressure at the ports. One of the two sides has to set that pressure: in a closed loop, give this tank or another volume a dynamic mass balance.</p>
+<p>With <code>massDynamics=SteadyState</code> the tank holds its level and its temperature at the start values, and with them the pressure at its ports. It does not balance the flows: mass or heat that enters and does not leave is lost, with a warning. Use another <code>massDynamics</code> to follow them.</p>
 <p>When a port connects directly to a component that holds a pressure (a volume, or a pipe end that exposes its state), that pressure ties the tank's level and temperature to it, and a tool keeps only some of them as states. With a free start (<code>massDynamics=DynamicFreeInitial</code>), the tank may then start from the other component's start pressure instead of its own start values. Start the tank with <code>massDynamics=FixedInitial</code> and that component with <code>massDynamics=DynamicFreeInitial</code>, or join the two through a flow resistance.</p>
 </html>"));
 end ExpansionTank;
