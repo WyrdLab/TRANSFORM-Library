@@ -198,6 +198,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Interfaces.Fluids.TableBased.invertTemp`: the input `Tink` had no effect, the function always used `TinK` of the medium. Test: `TRANSFORMTest.Media.Fluids.TableBased_Entropy`. Upgrade: a call with an input that differs from `TinK` of the medium now gives another result; nothing in the library calls it.
 
+- `Media.Solids.Rhenium`: the conductivity fell with temperature all the way. It now follows the recommended values of Ho, Powell and Liley within 1 % from 273 to 2600 K: 48 W/(m.K) at 300 K (-17 %), 45 at 1000 K (-16 %) and 59 at 2600 K (+41 %). Test: `TRANSFORMTest.Media.Solids.Rhenium_Conductivity`. Upgrade: nothing to change in models; temperatures in rhenium change. The constants `a` and `b` of the package are gone.
+
 - `Media.Fluids.NaClKClMgCl2.Utilities_30_20_50`: `cp_T`, `d_T`, `eta_T` and `lambda_T` returned a meaningless number for an `option` other than 1 or 2. They now stop the run with a message. Upgrade: use 1 or 2.
 
 - Molar masses of six liquids in `Media.Fluids`, in kg/mol: `LinearEthyleneGlycol_50_Water` 0.0279 (was 0.4), `LinearFLiBe_12Th_05U_pT` 0.0647 (0.033), `LinearFLiBe_64LiF_30BeF2_5ZrF4_1UF4_CrFeNi` 0.0422 (0.033), `ConstantPropertyLiquidFLiBe` 0.033 (0.0729), `LinearNaK_22_78_pT` 0.0339 (0.033), `LinearNaNO3KNO3_6040mass_pT` 0.0908 (0.0914). Test: `TRANSFORMTest.Media.Fluids.MolarMasses`. Upgrade: in the library only `Fluid.FittingsAndResistances.GasKineticTheory`, a model for gases, reads such a molar mass; a model of yours that reads `MM`, `R_s` or `molarMass` of these media changes.
