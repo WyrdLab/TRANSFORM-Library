@@ -60,6 +60,8 @@ protected
     SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 
 equation
+  assert(V > 0 or energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState and massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState,
+    "The volume is zero, so it stores neither mass nor energy. Give the geometry of this volume its size.", AssertionLevel.warning);
    if not use_HeatPort then
      Q_flow_internal = 0;
    end if;
