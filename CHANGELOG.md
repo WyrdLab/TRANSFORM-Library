@@ -591,6 +591,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Interfaces.Fluids.PartialLinearFluid`: `density_derT_p`, `density_derp_T`, `density_derh_p` and `density_derp_h` are the derivatives of the density of the medium. They used the density of the state where the linear equation has the reference density: 10 % too small for FLiNaK at 1100 K. No class of the library calls them. `constantJacobian` now acts only on `specificHeatCapacityCv`; with `true` nothing changes. The package of the same name in the Modelica Standard Library has the old form. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives`. Upgrade: nothing to change in models.
 
+- `Media.Interfaces.Fluids.TableBased` with `enthalpyOfT = false`: `specificEnthalpy`, `specificInternalEnergy`, `T_ph` and the states from the enthalpy left out the change of the density with temperature, which the medium model has. For a liquid at 300 bar the temperature from its own enthalpy came back 6 to 12 K too low. No medium of the library sets `enthalpyOfT = false`; with the default `true` nothing changes. Test: `TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy`. Upgrade: nothing to change in models.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
