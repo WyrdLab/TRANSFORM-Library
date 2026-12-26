@@ -128,6 +128,7 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
      final dheights=dheightsFM,
      final states=statesFM,
      final vs=vsFM,
+     final ds_flux=dsFM_flux,
      final dps_start=dps_start,
      final m_flows_start=m_flowsFM_start,
      final g_n=g_n,
@@ -345,6 +346,14 @@ protected
   SI.Temperature[nFM + 1] Ts_wallFM(start=Ts_wallFM_start)
     "Mean wall temperatures of heat transfer surface";
   SI.Velocity[nFM + 1] vsFM "Mean velocities in flow segments";
+  // An open end takes the fluid that crosses it: what leaves has the enthalpy and composition of the end volume. state_a and
+  // state_b are always the fluid that would enter, right for friction (upstream side) but not for the momentum that leaves.
+  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(state_a) else Medium.density(Medium.setState_phX(
+      port_a.p, mediums[1].h, mediums[1].Xi))) "Density of the fluid that crosses port_a";
+  SI.Density d_flux_b=noEvent(if m_flows[nV + 1] >= 0 then Medium.density(Medium.setState_phX(
+      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(state_b)) "Density of the fluid that crosses port_b";
+  SI.Density[nFM + 1] dsFM_flux={if i == 1 and not exposeState_a then d_flux_a elseif i == nFM + 1 and not exposeState_b
+       then d_flux_b else Medium.density(statesFM[i]) for i in 1:nFM + 1} "Densities for the momentum flows";
   SI.Length dlengthsFM[nFM] "Lengths of flow segments";
   SI.Length[nFM] dheightsFM "Differences in heights between flow segments";
   SI.Length[nFM + 1] dimensionsFM "Hydraulic diameters of flow segments";
@@ -515,7 +524,7 @@ equation
       statesFM[1] = mediums[iLumped].state;
       statesFM[2] = state_b;
       vsFM[1] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[2] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[2] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = Ts_wall[iLumped];
       Ts_wallFM[2] =Ts_wall[nV];
     elseif not exposeState_a and exposeState_b then
@@ -523,7 +532,7 @@ equation
       port_b.p = mediums[nV].p;
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
       Ts_wallFM[1] = Ts_wall[1];
       Ts_wallFM[2] = Ts_wall[iLumped];
@@ -533,9 +542,9 @@ equation
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
       statesFM[3] = state_b;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[3] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[3] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = Ts_wall[1];
       Ts_wallFM[2] = Ts_wall[iLumped];
       Ts_wallFM[3] =Ts_wall[nV];
@@ -633,7 +642,7 @@ equation
       vsFM[1:nFM] = vs;
       Ts_wallFM[1:nFM] = Ts_wall[1:nV];
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =Ts_wall[nV];
       /* Geometry Variables */
       crossAreasFM[1:nFM+1] = cat(1, geometry.crossAreas[1:nV], {geometry.crossAreas[nV]});
@@ -666,7 +675,7 @@ equation
       port_b.p = mediums[nV].p;
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = Ts_wall[1];
       statesFM[2:nFM+1] = mediums[1:nV].state;
       vsFM[2:nFM+1] = vs;
@@ -701,13 +710,13 @@ equation
       // Right Boundary - set by connecting model
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = Ts_wall[1];
       statesFM[2:nFM] = mediums[1:nV].state;
       vsFM[2:nFM] = vs;
       Ts_wallFM[2:nFM] = Ts_wall[1:nV];
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nV+1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nV+1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =Ts_wall[nV];
       /* Geometry Variables */
       crossAreasFM[1:nFM+1] = cat(1, {geometry.crossAreas[1]}, geometry.crossAreas[1:nV], {geometry.crossAreas[nV]});

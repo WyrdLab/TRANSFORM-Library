@@ -21,6 +21,9 @@ partial model PartialDistributedStaggeredFlow "Base model of the flow between vo
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
   input SI.Velocity[nFM + 1] vs "Mean velocities of fluid flow"
     annotation (Dialog(group="Inputs", tab="Internal Interface"));
+  input SI.Density[nFM + 1] ds_flux=Medium.density(states)
+    "Densities that go with vs in the momentum flows; at an open end that of the fluid that crosses it"
+    annotation (Dialog(group="Inputs", tab="Internal Interface"));
   input SI.Temperature[nFM + 1] Ts_wall
     "Mean wall temperatures of heat transfer surface"
     annotation (Dialog(group="Inputs", tab="Internal Interface"));

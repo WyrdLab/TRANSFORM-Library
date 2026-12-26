@@ -41,8 +41,8 @@ public
 equation
   Ibs = I_flows - Fs_p - Fs_fg;
   if use_I_flows then
-    I_flows = {crossAreas[i]*Medium.density(states[i])*vs[i]*vs[i] - crossAreas[
-      i + 1]*Medium.density(states[i + 1])*vs[i + 1]*vs[i + 1] + Fs_side[i] for i in 1:nFM};
+    I_flows = {crossAreas[i]*ds_flux[i]*vs[i]*vs[i] - crossAreas[
+      i + 1]*ds_flux[i + 1]*vs[i + 1]*vs[i + 1] + Fs_side[i] for i in 1:nFM};
   else
     I_flows = zeros(nFM);
   end if;

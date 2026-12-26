@@ -126,6 +126,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     final dheights=dheightsFM,
     final states=statesFM,
     final vs=vsFM,
+    final ds_flux=dsFM_flux,
     final Fs_side=Fs_sideFM,
     final dps_start=dps_start,
     final m_flows_start=m_flowsFM_start,
@@ -396,6 +397,14 @@ protected
   SI.Temperature[nFM + 1] Ts_wallFM(start=Ts_wallFM_start)
     "Mean wall temperatures of heat transfer surface";
   SI.Velocity[nFM + 1] vsFM "Mean velocities in flow segments";
+  // An open end takes the fluid that crosses it: what leaves has the enthalpy and composition of the end volume. state_a and
+  // state_b are always the fluid that would enter, right for friction (upstream side) but not for the momentum that leaves.
+  SI.Density d_flux_a=noEvent(if m_flows[1] >= 0 then Medium.density(state_a) else Medium.density(Medium.setState_phX(
+      port_a.p, mediums[1].h, mediums[1].Xi))) "Density of the fluid that crosses port_a";
+  SI.Density d_flux_b=noEvent(if m_flows[nV + 1] >= 0 then Medium.density(Medium.setState_phX(
+      port_b.p, mediums[nV].h, mediums[nV].Xi)) else Medium.density(state_b)) "Density of the fluid that crosses port_b";
+  SI.Density[nFM + 1] dsFM_flux={if i == 1 and not exposeState_a then d_flux_a elseif i == nFM + 1 and not exposeState_b
+       then d_flux_b else Medium.density(statesFM[i]) for i in 1:nFM + 1} "Densities for the momentum flows";
   final parameter Integer iVs_lim[nFluidPorts]={max(1, min(nV, iVs[q])) for q in 1:nFluidPorts}
     "iVs limited to 1:nV, so that the check below, not the subscript, reports an entry outside" annotation (Evaluate=true);
   SI.Force[nFM] Fs_sideFM "Axial momentum flow rates of the side flows in flow segments";
@@ -650,7 +659,7 @@ another port on that volume.
       statesFM[1] = mediums[iLumped].state;
       statesFM[2] = state_b;
       vsFM[1] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[2] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[2] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
       Ts_wallFM[2] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
     elseif not exposeState_a and exposeState_b then
@@ -658,7 +667,7 @@ another port on that volume.
       port_b.p = mediums[nV].p;
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       Ts_wallFM[2] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
@@ -668,9 +677,9 @@ another port on that volume.
       statesFM[1] = state_a;
       statesFM[2] = mediums[iLumped].state;
       statesFM[3] = state_b;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       vsFM[2] = vs*geometry.dlengths/sum(geometry.dlengths);
-      vsFM[3] =m_flows[nV + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[3] =m_flows[nV + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       Ts_wallFM[2] = sum(Ts_wall[iLumped,:])/geometry.nSurfaces;
       Ts_wallFM[3] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
@@ -780,7 +789,7 @@ another port on that volume.
         Ts_wallFM[i] = sum(Ts_wall[i,:])/geometry.nSurfaces;
       end for;
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nFM + 1]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nFM + 1]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
       /* Geometry Variables */
       for i in 1:nFM loop
@@ -819,7 +828,7 @@ another port on that volume.
       port_b.p = mediums[nV].p;
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       for i in 2:nFM + 1 loop
         statesFM[i] = mediums[i - 1].state;
@@ -862,7 +871,7 @@ another port on that volume.
       // Right Boundary - set by connecting model
       /* State Variables */
       statesFM[1] = state_a;
-      vsFM[1] = m_flows[1]/Medium.density(state_a)/geometry.crossAreas[1];
+      vsFM[1] = m_flows[1]/d_flux_a/geometry.crossAreas[1];
       Ts_wallFM[1] = sum(Ts_wall[1,:])/geometry.nSurfaces;
       for i in 2:nFM loop
         statesFM[i] = mediums[i - 1].state;
@@ -870,7 +879,7 @@ another port on that volume.
         Ts_wallFM[i] = sum(Ts_wall[i - 1,:])/geometry.nSurfaces;
       end for;
       statesFM[nFM + 1] = state_b;
-      vsFM[nFM + 1] = m_flows[nFM]/Medium.density(state_b)/geometry.crossAreas[nV];
+      vsFM[nFM + 1] = m_flows[nFM]/d_flux_b/geometry.crossAreas[nV];
       Ts_wallFM[nFM + 1] =sum(Ts_wall[nV,:])/geometry.nSurfaces;
       /* Geometry Variables */
       crossAreasFM[1] = geometry.crossAreas[1];
