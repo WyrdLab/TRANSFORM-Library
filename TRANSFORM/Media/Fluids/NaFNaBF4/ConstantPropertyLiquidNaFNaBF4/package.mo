@@ -23,6 +23,7 @@ package ConstantPropertyLiquidNaFNaBF4 "NaFNaBF4i: Molten fluoroborate salt (inc
     T_max=1600,
     T0=298.15,
     MM_const=0.104363,
+    T_default=813,
     fluidConstants=simpleNaFNaBF4Constants);
 
   annotation (Documentation(info="<html>

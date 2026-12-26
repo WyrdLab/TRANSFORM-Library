@@ -23,6 +23,7 @@ Properties have been calculated at 470C (743K)
     T_max=1000,
     T0=298.15,
     MM_const=0.17576,
+    T_default=743,
     fluidConstants=simplePbLiConstants);
 
   annotation (Documentation(info="<html>
