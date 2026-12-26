@@ -1,6 +1,8 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model NominalLoss "Quadratic pressure loss model set by a nominal operating point"
-  extends BaseClasses.PartialResistance;
+  extends BaseClasses.PartialResistance(
+    x_flow=if from_dp then dp else m_flow,
+    x_flow_smooth=if from_dp then 1e-3 else 1e-6);
   parameter Boolean from_dp=true "= true to use m_flow = f(dp), false dp = f(m_flow)"
     annotation (Dialog(tab="Advanced"));
   parameter SI.PressureDifference dp_nominal=0.1e5 "Nominal pressure drop";
@@ -35,7 +37,7 @@ equation
     Documentation(info="<html>
 <p>Pressure loss that grows with the square of the flow through a known operating point, such as a measured or rated pressure drop of a component.</p>
 <h4>Equations</h4>
-<p><code>dp = dp_nominal*(m_flow/m_flow_nominal)^2*d_nominal/d</code> with the sign of <code>m_flow</code>, with the inlet density <code>d</code>. Which density is used at reversed flow is on <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistance\">BaseClasses.PartialResistance</a>.</p>
+<p><code>dp = dp_nominal*(m_flow/m_flow_nominal)^2*d_nominal/d</code> with the sign of <code>m_flow</code> and the density <code>d</code> of the arriving fluid.</p>
 <h4>Use</h4>
 <ul>
 <li>If the loss follows from a shape, use the fitting for it, such as <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Elbow\">Elbow</a> or <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Orifice\">Orifice</a>.</li>

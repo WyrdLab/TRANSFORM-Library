@@ -16,6 +16,6 @@ equation
           textString="dheight")}),                               Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Static pressure change between two heights, for a connection without a pipe. It has no resistance, so another component must determine the flow. Which density is used at reversed flow is on <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistance\">BaseClasses.PartialResistance</a>.</p>
+<p>Static pressure change between two heights, for a connection without a pipe. It has no resistance, so another component must determine the flow. By default the density is that of the arriving fluid, so <code>dp</code> changes when the flow reverses between fluids of different density.</p>
 </html>"));
 end ElevationChange;
