@@ -7,6 +7,7 @@ function gamma_Lanczos
 protected
   Real t;
   Real x;
+  Real h "Square root of t^(z-0.5)*exp(-t), or of its reciprocal";
   Integer plen = 8;
   Real[plen] p = {676.5203681218851, -1259.1392167224028, 771.32342877765313,
                -176.61502916214059, 12.507343278686905, -0.13857109526572012,
@@ -19,7 +20,8 @@ algorithm
       x :=x + p[i]/(i - z);
     end for;
     t :=plen - 0.5 - z;
-    gamma := sqrt(0.5*pi)/(sin(pi*z)*x) * exp(t - (0.5 - z)*log(t));
+    h := exp(0.5*(t - (0.5 - z)*log(t)));
+    gamma := sqrt(0.5*pi)/(sin(pi*z)*x) * h * h;
   elseif z < 0.5 then
     gamma :=pi/(sin(pi*z)*gamma_Lanczos(1.0 - z));
   else
@@ -31,8 +33,9 @@ algorithm
     if z <= 140 then
       gamma := sqrt(2.0*pi) * t^(z-0.5) * exp(-t) * x;
     else
-      // t^(z-0.5) alone overflows from about z = 142
-      gamma := sqrt(2.0*pi) * exp((z-0.5)*log(t) - t) * x;
+      // t^(z-0.5) alone overflows from about z = 142, and Dymola limits exp to about 1e300
+      h := exp(0.5*((z-0.5)*log(t) - t));
+      gamma := sqrt(2.0*pi) * h * x * h;
     end if;
   end if;
   annotation (Documentation(info="<html>
