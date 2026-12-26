@@ -51,6 +51,14 @@ protected
       abs(N/N_nominal)*r_D_flow*{V_flow_curve[1],V_flow_curve[n]},
       abs(N/N_nominal)*(diameter/diameter_nominal)^2/r_D_flow*{max(0, -d_curve[1]),max(0, -d_curve[n])},
       k_res*(diameter/diameter_nominal)^2/r_D_flow^2) "Head of the resistance past the ends of the curve";
+  // The slope does not follow the speed: with it a pump at rest would have a flat line, and the start solver would
+  // begin with a flow without limit
+  SI.Length head_line=affinityLaw*TRANSFORM.Math.PerformanceCurve(
+      0,
+      V_flow_curve,
+      head_curve,
+      d_curve,
+      N/N_nominal) + dhead_dV*(diameter/diameter_nominal)^2*V_flow/r_D_flow "Head on the line of the start equation";
   constant SI.Height unit_head=1;
   constant SI.VolumeFlowRate unit_V_flow=1;
 equation
@@ -73,13 +81,7 @@ equation
             V_flow_curve,
             head_curve,
             d_curve,
-            N/N_nominal) - s*unit_head, N/N_nominal*(
-      TRANSFORM.Math.PerformanceCurve(
-            0,
-            V_flow_curve,
-            head_curve,
-            d_curve,
-            N/N_nominal) + dhead_dV*V_flow/r_D_flow));
+            N/N_nominal) - s*unit_head, head_line);
   else
     head = homotopy(affinityLaw*
       TRANSFORM.Math.PerformanceCurve(
@@ -87,13 +89,7 @@ equation
             V_flow_curve,
             head_curve,
             d_curve,
-            N/N_nominal) + dhead_ends, affinityLaw*(
-      TRANSFORM.Math.PerformanceCurve(
-            0,
-            V_flow_curve,
-            head_curve,
-            d_curve,
-            N/N_nominal) + dhead_dV*V_flow/r_D_flow));
+            N/N_nominal) + dhead_ends, head_line);
   end if;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
