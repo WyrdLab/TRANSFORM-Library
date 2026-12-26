@@ -48,19 +48,20 @@ equation
   assert(not log_scale[2] or y_scale[1] > 0, "With a logarithmic y-axis, log_scale[2] = true, y_scale[1] must be greater than 0");
 
 // Normalize input to give values between 0 and 1 when within nominal range
+  // max(..., small) keeps the logarithms from stopping the run before the messages above
   if log_scale[1] then
     // An axis from 0 or below has no logarithm at its start: log10(x + 1) then. The limits on x and y only
     // keep a value of 0 off the left or lower end of the image.
     x_scaled = if x_scale[1] > 0 then
       log10(max(x, Modelica.Constants.eps*x_scale[1])/x_scale[1])/log10(x_scale[2]/x_scale[1])
-      else (log10(max(x + 1, Modelica.Constants.eps)) - log10(x_scale[1] + 1))/(log10(x_scale[2] + 1) - log10(x_scale[1] + 1));
+      else (log10(max(x + 1, Modelica.Constants.eps)) - log10(max(x_scale[1] + 1, Modelica.Constants.small)))/(log10(x_scale[2] + 1) - log10(max(x_scale[1] + 1, Modelica.Constants.small)));
   else
     x_scaled = (x - x_scale[1])/(x_scale[2] - x_scale[1]);
   end if;
 
   if log_scale[2] then
-    y_scaled = (log10(max(y, Modelica.Constants.eps*y_scale[1]))  - log10(y_scale[1])) /(log10(y_scale[2])  -
-      log10(y_scale[1]));
+    y_scaled = (log10(max(y, Modelica.Constants.eps*max(y_scale[1], Modelica.Constants.small)))  - log10(max(y_scale[1], Modelica.Constants.small))) /(log10(y_scale[2])  -
+      log10(max(y_scale[1], Modelica.Constants.small)));
   else
     y_scaled = (y - y_scale[1])/(y_scale[2] - y_scale[1]);
   end if;
