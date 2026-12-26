@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMax_exponential_der
+function smoothMax_exponential_der "Derivative of smoothMax_exponential"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math.exp;
   import Modelica.Math.log;
@@ -7,9 +7,9 @@ function smoothMax_exponential_der
   input Real x2 "Second argument of smooth max operator";
   input Real dx
   "Approximate difference between x1 and x2, below which regularization starts";
-  input Real dx1;
-  input Real dx2;
-  input Real ddx;
+  input Real dx1 "Derivative of x1";
+  input Real dx2 "Derivative of x2";
+  input Real ddx "Derivative of dx";
   output Real dy "Derivative of smooth max operator";
 algorithm
   dy := (if x1 > x2 then dx1 else dx2) + 0.25*(((4*(dx1 - (if x1 > x2

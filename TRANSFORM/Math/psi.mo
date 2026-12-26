@@ -24,9 +24,12 @@ algorithm
   psi := -gamma - sum;
 
   annotation (Documentation(info="<html>
-<p>Implementation of the psi or digamma function. See also scipy.special.psi or scipy.special.digamma</p>
-<p>Source:</p>
-<p> - http://scipp.ucsc.edu/~haber/ph116A/psifun_11.pdf</p>
-<p>- NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY, <i>NIST handbook of mathematical functions</i>, F. W. J. Olver et al., Eds., Cambridge University Press, Cambridge New York Melbourne (2010). </p>
+<p>Digamma function, the derivative of the logarithm of the gamma function: <code>psi(x) = d(ln(gamma(x)))/dx</code>.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>At 0 and at negative whole numbers the function has no value; do not call it there.</li>
+</ul>
+<h4>References</h4>
+<p>[Olver2010] Olver, F. W. J. et al. (eds.) <i>NIST Handbook of Mathematical Functions</i>. Cambridge University Press, 2010.</p>
 </html>"));
 end psi;

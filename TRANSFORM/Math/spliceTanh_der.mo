@@ -1,15 +1,15 @@
 within TRANSFORM.Math;
 function spliceTanh_der "Derivative of spliceTanh"
   extends TRANSFORM.Icons.Function;
-  input Real pos;
-  input Real neg;
-  input Real x;
-  input Real deltax=1;
-  input Real dpos;
-  input Real dneg;
-  input Real dx;
-  input Real ddeltax=0;
-  output Real y;
+  input Real pos "Value after the change";
+  input Real neg "Value before the change";
+  input Real x "Function argument";
+  input Real deltax=1 "Half the width of the change";
+  input Real dpos "Derivative of pos";
+  input Real dneg "Derivative of neg";
+  input Real dx "Derivative of x";
+  input Real ddeltax=0 "Derivative of deltax";
+  output Real y "Derivative of the result";
 protected
   Real scaledX;
   Real scaledX1;

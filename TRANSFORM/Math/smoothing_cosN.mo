@@ -3,7 +3,7 @@ function smoothing_cosN "Smoothing using a*cos(x)^n base function"
   input Real x "Value of interest (i.e. x - x_t)";
   input Real deltax "Transition width";
   input Integer n=2 "Power of the cosine, 1 to 4";
-  output Real y "Sigmoid result";
+  output Real y "Share of the value before the step, 1 to 0";
 protected
   Real phi=max(-0.5, min(0.5, x/deltax))*Modelica.Constants.pi "Angle, limited to the step";
   Real a;

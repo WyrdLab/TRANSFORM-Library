@@ -59,35 +59,14 @@ algorithm
     end for;
   end if;
   annotation (smoothOrder=2, Documentation(info="<html>
-<p>Matrix with given corner values in which rows and columns are spaced linearly. With one row or one column its values are the means of the two edges it replaces.</p>
-<p>For x1=0, x2=10, x3=-5, x4 = 5, n1=5, and n2=3.</p>
-<p>The returned matrix is y[5,3]</p>
-<table cellspacing=\"2\" cellpadding=\"0\" border=\"0\"><tr>
-<td><p align=\"right\">0</p></td>
-<td><p align=\"right\">5</p></td>
-<td><p align=\"right\">10</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-1.25</p></td>
-<td><p align=\"right\">3.75</p></td>
-<td><p align=\"right\">8.75</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-2.5</p></td>
-<td><p align=\"right\">2.5</p></td>
-<td><p align=\"right\">7.5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-3.75</p></td>
-<td><p align=\"right\">1.25</p></td>
-<td><p align=\"right\">6.25</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">0</p></td>
-<td><p align=\"right\">5</p></td>
-</tr>
+<p>Matrix with given values in its four corners. Along the edges the values are evenly spaced, and inside they follow from both directions. With one row or one column the values are the means of the two edges they replace.</p>
+<p>For <code>x1 = 0</code>, <code>x2 = 10</code>, <code>x3 = -5</code>, <code>x4 = 5</code>, <code>n1 = 5</code> and <code>n2 = 3</code>:</p>
+<table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
+<tr><td>0</td><td>5</td><td>10</td></tr>
+<tr><td>-1.25</td><td>3.75</td><td>8.75</td></tr>
+<tr><td>-2.5</td><td>2.5</td><td>7.5</td></tr>
+<tr><td>-3.75</td><td>1.25</td><td>6.25</td></tr>
+<tr><td>-5</td><td>0</td><td>5</td></tr>
 </table>
-<p><br>Notice that the corner values are consistent with the specified input.</p>
 </html>"));
 end linspace_2Dcorner;

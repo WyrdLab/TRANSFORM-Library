@@ -151,6 +151,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li><code>m_flow_sepFluid</code> is fluid that leaves through <code>port_sepFluid</code>, not into the carrier, with the composition of the fluid after the separation.</li>
+<li>Keep <code>m_flow_sepFluid</code> between zero and the flow that enters at <code>port_a</code>. The model does not check it.</li>
 <li>Connect <code>port_sepFluid</code> also when <code>m_flow_sepFluid</code> is zero, for example to a pressure boundary. Otherwise the model does not translate.</li>
 <li>Both fluids must flow in the design direction. Either flow may be zero: then nothing goes over, and each fluid keeps its substances.</li>
 <li>From the carrier flow <code>m_flow_small_carrier</code> on, the full fraction <code>eta</code> goes over. Below it the share <code>x&sup2;(3 - 2x)</code> of <code>eta</code> does, with <code>x = port_a_carrier.m_flow/m_flow_small_carrier</code>, so that the transfer ends smoothly. What leaves the first fluid always arrives in the carrier. A very small carrier flow holds the substances at a very high concentration; a larger <code>m_flow_small_carrier</code> limits it.</li>

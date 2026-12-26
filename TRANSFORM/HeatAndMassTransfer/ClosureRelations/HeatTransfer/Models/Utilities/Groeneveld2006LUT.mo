@@ -201,6 +201,11 @@ equation
 <li>With element 8 on, the critical heat flux has steps: at a quality of 0, because the source leaves the table unchanged for subcooled water but does not say where that begins (24 % at 7 MPa and -100 kg/(m2.s)), and where the flow turns from downward to upward.</li>
 <li>The table covers 0.1 to 21 MPa, 0 to 8000 kg/(m2.s) and thermodynamic qualities of -0.5 to 1. Outside, it is extrapolated linearly.</li>
 </ul>
+<h4>Use</h4>
+<ul>
+<li>Set the inputs of each factor that is turned on. Their descriptions name the factor.</li>
+<li>The library SDF, which reads the table, must be installed.</li>
+</ul>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
 <p>[Groeneveld2007] Groeneveld, D. C. et al. <i>The 2006 CHF look-up table</i>. Nuclear Engineering and Design 237, 1909-1922, 2007. https://doi.org/10.1016/j.nucengdes.2007.02.014</p>

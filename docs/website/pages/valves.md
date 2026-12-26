@@ -7,7 +7,7 @@ limit: Only two of the three models calculate choking, the point from which a lo
 scope:
   code: Water, air and hot water, choked and not choked
 not_applicable:
-  calculation: The valves are formulas. Nothing is divided in space or time.
+  calculation: The valves are formulas. Nothing is divided in space.
 none:
   validation: The equations are those of the standards for valve sizing [IEC60534]. No measurement of a valve has been compared yet. Compare the flow with the data sheet of your valve at two openings.
 checks:
@@ -18,13 +18,13 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: check-stop-valves
 - kind: code
-  what: "Mass flow through `ValveCompressible`, air of 6 bar against 1 to 8 bar: choked, not choked, at rest and backward; one valve with `Av`, one sized from an operating point"
+  what: "Mass flow through `ValveCompressible`, air of 6 bar against 1 to 8 bar: choked, not choked and backward; one valve with `Av`, one sized from an operating point"
   reference: Equations of the standard, by hand [IEC60534]
   test: TRANSFORMTest.Fluid.Valves.ValveCompressible_Choking
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   page: vaporizing-valve
 - kind: code
-  what: "The same with `Kv`, a critical ratio that falls with the opening, and `checkValve = true`"
+  what: "The same with `Kv` and a critical ratio set by the opening, forward flow only"
   reference: The same
   test: TRANSFORMTest.Fluid.Valves.ValveCompressible_Choking
   vars: ["unitTests.x[2]"]
@@ -44,8 +44,9 @@ checks:
 not_covered: |
   - Measurements of a valve.
   - Two-phase fluid or steam at the inlet.
+  - The flow coefficient `Cv`.
   - The delayed opening (`filteredOpening`) and `use_Re`.
-  - Reverse flow in `ValveVaporizing`.
+  - Reverse flow in `ValveVaporizing`, and blocked flow with `checkValve = true`.
 references:
 - {key: IEC60534, text: "IEC 60534-2-1 (earlier IEC 534) and ISA S.75, standards for the sizing of control valves."}
 ---
@@ -54,7 +55,7 @@ references:
 | Case | Class |
 | --- | --- |
 | Liquid that stays liquid; gas with a pressure drop below 20 % of the inlet pressure | `ValveIncompressible` |
-| Gas or steam at any pressure drop | `ValveCompressible` |
+| Gas or steam at any pressure drop, as long as nothing condenses | `ValveCompressible` |
 | Liquid that may boil in the valve, such as hot water let down to a low pressure | `ValveVaporizing` |
 
 For a valve without data see the [simple valves](ValveLinear.html), for one that only stops reverse flow the [check valve](CheckValve.html).
@@ -77,7 +78,7 @@ $$\Delta p_{max} = F_l^2 \left(p_1 - F_f\, p_{sat}\right), \qquad F_f = 0.96 - 0
 
 $F_l$ is the pressure recovery factor (`Fl_nominal`), $p_{sat}$ the saturation pressure at the inlet temperature and $p_{crit}$ the critical pressure of the fluid.
 
-The fluid leaves with the enthalpy it had at the inlet.
+The equations are written for flow from `port_a` to `port_b`. In reverse flow, `ValveIncompressible` and `ValveCompressible` take pressure and density from `port_b` instead. The fluid leaves with the enthalpy it had at the inlet.
 
 ## Assumptions and limits
 
@@ -86,7 +87,7 @@ The fluid leaves with the enthalpy it had at the inlet.
 | Gas in `ValveIncompressible` | Pressure drop below 20 % of the inlet pressure | The formula goes on. At 20 % it gives 15 % more flow than `ValveCompressible` with `Fxt_full = 0.5` |
 | Fluid at the inlet of `ValveVaporizing` | Liquid | The run stops with a message |
 | Reverse flow | `ValveIncompressible`, `ValveCompressible` | `ValveVaporizing` lets fluid back without choking |
-| Opening | 0 to 1 | Not limited. 1.2 gives 20 % more flow than the open valve with a linear characteristic, and a negative opening turns the flow around |
+| Opening | 0 to 1 | Not limited. With a linear characteristic, 1.2 gives 20 % more flow than the open valve, and a negative opening turns the flow around |
 
 - **One size on both sides.** The change of velocity between inlet and outlet is left out, and so are reducers.
 - **Adiabatic, without a volume.** The valve stores neither mass nor heat.
@@ -132,8 +133,8 @@ TRANSFORM.Fluid.Valves.ValveCompressible valve(
 All are in `TRANSFORM.Fluid.Valves.BaseClasses.ValveCharacteristics`. Change a value in the redeclaration: `equalPercentage(rangeability=50)`.
 
 - **Slow drive:** `filteredOpening = true` delays the opening. A step is 99.6 % complete after `riseTime`. The valve then stays open by at least `leakageOpening` (0.001).
-- **No reverse flow:** set `checkValve = true`.
-- **A closed valve** can cut a part of the circuit off from every given pressure. Make sure that each part has a volume or a boundary.
+- **No reverse flow:** set `checkValve = true`. `allowFlowReversal = false` does not block it: the run stops with a message when the flow turns.
+- **A closed valve** can cut a part of the circuit off from every given pressure. Give each part a boundary, or a volume if the density of the medium depends on the pressure.
 
 ## Example
 

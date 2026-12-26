@@ -1,10 +1,10 @@
 within TRANSFORM.Math;
 function cubicRoots_SingleReal
   "Returns a single real root within the user defined range for a cubic equation (a*x^3+b*x^2+c*x+d=0)"
-  input Real a;
-  input Real b;
-  input Real c;
-  input Real d;
+  input Real a "Factor of x^3, not zero";
+  input Real b "Factor of x^2";
+  input Real c "Factor of x";
+  input Real d "Constant term";
   input Real u_min "Lower bound of search interval";
   input Real u_max "Upper bound of search interval";
   output Real u "Value of real root";

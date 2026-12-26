@@ -40,12 +40,14 @@ checks:
   reference: Roots of the sum of cosines, calculated outside Modelica
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Share of the period that the same three signals spend at the upper level"
   reference: The same roots
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Integral of `MFBS` over time: four cosines with own weights, and seven cosines with the three sets of weights"

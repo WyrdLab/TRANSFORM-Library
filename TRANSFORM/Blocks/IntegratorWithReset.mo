@@ -62,7 +62,7 @@ equation
   annotation (
 defaultComponentName="intWitRes",
     Documentation(info="<html>
-<p>Integral of <code>k*u</code>, as in <a href=\"modelica://Modelica.Blocks.Continuous.Integrator\">Modelica.Blocks.Continuous.Integrator</a>, with a reset of the output to a parameter or to an input signal. The reset acts at the instant <code>trigger</code> becomes true; while <code>trigger</code> stays true the integration goes on.</p>
+<p>Integral of <code>k*u</code>, as in <a href=\"modelica://Modelica.Blocks.Continuous.Integrator\">Modelica.Blocks.Continuous.Integrator</a>, with a reset of the output to a parameter or to an input signal. The reset acts at the instant <code>trigger</code> becomes true; while <code>trigger</code> stays true the integration goes on. A <code>trigger</code> that is true at the start does not reset it.</p>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>
 </html>"),

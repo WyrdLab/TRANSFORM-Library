@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMin_exponential
+function smoothMin_exponential "Smooth minimum of two values with exponential functions"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math;
   input Real x1 "First argument of smooth operator";

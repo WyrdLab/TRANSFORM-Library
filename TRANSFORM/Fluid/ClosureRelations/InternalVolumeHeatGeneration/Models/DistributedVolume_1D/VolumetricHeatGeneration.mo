@@ -14,7 +14,7 @@ equation
     Documentation(info="<html>
 <p>Heat generated in the fluid in each volume of a pipe, given per unit volume of fluid. The total does not depend on how the pipe is divided.</p>
 <h4>Equations</h4>
-<pre>Q_flows = q_ppps*Vs</pre>
+<pre>Q_flows[i] = q_ppps[i]*Vs[i]</pre>
 <h4>Use</h4>
 <ul>
 <li><code>q_ppps</code> gives each volume its own value: use the average of the heat generation over that volume.</li>

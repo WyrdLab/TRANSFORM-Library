@@ -211,7 +211,7 @@ The daughters that form in a volume leave it with the flow and decay in the volu
 <li>Use several volumes where the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</li>
 <li>For a bed of known mass set <code>mAdsorber</code>; the residence times then follow the flow. With <code>tau_res</code> the mass is calculated from the present flow, so it changes with the flow and the residence time does not.</li>
 <li>The medium holds the precursor groups of <code>Data_PG</code> first and then the isotopes of <code>Data_ISO</code>.</li>
-<li>By default <code>Qs_decay</code> is the near and the far energy per decay of the two records. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</li>
+<li>By default <code>Qs_decay</code> is the near and the far energy per decay of the two records. In the default records these are zero. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</li>
 </ul>
 </html>"), 
     defaultComponentName="adsorberBed",

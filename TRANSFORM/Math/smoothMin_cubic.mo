@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMin_cubic
+function smoothMin_cubic "Smooth minimum of two values with a cubic term"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math;
   input Real x1 "First argument of smooth operator";

@@ -2,8 +2,8 @@ within TRANSFORM.Math;
 function radialspace "Equal volume radial spacing"
   input Real r_inner "Inner radius";
   input Real r_outer "Outer radius";
-  input Integer n "# of spacings";
-  output Real rs[n] "points";
+  input Integer n "Number of radii, one more than the number of rings";
+  output Real rs[n] "Radii";
 algorithm
   rs[1] :=r_inner;
   for i in 2:n loop

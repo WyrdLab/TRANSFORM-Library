@@ -1,8 +1,8 @@
 within TRANSFORM.Math;
-function cumulativeSum
+function cumulativeSum "Running sum of a vector"
   extends TRANSFORM.Icons.Function;
-  input Real u[:];
-  output Real y[size(u, 1)];
+  input Real u[:] "Vector";
+  output Real y[size(u, 1)] "Running sums";
 protected
   Integer n=size(u, 1);
 algorithm

@@ -26,9 +26,11 @@ algorithm
     y := y2 + (x - x2)*y2d;
   end if;
   annotation (smoothOrder=1, Documentation(info="<html>
-<p>
-For <i>x<sub>1</sub> &lt; x &lt; x<sub>2</sub></i>, this function interpolates
-using cubic hermite spline. For <i>x</i> outside this interval, the function
-linearly extrapolates.
-</p></html>"));
+<p>Cubic through two points with given values and slopes, as <a href=\"modelica://TRANSFORM.Math.cubicHermiteSpline\">cubicHermiteSpline</a>, that goes on as a straight line outside the points. Value and slope are continuous everywhere.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li><code>x1</code> must be smaller than <code>x2</code>. This is not checked.</li>
+<li>The curve can go beyond the two values between the points, if the slopes are steep against the line that joins them.</li>
+</ul>
+</html>"));
 end cubicHermiteSplineLinearExtrapolation;

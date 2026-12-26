@@ -1,8 +1,8 @@
 within TRANSFORM.Math;
-function xor
-  input Integer x1[:];
-  input Integer x2[size(x1, 1)];
-  output Integer y[size(x1, 1)];
+function xor "1 where two lists of zeros and ones differ, else 0"
+  input Integer x1[:] "First list of zeros and ones";
+  input Integer x2[size(x1, 1)] "Second list of zeros and ones";
+  output Integer y[size(x1, 1)] "1 where the lists differ, else 0";
 protected
   Integer n=size(x1, 1);
 algorithm
@@ -14,11 +14,7 @@ algorithm
     y[i] := if not x1[i] ==x2 [i] then 1 else 0;
   end for;
   annotation (Documentation(info="<html>
-<p>Computes the truth value of x1 XOR x2 using binary.</p>
-<p>Similar to https://docs.scipy.org/doc/numpy-1.15.0/reference/generated/numpy.logical_xor.html except with [1,0];</p>
-<p><br>For example:</p>
-<p>x1 = {1,0,1,0,0}</p>
-<p>x2 = {0,1,1,0,1}</p>
-<p>y = {1,1,0,0,1}</p>
+<p>Compares two lists of zeros and ones element by element: 1 where they differ, 0 where they are equal. Any other number stops the run with a message.</p>
+<p>For <code>x1 = {1,0,1,0,0}</code> and <code>x2 = {0,1,1,0,1}</code> the result is <code>{1,1,0,0,1}</code>.</p>
 </html>"));
 end xor;

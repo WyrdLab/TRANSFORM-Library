@@ -7,7 +7,7 @@ limit: Away from the rated pressure drop the flow is not that of a real valve. A
 scope:
   code: Flow by hand, forward and reverse
 not_applicable:
-  calculation: The valves are formulas. Nothing is divided in space or time.
+  calculation: The valves are formulas. Nothing is divided in space.
 none:
   validation: The models are simplifications and not made to match a valve. Use a control valve with a flow coefficient where the flow matters.
 checks:
@@ -24,7 +24,7 @@ checks:
   vars: ["unitTests.x[3]"]
   page: check-stop-valves
 - kind: code
-  what: "The same: mass flow of wet steam"
+  what: "Mass flow of wet steam through a valve that closes in the same way, forward flow"
   reference: Conductance times opening times pressure drop, pressure from the steam tables IAPWS-IF97
   test: TRANSFORMTest.Fluid.Valves.ValveLinear_Boundaries
   vars: ["unitTests.x[5]"]
@@ -79,15 +79,16 @@ The fluid leaves with the enthalpy, the composition and the trace substances it 
 
 - **No fluid property** enters the flow. The same valve passes the same mass flow of water and of air.
 - **No choking.** The flow goes on rising with the pressure drop.
-- **The opening is not limited.** An `opening` above 1 gives more than the rated flow, and a negative one drives the flow against the pressure. Limit the output of a controller to 0 to 1.
+- **The opening is not limited.** An `opening` above 1 gives more flow than the open valve, and a negative one drives the flow against the pressure. Limit the output of a controller to 0 to 1.
 - **`ValveDiscrete` switches at once.** The flow jumps when `open` changes. For a slow drive use `ValveLinear` with a ramp.
 
 ## Use
 
-- **Rated point:** take `dp_nominal` near the pressure drop you expect in operation. There the linear valve and a real one agree.
+- **Rated point:** take `m_flow_nominal` and `dp_nominal` from the open valve, near the pressure drop you expect in operation. There the linear valve and a real one agree, as long as both are open.
 - **`StopValve` is closed by default.** Set `stopValve = false` to open it.
-- **A closed path needs a given pressure on both sides,** from a volume or a boundary. Without one, the pressure of the part that is cut off has no solution. For `ValveDiscrete` a small `opening_min`, such as 0.001, avoids this.
+- **A closed path needs a given pressure on both sides,** from a boundary, or from a volume if the density of the medium depends on the pressure. Otherwise the pressure of the part that is cut off has no solution. For `ValveDiscrete` a small `opening_min`, such as 0.001, avoids this.
 - **An open `StopValve` joins two pressures.** Do not put it between two volumes or two boundaries; it needs a resistance on one side.
+- **`allowFlowReversal = false` does not block reverse flow.** `ValveLinear` and `ValveDiscrete` stop the run with a message when the flow turns. To block it, use a [check valve](CheckValve.html).
 
 ## Example
 

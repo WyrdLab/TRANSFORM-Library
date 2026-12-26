@@ -69,6 +69,11 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Multi-frequency binary sequence: a signal with two levels that switches where a sum of cosines changes its sign. The cosines have the frequencies <code>harmonics/period</code> and the amplitudes <code>weights</code>. The levels follow from <code>offset</code>, <code>amplitude</code> and <code>bias</code> as in <a href=\"modelica://TRANSFORM.Blocks.Noise.PRBS\">PRBS</a>. <code>startTime</code> may lie before the start of the run, which then begins within a period.</p>
+<h4>Use</h4>
+<ul>
+<li>For your own frequencies give <code>weights</code> and <code>harmonics</code> together, with equal lengths. Otherwise <code>use_SetWeight</code> selects one of three sets for the default harmonics.</li>
+<li>The signal is not at the upper level for exactly half of the time, so its mean is not the middle of the levels.</li>
+</ul>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The weights must add up to more than zero: the sequence begins with the upper level.</li>

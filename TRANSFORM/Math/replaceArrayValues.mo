@@ -14,11 +14,7 @@ algorithm
     new[index[i]] := value[i];
   end for;
   annotation (Documentation(info="<html>
-<p>For example:</p>
-<p><span style=\"font-family: Courier New;\">array[:]&nbsp;=&nbsp;{1,2,1,2,1,2};</span></p>
-<p><span style=\"font-family: Courier New;\">iReplace[2]&nbsp;=&nbsp;{3,1};</span></p>
-<p><span style=\"font-family: Courier New;\">valueR[<span style=\"color: #ff0000;\">size</span>(iReplace,1)]&nbsp;=&nbsp;{-1,-2};</p>
-<p><br><span style=\"font-family: Courier New;\">Returns:</span></p>
-<p><br><span style=\"font-family: Courier New;\">y = {-2,2,-1,2,1,2};</span></p>
+<p>Copy of a vector in which some elements have new values: <code>value[i]</code> goes to the place <code>index[i]</code>.</p>
+<p>For <code>orig = {1,2,1,2,1,2}</code>, <code>index = {3,1}</code> and <code>value = {-1,-2}</code> the result is <code>{-2,2,-1,2,1,2}</code>.</p>
 </html>"));
 end replaceArrayValues;

@@ -186,63 +186,27 @@ algorithm
   end for;
 end if;
   annotation (smoothOrder=2, Documentation(info="<html>
-<p>For example:</p>
-<p>For x1=0, x2=10, x3=-5, x4 = 5, n1=5, and n2=3.</p>
-<p>The returned matrix is y[5,3]</p>
-<table cellspacing=\"2\" cellpadding=\"0\" border=\"0\"><tr>
-<td><p align=\"right\">-2.5</p></td>
-<td><p align=\"right\">0</p></td>
-<td><p align=\"right\">2.5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">1.25</p></td>
-<td><p align=\"right\">5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">2.5</p></td>
-<td><p align=\"right\">5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">3.75</p></td>
-<td><p align=\"right\">5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">2.5</p></td>
-<td><p align=\"right\">10</p></td>
-<td><p align=\"right\">7.5</p></td>
-</tr>
+<p>Matrix with given values on its four edges, for example the start temperatures of a wall with different temperatures on its four sides. A corner gets the mean of its two edges, and an element inside the mean of the straight lines in both directions.</p>
+<p>For <code>x1 = 0</code>, <code>x2 = 10</code>, <code>x3 = -5</code>, <code>x4 = 5</code>, <code>n1 = 5</code> and <code>n2 = 3</code>:</p>
+<table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
+<tr><td>-2.5</td><td>0</td><td>2.5</td></tr>
+<tr><td>-5</td><td>1.25</td><td>5</td></tr>
+<tr><td>-5</td><td>2.5</td><td>5</td></tr>
+<tr><td>-5</td><td>3.75</td><td>5</td></tr>
+<tr><td>2.5</td><td>10</td><td>7.5</td></tr>
 </table>
-<p><br><br><br>Notice that the center edge values are consistent with the specified input. The corner vlaues are linear interpolations of the adjacent values.</p>
-<p><br>The exposeState options either hold the edge value (=true) or ignore the edge value (=false) and apply linear interpolation appropriately. This capability was made to assist with initialization of discritized models.</p>
-<p>With the same input as above but with exposeState={true,false,true,false} the result is:</p>
-<table cellspacing=\"2\" cellpadding=\"0\" border=\"0\"><tr>
-<td><p align=\"right\">-2.5</p></td>
-<td><p align=\"right\">0</p></td>
-<td><p align=\"right\">0</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">0.3125</p></td>
-<td><p align=\"right\">3.75</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">1.25</p></td>
-<td><p align=\"right\">5</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">2.1875</p></td>
-<td><p align=\"right\">6.25</p></td>
-</tr>
-<tr>
-<td><p align=\"right\">-5</p></td>
-<td><p align=\"right\">5</p></td>
-<td><p align=\"right\">7.5</p></td>
-</tr>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>With <code>exposeState = false</code> an edge does not hold its value: its elements are the mean of this value and the straight line between the two edges beside it.</li>
+<li>With one row, only <code>x3</code> and <code>x4</code> are used, and with one column only <code>x1</code> and <code>x2</code>. With one element the result is the mean of all four.</li>
+</ul>
+<p>With the same values and <code>exposeState = {true,false,true,false}</code>:</p>
+<table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
+<tr><td>-2.5</td><td>0</td><td>0</td></tr>
+<tr><td>-5</td><td>0.3125</td><td>3.75</td></tr>
+<tr><td>-5</td><td>1.25</td><td>5</td></tr>
+<tr><td>-5</td><td>2.1875</td><td>6.25</td></tr>
+<tr><td>-5</td><td>5</td><td>7.5</td></tr>
 </table>
 </html>"));
 end linspace_2Dedge;

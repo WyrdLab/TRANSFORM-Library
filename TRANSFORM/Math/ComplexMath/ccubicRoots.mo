@@ -4,12 +4,12 @@ function ccubicRoots
   //http://mathforcollege.com/nm/mws/gen/03nle/mws_gen_nle_bck_exactcubic.pdf
   import TRANSFORM.Math.ComplexMath.csqrt;
   import 'abs' = Modelica.ComplexMath.abs;
-  input Real a;
-  input Real b;
-  input Real c;
-  input Real d;
-  output Complex[3] roots "Real roots";
-  output Real nRoots "Number of distinct real solutions expected";
+  input Real a "Factor of x^3, not zero";
+  input Real b "Factor of x^2";
+  input Real c "Factor of x";
+  input Real d "Constant term";
+  output Complex[3] roots "All three roots";
+  output Real nRoots "1: one real root; 2: equal roots; 3: three different real roots";
   output Real re[3] "Real parts of roots (roots[:].re)";
   output Real im[3] "Imaginary parts of roots (roots[:].im)";
 protected
@@ -73,8 +73,16 @@ algorithm
   re := roots.re;
   im := roots.im;
   annotation (Documentation(info="<html>
-<p><br><span style=\"font-family: Courier New;\">Return roots[3] where each root is complex (i.e., has both roots[*].re and roots[*].im ).</span></p>
-<p><br><span style=\"font-family: Courier New;\">nRoots helps to identify the number of expected real roots based on the result from the polynomial discriminant, D. It is 2 if two or all three roots are equal.</span></p>
-<p>re and im hold the same roots as Real arrays (roots[i] = Complex(re[i], im[i])). Use them in a model that must also run in OpenModelica, which cannot set an array of Complex records in a model from a function call: <code>(, nRoots, re, im) = ccubicRoots(a, b, c, d);</code></p>
+<p>All three roots of <code>a*x^3 + b*x^2 + c*x + d = 0</code>, real or complex, from the formula of Vieta. <a href=\"modelica://TRANSFORM.Math.cubicRoots_Real\">cubicRoots_Real</a> returns the real ones only.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li><code>a</code> must not be zero, or the run stops with a message.</li>
+<li><code>nRoots</code> tells how many different real roots there are. It is 2 if two or all three roots are equal.</li>
+<li>The roots are not sorted.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li><code>re</code> and <code>im</code> hold the same roots as arrays of real numbers. Use them in a model that must also run in OpenModelica, which cannot take an array of complex numbers from a function: <code>(, nRoots, re, im) = ccubicRoots(a, b, c, d);</code></li>
+</ul>
 </html>"));
 end ccubicRoots;

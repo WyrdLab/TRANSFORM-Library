@@ -146,28 +146,20 @@ algorithm
          +y1d;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(revisions="<html>
+  annotation (smoothOrder=1, Documentation(info="<html>
+<p>Curve between two points with given values and slopes that only rises or only falls, unlike <a href=\"modelica://TRANSFORM.Math.cubicHermiteSpline\">cubicHermiteSpline</a>, which can go beyond the two values. Where one cubic would do that, the curve is a cubic, a straight line and a second cubic [Gasparo1991].</p>
+<h4>Assumptions and limits</h4>
 <ul>
-<li><i>May 2008</i> by Michael Sielemann:<br/>Designed and implemented.</li>
-<li><i>February 2011</i> by Michael Sielemann:<br/>If the inflection point of the cubic S0 was at +/- infinity, the test criteria of <i>[Gasparo and Morandi, 1991]</i> result in division by zero. This case is handled properly now.</li>
-<li><i>March 2013</i> by Michael Sielemann:<br/>If the arguments prescribed a degenerate case with points <code>(x0,y0)</code> and <code>(x1,y1)</code> on horizontal line, then return value <code>c</code> was undefined. This was corrected. Furthermore, an additional term was included for the computation of <code>y</code> in this case to assist automatic differentiation.</li>
+<li><code>x1</code> must be smaller than <code>x2</code>, and the two slopes must not have opposite signs. Otherwise the run stops with a message.</li>
+<li>The slopes must point the way the curve goes: with a slope against the direction from <code>y1</code> to <code>y2</code> no such curve exists, and the function does not check it.</li>
+<li>With <code>y1 = y2</code> the result is this value, whatever the slopes.</li>
+<li>The function is for <code>x</code> between the two points only.</li>
+<li>The second output, <code>c</code>, is the slope of the straight line. It has a meaning only where there is one.</li>
 </ul>
-</html>", info="<html>
-<p>Approximates a function in a region between <span style=\"font-family: Courier New;\">x1</span> and <span style=\"font-family: Courier New;\">x2</span> such that </p>
-<ul>
-<li>The overall function is continuous with a continuous first derivative everywhere.</li>
-<li>The function is co-monotone with the given data points.</li>
-</ul>
-<p>In this region, a continuation is constructed from the given points <span style=\"font-family: Courier New;\">(x1, y1)</span>, <span style=\"font-family: Courier New;\">(x2, y2)</span> and the respective derivatives. For this purpose, a single polynomial of third order or two cubic polynomials with a linear section in between are used <i>[Gasparo and Morandi, 1991]</i>. This algorithm was extended with two additional conditions to avoid saddle points with zero/infinite derivative that lead to integrator step size reduction to zero. </p>
-<p>The second output <span style=\"font-family: Courier New;\">c</span> is the slope of the linear section and has a meaning only where there is one. The two derivatives must not have opposite signs.</p>
-<p>This function was developed for pressure loss correlations properly addressing the static head on top of the established requirements for monotonicity and smoothness. In this case, the present function allows to implement the exact solution in the limit of <span style=\"font-family: Courier New;\">x2-x1 -&gt; 0</span> or <span style=\"font-family: Courier New;\">y2-y1 -&gt; 0</span>. </p>
-<p>Typical screenshots for two different configurations are shown below. The first one illustrates five different settings of <span style=\"font-family: Courier New;\">xi</span> and <span style=\"font-family: Courier New;\">yid</span>: </p>
-<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"regFun3_a.png\"/> </p>
-<p>The second graph shows the continuous derivative of this regularization function: </p>
-<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_b.png\" alt=\"regFun3_a.png\"/> </p>
-<p><b>Literature</b> </p>
-<dl><dt>Gasparo M. G. and Morandi R. (1991):</dt>
-<dd><b>Piecewise cubic monotone interpolation with assigned slopes</b>. Computing, Vol. 46, Issue 4, December 1991, pp. 355 - 365.</dd>
-<dd>Adapted from buildingspy. See also cubicHermiteSpline as similar function.<br></dd>
-</dl></html>"));
+<p>The figure shows five choices of points and slopes.</p>
+<p><img src=\"modelica://Modelica/Resources/Images/Fluid/Components/regFun3_a.png\" alt=\"Five curves between two points with different slopes\"/></p>
+<h4>References</h4>
+<p>[Gasparo1991] Gasparo, M. G. and Morandi, R. <i>Piecewise cubic monotone interpolation with assigned slopes</i>. Computing 46 (1991) 355-365.</p>
+<p>Adapted from <code>Modelica.Fluid.Utilities.regFun3</code>, designed by Michael Sielemann.</p>
+</html>"));
 end regFun3;

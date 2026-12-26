@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function smoothMax_exponential
+function smoothMax_exponential "Smooth maximum of two values with exponential functions"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math;
   input Real x1 "First argument of smooth max operator";

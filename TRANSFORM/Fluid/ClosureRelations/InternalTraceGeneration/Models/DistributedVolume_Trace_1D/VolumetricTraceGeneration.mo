@@ -18,7 +18,7 @@ equation
     Documentation(info="<html>
 <p>Trace substances released into the fluid in each volume of a pipe, given per unit volume of fluid. The total does not depend on how the pipe is divided. A negative rate removes a substance.</p>
 <h4>Equations</h4>
-<pre>mC_flows = mC_ppps*Vs</pre>
+<pre>mC_flows[i,j] = mC_ppps[i,j]*Vs[i]</pre>
 <h4>Use</h4>
 <ul>
 <li><code>mC_ppps</code> gives each volume its own values, one for each trace substance.</li>

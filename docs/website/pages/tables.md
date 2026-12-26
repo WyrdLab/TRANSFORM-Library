@@ -34,6 +34,7 @@ checks:
   reference: Row by row, by hand
   test: TRANSFORMTest.Blocks.ArrayToMatrix_Sources
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  unit: " "
   page: blocks
 not_covered: |
   - `DataTable` itself. `DataTable_Inputs`, `IntegerTable` and `StringTable` have the same form.

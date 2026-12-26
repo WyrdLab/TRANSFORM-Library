@@ -17,7 +17,7 @@ function draw(){const v=Number((10**+$('cus').value).toPrecision(2))/1e3,n=+$('c
  o+=`<path d="${p.map((t,i)=>(i?'L':'M')+X(i/n).toFixed(1)+' '+Y(t).toFixed(1)+'L'+X((i+1)/n).toFixed(1)+' '+Y(t).toFixed(1)).join('')}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
  const q=s?[60,180]:[260,400];o+=`<line x1="${q[0]}" x2="${q[0]+24}" y1="305" y2="305" stroke="var(--model)" stroke-width="3"/>`+T(q[0]+30,310,'model','start')+`<line x1="${q[1]}" x2="${q[1]+24}" y1="305" y2="305" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`+T(q[1]+30,310,'exact','start');
  $('cuv').innerHTML=o;const vt=(v*1e3).toPrecision(2)+' mm/s';$('cusO').textContent=vt;$('cus').setAttribute('aria-valuetext',vt);$('cunO').textContent=n;
- const l=AL[F]/v,num=1/n/Math.log(1+v/n/AL[F]);$('cuR').innerHTML=`The excess temperature falls to 37 % within <b>${fm(l)}</b> upstream. The model with volumes of ${fm(1/n)} gives <b>${fm(num)}</b>${num>2*l?', because the volumes are too long for this flow':''}.`}
+ const l=AL[F]/v,num=1/n/Math.log(1+v/n/AL[F]);$('cuR').innerHTML=`The excess temperature falls to 37 % within <b>${fm(l)}</b> upstream. With volumes of ${fm(1/n)} it falls as if this distance were <b>${fm(num)}</b>${num>2*l?', because the volumes are too long for this flow':''}.`}
 const set=f=>{F=f;$('cuN').setAttribute('aria-pressed',f==='N');$('cuW').setAttribute('aria-pressed',f==='W');draw()};$('cuN').onclick=()=>set('N');$('cuW').onclick=()=>set('W');$('cus').oninput=$('cun').oninput=draw;draw();small.addEventListener('change',draw);
 }
 </script>

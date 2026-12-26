@@ -183,6 +183,8 @@ equation
 <p>Sources and reactivity of fission products and tritium contributors whose amounts the surrounding fluid volumes balance. Add <code>mC_gens</code> and <code>mC_gens_TR</code> to those volumes; they already contain decay and absorption.</p>
 <ul>
 <li>The tritium from the contributors goes to the fission product named <code>1-H-3</code>, so <code>Data</code> needs a product of this name, as in <code>fissionProducts_H3TeIXe_U235</code>. Without one this tritium is lost, and a warning says so.</li>
+<li>Give <code>mCs</code>, <code>mCs_TR</code> and <code>Vs</code> for all parallel channels together. The amounts are atoms. Without <code>mCs_TR</code> no tritium forms.</li>
+<li>The shares <code>SF_Q_fission</code> must add up to 1; there is no check.</li>
 </ul>
 </html>"));
 end FissionProducts_externalBalance_withTritium;

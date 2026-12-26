@@ -92,6 +92,11 @@ than the maximum abscissa value u_max (=" + String(u_max) + ") defined in the ta
   annotation (
     Documentation(info="<html>
 <p>Values of a one-dimensional table at the fixed point <code>u_start</code>. The result <code>y_start</code> is a parameter, so it can set start values, which the output of a table block cannot. The table, its file format, the interpolation and the extrapolation are described in <a href=\"modelica://Modelica.Blocks.Tables.CombiTable1Ds\">Modelica.Blocks.Tables.CombiTable1Ds</a>, from which this block was made.</p>
+<h4>Use</h4>
+<ul>
+<li><code>y_start</code> has one element for each entry of <code>columns</code>. For a table from a file set <code>columns</code>: its default then selects column 2 only.</li>
+<li>A point outside the table is extrapolated along the last two points without a message; <code>verboseExtrapolation = true</code> gives a warning.</li>
+</ul>
 </html>"),
     Icon(
     coordinateSystem(preserveAspectRatio=true,

@@ -99,6 +99,13 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Made for vertical flow of nonmetallic fluids below the critical heat flux, at qualities of about 1 to 70 % [Chen1962, p. 3 and 16]. The function has no critical heat flux: above it the coefficient stays high.</li>
+<li>Give a quality from 0 to 1: outside, the run stops. Close to dry steam the convection part vanishes and the nucleate boiling part grows to its full value.</li>
+<li>A wall below saturation gets the convection part alone.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li><code>Delta_psat</code> is the saturation pressure at the wall temperature minus the pressure of the fluid. It must belong to the same wall temperature as <code>Delta_Tsat</code>.</li>
+<li>All properties are those at saturation.</li>
 </ul>
 <h4>References</h4>
 <p>[Chen1966] Chen, J. C. <i>Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow</i>. Industrial and Engineering Chemistry Process Design and Development 5, 322-329, 1966. https://doi.org/10.1021/i260019a023</p>

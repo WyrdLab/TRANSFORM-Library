@@ -1,0 +1,22 @@
+<svg id="cpv" viewBox="0 0 760 210" role="img" aria-label="Condenser pressure calculated in three ways, as bars"></svg>
+<div class="ctl"><label for="cpM">Cooling water: <b id="cpMO"></b><input id="cpM" type="range" min="300" max="1000" step="50" value="500"></label><label for="cpA">Coefficient outside the tubes, <code>alphaInt_WExt</code>: <b id="cpAO"></b><input id="cpA" type="range" min="3000" max="15000" step="500" value="8000"></label></div>
+<p class="read" id="cpO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const n=[1167.0521452767,-724213.16703206,-17.073846940092,12020.82470247,-3232555.0322333,14.91510861353,-4823.2657361591,405113.40542057,-.23855557567849,650.17534844798];
+const ps=T=>{const v=T+n[8]/(T-n[9]),A=v*v+n[0]*v+n[1],B=n[2]*v*v+n[3]*v+n[4],C=n[5]*v*v+n[6]*v+n[7];return 1e6*Math.pow(2*C/(-B+Math.sqrt(B*B-4*A*C)),4)};
+const mu=T=>{const t=T-273.15,d=20-t;return 1.002e-3*Math.pow(10,d/(t+96)*(1.2364-1.37e-3*d+5.7e-6*d*d))},lam=T=>{const s=T/298.15;return .6065*(-1.48445+4.12292*s-1.63866*s*s)};
+const cp=4180,N=1800,L=5,ri=.008,ro=.01,Ai=N*2*Math.PI*ri*L,Ao=N*2*Math.PI*ro*L,Rw=.002/(62.25*(Ai+Ao)/2),Tin=293.15;
+const alp=(G,T)=>{const d=2*ri,Re=G*d/mu(T),Pr=mu(T)*cp/lam(T),x=Math.pow(1.8*Math.log10(Re)-1.5,-2)/8;return x*Re*Pr/(1+12.7*Math.sqrt(x)*(Math.pow(Pr,2/3)-1))*lam(T)/d};
+const calc=(m,ao,mixed)=>{const G=m/(N*Math.PI*ri*ri);let Ts=320,Tf=310,Q,dT,ai,Tw,fl;for(let i=0;i<60;i++){Q=10*(2.3e6-4181*(Ts-273.15));dT=Q/(m*cp);ai=alp(G,Tf);const R=Rw/2+1/(ai*Ai);if(mixed){fl=Tin+dT;Tw=fl+Q*R}else{Tw=Tin+dT/(1-Math.exp(-dT/(Q*R)));fl=Tw-Q*R}Tf=fl+.5*Q/(ai*Ai);Ts=Tw+Q*(Rw/2+1/(ao*Ao))}
+ return{T:Ts,p:ps(Ts),Ta:Tin+dT/(1-Math.exp(-dT/(Q*(Rw+1/(ai*Ai)+1/(ao*Ao))))),dT}};window.condenserFigure=calc;
+function draw(){const m=+$('cpM').value,ao=+$('cpA').value,a=calc(m,ao,true),b=calc(m,ao,false),pa=ps(b.Ta),s=box('cpv',210,270),x0=s?6:230,w=s?290:440,sc=w/20000;
+ const R=[['Condenser',a.p,'var(--model)'],['Condenser2',b.p,'var(--port)'],['Calculated along the tubes',pa,'var(--mute)']];let o='';
+ R.forEach((r,i)=>{const y=s?i*78+10:i*56+14;o+=s?`<text x="${x0}" y="${y+12}">${r[0]}</text>`:`<text x="${x0-10}" y="${y+19}" text-anchor="end">${r[0]}</text>`;const yb=s?y+20:y;o+=`<rect x="${x0}" y="${yb}" width="${(r[1]*sc).toFixed(1)}" height="28" fill="${r[2]}"/><text x="${(x0+r[1]*sc+8).toFixed(1)}" y="${yb+19}">${(r[1]/1000).toFixed(2)}${s?'':' kPa'}</text>`});
+ const yb=s?250:186;o+=`<line x1="${x0}" x2="${x0+w}" y1="${yb-4}" y2="${yb-4}" stroke="var(--rule)"/>`;for(const k of[0,5,10,15,20])o+=`<text class="m" x="${x0+k*1000*sc}" y="${yb+14}" text-anchor="${k?'middle':'start'}">${k}${k===20?' kPa':''}</text>`;
+ $('cpv').innerHTML=o;$('cpMO').textContent=(m===1000?'1000':m)+' kg/s';$('cpAO').textContent=String(ao).replace(/(\d\d)(\d{3})$/,'$1\u00a0$2')+' W/(m²·K)';
+ $('cpO').innerHTML=`The cooling water warms up by ${a.dT.toFixed(1)} K. <code>Condenser</code> gives a pressure <b>${(100*(a.p/pa-1)).toFixed(0)} %</b> too high, <code>Condenser2</code> <b>${(100*(b.p/pa-1)).toFixed(1)} %</b>.`}
+for(const i of['cpM','cpA'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

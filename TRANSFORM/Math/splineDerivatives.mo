@@ -65,31 +65,14 @@ algorithm
     end for;
   end if;
   annotation (Documentation(info="<html>
-<p>
-This function computes the derivatives at the support points <i>x<sub>i</sub></i>
-that can be used as input for evaluating a cubic hermite spline.
-</p>
-<p>
-If <code>ensureMonotonicity=true</code>, then the support points <i>y<sub>i</sub></i>
-need to be monotone increasing (or increasing), and the computed derivatives
-<i>d<sub>i</sub></i> are such that the cubic hermite is monotone increasing (or decreasing).
-The algorithm to ensure monotonicity is based on the method described in Fritsch and Carlson (1980) for
-<i>&rho; = &rho;<sub>2</sub></i>.
-</p>
-<p>
-This function is typically used with
-<a href=\"modelica://TRANSFORM.Math.cubicHermiteSplineLinearExtrapolation\">
-TRANSFORM.Math.cubicHermiteSplineLinearExtrapolation</a>
-which is used to evaluate the cubic spline.
-Because in many applications, the shape of the spline depends on parameters,
-this function has been implemented in such a way that all derivatives can be
-computed at once and then stored for use during the time stepping,
-in which the above function may be called.
-</p>
+<p>Slopes at the points of a table, for a smooth curve through them with <a href=\"modelica://TRANSFORM.Math.cspline\">cspline</a>. The slope at a point is the mean of the slopes of the two neighboring intervals, and at the two ends that of the only interval.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>With <code>ensureMonotonicity = true</code> the slopes are reduced where needed, so that the curve only rises or only falls [Fritsch1980]. The values <code>y</code> must then only rise or only fall, or the run stops with a message. The default is true for such values and false for others.</li>
+<li><code>x</code> must be strictly increasing, or the run stops with a message.</li>
+<li>Calculate the slopes once, as a parameter, and not at every step of the run.</li>
+</ul>
 <h4>References</h4>
-<p>
-F.N. Fritsch and R.E. Carlson, <a href=\"http://dx.doi.org/10.1137/0717021\">Monotone piecewise cubic interpolation</a>.
-<i>SIAM J. Numer. Anal.</i>, 17 (1980), pp. 238-246.
-</p>
+<p>[Fritsch1980] Fritsch, F. N. and Carlson, R. E. <i>Monotone piecewise cubic interpolation</i>. SIAM Journal on Numerical Analysis 17 (1980) 238-246, https://doi.org/10.1137/0717021.</p>
 </html>"));
 end splineDerivatives;

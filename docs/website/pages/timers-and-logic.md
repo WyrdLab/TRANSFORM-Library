@@ -22,18 +22,21 @@ checks:
   reference: By hand
   test: TRANSFORMTest.Blocks.Hold_Decay
   vars: ["unitTests.x[4]"]
+  unit: "s"
   page: blocks
 - kind: code
   what: "Output that stays true after the first of two pulses (`Latch`)"
   reference: By hand
   test: TRANSFORMTest.Blocks.Hold_Decay
   vars: ["unitTests.x[1]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Signal held during two pulses (`LatchHold`), and value of one of two signals taken at each change (`SwitchHold`)"
   reference: By hand
   test: TRANSFORMTest.Blocks.Hold_Decay
   vars: ["unitTests.x[2]", "unitTests.x[3]"]
+  unit: " "
   page: blocks
 not_covered: |
   - `OffTimer` itself. Its timer is the same as that of `OffTimer_DerivativeInformed`, without the condition on the slope.

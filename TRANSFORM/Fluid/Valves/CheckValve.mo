@@ -51,7 +51,7 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
-<li>Set <code>R</code>, or put another resistance in the same path. The default is practically zero, so between two given pressures the flow would have no limit.</li>
+<li>Set <code>R</code>, or put another resistance in the same path. The default is practically zero, so between two given pressures the flow would be absurdly large.</li>
 </ul>
 </html>"));
 end CheckValve;

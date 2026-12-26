@@ -28,30 +28,35 @@ checks:
   reference: Arcs of circles and their common tangent, by hand
   test: TRANSFORMTest.Blocks.EasingRamp_Sizes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  unit: "of the height"
   page: blocks
 - kind: code
   what: "Rounded ramps with `use_RampSlope = true`, one of them so round that only its two arcs remain"
   reference: The same
   test: TRANSFORMTest.Blocks.EasingRamp_Sizes
   vars: ["unitTests.x[7]", "unitTests.x[8]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Falling rounded ramps, and ramps of height 0 and of duration 0"
   reference: The same
   test: TRANSFORMTest.Blocks.ArrayToMatrix_Sources
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Positive half waves of a sine that starts at a phase of 60° (`PulseSine`)"
   reference: The sine
   test: TRANSFORMTest.Blocks.ArrayToMatrix_Sources
   vars: ["unitTests.x[8]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Decay from 5 to 1 that begins at 2.5 s (`ExponentialDecay`), also read through `RealExpression`"
   reference: Formula by hand
   test: TRANSFORMTest.Blocks.Hold_Decay
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  unit: " "
   page: blocks
 - kind: code
   what: "Parts of a signal over 7, 14 and 4 elements, with shares that move (`ShapeFactor`)"

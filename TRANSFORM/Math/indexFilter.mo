@@ -1,9 +1,9 @@
 within TRANSFORM.Math;
-function indexFilter "Return array of indices from source contained or not contained in target"
-  input Integer[:] source;
-  input Integer[:] target;
-  input Boolean contained = true;
-  output Integer[if contained then size(target,1) else size(source,1)-size(target,1)] result;
+function indexFilter "Elements of a list that are, or are not, in a second list"
+  input Integer[:] source "List to select from";
+  input Integer[:] target "Elements to look for";
+  input Boolean contained = true "= true for the elements that are in target, false for the others";
+  output Integer[if contained then size(target,1) else size(source,1)-size(target,1)] result "Selected elements of source";
 protected
   Integer nS = size(source,1);
   Integer nT = size(target,1);

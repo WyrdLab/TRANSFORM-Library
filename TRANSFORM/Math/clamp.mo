@@ -1,10 +1,10 @@
 within TRANSFORM.Math;
-function clamp
+function clamp "Value held between two limits"
   extends TRANSFORM.Icons.Function;
   import Modelica.Math;
-  input Real x "Value";
-  input Real min "Minimum value below which x val holds as x = min";
-  input Real max "Maximum value above which x val holds as x = min";
+  input Real x "Value to be limited";
+  input Real min "Lower limit";
+  input Real max "Upper limit";
   output Real y "Result";
 algorithm
     if (x < min) then

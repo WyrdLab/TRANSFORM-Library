@@ -28,5 +28,9 @@ algorithm
   x_CHF :=A*F_A - q_flux*3.169983306e-7*C*F_g*F_C*F_nu;
   annotation (Documentation(info="<html>
 <p>Quality at which the heat flux becomes critical, from the same correlation as <code>EPRI_flux</code>, solved for the quality. Range and references are on the page of that function.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The result can be above 1, where no quality is critical, or below 0, where the heat flux is critical already in subcooled water.</li>
+</ul>
 </html>"));
 end EPRI_quality;

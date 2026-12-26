@@ -1,11 +1,11 @@
 within TRANSFORM.Math;
 function spliceTanh
-  "Spline interpolation of two functions using the hyperbolic tangent"
+  "Smooth change from one value to another with the hyperbolic tangent"
   extends TRANSFORM.Icons.Function;
   input Real pos "Returned value for x-deltax >= 0";
   input Real neg "Returned value for x+deltax <= 0";
   input Real x "Function argument";
-  input Real deltax=1 "Region around x with spline interpolation";
+  input Real deltax=1 "Half the width of the change";
   output Real y "Smoothed result";
 protected
   Real scaledX;

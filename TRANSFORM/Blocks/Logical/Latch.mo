@@ -27,6 +27,6 @@ equation
           textString="latch",
           textColor={0,0,0})}),
     Documentation(info="<html>
-<p>The output becomes true when the input is true for the first time and stays true for the rest of the run: there is no reset.</p>
+<p>The output becomes true when the input is true for the first time and stays true for the rest of the run: there is no reset. For a latch with a reset use <a href=\"modelica://Modelica.Blocks.Logical.RSFlipFlop\">Modelica.Blocks.Logical.RSFlipFlop</a>.</p>
 </html>"));
 end Latch;

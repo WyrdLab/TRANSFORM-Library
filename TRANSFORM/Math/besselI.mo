@@ -26,5 +26,10 @@ algorithm
   end if;
   annotation (Documentation(info="<html>
 <p>Returns the modified Bessel function of the first kind, I_n(x), for integer order n &ge; 0 and any real x, with I_n(-x) = (-1)^n I_n(x). It sums the power series (Abramowitz and Stegun, Handbook of Mathematical Functions, chapter 9, equation 9.6.10) until a term is below 1e-17 of the sum.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>A negative order stops the run with a message.</li>
+<li>The function grows with <code>exp(abs(x))</code>. For the order 0 the result is infinite above <code>abs(x) = 713</code>, without a message.</li>
+</ul>
 </html>"));
 end besselI;

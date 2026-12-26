@@ -1,5 +1,5 @@
 within TRANSFORM.Math;
-function besselJ
+function besselJ "Bessel function of the first kind, any order"
   extends TRANSFORM.Icons.Function;
   import gamma = TRANSFORM.Math.gamma_Lanczos;
   input Real k "Bessel order";

@@ -138,7 +138,7 @@ All are for water. Outside its range each formula goes on, without a warning.
 | Diameter | 8.9 to 14 mm, hydraulic | 4 to 32 mm | 3 to 37.5 mm |
 | Pressure | 4 to 170 bar | 4.9 to 196 bar | 2.7 to 140 bar |
 | Mass flux in kg/(m²·s) | 300 to 5500 | 200 to 5000 | 100 to 6000 |
-| Other | Quality −0.25 to 0.75 | Heat flux below 1200 kW/m² | Length 0.2 to 6 m |
+| Other | Quality −0.25 to 0.75 | Heat flux below 1200 kW/m² | Length 0.2 to 6 m, quality above $1/(1 + \rho_l/\rho_v)$ |
 
 - **EPRI below the inlet quality:** for $x < x_{in}$ the result can be negative or far too large.
 - **A quality above 1** from Biasi, Kon'kov or EPRI means that the wall does not dry out before all water is steam. Limit it where you use it.

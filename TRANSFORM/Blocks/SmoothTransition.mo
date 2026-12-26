@@ -50,6 +50,6 @@ equation
           textString="x")}),                                     Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Passes smoothly from <code>u2</code> to <code>u1</code> as <code>x</code> rises: the output is <code>u2</code> for <code>x &lt;= -deltax</code> and <code>u1</code> for <code>x &gt;= deltax</code>. The transition is centered on <code>x = 0</code>; subtract the switching point from the signal before it is connected to <code>x</code>.</p>
+<p>Passes smoothly from <code>u2</code> to <code>u1</code> as <code>x</code> rises: the output is <code>u2</code> for <code>x &lt;= -deltax</code> and <code>u1</code> for <code>x &gt;= deltax</code>. The transition is centered on <code>x = 0</code>; subtract the switching point from the signal before it is connected to <code>x</code>. <code>deltax</code> must be greater than zero.</p>
 </html>"));
 end SmoothTransition;

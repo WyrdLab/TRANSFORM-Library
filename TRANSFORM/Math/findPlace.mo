@@ -1,6 +1,6 @@
 within TRANSFORM.Math;
 function findPlace
-  "Find the index next to which the target value fits in the array (requires monotonic array of positive values)"
+  "Find the index next to which the target value fits in the array (requires an increasing array)"
   input Real e "Search for e";
   input Real v[:] "Real vector";
   output Integer result "result=0, if e < v[1], result=size(v,1) if e >= v[end]";

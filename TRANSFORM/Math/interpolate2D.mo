@@ -8,7 +8,7 @@ function interpolate2D "Interpolate a 2D data table"
   input Real yi "Desired y-abscissa value";
   input Boolean useBound = false "= true then value outside bounds are constant";
   output Real val "Ordinate value corresponding to (xi,yi)";
-output Real[size(x,1)] temp;
+output Real[size(x,1)] temp "Values at yi for each x of the table";
 protected
     Integer N = size(x,1);
     Real data_red[N] "Reduced data set after first interpolation";

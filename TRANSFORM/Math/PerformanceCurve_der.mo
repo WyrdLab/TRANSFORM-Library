@@ -2,15 +2,15 @@ within TRANSFORM.Math;
 function PerformanceCurve_der
   "Time derivative of TRANSFORM.Math.PerformanceCurve (curves and d[] are parameters)"
   extends TRANSFORM.Icons.Function;
-  input Real x;
-  input Real x_curve[:];
-  input Real y_curve[size(x_curve, 1)];
-  input Real d[size(x_curve, 1)];
-  input Real r_N(unit="1");
-  input Real delta;
-  input Real x_der;
-  input Real r_N_der;
-  output Real y_der;
+  input Real x "Value of interest";
+  input Real x_curve[:] "Abscissa of the points";
+  input Real y_curve[size(x_curve, 1)] "Ordinate of the points";
+  input Real d[size(x_curve, 1)] "Slopes at the points";
+  input Real r_N(unit="1") "Relative speed";
+  input Real delta "Relative speed below which it is kept away from zero";
+  input Real x_der "Time derivative of x";
+  input Real r_N_der "Time derivative of r_N";
+  output Real y_der "Time derivative of the result";
 protected
   Integer n=size(x_curve, 1);
   Real r_R;

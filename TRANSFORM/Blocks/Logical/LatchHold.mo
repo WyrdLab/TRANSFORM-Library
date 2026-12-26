@@ -40,6 +40,6 @@ equation
               -14},{8,-14},{8,14},{28,14},{28,-14},{54,-14},{54,14},{88,14}},
             color={255,0,255})}),
     Documentation(info="<html>
-<p>The output follows the input when the trigger is false and holds constant at the previous input value when the trigger is true.</p>
+<p>The output follows the input while <code>trigger</code> is false. When <code>trigger</code> becomes true, the output holds the value that the input had just before, until <code>trigger</code> is false again. If <code>trigger</code> is true at the start, it holds the start value of the input.</p>
 </html>"));
 end LatchHold;

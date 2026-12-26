@@ -7,7 +7,7 @@ limit: The share is an input. The models do not calculate it from the size of a 
 scope:
   code: Balances by hand, also with stopped flow
 not_applicable:
-  calculation: The models are balances. Nothing is divided in space or time.
+  calculation: The models are balances. Nothing is divided in space.
 none:
   validation: The share is an input. Take it from a measurement or a calculation of your own separator.
 checks:
@@ -18,7 +18,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: trace-substances
 - kind: code
-  what: "`TraceSeparator`: concentrations in the water that goes on and that leaves at the side, two substances moved and one kept"
+  what: "`TraceSeparator`: water that goes on, and concentrations or flows of the substances in it and in the water that leaves at the side, two substances moved and one kept"
   reference: Balance of each substance, by hand
   test: TRANSFORMTest.Fluid.TraceSubstances.Separators_Fractions
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
@@ -30,7 +30,7 @@ checks:
   vars: ["unitTests.x[8]", "unitTests.x[9]"]
   page: trace-substances
 - kind: code
-  what: "Both separators while the water stops for 0.3 s and starts again: concentrations and amounts removed"
+  what: "Both separators while the water stops for 0.3 s and starts again: concentrations, amount removed, and amount that left with the helium"
   reference: Balance of each substance, by hand
   test: TRANSFORMTest.Fluid.TraceSubstances.Separators_StoppedFlow
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -67,7 +67,7 @@ $$\Delta C_c = \frac{\dot m}{\dot m_c} \sum_i \eta_i\, C_i$$
 
 The sum covers all substances $i$ that become this substance of the carrier. `SimpleSeparator` reports the removed amounts as `mC_flows_sep`.
 
-Enthalpy, composition and pressure of each fluid do not change.
+Enthalpy and composition of each fluid do not change, and neither does the pressure between inlet and outlet. `port_sepFluid` has the pressure of the part connected to it. With little or no carrier flow, the share is smaller than `eta` (see Implementation).
 
 ## Assumptions and limits
 
@@ -80,10 +80,10 @@ Enthalpy, composition and pressure of each fluid do not change.
 ## Use
 
 - **`SimpleSeparator`:** `eta` has one value for each trace substance of the medium.
-- **`TraceSeparator`:** `iSep` lists the numbers of the substances to remove, in the order of `extraPropertiesNames` of `Medium`. `eta` and `iCar` have one entry for each of them; `iCar` holds the number the substance has in `Medium_carrier`. Two entries of `iCar` may be equal: the amounts are added.
+- **`TraceSeparator`:** `iSep` lists the numbers of the substances to remove, in the order of `extraPropertiesNames` of `Medium`, each only once. `eta` and `iCar` have one entry for each of them; `iCar` holds the number the substance has in `Medium_carrier`. Two entries of `iCar` may be equal: the amounts are added.
 - **Set `iSep`.** The default is `{2,3}`. By default all of the listed substances are removed (`eta` = 1).
 - **Both media count amounts the same way.** If one counts atoms and the other moles, the amounts in the carrier are wrong.
-- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Connect this port also when the flow is zero, for example to a pressure boundary. Otherwise the model does not translate.
+- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Keep it between zero and the flow that enters, also while the flow stops: the model does not check this. Connect this port also when the flow is zero, for example to a pressure boundary. Otherwise the model does not translate.
 
 ## Example
 

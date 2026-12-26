@@ -47,6 +47,11 @@ algorithm
 <tr><td>Mass flux</td><td>300 to 5500 kg/(m2.s)</td></tr>
 <tr><td>Thermodynamic quality</td><td>-0.25 to 0.75</td></tr>
 </table>
+<h4>Use</h4>
+<ul>
+<li>Give the quality <code>x_th</code> that belongs to <code>q_flux</code> by the heat balance. In an evenly heated channel, the result over <code>q_flux</code> is then the factor by which the power can rise.</li>
+<li>Check the whole channel: the lowest ratio counts.</li>
+</ul>
 <h4>References</h4>
 <p>[Reddy1983] Reddy, D. G. and Fighetti, C. F. <i>Parametric Study of CHF Data, Volume 2: A Generalized Subchannel CHF Correlation for PWR and BWR Fuel Assemblies</i>. EPRI NP-2609, 1983.</p>
 <p>[Cheng2003] Cheng, X. and M&uuml;ller, U. <i>Review on Critical Heat Flux in Water Cooled Reactors</i>. Forschungszentrum Karlsruhe, FZKA 6825, 2003.</p>

@@ -7,12 +7,12 @@ limit: The valve closes at once when the flow would turn. The slam of a real val
 scope:
   code: Flow by hand, open and blocked
 not_applicable:
-  calculation: The valve is a formula. Nothing is divided in space or time.
+  calculation: The valve is a formula. Nothing is divided in space.
 none:
   validation: No measurement of a check valve has been compared. The model has no moving parts and says nothing about how fast a real valve closes.
 checks:
 - kind: code
-  what: "Mass flow through the valve in series with a loss that grows with the square of the flow, water, pressure behind the valve 1 bar above and 1 bar below that at the inlet"
+  what: "Mass flow through the valve in series with a loss that grows with the square of the flow, water, 1 bar over both, forward and backward"
   reference: No flow, and the sum of the two losses, by hand
   test: TRANSFORMTest.Fluid.Valves.CheckStopValve_Reversal
   vars: ["unitTests.x[2]"]
@@ -51,9 +51,9 @@ With `checkValve = false` the valve is a plain resistance for both directions, $
 
 ## Use
 
-- **Set `R`.** The default is practically zero. That is fine where a pipe or another resistance in the same path limits the flow. Between two given pressures the flow would then have no limit. A value that loses a few percent of the pressure drop of the path at normal flow is a good start.
-- **Start:** the valve can start open or closed. If the solver has trouble at the start, set `m_flow_start` to the expected flow.
-- **Closed valve:** the part behind it needs a pressure of its own, from a volume or a boundary.
+- **Set `R`.** The default is practically zero. That is fine where a pipe or another resistance in the same path limits the flow. Between two given pressures the flow would be absurd: 1 bar gives more than 10²⁰ kg/s. A value that loses a few percent of the pressure drop of the path at normal flow is a good start.
+- **Start:** the valve can start open or closed. If the solver has trouble at the start, set `m_flow_start` to the expected flow. It is a first guess and does not fix the flow.
+- **Closed valve:** both sides need a pressure of their own, from a boundary, or from a volume if the density of the medium depends on the pressure.
 - **With a real loss:** the [control valves](ValveIncompressible.html) with a flow coefficient have the same option, `checkValve = true`. The [four-quadrant pump](../Machines/Pump_FourQuadrant.html) has it too, so a pump needs no separate valve.
 
 ## Example

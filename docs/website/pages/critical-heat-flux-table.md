@@ -50,7 +50,7 @@ references:
 | --- | --- |
 | Critical heat flux of water, with the corrections you turn on | `Groeneveld2006LUT` |
 | One correction factor alone, in a model of your own | `K_1` to `K_8`: `K_1`, `K_2`, `K_3`, `K_4`, `K_5`, `K_6`, `K_7`, `K_8` |
-| A pipe in which the heat flux decides where boiling ends | [Alphas_TwoPhase_3Region_CHFtransition](../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html), which uses the table without factors |
+| A pipe in which the heat flux decides where boiling ends | [Alphas_TwoPhase_3Region_CHFtransition](../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_3Region_CHFtransition.html), which uses the table without factors |
 | Rod bundles by a correlation, or dryout quality in tubes | [EPRI_flux and others](../../Functions/TwoPhase/CHF/EPRI_flux.html) |
 
 ## Equations
@@ -105,7 +105,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **Rod bundle:** factors 1, 2 and 3, and 5 and 6 when the heat flux is uneven. `Pitch` and `D_htr` are the distance and the diameter of the rods, `D_hyd` is the hydraulic diameter of the channel between them.
 - **`L_sp` is the distance to the last spacer upstream,** not the distance between two spacers.
 - **Use the thermodynamic quality.** It is negative in subcooled water.
-- **Margin:** the block compares at given flow and quality. More power also raises the quality, so the power at which the wall becomes critical is less than $q_{crit}/q$ times the actual one.
+- **Margin:** the block compares at given flow and quality. More power also raises the quality, so a power that is higher by the factor $q_{crit}/q$ is already above the critical one.
 
 ## Example
 
