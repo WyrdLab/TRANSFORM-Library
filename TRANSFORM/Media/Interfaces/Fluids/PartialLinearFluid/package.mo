@@ -140,15 +140,15 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
     "Return velocity of sound from the thermodynamic state"
     extends Modelica.Icons.Function;
   algorithm
-    a := sqrt(max(0, 1/(kappa_const*density(state) - beta_const*beta_const*
-      state.T/cp_const)));
+    a := sqrt(max(0, 1/(isothermalCompressibility(state)*density(state) -
+      isobaricExpansionCoefficient(state)^2*state.T/cp_const)));
   end velocityOfSound;
 
   redeclare function extends isentropicExponent
     "Return isentropic exponent from the thermodynamic state"
     extends Modelica.Icons.Function;
   algorithm
-    gamma := 1/(state.p*kappa_const)*cp_const/specificHeatCapacityCv(state);
+    gamma := 1/(state.p*isothermalCompressibility(state))*cp_const/specificHeatCapacityCv(state);
   end isentropicExponent;
 
   redeclare function extends isentropicEnthalpy "Return isentropic enthalpy"
@@ -205,20 +205,22 @@ one, which would require a numeric solution.
     "Return specific heat capacity at constant volume from the thermodynamic state"
   algorithm
     cv := if constantJacobian then cp_const - reference_T*beta_const*
-      beta_const/(kappa_const*reference_d) else cp_const - state.T*beta_const*
-      beta_const/(kappa_const*reference_d);
+      beta_const/(kappa_const*reference_d) else cp_const - state.T*
+      isobaricExpansionCoefficient(state)^2/(isothermalCompressibility(state)*density(state));
   end specificHeatCapacityCv;
 
   redeclare function extends isothermalCompressibility
     "Return the isothermal compressibility kappa"
   algorithm
-    kappa := kappa_const;
+    // density_derp_T/density
+    kappa := kappa_const*reference_d/density(state);
   end isothermalCompressibility;
 
   redeclare function extends isobaricExpansionCoefficient
     "Return the isobaric expansion coefficient"
   algorithm
-    beta := beta_const;
+    // -density_derT_p/density
+    beta := beta_const*reference_d/density(state);
   end isobaricExpansionCoefficient;
 
   redeclare function extends density_derp_h
@@ -262,8 +264,7 @@ one, which would require a numeric solution.
 </p>
 <ul>
 <li>The specific heat capacity at constant pressure (cp) is constant</li>
-<li>The isobaric expansion coefficient (beta) is constant</li>
-<li>The isothermal compressibility (kappa) is constant</li>
+<li>The slopes of the density in temperature and in pressure are constant</li>
 <li>Pressure and temperature are used as states</li>
 <li>The influence of density on specific enthalpy (h), entropy (s) and heat capacity (cv) at constant volume is neglected.</li>
 </ul>
@@ -288,10 +289,10 @@ using the standard functions defined in a fluid package (see example in liquids 
 </p>
 <p>
 In order to avoid numerical inversion of the temperature in the T_ph and T_ps functions, the density
-is always taken to be the reference density in the computation of h, s and cv. The internal energy is u = h - p/d with the density d of the state. For liquids (and this
+is always taken to be the reference density in the computation of h and s. The internal energy is u = h - p/d with the density d of the state. For liquids (and this
 model is intended only for liquids) the relative error of doing so is 1e-3 to 1e-4 at most. The model would
-be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h, s
-and cv would be replaced by a call to density(state). That would require a numerical solution for T_ps, while T_ph can be solved symbolically from a quadratic function. Errors from this approximation are small because liquid density varies little.</p>
+be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h
+and s would be replaced by a call to density(state). That would require a numerical solution for T_ps, while T_ph can be solved symbolically from a quadratic function. Errors from this approximation are small because liquid density varies little.</p>
 <h4>Efficiency considerations</h4>
 <p>One of the main reasons to use a simple, linear fluid model is to achieve high performance
 in simulations. There are a number of possible compromises and possibilities to improve performance.

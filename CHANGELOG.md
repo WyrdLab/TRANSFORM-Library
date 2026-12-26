@@ -603,6 +603,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 18 (hydrogen in zirconium): the solubility rose with temperature, but in alpha zirconium it falls. `kS0` and `deltaH` are 0.43 mol/(m3.Pa^0.5) and -49500 J/mol, before 34000 and 35800. The old values gave 0.3 times the solubility at 820 K and 5 times at 1069 K. Test: `TRANSFORMTest.Media.SolubilityInMetals`. Upgrade: nothing to change in models. No model of the library uses this row.
 
+- `Media.Interfaces.Fluids.PartialLinearFluid`: `isobaricExpansionCoefficient` and `isothermalCompressibility` are relative to the density of the state, as their definitions say, and agree with the derivatives of the density; they were relative to the density at the reference state. `velocityOfSound`, `isentropicExponent` and `specificHeatCapacityCv` use them. For FLiNaK at 1100 K and 200 bar the expansion coefficient was 10 % too low, the velocity of sound 4.5 % and the heat capacity at constant volume 2.6 % too high. At the reference state nothing changes, and no class of the library outside `Obsolete` calls these functions. Test: `TRANSFORMTest.Media.Fluids.LinearFluid_VelocityOfSound`. Upgrade: nothing to change in models.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
