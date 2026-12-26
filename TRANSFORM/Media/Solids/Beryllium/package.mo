@@ -63,6 +63,7 @@ package Beryllium "Pure natural Beryllium"
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Valid from 250 K. The heat capacity is stated from 298 K; at 200 K the formula is 23 % low, and below 165 K it is negative.</li>
+<li>Conductivity: for hot-pressed beryllium after 1000 h at 1300 K. It depends on the grade: at 300 K the source gives 156 W/(m.K) for this one, 182 for hot-pressed beryllium without this treatment, 200 for annealed beryllium of high purity and 97 for cold-pressed beryllium [IAEA2008, Table 4.12].</li>
 <li>At 1527 K beryllium changes its crystal structure. The heat this takes, 760 kJ/kg, is spread over 100 K to both sides of it in the enthalpy; the heat capacity does not contain it.</li>
 <li>Enthalpy: zero at 298.15 K, below 1427 K the integral of the heat capacity.</li>
 </ul>
