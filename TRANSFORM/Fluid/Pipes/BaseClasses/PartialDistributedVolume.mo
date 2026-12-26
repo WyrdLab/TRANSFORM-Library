@@ -30,7 +30,7 @@ partial model PartialDistributedVolume
     annotation (Evaluate=true, Dialog(tab="Initialization", group=
           "Start Value: Temperature"));
   parameter SI.Temperature Ts_start[nV]=fill(Medium.T_default, nV)
-    "Temperature" annotation (Evaluate=true, Dialog(
+    "Temperature" annotation (Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start));
