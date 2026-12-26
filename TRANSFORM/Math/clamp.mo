@@ -14,7 +14,7 @@ algorithm
     else
       y :=x;
     end if;
-   annotation (smoothOrder=1, Documentation(info="<html>
+   annotation (smoothOrder=0, Documentation(info="<html>
 <p>Limits a value: <code>y = min</code> below <code>min</code>, <code>y = max</code> above <code>max</code> and <code>y = x</code> between them.</p>
 <h4>Assumptions and limits</h4>
 <ul>

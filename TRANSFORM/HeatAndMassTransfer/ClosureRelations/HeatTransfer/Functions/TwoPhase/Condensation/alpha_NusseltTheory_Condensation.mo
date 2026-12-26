@@ -11,9 +11,9 @@ function alpha_NusseltTheory_Condensation
   input SI.SpecificHeatCapacity cp_fsat
     "Liquid constant pressure heat capacity";
   input SI.Density rho_gsat "Vapor density";
-  input SI.DynamicViscosity mu_gsat "Vapor dynamic viscosity, not used";
+  input SI.DynamicViscosity mu_gsat=0 "Deprecated: not used, removed in 2.0.0";
   input SI.SpecificEnthalpy h_fg "Latent heat of vaporization";
-  input SI.Temperature T_state "Fluid state temperature, not used";
+  input SI.Temperature T_state=T_sat "Deprecated: not used, removed in 2.0.0";
   input SI.Temperature T_sat "Fluid saturation temperature";
   input SI.Temperature T_wall "Wall temperature";
   output SI.CoefficientOfHeatTransfer alpha

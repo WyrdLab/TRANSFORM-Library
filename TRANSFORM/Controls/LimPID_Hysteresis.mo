@@ -102,6 +102,9 @@ protected
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Modelica.Blocks.Sources.Constant zer(final k=0) "Zero signal"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
+  Modelica.Blocks.Math.Gain gain_off(final k=if abs(k_s) > 0 then k_m/k_s else 1)
+    "Set point while off, which gives the inner controller no control error"
+    annotation (Placement(transformation(extent={{12,46},{24,58}})));
   Modelica.Blocks.Logical.Switch swi1 "Set point, or the measurement while off"
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
 equation
@@ -141,8 +144,11 @@ equation
   connect(hys.y, swi1.u2) annotation (Line(
       points={{-9,60},{38,60}},
       color={255,0,255}));
-  connect(u_m, swi1.u3) annotation (Line(
-      points={{-1.11022e-15,-120},{-1.11022e-15,52},{38,52}},
+  connect(u_m, gain_off.u) annotation (Line(
+      points={{-1.11022e-15,-120},{-1.11022e-15,52},{10.8,52}},
+      color={0,0,127}));
+  connect(gain_off.y, swi1.u3) annotation (Line(
+      points={{24.6,52},{38,52}},
       color={0,0,127}));
   connect(swi1.y, PID.u_s) annotation (Line(
       points={{61,60},{70,60},{70,30},{-50,30},{-50,8},{-32,8}},
@@ -180,7 +186,7 @@ Documentation(info="<html>
 <li><code>eOn</code> and <code>eOff</code> are in the unit of the measurement: the factors <code>k_s</code> and <code>k_m</code> do not act on them.</li>
 <li>For a device that lowers the measurement, such as a cooler, set <code>directActing = false</code> and keep <code>k</code> and the limits positive. The controller then is on while the measurement is above the set point: <code>eOn</code> and <code>eOff</code> are values of <code>u_m - u_s</code>.</li>
 <li>The switching does not depend on the sign of <code>k</code>. With a negative <code>k</code> and <code>directActing = true</code> the controller still switches on only below the set point, where its output is negative, as for a heater whose heat counts as negative.</li>
-<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before. While off, the integral moves only until the hidden output lies between <code>yMin</code> and <code>yMax</code>.</li>
+<li>Switching off does not reset the integrator, so the output at the next start depends on the integral left from before. While the controller is off, the integral moves only while the output it gives is outside <code>yMin</code> ... <code>yMax</code>.</li>
 </ul>
 </html>", revisions="<html>
 <p>Modified from IBPSA Library</p>

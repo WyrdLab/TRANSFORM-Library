@@ -6,6 +6,6 @@ algorithm
   cv := cv_T_coef[1]*T + cv_T_coef[2];
   annotation (Inline=true, derivative=specificHeatCapacityCv_T_der,
     Documentation(info="<html>
-<p>Specific heat capacity at constant volume in J/(kg.K) as a straight line in temperature: <code>cv_T_coef[1]*T + cv_T_coef[2]</code>. The medium supplies the two coefficients <code>cv_T_coef</code>. Without them the value is the constant <code>cv_const</code>.</p>
+<p>Specific heat capacity at constant volume in J/(kg.K) as a straight line in temperature: <code>cv_T_coef[1]*T + cv_T_coef[2]</code>. The medium supplies the two coefficients <code>cv_T_coef</code>. By default they are those of the heat capacity at constant pressure, <code>cp_T_coef</code>, because the internal energy is equal to the enthalpy.</p>
 </html>"));
 end specificHeatCapacityCv_T;

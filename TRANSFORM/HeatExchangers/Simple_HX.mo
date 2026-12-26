@@ -42,7 +42,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_1[nV]=linspace_1D(
       T_a_start_1,
       T_b_start_1,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 1",
       group="Start Value: Temperature",
       enable=use_Ts_start_1));
@@ -131,7 +131,7 @@ import TRANSFORM.Math.linspaceRepeat_1D;
   parameter SI.Temperature Ts_start_2[nV]=linspace_1D(
       T_a_start_2,
       T_b_start_2,
-      nV) "Temperature" annotation (Evaluate=true, Dialog(
+      nV) "Temperature" annotation (Dialog(
       tab="Initialization: Fluid 2",
       group="Start Value: Temperature",
       enable=use_Ts_start_2));

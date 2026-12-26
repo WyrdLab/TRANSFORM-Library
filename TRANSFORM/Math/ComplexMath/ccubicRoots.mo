@@ -17,6 +17,8 @@ protected
   Real f, e, s, theta, r;
   Real w_2 "Other solution for w, if it is the larger one";
   Real D "polynomial discriminant";
+  Real R "Size of the largest root";
+  Real D_eps "Rounding of D";
   Complex w;
   Complex[3] z;
   Complex[3] y;
@@ -26,7 +28,10 @@ algorithm
   e :=1/a*(c - b^2/(3*a));
   s :=-e/3;
   D := (1/3*e)^3 + 0.25*f^2;
-  if abs(D) > eps then
+  // e and f are differences of terms of the size R^2 and R^3, which leave a rounding of eps times these
+  R :=max({abs(b/a),sqrt(abs(c/a)),abs(d/a)^(1/3)});
+  D_eps :=5*eps*abs(f)*R^3 + 10/9*eps*e^2*R^2 + (5*eps*R^3)^2;
+  if abs(D) > D_eps then
     if D > 0 then
       nRoots :=1;
     else

@@ -15,9 +15,10 @@ model SFR "Sodium fast reactor with intermediate loops and decay heat removal lo
     "Decay heat removal system medium" annotation (Dialog(enable=false));
   SI.HeatFlowRate Q_total_shell=sum(IHX.shell.heatTransfer.Q_flows);
   SI.HeatFlowRate Q_total_tube=sum(IHX.tube.heatTransfer.Q_flows);
-  SI.Temperature T_up = upperPlenum.medium.T;
-  SI.Temperature T_lpo = lowerPlenum_outer.medium.T;
-  SI.Temperature T_lp = lowerPlenum.medium.T;
+  // OpenModelica starts the plenums from these variables: without a start value here, at 15 degC
+  SI.Temperature T_up(start=upperPlenum.T_start) = upperPlenum.medium.T;
+  SI.Temperature T_lpo(start=lowerPlenum_outer.T_start) = lowerPlenum_outer.medium.T;
+  SI.Temperature T_lp(start=lowerPlenum.T_start) = lowerPlenum.medium.T;
   Nuclear.CoreSubchannels.Regions_2    outerCore(
     nParallel=data.nOuterCore,
     redeclare package Material_1 = Media.Solids.UO2,

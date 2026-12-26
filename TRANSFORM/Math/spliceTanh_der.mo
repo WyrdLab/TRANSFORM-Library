@@ -16,9 +16,9 @@ protected
   Real dscaledX1;
   Real y_int;
 algorithm
-  scaledX1 := x/deltax;
+  scaledX1 := if abs(deltax) > 0 then x/deltax elseif x >= 0 then 1 else -1;
   scaledX := scaledX1*Modelica.Math.asin(1);
-  dscaledX1 := (dx - scaledX1*ddeltax)/deltax;
+  dscaledX1 := if abs(deltax) > 0 then (dx - scaledX1*ddeltax)/deltax else 0;
   if scaledX1 <= -0.99999999999 then
     y_int := 0;
   elseif scaledX1 >= 0.9999999999 then

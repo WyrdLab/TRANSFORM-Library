@@ -94,15 +94,15 @@ protected
     output SI.PrandtlNumber Pr "Prandtl number";
   protected
     Real s "0 at 1.01 K and 1 at 2 K above saturation";
+    SI.PrandtlNumber Pr_wall "Prandtl number at the wall temperature";
   algorithm
     // Media do not give a state for a pressure and a temperature close to saturation, and none outside their range:
     // it is calculated only where it is used, more than 1 K above saturation.
     s := (min(T, T_max) - T_sat - 1.01)/0.99;
     if inside > 0 and s > 0 then
-      Pr := Medium.prandtlNumber(Medium.setState_pTX(p, min(T, T_max), Medium.X_default));
-      if s < 1 then
-        Pr := Pr_sat + s^2*(3 - 2*s)*(Pr - Pr_sat);
-      end if;
+      Pr_wall := Medium.prandtlNumber(Medium.setState_pTX(p, min(T, T_max), Medium.X_default));
+      // Two variables: OpenModelica 1.27 differentiates y := f(y) with the new y
+      Pr := if s < 1 then Pr_sat + s^2*(3 - 2*s)*(Pr_wall - Pr_sat) else Pr_wall;
     else
       Pr := Pr_sat;
     end if;

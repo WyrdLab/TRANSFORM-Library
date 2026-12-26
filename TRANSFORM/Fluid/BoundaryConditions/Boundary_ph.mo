@@ -17,39 +17,35 @@ model Boundary_ph
     annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter Medium.AbsolutePressure p = Medium.p_default
     "Fixed value of pressure"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_p_in));
+    annotation (Dialog(enable = not use_p_in));
   parameter Medium.SpecificEnthalpy h = Medium.h_default
     "Fixed value of specific enthalpy"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_h_in));
+    annotation (Dialog(enable = not use_h_in));
   parameter Medium.MassFraction X[Medium.nX] = Medium.X_default
     "Fixed value of composition"
-    annotation (Evaluate = true,
-                Dialog(enable = (not use_X_in) and Medium.nXi > 0));
+    annotation (Dialog(enable = (not use_X_in) and Medium.nXi > 0));
   parameter Medium.ExtraProperty C[Medium.nC](
        quantity=Medium.extraPropertiesNames)=fill(0, Medium.nC)
     "Fixed values of trace substances"
-    annotation (Evaluate=true,
-                Dialog(enable = (not use_C_in) and Medium.nC > 0));
-  Modelica.Blocks.Interfaces.RealInput p_in if use_p_in
+    annotation (Dialog(enable = (not use_C_in) and Medium.nC > 0));
+  Modelica.Blocks.Interfaces.RealInput p_in(unit="Pa") if use_p_in
     "Prescribed boundary pressure"
     annotation (Placement(transformation(extent={{-140,60},{-100,100}})));
-  Modelica.Blocks.Interfaces.RealInput h_in if use_h_in
+  Modelica.Blocks.Interfaces.RealInput h_in(unit="J/kg") if use_h_in
     "Prescribed boundary specific enthalpy"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}})));
-  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX] if use_X_in
+  Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX](each unit="1") if use_X_in
     "Prescribed boundary composition"
     annotation (Placement(transformation(extent={{-140,-60},{-100,-20}})));
   Modelica.Blocks.Interfaces.RealInput C_in[Medium.nC] if use_C_in
     "Prescribed boundary trace substances"
     annotation (Placement(transformation(extent={{-140,-100},{-100,-60}})));
 protected
-  Modelica.Blocks.Interfaces.RealInput p_in_internal
+  Modelica.Blocks.Interfaces.RealInput p_in_internal(unit="Pa")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput h_in_internal
+  Modelica.Blocks.Interfaces.RealInput h_in_internal(unit="J/kg")
     "Needed to connect to conditional connector";
-  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX]
+  Modelica.Blocks.Interfaces.RealInput X_in_internal[Medium.nX](each unit="1")
     "Needed to connect to conditional connector";
   Modelica.Blocks.Interfaces.RealInput C_in_internal[Medium.nC]
     "Needed to connect to conditional connector";

@@ -12,7 +12,7 @@ algorithm
   y :=smooth(1, if x > deltax then pos else if x < -deltax then neg else if
     deltax > 0 then (x/deltax)*((x/deltax)^2 - 3)*(neg - pos)/4 + (pos + neg)/2
      else (pos + neg)/2);
-  annotation (smoothOrder=4,Inline=true, Documentation(info="<html>
+  annotation (smoothOrder=1,Inline=true, Documentation(info="<html>
 <p>Smooth change from <code>neg</code> to <code>pos</code> while <code>x</code> goes from <code>-deltax</code> to <code>deltax</code>, by a cubic. Outside, the result is <code>neg</code> or <code>pos</code>. Both may depend on <code>x</code>, so two laws can be joined.</p>
 <h4>Equations</h4>
 <pre>y = (pos + neg)/2 + (pos - neg)*(3*s - s^3)/4,   s = x/deltax,   for abs(x) &lt;= deltax</pre>

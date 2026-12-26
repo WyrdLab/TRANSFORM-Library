@@ -44,6 +44,7 @@ initial equation
     end if;
   end for;
 equation
+  assert(noEvent(max(thetas + 0.5*dthetas) < 2*Modelica.Constants.pi*1.01), "The angle around the axis is larger than a full circle: angles are in radians.");
   // Equations, not an algorithm section: a tool must be able to differentiate Vs.
   // With an algorithm section, OpenModelica (and Dymola in some models) could not
   // keep materials.T as the conduction states and ignored Ts_start.

@@ -76,6 +76,8 @@ protected
   SI.DynamicViscosity mu "Upstream viscosity of the mixture";
   SI.Density rho "Upstream density of the mixture";
   Real lambda2 "Modified friction coefficient (= lambda*Re^2)";
+  Real lambda2_2=0.25*(Re2/Modelica.Math.log10(Delta/3.7 + 5.74/Re2^0.9))^2
+    "lambda2 where the transition ends, as in the interpolation";
   SI.ReynoldsNumber Re "Reynolds number";
   Real dRe_ddp "dRe/ddp";
   Real aux1;
@@ -102,7 +104,7 @@ algorithm
       "Colebrook-White";
     aux2 := sqrt(aux1*abs(dp_fric));
     dRe_ddp := 1/log(10)*(-2*log(2.51/aux2+0.27*Delta)*aux1/(2*aux2)+2*2.51/(2*abs(dp_fric)*(2.51/aux2+0.27*Delta)));
-    if Re < Re2 then
+    if lambda2 < lambda2_2 then
       (Re, dRe_ddp) := interpolateInRegion2_withDerivative(lambda2, Re1, Re2, Delta, dp_fric);
     end if;
   end if;

@@ -86,6 +86,7 @@ initial equation
   end if;
 equation
   //Wall energy balance
+  assert(energyDynamics <> Dynamics.FixedInitial or Cwall > 0 or alpha_internal + alpha_external <= 0, "The wall has no heat capacity: give its density d_wall, its specific heat capacity cp_wall and the wall thickness of the geometry (th_wall).");
   if energyDynamics == Dynamics.SteadyState then
     0 = -Q_flow_WInt - Q_flow_WExt;
   else
@@ -104,7 +105,13 @@ equation
       actualStream(drain.C_outflow[i]) + steam.m_flow*actualStream(steam.C_outflow[
       i]);
   end for;
-  V =(1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  if use_VaporMass then
+    V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
+  else
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it.
+    // Written this way, a tool that is given the pressure does not look for m in it.
+    medium.d = mediaProps.rho_lsat;
+  end if;
   Q_flow_WExt = alpha_external*geometry.surfaceArea_outer*(Twall - T_external);
   Q_flow_WInt = alpha_internal*geometry.surfaceArea*(Twall - medium.T);
   // Boundary conditions
@@ -143,7 +150,7 @@ equation
 </ul>
 <h4>Use</h4>
 <ul>
-<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none; the start then fails, unless <code>energyDynamics=SteadyState</code> with another <code>massDynamics</code> leaves only the wall without storage.</li>
+<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none. The run then stops at the start with <code>energyDynamics=FixedInitial</code>; with a free start the wall has the temperature at which its heat flows balance, which not every tool can start.</li>
 <li>A wall with mass (<code>d_wall</code>, <code>cp_wall</code>) starts at <code>Twall_start</code>, 293.15 K unless given, with <code>energyDynamics = FixedInitial</code>, and then takes heat from a hotter fluid until it is warm.</li>
 <li><code>BaseClasses.PartialVolume_wlevel</code> says what the start options fix.</li>
 </ul>

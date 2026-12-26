@@ -36,6 +36,9 @@ protected
   Real[size(N_L, 1)] C_2a={0.64,0.80,0.87,0.90,0.92,0.94,0.96,0.98,0.99,1.0};
   Real[size(N_L, 1)] C_2s={0.68,0.75,0.83,0.89,0.92,0.95,0.97,0.98,0.99,1.0};
 algorithm
+  assert(S_T > D and (tubesAligned or S_D > D and (nRows < 3 or 2*S_L > D)), "The tubes of the bank touch or overlap: set S_T and S_L so that the pitches are larger than the tube diameter D. In a staggered bank of three rows or more, tubes two rows apart stand behind each other, so 2*S_L must be larger than D.");
+  assert(not tubesAligned or S_L > D, "The aligned tubes of the bank touch in the direction of flow: the correlation is used at the edge of its table, S_L = 1.25*D. Set S_L.",
+    level=AssertionLevel.warning);
   if tubesAligned then
     C_1 := TRANSFORM.Math.interpolate2D(
       SL_Da,

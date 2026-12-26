@@ -5,19 +5,19 @@ package FiberGlassGeneric "Fiber Glass: Generic"
     T_min=Modelica.Units.Conversions.from_degC(0),
     T_max=Modelica.Units.Conversions.from_degC(1500));
 
-  redeclare function extends specificEnthalpy
+  redeclare replaceable function extends specificEnthalpy
     "Specific enthalpy"
   algorithm
     h := h_reference + 960*(state.T - T_reference);
   end specificEnthalpy;
 
-  redeclare function extends density
+  redeclare replaceable function extends density
     "Density"
   algorithm
     d := 72.083;
   end density;
 
-  redeclare function extends thermalConductivity
+  redeclare replaceable function extends thermalConductivity
     "Thermal conductivity"
   algorithm
     // max(state.T, 0): below 0 K this fit reaches zero at -28 K, where a solver searching for a start
@@ -26,7 +26,7 @@ package FiberGlassGeneric "Fiber Glass: Generic"
     lambda := 1.03001e-4*max(state.T, 0)+2.86571e-3;
   end thermalConductivity;
 
-  redeclare function extends specificHeatCapacityCp
+  redeclare replaceable function extends specificHeatCapacityCp
     "Specific heat capacity"
   algorithm
     cp := 960;

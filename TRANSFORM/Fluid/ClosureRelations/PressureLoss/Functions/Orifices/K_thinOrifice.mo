@@ -7,8 +7,10 @@ function K_thinOrifice
   input Real ar(min=0, max=1) "Free-area ratio = open area / full pipe area";
   output SItf.NonDim K "Resistance coefficient";
 protected
-  Real a=max(ar, 1e-6) "Guarded free-area ratio";
+  // The floor has a kink at 1e-6, but there K is above 1e12: smoothOrder = 1 stays, so that tools may differentiate K
+  Real a=min(max(ar, 1e-6), 1) "Guarded free-area ratio";
 algorithm
+  assert(ar <= 1 + 1e-6, "The open area is larger than the pipe. For an orifice, diameter_orifice must not be larger than dimension; for a perforated plate, the share of open area must not be above 1");
   K := (1.0 + 0.707*sqrt(1.0 - a) - a)^2/a^2;
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Resistance coefficient for a <b>thin sharp-edged orifice</b> (single bore) or a <b>perforated plate</b> (use the total

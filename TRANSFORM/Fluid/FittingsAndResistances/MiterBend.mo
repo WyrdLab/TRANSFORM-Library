@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model MiterBend
   "Single-joint mitered (sharp) pipe bend (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   input SI.Length dimension=0.05 "Pipe inner diameter"
     annotation (Dialog(group="Inputs"));
   parameter SI.Angle angle(displayUnit="deg") = Modelica.Constants.pi/2

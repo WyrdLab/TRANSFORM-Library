@@ -38,7 +38,7 @@ model SystemTF
   parameter Boolean use_T_start=true "Use T_start if true, otherwise h_start"
     annotation (Evaluate=true, Dialog(tab="Initialization", group="Start Value: Temperature"));
   parameter SI.Temperature T_start=Medium.T_default "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_T_start));

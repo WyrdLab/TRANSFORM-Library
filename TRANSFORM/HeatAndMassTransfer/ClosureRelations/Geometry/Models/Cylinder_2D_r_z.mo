@@ -4,10 +4,11 @@ model Cylinder_2D_r_z "Cylinder | 2D | Divided in r and z"
       final ns={nR,nZ}, final figure=2);
   parameter Integer nR(min=1) = 1 "# of nodes in r-direction";
   parameter Integer nZ(min=1) = 1 "# of nodes in z-direction";
-
-  //todo: make r_inner rs_inner? allow cylinder of different geoemtry on inner surface. Already permitted on outer surface... Do for all cylinder and sphere geometries.. 1D and 3D as well?
   input SI.Length r_inner=0
     "Inner radius"
+    annotation (Dialog(group="Inputs"));
+  input SI.Length rs_inner[nZ]=fill(r_inner, nZ)
+    "Inner radius at each axial position, if it differs along z"
     annotation (Dialog(group="Inputs"));
   input SI.Length r_outer=1 "Specify outer radius or drs in r-dimension"
     annotation (Dialog(group="Inputs"));
@@ -40,13 +41,14 @@ initial equation
   closedDim_1 = fill(false,nZ);
   closedDim_2 = fill(false,nR);
 equation
+  assert(noEvent(max(thetas + 0.5*dthetas) < 2*Modelica.Constants.pi*1.01), "The angle around the axis is larger than a full circle: angles are in radians.");
   // Equations, not an algorithm section: a tool must be able to differentiate Vs.
   // With an algorithm section, OpenModelica (and Dymola in some models) could not
   // keep materials.T as the conduction states and ignored Ts_start.
   for k in 1:nZ loop
-    rs[1, k] = r_inner + 0.5*drs[1, k];
+    rs[1, k] = rs_inner[k] + 0.5*drs[1, k];
     for i in 2:nR loop
-      rs[i, k] = r_inner + sum(drs[1:i - 1, k]) + 0.5*drs[i, k];
+      rs[i, k] = rs_inner[k] + sum(drs[1:i - 1, k]) + 0.5*drs[i, k];
     end for;
   end for;
   for i in 1:nR loop

@@ -1,7 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model PerforatedPlate
   "Perforated plate / multi-hole orifice in a pipe (minor loss)"
-  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew;
+  extends TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistancenew(
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   input SI.Length dimension=0.05 "Pipe (face) inner diameter"
     annotation (Dialog(group="Inputs"));
   parameter Boolean use_porosity=true

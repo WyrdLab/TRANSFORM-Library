@@ -9,7 +9,6 @@ package Molybdenum "Mo: Molybdenum"
      mediumName="Molybdenum",
      T_min=13.23,
      T_max=2800.,
-     T_reference=1.,
      tableDensity=[0.,10220.; 3000.,10220.],
      tableHeatCapacity=[1.,0.; 13.23,0.795; 14.14,0.913; 14.38,0.942; 15.27,1.089;
      16.1,1.256; 16.61,1.357; 16.71,1.373; 18.34, 1.721; 19.24,1.968; 19.39,1.997;
@@ -47,7 +46,7 @@ package Molybdenum "Mo: Molybdenum"
 <ul>
 <li>Heat capacity: within 3 % of [Chase1998] from 300 to 1900 K, 8 % higher at 2800 K.</li>
 <li>Conductivity: within 3 % of [IAEA2008] from 300 to 2200 K.</li>
-<li>Enthalpy: integral of the heat capacity by the trapezoidal rule over the table, zero at <code>T_reference = 1</code> K, not at 25 &deg;C.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 </ul>
 <h4>References</h4>
 <p>[TPRC] Touloukian, Y. S. et al. <i>Thermophysical Properties of Matter, The TPRC Data Series</i>, 1970-1971.</p>

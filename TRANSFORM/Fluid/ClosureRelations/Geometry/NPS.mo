@@ -18,8 +18,8 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.01029,
              final th_wall = ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
-    constant Real ths[:] = {0.000889,0.001245,0.001448,0.001727,0.00241} "Wall thickness of each schedule [m]";
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
+    constant Real ths[:] = {0.000889,0.001245,0.001448,0.001727,0.002413} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
   end NPS_6;
@@ -29,7 +29,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.01372,
              final th_wall = ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
     constant Real ths[:] = {0.001245,0.001651,0.001854,0.002235,0.003023} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -40,7 +40,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.01715,
              final th_wall = ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS"));
     constant Real ths[:] = {0.001245,0.001651,0.001854,0.002311,0.003200} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -51,7 +51,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.02134,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002108,0.002413,0.002769,0.003734,0.004775,0.007468} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -62,7 +62,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.02667,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002108,0.002413,0.002870,0.003912,0.005563,0.007823} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -73,7 +73,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.03340,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002769,0.002896,0.003378,0.004547,0.006350,0.009093} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -84,7 +84,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.04216,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002769,0.002972,0.003556,0.004851,0.006350,0.009703} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -95,7 +95,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.04826,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002769,0.003175,0.003683,0.005080,0.007137,0.010160} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -106,7 +106,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.06033,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "160",choice=7 "XXS"));
     constant Real ths[:] = {0.001651,0.002769,0.003175,0.003912,0.005537,0.008738,0.011074} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -117,7 +117,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.07303,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "120",choice=7 "160",choice=8 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "120",choice=7 "160",choice=8 "XXS"));
     constant Real ths[:] = {0.002108,0.003048,0.004775,0.005156,0.007010,0.007620,0.009525,0.014021} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -128,7 +128,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.08890,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "120",choice=7 "160",choice=8 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "120",choice=7 "160",choice=8 "XXS"));
     constant Real ths[:] = {0.002108,0.003048,0.004775,0.005486,0.007620,0.008890,0.011125,0.015240} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -139,7 +139,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.10160,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/20",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "XXS"));
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "XXS"));
     constant Real ths[:] = {0.002108,0.003048,0.004775,0.005740,0.008077,0.016154} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
@@ -151,7 +151,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              final th_wall= ths[schedule]);
 
     parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "30",choice=4 "40s/40/STD",choice=5 "80s/80/XS",choice=6 "120",choice=7 "160",choice=8 "XXS"));
-    constant Real ths[:] = {0.002108,0.003048,0.004775,0.006020,0.008560,0.011100,0.013487,0.017120} "Wall thickness of each schedule [m]";
+    constant Real ths[:] = {0.002108,0.003048,0.004775,0.006020,0.008560,0.011125,0.013487,0.017120} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
   end NPS_100;
@@ -206,7 +206,7 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              final th_wall= ths[schedule]);
 
     parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10s/10",choice=3 "20",choice=4 "30",choice=5 "40s/40/STD",choice=6 "60",choice=7 "80s/80/XS",choice=8 "100",choice=9 "120",choice=10 "140",choice=11 "160",choice=12 "XXS"));
-    constant Real ths[:] = {0.002769,0.003759,0.006350,0.00736,0.008179,0.010312,0.012700,0.015062,0.018263,0.020625,0.023012,0.022225} "Wall thickness of each schedule [m]";
+    constant Real ths[:] = {0.002769,0.003759,0.006350,0.007036,0.008179,0.010312,0.012700,0.015088,0.018263,0.020625,0.023012,0.022225} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
   end NPS_200;
@@ -238,8 +238,8 @@ package NPS "Nominal pipe sizes (NPS) and their schedules"
              d_o = 0.32385,
              final th_wall= ths[schedule]);
 
-    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10",choice=3 "20",choice=4 "30",choice=5 "40/STD"));
-    constant Real ths[:] = {0.003962,0.004572,0.006350,0.008382,0.009525} "Wall thickness of each schedule [m]";
+    parameter Integer schedule = 1 "Pipe schedule" annotation(choices(choice=1 "5s",choice=2 "10",choice=3 "20",choice=4 "30",choice=5 "STD",choice=6 "40"));
+    constant Real ths[:] = {0.003962,0.004572,0.006350,0.008382,0.009525,0.010312} "Wall thickness of each schedule [m]";
     annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
           coordinateSystem(preserveAspectRatio=false)));
   end NPS_300;

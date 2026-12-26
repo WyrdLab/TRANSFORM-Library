@@ -102,10 +102,10 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     annotation (Dialog(tab="Initialization", enable=not use_history));
   parameter Boolean use_history=false "= true to start precursors and decay heat from a power history"
     annotation (Dialog(tab="Kinetics", group="Decay-Heat"));
-  parameter SI.Power[:,2] history=fill(
+  parameter Real[:,2] history=fill(
       0,
       0,
-      2) "Power history up to the start of the run, rows of {time, power}" annotation (Dialog(
+      2) "Power history up to the start of the run, rows of {time in s, power in W}" annotation (Dialog(
       tab="Kinetics",
       group="Decay-Heat",
       enable=use_history));
@@ -224,8 +224,8 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     "Change in decay constants for each fission product" annotation (Dialog(tab=
          "Parameter Change", group="Inputs: Fission Products"));
   parameter SI.Volume V_start(fixed=false)
-    "Fuel volume that holds the fission products"
-    annotation (Dialog(tab="Initialization"));
+    "Calculated: V at the start. Set V, not this"
+    annotation (Dialog(tab="Initialization", enable=false));
   input SI.Volume V=0.1 "Fuel volume that holds the fission products"
     annotation (Dialog(group="Inputs: Fission Products"));
   parameter SItf.ExtraPropertyExtrinsic mCs_start[nFP]=
@@ -266,9 +266,10 @@ model PointKinetics_L1_powerBased "Point kinetics model with its own precursor b
     annotation (Dialog(tab="Advanced"));
 initial equation
   V_start = V;
+  // Without use_history the table is not used, so nothing in it may stop the run
   (Cs_start_history,Es_start_history) =
     TRANSFORM.Nuclear.ReactorKinetics.Functions.Initial_powerBased_powerHistory(
-    history,
+    if use_history then history else zeros(size(history, 1), 2),
     lambdas_start,
     alphas_start,
     Beta_start,
@@ -281,6 +282,9 @@ initial equation
       Q_fission =Q_fission_start;
     elseif energyDynamics == Dynamics.SteadyStateInitial then
       der(Q_fission) = 0;
+      assert(noEvent(Q_fission > (if Q_external > 0 then 0 else 1e-6*Q_nominal)),
+        "The reactor starts without power (Q_fission = " + String(Q_fission) + " W). SteadyStateInitial searches a steady power: without a neutron source (Q_external) this is zero, and with a source it is positive only for a negative reactivity. To start at Q_fission_start set energyDynamics = FixedInitial.",
+        AssertionLevel.warning);
     end if;
   end if;
   if traceDynamics == Dynamics.FixedInitial then

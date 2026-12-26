@@ -11,10 +11,11 @@ Properties have been calculated at 470C (743K)
     each iupacName="pbli",
     each molarMass=0.17576);
 
+  // The density is constant, so cv = cp: with another cv_const the internal energy, cv_const*(T - T0), does not match the enthalpy
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidPbLi",
     cp_const=188,
-    cv_const=141,
+    cv_const=cp_const,
     d_const=9637,
     eta_const=0.001231,
     lambda_const=16.4,
@@ -23,6 +24,7 @@ Properties have been calculated at 470C (743K)
     T_max=1000,
     T0=298.15,
     MM_const=0.17576,
+    T_default=743,
     fluidConstants=simplePbLiConstants);
 
   annotation (Documentation(info="<html>

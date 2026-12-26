@@ -51,7 +51,7 @@ model GenericPipe_withWall "Pipe model with one cylindrical wall, 2-D conduction
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b1_start=T_a1_start "Temperature at the outer face of the wall"
     annotation (Dialog(tab="Initialization: Wall", group="Start Value: Temperature"));
-  parameter SI.Temperature T_a2_start=Material.T_reference
+  parameter SI.Temperature T_a2_start=0.5*(T_a1_start + T_b1_start)
     "Temperature at the port_a end of the wall" annotation (Dialog(tab="Initialization: Wall",
         group="Start Value: Temperature"));
   parameter SI.Temperature T_b2_start=T_a2_start "Temperature at the port_b end of the wall"
@@ -102,6 +102,7 @@ model GenericPipe_withWall "Pipe model with one cylindrical wall, 2-D conduction
     g_n=g_n,
     useInnerPortProperties=useInnerPortProperties,
     useLumpedPressure=useLumpedPressure,
+    use_slipMass=use_slipMass,
     lumpPressureAt=lumpPressureAt,
     redeclare model Geometry = Geometry,
     calc_Wb=calc_Wb,

@@ -56,8 +56,8 @@ model DumpTank "Tank with a liquid level, filled at the liquid surface"
   SI.Length level(start=level_start, stateSelect=if massDynamics == Dynamics.SteadyState then StateSelect.avoid else StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
-  SI.Mass m "Liquid mass";
-  SI.InternalEnergy U "Liquid internal energy";
+  SI.Mass m(start=m_start) "Liquid mass";
+  SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
     "Specific enthalpy";
   Medium.AbsolutePressure p(start=p_start) "Pressure at half of the liquid level";
@@ -65,8 +65,8 @@ model DumpTank "Tank with a liquid level, filled at the liquid surface"
     "Thermodynamic state";
   Medium.Density d=Medium.density(state) "Density";
   Medium.Temperature T = Medium.temperature(state) "Temperature";
-  SI.Mass mXi[Medium.nXi] "Species mass";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=Medium.reference_X[1:Medium.nXi])
+  SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=
@@ -113,6 +113,9 @@ model DumpTank "Tank with a liquid level, filled at the liquid surface"
   // Visualization
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
 protected
+  // A tool may take m, U and mXi as states instead of level, h and Xi: they need the same start.
+  final parameter Medium.ThermodynamicState state_start=Medium.setState_phX(p_start, h_start, X_start) "State of the liquid at the start";
+  final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 initial equation
@@ -148,6 +151,7 @@ equation
     mC_flow_internal = zeros(Medium.nC);
   end if;
   // Total Quantities
+  assert(V > -1e-6*A, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*d;
   U = m*Medium.specificInternalEnergy(state);

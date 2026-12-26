@@ -23,16 +23,14 @@ protected
   Real Re "Vapor phase Reynolds number";
   Real Nu "Nusselt number of vapor phase";
   Real Y;
-  Real epsilon_hom "Void fraction in the homogenous flow";
   Real status_p=if rho_lsat/rho_vsat > 6 then 1 else 0 "Pressure status";
   Real status_G=if abs(m_flow)/crossArea < 2000 then 10 else 0 "Mass flux status";
 algorithm
   status := status_p + status_G;
   Re := D_hyd*abs(m_flow)/(crossArea*mu_vsat);
-  epsilon_hom := x_abs/(x_abs + (rho_vsat/rho_lsat)*(1 - x_abs));
   // Above 0.5 in the range of the correlation; at low pressure it falls below 0, where the power has no meaning: held at 0.25
   Y := 1 - 0.1*((rho_lsat/rho_vsat - 1)*(1 - x_abs))^0.4;
-  Nu := A*(Re*x_abs/max(epsilon_hom, Modelica.Constants.eps))^B*Pr_vw^C*max(0.25,Y)^D;
+  Nu := A*(Re*(x_abs + rho_vsat/rho_lsat*(1 - x_abs)))^B*Pr_vw^C*max(0.25,Y)^D;
   alpha := Nu*lambda_vsat/D_hyd;
   annotation (Documentation(info="<html>
 <p>Heat transfer coefficient past the critical heat flux, where droplets flow in vapor that wets the wall, for upward flow in vertical tubes and annular gaps [VDI2010, H3.6; IAEA2001, Eq. 25]. Vapor and droplets are taken as in thermal equilibrium: the heat flux is <code>alpha</code> times the difference between wall and saturation temperature.</p>

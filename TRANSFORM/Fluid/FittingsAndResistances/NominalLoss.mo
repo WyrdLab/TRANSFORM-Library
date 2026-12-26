@@ -1,6 +1,8 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model NominalLoss "Quadratic pressure loss model set by a nominal operating point"
-  extends BaseClasses.PartialResistance;
+  extends BaseClasses.PartialResistance(
+    x_flow=if from_dp then dp else m_flow,
+    x_flow_smooth=if from_dp then 1e-3 else 1e-6);
   parameter Boolean from_dp=true "= true to use m_flow = f(dp), false dp = f(m_flow)"
     annotation (Dialog(tab="Advanced"));
   parameter SI.PressureDifference dp_nominal=0.1e5 "Nominal pressure drop";
@@ -17,6 +19,10 @@ model NominalLoss "Quadratic pressure loss model set by a nominal operating poin
     "Nominal inlet temperature";
   SI.Density d(start=100.0) "Inlet density";
   SI.Temperature T(start=T_nominal) "Inlet temperature";
+initial equation
+  // Only with the default p_nominal and T_nominal: a rated state that is given may be far from the start
+  assert(abs(p_nominal - 1e5) > 1 or abs(T_nominal - 298.15) > 1e-3 or (d < 5*d_nominal and d > d_nominal/5), "NominalLoss: d_nominal is more than 5 times larger or smaller than the density of the arriving fluid. By default it is the density at 1 bar and 25 degC. Set p_nominal and T_nominal, or d_nominal, to the state in which m_flow_nominal gives dp_nominal.",
+    AssertionLevel.warning);
 equation
   d = Medium.density(state);
   T = Medium.temperature(state);
@@ -35,7 +41,7 @@ equation
     Documentation(info="<html>
 <p>Pressure loss that grows with the square of the flow through a known operating point, such as a measured or rated pressure drop of a component.</p>
 <h4>Equations</h4>
-<p><code>dp = dp_nominal*(m_flow/m_flow_nominal)^2*d_nominal/d</code> with the sign of <code>m_flow</code>, with the inlet density <code>d</code>. Which density is used at reversed flow is on <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.BaseClasses.PartialResistance\">BaseClasses.PartialResistance</a>.</p>
+<p><code>dp = dp_nominal*(m_flow/m_flow_nominal)^2*d_nominal/d</code> with the sign of <code>m_flow</code> and the density <code>d</code> of the arriving fluid.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>With <code>from_dp = true</code> the drop is larger than the square law below 10 % of the nominal flow (for the default <code>deltax</code>).</li>

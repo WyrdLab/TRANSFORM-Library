@@ -155,12 +155,24 @@ model FissionProducts "Fission product balance and reactivity model"
       tab="Outputs",
       enable=false));
 initial equation
+  // 1e20 1/(m2.s) is above the flux of any reactor in steady operation
+  assert(max(cat(1, {0}, sigmasA_start, sigmasA_add_start)) <= 0 or noEvent(phi < 1e20),
+    "The neutron flux at the start is " + String(phi) + " 1/(m2.s), more than any reactor has in steady operation. It is the fission power over w_f*SigmaF*V: check SigmaF_start and V, whose defaults are for no particular reactor.",
+    AssertionLevel.warning);
   if traceDynamics == Dynamics.FixedInitial then
     mCs = mCs_start;
   elseif traceDynamics == Dynamics.SteadyStateInitial then
     der(mCs) = zeros(nC);
   end if;
 equation
+  assert(nC == 0 or noEvent(abs(sum(fissionSources) - 1) < 1e-3),
+    "The shares in fissionSources_start + dfissionSources add up to " + String(sum(fissionSources)) + ", not to 1: the amounts of the fission products are wrong by this factor.",
+    AssertionLevel.warning);
+  for k in 1:nFS loop
+    assert(nC == 0 or noEvent(abs(fissionSources[k]) <= 0 or abs(sum(fissionTypes[k, :]) - 1) < 1e-3),
+      "The shares in row " + String(k) + " of fissionTypes_start + dfissionTypes add up to " + String(sum(fissionTypes[k, :])) + ", not to 1: the amounts of the fission products are wrong.",
+      AssertionLevel.warning);
+  end for;
   if traceDynamics == Dynamics.SteadyState then
     zeros(nC) = mC_gens[:];
     mCs[:] = mCs_scaled[:] .* mC_nominal;

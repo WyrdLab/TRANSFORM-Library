@@ -11,8 +11,14 @@ protected
   Real k = dx;
   Real h;
 algorithm
-  h :=max(k - abs(x1 - x2), 0);
-  y :=max(x1,x2) + h^2/(4*k);
+  // One branch for max() and abs(), so that the derivative is right at x1 = x2 too
+  if x1 >= x2 then
+    h :=max(k - (x1 - x2), 0);
+    y :=x1 + h^2/(4*k);
+  else
+    h :=max(k - (x2 - x1), 0);
+    y :=x2 + h^2/(4*k);
+  end if;
    annotation (smoothOrder=1, Documentation(info="<html>
 <p>Smooth maximum of two values with a polynomial in the band <code>abs(x1 - x2) &lt; dx</code>, and the exact maximum outside it:</p>
 <pre>y = max(x1, x2) + h^2/(4*dx),  h = max(dx - abs(x1 - x2), 0)</pre>

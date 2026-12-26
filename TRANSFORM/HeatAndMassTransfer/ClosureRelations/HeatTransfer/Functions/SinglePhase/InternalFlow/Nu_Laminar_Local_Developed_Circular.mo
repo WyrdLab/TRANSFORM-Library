@@ -19,9 +19,9 @@ protected
   SI.NusseltNumber Nu_H
     "Constant heat flux Nusselt number  - S1:Eq. G1-16";
 algorithm
-  Nu_T2 := 1.077*(Re*Pr*dimension/x)^(1/3);
+  Nu_T2 := 1.077*(abs(Re)*Pr*dimension/x)^(1/3);
   Nu_T := (Nu_T1^3 + 0.7^3 + (Nu_T2 - 0.7)^3)^(1/3);
-  Nu_H2 := 1.302*(Re*Pr*dimension/x)^(1/3);
+  Nu_H2 := 1.302*(abs(Re)*Pr*dimension/x)^(1/3);
   Nu_H := (Nu_H1^3 + 1 + (Nu_H2 - 1)^3)^(1/3);
   if constantTwall then
     Nu := Nu_T;

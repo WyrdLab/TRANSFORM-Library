@@ -2,10 +2,13 @@ within TRANSFORM.Nuclear.ReactorKinetics.Examples;
 model PointKinetics_Drift_Test_feedback_Xenon "Flowing-fuel loop with xenon, critical for 100 hours between two shutdowns"
   import TRANSFORM;
   extends TRANSFORM.Icons.Example;
+  // The medium takes its names from constant records: OpenModelica does not find them in a component of the kinetics
+  constant TRANSFORM.Nuclear.ReactorKinetics.Data.PrecursorGroups.precursorGroups_6_FLiBeFueledSalt data_PG "Precursor groups, as in core_kinetics";
+  constant TRANSFORM.Nuclear.ReactorKinetics.Data.FissionProducts.fissionProducts_TeIXe_U235 data_FP "Fission products, as in core_kinetics";
   replaceable package Medium =
       TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT (
-  extraPropertiesNames=core_kinetics.summary_data.extraPropertiesNames,
-  C_nominal=core_kinetics.summary_data.C_nominal);
+  extraPropertiesNames=cat(1, data_PG.extraPropertiesNames, data_FP.extraPropertiesNames),
+  C_nominal=cat(1, data_PG.C_nominal, data_FP.C_nominal));
   parameter SI.Length H = 3.4;
   parameter SI.Length L = 6.296;
   parameter SI.Velocity v=0.4772;
@@ -27,8 +30,9 @@ model PointKinetics_Drift_Test_feedback_Xenon "Flowing-fuel loop with xenon, cri
        .* loop_.nParallel .* core_kinetics.summary_data.parents[j, k] for k in 1:
       core_kinetics.summary_data.nC}) for j in 1:core_kinetics.summary_data.nC} for i in 1:
       loop_.nV};
-  SI.Temperature[core.nV] Ts=core.mediums.T;
-  SI.Temperature[loop_.nV] Ts1=loop_.mediums.T;
+  // OpenModelica starts the pipes from these variables: without a start value here, at 15 degC
+  SI.Temperature[core.nV] Ts(start=core.Ts_start)=core.mediums.T;
+  SI.Temperature[loop_.nV] Ts1(start=loop_.Ts_start)=loop_.mediums.T;
   SI.Power[core.nV] Q_gens=core_kinetics.Qs;
   SI.Power Power=sum(core_kinetics.Qs);
   SI.Power Power_beta=sum(core_kinetics.Qs_decay);

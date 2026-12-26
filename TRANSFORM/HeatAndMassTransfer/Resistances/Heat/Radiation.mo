@@ -7,11 +7,13 @@ model Radiation "Radiation heat transfer resistance model"
   input SI.Emissivity epsilon "Emissivity" annotation(Dialog(group="Inputs"));
   SI.Temperature T_bar "Mean of the two port temperatures";
 equation
+  // Not exactly 0 and 1: a calculated epsilon can be off by its rounding
+  assert(epsilon >= -1e-6 and epsilon <= 1 + 1e-6, "epsilon must be between 0 and 1");
   T_bar = 0.5*(port_a.T + port_b.T);
   if useExact then
-    R = 1/(max(Modelica.Constants.eps, surfaceArea)*sigma*epsilon*(port_a.T^2+port_b.T^2)*(port_a.T + port_b.T));
+    R = 1/max(Modelica.Constants.eps, surfaceArea*sigma*epsilon*(port_a.T^2+port_b.T^2)*(port_a.T + port_b.T));
   else
-    R = 1/(4*max(Modelica.Constants.eps, surfaceArea)*sigma*epsilon*T_bar^3);
+    R = 1/max(Modelica.Constants.eps, 4*surfaceArea*sigma*epsilon*T_bar^3);
   end if;
   annotation (defaultComponentName="radiation",
   Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={{

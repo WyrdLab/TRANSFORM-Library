@@ -35,13 +35,13 @@ equation
   if log_scale[1] then
     x_scaled_2 = if x_scale_2[1] > 0 then
       log10(max(x_2, Modelica.Constants.eps*x_scale_2[1])/x_scale_2[1])/log10(x_scale_2[2]/x_scale_2[1])
-      else (log10(x_2 + 1) - log10(x_scale_2[1] + 1))/(log10(x_scale_2[2] + 1) - log10(x_scale_2[1] + 1));
+      else (log10(max(x_2 + 1, Modelica.Constants.eps)) - log10(x_scale_2[1] + 1))/(log10(x_scale_2[2] + 1) - log10(x_scale_2[1] + 1));
   else
     x_scaled_2 = (x_2 - x_scale_2[1])/(x_scale_2[2] - x_scale_2[1]);
   end if;
 
   if log_scale[2] then
-    y_scaled_2 = (log10(y_2)  - log10(y_scale_2[1])) /(log10(y_scale_2[2])  -
+    y_scaled_2 = (log10(max(y_2, Modelica.Constants.eps*y_scale_2[1]))  - log10(y_scale_2[1])) /(log10(y_scale_2[2])  -
       log10(y_scale_2[1]));
   else
     y_scaled_2 = (y_2 - y_scale_2[1])/(y_scale_2[2] - y_scale_2[1]);

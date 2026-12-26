@@ -1,6 +1,9 @@
 within TRANSFORM.Fluid.FittingsAndResistances;
 model Buoyancy_specifyFriction "Buoyancy-driven flow model, user specified friction factor"
-  extends BaseClasses.PartialResistancenew;
+  // The density difference drives the flow, not dp
+  extends BaseClasses.PartialResistancenew(x_flow=g_n*dheight*d_delta,
+    Re_lam "Deprecated: not used by this fitting",
+    Re_turb "Deprecated: not used by this fitting");
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   input SI.Length dimension = 1 "Characteristic dimension" annotation(Dialog(group="Inputs"));
   input SI.Length length = 1 "Characteristic length" annotation(Dialog(group="Inputs"));
@@ -11,7 +14,9 @@ model Buoyancy_specifyFriction "Buoyancy-driven flow model, user specified frict
   SI.Length dheight = length*sin(angle) "Height(port_b) - Height(port_a)";
   SI.Density d_delta(min=-Modelica.Constants.inf) = Medium.density(state_b)-Medium.density(state_a) "Density at port_b minus density at port_a";
 equation
-  m_flow = sqrt(2*Medium.density(state)*(0.25*Modelica.Constants.pi*dimension^2)^2*g_n*abs(dheight*d_delta)/(f*length/dimension+K))*noEvent(if dheight*d_delta >= 0 then +1 else -1);
+  // No flow with the lighter fluid on top. regRoot: finite slope where the flow begins
+  m_flow = 0.25*Modelica.Constants.pi*dimension^2*sqrt(2*Medium.density(state)/(f*length/dimension+K))*
+    Modelica.Fluid.Utilities.regRoot(noEvent(max(g_n*dheight*d_delta, 0)), 1e-3*dp_smooth);
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Rectangle(
           extent={{-80,60},{80,-60}},
@@ -20,12 +25,11 @@ equation
           fillPattern=FillPattern.Solid)}),                      Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Flow through an inclined passage that is driven only by the density difference between its ends. The pressures at the ports do not drive it. The flow goes from <code>port_a</code> to <code>port_b</code> when <code>dheight*(d_b - d_a)</code> is positive (for example, <code>port_a</code> at the lower end and the denser fluid at <code>port_b</code>), and the other way when it is negative.</p>
+<p>Flow through an inclined passage that is driven only by the density difference between its ends. The pressures at the ports do not drive it. With the denser fluid on top, the fluid at <code>port_a</code> flows to <code>port_b</code>: it rises if <code>port_a</code> is the lower end and sinks if it is the upper one. With the lighter fluid on top nothing flows.</p>
 <h4>Equations</h4>
-<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>) and the density <code>d</code> of the fluid at the port with the higher pressure (at equal pressures, of the mean state).</p>
+<p><code>(f*length/dimension + K)*v^2/2 = g_n*dheight*(d_b - d_a)/d</code> while the right side is positive, else <code>v = 0</code>, with the velocity <code>v</code> and the density <code>d</code> of the moving fluid.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>For a warmer fluid at the lower end. With the lighter fluid on top, which is at rest in reality, the model still gives a flow, from <code>port_b</code> to <code>port_a</code>.</li>
 <li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one sets a flow of its own from the full density difference.</li>
 </ul>
 </html>"));

@@ -6,6 +6,8 @@ T_default
 h_default
 use_constantDensity
 T_density
+T_lowest
+T_highest
 ThermodynamicState
 BaseProperties
 setState_T

@@ -70,8 +70,47 @@ protected
   Real Cin1=if Medium.nC > 0 then inStream(port_b.C_outflow[1]) else 0;
   Real Xin0=if Medium.nXi > 0 then inStream(port_a.Xi_outflow[1]) else 0;
   Real Xin1=if Medium.nXi > 0 then inStream(port_b.Xi_outflow[1]) else 0;
+  // Many places, and no start values that are constant along the pipe: where fluid has left it, Dymola interpolates over
+  // the rest of the place interval it was in, up to what enters there after a reversal, and joins intervals of equal value
+  constant Integer nP=101 "Number of places of the start contents";
+  constant Real places[nP]={(i - 1)/(nP - 1) for i in 1:nP} "Places of the start contents";
+  SI.SpecificEnthalpy h_in_a=inStream(port_a.h_outflow) "Specific enthalpy arriving at port_a";
+  SI.SpecificEnthalpy h_in_b=inStream(port_b.h_outflow) "Specific enthalpy arriving at port_b";
+  SI.MassFraction Xi_in_a[Medium.nXi]=inStream(port_a.Xi_outflow) "Mass fractions arriving at port_a";
+  SI.MassFraction Xi_in_b[Medium.nXi]=inStream(port_b.Xi_outflow) "Mass fractions arriving at port_b";
+  SItf.ExtraProperty C_in_a[Medium.nC]=inStream(port_a.C_outflow) "Trace substances arriving at port_a";
+  SItf.ExtraProperty C_in_b[Medium.nC]=inStream(port_b.C_outflow) "Trace substances arriving at port_b";
+  Boolean forward "= true if the fluid flows from port_a to port_b";
+  // Start contents: what arrives at the two ports at the start
+  parameter SI.SpecificEnthalpy h_a0(fixed=false) "Specific enthalpy at port_a at the start";
+  parameter SI.SpecificEnthalpy h_b0(fixed=false) "Specific enthalpy at port_b at the start";
+  parameter SI.MassFraction Xi_a0[Medium.nXi](each fixed=false) "Mass fractions at port_a at the start";
+  parameter SI.MassFraction Xi_b0[Medium.nXi](each fixed=false) "Mass fractions at port_b at the start";
+  parameter SItf.ExtraProperty C_a0[Medium.nC](each fixed=false) "Trace substances at port_a at the start";
+  parameter SItf.ExtraProperty C_b0[Medium.nC](each fixed=false) "Trace substances at port_b at the start";
+  Real rise_a "At port_a: 1 + place in the pipe at the start for start contents, 0 for what entered since";
+  Real rise_b "At port_b: 1 + place in the pipe at the start for start contents, 0 for what entered since";
+  Real fall_a "At port_a: 2 - place in the pipe at the start for start contents, 0 for what entered since";
+  Real fall_b "At port_b: 2 - place in the pipe at the start for start contents, 0 for what entered since";
+  SItf.NonDim rest_a=(rise_a + fall_a)/3 "Share of the start contents in what leaves at port_a";
+  SItf.NonDim rest_b=(rise_b + fall_b)/3 "Share of the start contents in what leaves at port_b";
+  SItf.NonDim place_a=rise_a - rest_a "rest_a times the place in the pipe at the start, 0 at port_a, 1 at port_b";
+  SItf.NonDim place_b=rise_b - rest_b "rest_b times the place in the pipe at the start, 0 at port_a, 1 at port_b";
+  // What entered since the start; the place at the start where the start contents leave
+  Real dh_a(unit="J/kg");
+  Real dh_b(unit="J/kg");
+  Real dXi_a[Medium.nXi];
+  Real dXi_b[Medium.nXi];
+  Real dC_a[Medium.nC];
+  Real dC_b[Medium.nC];
 initial equation
   x = 0;
+  h_a0 = h_in_a;
+  h_b0 = h_in_b;
+  Xi_a0 = Xi_in_a;
+  Xi_b0 = Xi_in_b;
+  C_a0 = C_in_a;
+  C_b0 = C_in_b;
 equation
   state_a = Medium.setState_phX(
     port_a.p,
@@ -108,32 +147,55 @@ equation
   port_a.m_flow + port_b.m_flow = 0;
   //Normalized speed of the fluid [1/s]
   u = port_a.m_flow/(Medium.density(state)*V);
-  der(x) = u;
-  //Spatial distribution transport functions
-  (port_a.h_outflow,port_b.h_outflow) = spatialDistribution(
-    inStream(port_a.h_outflow),
-    inStream(port_b.h_outflow),
+  forward = v >= 0;
+  // x never moves against the direction, not even while a tool searches the time of the reversal: OpenModelica stops then
+  der(x) = noEvent(if forward then max(u, 0) else min(u, 0));
+  // Transport along the pipe. initialValues has to be a parameter expression, so the start contents, linear between the values
+  // that arrive at the two ports at the start, are carried by their share rest and their place in what leaves
+  (rise_a,rise_b) = spatialDistribution(
+    0,
+    0,
     x,
-    noEvent(v >= 0),
-    {0.0,1.0},
-    {inStream(port_a.h_outflow),inStream(port_b.h_outflow)});
+    forward,
+    places,
+    1 .+ places);
+  (fall_a,fall_b) = spatialDistribution(
+    0,
+    0,
+    x,
+    forward,
+    places,
+    2 .- places);
+  (dh_a,dh_b) = spatialDistribution(
+    h_in_a,
+    h_in_b,
+    x,
+    forward,
+    places,
+    places);
+  port_a.h_outflow = dh_a + rest_a*h_a0 + place_a*(h_b0 - h_a0 - 1);
+  port_b.h_outflow = dh_b + rest_b*h_a0 + place_b*(h_b0 - h_a0 - 1);
   for i in 1:Medium.nXi loop
-    (port_a.Xi_outflow[i],port_b.Xi_outflow[i]) = spatialDistribution(
-      inStream(port_a.Xi_outflow[i]),
-      inStream(port_b.Xi_outflow[i]),
+    (dXi_a[i],dXi_b[i]) = spatialDistribution(
+      Xi_in_a[i],
+      Xi_in_b[i],
       x,
-      noEvent(v >= 0),
-      {0.0,1},
-      {inStream(port_a.Xi_outflow[i]),inStream(port_b.Xi_outflow[i])});
+      forward,
+      places,
+      places);
+    port_a.Xi_outflow[i] = dXi_a[i] + rest_a*Xi_a0[i] + place_a*(Xi_b0[i] - Xi_a0[i] - 1);
+    port_b.Xi_outflow[i] = dXi_b[i] + rest_b*Xi_a0[i] + place_b*(Xi_b0[i] - Xi_a0[i] - 1);
   end for;
   for i in 1:Medium.nC loop
-    (port_a.C_outflow[i],port_b.C_outflow[i]) = spatialDistribution(
-      inStream(port_a.C_outflow[i]),
-      inStream(port_b.C_outflow[i]),
+    (dC_a[i],dC_b[i]) = spatialDistribution(
+      C_in_a[i],
+      C_in_b[i],
       x,
-      noEvent(v >= 0),
-      {0.0,1},
-      {inStream(port_a.C_outflow[i]),inStream(port_b.C_outflow[i])});
+      forward,
+      places,
+      Medium.C_nominal[i]*places);
+    port_a.C_outflow[i] = dC_a[i] + rest_a*C_a0[i] + place_a*(C_b0[i] - C_a0[i] - Medium.C_nominal[i]);
+    port_b.C_outflow[i] = dC_b[i] + rest_b*C_a0[i] + place_b*(C_b0[i] - C_a0[i] - Medium.C_nominal[i]);
   end for;
   // Proposed method for determing time fluid is in pipe.
   // However, it is not bounded and perhaps not a good way
@@ -141,7 +203,7 @@ equation
   //     time,
   //     time,
   //     x/length,
-  //     noEvent(v >= 0),
+  //     v >= 0,
   //     {0.0,1.0},
   //     {0.0,0.0});
   //
@@ -168,6 +230,7 @@ equation
 <li>The mass in the pipe is constant: the two ports have the same mass flow rate at any time, also while the density changes.</li>
 <li>The fluid exchanges no heat with a wall, and friction and gravity use the state of the inflowing fluid for the whole pipe.</li>
 <li>The pipe has no start values of its own: at the start its contents change linearly between what arrives at the two ports. The outlet therefore starts with the temperature of the component behind it.</li>
+<li>In OpenModelica 1.27 the simulation can stop when the flow turns after it has flushed the pipe many times, or near rest. The operator <code>spatialDistribution</code> does so there by itself.</li>
 </ul>
 </html>"));
 end TransportDelayPipe;

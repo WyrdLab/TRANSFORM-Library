@@ -24,7 +24,7 @@ model GenericDistributed_HX_Rwall
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.StraightPipeHX
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger.GenericHX
     "Shape and dimensions" annotation (choicesAllMatching=true);
-  Geometry geometry "Shape and dimensions"
+  Geometry geometry(counterCurrent=counterCurrent) "Shape and dimensions"
     annotation (Placement(transformation(extent={{-98,82},{-82,98}})));
   replaceable package Medium_shell =
       Modelica.Media.Interfaces.PartialMedium
@@ -75,7 +75,7 @@ model GenericDistributed_HX_Rwall
   parameter SI.Temperature Ts_start_shell[geometry.nV]=linspace_1D(
       T_a_start_shell,
       T_b_start_shell,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Shell Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_shell));
@@ -148,7 +148,7 @@ model GenericDistributed_HX_Rwall
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_shell=linspace(
       m_flow_a_start_shell,
       -m_flow_b_start_shell,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Shell Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Shell Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_shell=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Shell Initialization", group="Start Value: Mass Flow Rate"));
@@ -171,7 +171,7 @@ model GenericDistributed_HX_Rwall
   parameter SI.Temperature Ts_start_tube[geometry.nV]=linspace_1D(
       T_a_start_tube,
       T_b_start_tube,
-      geometry.nV) "Temperature" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature" annotation (Dialog(
       tab="Tube Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start_tube));
@@ -242,7 +242,7 @@ model GenericDistributed_HX_Rwall
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start_tube=linspace(
       m_flow_a_start_tube,
       -m_flow_b_start_tube,
-      geometry.nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Tube Initialization",
+      geometry.nV + 1) "Mass flow rates" annotation (Dialog(tab="Tube Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start_tube=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Tube Initialization", group="Start Value: Mass Flow Rate"));
@@ -303,6 +303,9 @@ model GenericDistributed_HX_Rwall
   parameter Boolean useInnerPortProperties_shell=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
+  parameter Boolean use_slipMass_shell=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Shell Side"), Evaluate=true);
   parameter Boolean allowFlowReversal_tube=true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced", group="Tube Side"));
@@ -323,8 +326,11 @@ model GenericDistributed_HX_Rwall
   parameter Boolean useInnerPortProperties_tube=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
+  parameter Boolean use_slipMass_tube=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Tube Side"), Evaluate=true);
   parameter Boolean adiabaticDims[2]={false,false}
-    "Not used in this model"
+    "Deprecated: not used, removed in 2.0.0"
     annotation (Dialog(tab="Advanced", group="Tube Wall"));
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.CounterFlow counterFlow(
       counterCurrent=counterCurrent, n=geometry.nV) "Pairs the wall with the shell volumes in reverse or the same order" annotation (Placement(
@@ -353,11 +359,13 @@ model GenericDistributed_HX_Rwall
     energyDynamics=energyDynamics[1],
     massDynamics=massDynamics[1],
     traceDynamics=traceDynamics[1],
+    allowFlowReversal=allowFlowReversal_shell,
     exposeState_a=exposeState_a_shell,
     exposeState_b=exposeState_b_shell,
     momentumDynamics=momentumDynamics[1],
     useInnerPortProperties=useInnerPortProperties_shell,
     useLumpedPressure=useLumpedPressure_shell,
+    use_slipMass=use_slipMass_shell,
     lumpPressureAt=lumpPressureAt_shell,
     m_flow_a_start=m_flow_a_start_shell,
     m_flow_b_start=m_flow_b_start_shell,
@@ -408,11 +416,13 @@ model GenericDistributed_HX_Rwall
     energyDynamics=energyDynamics[2],
     massDynamics=massDynamics[2],
     traceDynamics=traceDynamics[2],
+    allowFlowReversal=allowFlowReversal_tube,
     exposeState_a=exposeState_a_tube,
     exposeState_b=exposeState_b_tube,
     momentumDynamics=momentumDynamics[2],
     useInnerPortProperties=useInnerPortProperties_tube,
     useLumpedPressure=useLumpedPressure_tube,
+    use_slipMass=use_slipMass_tube,
     lumpPressureAt=lumpPressureAt_tube,
     m_flow_a_start=m_flow_a_start_tube,
     m_flow_b_start=m_flow_b_start_tube,
@@ -682,7 +692,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>For fouling or a wall of several layers, set <code>R_tubeWall</code>. It is the resistance of one tube in each volume, not that of all tubes.</li>
-<li>The wall has no balance, so <code>energyDynamics[3]</code> and <code>adiabaticDims</code> have no effect.</li>
+<li>The wall has no balance, so <code>energyDynamics[3]</code> has no effect.</li>
 </ul>
 </html>"));
 end GenericDistributed_HX_Rwall;

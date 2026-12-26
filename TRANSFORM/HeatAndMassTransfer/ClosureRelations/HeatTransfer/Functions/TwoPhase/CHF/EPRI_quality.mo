@@ -2,9 +2,9 @@ within TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.Two
 function EPRI_quality "EPRI | Critical quality | Rod bundles"
   input SI.HeatFlux q_flux "Local heat flux";
   input SI.HeatFlux q_avg "Average heat flux from the inlet to this point, used with nu = true";
-  input Real x_th "Local thermodynamic quality";
+  input Real x_th=0 "Deprecated: not used, removed in 2.0.0";
   input SItf.MassFlux G "Mass flux";
-  input SI.Pressure P_red "Reduced pressure (i.e., P/P_crit)";
+  input SItf.NonDim P_red "Reduced pressure (i.e., P/P_crit)";
   input SItf.NonDim K_g=1.0 "Grid spacer pressure loss coefficient, 1 for no correction";
   input Boolean cwall=false "= true to use the cold wall correction factor";
   input Boolean nu=false "= true to use the nonuniform heat flux correction factor";
@@ -12,7 +12,7 @@ function EPRI_quality "EPRI | Critical quality | Rod bundles"
 protected
   Real P[8]={0.5328,0.1212,1.6151,1.4066,-0.3040,0.4843,-0.3285,-2.0749} "EPRI Regressed Constants";
   // Convert from SI to English Units
-  Real G_en=abs(G)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
+  Real G_en=max(abs(G), 1)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
   // EPRI Defined Variables, for heat flux in MBtu/(ft^2.hr): 1 W/m^2 = 3.169983306e-7 MBtu/(ft^2.hr)
   Real A=P[1]*P_red^(P[2])*G_en^(P[5] + P[7]*P_red);
   Real C=P[3]*P_red^(P[4])*G_en^(P[6] + P[8]*P_red);

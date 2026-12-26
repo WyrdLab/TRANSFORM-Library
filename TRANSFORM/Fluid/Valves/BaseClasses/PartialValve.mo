@@ -10,8 +10,8 @@ partial model PartialValve "Base model for valves"
    annotation(Dialog(group = "Flow Coefficient"));
   parameter SI.Area Av(
     fixed=if CvData == Modelica.Fluid.Types.CvTypes.Av then true else false,
-    start=m_flow_nominal/(sqrt(rho_nominal*dp_nominal))*valveCharacteristic(
-        opening_nominal)) "Av (metric) flow coefficient"
+    start=m_flow_nominal/(sqrt(rho_nominal*dp_nominal))/max(valveCharacteristic(
+        opening_nominal), 0.001)) "Av (metric) flow coefficient"
    annotation(Dialog(group = "Flow Coefficient",
                      enable = (CvData==Modelica.Fluid.Types.CvTypes.Av)));
   parameter Real Kv = 0 "Kv (metric) flow coefficient [m3/h]"
@@ -149,6 +149,14 @@ initial equation
   elseif CvData == CvTypes.Cv then
     Av = Cv*Cv2Av "Unit conversion";
   end if;
+  assert(CvData <> CvTypes.Kv or abs(Kv) > Modelica.Constants.small, "The valve passes no fluid: CvData asks for Kv, but Kv is not given or zero",
+    AssertionLevel.warning);
+  assert(CvData <> CvTypes.Cv or abs(Cv) > Modelica.Constants.small, "The valve passes no fluid: CvData asks for Cv, but Cv is not given or zero",
+    AssertionLevel.warning);
+  // Only with the default rho_nominal: one that is given may be far from the start
+  assert(CvData <> CvTypes.OpPoint or abs(rho_nominal/Medium.density_pTX(Medium.p_default, Medium.T_default, Medium.X_default) - 1) > 1e-6
+    or (Medium.density(state_a) < 5*rho_nominal and Medium.density(state_a) > rho_nominal/5), "The valve is sized with rho_nominal, more than 5 times larger or smaller than the density of the fluid at its inlet. By default it is the density at the default pressure and temperature of the medium. Set rho_nominal to the density at the inlet at the nominal operating point.",
+    AssertionLevel.warning);
 equation
   // Isenthalpic state transformation (no storage and no loss of energy)
   port_a.h_outflow = inStream(port_b.h_outflow);
@@ -210,7 +218,7 @@ equation
 <li><code>Av</code>: metric coefficient, as an area in m<sup>2</sup></li>
 <li><code>Kv</code>: metric coefficient in m<sup>3</sup>/h</li>
 <li><code>Cv</code>: US coefficient in USG/min</li>
-<li><code>OpPoint</code>: calculated from the operating point <code>dp_nominal</code>, <code>m_flow_nominal</code>, <code>rho_nominal</code> and <code>opening_nominal</code>, and <code>p_nominal</code> in the compressible valves; set <code>rho_nominal</code> to the density at the inlet of the valve there, because it does not follow the other values</li>
+<li><code>OpPoint</code>: calculated from the operating point <code>dp_nominal</code>, <code>m_flow_nominal</code>, <code>rho_nominal</code> and <code>opening_nominal</code>, and <code>p_nominal</code> in the compressible valves; set <code>rho_nominal</code> to the density at the inlet of the valve there, because it does not follow the other values. A warning at the start says when the default is far from the density at the inlet</li>
 </ul>
 <p>With <code>Av</code>, <code>Kv</code> or <code>Cv</code>, <code>dp_nominal</code> and <code>m_flow_nominal</code> only set start values and the width of the smoothing around zero flow. The flow curve is smoothed below <code>dp_small</code>; increase it if a valve with a very low pressure drop causes numerical problems. The <a href=\"modelica://Modelica.Fluid.UsersGuide.ComponentDefinition.ValveCharacteristics\">User's Guide</a> of Modelica.Fluid explains <code>Kv</code> and <code>Cv</code> in detail.</p>
 <h4>Use</h4>

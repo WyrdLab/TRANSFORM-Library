@@ -48,7 +48,7 @@ equation
   port_b.h_outflow = (medium.h-(1-x_abs)*eta_sep*h_lsat)/(1-(1-x_abs)*eta_sep);
   // port_b.h_outflow = h_lsat + eta_sep*(h_vsat - h_lsat); // <- old simple version
   port_b.Xi_outflow = medium.Xi;
-  port_b.p = medium.p;
+  port_b.p = medium.p - medium.d*g_n*0.5*geometry.dheight;
   port_b.C_outflow = C;
 
   port_a.p = medium.p + medium.d*g_n*0.5*geometry.dheight;

@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.FittingsAndResistances.BaseClasses;
-partial model PartialResistance "Base class for flow resistances with the fluid state at port_a"
+partial model PartialResistance "Base class for flow resistances with the state of the arriving fluid"
   extends PartialResistanceInterface;
 
   Medium.ThermodynamicState state "Fluid state used for the properties";
@@ -15,6 +15,10 @@ partial model PartialResistance "Base class for flow resistances with the fluid 
       constrainedby SItf.Conversions.Functions.Pressure_Pa.BaseClasses.to
     "Unit for icon display" annotation (choicesAllMatching=true,Dialog(tab="Visualization"));
   Real dp_display = iconUnit(dp) "Pressure drop in the unit shown on the icon";
+protected
+  // A class that calculates the flow from dp modifies these two, so that no equation system arises
+  Real x_flow=m_flow "Quantity with the sign of the flow, chooses between the fluid at port_a and at port_b";
+  parameter Real x_flow_smooth=1e-6 "Value of x_flow below which the fluids at the two ports are blended";
 equation
 
   port_a.m_flow + port_b.m_flow = 0;
@@ -23,9 +27,9 @@ equation
   m_flow = port_a.m_flow;
 
   state = Medium.setState_phX(
-    port_a.p,
-    inStream(port_a.h_outflow),
-    inStream(port_a.Xi_outflow));
+    Modelica.Fluid.Utilities.regStep(x_flow, port_a.p, port_b.p, x_flow_smooth),
+    Modelica.Fluid.Utilities.regStep(x_flow, inStream(port_a.h_outflow), inStream(port_b.h_outflow), x_flow_smooth),
+    {Modelica.Fluid.Utilities.regStep(x_flow, inStream(port_a.Xi_outflow[i]), inStream(port_b.Xi_outflow[i]), x_flow_smooth) for i in 1:Medium.nXi});
 
   // Stream variables balance
   port_a.h_outflow = inStream(port_b.h_outflow);
@@ -48,10 +52,6 @@ equation
           visible=showDP)}), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Base of the simple resistances: the flow at the two ports is equal, no mass or energy is stored, and the enthalpy passes unchanged.</p>
-<h4>Assumptions and limits</h4>
-<ul>
-<li>The fluid properties are those of the fluid arriving at <code>port_a</code>, also when the flow goes from <code>port_b</code> to <code>port_a</code>. If the two sides differ in density, connect <code>port_a</code> where the fluid comes from.</li>
-</ul>
+<p>Base of the simple resistances: the flow at the two ports is equal, no mass or energy is stored, and the enthalpy passes unchanged. The fluid properties are those of the fluid that arrives, at <code>port_a</code> or, in reversed flow, at <code>port_b</code>.</p>
 </html>"));
 end PartialResistance;

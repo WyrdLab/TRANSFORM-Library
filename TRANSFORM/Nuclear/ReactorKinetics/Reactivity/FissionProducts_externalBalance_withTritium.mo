@@ -113,6 +113,9 @@ model FissionProducts_externalBalance_withTritium
   parameter Real[nTR,nTR] parents_TR=data_TR.parents
     "# of atoms of the row substance per decay of the column one"
     annotation (Dialog(tab="Tritium Balance"));
+  parameter Real[nTR,nTR] parentsA_TR=data_TR.parentsA
+    "# of atoms of the row substance per absorption in the column one"
+    annotation (Dialog(tab="Tritium Balance"));
   parameter SI.Area sigmasA_TR_start[nTR]=data_TR.sigmasA
     "Microscopic absorption cross-section"
     annotation (Dialog(tab="Tritium Balance"));
@@ -148,8 +151,24 @@ model FissionProducts_externalBalance_withTritium
     annotation (Dialog(
       tab="Outputs",
       enable=false));
+initial equation
+  // 1e20 1/(m2.s) is above the flux of any reactor in steady operation
+  assert(max(cat(1, {0}, sigmasA_start, sigmasA_TR_start, sigmasT_TR_start)) <= 0 or noEvent(max(phi) < 1e20),
+    "The neutron flux at the start is " + String(max(phi)) + " 1/(m2.s), more than any reactor has in steady operation. It is the fission power over w_f*SigmaF*Vs: check SigmaF_start and Vs, whose defaults are for no particular reactor.",
+    AssertionLevel.warning);
 equation
   assert(nTR == 0 or iH3 > 0, "The tritium made from the contributors of Data_TR (mC_gens_H3) is lost: Data has no fission product named 1-H-3 to take it. Choose fission product data with 1-H-3, such as fissionProducts_H3TeIXe_U235, or tritium_0 as Data_TR if tritium does not matter.",
+    AssertionLevel.warning);
+  assert(nC == 0 or noEvent(abs(sum(fissionSources) - 1) < 1e-3),
+    "The shares in fissionSources_start + dfissionSources add up to " + String(sum(fissionSources)) + ", not to 1: the amounts of the fission products are wrong by this factor.",
+    AssertionLevel.warning);
+  for k in 1:nFS loop
+    assert(nC == 0 or noEvent(abs(fissionSources[k]) <= 0 or abs(sum(fissionTypes[k, :]) - 1) < 1e-3),
+      "The shares in row " + String(k) + " of fissionTypes_start + dfissionTypes add up to " + String(sum(fissionTypes[k, :])) + ", not to 1: the amounts of the fission products are wrong.",
+      AssertionLevel.warning);
+  end for;
+  assert(noEvent(abs(sum(SF_Q_fission) - 1) < 1e-3),
+    "The shares in SF_Q_fission add up to " + String(sum(SF_Q_fission)) + ", not to 1: the volumes together get another power than Q_fission.",
     AssertionLevel.warning);
   for i in 1:nV loop
     phi[i] =Q_fission*SF_Q_fission[i]/(w_f*SigmaF)/Vs[i];
@@ -166,7 +185,8 @@ equation
   for i in 1:nV loop
     for j in 1:nTR loop
        mC_gens_TR[i, j] =-lambdas_TR[j]*mCs_TR[i, j] + sum(lambdas_TR .* mCs_TR[
-        i, :] .* parents_TR[j, :]) - (sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i,
+        i, :] .* parents_TR[j, :]) + sum(sigmasA_TR .* mCs_TR[i, :] .*
+        parentsA_TR[j, :])*phi[i] - (sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i,
         j]*Q_fission*SF_Q_fission[i]/(w_f*SigmaF)/Vs[i];
       rhos_TR[i,j] =-(sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i, j]/(nu_bar*
         SigmaF)/Vs[i]*SF_Q_fission[i];

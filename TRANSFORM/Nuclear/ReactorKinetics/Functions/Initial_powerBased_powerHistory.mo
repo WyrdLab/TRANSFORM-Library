@@ -2,7 +2,7 @@ within TRANSFORM.Nuclear.ReactorKinetics.Functions;
 function Initial_powerBased_powerHistory
   "Precursor power and decay heat energy after a power history"
   // Source: TRACE Manual
-  input SI.Power[:,2] history "Power history up to the start of the run, rows of {time, power}";
+  input Real[:,2] history "Power history up to the start of the run, rows of {time in s, power in W}";
   input SItf.InverseTime[:] lambdas
     "Decay constants for each precursor group";
   input SItf.NonDim[size(lambdas, 1)] alphas
@@ -64,7 +64,8 @@ algorithm
     end if;
   end if;
   for i in 1:nT - 1 loop
-    dt := max(0, t[i + 1] - t[i]);
+    assert(t[i + 1] >= t[i], "Power history: the times must not fall, but " + String(t[i + 1]) + " s follows " + String(t[i]) + " s");
+    dt := t[i + 1] - t[i];
     P0 := Q_fission[i];
     if includeDH then
       A := 0;
@@ -125,7 +126,7 @@ der(Es) = efs*P - lambdas_dh*Es</pre>
 <p>with the fission power <code>P</code>. The decay heat is <code>lambdas_dh*Es</code>.</p>
 <h4>Use</h4>
 <ul>
-<li>The times must not fall: a row with an earlier time than the one before it gets no duration, without a message. For a step in power give two rows with the same time.</li>
+<li>The times must not fall, or the run stops with a message. For a step in power give two rows with the same time.</li>
 <li>The history starts from <code>Cs_0</code> and <code>Es_0</code>. If these are zero, let it begin long before the time of interest, compared with the slowest group.</li>
 <li>With <code>includeDH = true</code> the power of the history is fission power and decay heat together. A power below the decay heat stops the run with a message.</li>
 </ul>

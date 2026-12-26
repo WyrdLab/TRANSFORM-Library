@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.FittingsAndResistances.Examples;
-model Buoyancy_Test
+model Buoyancy_Test "Hot gas that rises between two vessels, from four models"
   import TRANSFORM;
   extends TRANSFORM.Icons.Example;
 package Medium = Modelica.Media.IdealGases.SingleGases.He;
@@ -25,7 +25,8 @@ package Medium = Modelica.Media.IdealGases.SingleGases.He;
     T=873.15,
     nPorts=4,
     redeclare package Medium = Medium,
-    p=100000) annotation (Placement(transformation(
+    p=sink.p + Medium.density_pTX(sink.p, sink.T, Medium.X_default)*Modelica.Constants.g_n*len.k)
+    "Pressure under a column of the cold gas, so that the hot gas in the pipes rises" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={0,-70})));
@@ -34,7 +35,8 @@ package Medium = Modelica.Media.IdealGases.SingleGases.He;
         TRANSFORM.Fluid.ClosureRelations.Geometry.Models.PipeLossResistance.Circle (
         dimension_avg=dim.k,
         dlength=len.k,
-        angle=ang.k), redeclare package Medium = Medium)
+        angle=ang.k), redeclare package Medium = Medium,
+    m_flow_start=0.1)
                         annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,

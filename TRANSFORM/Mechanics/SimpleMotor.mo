@@ -3,7 +3,7 @@ model SimpleMotor
   "DC motor model (based on DriveLib model)"
   parameter Modelica.Units.SI.Resistance Rm=10 "Armature resistance";
   parameter Modelica.Units.SI.Inductance Lm=1 "Armature inductance";
-  parameter Real kT=1 "Torque constant [N.m/A], also the back voltage per speed [V.s/rad]";
+  parameter Real kT(unit="N.m/A")=1 "Torque constant, also the back voltage per speed in V.s/rad";
   parameter Modelica.Units.SI.Inertia Jm=10 "Rotor inertia";
   parameter Real dm(
     final unit="N.m.s/rad",
@@ -22,7 +22,7 @@ model SimpleMotor
         transformation(extent={{-20,30},{0,50}}, rotation=0)));
   Modelica.Electrical.Analog.Basic.RotationalEMF emf(k=kT) "Conversion of current to torque" annotation (
       Placement(transformation(extent={{0,-10},{20,10}}, rotation=0)));
-  Modelica.Blocks.Interfaces.RealInput inPort "Armature voltage [V]" annotation (Placement(
+  Modelica.Blocks.Interfaces.RealInput inPort(unit="V") "Armature voltage" annotation (Placement(
         transformation(extent={{-108,-10},{-90,10}}, rotation=0)));
   Modelica.Mechanics.Rotational.Components.Inertia J(J=Jm) "Rotor inertia" annotation (
       Placement(transformation(extent={{48,-10},{68,10}}, rotation=0)));

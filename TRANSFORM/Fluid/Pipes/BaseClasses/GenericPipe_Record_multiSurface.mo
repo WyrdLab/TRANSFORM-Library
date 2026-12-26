@@ -32,7 +32,7 @@ record GenericPipe_Record_multiSurface "Parameters that a pipe with a wall passe
   parameter SI.Temperature Ts_start[nV]=linspace_1D(
         T_a_start,
         T_b_start,nV) "Temperature" annotation (
-      Evaluate=true, Dialog(
+      Dialog(
       tab="Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start));
@@ -105,7 +105,7 @@ record GenericPipe_Record_multiSurface "Parameters that a pipe with a wall passe
   parameter SI.MassFlowRate[nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Initialization", group=
+      nV + 1) "Mass flow rates" annotation (Dialog(tab="Initialization", group=
          "Start Value: Mass Flow Rate"));
   // Pressure Loss Model
   replaceable model FlowModel =
@@ -143,6 +143,9 @@ record GenericPipe_Record_multiSurface "Parameters that a pipe with a wall passe
   parameter Boolean useInnerPortProperties=false
     "= true to take port properties for flow models from the volumes"
     annotation (Dialog(tab="Advanced",group="Parameters"), Evaluate=true);
+  parameter Boolean use_slipMass=false
+    "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
+    annotation (Dialog(tab="Advanced", group="Parameters"), Evaluate=true);
   parameter Boolean useLumpedPressure=false "= true to lump pressure states together"
     annotation (Dialog(tab="Advanced",group="Parameters"), Evaluate=true);
   parameter LumpedLocation lumpPressureAt=LumpedLocation.port_a
