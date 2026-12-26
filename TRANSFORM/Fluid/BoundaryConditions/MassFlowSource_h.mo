@@ -28,10 +28,10 @@ model MassFlowSource_h
        quantity=Medium.extraPropertiesNames)=fill(0, Medium.nC)
     "Fixed values of trace substances"
     annotation (Dialog(enable = (not use_C_in) and Medium.nC > 0));
-  Modelica.Blocks.Interfaces.RealInput m_flow_in     if use_m_flow_in
+  Modelica.Blocks.Interfaces.RealInput m_flow_in(unit="kg/s") if use_m_flow_in
     "Prescribed mass flow rate going out of the fluid port"
     annotation (Placement(transformation(extent={{-120,60},{-80,100}})));
-  Modelica.Blocks.Interfaces.RealInput h_in              if use_h_in
+  Modelica.Blocks.Interfaces.RealInput h_in(unit="J/kg") if use_h_in
     "Prescribed fluid specific enthalpy"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}}), iconTransformation(extent={{-140,20},{-100,60}})));
   Modelica.Blocks.Interfaces.RealInput X_in[Medium.nX](each unit="1")
