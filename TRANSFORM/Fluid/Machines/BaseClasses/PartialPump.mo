@@ -240,8 +240,10 @@ equation
       + String(eta) + ", for example at zero or reverse flow), and the shaft power follows from it. "
       + "Use a power characteristic (use_powerCharacteristic = true) or an efficiency curve with "
       + "positive values at these flows, or the pump Fluid.Machines.Pump_FourQuadrant.");
-    // Positive in both flow directions, as in PartialPump_nom
-    W = noEvent(abs(m_flow))/d_b*dp/eta;
+    // Positive in forward and in reverse flow, but the sign changes at -m_flow_small, not at zero flow: a pump
+    // on a shaft stays at zero flow after a trip only if a small reverse flow speeds the shaft up. With
+    // abs(m_flow) it would slow the shaft down, and rounding errors would end in full reverse flow
+    W = W_ideal/eta*Modelica.Fluid.Utilities.regStep(m_flow + m_flow_small, 1, -1, m_flow_small);
   end if;
   head = flowChar.head;
   dp = d_b*g_n*head;
