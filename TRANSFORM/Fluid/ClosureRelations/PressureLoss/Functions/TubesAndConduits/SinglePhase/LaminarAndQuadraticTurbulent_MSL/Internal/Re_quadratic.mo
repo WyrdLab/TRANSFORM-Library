@@ -6,7 +6,8 @@ function Re_quadratic "Reynolds number from which on friction is quadratic"
   input Real Delta "Relative roughness";
   output SI.ReynoldsNumber Re2 "Boundary between transition and turbulent regime";
 protected
-  Real a=Re1/(64*(2*Modelica.Math.log10(3.7/Delta))^2) "Quadratic over laminar loss at Re1";
+  // The limit of Delta: without roughness the calling functions stop with a message, but only after this declaration
+  Real a=Re1/(64*(2*Modelica.Math.log10(3.7/max(Delta, Modelica.Constants.eps)))^2) "Quadratic over laminar loss at Re1";
   Real w=sqrt(2) "Square root of the ratio of the slopes at Re2 and Re1";
 algorithm
   // The cubic polynomial between laminar loss 64*Re at Re1 and quadratic loss at Re2 rises everywhere if its mean slope s and
