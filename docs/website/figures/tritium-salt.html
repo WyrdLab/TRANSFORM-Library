@@ -1,0 +1,22 @@
+<svg id="trS" viewBox="0 0 760 320" role="img" aria-label="Tritium made per day in 10 tonnes of salt over 30 years"></svg>
+<div class="ctl"><label for="trX">Li-7 in the lithium: <b id="trXo"></b><input id="trX" type="range" min="-5" max="-3" step="0.1" value="-4.3"></label><label for="trF">Neutron flux: <b id="trFo"></b><input id="trF" type="range" min="17" max="18.7" step="0.1" value="18"></label></div>
+<p class="read" id="trO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const NA=6.02214076e23,Be=1e7/99.037*NA,yr=31557600,gd=86400*3.016/NA;
+/* g per day; Li-7 and Be-9 stay practically constant, He-6 decays at once */
+const rate=(x6,f)=>{const a=148.032e-28*f,s=3.63e-31*f*Be,c=148.026e-28*f*gd,L7=1e-31*f*2*Be*(1-x6)*gd;return{q:t=>c*(2*Be*x6*Math.exp(-a*t)+s/a*(1-Math.exp(-a*t)))+L7,end:c*s/a+L7,tau:1/a/yr}};window.tritium=rate;
+const sup=k=>String(k).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),flux=f=>{const k=Math.floor(Math.log10(f)+1e-9);return (f/10**k).toFixed(1)+'·10'+sup(k)};
+const n=x=>x>=10?x.toFixed(0):x>=1?x.toFixed(1):x>=.1?x.toFixed(2):x.toFixed(3);
+function draw(){const x6=Math.pow(10,+$('trX').value),f=Math.pow(10,+$('trF').value),r=rate(x6,f),s0=box('trS',320,320),x0=s0?56:66,w=s0?290:666,X=t=>x0+w*t/30,top=Math.max(r.q(0),r.end)*1.08,p=10**Math.floor(Math.log10(top/4)),g=[1,2,2.5,5,10].map(z=>z*p).find(z=>4*z>=top),Y=z=>270-226*z/(4*g),dg=Math.max(0,-Math.floor(Math.log10(g)+1e-9)+(Math.abs(g/p-2.5)<1e-6?1:0));let s='';
+ for(let k=0;k<=4;k++)s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(k*g)}" y2="${Y(k*g)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(k*g)+4}" text-anchor="end">${k?(k*g).toFixed(dg):0}</text>`;
+ for(let k=0;k<=3;k++)s+=`<text class="m" x="${X(10*k)}" y="296" text-anchor="${k===3?'end':'middle'}">${10*k}${k===3?' years':''}</text>`;
+ s+=`<text class="m" x="${x0}" y="24">Tritium from the salt, g per day</text>`;
+ let d='';for(let i=0;i<=300;i++){const t=30*(i/300)**2;d+=`${i?'L':'M'}${X(t).toFixed(1)} ${Y(r.q(t*yr)).toFixed(1)}`}
+ s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(r.end)}" y2="${Y(r.end)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/><text x="${x0+w}" y="${r.q(0)>r.end?Y(r.end)+(Y(r.end)>250?-9:18):Y(r.end)-9}" text-anchor="end">long run ${n(r.end)}</text>`;
+ $('trS').innerHTML=s;$('trXo').textContent=(100*(1-x6)).toFixed(4)+' %';$('trFo').textContent=flux(f)+' 1/(m²·s)';
+ $('trO').innerHTML=`At the start <b>${n(r.q(0))} g</b> per day, after 5 years <b>${n(r.q(5*yr))} g</b>, in the long run <b>${n(r.end)} g</b>. Li-6 moves to its balance with a time constant of <b>${r.tau.toFixed(1)} years</b>.`}
+$('trX').oninput=$('trF').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

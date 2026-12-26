@@ -1,0 +1,120 @@
+---
+title: Critical heat flux from the 2006 look-up table
+class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Utilities.Groeneveld2006LUT
+kind: correlation
+summary: This block reads the critical heat flux of water in a tube of 8 mm from a table over pressure, mass flux and quality. Eight optional factors correct it for the diameter, for rod bundles, for the heat flux distribution and for the direction of flow.
+limit: All correction factors are off by default. The result is then for a vertical tube of 8 mm, whatever your channel is.
+scope:
+  code: Printed table values and all eight factors, 70 and 100 bar
+  validation: No measurement compared yet beyond those behind the table
+not_applicable:
+  calculation: The block reads a table. Nothing is divided in space or time.
+none:
+  validation: The table was made from measurements in tubes [Groeneveld2007]. How well the table and the factors meet measurements is not shown here, and none has been compared yet.
+checks:
+- kind: code
+  what: "Factors 1 to 6, diameter 1 to 31 mm, 3000 to −1500 kg/(m²·s), quality 0 to 0.8"
+  reference: Table 3.3 of [IAEA2001], by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "Factor 7 for −200 kg/(m²·s), quality −0.2 to 1"
+  reference: Table 3.3 of [IAEA2001], by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow
+  vars: ["unitTests.x[1]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "Critical heat flux with factor 8 at 70 bar and a quality of 0.1, −500 to 500 kg/(m²·s)"
+  reference: Printed values of the table [Groeneveld2007] and the equation of factor 8 [IAEA2001], by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow
+  vars: ["unitTests.x[2]"]
+  page: heat-transfer-correlations
+- kind: code
+  what: "The same at 100 bar and −100 kg/(m²·s), quality −0.2 to 1, without and with factor 7"
+  reference: Printed values of the table [Groeneveld2007] and the equations of the factors [IAEA2001], by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  page: heat-transfer-correlations
+not_covered: |
+  - Measured critical heat fluxes, in tubes and in rod bundles.
+  - The table at other pressures than 70 and 100 bar, and between its points.
+  - Several factors at the same time, except 7 and 8.
+references:
+- {key: Groeneveld2007, text: "D. C. Groeneveld et al. *The 2006 CHF look-up table.* Nuclear Engineering and Design 237, 1909-1922, 2007. [doi:10.1016/j.nucengdes.2007.02.014](https://doi.org/10.1016/j.nucengdes.2007.02.014)"}
+- {key: IAEA2001, text: "*Thermohydraulic Relationships for Advanced Water Cooled Reactors.* IAEA-TECDOC-1203, International Atomic Energy Agency, 2001. Section 3.5 and Table 3.3. [PDF](https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf)"}
+---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| Critical heat flux of water, with the corrections you turn on | `Groeneveld2006LUT` |
+| One correction factor alone, in a model of your own | `K_1` to `K_8`: `K_1`, `K_2`, `K_3`, `K_4`, `K_5`, `K_6`, `K_7`, `K_8` |
+| A pipe in which the heat flux decides where boiling ends | [Alphas_TwoPhase_3Region_CHFtransition](../../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html), which uses the table without factors |
+| Rod bundles by a correlation, or dryout quality in tubes | [EPRI_flux and others](../../Functions/TwoPhase/CHF/EPRI_flux.html) |
+
+## Equations
+
+$$q_{crit} = q_{table}(|G|, x, p)\; K_1 K_2 K_3 K_4 K_5 K_6 K_7$$
+
+$G$ is the mass flux, $x$ the thermodynamic quality and $p$ the pressure. The element `use_Ks[i]` turns factor $i$ on; a factor that is off is 1. From [IAEA2001], with $x$ between 0 and 1:
+
+| Factor | Corrects for | Value |
+| --- | --- | --- |
+| 1 | Hydraulic diameter $D$ | $\sqrt{0.008/D}$ from 2 to 25 mm, 0.57 above |
+| 2 | Rods of diameter $d$ and pitch $P$ | $\left(0.5 + 2 (P - d)/d\right) e^{-x^{1/3}/2}$, at most 1 |
+| 3 | Spacer at the distance $L_{sp}$ upstream | $1 + 1.5 \sqrt{K_g}\, (\lvert G \rvert/1000)^{0.2}\, e^{-0.1 L_{sp}/D}$ |
+| 4 | Heated length $L$, from $5 D$ on | $\exp\left((D/L)\, e^{2 \varepsilon}\right)$ |
+| 5 | Heat flux that changes along the channel | $q_{local}/q_{BLA}$ for $x > 0$ |
+| 6 | Heat flux that changes across the bundle | $q_{mean}/q_{max}$ for $x > 0$ |
+| 7 | Horizontal flow | $1 - e^{-\sqrt{T_1/3}}$ |
+| 8 | Slow flow downward | See below |
+
+$$\varepsilon = \frac{x \rho_l}{x \rho_l + (1-x) \rho_v}, \qquad T_1 = \left(\frac{1-x}{1-\varepsilon}\right)^2 \frac{f_L\, G^2}{g\, D\, \rho_l (\rho_l - \rho_v) \sqrt{\varepsilon}}$$
+
+$\varepsilon$ is the void fraction when both phases have the same speed, $\rho_l$ and $\rho_v$ are the densities at saturation. $K_g$ is the loss coefficient of the spacer, $f_L$ the friction factor of the channel. $q_{BLA}$ is the average heat flux from the point of saturation to the place of interest.
+
+**Factor 8** acts for $-400 < G < 0$ kg/(m²·s) and $x \ge 0$. It replaces the table value by a straight line between the table and pool boiling:
+
+$$\frac{|G|}{400}\, q_{table}(|G|, x, p) + \left(1 - \frac{|G|}{400}\right) K_8\, q_{table}(0, 0, p), \qquad K_8 = (1 - \varepsilon)\, C_1$$
+
+$C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon + (1-\varepsilon) \rho_l/\rho_v)$ above.
+
+## Assumptions and limits
+
+| Quantity | Range | Outside |
+| --- | --- | --- |
+| Pressure | 1 to 210 bar | The table goes on in a straight line, without a warning |
+| Mass flux | 0 to 8000 kg/(m²·s), up or down | The same |
+| Thermodynamic quality | −0.5 to 1 | The same below. Above 1 the result is 0 |
+| Diameter, factor 1 | From 2 mm | Factor 1, which is half its value just above 2 mm. Not usable |
+| Length, factor 4 | From five diameters | Factor 1 |
+
+- **Water only.**
+- **The factors are approximations.** The source calls 2 and 6 tentative. It says that factor 1 has not been confirmed for the channels of a bundle, and that factor 3 was tested for few spacers [IAEA2001].
+- **Factor 4 is not used when factor 3 is on,** because the spacer factor already holds the effect of the length.
+- **Factor 7** takes the void fraction above; the source takes one from another correlation. Without flow the factor is 0 as soon as there is steam.
+- **Factor 8 makes steps,** at a quality of 0 and where the flow turns upward. At 70 bar and −100 kg/(m²·s) the step at a quality of 0 is 24 %.
+
+## Use
+
+{{figure chf-table | Critical heat flux of the table against the quality. The solid line is the value for a tube of 8 mm, the dashed line includes factor 1 for the diameter set here.}}
+
+- **Connect** `P`, `x_th` and `G` as signals or set them by equations. `y` is the critical heat flux in W/m². The library SDF, which reads the table, must be installed.
+- **Tube of another diameter:** turn on factor 1. For a short heated length also factor 4.
+- **Rod bundle:** factors 1, 2 and 3, and 5 and 6 when the heat flux is uneven. `Pitch` and `D_htr` are the distance and the diameter of the rods, `D_hyd` is the hydraulic diameter of the channel between them.
+- **`L_sp` is the distance to the last spacer upstream,** not the distance between two spacers.
+- **Use the thermodynamic quality.** It is negative in subcooled water.
+- **Margin:** the block compares at given flow and quality. More power also raises the quality, so the power at which the wall becomes critical is less than $q_{crit}/q$ times the actual one.
+
+## Example
+
+Critical heat flux at 70 bar and 2000 kg/(m²·s) in a vertical tube of 10 mm that is heated over 3 m, while the quality rises from 0 to 0.3.
+
+{{code critical-heat-flux-table.mo}}
+
+It falls from 4.781 to 2.342 MW/m². At a quality of 0.3 the table gives 2.566 MW/m², factor 1 is 0.894 and factor 4 is 1.020.
+
+## Implementation
+
+Between its points the table is read with Akima interpolation, a smooth curve through the points in each direction. At the points the result is the printed value.
