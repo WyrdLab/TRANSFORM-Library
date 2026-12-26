@@ -599,6 +599,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.ClosureModels`: a warning if a model of a diffusion, Henry's law or Sieverts' law coefficient has `use_RecordData = false` and no coefficient is entered, so that nothing diffuses or dissolves. `MassDiffusionCoefficient.Models.PowerLawTemperature` has `use_RecordData = false` by default. Results do not change.
 
+- `Media.ClosureModels.SievertsLawCoefficient.Models.ArrheniusEquation`, row 12 (hydrogen in aluminium): `kS0` is 0.0232 mol of H2 per m3 and Pa^0.5, before 0.046, twice as much, as if atoms were counted. Test: `TRANSFORMTest.Media.SolubilityInMetals`. Upgrade: nothing to change in models; with `iTable = 12` the dissolved amount halves. No model of the library uses this row.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added

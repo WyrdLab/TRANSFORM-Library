@@ -19,7 +19,7 @@ model ArrheniusEquation "Sieverts' law | Arrhenius | kS0*exp(-(deltaH/(R*T))^bet
   parameter Real betas[nC]=fill(beta, nC) "Exponent of deltaH/(R*T) for each substance";
   TRANSFORM.Blocks.DataTable data(table=[0.758,15700; 0.427,13900; 7.59,26700;
         1.98,28500; 0.517,17500; 1.98,23100; 1.84,17200; 0.137,31200; 0.953,
-        10700; 0.955,26700; 0.019,-19200; 0.046,39700; 0.138,-29000; 0.436,
+        10700; 0.955,26700; 0.019,-19200; 0.0232,39700; 0.138,-29000; 0.436,
         28600; 0.266,6900; 0.564,15800; 0.792,38900; 34000,35800; 3.3,37400;
         0.258,56700; 1.49,101000; 0.207,46000; 77.9,99400; 0.0189,16800; 5900,
         96600; 1,0])
@@ -58,7 +58,7 @@ equation
 <tr><td>9</td><td>H2_Ni</td><td>0.953</td><td>10700</td><td>[Tanabe1984]</td></tr>
 <tr><td>10</td><td>H2_gammaFe</td><td>0.955</td><td>26700</td><td>[Tanabe1984]</td></tr>
 <tr><td>11</td><td>H2_Graphite</td><td>0.019</td><td>-19200</td><td>[Causey2012]</td></tr>
-<tr><td>12</td><td>H2_Aluminum</td><td>0.046</td><td>39700</td><td>[Causey2012]</td></tr>
+<tr><td>12</td><td>H2_Aluminum</td><td>0.0232</td><td>39700</td><td>[Causey2012]</td></tr>
 <tr><td>13</td><td>H2_Vanadium</td><td>0.138</td><td>-29000</td><td>Veleckis and Edwards (1969), quoted in [Fuerst2025, Table II]</td></tr>
 <tr><td>14</td><td>H2_RAFM_Steels</td><td>0.436</td><td>28600</td><td>[Causey2012]</td></tr>
 <tr><td>15</td><td>H2_Austenitic_StainlessSteel</td><td>0.266</td><td>6900</td><td>[Causey2012]</td></tr>
@@ -75,11 +75,13 @@ equation
 <tr><td>26</td><td>Constant</td><td>1</td><td>0</td><td>-</td></tr>
 </table>
 <p><code>kS0</code> counts moles of H2, not of atoms.</p>
+<p>Row 12 gives 2.6e-6 mol/(m3.MPa^0.5) at 298 K. The largest of the values reviewed in [SanMarchi2007] is about 2.5e-6; others are much smaller.</p>
 <p>Row 13: hydrogen in vanadium does not follow Sieverts' law exactly. In the measurements of [Charlot1972, Figure 5] from 1073 to 1273 K the coefficient rises with the content. Row 13 fits them within about 20 % up to 10 ppm of hydrogen by weight and is 35 to 40 % too low at 50 to 185 ppm.</p>
 <h4>References</h4>
 <p>[Tanabe1984] Tanabe, T., Yamanishi, Y., Sawada, K. and Imoto, S. <i>Hydrogen Transport in Stainless Steels</i>. Journal of Nuclear Materials 122 &amp; 123, 1568-1572, 1984.</p>
 <p>[Causey2012] Causey, R. A., Karnesky, R. A. and San Marchi, C. <i>Tritium Barriers and Tritium Diffusion in Fusion Reactors</i>. In: Konings, R. J. M. (Ed.), Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012.</p>
 <p>[Charlot1972] Charlot, L. A., Johnson, A. B. and Westerman, R. E. <i>Solubilities and Diffusivities of Hydrogen Isotopes in Niobium, Niobium-Zirconium Alloys, and Vanadium at High Temperatures</i>. BNWL-SA-4473, 1972. https://doi.org/10.2172/4573375.</p>
 <p>[Fuerst2025] Fuerst, T. F. et al. <i>Deuterium Extraction from Helium with a Vanadium Vacuum Permeator: Commissioning of the Tritium Extraction eXperiment</i>. INL/JOU-24-80797, 2025. https://www.osti.gov/biblio/3017295.</p>
+<p>[SanMarchi2007] San Marchi, C. <i>Technical Reference on Hydrogen Compatibility of Materials: Aluminum Alloys, Non-Heat Treatable Alloys: Pure Aluminum (code 3001)</i>. SAND2007-0458P, 2007. https://www.osti.gov/biblio/1724464.</p>
 </html>"));
 end ArrheniusEquation;
