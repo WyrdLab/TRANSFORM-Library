@@ -217,7 +217,8 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
         r_outer=wall_2.geometry.r_inner + sum(geometry.drs_2)/geometry.nZ,
         drs=geometry.drs_2,
         dzs=geometry.dzs_2,
-        r_inner=wall.geometry.r_outer),
+        r_inner=wall.geometry.r_outer,
+        rs_inner=rs_inner_wall_2),
     redeclare model InternalHeatModel = InternalHeatModel_wall_2,
     redeclare package Material = Material_2,
     exposeState_a1=true) "Second (outer) wall"
@@ -245,11 +246,16 @@ model GenericPipe_withWallx2 "Pipe model with two concentric walls, 2-D conducti
     "Contact resistance between the walls, per area" annotation(Dialog(tab="Advanced"));
   input SI.ThermalInsulance dRc_pps[geometry.nZ]=zeros(geometry.nZ) "Change in Rc_pps" annotation(Dialog(group="Inputs",tab="Advanced"));
   final parameter Boolean idealContact = if sum(Rc_pps) < Modelica.Constants.eps then true else false "= true if the walls touch without contact resistance";
+  SI.Length rs_inner_wall_2[geometry.nZ] "Inner radii of the second wall, the outer ones of the first";
   Interfaces.FluidPort_State fluidPorts[size(iVs, 1)](redeclare each package Medium = Medium)
     "Side fluid ports at the volume states"
     annotation (Placement(visible=size(iVs, 1) > 0, transformation(extent={{-6,-110},{14,-90}}),
         iconTransformation(extent={{30,40},{50,60}})));
 equation
+  // An equation, not a binding with an iterator, with which the wall can lose its start temperatures
+  for k in 1:geometry.nZ loop
+    rs_inner_wall_2[k] = geometry.r_inner + sum(geometry.drs[:, k]);
+  end for;
   // Only one connection allowed to a port to avoid unwanted ideal mixing. The connection to the inner pipe
   // counts as one, and the inner pipe's own check sees only that one.
   for q in 1:size(iVs, 1) loop
