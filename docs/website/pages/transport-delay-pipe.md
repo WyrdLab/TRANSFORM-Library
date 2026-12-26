@@ -97,5 +97,5 @@ The outlet steps to 40 °C at 41.2 s. By hand, the delay is 992.3 kg/m³ · 3.14
 
 - **Transport:** the Modelica operator `spatialDistribution` keeps the profile, separately for the enthalpy and each substance.
 - **Output steps:** in OpenModelica the outlet value is that of one step before, of the output or of the solver. Keep the output step short compared with the delay.
-- **Flow that turns:** in OpenModelica 1.27 the run can stop when the flow turns after it has flushed the pipe many times, or near rest. The operator does so by itself. Use Dymola or a [`GenericPipe_MultiTransferSurface`](GenericPipe_MultiTransferSurface.html) with many volumes for such a case.
+- **Flow that turns:** in OpenModelica 1.27 the run can stop when the flow turns after it has flushed the pipe many times, or near rest. Just after a turn, the value that leaves at a port can also be wrong by orders of magnitude at a single output point, while the run goes on correctly. Both come from OpenModelica's operator and depend on the tolerance; another one, such as 1e-8, can help. Or use Dymola or a [`GenericPipe_MultiTransferSurface`](GenericPipe_MultiTransferSurface.html) with many volumes for such a case.
 - **Near zero flow** the model blends the properties of the fluids at the two ends, within `m_flow_smooth` (0.001 kg/s) of zero. Reduce it if your normal flow is that small.

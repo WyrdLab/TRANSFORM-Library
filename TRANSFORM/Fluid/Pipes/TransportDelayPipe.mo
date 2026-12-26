@@ -230,7 +230,7 @@ equation
 <li>The mass in the pipe is constant: the two ports have the same mass flow rate at any time, also while the density changes.</li>
 <li>The fluid exchanges no heat with a wall, and friction and gravity use the state of the inflowing fluid for the whole pipe.</li>
 <li>The pipe has no start values of its own: at the start its contents change linearly between what arrives at the two ports. The outlet therefore starts with the temperature of the component behind it.</li>
-<li>In OpenModelica 1.27 the simulation can stop when the flow turns after it has flushed the pipe many times, or near rest. The operator <code>spatialDistribution</code> does so there by itself.</li>
+<li>In OpenModelica 1.27 the simulation can stop when the flow turns after it has flushed the pipe many times, or near rest. Just after a turn, the values that leave at a port can also be wrong by orders of magnitude at a single output point; the simulation goes on correctly. Both come from the operator <code>spatialDistribution</code> itself and depend on the tolerance: another one, such as 1e-8, can help.</li>
 </ul>
 </html>"));
 end TransportDelayPipe;
