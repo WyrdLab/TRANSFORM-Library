@@ -136,7 +136,7 @@ equation
         TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_MSLDetailed.dp_MFLOW(
         IN_con,
         IN_var,
-        dps_fg - {g_n*dheights[i]*ds_a[i] for i in 1:nFM},
+        dps_fg - {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM},
         dp_small/(nFM)), simplified=m_flow_nominal/max(abs(dp_nominal), dp_small)*(dps_fg - g_n*
         dheights*d_nominal));
     else
@@ -145,7 +145,7 @@ equation
         IN_con,
         IN_var,
         m_flows,
-        m_flow_small) + {g_n*dheights[i]*ds_a[i] for i in 1:nFM}, simplified=
+        m_flow_small) + {g_n*dheights[i]*(if use_d_nominal then d_nominal else ds[i]) for i in 1:nFM}, simplified=
         max(abs(dp_nominal), dp_small)/m_flow_nominal*m_flows + g_n*dheights*d_nominal);
     end if;
   else
