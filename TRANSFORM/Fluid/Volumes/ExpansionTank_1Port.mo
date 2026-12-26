@@ -43,14 +43,14 @@ model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
   SI.Length level(start=level_start, stateSelect=StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
-  SI.Mass m "Liquid mass";
-  SI.InternalEnergy U "Liquid internal energy";
+  SI.Mass m(start=m_start) "Liquid mass";
+  SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
     "Liquid specific enthalpy";
   Medium.AbsolutePressure p(start=p_start) "Bottom pressure";
-  SI.Mass mXi[Medium.nXi] "Species mass";
+  SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=Medium.reference_X[1:Medium.nXi])
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
     "Trace substance mass-specific value";
@@ -93,6 +93,9 @@ model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
   parameter SI.Length dheight = 0 "Height of the tank bottom above the port";
 protected
+  // A tool may take m, U and mXi as states instead of level, h and Xi: they need the same start.
+  final parameter Medium.ThermodynamicState state_start=Medium.setState_phX(p_start, h_start, X_start) "State of the liquid at the start";
+  final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 initial equation

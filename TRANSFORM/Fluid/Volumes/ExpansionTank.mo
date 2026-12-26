@@ -43,14 +43,14 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
   SI.Length level(start=level_start, stateSelect=StateSelect.prefer)
     "Liquid level";
   SI.Volume V "Liquid volume";
-  SI.Mass m "Liquid mass";
-  SI.InternalEnergy U "Liquid internal energy";
+  SI.Mass m(start=m_start) "Liquid mass";
+  SI.InternalEnergy U(start=m_start*Medium.specificInternalEnergy(state_start)) "Liquid internal energy";
   Medium.SpecificEnthalpy h(start=h_start, stateSelect=StateSelect.prefer)
     "Liquid specific enthalpy";
   Medium.AbsolutePressure p(start=p_start) "Bottom pressure";
-  SI.Mass mXi[Medium.nXi] "Species mass";
+  SI.Mass mXi[Medium.nXi](start=m_start*X_start[1:Medium.nXi]) "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
-  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=Medium.reference_X[1:Medium.nXi])
+  SI.MassFraction Xi[Medium.nXi](each stateSelect=StateSelect.prefer, start=X_start[1:Medium.nXi])
     "Structurally independent mass fractions";
   SItf.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then StateSelect.default else StateSelect.prefer, start=C_start)
     "Trace substance mass-specific value";
@@ -64,8 +64,8 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
     redeclare package Medium = Medium,
     m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
     h_outflow(start=h_start),
-    p(start=Medium.density(Medium.setState_phX(p_start, h_start))*g_n_start*
-          level_start + p_start))
+    p(start=Medium.density(Medium.setState_phX(p_start, h_start, X_start))*
+          g_n_start*level_start + p_start))
     "Fluid port a at the tank bottom (design inlet)"
     annotation (Placement(transformation(extent={{-90,-70},{-50,-30}}, rotation=
            0), iconTransformation(extent={{-80,-70},{-60,-50}})));
@@ -73,8 +73,8 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
     redeclare package Medium = Medium,
     m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     h_outflow(start=h_start),
-    p(start=Medium.density(Medium.setState_phX(p_start, h_start))*g_n_start*
-          level_start + p_start))
+    p(start=Medium.density(Medium.setState_phX(p_start, h_start, X_start))*
+          g_n_start*level_start + p_start))
     "Fluid port b at the tank bottom (design outlet)"
     annotation (Placement(transformation(extent={{50,-70},{90,-30}}, rotation=0),
         iconTransformation(extent={{60,-70},{80,-50}})));
@@ -99,6 +99,9 @@ model ExpansionTank "Expansion tank model with cover gas and two ports"
   // Visualization
   parameter Boolean showName = true "= true to show the component name on the icon" annotation(Dialog(tab="Visualization"));
 protected
+  // A tool may take m, U and mXi as states instead of level, h and Xi: they need the same start.
+  final parameter Medium.ThermodynamicState state_start=Medium.setState_phX(p_start, h_start, X_start) "State of the liquid at the start";
+  final parameter SI.Mass m_start=(V0 + A*level_start)*Medium.density(state_start) "Mass at the start";
   SI.HeatFlowRate Q_flow_internal;
   SItf.ExtraPropertyFlowRate mC_flow_internal[Medium.nC];
 initial equation
