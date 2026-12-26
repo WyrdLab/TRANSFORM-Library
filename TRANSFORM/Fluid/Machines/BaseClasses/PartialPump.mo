@@ -240,7 +240,8 @@ equation
       + String(eta) + ", for example at zero or reverse flow), and the shaft power follows from it. "
       + "Use a power characteristic (use_powerCharacteristic = true) or an efficiency curve with "
       + "positive values at these flows, or the pump Fluid.Machines.Pump_FourQuadrant.");
-    W = W_ideal/eta;
+    // Positive in both flow directions, as in PartialPump_nom
+    W = noEvent(abs(m_flow))/d_b*dp/eta;
   end if;
   head = flowChar.head;
   dp = d_b*g_n*head;
