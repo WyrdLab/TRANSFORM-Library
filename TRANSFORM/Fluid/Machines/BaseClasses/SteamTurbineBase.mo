@@ -229,7 +229,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true,showName))}),
     Documentation(info="<html>
-<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>. Below the shaft speed <code>omega_small</code> it falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. A shaft that turns backward is braked, and its power heats the fluid.</p>
+<p>Base of <code>SteamTurbine</code>: ports, shaft, start values and the energy balance. An extending model adds one equation, for the mass flow rate; the efficiency comes from <code>Eta_wetSteam</code>. Below the shaft speed <code>omega_small</code> it falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. With forward flow, a shaft that turns backward is braked, and its power heats the fluid.</p>
 </html>",
       revisions="<html>
 <ul>

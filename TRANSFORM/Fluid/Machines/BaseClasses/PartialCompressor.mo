@@ -97,7 +97,7 @@ partial model PartialCompressor "Base model for compressors"
 
 protected
   // 1/omega above omega_small. Below it a parabola of the same value and slope that is 0 at rest: the torque
-  // always acts against the rotation
+  // acts against the rotation while the compressor raises the pressure
   Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/omega else omega*(3 - 2*abs(omega)/
       omega_small)/omega_small^2) "Torque of the compressor over its full power";
 

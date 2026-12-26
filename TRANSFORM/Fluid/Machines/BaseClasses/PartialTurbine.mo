@@ -200,7 +200,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true, showName))}),
     Documentation(info="<html>
-<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. Below the shaft speed <code>omega_small</code> the efficiency falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. A shaft that turns backward is braked, and its power heats the fluid. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
+<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. Below the shaft speed <code>omega_small</code> the efficiency falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. With forward flow, a shaft that turns backward is braked, and its power heats the fluid. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
 </html>", revisions="<html>
 <ul>
 <li><i>20 Apr 2005</i>
