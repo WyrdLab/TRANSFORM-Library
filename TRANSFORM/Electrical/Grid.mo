@@ -2,12 +2,18 @@ within TRANSFORM.Electrical;
 model Grid "Grid whose frequency depends on the power it receives"
   parameter SI.Frequency f_nominal=60 "Frequency without power flow";
   parameter SI.Power Q_nominal "Nominal power of the grid, reference of droop";
-  parameter Real droop=Modelica.Constants.eps "Relative rise of the frequency when port.W = Q_nominal";
+  parameter Real droop=0 "Relative rise of the frequency when port.W = Q_nominal, 0 for a fixed frequency"
+    annotation (Evaluate=true);
   TRANSFORM.Electrical.Interfaces.ElectricalPowerPort_State port "Connection to the grid" annotation (
       Placement(transformation(extent={{-114,-14},{-86,14}}, rotation=0),
         iconTransformation(extent={{-110,-10},{-90,10}})));
 equation
-  port.f = f_nominal + droop*f_nominal*port.W/Q_nominal;
+  // Without droop the power must not appear here: solved for port.W, a very small droop gives only rounding errors.
+  if abs(droop) <= Modelica.Constants.eps then
+    port.f = f_nominal;
+  else
+    port.f = f_nominal + droop*f_nominal*port.W/Q_nominal;
+  end if;
   annotation (defaultComponentName="grid",
                    Icon(graphics={
         Rectangle(
@@ -63,6 +69,6 @@ equation
               fillColor={255,255,255},
               fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
-<p>Grid that takes up or supplies any amount of power. Its frequency is <code>f_nominal</code> while no power flows, and higher by the fraction <code>droop</code> while it receives <code>Q_nominal</code>.</p>
+<p>Grid that takes up or supplies any amount of power. Its frequency is <code>f_nominal</code> while no power flows, and higher by the fraction <code>droop</code> while it receives <code>Q_nominal</code>. With <code>droop = 0</code> (default) the frequency is fixed, as with <a href=\"modelica://TRANSFORM.Electrical.Sources.FrequencySource\">FrequencySource</a>, and so is the speed of every generator connected to it.</p>
 </html>"));
 end Grid;
