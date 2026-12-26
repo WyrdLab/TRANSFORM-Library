@@ -2,8 +2,8 @@ within TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D;
 model StandardPipe "StandardPipe | Uses NPS Schedules"
   replaceable model NPS =
       TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.NPS_6
-  constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.PartialNPSrecord     annotation(Dialog(group="Geometry"),choicesAllMatching=true);
-  NPS nps;
+  constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.PartialNPSrecord "Nominal pipe size, by its metric name"     annotation(Dialog(group="Geometry"),choicesAllMatching=true);
+  NPS nps "Diameters and wall thickness of the pipe size";
 
   input SI.Length length = 1.0 "Pipe length"
     annotation (Dialog(group="Inputs"));

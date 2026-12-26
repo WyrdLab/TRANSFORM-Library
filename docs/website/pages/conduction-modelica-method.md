@@ -1,0 +1,94 @@
+---
+title: Heat conduction built from volumes and resistances (older models)
+class: TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Conduction_1D
+kind: component
+summary: These older models join lumped volumes and plane resistances into a wall, a cylinder or a sphere. They give the temperature of each volume. They stay in the library for existing models.
+limit: Take `DiscritizedModels.Conduction_1D` to `Conduction_3D` for a new model. In `Conduction_12D` and `Conduction_123D` only dimension 1 conducts until you set `use_dim2` and `use_dim3`.
+scope:
+  code: Plates, blocks, layers of steel, stored heat
+  calculation: No refinement recorded
+  validation: No measurement compared yet
+none:
+  calculation: No refinement has been recorded. The step from volume to volume is that of the default method of [`Conduction_1D`](../Conduction_1D.html), where a figure shows the error for a heated wall. Repeat your run with twice the volumes and compare.
+  validation: No measurement has been compared yet.
+checks:
+- kind: code
+  what: "Temperatures of a profile that fades in a plate of 4 x 3 and 8 x 6 volumes and in a block of 3 x 2 x 4 and 4 x 4 x 6, `Conduction_12D` and `Conduction_123D`"
+  reference: Exact solution on the same volumes
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: conduction-closures
+- kind: code
+  what: "Heat flow and temperature in three parallel steel walls with unequal layers, conductivity that rises with temperature, `Conduction_12D` and `Conduction_123D`"
+  reference: Integral of the conductivity, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
+  vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: conduction-closures
+- kind: code
+  what: "Temperature of the walls with heat made in each layer, `Conduction_12D`"
+  reference: Resistances of the layers, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction
+  vars: ["unitTests.x[9]"]
+  page: conduction-closures
+- kind: code
+  what: "Lowest and highest temperature of insulated steel solids with volumes of different sizes, heated with 1 kW/kg for 200 s, all three classes"
+  reference: Energy balance, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_GivenPower
+  vars: ["unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]", "unitTests.x[16]"]
+  page: wall-heat-storage
+not_covered: |
+  - `Conduction_1D` with heat that flows. Its equations are those of `Conduction_12D` along dimension 1.
+  - Cylinders and spheres, and rings.
+---
+## Choosing
+
+**For a new model take [`DiscritizedModels.Conduction_1D`](../Conduction_1D.html), `Conduction_2D` or `Conduction_3D`.** They use the same geometry models and add a choice of methods, several kinds of heat sources, rings, and a solid that moves. The classes of this page are for existing models.
+
+| Case | Class |
+| --- | --- |
+| One dimension divided | `Conduction_1D` |
+| Two dimensions divided | `Conduction_12D` |
+| Three dimensions divided | `Conduction_123D` |
+
+To replace one of them, change these names. The results stay the same if the material has a constant heat capacity and conductivity; otherwise they differ a little.
+
+| Here | In `DiscritizedModels.Conduction_1D` to `Conduction_3D` |
+| --- | --- |
+| Input `Q_gen` | `InternalHeatModel = GenericHeatGeneration` with `Q_gens` |
+| `use_dim2 = false` | `adiabaticDims = {false, true}` |
+| `use_HeatTransfer = true` and `heatPort_external` | `port_external`, always there in 1-D and 2-D |
+| `d`, `cp` and `lambda` given | A material with constant values from `Media.Solids.CustomSolids` |
+| `unitCell[i].T` | `materials[i].T` |
+
+## Equations
+
+Each volume stores heat with its mass $m = V \rho(T_{ref})$ and heat capacity $c_p$:
+
+$$m\, c_p \frac{dT}{dt} = \sum Q + \frac{Q_{gen}}{N}$$
+
+$Q_{gen}$ is the heat made in the volume, in all $N$ (`nParallel`) solids together. $\sum Q$ is the heat from the neighbors and the ports for one solid. Between two neighbors, with the area $A$ of the face between them and their distance $l$:
+
+$$Q = \lambda\, A\, \frac{T_1 - T_2}{l}$$
+
+$\lambda$ is the conductivity at the mean of the two temperatures.
+
+## Assumptions and limits
+
+- **Fixed mass** with the size at the start and the density at the reference temperature of the material.
+- **Curved bodies and heated walls** have an error that falls as the number of volumes rises. The steady heat flow is exact in a plane wall without a source and with constant conductivity.
+- **Rings** of a cylinder divided around its axis get two unequal ways at the seam. In a ring of 6 sectors, heated in one and cooled in the opposite one, the temperature difference is 2.8 % too low.
+
+## Use
+
+- Connect a signal to every element of `Q_gen`, with zeros if there is no source.
+- Set `use_dim1`, `use_dim2` and `use_dim3` for the directions that conduct. A direction that is off has no ports.
+- `use_Density`, `use_HeatCapacity` and `use_Lambda` replace a property of the material by `d`, `cp` or `lambda`. Their default is 1: give all values you switch on.
+- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, with two or three dimensions also `T_a2_start` and `T_a3_start`, or all values in `Ts_start`.
+
+## Example
+
+A plate of 10 mm and 1 m² with 500 kW, held at 350 K on one side, with the older class and with its replacement. Copy the model into a new file and run it.
+
+{{code conduction-modelica-method.mo}}
+
+After 100 s both have 482.8 K in the first volume and 381.3 K in the last one. The exact peak is 350 K + $q''' L^2/(2\lambda)$ = 475 K. The excess of 7.8 K comes from the four volumes and falls with their number.

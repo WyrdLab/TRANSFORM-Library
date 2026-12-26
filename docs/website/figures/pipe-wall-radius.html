@@ -9,7 +9,7 @@ const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4
 const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
 const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
 let k='R';const flow='fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"';
-const radius=P=>P/(2*Math.PI);window.wallRadius=radius;
+const radius=P=>P/(2*Math.PI);
 const S={R:{P:Math.PI*50,t:'Bore of 50 mm: the wall starts at the bore, <code>r_inner</code> = <b>25.0 mm</b>.'},
 S:{P:160,t:'Slot of 20 x 60 mm: the wall is that of a round pipe with the same wetted perimeter, 160 mm, so <code>r_inner</code> = <b>25.5 mm</b>.'},
 A:{P:2*Math.PI*(10+20),t:'Annulus with radii of 10 and 20 mm: the perimeter counts both walls, so <code>r_inner</code> would be <b>30.0 mm</b>. <b>Set</b> <code>r_inner</code> <b>to 20 mm</b>, the radius of the outer wall.'}};

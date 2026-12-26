@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.Volumes;
-model DumpTank "Tank model with cover gas, filled at the liquid surface"
+model DumpTank "Tank with a liquid level, filled at the liquid surface"
   import Modelica.Fluid.Types.Dynamics;
   extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";

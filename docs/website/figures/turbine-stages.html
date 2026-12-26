@@ -1,0 +1,17 @@
+<svg id="tv" viewBox="0 0 760 250" role="img" aria-label="Three stages in series on one shaft, with a volume and a tap between each pair"></svg>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+function draw(){const s=box('tv',250,560);let o='';const T=(x,y,t,c='',k='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${k}">${t}</text>`;
+ const st=(x,y,i)=>`<path d="${s?`M${x-26} ${y}h52l16 60h-84z`:`M${x} ${y-26}v52l74 20v-92z`}" fill="var(--model)" fill-opacity=".14" stroke="var(--model)" stroke-width="2"/>`;
+ const vol=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--port)" stroke-width="3"/>`,ln=(d,c='var(--port)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>`;
+ if(s){const x=130,y=[60,210,360];o+=ln('M130 34V60')+ln('M130 420V466')+T(150,30,'port_a: p_nominal[1]','','start');
+  y.forEach((q,i)=>{o+=st(x,q,i)+T(x,q+36,'stage '+(i+1))+T(182,q+28,`m_flow_nominal[${i+1}]`,'','start')+T(182,q+47,`T_nominal[${i+1}]`,'','start')});
+  [0,1].forEach(i=>{const q=y[i]+105;o+=ln(`M${x} ${y[i]+60}V${q-17}M${x} ${q+17}V${y[i+1]}M${x-17} ${q}H50`)+vol(x,q)+T(158,q+5,`p_nominal[${i+2}]`,'','start')+T(8,q-10,`tap ${i+1}`,'','start')});o+=T(150,462,'port_b: p_nominal[4]','','start')
+ }else{const y=110,x=[90,310,530];o+=ln('M30 110H90')+ln('M604 110H690')+T(30,94,'port_a','','start')+T(690,94,'port_b','','end')+T(30,140,'p_nominal[1]','','start')+T(740,140,'p_nominal[4]','','end');
+  x.forEach((q,i)=>{o+=st(q,y,i)+T(q+38,y+5,'stage '+(i+1))+T(q+37,24,`m_flow_nominal[${i+1}]`)+T(q+37,42,`T_nominal[${i+1}]`)});
+  [0,1].forEach(i=>{const q=x[i]+147;o+=ln(`M${x[i]+74} ${y}H${q-17}M${q+17} ${y}H${x[i+1]}M${q} ${y+17}V200`)+vol(q,y)+T(q,84,`p_nominal[${i+2}]`)+T(q,220,`drain_extract[${i+1}]`)})}
+ $('tv').innerHTML=o}
+draw();small.addEventListener('change',draw);
+}
+</script>

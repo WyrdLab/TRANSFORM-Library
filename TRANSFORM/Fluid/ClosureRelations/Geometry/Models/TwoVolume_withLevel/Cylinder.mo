@@ -38,6 +38,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
+<p>Closed cylinder with flat ends, standing or lying, that finds the level and the areas from the liquid volume <code>V_liquid</code>. The rest of the vessel is vapor.</p>
 <p><code>level</code> is counted from the bottom, <code>level_meas</code> from <code>level_0</code>, which is the mid-height of the cylinder unless given: <code>level_meas</code> is then zero in a half-full vessel and negative below that.</p>
 <p><code>surfaceArea_outer</code> is the whole outer surface: the end plates have the thickness <code>th_wall</code> of the shell, so the outer length is <code>length + 2*th_wall</code>.</p>
 </html>"));

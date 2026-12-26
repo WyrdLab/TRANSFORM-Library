@@ -1,0 +1,20 @@
+<svg id="bvv" viewBox="0 0 760 330" role="img" aria-label="Iodine and xenon along the bed: model with the chosen number of volumes and exact solution"></svg>
+<div class="ctl"><label for="bvn">Volumes <code>nV</code>: <b id="bvnO"></b><input id="bvn" type="range" min="1" max="40" value="4"></label><label for="bvt">Residence time of xenon: <b id="bvtO"></b><input id="bvt" type="range" min="1" max="72" value="24"></label></div>
+<p class="read" id="bvR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`;
+const l1=Math.log(2)/23760,l2=Math.log(2)/32760,cells=(n,h)=>{const e1=Math.exp(-l1*2*h*3600/n),e2=Math.exp(-l2*h*3600/n),o=[[1,0]];for(let i=0;i<n;i++){const[a,b]=o[i];o.push([a*e1,b*e2+a*(1-e1)])}return o},exact=(x,h)=>{const a=l1*2*h*3600,b=l2*h*3600;return[Math.exp(-a*x),a/(b-a)*(Math.exp(-a*x)-Math.exp(-b*x))]};window.delayBed={cells,exact};
+function draw(){const n=+$('bvn').value,h=+$('bvt').value,s=box('bvv',320,330),x0=s?52:60,x1=s?345:740,yb=262,yt=30,X=v=>x0+v*(x1-x0),Y=v=>yb-v*(yb-yt),c=cells(n,h),z=exact(1,h);let o='';
+ for(const v of[0,.25,.5,.75,1])o+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`+T(x0-8,Y(v)+5,v*100+' %','end','m');
+ for(const v of[0,.5,1])o+=T(X(v),yb+22,v===0?'inlet':v===1?'outlet':'middle',v===0?'start':v===1?'end':'middle','m');o+=T(x0,yt-12,'flow over that of the iodine entering','start','m');
+ for(const[k,col]of[[0,'var(--mute)'],[1,'var(--model)']]){let d='';for(let i=0;i<=100;i++)d+=(i?'L':'M')+X(i/100).toFixed(1)+' '+Y(exact(i/100,h)[k]).toFixed(1);o+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  o+=`<path d="${c.map((v,i)=>(i?'L':'M')+X(i/n).toFixed(1)+' '+Y(v[k]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="${n>1?1.5:1}"/>`+c.map((v,i)=>`<circle cx="${X(i/n).toFixed(1)}" cy="${Y(v[k]).toFixed(1)}" r="${n>20?3:5}" fill="${col}"/>`).join('')}
+ const L=(x,y,col,t,d)=>`<line x1="${x}" x2="${x+22}" y1="${y-5}" y2="${y-5}" stroke="${col}" stroke-width="${d?2:3}"${d?' stroke-dasharray="6 5"':''}/>`+T(x+28,y,t,'start');
+ const q=s?[[52,308,'var(--model)','xenon'],[150,308,'var(--mute)','iodine'],[250,308,'var(--ink)','exact',1]]:[[250,310,'var(--model)','xenon, model'],[400,310,'var(--mute)','iodine, model'],[560,310,'var(--ink)','exact',1]];for(const p of q)o+=L(...p);
+ $('bvv').innerHTML=o;$('bvnO').textContent=n;$('bvtO').textContent=h+' h';const r=c[n][1]/z[1];
+ $('bvR').innerHTML=`Xenon leaving: <b>${(c[n][1]*100).toFixed(1)} %</b> of the iodine that enters. Exact: <b>${(z[1]*100).toFixed(1)} %</b>. The model gives ${r<1.995?`<b>${((r-1)*100).toFixed(1)} %</b> more`:`<b>${r.toFixed(1)} times</b> as much`}.`}
+$('bvn').oninput=$('bvt').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

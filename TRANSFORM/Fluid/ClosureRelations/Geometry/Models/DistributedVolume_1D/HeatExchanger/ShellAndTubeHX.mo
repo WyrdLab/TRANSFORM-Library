@@ -25,6 +25,15 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>The shell side is that of <code>ShellSide_STHX</code>: tubes longer than the shell are allowed, and the flow area is along the tubes.</p>
+<p>Round tubes in a shell. The flow area and wetted perimeter of the shell side follow from the empty shell and the tubes in it.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The flow area of the shell side is that along the tubes, not across them. For a shell with baffles choose the flow and heat transfer models <code>BaffledShell_BellDelaware</code>, which have their own areas.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li><code>D_o_shell</code> is the inner diameter of the shell. <code>D_i_shell</code> is 0 unless the tubes lie around a core.</li>
+<li>Tubes longer than the shell, such as U-tubes, are allowed. Their cross section and perimeter are scaled by <code>length_tube/length_shell</code>.</li>
+</ul>
 </html>"));
 end ShellAndTubeHX;

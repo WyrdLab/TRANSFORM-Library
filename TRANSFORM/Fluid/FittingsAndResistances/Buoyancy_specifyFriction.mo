@@ -22,6 +22,11 @@ equation
     Documentation(info="<html>
 <p>Flow through an inclined passage that is driven only by the density difference between its ends. The pressures at the ports do not drive it. The flow goes from <code>port_a</code> to <code>port_b</code> when <code>dheight*(d_b - d_a)</code> is positive (for example, <code>port_a</code> at the lower end and the denser fluid at <code>port_b</code>), and the other way when it is negative.</p>
 <h4>Equations</h4>
-<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>) and the density <code>d</code> of the moving fluid.</p>
+<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>) and the density <code>d</code> of the fluid at the port with the higher pressure (at equal pressures, of the mean state).</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For a warmer fluid at the lower end. With the lighter fluid on top, which is at rest in reality, the model still gives a flow downwards.</li>
+<li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one takes the full density difference as its drive.</li>
+</ul>
 </html>"));
 end Buoyancy_specifyFriction;

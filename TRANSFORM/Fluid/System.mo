@@ -120,8 +120,9 @@ to specify system properties.",
     Documentation(info="<html>
 <p>Start values, dynamics and flow direction for the components that read an outer <code>system</code>: those of <code>Modelica.Fluid</code>, and in this library <code>Pressurizer</code>, <code>Pressurizer_withWall</code>, <code>IdealCondenser</code> and <code>SteamTurbine</code>. It has the same settings as <code>Modelica.Fluid.System</code>, and either one can be used. Place one, with the name <code>system</code> and the prefix <code>inner</code>, in the top-level model.</p>
 <ul>
-<li>All other components of this library follow <a href=\"modelica://TRANSFORM.Fluid.SystemTF\">SystemTF</a>. The gravity <code>g</code> set here has no effect on the components of this library.</li>
+<li>The components of this library take gravity and the colors of the icons from <a href=\"modelica://TRANSFORM.Fluid.SystemTF\">SystemTF</a>. The gravity <code>g</code> set here has no effect on the components of this library.</li>
 <li>In components of <code>Modelica.Fluid</code>, <code>m_flow_small</code> and <code>dp_small</code> are absolute limits below which the flow is smoothed. They do not fit models with small flows or pressure drops. With <code>use_eps_Re = true</code> the limit follows from the nominal flow of each component, <code>m_flow_small = eps_m_flow*m_flow_nominal</code>.</li>
+<li>In an own component, give a local parameter the setting as its default, so that a user can still change it for one component.</li>
 </ul>
 </html>"));
 end System;

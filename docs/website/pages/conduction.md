@@ -157,7 +157,7 @@ For a uniformly heated rod take `VolumetricHeatGeneration`. `TotalHeatGeneration
 
 ### Start values
 
-- Set the start temperature of every dimension: `T_a1_start`, and in `Conduction_2D` and `Conduction_3D` also `T_a2_start` and `T_a3_start`. They do not follow each other: with only `T_a1_start` = 600 K, a plate of 4 by 4 volumes starts mostly at 449 K, the mean of 600 K and 25 °C. Or give all values in `Ts_start`.
+- Set the start temperature of every dimension: `T_a1_start`, and in `Conduction_2D` and `Conduction_3D` also `T_a2_start` and `T_a3_start`. They do not follow each other: with only `T_a1_start` = 600 K, a steel plate starts at 600 K on two sides, at 25 °C on the other two and at 449 K inside. Or give all values in `Ts_start`.
 - `energyDynamics` leaves the start to the solver by default (`DynamicFreeInitial`). Take `FixedInitial` when the start temperatures must hold.
 
 ### Connections

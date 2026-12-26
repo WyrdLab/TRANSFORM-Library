@@ -1,0 +1,26 @@
+<svg id="ov" viewBox="0 0 760 320" role="img" aria-label="Head of the pump and head that the line needs, against flow"></svg>
+<div class="ctl"><label for="oN">Speed: <b id="oNO"></b><input id="oN" type="range" min="900" max="1500" step="10" value="1160"></label><label for="oS">Static head of the line: <b id="oSO"></b><input id="oS" type="range" min="0" max="25" step="1" value="10"></label></div>
+<p class="read" id="oR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const slopes=(X,Y)=>{const n=X.length,d=[];for(let i=0;i<n-1;i++)d.push((Y[i+1]-Y[i])/(X[i+1]-X[i]));const s=[d[0]];for(let i=1;i<n-1;i++)s.push((d[i-1]+d[i])/2);s.push(d[n-2]);for(let i=0;i<n-1;i++){const a=s[i]/d[i],b=s[i+1]/d[i],q=Math.hypot(a,b);if(q>3){s[i]=3*a*d[i]/q;s[i+1]=3*b*d[i]/q}}return s};
+const spline=(X,Y)=>{const S=slopes(X,Y),n=X.length;return x=>{if(x<=X[0])return Y[0]+(x-X[0])*S[0];if(x>=X[n-1])return Y[n-1]+(x-X[n-1])*S[n-1];let i=0;while(x>X[i+1])i++;const h=X[i+1]-X[i],t=(x-X[i])/h;return Y[i]*(2*t**3-3*t*t+1)+Y[i+1]*(3*t*t-2*t**3)+h*S[i]*(t**3-2*t*t+t)+h*S[i+1]*(t**3-t*t)}};
+const head=spline([0,.025,.05,.075],[40,37.5,30.6,18]),c1=(()=>{const x=[0,.05,.075],y=[.05,.8,.65],a=(y[1]-y[0])/(x[1]-x[0]),b=((y[2]-y[1])/(x[2]-x[1])-a)/(x[2]-x[0]);return v=>{v=Math.min(Math.max(v,0),.075);return y[0]+a*(v-x[0])+b*(v-x[0])*(v-x[1])}})();
+const kL=2e5/998.3/9.80665/(50/998.3)**2,H=(v,r)=>r*r*head(v/r);
+const point=(N,hs)=>{const r=N/1450;if(H(0,r)<=hs)return null;let a=0,b=.12;for(let i=0;i<60;i++){const m=(a+b)/2;H(m,r)>hs+kL*m*m?a=m:b=m}const v=(a+b)/2,h=H(v,r),e=c1(v/r);return{v,h,e,W:998.3*9.80665*v*h/e}};window.operatingPoint=point;
+function draw(){const N=+$('oN').value,hs=+$('oS').value,r=N/1450,p=point(N,hs),s=box('ov',320,330),L=s?44:60,R=s?350:560,T=30,B=s?270:264,X=v=>L+v/.08*(R-L),Y=h=>B-h/50*(B-T);let o='';
+ for(const h of[0,10,20,30,40,50])o+=`<line x1="${L}" x2="${R}" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--rule)"/><text class="m" x="${L-8}" y="${Y(h)+5}" text-anchor="end">${h}</text>`;
+ for(const v of[0,20,40,60,80])o+=`<text class="m" x="${X(v/1e3)}" y="${B+20}" text-anchor="middle">${v}</text>`;
+ o+=`<text class="m" x="${L}" y="16">head, m</text><text class="m" x="${R}" y="${B+42}" text-anchor="end">volume flow, l/s</text>`;
+ const path=(f,a,c,w,d='')=>{let q='',on=false;for(let i=0;i<=120;i++){const v=a*i/120,h=f(v);if(h<0||h>50){on=false;continue}q+=(on?'L':'M')+X(v).toFixed(1)+' '+Y(h).toFixed(1);on=true}return`<path d="${q}" fill="none" stroke="${c}" stroke-width="${w}" ${d}/>`};
+ o+=path(v=>H(v,1),.08,'var(--mute)',2,'stroke-dasharray="5 5"')+path(v=>H(v,r),.08,'var(--model)',3)+path(v=>hs+kL*v*v,.08,'var(--port)',3);
+ if(p)o+=`<circle cx="${X(p.v)}" cy="${Y(p.h)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ const key=[['var(--model)','pump at '+N+' rpm',''],['var(--port)','line','' ],['var(--mute)','pump at 1450 rpm','stroke-dasharray="5 5"']];
+ key.forEach((k,i)=>{const x=s?[L,L+160,L][i]:590,y=s?[B+42,B+42,B+60][i]-0:80+i*26;if(s)return;o+=`<line x1="${x}" x2="${x+26}" y1="${y-4}" y2="${y-4}" stroke="${k[0]}" stroke-width="3" ${k[2]}/><text x="${x+34}" y="${y}">${k[1]}</text>`});
+ if(s)o+=`<text x="${X(.004)}" y="${Math.min(Y(H(.004,r))-8,B-8)}" >pump</text><text x="${X(.079)}" y="${Y(Math.min(48,hs+kL*.079**2))-8}" text-anchor="end">line</text>`;
+ $('ov').innerHTML=o;$('oNO').textContent=N+' rpm';$('oSO').textContent=hs+' m';
+ $('oR').innerHTML=p?`Flow <b>${(p.v*1e3).toFixed(1)} l/s</b>, head <b>${p.h.toFixed(1)} m</b>, efficiency <b>${p.e.toFixed(3)}</b>, shaft power <b>${(p.W/1e3).toFixed(1)} kW</b>.`:'The head at zero flow is not above the static head: no forward flow. Without a check valve the flow goes backward.'}
+$('oN').oninput=$('oS').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

@@ -6,7 +6,7 @@
 const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
 const L=.002,E=7200;
 const ex=f=>{if(f<=1e-4)return 0;let s=1;for(let k=1;k<200;k++){const a=2*(k%2?-1:1)*Math.exp(-k*k*Math.PI*Math.PI*f);s+=a;if(Math.abs(a)<1e-9)break}return Math.max(0,s)};
-function run(n,fe){const P=240,h=1/n,m=Math.max(1,Math.ceil(fe/P*n*n/.15)),dt=fe/P/m,C=new Float64Array(n),J=new Float64Array(n+1),o=[0];
+function run(n,fe){const P=240,h=1/n,m=Math.max(1,Math.ceil(fe/P*n*n/.005+fe/P/.0002)),dt=fe/P/m,C=new Float64Array(n),J=new Float64Array(n+1),o=[0];
  for(let p=1;p<=P;p++){for(let j=0;j<m;j++){J[0]=(1-C[0])/(h/2);for(let i=1;i<n;i++)J[i]=(C[i-1]-C[i])/h;J[n]=C[n-1]/(h/2);for(let i=0;i<n;i++)C[i]+=dt*(J[i]-J[i+1])/h}o.push(C[n-1]/(h/2))}return o}
 function draw(){
  const n=+$('dbN').value,t=+$('dbT').value,D=6.32e-7*Math.exp(-47800/(8.314462618*(t+273.15))),fe=E*D/L/L,s0=box('dbS',330,330),x0=s0?52:62,w=s0?294:670,X=x=>x0+w*x,Y=v=>285-245*v,R=run(n,fe);let s='';

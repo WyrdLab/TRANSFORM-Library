@@ -44,6 +44,11 @@ equation
     Documentation(info="<html>
 <p>Flow through an inclined passage that is driven only by the density difference between its ends, with the friction factor of a round pipe computed from the Reynolds number. The pressures at the ports do not drive it. The flow goes from <code>port_a</code> to <code>port_b</code> when <code>dheight*(d_b - d_a)</code> is positive, and the other way when it is negative.</p>
 <h4>Equations</h4>
-<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>), the density <code>d</code> of the moving fluid and the friction factor <code>f</code>: laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between. The friction term is written with <code>f*Re^2</code>, so it stays finite at zero flow.</p>
+<p><code>(f*length/dimension + K)*v*|v|/2 = g_n*dheight*(d_b - d_a)/d</code>, with the velocity <code>v</code> (positive from <code>port_a</code> to <code>port_b</code>), the density <code>d</code> of the fluid at the port with the higher pressure (at equal pressures, of the mean state) and the friction factor <code>f</code>: laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between. The friction term is written with <code>f*Re^2</code>, so it stays finite at zero flow.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>For a warmer fluid at the lower end. With the lighter fluid on top, which is at rest in reality, the model still gives a flow downwards.</li>
+<li>In a loop, use one buoyancy model only and give it the losses of the whole loop: each one takes the full density difference as its drive.</li>
+</ul>
 </html>"));
 end Buoyancy_withFriction;

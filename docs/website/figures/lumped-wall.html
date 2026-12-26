@@ -1,0 +1,25 @@
+<div class="seg" role="group" aria-label="Ports of the wall"><button type="button" id="lwA" aria-pressed="true">Default: half of R at each face</button><button type="button" id="lwB" aria-pressed="false">States at both faces: no R</button></div>
+<svg id="lwS" viewBox="0 0 760 310" role="img" aria-label="Average temperature of a steel plate that cools on both sides, with one temperature and exact"></svg>
+<div class="ctl"><label for="lwD">Thickness: <b id="lwDo"></b><input id="lwD" type="range" min="2" max="60" step="2" value="20"></label><label for="lwH">Heat transfer coefficient: <b id="lwHo"></b><input id="lwH" type="range" min="1.5" max="4" step="0.1" value="3"></label></div>
+<p class="read" id="lwT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};let bare=false;
+const K=20,RC=4e6;
+function roots(B){const z=[];for(let i=0;i<60;i++){let a=i*Math.PI+1e-12,b=i*Math.PI+Math.PI/2-1e-12;for(let k=0;k<60;k++){const m=(a+b)/2;m*Math.sin(m)-B*Math.cos(m)>0===(Math.cos(i*Math.PI)>0)?b=m:a=m}z.push((a+b)/2)}return z}
+function draw(){
+ const d=+$('lwD').value/2000,h=Math.round(10**+$('lwH').value/10)*10,B=h*d/K,s0=box('lwS',310,310),x0=s0?56:62,w=s0?290:670,te=RC*d/h*(1+B/3),tl=RC*d/h*(bare?1:1+B),E=3*te,Z=roots(B),X=x=>x0+w*x,Y=v=>270-2.3*v;
+ const ex=t=>{const F=K/RC*t/d/d;if(t<=0)return 1;return Z.reduce((s,z)=>s+2*B*B/(z*z*(z*z+B*B+B))*Math.exp(-z*z*F),0)};
+ const P=f=>{let p='';for(let i=0;i<=150;i++)p+=(i?'L':'M')+X(i/150).toFixed(1)+' '+Y(100*f(E*i/150)).toFixed(1);return p};let s='';
+ for(let k=0;k<=4;k++)s+=`<line x1="${x0}" x2="${x0+w}" y1="${Y(25*k)}" y2="${Y(25*k)}" stroke="var(--rule)"/><text class="m" x="${x0-8}" y="${Y(25*k)+4}" text-anchor="end">${300+25*k} K</text>`;
+ const f=E>=600?60:1,n=E/f,st=[.1,.2,.5,1,2,5,10,20,50,100,200].find(q=>n/q<=6)||500;
+ for(let q=0;q<=n+1e-9;q+=st)s+=`<text class="m" x="${X(q/n)}" y="294" text-anchor="middle">${+q.toFixed(1)}${q===0?(f>1?' min':' s'):''}</text>`;
+ s+=`<path d="${P(t=>Math.exp(-t/tl))}" fill="none" stroke="var(--model)" stroke-width="3"/><path d="${P(ex)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ const lx=x0+w-(s0?140:160);s+=`<line x1="${lx}" x2="${lx+24}" y1="56" y2="56" stroke="var(--model)" stroke-width="3"/><text x="${lx+30}" y="60">one temperature</text><line x1="${lx}" x2="${lx+24}" y1="78" y2="78" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${lx+30}" y="82">exact average</text>`;
+ $('lwS').innerHTML=s;$('lwDo').textContent=$('lwD').value+' mm';$('lwHo').textContent=h.toLocaleString('en-US').replace(',',' ')+' W/(m² K)';
+ let a=0,b=20*te;for(let k=0;k<60;k++){const m=(a+b)/2;ex(m)>.5?a=m:b=m}const hl=tl*Math.LN2,u=t=>t>=600?(t/60).toFixed(1)+' min':t>=10?t.toFixed(1)+' s':t.toFixed(2)+' s';
+ $('lwT').innerHTML=`Half of the heat has left after <b>${u(hl)}</b>. Exact: <b>${u(a)}</b>. The model is <b>${(e=>e.toFixed(e<1?1:0))(Math.abs(100*(hl/a-1)))} %</b> too ${hl>a?'slow':'fast'}. Biot number: <b>${B<.1?B.toFixed(3):B.toFixed(2)}</b>.`}
+['A','B'].forEach(k=>$('lw'+k).onclick=()=>{bare=k==='B';$('lwA').setAttribute('aria-pressed',!bare);$('lwB').setAttribute('aria-pressed',bare);draw()});
+$('lwD').oninput=$('lwH').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

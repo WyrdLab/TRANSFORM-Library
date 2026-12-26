@@ -68,7 +68,7 @@ Here $r$ is a radius, $w$ a width and $h$ a height, with $o$ for the outer and $
 
 ## Assumptions and limits
 
-- **A section that is not round** enters friction and heat transfer only through $D_h$. In laminar flow the factor on the friction of the round pipe is 0.89 for a square and 1.5 between parallel plates [Idelchik2007]; the pipe models use 1. In turbulent flow the factor lies between 1 and 1.1.
+- **A section that is not round** enters friction and heat transfer only through $D_h$. In laminar flow the factor on the friction of the round pipe is 0.89 for a square and 1.5 between parallel plates [Idelchik2007]; the pipe models use 1. In turbulent flow the factor of a rectangle lies between 1 and 1.1.
 - **The section is constant within a volume.** With `GenericPipe` it changes in steps from volume to volume. The page of the [pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html) says what this does to the pressure.
 - A flow area or a diameter that is not positive stops the run. So does a volume that rises by more than its length.
 - **`StandardPipe` may change without notice** while it is under construction.

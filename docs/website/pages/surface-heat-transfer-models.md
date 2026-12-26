@@ -111,7 +111,7 @@ From a roughness of 0.11 mm on, another equation with the roughness and an inlet
 - **Give the state and the flow.** The heat ports carry only temperature and heat flow. Set `states`, `m_flows`, `dimensions`, `dlengths` and, for a channel that is not round, `crossAreas` and `surfaceAreas` in `ConvectionMedia`. The default flow is zero, the default dimension 1 m and the default state is at 1 bar.
 - **Order of the segments:** segment 1 is at the inlet when the flow is positive. The distance $x$ is counted from the inlet to the middle of each segment, also for reversed flow.
 - **Your own correlation:** set `Nus_turb` and `Nus_lam` with `Res_film`, `Prs_film` and `xs`. For a correlation with properties of the bulk fluid use `Res` and `Prs`, and set `lambda` to `mediums.lambda`.
-- **`Alphas` and `Nus`:** set `alpha0` or `Nu0`. In `Nus`, the length must be the one that the Nusselt number was defined with.
+- **`Alphas` and `Nus`:** set `alpha0`, which is zero by default, or `Nu0`. In `Nus`, the length must be the one that the Nusselt number was defined with.
 - **`Ideal`:** wall and fluid share one temperature, so only one of them can have a start value.
 
 ## Example

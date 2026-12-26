@@ -12,7 +12,7 @@ not_applicable:
   validation: A connection is a balance of mass and energy. There is nothing to measure.
 checks:
 - kind: code
-  what: "Fluid: specific enthalpy where two and three streams of water join in one connection, also with reversed flow and at rest"
+  what: "Fluid: specific enthalpy where streams of water join in one connection: two streams that stop, with equal states, and flow back, and three streams that keep flowing"
   reference: Balance of mass and energy, by hand
   test: TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow
   vars: ["unitTests.x[4]", "unitTests.x[7]"]
@@ -24,7 +24,7 @@ checks:
   vars: ["unitTests.x[8]"]
   page: utilities-and-sensors
 - kind: code
-  what: "Heat: heat flow at the ports of two temperatures that are joined by two resistances side by side, both directions"
+  what: "Heat: heat flow at two of three given temperatures. One of them is joined to the other two, each through a resistance; its heat flow turns"
   reference: Temperature difference over resistance, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
@@ -36,7 +36,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: generators
 not_covered: |
-  - A connection of three or more ports for trace substances (`MolePort`).
+  - The connection of ports for trace substances (`MolePort`).
   - The look of the ports of each component.
 ---
 ## Choosing
@@ -70,7 +70,7 @@ A fluid port also has the specific enthalpy `h_outflow`, the mass fractions `Xi_
 | The fluid that passes, in either direction | `actualStream(port.h_outflow)` |
 | Energy that enters with the fluid, in W | `port.m_flow*actualStream(port.h_outflow)` |
 
-Where several streams $j$ flow into a connection, `inStream` gives their mixture:
+`inStream` answers for the port that asks. If the other ports of the connection supply several streams $j$, it gives their mixture, without the fluid of the asking port:
 
 $$h_{mix} = \frac{\sum \dot m_j\, h_j}{\sum \dot m_j}$$
 
@@ -79,7 +79,7 @@ $$h_{mix} = \frac{\sum \dot m_j\, h_j}{\sum \dot m_j}$$
 - **Pressure without velocity.** `p` is the thermodynamic pressure. The connection does not carry kinetic energy, and joins two cross sections of any size without a loss. Use a [fitting](../FittingsAndResistances/SharpEdgedAdaptor.html) for the loss.
 - **Mixing is perfect and without storage.** At a connection of three or more ports without flow the mixture is not defined.
 - **One fluid.** Connected ports need the same `Medium`.
-- **Trace substances at a `MolePort`** are counted in mol/m³ and mol/s and have no names. Element `i` must be the same substance on both sides, and `nC` the same number. A connection makes the concentrations equal; for a jump between a fluid and a wall place `SolubilityInterface` in between.
+- **Trace substances at a `MolePort`** are counted in mol/m³ and mol/s and have no names. Element `i` must be the same substance on both sides, and `nC` the same number. A connection makes the concentrations equal; for a jump between a fluid and a wall place `SolubilityInterface` in between and set its coefficients. With the default values the concentrations stay equal.
 - **Electrical power** has a frequency and an active power only: no voltage, current, phase or reactive power.
 
 ## Use
@@ -88,8 +88,8 @@ $$h_{mix} = \frac{\sum \dot m_j\, h_j}{\sum \dot m_j}$$
 
 {{figure port-looks | Two components and their ports. Choose what each one sets.}}
 
-- **White to filled** is the recommended connection. Volumes and tanks are white. Resistances and valves are filled.
-- **White to white:** two fixed values, such as two pressure boundaries, do not translate. Two volumes run in some tools, but they share one pressure, and one of the two start pressures is not used. Put a resistance between them.
+- **White to filled** is the recommended connection. Volumes and most tanks are white. Resistances and valves are filled. `Thermocline` is filled because it sets the flows of its ports.
+- **White to white:** two fixed values, such as two pressure boundaries, do not translate. Two volumes share one pressure. With different fixed start pressures the run stops at the start; with free ones the tool drops one of the two. Put a resistance between them.
 - **Filled to filled:** two resistances in a row work. The pressure between them is calculated from the balance of the flows. Two fixed flows do not translate.
 - **Pipes can switch.** `exposeState_a` and `exposeState_b` choose what the ends of a pipe set. The pipe draws a white oval behind the port while the switch is on.
 - **Every group of connected ports needs one side that sets the state,** at least on the far side of a resistance.
@@ -98,7 +98,7 @@ $$h_{mix} = \frac{\sum \dot m_j\, h_j}{\sum \dot m_j}$$
 
 {{figure port-signs | Two components without storage in the middle of a line. Hot water comes from the left and cold water from the right.}}
 
-Reading `port.h_outflow` where `inStream` or `actualStream` is meant gives the enthalpy of the wrong side while fluid enters. There is no message.
+Reading `port.h_outflow` where `inStream` or `actualStream` is meant gives the enthalpy of the wrong side while fluid enters. There is no message. `actualStream` jumps when the flow turns. Multiply it by the flow, or use it for display only.
 
 ### Ports of the Modelica Standard Library
 

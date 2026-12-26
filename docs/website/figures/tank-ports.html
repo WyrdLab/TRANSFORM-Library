@@ -1,0 +1,20 @@
+<svg id="tp" viewBox="0 0 760 290" role="img" aria-label="The three tanks with the pressure at each port"></svg>
+<div class="ctl"><label for="tpL">Level: <b id="tpLO"></b><input id="tpL" type="range" min="0.2" max="4" step="0.1" value="2.5"></label><label for="tpD">Height of the tank above the port, <code>dheight</code>: <b id="tpDO"></b><input id="tpD" type="range" min="0" max="10" step="0.5" value="5"></label></div>
+<p class="read" id="tpO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const P=(l,z)=>1+998.2*9.80665*(l+z)/1e5;window.tankPort=P;
+function draw(){const s=small.matches,W=s?360:760,H=s?300:290,l=+$('tpL').value,z=+$('tpD').value,w=s?84:130,q=W/3,T=44,B=166,Y=B-(B-T-8)*l/4,M='var(--model)',b=x=>x.toFixed(2)+' bar';
+ $('tp').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tp').style.setProperty('--fs',s?'15px':'14px');let o='';
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${M}"/>`,tx=(x,y,t,c)=>`<text ${c?'class="m"':''} x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+ ['ExpansionTank',s?'…_1Port':'ExpansionTank_1Port','DumpTank'].forEach((n,i)=>{const c=q*(i+.5),x=c-w/2;
+  o+=tx(c,16,n)+`<rect x="${x}" y="${Y}" width="${w}" height="${B-Y}" fill="${M}" opacity=".2"/><path d="M${x} ${Y}H${x+w}" stroke="${M}" stroke-width="2"/><path d="M${x} ${T-14}V${B}H${x+w}V${T-14}" fill="none" stroke="var(--mute)" stroke-width="4"/>`;
+  if(i==0)o+=dot(c-w/4,B)+dot(c+w/4,B)+tx(c,B+22,'port_a, port_b',1)+tx(c,B+42,b(P(l,0)));
+  if(i==1){const y=B+z*7;o+=`<path d="M${c} ${B}V${y}" stroke="${M}" stroke-width="4"/>`+dot(c,y)+tx(c,y+22,'port',1)+tx(c,y+42,b(P(l,z)))}
+  if(i==2)o+=`<path d="M${x-14} ${T-26}H${c-w/4}V${Y}" fill="none" stroke="${M}" stroke-width="2" stroke-dasharray="4 4"/>`+dot(x-14,T-26)+tx(c+4,B+22,'port_b',1)+dot(c,B)+tx(c,B+42,b(P(l,0)))+tx(c+(s?6:w/8),T+2>Y-6?T-6:T+4,s?'1.00 bar':'port_a 1.00 bar',1)});
+ $('tp').innerHTML=o;$('tpLO').textContent=l.toFixed(1)+' m';$('tpDO').textContent=z.toFixed(1)+' m';
+ $('tpO').innerHTML=`Pressure at the port: <code>ExpansionTank</code> <b>${b(P(l,0))}</b>, <code>ExpansionTank_1Port</code> <b>${b(P(l,z))}</b>, <code>DumpTank</code> <b>1.00 bar</b> at the inlet and <b>${b(P(l,0))}</b> at the outlet.`}
+$('tpL').oninput=$('tpD').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

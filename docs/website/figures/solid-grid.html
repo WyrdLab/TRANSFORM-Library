@@ -1,0 +1,24 @@
+<svg id="sgS" viewBox="0 0 760 360" role="img" aria-label="Cross-section of a cylinder divided into rings and sectors, with the numbers of the volumes and the sides of the ports"></svg>
+<div class="ctl"><label for="sgR">Rings <code>nR</code>: <b id="sgRo"></b><input id="sgR" type="range" min="1" max="6" value="3"></label><label for="sgN">Sectors <code>nTheta</code>: <b id="sgNo"></b><input id="sgN" type="range" min="1" max="16" value="8"></label><label for="sgA">Angle <code>angle_theta</code>: <b id="sgAo"></b><input id="sgA" type="range" min="30" max="360" step="15" value="360"></label><label for="sgI">Inner radius <code>r_inner</code>: <b id="sgIo"></b><input id="sgI" type="range" min="0" max="30" value="10"></label></div>
+<p class="read" id="sgT" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const RO=40;
+function draw(){
+ const nR=+$('sgR').value,n=+$('sgN').value,A=+$('sgA').value*Math.PI/180,ri=+$('sgI').value,s0=box('sgS',360,450),cx=s0?170:300,cy=s0?190:180,k=s0?3.6:3.75,dr=(RO-ri)/nR,da=A/n,full=A>2*Math.PI-1e-6;let s='';
+ const P=(r,a)=>`${(cx+k*r*Math.cos(a)).toFixed(1)} ${(cy-k*r*Math.sin(a)).toFixed(1)}`;
+ for(let i=0;i<nR;i++)for(let j=0;j<n;j++){const a=ri+i*dr,b=a+dr,m=Math.max(1,Math.ceil(da/.3)),t0=j*da;let d='M'+P(a,t0)+'L'+P(b,t0);
+  for(let q=1;q<=m;q++)d+=`A${k*b} ${k*b} 0 0 0 `+P(b,t0+da*q/m);d+='L'+P(a,t0+da);if(a>0)for(let q=m-1;q>=0;q--)d+=`A${k*a} ${k*a} 0 0 1 `+P(a,t0+da*q/m);
+  s+=`<path d="${d}Z" fill="var(--model)" fill-opacity="${(.16+.5*(i+1)/nR).toFixed(2)}" stroke="var(--bg)" stroke-width="2"/>`}
+ const lab=(i,j)=>{const r=ri+(i-.5)*dr,a=(j-.5)*da,[x,y]=P(r,a).split(' ');return`<text x="${x}" y="${+y+4}" text-anchor="middle" font-weight="600">${i},${j}</text>`};
+ if(k*dr>=26){s+=lab(nR,1);if(n>1&&k*(ri+(nR-.5)*dr)*da>28)s+=lab(nR,2);if(nR>1&&k*(ri+dr/2)*da>28)s+=lab(1,1)}
+ s+=`<path d="M${P(ri,0)}L${P(RO,0)}" stroke="var(--port)" stroke-width="4"/>`+(full?'':`<path d="M${P(ri,A)}L${P(RO,A)}" stroke="var(--port)" stroke-width="4" stroke-dasharray="7 4"/>`);
+ const lx=s0?14:520,ly=s0?368:120,g=24;
+ s+=`<text x="${lx}" y="${ly}"><tspan font-weight="600">2,1</tspan> volume [ring, sector]</text><line x1="${lx}" x2="${lx+26}" y1="${ly+g-4}" y2="${ly+g-4}" stroke="var(--port)" stroke-width="4"/><text x="${lx+34}" y="${ly+g}">${full?'port_a2 and port_b2':'port_a2, angle 0'}</text>`+(full?'':`<line x1="${lx}" x2="${lx+26}" y1="${ly+2*g-4}" y2="${ly+2*g-4}" stroke="var(--port)" stroke-width="4" stroke-dasharray="7 4"/><text x="${lx+34}" y="${ly+2*g}">port_b2, last angle</text>`)+`<text class="m" x="${lx}" y="${ly+(full?2:3)*g}">port_a1 inside, port_b1 outside</text>`;
+ $('sgS').innerHTML=s;$('sgRo').textContent=nR;$('sgNo').textContent=n;$('sgAo').textContent=$('sgA').value+'°';$('sgIo').textContent=ri+' mm of 40 mm';
+ const V=i=>.5*((ri+i*dr)**2-(ri+(i-1)*dr)**2)*da;const o=ri+(nR-.5)*dr;
+ $('sgT').innerHTML=(nR>1?`A volume of the outer ring is <b>${(V(nR)/V(1)).toFixed(2)}</b> times as large as one of the inner ring. `:'')+(n>1?`Way from sector to sector in the outer ring: <b>${(o*da).toFixed(2)} mm</b>. `:'')+(nR*n===1?'One volume: the whole body has one temperature.':n<2?'':full?'The circle is full: connect <code>port_a2</code> with <code>port_b2</code>.':'The part is open: no heat passes from the last sector to the first.')}
+['sgR','sgN','sgA','sgI'].forEach(i=>$(i).oninput=draw);small.addEventListener('change',draw);draw();
+}
+</script>

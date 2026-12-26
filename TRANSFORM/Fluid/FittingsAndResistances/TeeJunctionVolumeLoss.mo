@@ -111,9 +111,14 @@ equation
 <p>The run and the branch loss are <code>K*rho*w^2/2</code>, where <code>w</code> is the velocity in the combined leg <code>port_1</code>. <code>K</code> is that of [Crane2009] for dividing flow while <code>port_1.m_flow</code> is positive, and for combining flow while it is negative. A loss can be slightly negative: the leg then gains pressure.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong.</li>
+<li><code>port_1</code> must carry the sum of the other two flows in every operating condition. If the combined flow moves to another leg, the coefficients are wrong, without a message.</li>
 <li>The combined and the straight leg have the same diameter; only the branch may differ.</li>
 <li>The coefficients for combining flow are tabulated for branch angles of 30&deg; to 90&deg;.</li>
+</ul>
+<h4>Use</h4>
+<ul>
+<li><code>angle</code> is the angle between the branch <code>port_3</code> and the straight leg <code>port_2</code>.</li>
+<li>Connect each leg to a component that sets its flow. With a given pressure directly at <code>port_2</code> or <code>port_3</code> the start may have no solution.</li>
 </ul>
 <h4>References</h4>
 <p>[Crane2009] Crane Co. <i>Flow of Fluids Through Valves, Fittings, and Pipe</i>. Technical Paper No. 410, 2009.</p>

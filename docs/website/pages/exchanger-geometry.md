@@ -75,7 +75,7 @@ $$A = \frac{\pi}{2} r^2, \qquad P = (\pi + 2)\, r$$
 
 - **Flow along the tubes.** The shell side is one channel with the area above. Across the tubes the velocity is another one: see [shell with baffles](../../BaffledShell_Sizes.html).
 - **Units of plates:** the shape describes one unit, a group of neighboring channels. No heat passes through its outer faces. The number of units is `nParallel` of the heat exchanger.
-- **Printed circuit:** the whole wall of a channel transfers heat, and the wall between the sides is a flat plate of average thickness. With the pitch of 2.5 mm and a radius of 1 mm, the heat flow is 0.98 to 1.11 times that of a calculation in two dimensions. With channels that touch, it is 1.06 to 1.41 times. `CF_th_wall` corrects the thickness.
+- **Printed circuit:** the whole wall of a channel transfers heat, and the wall between the sides is a flat plate of average thickness. For channels of 1 mm radius at a pitch of 2.5 mm in stainless steel, the heat flow is 0.98 to 1.01 times that of a calculation in two dimensions with the order `Tube-Shell`, and 1.01 to 1.11 times with units of three channels. With channels that touch, it is up to 1.41 times. These numbers are for heat transfer coefficients of 300 to 10 000 W/(m²·K). `CF_th_wall` corrects the thickness of the wall.
 - Plates are flat. A pattern that enlarges the area is not included.
 
 ## Use

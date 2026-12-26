@@ -12,7 +12,7 @@ not_applicable:
   validation: The component holds settings. There is nothing to measure.
 checks:
 - kind: code
-  what: "Static head of six kinds of closed vertical pipes while the gravity doubles from 1.62 m/s²"
+  what: "Static head of six kinds of vertical pipes, closed at the top, while the gravity doubles from 1.62 m/s²"
   reference: "$\\rho g h$ by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_Pipes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
@@ -28,7 +28,7 @@ checks:
   unit: "%"
   page: gravity
 - kind: code
-  what: "Same gravity: pressure at the bottom of expansion tanks, dump tank, thermocline and pressurizer"
+  what: "Same gravity: static head at the ports of expansion tanks, dump tank, thermocline and pressurizer, and at half the level of the dump tank"
   reference: "$\\rho g h$ by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_Tanks
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[6]", "unitTests.x[7]"]
@@ -44,7 +44,7 @@ checks:
   unit: "%"
   page: gravity
 - kind: code
-  what: "Same gravity: pressure at the bottom of a boiler drum, a deaerator, a condenser and a moisture separator"
+  what: "Same gravity: static head at the riser and downcomer of a boiler drum, the drains of a deaerator and a condenser, and the inlet of a moisture separator"
   reference: "$\\rho g h$ by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_Vessels
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -61,15 +61,16 @@ checks:
   page: gravity
 not_covered: |
   - `TransportDelayPipe` and `Condenser2` under this gravity: their test runs in Dymola only.
-  - Gravity below zero, and a flow that gravity turns around.
+  - A flow that gravity turns around.
+  - The start values for the pressure at the ports of the expansion tanks.
   - The settings for convenience, the colors, `TRANSFORM.Fluid.System` and `TemporaryBlock_Fluid`.
 ---
 ## Choosing
 
 | Case | Class |
 | --- | --- |
-| Every model with fluid components of this library | `SystemTF`, with the name `systemTF` |
-| Also present: `Pressurizer`, `Pressurizer_withWall`, `IdealCondenser` or `SteamTurbine`, or components of `Modelica.Fluid` | in addition `System`, or `Modelica.Fluid.System`, which has the same settings; with the name `system` |
+| Every model with fluid components of this library | `SystemTF`, declared as `inner TRANSFORM.Fluid.SystemTF systemTF` |
+| Also present: `Pressurizer`, `Pressurizer_withWall`, `IdealCondenser` or `SteamTurbine`, or components of `Modelica.Fluid` | in addition `System`, or `Modelica.Fluid.System`, which has the same settings; declared as `inner Modelica.Fluid.System system` |
 | A fluid component that is not chosen yet | `TemporaryBlock_Fluid`, a placeholder with two ports |
 
 ## Equations
@@ -84,7 +85,7 @@ $$\Delta p = \rho\, g_n\, h$$
 
 ## Assumptions and limits
 
-- **One value for the whole model.** Gravity points down everywhere. A pipe that tilts needs a height that changes, not another gravity.
+- **One value for the whole model.** Gravity points down everywhere. A pipe that tilts needs a height that changes, not another gravity. The value must not be negative: some models for buoyancy take its square root.
 - **Pumps keep the standard gravity,** because their head curves are in meters at 9.80665 m/s². So do the correlations for boiling, condensation and bubble rise.
 - **Without a `systemTF`** the tool adds one with the default values and gives a warning.
 - **`TemporaryBlock_Fluid`** has no pressure loss, no height, no heat and no storage. It joins the pressures on both sides, so do not place it between two components that both set a pressure, such as volumes.
@@ -95,12 +96,12 @@ $$\Delta p = \rho\, g_n\, h$$
 
 | Setting | Effect |
 | --- | --- |
-| `g_n_start` | Constant gravity, and the start pressures of tanks. Set this one in most cases |
-| `g_n` | Gravity that changes during the run, for example `g_n = 9.81*(1 + 0.1*sin(time))` |
+| `g_n_start` | Constant gravity, and the start values of the pressure in tanks. Set this one in most cases |
+| `g_n` | Gravity that changes during the run, for example `g_n = 9.81*(1 + 0.1*sin(time))`. Set `g_n_start` to its first value |
 | `showColors`, `val_min`, `val_max` | Colors of the icons of pipes, volumes and heat exchangers |
 | All other settings | None by themselves |
 
-Pipes, volumes, tanks and fittings with a height take `systemTF.g_n` as the default of their own `g_n`. A value set on the component wins. `BoilerDrum` and `Deaerator` also have a `g_n_start`; if it differs from the one here, they keep it for the whole run.
+Pipes, volumes, tanks and fittings with a height take `systemTF.g_n` as the default of their own `g_n`. A value set on the component wins. `BoilerDrum` and `Deaerator` also have a `g_n_start`; if it differs from the one here, they keep it for the whole run. `Condenserold` and `Deaeratorold` keep the standard gravity unless you set their own `g_n`.
 
 ### Values to share
 
@@ -120,4 +121,4 @@ On the moon, 1 kg/s of cold water flows into a tank of 1 m³ that starts at 40 �
 
 {{code system-defaults.mo}}
 
-The pressure at the foot of the riser is 1.161 bar: 1 bar at the outlet and $\rho g h$ = 995.6 · 1.62 · 10 Pa. After 1000 s the tank is at 27.3 °C. Without the two assignments in `tank` it would start at 20 °C.
+The pressure at the foot of the riser is 1.161 bar: 1 bar at the outlet and $\rho g h$ = 995.6 · 1.62 · 10 Pa. After 1000 s the tank is at 27.3 °C. Without the two assignments in `tank`, its temperature at the start is free, and the tool begins with a guess of 20 °C.

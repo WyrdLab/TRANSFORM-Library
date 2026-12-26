@@ -1,0 +1,22 @@
+<div class="seg" role="group" aria-label="Impeller scaling"><button type="button" id="aA" aria-pressed="true">Similar</button><button type="button" id="aB" aria-pressed="false">Trimmed</button></div>
+<svg id="av" viewBox="0 0 760 330" role="img" aria-label="Head curve at the nominal and at the chosen speed and diameter"></svg>
+<div class="ctl"><label for="aN">Speed: <b id="aNO"></b><input id="aN" type="range" min="0.5" max="1.2" step="0.05" value="0.8"></label><label for="aD">Impeller diameter: <b id="aDO"></b><input id="aD" type="range" min="0.8" max="1.1" step="0.05" value="1"></label></div>
+<p class="read" id="aR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const slopes=(X,Y)=>{const n=X.length,d=[];for(let i=0;i<n-1;i++)d.push((Y[i+1]-Y[i])/(X[i+1]-X[i]));const s=[d[0]];for(let i=1;i<n-1;i++)s.push((d[i-1]+d[i])/2);s.push(d[n-2]);for(let i=0;i<n-1;i++){const a=s[i]/d[i],b=s[i+1]/d[i],q=Math.hypot(a,b);if(q>3){s[i]=3*a*d[i]/q;s[i+1]=3*b*d[i]/q}}return s};
+const spline=(X,Y)=>{const S=slopes(X,Y),n=X.length;return x=>{if(x<=X[0])return Y[0]+(x-X[0])*S[0];if(x>=X[n-1])return Y[n-1]+(x-X[n-1])*S[n-1];let i=0;while(x>X[i+1])i++;const h=X[i+1]-X[i],t=(x-X[i])/h;return Y[i]*(2*t**3-3*t*t+1)+Y[i+1]*(3*t*t-2*t**3)+h*S[i]*(t**3-2*t*t+t)+h*S[i+1]*(t**3-t*t)}};
+const f=spline([0,1,1.5],[2,1,0]);const pc=x=>(Math.round(x*100)+' %').replace('-','−');let tr=false;
+const curve=(v,r,D,t)=>r*r*D*D*f(v/(r*D**(t?1:3)));window.affinityHead=curve;
+function draw(){const r=+$('aN').value,D=+$('aD').value,n=tr?1:3,s=box('av',330,330),L=s?62:74,R=s?346:740,T=28,B=s?268:274,X=x=>L+x/2.5*(R-L),Y=y=>B-y/3.5*(B-T);let o='';
+ for(const y of[0,1,2,3])o+=`<line x1="${L}" x2="${R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y?'var(--rule)':'var(--mute)'}"/><text class="m" x="${L-8}" y="${Y(y)+5}" text-anchor="end">${pc(y)}</text>`;
+ for(const x of[0,.5,1,1.5,2,2.5])o+=`<text class="m" x="${X(x)}" y="${B+20}" text-anchor="middle">${s?Math.round(x*100):pc(x)}</text>`;
+ o+=`<text class="m" x="${L}" y="16">head, % of nominal</text><text class="m" x="${R}" y="${B+42}" text-anchor="end">volume flow, % of nominal</text>`;
+ const P=(r,D)=>{let d='';for(let i=0;i<=100;i++){const v=1.5*r*D**n*i/100;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(curve(v,r,D,tr)).toFixed(1)}return d};
+ const v=r*D**n,h=r*r*D*D;o+=`<path d="${P(1,1)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/><path d="${P(r,D)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(1)}" cy="${Y(1)}" r="6" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/><circle cx="${X(v)}" cy="${Y(h)}" r="8" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/><text class="m" x="${X(1.08)}" y="${Y(1.12)}">nominal</text>`;
+ $('av').innerHTML=o;$('aNO').textContent=pc(r);$('aDO').textContent=pc(D);$('aN').setAttribute('aria-valuetext',pc(r));$('aD').setAttribute('aria-valuetext',pc(D));
+ $('aR').innerHTML=`The nominal point moves to flow <b>${pc(v)}</b>, head <b>${pc(h)}</b> and shaft power <b>${pc(r**3*D**(n+2))}</b>, at the same efficiency.`}
+const set=x=>{tr=x;$('aA').setAttribute('aria-pressed',!x);$('aB').setAttribute('aria-pressed',x);draw()};$('aA').onclick=()=>set(false);$('aB').onclick=()=>set(true);$('aN').oninput=$('aD').oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

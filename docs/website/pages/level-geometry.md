@@ -31,13 +31,71 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: vessel-shapes
 - kind: code
-  what: "Lying vessel with tubes inside: level, wetted wall, liquid surface, volume of the vapor at the start and areas of the tubes"
+  what: "Lying vessel with tubes inside: level, wetted wall and liquid surface, volume of the vapor at the start, outer area of the tubes"
   reference: Segment of a circle, solved for the level outside Modelica, and hand calculation
-  tests: [TRANSFORMTest.Fluid.Volumes.Geometry_Cylinders, TRANSFORMTest.Fluid.Volumes.Geometry_CylinderVessels]
-  vars: ["Geometry_Cylinders: unitTests.x[5]"]
+  test: TRANSFORMTest.Fluid.Volumes.Geometry_Cylinders
+  vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  page: vessel-shapes
+- kind: code
+  what: "Inner area of the tubes in a vessel"
+  reference: Hand calculation
+  test: TRANSFORMTest.Fluid.Volumes.Geometry_CylinderVessels
+  vars: ["unitTests.x[9]"]
   page: vessel-shapes
 not_covered: |
   - Vessels with round or conical ends.
 references: []
 ---
-HOLD
+## Choosing
+
+| Vessel | Class |
+| --- | --- |
+| Liquid and vapor below and above a level, as in `BoilerDrum` and `Deaerator` | `TwoVolume_withLevel.Cylinder` |
+| The same with straight tubes inside, as in `Condenser` | `Cylinder_wInternalPipe` |
+| The liquid alone, for a model of your own | `Volume_withLevel.Cylinder` |
+| Base for a shape of your own | `GenericVolume` of either package; with internals also `PartialWithInternals` and `PartialInternal` |
+
+## Equations
+
+The vessel model gives the liquid volume $V_l$. An upright cylinder of the inner radius $r$ (`r_inner`) then has the level
+
+$$z = \frac{V_l}{\pi r^2}$$
+
+For a lying cylinder of the length $L$ the level follows from the segment of a circle:
+
+$$V_l = L \left[ r^2 \arccos\frac{r - z}{r} - (r - z) \sqrt{z\, (2r - z)} \right]$$
+
+| Area | Upright | Lying |
+| --- | --- | --- |
+| Surface of the liquid | $\pi r^2$ | $2 L \sqrt{z\, (2r - z)}$ |
+| Wall below the level, with the ends | $2 \pi r z + \pi r^2$ | $2 r L \arccos\frac{r - z}{r} + 2 V_l/L$ |
+
+The wall above the level is the rest of the inner surface. `level` is $z$, counted from the bottom. `level_meas` is counted from `level_0`:
+
+$$level\_meas = level - level\_0$$
+
+## Assumptions and limits
+
+- **Flat ends.** A vessel with dished ends holds more than the cylinder. Choose the length so that the volume is right.
+- **Empty or full:** the run stops with a message when the level reaches the bottom or the liquid fills the vessel.
+- **Tubes inside** do not change the level. It is right as long as the liquid stays below them.
+- **Level of liquid without bubbles.** The volume of vapor bubbles below the surface is not part of the level.
+
+## Use
+
+{{figure vessel-level | The two orientations with their sizes. The dashed line is `level_0`, at half the height. The wall is drawn thicker than it is.}}
+
+- **Set `length`:** its default is 0. `r_inner` is 1 m by default. The length is the height of an upright vessel.
+- **`orientation`** is `"Vertical"` or `"Horizontal"`.
+- **`level_start` of the vessel model** is counted from the bottom, like `level`. `level_meas` is zero in a vessel that is half full, unless `level_0` is set.
+- **Signal for a controller:** `level_meas_percentage` runs from 0 % at `level_meas_min` to 100 % at `level_meas_max`. By default these are the bottom and the top of the vessel.
+- **Wall:** `th_wall` is 0 by default, so the wall stores no heat. The flat ends have the same thickness.
+- **Areas for heat transfer** follow from the level: in a lying vessel the surface of the liquid is largest at half height, and shrinks to nothing at the bottom and the top.
+
+## Example
+
+A lying vessel of 2 m diameter and 5 m length is filled at 5 kg/s with water at its boiling point, at 2 bar. The level begins at 0.5 m.
+
+{{code level-geometry.mo}}
+
+After 20 minutes the level is 1.159 m, and `level_meas` 0.159 m. The surface of the liquid has grown from 8.66 m² to 9.87 m². By hand, the 6000 kg of added water take 6.36 m³, which raises the volume from 3.07 m³ to 9.43 m³; the segment of a circle with this area is 1.159 m high.

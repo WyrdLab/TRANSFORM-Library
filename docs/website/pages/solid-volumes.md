@@ -1,0 +1,127 @@
+---
+title: Solid volumes and walls with one temperature
+class: TRANSFORM.HeatAndMassTransfer.Volumes.SimpleWall
+kind: component
+summary: These models give a whole wall or a piece of a solid one temperature. They store heat, and the walls also have the resistance to heat that passes through them. Two of the volumes also hold trace substances.
+limit: One temperature is too coarse for a thick wall with strong cooling. At a Biot number of 0.5, a wall cooled on both sides takes 29 % too long to give off half of its heat. Use `Conduction_1D` there.
+scope:
+  code: Heat stored and passed, sources, substances
+  calculation: Substances in a slab of 20 volumes
+  validation: No measurement compared yet
+none:
+  validation: No measurement has been compared yet. The error of the single temperature follows from an exact solution and is shown in the figure under [Whether one temperature is enough](#whether-one-temperature-is-enough).
+checks:
+- kind: code
+  what: "Temperatures and heat flows of walls between two temperatures, with a heat source, with each choice of the exposed states, and with a heat capacity that varies, `SimpleWall_noMedia`"
+  reference: Exponential solutions and energy balance, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_GivenProperties
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  page: lumped-solids
+- kind: code
+  what: "Temperatures with a heat capacity that depends on temperature or time, `SimpleWall_noMedia` and `UnitVolume`"
+  reference: Integral of the heat capacity, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedSolids_VariableHeatCapacity
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: lumped-solids
+- kind: code
+  what: "Temperature of insulated steel walls from 900 K with 1 kW/kg for 200 s, `SimpleWall` and `SimpleWall_Cylinder`"
+  reference: Energy balance, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_GivenPower
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: wall-heat-storage
+- kind: code
+  what: "Temperature of insulated solids that change their size while they are heated, `UnitVolume`, `UnitVolume_withMedia`, `SimpleWall_Cylinder` and `SimpleWall_noMedia`"
+  reference: Energy balance with a fixed mass, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_ChangingSize
+  vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: wall-heat-storage
+- kind: code
+  what: "Concentration of two substances, one lost and one released inside, four parallel volumes, `UnitVolume_wTraceMass`"
+  reference: Mole balance, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_GivenProperties
+  vars: ["unitTests.x[8]", "unitTests.x[9]"]
+  page: lumped-solids
+- kind: code
+  what: "Concentration with a constant source, `UnitVolume_wTraceMass` and `UnitVolume_wTraceMass_withMedia`"
+  reference: Mole balance, by hand
+  test: TRANSFORMTest.Fluid.TraceSubstances.Trace_FreeStart
+  vars: ["unitTests.x[6]", "unitTests.x[7]"]
+  page: trace-substances
+- kind: calculation
+  what: "Mean concentration of two substances in a slab made of 20 volumes `UnitVolume_wTraceMass`, from 100 s on"
+  reference: Exact solution (series)
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.MassPlane_Slab
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: lumped-solids
+not_covered: |
+  - Heat that passes through the wall of `SimpleWall` and `SimpleWall_Cylinder`. The equations of `SimpleWall` are those of `SimpleWall_noMedia`.
+  - The error of one temperature in a real transient.
+---
+## Choosing
+
+| Case | Class |
+| --- | --- |
+| Plane wall between two heat ports | `SimpleWall` |
+| Round wall, or a solid rod | `SimpleWall_Cylinder` |
+| Plane wall whose density, heat capacity and conductivity you give | `SimpleWall_noMedia` |
+| Piece of solid with one port and no resistance | `UnitVolume_withMedia`, or `UnitVolume` with your own properties |
+| The same with trace substances | `UnitVolume_wTraceMass_withMedia`, or `UnitVolume_wTraceMass` with your own properties |
+
+For temperatures inside the wall use [heat conduction in a solid](../DiscritizedModels/Conduction_1D.html).
+
+## Equations
+
+The solid has the mass $m$, the specific internal energy $u$ and one temperature $T$:
+
+$$m \frac{du}{dt} = \sum Q_{port} + Q_{gen}$$
+
+The mass is the size at the start times the density at the reference temperature. In the classes with given properties, $m\, c_p\, dT/dt$ stands on the left. A wall splits its resistance $R$ between its two ports:
+
+$$Q_a = \frac{T_a - T}{R/2}, \qquad Q_b = \frac{T_b - T}{R/2}$$
+
+| Wall | Resistance |
+| --- | --- |
+| Plane, thickness `th`, area $A$ | $R = \dfrac{th}{\lambda A}$ |
+| Round, length $L$, radii $r_i$ and $r_o$ | $R = \dfrac{\ln(r_o/r_i)}{2 \pi \lambda L}$ |
+| Solid rod | $R = \dfrac{1}{4 \pi \lambda L}$ |
+
+With the resistance of the solid rod, $T$ is the exact average of a rod with uniform heating.
+
+The amount $n$ of a trace substance in a volume follows from $dn/dt = \sum J_{port} + J_{gen}$, with $n = C\, V$ and the concentration $C$ in mol for each m³ of the solid.
+
+## Assumptions and limits
+
+- **One temperature.** The heat that passes through a wall in the steady state is exact for a constant conductivity. The heat stored on the way is not. The figure below shows the error.
+- **Fixed mass.** A size that changes during the run stretches the material and does not add any.
+- **Heat made in a plane wall.** With both faces cooled, the rise of $T$ above the faces is 3 times the exact average rise and 2 times the exact peak. Set `R` as shown below.
+- **No resistance in a `UnitVolume`.** Its port is at the temperature and the concentration of the volume. Connect a resistance from `Resistances.Heat` or `Resistances.Mass`.
+- **No decay** of trace substances. Give it as a negative `nC_gen`.
+
+## Use
+
+### Whether one temperature is enough
+
+{{figure lumped-wall | Steel plate at 400 K, cooled on both sides by a fluid at 300 K. Conductivity 20 W/(m K), density 8000 kg/m³, heat capacity 500 J/(kg K).}}
+
+The Biot number is the heat transfer coefficient times half the thickness over the conductivity. Below 0.1 the time to lose half of the heat is at most 7 % too long.
+
+### Resistance and exposed states
+
+- By default both ports have half of `R`. This suits heat that passes from one side to the other.
+- For a plane wall that both sides cool or heat alike, or that makes heat inside, set `R = th/(3*lambda*surfaceArea)`. $T$ is then the average of the exact profile in the steady state, and close to it in a slow transient.
+- `exposeState_a = true` puts the port at the temperature of the wall and all of `R` on the other side. With both true, `R` has no effect.
+
+### Values to set
+
+- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message.
+- `T_start` is 25 °C by default. `energyDynamics = FixedInitial` holds it at the start.
+- `traceDynamics` has its own default, `DynamicFreeInitial`, and does not follow `energyDynamics`.
+- In the `UnitVolume` classes `nParallel` counts equal volumes. The ports carry the flows of all of them, but `V`, `Q_gen` and `nC_gen` are those of **one**. In `Conduction_1D` the heat source is that of all together.
+
+## Example
+
+A steel plate of 10 mm at 400 K is cooled on both sides with 500 W/(m² K) at 300 K. The Biot number is 0.125. Copy the model into a new file and run it.
+
+{{code solid-volumes.mo}}
+
+After 45 s the plate is at 336.8 K. By hand, the time constant is $\rho c_p \frac{th}{2} \left(\frac{1}{\alpha} + \frac{th}{2 \lambda}\right)$ = 45 s, so 1/e of 100 K is left. The exact average is 334.0 K. With `R = th/(3*lambda*surfaceArea)` the model gives 334.0 K too.

@@ -5,7 +5,7 @@ package BoundaryConditions "Boundaries that set the pressure or the mass flow of
   annotation (Documentation(info="<html>
 <p>Ends of a fluid system: they supply or take up any amount of fluid at set conditions.</p>
 <ul>
-<li>The temperature or enthalpy, the composition and the trace substances are those of the fluid that leaves the boundary. They have no effect while fluid flows into the boundary.</li>
+<li>The temperature or enthalpy, the composition and the trace substances are those of the fluid that leaves the boundary. They have no effect while fluid flows into the boundary. Exception: a <code>FixedBoundary</code> with a given density calculates its pressure from them.</li>
 <li>Connect a pressure boundary to a component that determines the flow, such as a resistance, and a mass flow source to one that determines the pressure. Two pressure boundaries, or two mass flow sources, connected directly to each other do not translate. <a href=\"modelica://TRANSFORM.UsersGuide.Connectors\">Connectors</a> shows how the ports tell which is which.</li>
 </ul>
 <h4>Choosing</h4>

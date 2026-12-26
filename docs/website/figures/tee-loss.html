@@ -1,0 +1,33 @@
+<div class="seg" role="group" aria-label="Direction of flow"><button type="button" id="tlD" aria-pressed="true">Dividing</button><button type="button" id="tlC" aria-pressed="false">Combining</button></div>
+<svg id="tlv" viewBox="0 0 760 310" role="img" aria-label="Left: the tee with its flows. Right: loss coefficients of the straight leg and of the branch against the share of the branch in the flow"></svg>
+<div class="ctl"><label for="tlq">Share of the flow in the branch: <b id="tlqO"></b><input id="tlq" type="range" min="0" max="1" step="0.01" value="0.25"></label><label for="tlb">Branch over pipe diameter: <b id="tlbO"></b><input id="tlb" type="range" min="0.4" max="1" step="0.01" value="0.8"></label><label for="tla">Angle of the branch, <code>angle</code>: <b id="tlaO"></b><input id="tla" type="range" min="30" max="90" step="1" value="45"></label></div>
+<p class="read" id="tlR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const rad=Math.PI/180,F=a=>{const X=[30,45,60,90],Y=[1.74,1.41,1,0];let i=a<45?0:a<60?1:2;return Y[i]+(Y[i+1]-Y[i])*(a-X[i])/(X[i+1]-X[i])};
+const bD=(q,b,a)=>{const B=b*b,w=a<60||b<=2/3,H=w?1:.3,J=w?2:0,G=a<75?(B<=.35?(q<=.4?1.1-.7*q:.85):(q<=.6?1-.6*q:.6)):(B<=2/3?1:1+.3*q*q);return G*(1+H*(q/B)**2-J*q/B*Math.cos(a*rad))};
+const bC=(q,b,a)=>{const B=b*b,C=B<=.35?1:q<=.4?.9*(1-q):.55;return C*(1+(q/B)**2-2*(1-q)**2-F(a)/B*q*q)};
+const rD=(q,b)=>(b*b<=.4?.4:q<=.5?2*(2*q-1):.3*(2*q-1))*q*q,rC=(q,b,a)=>a>=75?1.55*q-q*q:1-(1-q)**2-F(a)/(b*b)*q*q;
+let div=true;const K=(d,q,b,a)=>d?[rD(q,b),bD(q,b,a)]:[rC(q,b,a),bC(q,b,a)];window.teeK=K;
+const T=(x,y,t,k='middle',c='',f='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}"${f?` style="fill:${f}"`:''}>${t}</text>`;
+const num=v=>v.toFixed(3).replace('-','\u2212');
+function draw(){const q=+$('tlq').value,b=+$('tlb').value,a=+$('tla').value,s=box('tlv',310,500),[kr,kb]=K(div,q,b,a);
+ // the tee, to scale
+ const cx=s?165:120,cy=s?135:200,R=22,L=s?145:112,dx=Math.cos(a*rad),dy=-Math.sin(a*rad),l=s?115:150,arrow=(x,y,ux,uy,c,w)=>w<.4?'':`<path d="M${x-ux*20} ${y-uy*20}L${x+ux*12} ${y+uy*12}" stroke="${c}" stroke-width="${w}"/><path d="M${x+ux*24} ${y+uy*24}L${x+ux*10-uy*(4+w*.7)} ${y+uy*10+ux*(4+w*.7)}L${x+ux*10+uy*(4+w*.7)} ${y+uy*10-ux*(4+w*.7)}Z" fill="${c}"/>`,z=div?1:-1;
+ let o=`<g stroke="var(--ink)" fill="none"><path d="M${cx} ${cy}l${dx*l} ${dy*l}" stroke-width="${2*R*b+4}"/><path d="M${cx-L} ${cy}h${2*L}" stroke-width="${2*R+4}"/><path d="M${cx} ${cy}l${dx*l} ${dy*l}" stroke="var(--bg)" stroke-width="${2*R*b}"/><path d="M${cx-L} ${cy}h${2*L}" stroke="var(--bg)" stroke-width="${2*R}"/></g>`;
+ o+=arrow(cx-L*.62,cy,z,0,'var(--mute)',10)+arrow(cx+L*.62,cy,z,0,'var(--model)',10*(1-q))+arrow(cx+dx*l*.68,cy+dy*l*.68,z*dx,z*dy,'#dc2626',10*q);
+ o+=T(cx-L,cy+R+20,'port_1','start','m')+T(cx+L,cy+R+20,'port_2','end','m')+T(cx+(s?-10:-14),cy-l+(s?18:20),'port_3','end','m');
+ // curves
+ const c0=s?50:330,c1=s?345:740,yb=s?430:245,yt=s?225:26;let lo=0,hi=.5;for(let x=0;x<=1.0001;x+=.02)for(const v of K(div,x,b,a)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ const st=[.2,.5,1,2,5,10,20].find(v=>(hi-lo)/v<=6)||20,y0=Math.floor(lo/st+1e-9)*st,y1=Math.ceil(hi/st-1e-9)*st,X=x=>c0+x*(c1-c0),Y=v=>yb-(v-y0)/(y1-y0)*(yb-yt);
+ for(let v=y0;v<=y1+1e-9;v+=st)o+=`<line x1="${c0}" x2="${c1}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v)<1e-9?'var(--mute)':'var(--rule)'}"/>`+T(c0-8,Y(v)+5,String(+v.toFixed(1)).replace('-','\u2212'),'end','m');
+ for(const x of[0,.25,.5,.75,1])o+=T(X(x),yb+22,x,'middle','m');o+=T((c0+c1)/2,yb+46,'share of the flow in the branch','middle','m')+T(c0+4,yt-10,'loss coefficient K','start','m');
+ const line=i=>{let p='',m='M';for(let j=0;j<=200;j++){const x=j/200;p+=m+X(x).toFixed(1)+' '+Y(K(div,x,b,a)[i]).toFixed(1);m='L'}return p};
+ o+=`<path d="${line(1)}" fill="none" stroke="#dc2626" stroke-width="3"/><path d="${line(0)}" fill="none" stroke="var(--model)" stroke-width="3" stroke-dasharray="9 4"/>`;
+ for(const[v,c]of[[kb,'#dc2626'],[kr,'var(--model)']])o+=`<circle cx="${X(q)}" cy="${Y(v)}" r="7" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;$('tlv').innerHTML=o;
+ $('tlqO').textContent=Math.round(q*100)+' %';$('tlbO').textContent=b.toFixed(2);$('tlaO').textContent=a+'°';
+ $('tlR').innerHTML=`Branch (solid line) <b>${num(kb)}</b>, straight leg (dashed line) <b>${num(kr)}</b>. ${kb<0||kr<0?'<b>A negative value means that the pressure rises along this way.</b> ':''}Both refer to the velocity in the combined leg, <code>port_1</code>.`}
+const set=x=>{div=x;$('tlD').setAttribute('aria-pressed',x);$('tlC').setAttribute('aria-pressed',!x);draw()};$('tlD').onclick=()=>set(true);$('tlC').onclick=()=>set(false);for(const i of['tlq','tlb','tla'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

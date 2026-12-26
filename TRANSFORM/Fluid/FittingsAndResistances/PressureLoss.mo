@@ -11,6 +11,6 @@ equation
           textString="Set R")}),
         Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Keeps <code>port_a.p - port_b.p</code> at <code>dp0</code> at any flow, also at zero and at reversed flow. It does not determine the flow, so another component must. <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.NominalLoss\">NominalLoss</a> compares the simple resistances.</p>
+<p>Keeps <code>port_a.p - port_b.p</code> at <code>dp0</code> at any flow, also at zero and at reversed flow. It does not determine the flow, so another component must. Use it where the flow keeps its direction: at rest or in reversed flow the drop drives the flow. <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.NominalLoss\">NominalLoss</a> compares the simple resistances.</p>
 </html>"));
 end PressureLoss;

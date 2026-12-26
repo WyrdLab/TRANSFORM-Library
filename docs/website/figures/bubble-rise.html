@@ -1,0 +1,20 @@
+<div class="seg" role="group" aria-label="Pressure"><button type="button" data-br="0" aria-pressed="false">1 bar</button><button type="button" data-br="1" aria-pressed="true">70 bar</button></div>
+<svg id="br" viewBox="0 0 760 270" role="img" aria-label="Rise velocity of a bubble over its diameter, with the range of the law"></svg>
+<div class="ctl"><label for="brD">Bubble diameter: <b id="brDO"></b><input id="brD" type="range" min="-2" max="0" step="0.02" value="-1.52"></label></div>
+<p class="read" id="brO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),B=[...document.querySelectorAll('[data-br]')];let c=1;
+const K=[[958.6,.5903,2.829e-4],[739.7,36.52,9.125e-5]];
+const V=(i,d)=>{const[l,v,m]=K[i];return 9.80665*d*d*(l-v)/18/m},Re=(i,d)=>K[i][0]*V(i,d)*d/K[i][2],lim=i=>1e-3*Math.cbrt(1/Re(i,1e-3));window.bubble={V,Re,lim};
+function draw(){const s=small.matches,W=s?360:760,H=270,L=s?52:76,R=W-14,T=14,b=H-46,e=+$('brD').value,d=10**e*1e-3,X=q=>L+(R-L)*(q+2)/2,Y=q=>b-(b-T)*(q+1)/5,y=q=>Y(Math.log10(V(c,10**q*1e-3)*1e3)),M='var(--model)',a=Math.log10(lim(c)*1e3),bad=e>a;
+ $('br').setAttribute('viewBox',`0 0 ${W} ${H}`);$('br').style.setProperty('--fs',s?'15px':'14px');let o=`<rect x="${X(a)}" y="${T}" width="${R-X(a)}" height="${b-T}" fill="#dc2626" opacity=".08"/>`;
+ for(const[q,t]of[[-1,'0.1'],[0,'1'],[1,'10'],[2,'100'],[3,'1000']])o+=`<path d="M${L} ${Y(q)}H${R}" stroke="var(--rule)"/><text class="m" x="${L-6}" y="${Y(q)+5}" text-anchor="end">${t}</text>`;
+ for(const[q,t]of[[-2,'0.01'],[-1,'0.1'],[0,'1']])o+=`<text class="m" x="${X(q)}" y="${b+19}" text-anchor="${q?'middle':'end'}">${t}</text>`;
+ o+=`<text class="m" x="${R}" y="${b+39}" text-anchor="end">Bubble diameter, mm</text><text class="m" x="${L+8}" y="${T+16}">mm/s</text><path d="M${X(-2)} ${y(-2)}L${X(a)} ${y(a)}" stroke="${M}" stroke-width="3"/><path d="M${X(a)} ${y(a)}L${X(0)} ${y(0)}" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/><text x="${R-8}" y="${b-12}" text-anchor="end">too fast: outside the law</text><circle cx="${X(e)}" cy="${y(e)}" r="6" fill="${bad?'#dc2626':M}"/>`;
+ $('br').innerHTML=o;const v=V(c,d)*1e3,r=Re(c,d);$('brDO').textContent=(d*1e3).toPrecision(2)+' mm';
+ $('brO').innerHTML=`Rise velocity <b>${v<100?v.toPrecision(3):Math.round(v)} mm/s</b>, Reynolds number <b>${r<100?r.toPrecision(2):Math.round(r).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')}</b>. `+(bad?'The Reynolds number is above 1, so the real bubble rises more slowly.':'The Reynolds number is below 1, so the law holds.');
+ B.forEach((q,i)=>q.setAttribute('aria-pressed',i===c))}
+B.forEach((q,i)=>q.onclick=()=>{c=i;draw()});$('brD').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

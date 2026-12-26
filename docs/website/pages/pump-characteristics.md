@@ -1,0 +1,142 @@
+---
+title: Pump characteristics, head from flow
+class: TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Head.PerformanceCurve
+kind: correlation
+summary: These models give head, efficiency and shaft power of one centrifugal pump from its volume flow. They hold the curves of the data sheet and scale them to other speeds and impeller diameters with the affinity laws. You choose them inside Pump and Pump_wShaft.
+limit: For forward flow at more than 5 % of the nominal speed. Beyond the first and last point the curves go on without a warning.
+scope:
+  code: Head, power and efficiency curves, affinity laws
+  validation: No measurement compared yet
+not_applicable:
+  calculation: The models evaluate formulas. Nothing is divided in space or time.
+none:
+  validation: The curves pass through the points that you give, and between and beyond these points no measurement has been compared yet. Compare the curves with points of the data sheet that you did not enter.
+checks:
+- kind: code
+  what: "Head from Math.PerformanceCurve over three points, speed from 90 % through zero to a reversed pump, flows also beyond the points"
+  reference: Cubic and affinity laws, calculated outside Modelica
+  test: TRANSFORMTest.Math.RegFun3_PerformanceCurve
+  vars: ["unitTests.x[8]"]
+  unit: "of 10.2 at the start"
+  page: mathematical-functions
+- kind: code
+  what: "Shaft power of Pump with Head.PerformanceCurve and Power.PerformanceCurve at 80 % speed, flows from 0.1 to 1.4 of the similar flow"
+  reference: Curves and affinity laws, calculated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_DefaultPower
+  vars: ["unitTests.x[1]"]
+  page: pump-power-curves
+- kind: code
+  what: "Efficiency from Efficiency.QuadraticCurve with its default points"
+  reference: Quadratic through the three points by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_DefaultPower
+  vars: ["unitTests.x[5]"]
+  page: pump-efficiency-curves
+- kind: code
+  what: "Head and power of a similar pump, 1.2 times larger: deviation from the affinity laws"
+  reference: Affinity laws, exponents 2 and 5
+  test: TRANSFORMTest.Fluid.Machines.Pump_DiameterAffinity
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: "%"
+  scale: 100
+  page: pump-power-curves
+- kind: code
+  what: "Head, power and efficiency with the impeller trimmed to 0.9: deviation from the trimming law"
+  reference: Trimming law, exponents 2, 3 and 0
+  test: TRANSFORMTest.Fluid.Machines.Pump_ImpellerTrim
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[6]"]
+  unit: "%"
+  scale: 100
+- kind: code
+  what: "Flow over the nominal flow with Head.Quadratic, running and stopped, nominal and 1.2 times larger impeller"
+  reference: Quadratic curve by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
+  vars: ["unitTests.x[2]", "unitTests.x[5]"]
+- kind: code
+  what: "Power with useDensityScaling over the power without it, water from 20 to 80 °C: deviation from the density ratio"
+  reference: Density over nominal density
+  test: TRANSFORMTest.Fluid.Machines.Pump_PowerCurveOptions
+  vars: ["unitTests.x[3]"]
+  unit: "%"
+  scale: 100
+  page: pump-power-curves
+not_covered: |
+  - Measurements of a real pump.
+  - A head curve that first rises with flow.
+  - `power_quadraticCurve` against an outside reference.
+---
+## Choosing
+
+| You have | Class |
+| --- | --- |
+| Points of head over flow | `Head.PerformanceCurve` |
+| The nominal point and the head at zero flow, or a pump that may stop | `Head.Quadratic` |
+| Three points of efficiency | `Efficiency.QuadraticCurve` |
+| One efficiency | `Efficiency.Constant` |
+| Points of shaft power over flow | `Power.PerformanceCurve` |
+| One shaft power at all flows and speeds | `Power.Constant` |
+| A function for a pump model of your own, three points of power | `power_quadraticCurve` |
+
+`Functions.PerformanceCurve` and `Functions.PerformanceCurve_der` are the old names of the functions in `TRANSFORM.Math` and will be removed.
+
+`Pump_Controlled` and `Pump_Mechanical` need the flow from the head. Their curves are in `Machines.BaseClasses.PumpCharacteristics`, see [their page](../../../../Machines/Pump_Controlled.html).
+
+## Equations
+
+With $n = N/N_{nom}$ and $d = D/D_{nom}$, for a pump of similar shape:
+
+$$H = n^2 d^{\,2}\, f_H(\dot V'), \qquad W = n^3 d^{\,5}\, f_W(\dot V'), \qquad \eta = f_\eta(\dot V'), \qquad \dot V' = \frac{\dot V}{n\, d^{\,3}}$$
+
+With `impellerScaling = Trimmed` the exponent 3 of $d$ in $\dot V'$ becomes 1, and the 5 becomes 3.
+
+- **`PerformanceCurve`.** $f$ is a piecewise cubic through your points. When the points only rise or only fall, the curve between them does so too.
+- **`Head.Quadratic`.** $H_0$ is the head at zero flow. The curve needs no division by the speed:
+
+$$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \frac{H_0 - H_{nom}}{\dot V_{nom}^2}$$
+
+  With `Trimmed` the exponent 4 becomes 0.
+
+- **`Efficiency.QuadraticCurve`.** $f_\eta$ is the quadratic through three points. By default it is read without the division by $n$; `useSpeedScaling = true` adds it.
+- **`Power.PerformanceCurve`.** With `useDensityScaling = true`, $W$ is also multiplied by $\rho/\rho_{nom}$.
+
+## Assumptions and limits
+
+| Quantity | Range | Outside |
+| --- | --- | --- |
+| Flow, spline curves | First to last point | A straight line with the slope at the end |
+| Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end |
+| Flow, `power_quadraticCurve` | First to last point | The tangent at the end, never below 0 |
+| Speed, spline curves | Above 5 % of nominal | The flow is no longer divided by the true speed. At zero speed the head is 0, so the pump has no resistance |
+| Speed, `Head.Quadratic` | All | At zero speed a resistance in both directions |
+| Impeller trimmed | Small cuts | The law is an approximation. Use the curve for the trimmed diameter |
+
+- **Curves that do not fit together.** The efficiency follows from head and power. `Power.PerformanceCurve` with its default points fits the default head curve only. With `Head.Quadratic` it gives an efficiency of up to 1.02.
+- **Highest efficiency.** A warning appears when the quadratic rises above 1 between its points.
+
+## Use
+
+### Speed and impeller diameter
+
+{{figure affinity-laws | Default curve of Head.PerformanceCurve. Similar is a larger or smaller pump of the same shape, Trimmed the same pump with its impeller cut down.}}
+
+### Data
+
+- Enter volume flow in m³/s, head in m and shaft power in W, of one pump at nominal speed and diameter. The flow must rise from point to point.
+- Give points over the whole range of flow that the pump will see.
+- The default points are not those of a real pump. The nominal point is the only one that follows from your data.
+
+| Class | Default points at 0, 1 and 1.5 times the nominal flow |
+| --- | --- |
+| `Head.PerformanceCurve` | 2, 1 and 0 times the nominal head |
+| `Efficiency.QuadraticCurve` | 0, 1 and 0.75 |
+| `Power.PerformanceCurve` | 1.5, 1 and 0.75 times the nominal hydraulic power |
+
+- `Efficiency.Constant` is 1 and `Power.Constant` is 0 W unless you set them.
+- Set `useDensityScaling = true` when the density of the fluid changes, and `useSpeedScaling = true` when the speed changes.
+
+## Example
+
+The same data sheet in `Pump` and in `Pump_Controlled`, both at 80 % of the nominal speed against 1.5 bar. The curves of `Pump_Controlled` take the points in rising order of head.
+
+{{code pump-characteristics.mo}}
+
+`Pump` delivers 51.0 kg/s and takes 10.13 kW. `Pump_Controlled` delivers 51.4 kg/s and takes 10.14 kW. Both curves pass through the same points, but between them a smooth curve of head over flow differs a little from one of flow over head.

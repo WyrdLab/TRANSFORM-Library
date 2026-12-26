@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.Volumes;
-model ExpansionTank_1Port "Expansion tank model with cover gas and one port"
+model ExpansionTank_1Port "Tank with a liquid level and one port at or below its bottom"
    extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
 //    package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT (extraPropertiesNames={"CO2"},

@@ -39,5 +39,8 @@ equation
           Bitmap(extent={{-116,-100},{116,100}}, fileName=
               "modelica://TRANSFORM/Resources/Images/Icons/Geometry_genericFlow.jpg")}),
                                                                  Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>Base of the shapes of <code>nNodes</code> segments in series, with the cross sections given at the <code>nNodes + 1</code> ends of the segments. A class that extends this one gives the cross sections, lengths and height changes.</p>
+</html>"));
 end PartialGeometry;

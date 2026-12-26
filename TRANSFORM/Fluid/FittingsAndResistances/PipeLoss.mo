@@ -25,7 +25,7 @@ model PipeLoss "Pipe pressure loss model without a fluid volume"
   replaceable model Geometry =
       TRANSFORM.Fluid.ClosureRelations.Geometry.Models.PipeLossResistance.Circle
     constrainedby TRANSFORM.Fluid.ClosureRelations.Geometry.Models.PipeLossResistance.PartialGeometry
-    annotation (choicesAllMatching=true);
+    "Cross section, length, height change and roughness" annotation (choicesAllMatching=true);
   Geometry geometry "Shape and dimensions" annotation (Placement(transformation(extent={{-96,84},{-84,96}})));
   input SI.Acceleration g_n=systemTF.g_n "Gravitational acceleration"
     annotation (Dialog(group="Inputs"));
@@ -73,6 +73,19 @@ equation
   v_b = abs(m_flow)/(Medium.density(state)*geometry.crossArea);
   annotation (Documentation(info="<html>
 <p><b>Under construction.</b> This class is still being developed: any release may change, move or remove it without a deprecation period.</p>
+<p>Friction and the loss of fittings of a straight pipe with a constant cross section, without a fluid volume. The section and the length are set in <code>Geometry</code>.</p>
+<h4>Equations</h4>
+<p><code>port_a.p - port_b.p = dp_f + dp_K - g_n*dheight*(d_b - d_a)</code></p>
+<ul>
+<li><code>dp_f</code>: friction, with the factor of a round pipe (laminar below <code>Re_lam</code>, Swamee-Jain above <code>Re_turb</code>, blended between), times the factor of the shape and <code>CFs</code>.</li>
+<li><code>dp_K = K*m_flow^2/(2*d*A^2)</code> with the sign of the flow: <code>K_ab</code> forward, <code>K_ba</code> backward.</li>
+<li><code>d_a</code> and <code>d_b</code>: densities of the fluid arriving at the two ports.</li>
+</ul>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>The weight of the fluid column is not included, only the density difference of the two ends. For a pipe that goes up or down use a pipe model with volumes, or keep this one level and add an <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.ElevationChange\">ElevationChange</a>.</li>
+<li>In a loop with a rising and a falling pipe of this class the density difference acts twice.</li>
+</ul>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
           extent={{-60,40},{60,-40}},

@@ -1,0 +1,16 @@
+<svg id="tc" viewBox="0 0 760 270" role="img" aria-label="Storage tank with hot salt above cold salt"></svg>
+<div class="ctl"><label for="tcT">Time: <b id="tcTO"></b><input id="tcT" type="range" min="0" max="100" step="2" value="60"></label></div>
+<p class="read" id="tcO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const F=t=>({f:.1+50*t*60/1730.66/200,E:(34613.2+50*t*60)*418113/3.6e9});window.thermocline=F;
+function draw(){const s=small.matches,W=s?360:760,H=270,t=+$('tcT').value,r=F(t),w=s?120:200,x=W/2-w/2,T=30,B=236,y=T+(B-T)*r.f,R='#dc2626',M='var(--model)';
+ $('tc').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tc').style.setProperty('--fs',s?'15px':'14px');
+ const ar=(x1,x2,y,k)=>`<path d="M${x1} ${y}H${x2}M${x2-9} ${y-6}L${x2} ${y}L${x2-9} ${y+6}" fill="none" stroke="${k}" stroke-width="3"/>`;
+ const mid=(a,b)=>(a+b)/2+5;
+ $('tc').innerHTML=`<rect x="${x}" y="${T}" width="${w}" height="${y-T}" fill="${R}" opacity=".22"/><rect x="${x}" y="${y}" width="${w}" height="${B-y}" fill="${M}" opacity=".22"/><path d="M${x} ${y}H${x+w}" stroke="var(--ink)" stroke-width="2"/><rect x="${x}" y="${T}" width="${w}" height="${B-T}" rx="4" fill="none" stroke="var(--mute)" stroke-width="4"/>`+(y-T>18?`<text x="${W/2}" y="${mid(T,y)}" text-anchor="middle">hot, 565 °C</text>`:'')+(B-y>18?`<text x="${W/2}" y="${mid(y,B)}" text-anchor="middle">cold, 290 °C</text>`:'')+ar(x-60,x-6,T+10,R)+ar(x+w+6,x+w+60,B-10,M)+`<text x="${x-6}" y="${T-8}" text-anchor="end">50.0 kg/s</text><text x="${x+w+8}" y="${B-22}">55.1 kg/s</text><text class="m" x="${x+w+10}" y="${Math.min(B-46,Math.max(T+14,y+5))}">${s?'levelFrac':'levelFrac = '+r.f.toFixed(2)}</text>`;
+ $('tcTO').textContent=t+' min';$('tcO').innerHTML=`Boundary at <b>${(100*r.f).toFixed(0)} %</b> of the tank, stored heat <b>${r.E.toFixed(1)} MWh</b>, outlet at <b>290 °C</b> until the last cold salt has left.`}
+$('tcT').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

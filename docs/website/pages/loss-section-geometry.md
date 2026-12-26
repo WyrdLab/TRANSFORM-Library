@@ -13,14 +13,20 @@ none:
   validation: The tables of the source rest on theory and measurements [Idelchik2007]. No measurement has been compared here.
 checks:
 - kind: code
-  what: "Laminar friction factor of a rectangle and of a triangle"
-  reference: Exact solutions for laminar flow
+  what: "Laminar friction factor of a rectangle, 2 by 1"
+  reference: Exact solution for laminar flow
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
-  vars: ["unitTests.x[1]", "unitTests.x[3]"]
+  vars: ["unitTests.x[1]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar friction factor of a trapezoid with steep sides"
-  reference: Numerical solution of laminar flow
+  what: "Laminar friction factor of a triangle with an angle of 88° between the equal sides"
+  reference: Numerical solution for laminar flow, finite elements outside Modelica
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
+  vars: ["unitTests.x[3]"]
+  page: fitting-losses
+- kind: code
+  what: "Laminar friction factor of a trapezoid, 40 and 50 mm wide and 10 mm high"
+  reference: Numerical solution for laminar flow, finite elements outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
   vars: ["unitTests.x[2]"]
   page: fitting-losses

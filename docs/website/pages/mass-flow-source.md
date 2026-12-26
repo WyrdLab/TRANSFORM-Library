@@ -3,7 +3,7 @@ title: Mass flow source
 class: TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T
 kind: component
 summary: These models supply or take up a mass flow that you set, whatever the pressure is. A positive flow leaves the source and a negative flow makes it a sink.
-limit: The flow is forced at any pressure. Into a closed system the pressure then rises or falls without limit, and only the range of the fluid properties stops the run.
+limit: The flow is forced at any pressure. In a closed system the pressure then rises or falls until the run stops, and with a fluid of constant density there is no solution.
 scope:
   code: Mass flow, temperature, composition and enthalpy, flow in both directions
 none:
@@ -19,15 +19,21 @@ checks:
   page: utilities-and-sensors
 - kind: code
   what: "`MassFlowSource_T` with water of 350 K: temperature of the water that leaves it. After the flow turns, the same check covers water of 420 K from `Boundary_pT`"
-  reference: Temperature set at the boundary the water comes from
+  reference: Temperature set at the boundary the water comes from, corrected with IAPWS-IF97 for the pressure loss up to the sensor
   test: TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces
   vars: ["unitTests.x[2]"]
   page: utilities-and-sensors
 - kind: code
-  what: "The same: specific enthalpy and specific entropy"
+  what: "The same: specific enthalpy"
   reference: Steam tables IAPWS-IF97, calculated outside Modelica
   test: TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces
-  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  vars: ["unitTests.x[3]"]
+  page: utilities-and-sensors
+- kind: code
+  what: "The same: specific entropy"
+  reference: Steam tables IAPWS-IF97, calculated outside Modelica
+  test: TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces
+  vars: ["unitTests.x[4]"]
   page: utilities-and-sensors
 - kind: code
   what: "The same: trace substance"
@@ -58,14 +64,16 @@ not_covered: |
 | Case | Class |
 | --- | --- |
 | Liquid, gas or superheated steam | `MassFlowSource_T` |
-| Mixture of liquid and vapor, or an enthalpy is known | `MassFlowSource_h` |
+| Mixture of liquid and vapor, or an enthalpy is known | `MassFlowSource_h`. A mixture needs a medium with both phases, such as `StandardWater` |
 | The pressure is known | not on this page: a [pressure boundary](Boundary_pT.html) |
 
 ## Equations
 
-The flow $\dot m$ that you set leaves the source. At the port it has the opposite sign, because the flow of a port is positive **into** its component:
+The flow $\dot m$ that you set leaves the source. At the ports it has the opposite sign, because the flow of a port is positive **into** its component:
 
-$$\dot m_{port} = -\dot m$$
+$$\sum_i \dot m_{port,i} = -\dot m$$
+
+Only one port carries flow.
 
 The pressure $p$ is that of the connected component. The fluid that leaves has the enthalpy
 
@@ -75,20 +83,22 @@ with the temperature `T`, the mass fractions `X` and the specific enthalpy `h`. 
 
 ## Assumptions and limits
 
-- **Any pressure is accepted.** A source of 0.01 kg/s of water into a full, closed volume of 1 m³ raises the pressure by 0.22 bar each second. With water of constant density such a model does not translate.
+- **Any pressure is accepted.** A source of 0.01 kg/s of water at 20 °C into a full, closed volume of 1 m³ raises the pressure by 0.22 bar each second. With water of constant density such a model does not translate.
 - **A sink takes what it is told,** also from an empty tank.
-- **With a negative flow** temperature, enthalpy, composition and trace substances have no effect. They return if the flow turns.
+- **With a negative flow** temperature, enthalpy, composition and trace substances do not reach the system. They return if the flow turns, and must be valid at all times.
 - **At the boiling point** `MassFlowSource_T` gives liquid or steam, never a mixture. Use `MassFlowSource_h`.
-- **One connection with flow.** `nPorts` may be larger, for example to attach a one port sensor, but only one port may carry flow. Two flows stop the run with the message "FlowSource only supports one connection with flow". Split the flow behind the source instead.
-- **Mass fractions** must add up to 1 within $10^{-10}$, or the run stops with a message.
+- **One connection with flow.** `nPorts` may be larger, for example to attach a one port sensor, but only one port may carry flow. Two flows stop the run with the message "FlowSource only supports one connection with flow". Split the flow behind the source instead. Each element of `ports` takes one connection.
+- **Mass fractions** must not be negative and must add up to 1 within $10^{-10}$, or the run stops with a message.
+- **A one port sensor on a port of its own** (`ports[2]`) shows the fluid of the source, also while the source takes fluid up. To read the fluid taken up, place a sensor with two ports in the line.
 
 ## Use
 
+- **Set `Medium`** to the fluid of the connected component, and `nPorts = 1`. A graphical editor sets `nPorts` for you.
 - **Connect it to something that sets the pressure:** a volume, a tank, or a pipe end that gives pressure. A resistance or a valve works too if the pressure is set on its other side. A source joined directly to another source does not translate.
-- **Leave one pressure in the system.** A circuit needs a volume, a tank or a [pressure boundary](Boundary_pT.html) that sets the level of the pressure.
+- **Leave one pressure in the system.** A circuit needs a volume of compressible fluid, a tank or a [pressure boundary](Boundary_pT.html) that sets the level of the pressure.
 - **Set `m_flow`.** The default is 0.
-- **Flow that changes in time:** `use_m_flow_in = true` and a signal in kg/s. `use_T_in` or `use_h_in`, `use_X_in` and `use_C_in` do the same in K, J/kg and kg/kg. The dialog value is then ignored.
-- **Set the start flow of the connected pipe** (`m_flow_a_start`) to the flow of the source. The start is then easier to solve.
+- **Flow that changes in time:** `use_m_flow_in = true` and a signal in kg/s. `use_T_in` or `use_h_in`, `use_X_in` and `use_C_in` do the same in K, J/kg, kg/kg and amount per kilogram of fluid. `X_in` needs all `Medium.nX` fractions, also the last one. The dialog value is then ignored.
+- **Set the start flow of the connected pipe** (`m_flow_a_start`) to the flow of the source if the source is at `port_a`, and to its negative value at `port_b`. The start is then easier to solve.
 
 ## Example
 

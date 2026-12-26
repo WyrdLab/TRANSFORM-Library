@@ -31,6 +31,7 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Resistences_ Geometry_PipeLoss_Rectangle.jpg\"/></p>
+<p>Pipe with a rectangular section. The factors on the friction factor of a round pipe with the same hydraulic diameter are interpolated in tables, one for laminar and one for turbulent flow.</p>
 <p>The factors depend on the ratio of the short to the long side, so <code>a0</code> and <code>b0</code> may be given in either order.</p>
 </html>"));
 end Rectangle;

@@ -322,6 +322,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Spray reaches saturation as it enters: there is no delay for the fall of the droplets. Subcooled spray takes the heat for this from vapor, which condenses and joins the liquid with it.</li>
+<li>The liquid has one temperature. Cold water that enters at the bottom counts as mixed with the hot water at the surface, so leave the coefficients at the vapor-liquid surface at zero for such a case.</li>
 <li>The medium has to be without species or trace substances, as the model has no balance for them.</li>
 </ul>
 <h4>Use</h4>

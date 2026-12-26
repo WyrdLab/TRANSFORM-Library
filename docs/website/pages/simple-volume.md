@@ -105,7 +105,7 @@ $$p_a = p + \tfrac{1}{2} \rho g \Delta z, \qquad p_b = p - \tfrac{1}{2} \rho g \
 
 ## Use
 
-- **Size:** set `V` in `Geometry`, or choose a shape there such as `Cylinder`. Without it the volume is zero and stores nothing, and there is no message.
+- **Size:** always set `V` in `Geometry`, or choose a shape there such as `Cylinder`. The volume must be above zero.
 - **Height:** `dheight` is the height of `port_b` above `port_a`. In `SimpleVolume_1Port` the port is half of `dheight` below the middle; a negative value puts it at the top.
 - **Connections:** a port gives the pressure of the volume. Connect it to a component that gives a flow, such as a valve, a pump, or the end of a pipe with `exposeState` off. Two volumes joined without a resistance share one pressure, and a pressure boundary connected directly replaces the pressure of the volume.
 - **`MixingVolume`:** each connection takes one element of `port_a` or `port_b`. A graphical editor sets `nPorts_a` and `nPorts_b` when you connect; in text, set them yourself.

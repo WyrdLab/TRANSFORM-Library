@@ -1,0 +1,21 @@
+<svg id="glv" viewBox="0 0 760 320" role="img" aria-label="Loss coefficient of a spacer grid against the Reynolds number of the bundle"></svg>
+<div class="ctl"><label for="gle">Blockage, <code>epsilon</code>: <b id="gleO"></b><input id="gle" type="range" min="0.15" max="0.5" step="0.01" value="0.25"></label><label for="glr">Reynolds number of the bundle: <b id="glrO"></b><input id="glr" type="range" min="3" max="6" step="0.05" value="5.65"></label></div>
+<p class="read" id="glR" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const Cv=R=>3.5+73.14/R**.264+2.79e10/R**2.79,K=(e,R)=>Math.min(Cv(Math.max(R,1)),2/(e*e))*e*e;window.gridK=K;
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`,nn=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+function draw(){const e=+$('gle').value,Re=Number((10**+$('glr').value).toPrecision(2)),s=box('glv',320,320),k=K(e,Re);
+ const c0=s?44:60,c1=s?345:740,yb=s?250:255,yt=26,X=R=>c0+(Math.log10(R)-3)/3*(c1-c0),Y=v=>yb-v/2.2*(yb-yt);let o='';
+ for(const v of[0,.5,1,1.5,2])o+=`<line x1="${c0}" x2="${c1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`+T(c0-8,Y(v)+5,v,'end','m');
+ for(const[v,t]of[[1e3,'1000'],[1e4,'10\u00a0000'],[1e5,'100\u00a0000'],[1e6,'10<tspan dy="-5">6</tspan>']])o+=T(X(v),yb+22,t,v===1e6?'end':v===1e3?'start':'middle','m');
+ o+=T((c0+c1)/2,yb+46,'Reynolds number of the bundle','middle','m')+T(c0+4,yt-10,'loss coefficient K','start','m');
+ const line=q=>{let p='';for(let x=3;x<=6.0001;x+=.01)p+=(p?'L':'M')+X(10**x).toFixed(1)+' '+Y(K(q,10**x)).toFixed(1);return p};
+ for(const q of[.15,.3,.45])o+=`<path d="${line(q)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`+T(c1,Y(K(q,1e6))-6,q,'end','m');
+ o+=`<path d="${line(e)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(Re)}" cy="${Y(k)}" r="7" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;$('glv').innerHTML=o;
+ $('gleO').textContent=e.toFixed(2);$('glrO').textContent=nn(Re);$('glr').setAttribute('aria-valuetext',nn(Re));
+ $('glR').innerHTML=`Drag coefficient <b>${Math.min(Cv(Re),2/(e*e)).toFixed(2)}</b>, loss coefficient <b>${k.toFixed(3)}</b>. ${Cv(Re)*e*e>2?'<b>The limit of 2 is in effect.</b> ':''}The dashed lines are blockages of 0.15, 0.30 and 0.45.`}
+for(const i of['gle','glr'])$(i).oninput=draw;draw();small.addEventListener('change',draw);
+}
+</script>

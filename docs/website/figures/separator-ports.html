@@ -1,0 +1,17 @@
+<svg id="spv" viewBox="0 0 760 270" role="img" aria-label="Separator with the fluid above and the carrier below; an arrow shows the substances that go over"></svg>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`;
+function draw(){const s=box('spv',250,340),xl=s?70:250,xr=s?270:510,y1=s?60:50,y2=s?150:115,y3=s?250:190;
+ const A=(x,y,X,c)=>`<path d="M${x} ${y}H${X}m-10-7l10 7-10 7" fill="none" stroke="var(--${c})" stroke-width="3"/>`,b=(x,y,c)=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="var(--${c})"/>`;
+ let o=`<rect x="${xl}" y="${y1-32}" width="${xr-xl}" height="${y3-y1+64}" fill="none" stroke="var(--mute)" stroke-width="2"/>`;
+ o+=A(s?8:110,y1,xl-8,'model')+A(xr+8,y1,s?352:650,'model')+A(xr+8,y2,s?352:650,'model')+A(s?8:110,y3,xl-8,'port')+A(xr+8,y3,s?352:650,'port');
+ o+=b(xl,y1,'model')+b(xr,y1,'model')+b(xr,y2,'model')+b(xl,y3,'port')+b(xr,y3,'port');
+ const m=xl+(xr-xl)*(s?.27:.3);o+=`<path d="M${xl+10} ${y1}H${xr-10}M${xr-(s?60:70)} ${y1}V${y2}H${xr-10}" fill="none" stroke="var(--model)" stroke-width="2"/><path d="M${xl+10} ${y3}H${xr-10}" stroke="var(--port)" stroke-width="2"/><path d="M${m} ${y1+6}V${y3-8}m-7-10l7 10 7-10" fill="none" stroke="#dc2626" stroke-width="3"/>`+T(m+12,(y1+y3)/2+(s?-14:-2),'share η','start');
+ if(s)o+=T(xl+8,y1-12,'port_a','start')+T(xr-8,y1-12,'port_b','end')+T(xr-10,y2+24,'port_sepFluid','end')+T(xl+8,y3+24,'port_a_carrier','start')+T(180,y3+66,'port_b_carrier: lower right','middle','m')+T(180,16,'fluid above, carrier below','middle','m');
+ else{const p=(x,y,a,b,k)=>T(x,y-12,a,k)+T(x,y+22,b,k,'m');o+=p(xl-14,y1,'port_a','fluid in','end')+p(xr+14,y1,'port_b','fluid out','start')+p(xr+14,y2,'port_sepFluid','fluid drawn off','start')+p(xl-14,y3,'port_a_carrier','carrier in','end')+p(xr+14,y3,'port_b_carrier','carrier and substances out','start')}
+ $('spv').innerHTML=o}
+draw();small.addEventListener('change',draw);
+}
+</script>

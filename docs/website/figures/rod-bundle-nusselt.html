@@ -1,0 +1,21 @@
+<svg id="rbv" viewBox="0 0 760 330" role="img" aria-label="Nusselt number of liquid metal along rod bundles over the Peclet number"></svg><div class="ctl"><label for="rbX">Pitch over diameter of the rods: <b id="rbXO"></b><input id="rbX" type="range" min="1.1" max="2" step="0.01" value="1.2"></label><label for="rbP">Peclet number: <b id="rbPO"></b><input id="rbP" type="range" min="1" max="3.7" step="0.01" value="2.58"></label></div><p class="read" id="rbO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),lg=Math.log10,cb=Math.cbrt;const nf=x=>{x=+x;const a=x>=1000?String(Math.round(+x.toPrecision(3))):String(+x.toPrecision(3));return x>=1000?a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):a};
+const chart=(id,o)=>{const s=small.matches,n=o.C.filter(c=>c.n).length,K=s?1:(o.k||2),R=Math.ceil(n/K),W=s?360:760,t=(o.yl?22:10)+R*20,H=t+(s?230:240)+44,b=H-44,l=s?48:60,r=W-14,v=$(id);v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');
+ const ax=(a,p,q)=>{const g=a[2]?lg:x=>x;return x=>p+(g(x)-g(a[0]))/(g(a[1])-g(a[0]))*(q-p)},X=ax(o.x,l,r),Y=ax(o.y,b,t);let h='';
+ for(const z of o.band||[])h+=`<rect x="${X(z[0]).toFixed(1)}" y="${Y(z[3]).toFixed(1)}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="${(Y(z[2])-Y(z[3])).toFixed(1)}" fill="var(--mute)" opacity=".18"/>`;
+ for(const y of o.yt)if(y>=o.y[0]&&y<=o.y[1])h+=`<path d="M${l} ${Y(y).toFixed(1)}H${r}" stroke="var(--rule)"/><text x="${l-6}" y="${(Y(y)+5).toFixed(1)}" text-anchor="end">${nf(y)}</text>`;
+ o.xt.forEach((x,i)=>{const e=Math.abs(X(x)-r)<14;h+=`<path d="M${X(x).toFixed(1)} ${t}V${b}" stroke="var(--rule)"/>`;if(!s||!o.skip||!o.skip.includes(x))h+=`<text x="${X(x).toFixed(1)}" y="${b+18}" text-anchor="${e?'end':'middle'}">${nf(x)}</text>`});
+ let q=0;for(const c of o.C){const D=['',''];let was=[0,0];for(let i=0;i<=300;i++){const u=i/300,x=o.x[2]?10**(lg(o.x[0])+u*(lg(o.x[1])-lg(o.x[0]))):o.x[0]+u*(o.x[1]-o.x[0]),y=c.f(x),j=c.r&&(x<c.r[0]||x>c.r[1])||c.d?1:0,ok=Number.isFinite(y)&&y>=o.y[0]&&y<=o.y[1];if(ok)D[j]+=(was[j]?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);was=j?[0,ok]:[ok,0]}
+  D.forEach((d,j)=>{if(d)h+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="${c.w||3}"${j?' stroke-dasharray="5 5"':''}/>`});
+  if(c.n){const cx=l+(q%K)*((r-l)/K),cy=12+Math.floor(q/K)*20;h+=`<path d="M${cx} ${cy}h26" stroke="${c.c}" stroke-width="${c.w||3}"${c.d?' stroke-dasharray="5 5"':''}/><text x="${cx+33}" y="${cy+5}">${c.n}</text>`;q++}}
+ for(const p of o.P||[])if(p[1]>=o.y[0]&&p[1]<=o.y[1])h+=`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" fill="${p[2]}" stroke="var(--bg)" stroke-width="2"/>`;
+ h+=`<text x="${(l+r)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`+(o.yl?`<text class="m" x="${l}" y="${t-7}">${o.yl}</text>`:'');v.innerHTML=h};
+const N={Nu_Borishanskii:[(P,x)=>24.15*lg(-8.12+12.76*x-3.65*x*x)+.0174*(1-Math.exp(-6*(x-1)))*Math.max(0,P-200)**.9,0,2200,1.1,1.5,'var(--model)'],Nu_GraberRieger:[(P,x)=>.25+6.2*x+(.032*x-.007)*P**(.8-.024*x),150,4000,1.2,2,'#dc2626'],Nu_FFTF:[(P,x)=>4+.16*x**5+.33*x**3.8*(P/100)**.86,10,5000,1.1,1.4,'#7c3aed'],Nu_modifiedSchad:[(P,x)=>4.496*(-16.15+24.96*x-8.55*x*x)*(Math.max(150,P)/150)**.3,0,1000,1.1,1.46,'#b45309']};window.rodBundle=N;
+function draw(){const x=+$('rbX').value,P=10**+$('rbP').value;$('rbXO').textContent=x.toFixed(2);$('rbPO').textContent=nf(P);const C=[],Q=[],I=[],U=[];for(const k in N){const[f,a,b,c,d,col]=N[k],ok=x>=c-1e-9&&x<=d+1e-9;C.push({f:p=>f(p,x),c:col,n:k,r:ok?[a,b]:[1e9,1e9]});Q.push([P,f(P,x),col]);(ok&&P>=a&&P<=b?I:U).push(k+' '+f(P,x).toFixed(1))}
+ chart('rbv',{x:[10,5000,1],y:[1,200,1],xt:[10,100,1000,5000],yt:[1,2,5,10,20,50,100,200],xl:'Peclet number',yl:'Nusselt number, dashed outside the range',C,P:Q});
+ $('rbO').innerHTML=(I.length?'In range: <b>'+I.join(', ')+'</b>. ':'No function is in its range. ')+(U.length?'Outside: '+U.join(', ')+'.':'')}
+for(const i of['rbX','rbP'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

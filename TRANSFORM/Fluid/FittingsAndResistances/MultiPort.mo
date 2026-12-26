@@ -90,6 +90,7 @@ of the modeller. Increase nPorts_b to add an additional port.
 <h4>Assumptions and limits</h4>
 <ul>
 <li>All <code>ports_b</code> must flow in the same direction. While fluid enters through some of them and leaves through others, energy, species and trace substances are not conserved: <code>port_a</code> carries only the net flow, and the leaving fluid has the state of the volume. A warning says so when more than 1e-4 kg/s flow against each other. For such flows use a volume with several ports, such as <a href=\"modelica://TRANSFORM.Fluid.Volumes.MixingVolume\">MixingVolume</a>.</li>
+<li>At least one connection is needed.</li>
 </ul>
 </html>"),
     Diagram(coordinateSystem(extent={{-60,-60},{60,60}})));

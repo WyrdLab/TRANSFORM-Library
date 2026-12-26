@@ -1,5 +1,5 @@
 within TRANSFORM.Fluid.Volumes;
-model ExpansionTank "Expansion tank model with cover gas and two ports"
+model ExpansionTank "Tank with a liquid level and two ports at its bottom"
   extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   outer TRANSFORM.Fluid.SystemTF systemTF "System properties";
   //   package Medium = Modelica.Media.Water.StandardWater (extraPropertiesNames={"CO2"},
