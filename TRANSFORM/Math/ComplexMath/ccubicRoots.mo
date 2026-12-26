@@ -62,13 +62,12 @@ algorithm
     else
       y[i] :=Complex(0,0);
     end if;
-    // Values less than machine error are set to zero
-    if abs(y[i].im) < eps*max(1, 'abs'(y[i])) then
+    // Values less than the rounding, which follows the size of the roots, are set to zero
+    if abs(y[i].im) < 4*eps*R then
       y[i].im :=0;
     end if;
     roots[i] :=y[i] - Complex(b/(3*a),0);
-    // Values less than machine error are set to zero
-    if abs(roots[i].re) < eps then
+    if abs(roots[i].re) < eps*R then
       roots[i].re :=0;
     end if;
   end for;

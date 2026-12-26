@@ -25,7 +25,7 @@ algorithm
     c=c,
     d=d);
   for i in 1:3 loop
-    if (nRoots <> 1 or abs(imRoots[i]) < Modelica.Constants.eps) and reRoots[i] >= u_min - tol and reRoots[i] <= u_max + tol then
+    if (nRoots <> 1 or abs(imRoots[i]) <= 0) and reRoots[i] >= u_min - tol and reRoots[i] <= u_max + tol then
       found :=found + 1;
       u :=reRoots[i];
     end if;
