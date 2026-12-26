@@ -23,7 +23,9 @@ logspace
 logspace_dx
 besselJ
 besselI
+besselI_der
 besselK
+besselK_der
 besselY
 gamma_Lanczos
 factorial

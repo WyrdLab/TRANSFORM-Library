@@ -49,7 +49,7 @@ algorithm
   end if;
   // exp(e) alone would be 0 for a large argument
   y := if e > -600 then exp(e)*y else exp(e + log(y));
-  annotation (Documentation(info="<html>
+  annotation (derivative=besselK_der, Documentation(info="<html>
 <p>Returns the modified Bessel function of the second kind, K_n(x), for integer order n &ge; 0 and x &gt; 0. K_0 and K_1 come from the polynomial approximations of Abramowitz and Stegun, Handbook of Mathematical Functions, chapter 9, equations 9.8.5 to 9.8.8 (with I_0 and I_1 from <code>besselI</code>), and higher orders from the upward recurrence K_(n+1) = K_(n-1) + 2n/x K_n.</p>
 </html>"));
 end besselK;

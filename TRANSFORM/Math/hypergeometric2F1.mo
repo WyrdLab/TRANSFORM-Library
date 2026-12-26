@@ -10,6 +10,7 @@ function hypergeometric2F1 "Gauss hypergeometric function 2F1(a, b; c; z)"
 
 protected
   Real term "Current term of the series";
+  Real term_last "Term before it";
 
 algorithm
   // The margins of 1e-10 are for inputs that are rounded
@@ -17,15 +18,17 @@ algorithm
      or abs(z) < 1 + 1e-10 and c > a + b + (if z < 0 then -1 else 0),
     "hypergeometric2F1: the series has no sum for abs(z) > 1, for z = 1 with c <= a + b and for z = -1 with c <= a + b - 1, unless a or b is zero or a negative whole number");
 
+  // term_last: OpenModelica 1.27 differentiates term := term*f(z) with the new value of term in place of the old one
   y :=1;
   term :=1;
   for i in 1:n loop
     // From the term before: the products of (a)_i, (b)_i and i! alone overflow with many terms
-    term :=term*((a + i - 1)*(b + i - 1)/((c + i - 1)*i)*z);
+    term_last :=term;
+    term :=term_last*((a + i - 1)*(b + i - 1)/((c + i - 1)*i)*z);
     y :=y + term;
   end for;
 
-   annotation (Documentation(info="<html>
+  annotation (smoothOrder=2, Documentation(info="<html>
 <p>Gauss hypergeometric function <code>2F1(a, b; c; z)</code>, as the first <code>n + 1</code> terms of its series.</p>
 <h4>Equations</h4>
 <pre>y = 1 + sum((a)_i*(b)_i/(c)_i*z^i/i! for i in 1:n)</pre>
