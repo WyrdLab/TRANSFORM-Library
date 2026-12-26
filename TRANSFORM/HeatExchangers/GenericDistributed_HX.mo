@@ -454,10 +454,12 @@ model GenericDistributed_HX
     T_b2_start=(Ts_wall_start_tubeSide[end] + (if counterCurrent then
         Ts_wall_start_shellSide[1] else Ts_wall_start_shellSide[end]))/2,
     Ts_start=Ts_wall_start,
-    exposeState_a1=if tube.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_b1=if shell.heatTransfer.flagIdeal == 1 then false else true,
-    exposeState_a2=exposeState_a_tube,
-    exposeState_b2=exposeState_b_tube,
+    // With one radial node and no ideal side, neither face can hold the state: it is in the middle of the wall
+    exposeState_a1=tube.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or shell.heatTransfer.flagIdeal == 1),
+    exposeState_b1=shell.heatTransfer.flagIdeal <> 1 and (geometry.nR > 1 or tube.heatTransfer.flagIdeal == 1),
+    // Without conduction along the tube, only an end that holds the state of its volume has a temperature
+    exposeState_a2=exposeState_a_tube or adiabaticDims[2] and geometry.nV > 1,
+    exposeState_b2=exposeState_b_tube or adiabaticDims[2] and geometry.nV > 1,
     redeclare model Geometry =
         TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_2D_r_z (
         r_inner=geometry.r_inner_wall,
