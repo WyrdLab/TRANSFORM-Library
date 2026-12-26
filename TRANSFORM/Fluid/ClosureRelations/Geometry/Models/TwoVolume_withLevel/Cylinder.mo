@@ -1,8 +1,8 @@
 within TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel;
 model Cylinder "Cylinder | Vertical or horizontal"
   extends TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.GenericVolume(
-      V_liquid(start=pi*r_inner^2*length/2),
-      V_vapor(start=pi*r_inner^2*length/2),
+      V_liquid(start=V_liquid_start),
+      V_vapor(start=pi*r_inner^2*length - V_liquid_start),
       level_0 = if orientation == "Vertical" then length/2 else r_inner,
       level_meas_min = -level_0,
       level_meas_max = (if orientation == "Vertical" then length else 2*r_inner) - level_0,
