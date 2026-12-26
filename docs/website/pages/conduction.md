@@ -163,6 +163,7 @@ For a uniformly heated rod take `VolumetricHeatGeneration`. `TotalHeatGeneration
 ### Connections
 
 - The ports carry the heat of all parallel solids. An open port passes no heat.
+- A fixed temperature at a port with an exposed state gives that state two start values. With `FixedInitial` the run then does not start. Set `exposeState` of that port to false, or put a film resistance between them.
 - `Conduction_2D` and `Conduction_3D` have arrays of ports on each side. `adiabaticDims = {false, true}` stops all heat along the second dimension, inside and at its ports.
 - `port_external` heats each volume directly, for example with the power of a [reactor model](../../Nuclear/ReactorKinetics/PointKinetics_L1_powerBased.html). `Conduction_3D` does not have it.
 

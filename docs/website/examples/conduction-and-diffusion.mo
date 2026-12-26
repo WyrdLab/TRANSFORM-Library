@@ -7,7 +7,7 @@ model HydrogenThroughSteel "Hydrogen diffuses through a hot steel wall"
     nC=1,
     redeclare model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation
         (iTable={3}),
-    exposeState_b1=true,
+    exposeState_a1=false,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     T_a1_start=873.15);
   HeatAndMassTransfer.BoundaryConditions.Mass.Concentration inside(nC=1, C={1});

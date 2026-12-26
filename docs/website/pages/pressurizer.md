@@ -79,7 +79,7 @@ references:
 | The same, with a wall of one temperature that stores heat | `Pressurizer_withWall` |
 | Slow changes; the quickest model to set up | `Pressurizer_Simple`: both phases always at the boiling point |
 
-`Pressurizer_Simple` lets the vapor condense freely when it is compressed, so its pressure rises less in a fast insurge.
+`Pressurizer_Simple` mixes liquid and vapor completely, so vapor that is compressed condenses at once. In the example below its pressure rises by 0.5 bar, that of `Pressurizer` by 21 bar.
 
 ## Equations
 
@@ -124,7 +124,7 @@ Every closure model has to be chosen. They are in `Fluid.Volumes.BaseClasses.Bas
 | Closure model | What to give | Without it |
 | --- | --- | --- |
 | `DrumType` | The shape: `SimpleCylinder`, `Traditional` (two round ends), `Traditional_topcap`, `Integral` (inside the head of a reactor vessel) | Must be chosen; it sets the volume |
-| `BulkEvaporation`, `BulkCondensation` | `tau`, some seconds. The default of 0.0001 s keeps both regions close to the boiling point but makes the run slow | Must be chosen |
+| `BulkEvaporation`, `BulkCondensation` | `tau`, the time that bubbles and drops take to leave their region. With the default of 0.0001 s they leave at once | Must be chosen |
 | `HeatTransfer_WV`, `HeatTransfer_WL` | `alpha0`, wall to vapor and wall to liquid | 0: no heat |
 | `MassTransfer_VL`, `HeatTransfer_VL` | `alphaD0` and `alpha0` at the surface | 0: nothing passes |
 

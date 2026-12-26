@@ -13,7 +13,9 @@ class Mat:
     def get(s,v):
         k=s.i[v]; b,c=int(s.d[k,0]),int(s.d[k,1]); b=2 if b==0 else b; y=s.b[f'data_{b}'][abs(c)-1]*(1 if c>0 else -1)
         t=s.b['data_2'][0]; return t,(y if len(y)==len(t) else np.full(len(t),y[0]))
-def at(t,y,x): return float(np.interp(x,t,y))
+def at(t,y,x,ref):
+    """value at time x; at an event the sample before or after it that is closer to the reference, as the test tool reads it"""
+    c=[float(np.interp(x,t,y))]+[float(v) for v in y[np.abs(t-x)<=1e-9*(1+abs(x))]]; return min(c,key=lambda v:abs(v-ref))
 def leaves(n):
     if n is None: return
     if n['kind']=='leaf': yield n
@@ -38,7 +40,7 @@ for A in sys.argv[1:]:                                    # folders of one tool 
                 if l['metric']=='points':
                     w=None
                     for p in P['points']:
-                        e=at(t,y,p['time'])-p['value']; rel=p['tolerance_mode']=='rel'; e=abs(e)/abs(p['value']) if rel else abs(e); z=(e/p['tolerance'],e,p['tolerance'],rel,p['time'],p['value'])
+                        e=at(t,y,p['time'],p['value'])-p['value']; rel=p['tolerance_mode']=='rel'; e=abs(e)/abs(p['value']) if rel else abs(e); z=(e/p['tolerance'],e,p['tolerance'],rel,p['time'],p['value'])
                         w=z if w is None or z>w else w
                     q.setdefault(l['variable'],[]).append(dict(kind='points',n=len(P['points']),error=w[1],limit=w[2],relative=w[3],time=w[4],reference=w[5],passed=l['passed']))
                     assert (w[0]<=1)==bool(l['passed']),(T['model_id'],l['variable'],w)
