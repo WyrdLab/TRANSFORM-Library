@@ -131,12 +131,10 @@ model Pressurizer
   Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_a heatPort_WL "Heat port at the wall in contact with liquid"
     annotation (Placement(transformation(extent={{90,-50},{110,-30}})));
 initial equation
-  if massDynamics == Dynamics.FixedInitial then
+  // A steady content would be undetermined in a closed vessel
+  if massDynamics == Dynamics.FixedInitial or massDynamics == Dynamics.SteadyStateInitial then
     C_liquid = C_liquid_start;
     C_vapor = C_vapor_start;
-  elseif massDynamics == Dynamics.SteadyStateInitial then
-    der(C_liquid) = zeros(Medium.nC);
-    der(C_vapor) = zeros(Medium.nC);
   end if;
 equation
   assert(abs(V_total - drumType.V_total) < 0.001, "Total volumes don't equate, check that V_total is equal to the volume calculated from the drum type geometry parameters");
@@ -357,6 +355,7 @@ equation
 <ul>
 <li>Spray reaches saturation as it enters: there is no delay for the fall of the droplets. Subcooled spray takes the heat for this from vapor, which condenses and joins the liquid with it.</li>
 <li>Steam and droplets that pass between the regions carry the trace substances of the region they leave: no substance stays behind in evaporating liquid.</li>
+<li>The medium has to be without species, as the model has no balance for them.</li>
 </ul>
 <h4>Use</h4>
 <ul>

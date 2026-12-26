@@ -60,10 +60,13 @@ initial equation
   // Mass Balance
   if massDynamics == Dynamics.FixedInitial then
     p = p_start;
-    C = C_start;
   elseif massDynamics == Dynamics.SteadyStateInitial then
     der(d) = 0;
-    der(C) = zeros(Medium.nC);
+  end if;
+
+  // Trace Balance: a steady content would be undetermined in a closed vessel
+  if massDynamics == Dynamics.FixedInitial or massDynamics == Dynamics.SteadyStateInitial then
+    C = C_start;
   end if;
 
   // Energy Balance
@@ -345,6 +348,7 @@ equation
 <li>The results hold only while <code>alphaV</code> is between 0 and 1. The run stops when the vessel is full of liquid or has none.</li>
 <li>Both ports are at the vessel pressure: the liquid head is not added at <code>port_surge</code>.</li>
 <li>Trace substances are mixed evenly over the liquid and the vapor.</li>
+<li>The medium has to be without species, as the model has no balance for them.</li>
 </ul>
 <h4>References</h4>
 <p>[Frick2018] Frick, K. <i>Modeling and Design of a Sensible Heat Thermal Energy Storage System for Small Modular Reactors</i>. North Carolina State University, 2018.</p>
