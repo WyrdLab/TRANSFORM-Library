@@ -20,6 +20,6 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Static pressure change between two heights, for a connection without a pipe. It has no resistance, so another component must determine the flow. By default the density is that of the arriving fluid, so <code>dp</code> changes when the flow reverses between fluids of different density.</p>
-<p>Below the flow <code>m_flow_smooth</code> the density goes over from one arriving fluid to the other. The default of 1e-3 kg/s suits pipes of some centimeters; as a guide, set 0.1 to 0.5 % of the nominal flow. In narrow pipes a too large value gives a mixed density in normal flow; in wide pipes a too small one can stop the run where the flow reverses with the lighter fluid on top.</p>
+<p>Below the flow <code>m_flow_smooth</code> the density goes over from one arriving fluid to the other. The default of 1e-3 kg/s suits pipes of some centimeters; as a guide, set 0.5 % of the nominal flow. In narrow pipes a too large value gives a mixed density in normal flow; in wide pipes a too small one can stop the run where the flow reverses with the lighter fluid on top.</p>
 </html>"));
 end ElevationChange;
