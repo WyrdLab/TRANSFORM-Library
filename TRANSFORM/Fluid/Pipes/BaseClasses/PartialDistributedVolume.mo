@@ -14,7 +14,7 @@ partial model PartialDistributedVolume
   parameter Boolean use_slipMass=false
     "= true if the volumes hold the mass and energy of phases that move at different speeds, as the flow model has them"
     annotation (Evaluate=true, Dialog(tab="Advanced"));
-  input SI.Density ds_slip[if use_slipMass then nV else 0]
+  input SI.Density ds_slip[if use_slipMass then nV else 0](each min=-Modelica.Constants.inf)
     "Density of the held fluid less that of the medium" annotation (Dialog(group="Inputs", enable=use_slipMass));
   input SI.EnergyDensity us_slip[if use_slipMass then nV else 0]
     "Internal energy per volume of the held fluid less that of the same mass of the medium" annotation (Dialog(group="Inputs", enable=use_slipMass));
