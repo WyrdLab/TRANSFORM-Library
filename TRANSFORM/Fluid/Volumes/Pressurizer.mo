@@ -96,8 +96,7 @@ model Pressurizer
   SI.QualityFactor x_abs_vapor "Absolute quality of vapor region";
   Interfaces.FluidPort_State            surgePort(
     p(start=p_start),
-    redeclare package Medium = Medium,
-    m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0)) "Surge line port at the vessel bottom"
+    redeclare package Medium = Medium) "Surge line port at the vessel bottom"
     annotation (Placement(transformation(extent={{-18,-116},{16,-82}},rotation=0)));
   Interfaces.FluidPort_State            sprayPort(
     p(start=p_start),
@@ -186,20 +185,17 @@ equation
   surgePort.p = p + rho_liquid*g_n*level;
   surgePort.m_flow = W_surge;
   surgePort.h_outflow = h_liquid;
-  h_surge = homotopy(if not allowFlowReversal then inStream(surgePort.h_outflow)
-     else noEvent(actualStream(surgePort.h_outflow)), inStream(surgePort.h_outflow));
+  h_surge = homotopy(noEvent(actualStream(surgePort.h_outflow)), inStream(surgePort.h_outflow));
   // Spray Port
   sprayPort.p = p;
   sprayPort.m_flow = W_spray;
   sprayPort.h_outflow = h_vapor;
-  h_spray = homotopy(if not allowFlowReversal then inStream(sprayPort.h_outflow)
-     else noEvent(actualStream(sprayPort.h_outflow)), inStream(sprayPort.h_outflow));
+  h_spray = homotopy(noEvent(actualStream(sprayPort.h_outflow)), inStream(sprayPort.h_outflow));
   // Steam Port
   steamPort.p = p;
   steamPort.m_flow = W_steam;
   steamPort.h_outflow = h_vapor;
-  h_steam = homotopy(if not allowFlowReversal then inStream(steamPort.h_outflow)
-     else noEvent(actualStream(steamPort.h_outflow)), inStream(steamPort.h_outflow));
+  h_steam = homotopy(noEvent(actualStream(steamPort.h_outflow)), if allowFlowReversal then inStream(steamPort.h_outflow) else steamPort.h_outflow);
   // Heat Ports
   liquidHeater.T = T_liquid;
   vaporHeater.T = T_vapor;
