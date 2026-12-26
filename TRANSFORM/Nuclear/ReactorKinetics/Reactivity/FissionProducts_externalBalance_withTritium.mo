@@ -154,6 +154,20 @@ model FissionProducts_externalBalance_withTritium
 equation
   assert(nTR == 0 or iH3 > 0, "The tritium made from the contributors of Data_TR (mC_gens_H3) is lost: Data has no fission product named 1-H-3 to take it. Choose fission product data with 1-H-3, such as fissionProducts_H3TeIXe_U235, or tritium_0 as Data_TR if tritium does not matter.",
     AssertionLevel.warning);
+  assert(nC == 0 or noEvent(abs(sum(fissionSources) - 1) < 1e-3),
+    "The shares in fissionSources_start + dfissionSources add up to " + String(sum(fissionSources)) + ", not to 1: the amounts of the fission products are wrong by this factor.",
+    AssertionLevel.warning);
+  for k in 1:nFS loop
+    assert(nC == 0 or noEvent(abs(sum(fissionTypes[k, :]) - 1) < 1e-3),
+      "The shares in row " + String(k) + " of fissionTypes_start + dfissionTypes add up to " + String(sum(fissionTypes[k, :])) + ", not to 1: the amounts of the fission products are wrong.",
+      AssertionLevel.warning);
+  end for;
+  assert(noEvent(abs(sum(SF_Q_fission) - 1) < 1e-3),
+    "The shares in SF_Q_fission add up to " + String(sum(SF_Q_fission)) + ", not to 1: the volumes together get another power than Q_fission.",
+    AssertionLevel.warning);
+  assert(max(cat(1, {0}, sigmasA_start, sigmasA_TR_start, sigmasT_TR_start)) <= 0 or abs(SigmaF_start - 1) > 1e-6,
+    "SigmaF_start is 1 1/m, its default. It sets the neutron flux, and with it the absorption and reactivity of the fission products and the tritium: give the value of the fuel.",
+    AssertionLevel.warning);
   for i in 1:nV loop
     phi[i] =Q_fission*SF_Q_fission[i]/(w_f*SigmaF)/Vs[i];
     for j in 1:nC loop

@@ -42,6 +42,9 @@ model TraceSubstances
   output SItf.NonDim rhos[nV,nC] "Reactivity of each substance if the whole core were like the volume"
     annotation (Dialog(tab="Outputs", enable=false));
 equation
+  assert(max(cat(1, {0}, sigmasA_start)) <= 0 or abs(SigmaF_start - 1) > 1e-6,
+    "SigmaF_start is 1 1/m, its default. It sets the neutron flux, and with it the absorption and reactivity of the substances: give the value of the fuel.",
+    AssertionLevel.warning);
   // Additional substances from another source
   for i in 1:nV loop
     phi[i] = Qs_fission[i]/(w_f*SigmaF)/Vs[i];
