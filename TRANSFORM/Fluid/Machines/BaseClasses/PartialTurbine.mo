@@ -81,6 +81,9 @@ partial model PartialTurbine "Base model for turbines"
   parameter Boolean allowFlowReversal=true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
     annotation (Dialog(tab="Advanced"), Evaluate=true);
+  parameter SI.AngularVelocity omega_small(min=Modelica.Constants.small)=1
+    "Shaft speed below which the efficiency falls to 0 with the speed, so that the torque stays finite at rest"
+    annotation (Dialog(tab="Advanced"));
 
   input SI.Efficiency eta_mech "Turbine mechanical efficiency"
     annotation (Dialog(group="Inputs"));
@@ -104,6 +107,11 @@ partial model PartialTurbine "Base model for turbines"
   //    SI.Energy U "Energy";
 
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  // 1/omega above omega_small. Below it the straight line of the same slope, twice that value at rest, so that
+  // a shaft at rest starts. A shaft that turns the other way at more than omega_small keeps 1/omega
+  Real perSpeed(unit="s/rad")=noEvent(if abs(omega) >= omega_small then 1/omega else (2 - (if omega > 0
+       then 1 else -3)*omega/omega_small)/omega_small) "Torque of the turbine over its full power";
 equation
   // Port states
   state_a = Medium.setState_phX(
@@ -120,10 +128,10 @@ equation
   // Enthalpy relations
   h_is = Medium.isentropicEnthalpy(port_b.p, state_a);
   dh_ideal = (h_in - h_is);
-  dh = eta_is*dh_ideal;
+  dh = eta_is*dh_ideal*omega*perSpeed;
   dh = h_in - h_out;
-  // Mechanical shaft power output
-  Q_mech = -omega*tau;
+  // Mechanical shaft power output: Q_mech = -omega*tau, without a division by the speed
+  tau = -eta_mech*m_flow*eta_is*dh_ideal*perSpeed;
   // Energy balace
   Ub = eta_mech*(port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*actualStream(
     port_b.h_outflow)) - Q_mech;
@@ -190,7 +198,7 @@ equation
           textString="%name",
           visible=DynamicSelect(true, showName))}),
     Documentation(info="<html>
-<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
+<p>Base of turbines for any medium, with the isentropic and the mechanical efficiency as inputs. The shaft gets <code>eta_mech</code> times the power the fluid gives up. Below the shaft speed <code>omega_small</code> the efficiency falls to 0 with the speed: at rest the turbine gives a torque and no power, so a shaft with an inertia starts from rest. An extending model adds one equation, for the mass flow rate. There is no shaft inertia; if needed, connect a <code>Modelica.Mechanics.Rotational.Components.Inertia</code> to the shaft.</p>
 </html>", revisions="<html>
 <ul>
 <li><i>20 Apr 2005</i>
