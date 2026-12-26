@@ -78,6 +78,18 @@ checks:
   result: "Pressure within 0.1 %, temperature within 0.05 K, heat flow rate within 0.2 %."
   page: volume-energy-balance
 - kind: code
+  what: "Heat flow rate and pressure while a wall passes slowly through the boiling point of the coolant, and with coolant that flows in wet, `Condenser2` and `Condenserold`"
+  reference: Balances with the coolant followed along the tube, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Condensers_BoilingPoint
+  result: "Pressure within 0.1 %, heat flow rate within 1 %."
+  page: volume-energy-balance
+- kind: code
+  what: "The same with R134a of 7 bar that boils in the tubes, `Condenser2` and `Condenserold`"
+  reference: Balances with the properties of CoolProp, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Condensers_Refrigerant
+  result: "Pressure within 0.2 %, heat flow rate within 0.5 %."
+  page: volume-energy-balance
+- kind: code
   what: "Pressure of `Condenser` and `Condenser2` that start in the steady state, and their level"
   reference: Steady energy balance of shell, tube wall and coolant, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Vessels_SteadyStart
