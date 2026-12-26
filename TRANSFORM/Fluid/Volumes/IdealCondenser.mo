@@ -23,6 +23,8 @@ model IdealCondenser "Ideal condenser model at a fixed pressure"
   /* Initialziation */
   parameter SI.Volume V_liquid_start=0.15*V_total
     "Start value of the liquid volume"  annotation(Dialog(tab="Initialization"));
+  parameter TRANSFORM.Units.ExtraProperty C_start[Medium.nC]=fill(0, Medium.nC)
+    "Start value of the trace substances, mass-specific" annotation(Dialog(tab="Initialization", enable=Medium.nC > 0));
   parameter Boolean set_m_flow = false "= true to drain what enters, false to set port_b.p = p" annotation(Dialog(tab="Advanced"));
   //Variables
   Medium.SaturationProperties sat "Saturation properties";
@@ -36,15 +38,22 @@ model IdealCondenser "Ideal condenser model at a fixed pressure"
   SI.Volume V_liquid(start=V_liquid_start) "Liquid volume";
   SI.Volume V_vapor "Steam volume";
   SI.Energy E "Internal energy";
+  TRANSFORM.Units.ExtraProperty C[Medium.nC](nominal={min(1, Medium.C_nominal[j]) for j in 1:Medium.nC}, each stateSelect=StateSelect.prefer, start=C_start)
+    "Trace substances, mass-specific, the same in liquid and vapor";
   SI.Power Q_total "Heat flow rate into the fluid (negative when condensing)";
 initial equation
   if massDynamics == Dynamics.FixedInitial then
     V_liquid = V_liquid_start;
+    C = C_start;
   elseif massDynamics == Dynamics.SteadyStateInitial then
     V_liquid = V_liquid_start; //this seems incorrect
+    C = C_start;
   end if;
 equation
   assert(V_liquid < V_total, "Liquid volume has exceed the total condenser volume.");
+  assert(V_liquid > -1e-6*V_total, "The condenser is empty: more liquid was drained than there was.");
+  assert(set_m_flow or massDynamics <> Dynamics.SteadyState,
+    "A steady mass balance needs set_m_flow = true. With set_m_flow = false the amount of liquid still changes with the flows.", AssertionLevel.warning);
   sat.psat = p;
   sat.Tsat = Medium.saturationTemperature(p);
   m_liquid = V_liquid*rho_fsat;
@@ -55,6 +64,8 @@ equation
   //Energy and Mass Balances
   der(m_total) = port_a.m_flow + port_b.m_flow;
   der(E) = port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*actualStream(port_b.h_outflow) + Q_total;
+  // Trace substances: der(m_total*C) = flow rates, with C as the state
+  m_total*der(C) + C*der(m_total) = port_a.m_flow*actualStream(port_a.C_outflow) + port_b.m_flow*actualStream(port_b.C_outflow);
   // Boundary Conditions
   port_a.p = p;
   if set_m_flow then
@@ -64,6 +75,8 @@ equation
   end if;
   port_a.h_outflow = h_gsat;
   port_b.h_outflow = h_fsat;
+  port_a.C_outflow = C;
+  port_b.C_outflow = C;
   annotation (defaultComponentName="condenser",
     Icon(graphics={
         Polygon(
@@ -142,5 +155,10 @@ equation
     Documentation(revisions="<html>
 </html>", info="<html>
 <p>Condenser that stays at the pressure <code>p</code> and turns the steam that enters at <code>port_a</code> into saturated liquid at <code>port_b</code>, whatever heat flow that takes. That heat flow rate is <code>Q_total</code>, which is negative when heat is removed; it is not passed to any port. The vapor in the vessel is saturated; steam that enters superheated gives off its superheat at once. <code>Condenser</code> has coolant tubes and computes its pressure.</p>
+<h4>Use</h4>
+<ul>
+<li>With <code>set_m_flow=true</code> what enters is drained and the amount of liquid stays. With <code>set_m_flow=false</code> it follows from the flows, also with <code>massDynamics=SteadyState</code>; the run stops when the vessel is full or empty.</li>
+<li>Trace substances are mixed evenly over the liquid and the vapor.</li>
+</ul>
 </html>"));
 end IdealCondenser;

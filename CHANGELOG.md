@@ -578,6 +578,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `HeatAndMassTransfer.Volumes.SimpleWall`, `SimpleWall_Cylinder` and `UnitVolume_withMedia` kept `T_start` only where the tool took the temperature as the state. In OpenModelica the tubes of `Fluid.Volumes.Condenser` and `Condenser2` started at 298.15 K whatever `T_start_wall` said; they now start at `T_start_wall`. Test: `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant`.
 - `Fluid.Volumes.Condenser2` and `Condenserold` with a coolant that has species: they did not translate with a medium whose state has no enthalpy, such as moist air, and took the default composition for the coolant temperatures. They now use the composition that flows in. Coolants without species give the same results. Test: `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant`.
 - `Fluid.Volumes.MoistureSeparator` with a `dheight` other than 0: `port_b` had the pressure at mid-height, so the ports differed by half the static head. It now has the pressure at its own height, as in `SimpleVolume`. Test: `TRANSFORMTest.Fluid.Volumes.MoistureSeparator_Head`.
+- `Fluid.Volumes.IdealCondenser` works with media that have trace substances, with the new parameter `C_start`; before, it did not translate with them. It stops when more liquid is drained than there is, where the amount of liquid went below zero, and warns that `massDynamics = SteadyState` keeps the amount of liquid only with `set_m_flow = true`. Test: `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Trace`.
 
 ## [1.3.0] - 2026-11-18
 
