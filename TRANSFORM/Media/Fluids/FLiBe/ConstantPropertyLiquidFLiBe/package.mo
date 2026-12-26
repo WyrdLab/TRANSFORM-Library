@@ -14,7 +14,7 @@ Properties have been calculated based on a weighted average basis between T_min 
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidFLiBe",
     cp_const=2380,
-    cv_const=1785,
+    cv_const=2380,
     d_const=1948,
     eta_const=0.006,
     lambda_const=1.1059,
