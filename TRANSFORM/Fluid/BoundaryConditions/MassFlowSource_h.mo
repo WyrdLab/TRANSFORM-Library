@@ -17,21 +17,17 @@ model MassFlowSource_h
     annotation(Evaluate=true, HideResult=true, choices(checkBox=true));
   parameter Medium.MassFlowRate m_flow = 0
     "Fixed mass flow rate going out of the fluid port"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_m_flow_in));
+    annotation (Dialog(enable = not use_m_flow_in));
   parameter Medium.SpecificEnthalpy h = Medium.h_default
     "Fixed value of specific enthalpy"
-    annotation (Evaluate = true,
-                Dialog(enable = not use_h_in));
+    annotation (Dialog(enable = not use_h_in));
   parameter Medium.MassFraction X[Medium.nX] = Medium.X_default
     "Fixed value of composition"
-    annotation (Evaluate = true,
-                Dialog(enable = (not use_X_in) and Medium.nXi > 0));
+    annotation (Dialog(enable = (not use_X_in) and Medium.nXi > 0));
   parameter Medium.ExtraProperty C[Medium.nC](
        quantity=Medium.extraPropertiesNames)=fill(0, Medium.nC)
     "Fixed values of trace substances"
-    annotation (Evaluate=true,
-                Dialog(enable = (not use_C_in) and Medium.nC > 0));
+    annotation (Dialog(enable = (not use_C_in) and Medium.nC > 0));
   Modelica.Blocks.Interfaces.RealInput m_flow_in     if use_m_flow_in
     "Prescribed mass flow rate going out of the fluid port"
     annotation (Placement(transformation(extent={{-120,60},{-80,100}})));
