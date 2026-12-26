@@ -2,9 +2,9 @@ within TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.Two
 function EPRI_quality "EPRI | Critical quality | Rod bundles"
   input SI.HeatFlux q_flux "Local heat flux";
   input SI.HeatFlux q_avg "Average heat flux from the inlet to this point, used with nu = true";
-  input Real x_th "Local thermodynamic quality";
+  input Real x_th=0 "Deprecated: not used, removed in 2.0.0";
   input SItf.MassFlux G "Mass flux";
-  input SI.Pressure P_red "Reduced pressure (i.e., P/P_crit)";
+  input SItf.NonDim P_red "Reduced pressure (i.e., P/P_crit)";
   input SItf.NonDim K_g=1.0 "Grid spacer pressure loss coefficient, 1 for no correction";
   input Boolean cwall=false "= true to use the cold wall correction factor";
   input Boolean nu=false "= true to use the nonuniform heat flux correction factor";

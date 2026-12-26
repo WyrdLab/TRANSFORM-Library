@@ -5,7 +5,7 @@ function EPRI_flux "EPRI | Critical heat flux | Rod bundles"
   input Real x_th "Local thermodynamic quality";
   input SItf.MassFlux G "Mass flux";
   input Real x_th_in "Thermodynamic quality at inlet";
-  input SI.Pressure P_red "Reduced pressure (i.e., P/P_crit)";
+  input SItf.NonDim P_red "Reduced pressure (i.e., P/P_crit)";
   input SItf.NonDim K_g=1.0 "Grid spacer pressure loss coefficient, 1 for no correction";
   input Boolean cwall=false "= true to use the cold wall correction factor";
   input Boolean nu=false "= true to use the nonuniform heat flux correction factor";

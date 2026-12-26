@@ -8,7 +8,7 @@ function Biasi_quality "Biasi | Critical quality | Round tubes"
   input SI.Length perimeter = Modelica.Constants.pi*D_htd "Wetted perimeter";
   input SI.Length perimeter_htd = Modelica.Constants.pi*D_htd "Heated perimeter";
   input SItf.NonDim R_f = 1 "Radial peaking factor";
-  output SI.HeatFlux x_CHF "Critical quality prediction";
+  output SItf.NonDim x_CHF "Critical quality prediction";
 protected
   SItf.MassFlux G_abs = max(abs(G), 1) "Mass flux, not zero";
   Real D_n = if D_htd < 0.01 then (100*D_htd)^0.2 else 1 "Exponent 0.6 in place of 0.4 for tubes below 10 mm";
