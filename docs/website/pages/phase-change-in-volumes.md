@@ -81,7 +81,7 @@ references:
 
 Most models exist twice, with the same equations: in `Fluid.ClosureRelations.MassTransfer` and in `Fluid.Volumes.ClosureModels.MassTransfer`. The functions `v_Stokes` (rise velocity) and `BubbleVelocity` (steam through the surface) can be called alone.
 
-The [pressurizer](Pressurizer.html) and the [boiler drum](BoilerDrum.html) have their own models of this kind and do not take these.
+The [pressurizer](../../../../Volumes/Pressurizer.html) and the [boiler drum](../../../../Volumes/BoilerDrum.html) have their own models of this kind and do not take these.
 
 ## Equations
 
