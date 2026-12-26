@@ -593,6 +593,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - `Media.Interfaces.Fluids.TableBased` with `enthalpyOfT = false`: `specificEnthalpy`, `specificInternalEnergy`, `T_ph` and the states from the enthalpy left out the change of the density with temperature, which the medium model has. For a liquid at 300 bar the temperature from its own enthalpy came back 6 to 12 K too low. No medium of the library sets `enthalpyOfT = false`; with the default `true` nothing changes. Test: `TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy`. Upgrade: nothing to change in models.
 
+- `Media.Fluids.NaClKClMgCl2.LinearNaClKClMgCl2_30_20_50_pT_option2`: the molar mass is that of the salt its data were measured with, 21.6-40.9-37.5 mol %: 0.0788 kg/mol, before 0.0800 for 30-20-50 mol %. Test: `TRANSFORMTest.Media.Fluids.MolarMasses`. Upgrade: nothing to change in models; a model of yours that reads `MM`, `R_s` or `molarMass` of this medium changes by 1.5 %.
+
 ## [1.3.0] - 2026-11-18
 
 ### Added
