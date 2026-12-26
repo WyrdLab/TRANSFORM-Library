@@ -109,6 +109,8 @@ protected
   SItf.ExtraProperty Cs[nV + 1,Medium.nC] "Concentrations between volumes";
   SItf.ExtraProperty Cs_decay[nV,Medium.nC] "Part of the concentration that decays in each volume";
   SI.HeatFlowRate[nV] Q_flows_internal;
+  SI.MassFraction Xi[Medium.nXi] "Mass fractions of the gas in the bed, those of the inflow";
+  Medium.SpecificEnthalpy hs[nV] "Enthalpy of the gas in the volumes";
 
 initial equation
   // Energy Balance
@@ -164,20 +166,24 @@ equation
     Qs[i] = sum(Qs_perC[i, :]);
   end for;
   ps = {port_a.p - (i-0.5)*dp/nV for i in 1:nV};
+  Xi = if m_flow >= 0 then port_b.Xi_outflow else port_a.Xi_outflow;
+  for i in 1:nV loop
+    hs[i] = Medium.specificEnthalpy_pTX(ps[i], Ts_adsorber[i], Xi);
+  end for;
   H_flows[1] = semiLinear(
     port_a.m_flow,
     inStream(port_a.h_outflow),
-    Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]));
+    hs[1]);
   for i in 2:nV loop
     H_flows[i] = semiLinear(
       m_flow,
-      Medium.specificEnthalpy_pT(ps[i - 1], Ts_adsorber[i - 1]),
-      Medium.specificEnthalpy_pT(ps[i], Ts_adsorber[i]));
+      hs[i - 1],
+      hs[i]);
   end for;
   H_flows[nV + 1] = -semiLinear(
     port_b.m_flow,
     inStream(port_b.h_outflow),
-    Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]));
+    hs[nV]);
   // Energy Balance
   if energyDynamics == Dynamics.SteadyState then
     for i in 1:nV loop
@@ -201,8 +207,8 @@ equation
     inStream(port_b.h_outflow),
     inStream(port_b.Xi_outflow));
   // Stream variables balance
-  port_a.h_outflow = Medium.specificEnthalpy_pT(ps[1], Ts_adsorber[1]);
-  port_b.h_outflow = Medium.specificEnthalpy_pT(ps[nV], Ts_adsorber[nV]);
+  port_a.h_outflow = Medium.specificEnthalpy_pTX(ps[1], Ts_adsorber[1], port_a.Xi_outflow);
+  port_b.h_outflow = Medium.specificEnthalpy_pTX(ps[nV], Ts_adsorber[nV], port_b.Xi_outflow);
   port_a.Xi_outflow = inStream(port_b.Xi_outflow);
   port_b.Xi_outflow = inStream(port_a.Xi_outflow);
   port_a.C_outflow = inStream(port_b.C_outflow);
