@@ -33,7 +33,7 @@ protected
 initial equation
   if CvData == CvTypes.OpPoint then
     // Determination of Av by the nominal operating point conditions
-    Fxt_nominal = Fxt_full*xtCharacteristic(opening_nominal);
+    Fxt_nominal = Fxt_full*max(xtCharacteristic(opening_nominal), 0.001);
     x_nominal = dp_nominal/p_nominal;
     xs_nominal = smooth(0, if x_nominal > Fxt_nominal then Fxt_nominal else x_nominal);
     Y_nominal = 1 - abs(xs_nominal)/(3*Fxt_nominal);
@@ -49,7 +49,7 @@ initial equation
   end if;
 equation
   p = max(port_a.p, port_b.p);
-  Fxt = Fxt_full*xtCharacteristic(opening_actual);
+  Fxt = Fxt_full*max(xtCharacteristic(opening_actual), 0.001);
   x = dp/p;
   xs = max(-Fxt, min(x, Fxt));
   //xs = smooth(0, if x < -Fxt then -Fxt else if x > Fxt then Fxt else x);
