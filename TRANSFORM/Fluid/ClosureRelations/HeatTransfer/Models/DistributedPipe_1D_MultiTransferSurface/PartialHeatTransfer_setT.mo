@@ -39,9 +39,8 @@ partial model PartialHeatTransfer_setT "Base heat transfer model without a trans
   // OpenModelica 1.27.1 got the vectorized call wrong for any medium: it miscounted its equations
   // when nX > 1 and nHT > 1 (BranchingDynamicPipes, RoomCO2WithControls), generated C that did not
   // compile (IncompressibleFluidNetwork) or failed at start-up (OilWater_PTHX). Same values.
-  Medium.ThermodynamicState states_wall[nHT,nSurfaces] = {{Medium.setState_pTX(
-    Medium.pressure(states[i]), Ts_wall[i, j], Medium.X_default) for j in 1:nSurfaces}
-    for i in 1:nHT} "Fluid states at the wall temperatures";
+  Medium.ThermodynamicState states_wall[nHT,nSurfaces]
+    "Fluid states at the wall temperatures, with the pressure and composition of the fluid";
 
   //parameter Boolean use_Ts_film = false "=true for Ts_film = 0.5*(Ts_wall + Ts_fluid) else Ts_fluid" annotation(Dialog(tab="Advanced"));
   SI.Temperature Ts_fluid[nHT] = Medium.temperature(states) "Fluid temperature";
@@ -72,6 +71,22 @@ protected
   final parameter SI.ReynoldsNumber Re_center = 0.5*(Re_lam + Re_turb) "Re smoothing transition center";
   final parameter SI.ReynoldsNumber Re_width = Re_turb - Re_center "Re smoothing transition width";
 equation
+  for i in 1:nHT loop
+    for j in 1:nSurfaces loop
+      // A medium of fixed composition (nXi = 0) need not have the function massFraction
+      if Medium.nXi == 0 then
+        states_wall[i, j] = Medium.setState_pTX(
+          Medium.pressure(states[i]),
+          Ts_wall[i, j],
+          Medium.X_default);
+      else
+        states_wall[i, j] = Medium.setState_pTX(
+          Medium.pressure(states[i]),
+          Ts_wall[i, j],
+          Medium.massFraction(states[i]));
+      end if;
+    end for;
+  end for;
   // Believe this local position overly complicates for the current limitations of Modelica models
 //   for i in 1:nHT loop
 //     xs[i] =noEvent(if m_flows[i] >= 0 then (if i == 1 then 0.5*dlengths[i] else sum(
