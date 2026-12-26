@@ -19,7 +19,8 @@ partial model PartialVolume "Base class for lumped solid volumes"
           T_start)) "Material properties of the volume";
   // Total quantities
   final parameter SI.Mass m(fixed=false) "Mass, that of V at the start";
-  SI.InternalEnergy U "Internal energy";
+  // The start value of the energy is for tools that keep U as the state in place of T
+  SI.InternalEnergy U(start=m*Material.specificInternalEnergy(Material.setState_T(T_start))) "Internal energy";
   // Energy Balance
   SI.HeatFlowRate Ub
     "Net heat flow rate into the volume";

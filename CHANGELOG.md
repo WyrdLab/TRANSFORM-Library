@@ -575,6 +575,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - The run stopped as "Empty cylinder" where the level fell below `level_meas_min`, a limit of the display, and went on with a level below the bottom when that limit was lower. It now stops when the vessel is empty.
   - Test: `TRANSFORMTest.Fluid.Volumes.Vessels_AreasAndLevels`.
 - `Fluid.Volumes.Pressurizer_withWall`: the wall starts at the saturation temperature, or at the new parameter `T_wall_start`. It started at 293 K unless a modifier set it, so a hot vessel cooled down to heat its wall. Models that set the start of `Capacitance_wall.T` or join a given temperature to `heatTransfer_wall` do not change. Test: `TRANSFORMTest.Fluid.Volumes.Pressurizer_WallStart`.
+- `HeatAndMassTransfer.Volumes.SimpleWall`, `SimpleWall_Cylinder` and `UnitVolume_withMedia` kept `T_start` only where the tool took the temperature as the state. In OpenModelica the tubes of `Fluid.Volumes.Condenser` and `Condenser2` started at 298.15 K whatever `T_start_wall` said; they now start at `T_start_wall`. Test: `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant`.
 
 ## [1.3.0] - 2026-11-18
 
