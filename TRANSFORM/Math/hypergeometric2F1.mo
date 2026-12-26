@@ -12,8 +12,9 @@ protected
   Real term "Current term of the series";
 
 algorithm
-  assert(abs(z) <= 1 or a <= 0 and abs(a - integer(a)) <= 0 or b <= 0 and abs(b - integer(b)) <= 0,
-    "hypergeometric2F1: the series has no sum for abs(z) > 1, unless a or b is zero or a negative whole number");
+  assert(abs(z) < 1 or a <= 0 and abs(a - integer(a)) <= 0 or b <= 0 and abs(b - integer(b)) <= 0
+     or abs(z) <= 1 and c > a + b + (if z < 0 then -1 else 0),
+    "hypergeometric2F1: the series has no sum for abs(z) > 1, for z = 1 with c <= a + b and for z = -1 with c <= a + b - 1, unless a or b is zero or a negative whole number");
 
   y :=1;
   term :=1;
@@ -30,7 +31,7 @@ algorithm
 <p><code>(a)_i</code> is the rising factorial, <a href=\"modelica://TRANSFORM.Math.pochhammer\">pochhammer</a>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>abs(z)</code> must be below 1: above it the terms grow without limit. Only if <code>a</code> or <code>b</code> is zero or a negative whole number does the series end by itself.</li>
+<li><code>abs(z)</code> must be below 1: above it the terms grow without limit. The series also has a sum at <code>z = 1</code> if <code>c &gt; a + b</code>, and at <code>z = -1</code> if <code>c &gt; a + b - 1</code>. Only if <code>a</code> or <code>b</code> is zero or a negative whole number does the series end by itself.</li>
 <li>The closer <code>abs(z)</code> is to 1, the more terms are needed. For <code>2F1(1, 1; 2; z)</code>, <code>n = 10</code> gives a result that is 0.005 % too small at <code>z = 0.5</code> and 7 % too small at <code>z = 0.9</code>.</li>
 <li><code>c</code> must not be zero or a negative whole number: the terms are then divided by zero.</li>
 </ul>
