@@ -66,8 +66,13 @@ checks:
   scale: 1000
   unit: mm
   page: volume-energy-balance
+- kind: code
+  what: "Level of a standing and a lying `Deaerator` at a given pressure of 2 bar, and the steam that 4 kg/s of cold feedwater draw"
+  reference: Balances of mass and energy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Vessels_GivenPressure
+  result: "Within 0.05 %."
+  page: volume-energy-balance
 not_covered: |
-  - `Deaerator` with feedwater and steam entering together, as in a plant. The same balances are checked in `Deaeratorold`.
   - Wall heat while fluid flows through the ports.
   - The stops at an empty and at a full vessel.
 references: []
@@ -114,9 +119,9 @@ $h_l$ is the enthalpy of saturated liquid, $h_f$ that of the feedwater.
 ## Use
 
 - **Pressure:** it is a result. Hold it with the steam supply, for example a steam line with a valve or a resistance, as in the example.
-- **Connections:** each port gives a pressure, so connect it to a component that gives a flow, such as a valve, a pump or a resistance. Several streams can join at `feed`.
+- **Connections:** each port gives a pressure, so connect it to a component that gives a flow, such as a valve, a pump or a resistance. A pressure boundary connected directly to `steam` sets the pressure of the vessel. Several streams can join at `feed`.
 - **Pressure during a fast change:** set `use_VaporMass = true`. By default the vapor above the liquid holds no mass and no energy. The effect is large with little liquid: a standing vessel of 31 m³ with a level of 0.2 m at 2 bar that takes in 1 kg/s of steam and gives off 0.5 kg/s of water reaches 16.5 bar after 100 s, and 6.2 bar with the vapor. Steady states are the same.
-- **Wall:** set `d_wall`, `cp_wall` and the wall thickness `th_wall` of the `Geometry`, all above zero. `alpha_external` is 0, so the vessel loses no heat until you set it.
+- **Wall:** set `d_wall`, `cp_wall` and the wall thickness `th_wall` of the `Geometry`, all above zero. By default the wall has no heat capacity, and with `energyDynamics = FixedInitial` the run then stops with a message. `alpha_external` is 0, so the vessel loses no heat until you set it.
 - **Geometry:** set `length` and `r_inner`. `orientation` is `"Vertical"` unless you change it.
 - **Level signal:** `level` counts from the bottom, `geometry.level_meas` from half the height unless you set `level_0`. See [shape of a vessel with a level](../ClosureRelations/Geometry/Models/TwoVolume_withLevel/Cylinder.html).
 

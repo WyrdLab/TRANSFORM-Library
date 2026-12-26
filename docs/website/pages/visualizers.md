@@ -60,9 +60,22 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   unit: "of the axis"
   page: utilities-and-sensors
+- kind: code
+  what: "Dots on logarithmic axes whose value falls to 0 on an axis that starts above 0, or below -1 on an x-axis that starts at 0"
+  reference: "Logarithms by hand"
+  test: TRANSFORMTest.Utilities.Visualizers.Displays_Limits
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: utilities-and-sensors
+- kind: code
+  what: "Color of a value on a scale upside down, and on one with equal ends (`IconColorMap`)"
+  reference: "Rows of the table, by hand"
+  test: TRANSFORMTest.Utilities.Visualizers.Displays_Limits
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  unit: " "
+  page: utilities-and-sensors
 not_covered: |
   - How the pictures look on the screen, in any tool.
-  - `NumericInputIO`, the filter of `DynamicGraph`, and `IconColorMap` for one variable against an outside reference.
+  - `NumericInputIO` and the filter of `DynamicGraph`.
 ---
 ## Choosing
 
@@ -101,9 +114,9 @@ The color is row $1 + \lfloor (n - 1)\, s \rfloor$ of a table with $n$ colors (`
 | Case | What happens |
 | --- | --- |
 | Value outside the scale | Graph, bar and color stay at the end of the scale and do not show it. Points of `SpatialPlot` and dots of a map go outside the frame. |
-| `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. Color: always the first of the table. `DynamicGraph` and the maps stop the run with a message. |
+| `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. Color: the table runs from its last color to its first. `DynamicGraph` and the maps stop the run with a message. |
 | Both ends equal | Bar, `SpatialPlot` and color count as at the low end. `DynamicGraph` and the maps stop the run with a message. |
-| Logarithmic axis that starts above 0, value of 0 or below | The dot is far to the left of the picture, or far below it |
+| Logarithmic axis, value too small for a logarithm | The dot is far to the left of the picture, or far below it |
 | Logarithmic y-axis that starts at 0 | No logarithm. Give a start above 0. |
 | Before the start of the graph | The curve is empty |
 

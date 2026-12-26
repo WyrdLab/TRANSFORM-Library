@@ -18,6 +18,18 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: lumped-solids
 - kind: code
+  what: "Steady heat flow through insulation and steel between a face at 450 to 750 K and 290 K, conductivity that changes with temperature, and an insulation that cools; one port at the wall temperature, all three walls"
+  reference: Integral of the conductivity over the temperature, and the balance of the cooling wall, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_ExposedState
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: lumped-solids
+- kind: code
+  what: "Temperatures and heat flows of steel walls that heat up from 700 to 1400 K and from 850 to 1556 K, `SimpleWall_noMedia` with its defaults and `SimpleWall`"
+  reference: Energy balance, integrated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_HotDefault
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: lumped-solids
+- kind: code
   what: "Temperatures with a heat capacity that depends on temperature or time, `SimpleWall_noMedia` and `UnitVolume`"
   reference: Integral of the heat capacity, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.LumpedSolids_VariableHeatCapacity
@@ -55,7 +67,6 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: lumped-solids
 not_covered: |
-  - Heat that passes through the wall of `SimpleWall` and `SimpleWall_Cylinder`. The equations of `SimpleWall` are those of `SimpleWall_noMedia`.
   - The error of one temperature in a real transient.
 ---
 ## Choosing
@@ -86,14 +97,17 @@ $$Q_a = \frac{T_a - T}{R/2}, \qquad Q_b = \frac{T_b - T}{R/2}$$
 | Round, length $L$, radii $r_i$ and $r_o$ | $R = \dfrac{\ln(r_o/r_i)}{2 \pi \lambda L}$ |
 | Solid rod | $R = \dfrac{1}{4 \pi \lambda L}$ |
 
+The conductivity $\lambda$ is that at the mean temperature of the wall: at $T$, or at the mean of the two ports if one of them has the wall temperature. The steady heat flow through a wall is then exact for a conductivity that changes in proportion to the temperature.
+
 Leave one port of a solid rod open and cool the other one. In the steady state, with uniform heating and constant conductivity, $T$ is then the exact average of the rod.
 
 The amount $n$ of a trace substance in a volume follows from $dn/dt = J_{port}/N + J_{gen}$, with $n = C\, V$ and the concentration $C$ in mol for each m³ of the solid.
 
 ## Assumptions and limits
 
-- **One temperature.** The heat that passes through a wall in the steady state is exact for a constant conductivity. The heat stored on the way is not. The figure below shows the error.
+- **One temperature.** The heat stored in a wall while heat passes through it is not exact. The figure below shows the error.
 - **Fixed mass.** A size that changes during the run stretches the material and does not add any.
+- **Sizes.** A negative volume, for example with an outer radius below the inner one, stops the run with a message.
 - **Heat made in a plane wall.** With both faces cooled, the rise of $T$ above the faces is 3 times the exact average rise and 2 times the exact peak. A smaller `R` corrects this, see below.
 - **No resistance in a `UnitVolume`.** Its port is at the temperature and the concentration of the volume. Connect a resistance from `Resistances.Heat` or `Resistances.Mass`.
 - **No decay** of trace substances. Give it as a negative `nC_gen`.
@@ -115,7 +129,8 @@ The Biot number is the heat transfer coefficient times half the thickness over t
 ### Values to set
 
 - `UnitVolume_withMedia` and `UnitVolume_wTraceMass_withMedia` have no usable default for `Material`. `SimpleWall` and `SimpleWall_Cylinder` take stainless steel 304.
-- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message. The default conductivity becomes negative above 1638 K, which only gives a warning.
+- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message.
+- If you write `lambda` of `SimpleWall_noMedia` as an expression of the temperature and expose one port, use the mean of the two port temperatures. `T` is then the temperature of that port, not of the middle.
 - In the classes with given properties the variable `U` is the stored energy only if `cp` is constant.
 - `T_start` is 25 °C by default. `energyDynamics = FixedInitial` holds it at the start.
 - `traceDynamics` has its own default, `DynamicFreeInitial`, and does not follow `energyDynamics`.

@@ -3,7 +3,7 @@ title: Fission products and xenon
 class: TRANSFORM.Nuclear.ReactorKinetics.Reactivity.FissionProducts
 kind: component
 summary: This model calculates the amounts of fission products such as xenon-135 in fuel that stays in place, and the reactivity they take. It needs the fission power, the fuel volume and its fission cross-section. The page also covers the data records and two helpers for substances that a fluid carries.
-limit: All fuel has one neutron flux and one set of cross-sections. Give `V_start` and `SigmaF_start` of your fuel; their defaults belong to no reactor and give a wrong flux without a message.
+limit: All fuel has one neutron flux and one set of cross-sections. Give `V_start` and `SigmaF_start` of your fuel; their defaults belong to no reactor. A warning comes only for a flux above 10²⁰ 1/(m²·s).
 scope:
   code: Iodine and xenon over time, start values, absorbers, decay heat
   calculation: No refinement of the time step recorded
@@ -34,6 +34,12 @@ checks:
   reference: Production equals loss, by hand
   test: TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same function for two products that decay into each other, up to 92 % of the second one back"
+  reference: "Balance of the two products, by hand"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.EquilibriumAmounts_Loop
+  result: "Agrees within 10⁻⁶"
   page: reactor-kinetics
 - kind: code
   what: "Xe-135 and Xe-135m of `fissionProducts_cut6_U235_Pu239` at steady power and after shutdown, for thermal fission of U-235 and of Pu-239 and for fast fission of a mixture"
@@ -190,7 +196,7 @@ The near part is the energy of the electrons, which stays in the fuel. The far p
 
 - Only the product $\Sigma_f V$ counts for flux and reactivity. It is the number of fissile atoms times their microscopic fission cross-section.
 - In `FissionProducts` alone, set `V_start` and leave `V` at its default, which follows it. Set `Q_fission_start` to the power at the start: the default start values use both. In the point kinetics set `V`; `V_start` follows.
-- With the two long records, set `fissionSources_start` and `fissionTypes_start`. By default the fissions are split evenly between U-235 and Pu-239 and between thermal and fast. For thermal fission of U-235 enter `{1,0}` and `{{1,0},{1,0}}`. The shares must add up to 1; there is no check.
+- With the two long records, set `fissionSources_start` and `fissionTypes_start`. By default the fissions are split evenly between U-235 and Pu-239 and between thermal and fast. For thermal fission of U-235 enter `{1,0}` and `{{1,0},{1,0}}`. The shares must add up to 1; a warning says when they do not.
 - `fissionTypes_start` selects yields only. The absorption cross-sections stay those for thermal neutrons. For a fast spectrum, extend the record with `sigmasA = sigmasA_f`.
 
 ### Xenon after a change of power
@@ -228,4 +234,4 @@ At full power the flux is 3.12·10¹⁷ 1/(m²·s), and xenon takes 2115 pcm of 
 ## Implementation
 
 - **Scaling.** The states are the amounts divided by `mC_nominal`. This changes no result.
-- **Search for the equilibrium.** `Initial_FissionProducts` goes through the list until nothing changes. The products may stand in any order.
+- **Search for the equilibrium.** `Initial_FissionProducts` goes through the list until nothing changes. The products may stand in any order, and may form a loop. A warning comes if 1000 passes are not enough.

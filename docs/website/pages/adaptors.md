@@ -5,7 +5,7 @@ kind: correlation
 summary: These classes calculate the pressure loss where a pipe becomes wider or narrower, either suddenly or in a cone. The loss depends on the two flow areas, the direction of the flow and the Reynolds number.
 limit: The pressure difference between the ports is the loss alone. The change of static pressure that comes from the change of velocity is not included, and in a widening it can be larger than the loss.
 scope:
-  code: Sudden change up to a Reynolds number of about 1300, cones in turbulent flow
+  code: Sudden changes and cones, water in both directions
   validation: No measurement compared yet
 not_applicable:
   calculation: The models evaluate formulas and tables. Nothing is divided in space or time.
@@ -42,9 +42,26 @@ checks:
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Cones_Plates
   vars: ["unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: fitting-losses
+- kind: code
+  what: "Loss coefficients of a sudden expansion at area ratios of 0.3 and 0.6, Reynolds numbers of 2000 to 4000"
+  reference: Table and equation of the source and the join between them, by hand [Idelchik2007]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: fitting-losses
+- kind: code
+  what: "Loss coefficient of a sudden contraction at an area ratio of 0.1, Reynolds numbers of 6000 to 12 000"
+  reference: Table and equation of the source and the join between them, by hand [Idelchik2007]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent
+  vars: ["unitTests.x[3]"]
+  page: fitting-losses
+- kind: code
+  what: "Pressure drop of a sudden change from 20 mm to 2.5 times the area, 0.6 kg/s of water in both directions"
+  reference: Equations of the source, by hand [Idelchik2007]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent
+  vars: ["unitTests.x[5]"]
+  page: fitting-losses
 not_covered: |
   - Measurements of an expansion or a contraction.
-  - A sudden change of area in turbulent flow, and the change from the tables to the equations.
   - Data for area ratios above 0.6 at a sudden change.
   - Cones in laminar flow.
   - Two fittings close to each other.
@@ -106,8 +123,7 @@ For $\beta$ below 0.5, $B = 3.28\, (0.0625 - \beta^4)$ and $C = 12.8\, \beta^6$.
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Area ratio $A_0/A_1$ in the tables of the sudden change | 0.1 to 0.6 | Below 0.1 the values for 0.1. Above 0.6 the values fall to zero at equal areas, an assumption without data. |
-| Reynolds number, sudden expansion | All; the turbulent equation takes over at 3300 | |
-| Reynolds number, sudden contraction | Table up to 10 000; equation from 35 000 | The equation is already used from 10 000. At an area ratio of 0.5 it gives 0.297, and the table ends with 0.25. |
+| Reynolds number, sudden change | All; the turbulent equation takes over at about 3500 in an expansion and at about 10 000 in a contraction | |
 | Velocity in front of a sudden expansion | The same over the whole section | A developed profile, laminar above all, gives a larger loss. No warning. |
 | Reynolds number, cones | Turbulent flow | The laminar friction factor goes into the same formula, without a warning. A widening with a half angle above 30° does not depend on the Reynolds number. |
 | Shape of a cone | Round | Cannot be entered |
@@ -140,6 +156,7 @@ The sudden change has a coefficient of 0.309 and loses 309 Pa. The cone has 0.05
 
 ## Implementation
 
-- **Change from the tables to the equations.** The two do not meet. For a sudden expansion the coefficient changes at Reynolds numbers between 3100 and 3500, for a sudden contraction between 9800 and 10 200. There the pressure loss can fall while the flow rises. If the flow follows from given pressures, up to three flows can fit, and the start value `m_flow_start` decides which one the solver finds.
+- **Change from the tables to the equations.** The two are blended at Reynolds numbers between 3300 and 3700 in a sudden expansion and between 9000 and 11 000 in a sudden contraction. They do not meet: at an area ratio of 0.5 the table of the contraction ends with 0.25, and the equation gives 0.297.
+- **The loss rises with the flow.** Where the values of the table would let the loss of an expansion fall while the flow rises, the function departs from them. Between Reynolds numbers of 2000 and 3000 the coefficient is up to 11 % lower than a straight line between the values. At area ratios above 0.5 it stays up to 16 % above the table, to a Reynolds number of about 3600.
 - **Slow flow.** Below a Reynolds number of 5 the loss of a sudden change is proportional to the flow. Between 5 and 10 the coefficient of a contraction passes through a dip: at an area ratio of 0.5 it falls from 6 to 4.5 and rises again to 5.
 - **Nearly equal areas.** Within 1 % of equal areas, expansion and contraction are blended, so the areas can change during a run.

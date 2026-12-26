@@ -72,9 +72,22 @@ checks:
   test: TRANSFORMTest.Media.Fluids.MolarMasses
   vars: ["unitTests.x[1]"]
   page: fluid-properties
+- kind: code
+  what: "Density of ethylene glycol with 50 % water by its function, −18 to 121 °C"
+  reference: "Data of the supplier, Figure 17 [MEGlobal]"
+  test: TRANSFORMTest.Media.Fluids.EthyleneGlycol_Density
+  vars: ["unitTests.x[1]"]
+  page: fluid-properties
+- kind: code
+  what: "Density of `LinearEthyleneGlycol_50_Water`, −18 to 121 °C"
+  reference: "Data of the supplier, Figure 17 [MEGlobal]"
+  test: TRANSFORMTest.Media.Fluids.EthyleneGlycol_Density
+  vars: ["unitTests.x[2]"]
+  note: The density of the medium is a straight line, so the limit is 0.3 to 2 %, wider far from 20 °C.
+  page: fluid-properties
 not_covered: |
   - Measurements.
-  - Density, heat capacity and conductivity of the glycol mixture.
+  - Heat capacity and conductivity of the glycol mixture.
   - The viscosity and the conductivity of `TableBasedTherminol66`. The deviations below were calculated outside Modelica.
   - `EngineOilUnused`, apart from the deviations below.
   - The compressibility of the linear packages, for which no source is known.

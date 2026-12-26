@@ -49,6 +49,13 @@ checks:
   test: TRANSFORMTest.HeatExchangers.BaffledShell_Volumes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: baffled-shell
+- kind: code
+  what: "Viscosity at the wall temperature of a gas mixture, 2 and 20 % hydrogen by mass in nitrogen, wall up to 100 K warmer"
+  reference: Formula of Wilke with tabulated viscosities, outside Modelica
+  test: TRANSFORMTest.Fluid.ClosureRelations.WallState_GasMixture
+  result: "Within 5 %"
+  note: The test calculates this viscosity with the heat transfer model of a pipe. This model has the same equation.
+  page: wall-heat-transfer-models
 not_covered: |
   - Measured values given as numbers together with the full geometry.
   - The worked example of the source. The function gives 3185 Pa where an older example of the library quotes 3200 Pa; that number has not been confirmed from the book.

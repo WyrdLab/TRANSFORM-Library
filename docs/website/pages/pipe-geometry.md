@@ -36,9 +36,15 @@ checks:
   test: TRANSFORMTest.Fluid.ClosureRelations.Geometry_PipesAndRings
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: flow-path-shapes
+- kind: code
+  what: "Inner diameters of NPS 8 schedule 30 and of NPS 12 schedule 40"
+  reference: Diameters of the standard [ASMEB36]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
+  vars: ["unitTests.x[6]"]
+  page: fitting-losses
 not_covered: |
   - `StraightPipe` and `GenericPipe` by themselves. They are part of the tests of the pipe models.
-  - The pipe sizes other than NPS 4 schedule 40 and, on the page of pipes with walls, NPS 2 schedule 80.
+  - The other pipe sizes. NPS 2 schedule 80 is on the page of pipes with walls.
   - The errors that follow from the use of a hydraulic diameter for a section that is not round.
 references:
 - {key: ASMEB36, text: "ASME B36.10M, *Welded and Seamless Wrought Steel Pipe*, and ASME B36.19M, *Stainless Steel Pipe*."}
@@ -84,7 +90,7 @@ Here $r$ is a radius, $w$ a width and $h$ a height, with $o$ for the outer and $
 - **Another section:** give `crossArea` with `perimeter`, or `crossArea` with `dimension`. With `dimension` and `perimeter` alone the flow area is that of a circle. A warning says so when the two differ from a circle by more than 1 %.
 - **Volumes that differ:** the general shapes take one value for each volume: `dlengths`, `crossAreas`, `perimeters` or `dimensions`, and `surfaceAreas[i,j]` for volume `i` and surface `j`. The length is 1 m **for each volume** by default.
 - **Heated part of the wall:** `surfaceArea` is by default the whole wetted wall. In an annulus that is both walls, in a duct all walls. Give the area that transfers heat if it is less. The perimeter stays: friction acts on the whole wall.
-- **Several heated surfaces:** set `nSurfaces` in the shape, and one area for each in `surfaceArea`. Only the first has an area by default; with a heat transfer coefficient, no heat passes through a surface without one.
+- **Several heated surfaces:** set `nSurfaces` in the shape, and one area for each in `surfaceArea`. Only the first has an area by default. With a heat transfer coefficient no heat passes through a surface without area, and the pipe gives a warning.
 - **Rise:** a positive `angle` means that `port_b` lies higher than `port_a`. A given `dheight` replaces the rise from length and angle, for example for a coil.
 - **Nominal size:** in `StandardPipe` choose `NPS` by its metric name, such as `NPS_100` for NPS 4. `schedule` is the **position** in the list of that size, not the schedule number: position 4 is schedule 40 for NPS 4, but schedule 30 for NPS 8. The default, 1, is the thinnest wall. It is a parameter of the size: `redeclare model NPS = TRANSFORM.Fluid.ClosureRelations.Geometry.NPS.NPS_100(schedule=4)`.
 - `roughness` is 0.025 mm by default.

@@ -31,6 +31,25 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[5]"]
   page: pipe-wall-geometry
 - kind: code
+  what: "Steady water temperatures, and temperature steps of 29 and 14 K at the contact between two walls with one radial node each, two volumes with different contact resistances, `GenericPipe_withWallx2`"
+  reference: Resistances in series and heat balance of the two volumes, by hand
+  test: TRANSFORMTest.Fluid.Pipes.WallContact_OneNode
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  unit: K
+  page: pipe-wall-geometry
+- kind: code
+  what: "Steady heat flow of 5.5 and 16.9 kW through two walls whose thickness changes along the pipe, with a contact resistance in the first part only, `GenericPipe_withWallx2`"
+  reference: Resistances in series, by hand
+  test: TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness
+  result: "Within 0.5 %"
+  page: pipe-wall-geometry
+- kind: code
+  what: "Temperature and concentration of an evenly heated wall that is insulated from the fluid, from start values given for the inner face only, `GenericPipe_withWall` and `GenericPipe_wWall_wTraceMass`"
+  reference: Start value plus constant rate, by hand
+  test: TRANSFORMTest.Fluid.Pipes.StartValues_PipeWalls
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: conduction-closures
+- kind: code
   what: "Steady outlet enthalpy of water, 1 kg/s, with 100 kW on the outside of a wall without heat storage"
   reference: Energy balance, inlet enthalpy plus heat over mass flow
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyWall_States
@@ -114,7 +133,7 @@ $C_{fluid}$ and $C_{wall}$ are the concentrations on the two sides of the face i
 ## Assumptions and limits
 
 - **Round walls.** The inner radius is the wetted perimeter divided by $2\pi$. In `GenericPipe_withWallAndInsulation` it follows from the area of the first heat transfer surface. A channel that is not round gets a round wall of the same circumference.
-- **One mean radius** in the three classes with nodes, also where the bore of the pipe changes.
+- **One mean inner radius** in the three classes with nodes, also where the bore of the pipe changes. The second wall begins where the first one ends, at each position along the pipe.
 - **Ends without heat flow.** No heat flows along the wall into the next pipe.
 - **One temperature around the pipe.** A wall that is heated from one side needs another model.
 - **Heat stored in thick insulation.** In `GenericPipe_withWallAndInsulation` a layer stores heat at the temperature of its inner face. This is too much heat for a thick layer. The steady state does not depend on it.
@@ -135,7 +154,7 @@ $C_{fluid}$ and $C_{wall}$ are the concentrations on the two sides of the face i
 
 - The error is smaller where the film or the outside limits the heat flow, because the wall is then only a part of the whole resistance.
 - With `Ideal`, and always in `GenericPipe_wWall_wTraceMass`, the first node lies in the middle of its ring. The error is then smaller and has the other sign.
-- `GenericPipe_withWallAndInsulation` has no nodes to choose. With constant conductivity its steady heat flow is exact for any thickness.
+- `GenericPipe_withWallAndInsulation` has no nodes to choose. Its conductivity is that at the mean of the two face temperatures. The steady heat flow is exact for any thickness if the conductivity is constant or changes linearly with the temperature.
 
 ### Inside and outside
 
@@ -149,13 +168,13 @@ $C_{fluid}$ and $C_{wall}$ are the concentrations on the two sides of the face i
 
 - In `GenericPipe_withWall` and `GenericPipe_wWall_wTraceMass` the thickness belongs to `Geometry`. In `StraightPipe` it is `th_wall`, or `dr` for nodes of unequal thickness. The second wall of `GenericPipe_withWallx2` has `th_wall_2` and `dr_2`.
 - `GenericPipe_withWallAndInsulation` takes `ths_wall` and `ths_insulation` itself, one value for each volume.
-- `Rc_pps` must be above zero from the start if a gap opens during the run (`dRc_pps`). With zero, the two walls are joined and `dRc_pps` has no effect. A contact resistance together with a film coefficient needs `nR` of at least 2.
+- `Rc_pps` has one value for each volume. The walls touch where it is zero. If it is zero in all volumes, a change during the run (`dRc_pps`) has no effect: for a gap that opens later, give one of them a small value.
 
 ### Start
 
 The walls do not take over the start temperature of the fluid. A hot pipe with a wall at 25 °C first cools the fluid, without a message.
 
-- In the three classes with nodes, set **both** `T_a1_start` (inner face) and `T_a2_start` (end at `port_a`). With only one of them, part or all of the wall starts from the default, 25 °C for steel. The values are exact with `energyDynamics_wall = FixedInitial`, and otherwise a guess that the tool may replace.
+- In the three classes with nodes, set `T_a1_start`, the temperature of the inner face. The other start temperatures follow it, also those of the second wall. Its default is 25 °C for steel. The values are exact with `energyDynamics_wall = FixedInitial`, and otherwise a guess that the tool may replace.
 - In `GenericPipe_withWallAndInsulation`, set `T_wall_start`. The insulation follows it.
 - If the heat stored in the wall does not matter, `energyDynamics_wall = SteadyState` leaves it out. The insulation has its own `energyDynamics_insulation`, and the substances in a wall have `traceDynamics_wall`, which follows the setting for heat unless you set it.
 

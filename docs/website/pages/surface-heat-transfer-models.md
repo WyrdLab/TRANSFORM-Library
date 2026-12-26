@@ -13,7 +13,7 @@ none:
 checks:
 - kind: code
   what: "Coefficient of liquid water at 530 K and of steam at 610 K in turbulent flow, 70 bar, wall from 440 to 680 K"
-  reference: Petukhov's equation at the film temperature, calculated outside Modelica
+  reference: The equation for smooth walls at the film temperature, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
   vars: ["unitTests.x[2]", "unitTests.x[4]"]
   page: heat-transfer-correlations
@@ -104,9 +104,9 @@ $$Nu_{lam} = \left[3.66^3 + 0.7^3 + \left(1.077\left(Re\, Pr\, \frac{D}{x}\right
 
 Turbulent, for smooth walls [VDI2010]:
 
-$$Nu_{turb} = \frac{(\xi/8)\,Re\,Pr}{1 + 12.7\sqrt{\xi/8}\,(Pr^{2/3} - 1)}, \qquad \xi = (1.8\,\log_{10} Re - 1.5)^{-2}$$
+$$Nu_{turb} = \frac{(\xi/8)\,Re\,Pr}{1 + 12.7\sqrt{\xi/8}\,(Pr^{2/3} - 1)} \left[1 + \frac{1}{3}\left(\frac{D}{x}\right)^{2/3}\right], \qquad \xi = (1.8\,\log_{10} Re - 1.5)^{-2}$$
 
-From a roughness of 0.11 mm on, another equation with the roughness and an inlet effect takes its place [Nellis2009]. Between $Re$ 2300 and 4000 a smooth curve joins laminar and turbulent.
+From a roughness of 0.11 mm on, an [equation with the roughness](../Functions/SinglePhase/InternalFlow/Nu_Overall_Local_Developed_Circular.html#equations) takes its place [Nellis2009]. It has the same factor for the inlet, the bracket. Between $Re$ 2300 and 4000 a smooth curve joins laminar and turbulent.
 
 `Alphas_TwoPhase_5Region` has the regions and changes of the [pipe model of the same name](../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html#equations). Its liquid and vapor coefficients are the ones above.
 
@@ -118,7 +118,7 @@ From a roughness of 0.11 mm on, another equation with the roughness and an inlet
 | --- | --- | --- |
 | Laminar equation | $Re$ up to 2300, $Pr$ 0.1 to 1000, round tube [VDI2010] | Between parallel plates the value far from the inlet is 7.54 [Lienhard2024]. Set `Nus_lam` |
 | Turbulent equation, smooth wall | $Re$ 2300 to 10⁶, $Pr$ 0.1 to 1000 | Used without a warning. Not for liquid metals |
-| Roughness | Two equations, divided at 0.09 to 0.11 mm | Below 0.09 mm the roughness has no effect, and in turbulent flow neither has the distance from the inlet |
+| Roughness | Two equations, divided at 0.09 to 0.11 mm | Below 0.09 mm the roughness has no effect. The equation for rough walls is for $Pr$ 0.5 to 2000 |
 
 - **Film near saturation:** if the mean temperature lies on the other side of saturation than the fluid, the film stays liquid or vapor, like the fluid, 0.1 to 1.05 K from saturation. Close to the critical pressure this rule fades out, for water between about 215 and 219 bar, and the coefficient can jump there.
 - **R134a and similar media** have no state within 1 K of saturation. The mean of wall and fluid temperature must stay outside this range.

@@ -5,7 +5,7 @@ kind: correlation
 summary: These models calculate the efficiency and the surface of a fin from its shape, its conductivity and the heat transfer coefficient. The resistance `Fin` turns both into a heat flow between the base of the fin and the fluid.
 limit: The efficiency holds for the area that the same model gives in `surfaceArea`, for one fin. Another area gives a wrong heat flow without a message.
 scope:
-  code: All seven shapes, down to no heat transfer
+  code: Efficiency and area of all shapes, resistance
 not_applicable:
   calculation: The efficiency is an exact solution. Nothing is divided in space or time.
 none:
@@ -29,9 +29,20 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_ZeroCoefficient
   vars: ["unitTests.x[8]"]
   page: fin-efficiencies
+- kind: code
+  what: "Efficiency times area of all seven shapes with a given `mL` of 0.3 to 2.2 and without `alpha` and `lambda`; `eta_overall` of the ring"
+  reference: Formulas of the exact solutions, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: fin-efficiencies
+- kind: code
+  what: "Temperature of a body that cools through `Fin` while the efficiency falls to 0"
+  reference: Exponential solution, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer
+  vars: ["unitTests.x[2]"]
+  page: resistances
 not_covered: |
-  - The areas, `eta_overall` of `RectangleAnnular`, and the resistance `Fin`. The example on this page compares one flat fin with a hand calculation.
-  - `use_NonDimensional = true`.
+  - Thick fins, whose temperature varies over the thickness.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 3."}
 ---
@@ -97,13 +108,14 @@ $$\eta = \frac{\eta_0 + a}{(1 + (mL)^2\, a\, \eta_0)(1 + a)}$$
 
 - `surfaceArea` of the efficiency model is the area of **one** fin. Multiply it by the number of fins for `Fin`.
 - **The wall between the fins** gives off heat too. Add a `Convection` beside `Fin` with the free area.
-- With `RectangleAnnular` there is a second way that needs no `Convection`: `eta_overall` together with `surfaceArea_total`, the area of one fin and of the open tube up to the next, $A_t = A_f + 2 \pi r_1 (pitch - th)$. Its efficiency is $1 - (1 - \eta) A_f/A_t$, with the area $A_f$ of the fin. Do not mix the two pairs. `pitch` is the distance from center to center and cannot be smaller than `th`.
+- With `RectangleAnnular` there is a second way that needs no `Convection`: `eta_overall` together with `surfaceArea_total`, the area of one fin and of the open tube up to the next, $A_t = A_f + 2 \pi r_1 (pitch - th)$. Its efficiency is $1 - (1 - \eta) A_f/A_t$, with the area $A_f$ of the fin. Do not mix the two pairs. `pitch` is the distance from center to center. A value below `th` stops the run with a message.
 - **Heat at the tip:** add half the thickness to `L` of `StraightRectangular`, or a quarter of the diameter to `L` of `SpineRectangular`. In `GenericFin` set `use_adiabaticTip = false`, and leave `L` as it is.
 
 ### Values
 
 - Give the same `alpha` to the efficiency model and to `Fin`.
-- `use_NonDimensional = true` opens `mL` in the dialog, for the ring `mr_inner` and `mr_outer`. The sizes are still needed for the area. In a text model a value for `mL` counts with either setting.
+- `use_NonDimensional = true` opens `mL` in the dialog, for the ring `mr_inner` and `mr_outer`. `alpha` and `lambda` are then not needed. The sizes are, for the area. In a text model a value for `mL` counts with either setting.
+- With neither `alpha` and `lambda` nor `mL` the run stops with a message.
 
 ## Example
 

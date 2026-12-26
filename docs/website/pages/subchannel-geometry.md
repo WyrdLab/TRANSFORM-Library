@@ -3,7 +3,7 @@ title: Geometry of a coolant channel between fuel rods
 class: TRANSFORM.Nuclear.ClosureRelations.Geometry.Models.CoreSubchannels.Assembly
 kind: component
 summary: These parameter sets give a core channel its flow area, wetted perimeter and heated surface, and the dimensions of the fuel rods in it. There is one for a whole bundle in a duct, one for a single channel of a square lattice and one for values of your own.
-limit: Rods that overlap are not detected in a square lattice. Check that the pitch is larger than the diameter of the rod, and `gap_PW` larger than its radius.
+limit: A channel has one average flow. In `Assembly` the flow between the rods mixes with the faster flow along the wall, and the hottest rod is not calculated.
 scope:
   code: Areas, perimeters and heated surfaces of ducts and lattice channels
   validation: Does not apply, the shape is given
@@ -68,7 +68,7 @@ $$D_h = \frac{4 A}{P}, \qquad S = 2 \pi r L\, n$$
 
 ## Assumptions and limits
 
-- **Impossible shapes.** Rods that leave no flow area stop the run with a message. Rods that overlap with some area left do not.
+- **Impossible shapes.** Rods that leave no flow area stop the run with a message. In a square lattice, so do rods that overlap or reach into the wall.
 - **One average flow.** `Assembly` mixes the flow between the rods with the faster flow along the wall. The peak of the temperature at a single rod is not calculated.
 - **No mixing between channels.** The core channels do not exchange coolant.
 - **Wire.** It is taken as straight along the rod. The longer way of its turns is left out.

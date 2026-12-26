@@ -5,7 +5,7 @@
 {
 const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
 // Buoyancy_specifyFriction, air at 1 bar on both sides, shaft of 0.3 m, friction factor 0.025
-const D=.3,f=.025,A=Math.PI*D*D/4,g=9.80665,Tc=293.15,rho=T=>1e5/(287.0512*T),flow=(dT,h,K)=>{const d=rho(Tc)-rho(Tc+dT),r=rho(Tc+dT/2);return{m:A*Math.sqrt(2*r*g*h*d/(f*h/D+K)),dp:g*h*d,r}};window.shaftFlow=flow;
+const D=.3,f=.025,A=Math.PI*D*D/4,g=9.80665,Tc=293.15,rho=T=>1e5/(287.0512*T),flow=(dT,h,K)=>{const d=rho(Tc)-rho(Tc+dT),r=rho(Tc+dT);return{m:A*Math.sqrt(2*r*g*h*d/(f*h/D+K)),dp:g*h*d,r}};window.shaftFlow=flow;
 const T=(x,y,t,k='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${c}">${t}</text>`;
 function draw(){const dT=+$('sft').value,h=+$('sfh').value,K=+$('sfk').value,s=box('sfv',330,540),r=flow(dT,h,K);
  const x0=s?60:20,w=s?240:220,y0=10,H=s?235:290,b=52,m=x0+w/2;

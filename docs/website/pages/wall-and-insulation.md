@@ -29,9 +29,15 @@ checks:
   test: TRANSFORMTest.HeatExchangers.WallAndInsulation_Loss
   vars: ["unitTests.x[6]"]
   page: lumped-solids
+- kind: code
+  what: "Heat flow through the insulation of a pipe whose conductivity rises with temperature, hot side 450 to 750 K: `SimpleWall_Cylinder`, the class of both layers"
+  reference: Integral of the conductivity over the temperature
+  test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_ExposedState
+  vars: ["unitTests.x[1]"]
+  page: lumped-solids
 not_covered: |
   - Measured heat losses.
-  - A conductivity that changes with temperature. The test uses constant properties; the default insulation is not constant.
+  - Both layers together with a conductivity that changes with temperature.
 ---
 ## Equations
 

@@ -54,6 +54,12 @@ checks:
   test: TRANSFORMTest.HeatExchangers.PrintedCircuit_Wall
   vars: ["unitTests.x[1]"]
   page: plate-heat-exchanger-channels
+- kind: code
+  what: "Ten tubes in two volumes, 1 m of 20 mm and 3 m of 28 mm (`GenericHX`): heat flow and one temperature of each side, in counter flow and in parallel flow"
+  reference: Steady heat balances of the two pairs of volumes, calculated outside Modelica
+  test: TRANSFORMTest.HeatExchangers.UnequalVolumes_Areas
+  result: "Within 0.02 %"
+  page: flow-path-shapes
 not_covered: |
   - Printed circuits with channels that nearly touch, or with plates of different thickness on the two sides, against a calculation of the conduction.
   - Plates with chevrons or other patterns.
@@ -97,6 +103,7 @@ $$A = \frac{\pi}{2} r^2, \qquad P = (\pi + 2)\, r$$
 {{figure exchanger-sections | Sections across the flow. Red walls transfer heat between the sides.}}
 
 - **Tube side and shell side** are names. Either fluid may be the hot one. In `StraightPipeHX` and `GenericHX` the tube values are those of **one** tube, the shell values those of the whole shell with the tubes in place.
+- **Volumes that differ,** in `GenericHX`: number the shell volumes from `port_a_shell` on. In counter flow the first one lies next to the last tube volume. The default of `surfaceAreas_shell` follows this; give your own values in the same order.
 - **Shell and tube:** give `D_o_shell`, `nTubes`, the inner diameter `dimension_tube`, the thickness `th_wall` and both lengths. `th_wall` is 1 mm by default.
 - **Tube in a tube:** only the wall of the inner tube is part of the heat exchanger. The outer tube slows the flow but stores no heat.
 - **Stack of plates:** the order `Tube-Shell` with `nPairs` pairs in one unit stands for a stack of $2\,nPairs$ channels. Heat passes through all $2\,nPairs - 1$ plates between them.

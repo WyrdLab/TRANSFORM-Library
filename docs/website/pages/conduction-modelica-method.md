@@ -5,7 +5,7 @@ kind: component
 summary: These older models join lumped volumes and plane resistances into a wall, a cylinder or a sphere. They give the temperature of each volume. They stay in the library for existing models.
 limit: Take `DiscritizedModels.Conduction_1D` to `Conduction_3D` for a new model. In `Conduction_12D` and `Conduction_123D` only dimension 1 conducts until you set `use_dim2` and `use_dim3`.
 scope:
-  code: Plates, blocks, layers of steel, stored heat
+  code: Plates, blocks, layers of steel, rings, stored heat
   calculation: No refinement recorded
   validation: No measurement compared yet
 none:
@@ -36,9 +36,14 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_GivenPower
   vars: ["unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]", "unitTests.x[16]"]
   page: wall-heat-storage
+- kind: code
+  what: "Temperatures in closed rings of five unequal sectors, heated in one and cooled in two, and in a shell from pole to pole, with the state at either side of the seam, all three classes"
+  reference: Network of the sectors, solved independently
+  tests: [TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Ring, TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_RingStates]
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: conduction-closures
 not_covered: |
-  - `Conduction_1D` with heat that flows. Its equations are those of `Conduction_12D` along dimension 1.
-  - Heat that flows in cylinders, spheres and rings.
+  - Heat that flows along the radius of cylinders and spheres.
 ---
 ## Choosing
 
@@ -50,7 +55,7 @@ not_covered: |
 | Two dimensions divided | `Conduction_12D` |
 | Three dimensions divided | `Conduction_123D` |
 
-To replace one of them, change these names. Set `Ts_start` in both, because the newer models spread the start temperatures differently. With constant properties the results are then the same; otherwise they differ a little. Rings differ too, see the limits below.
+To replace one of them, change these names. Set `Ts_start` in both, because the newer models spread the start temperatures differently. With constant properties the results are then the same; otherwise they differ a little.
 
 | Here | In `DiscritizedModels.Conduction_1D` to `Conduction_3D` |
 | --- | --- |
@@ -77,14 +82,14 @@ $\lambda$ is the conductivity at the mean of the two temperatures.
 
 - **Fixed mass** with the size at the start and the density at the reference temperature of the material, or the value of `d` at the start with `use_Density = true`.
 - **Curved bodies and heated walls** have an error that falls as the number of volumes rises. The steady heat flow is exact in a plane wall without a source and with constant conductivity.
-- **Rings** of a cylinder divided around its axis get two unequal ways at the seam if one end has an exposed state, as by default. In a ring of 6 sectors, heated in one and cooled in the opposite one, the temperature difference is 2.8 % too low.
+- **Rings** of a cylinder divided around its axis are closed only if you connect the `port_a` of that dimension with its `port_b`. Otherwise no heat passes from the last to the first sector.
 
 ## Use
 
 - Connect a signal to every element of `Q_gen`, with zeros if there is no source.
 - Set `use_dim1`, `use_dim2` and `use_dim3` for the directions that conduct. A direction that is off has no ports.
 - `use_Density`, `use_HeatCapacity` and `use_Lambda` replace a property of the material by `d`, `cp` or `lambda`. Their default is 1: give all values you switch on.
-- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, with two or three dimensions also `T_a2_start` and `T_a3_start`, or all values in `Ts_start`. `energyDynamics = FixedInitial` holds them.
+- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, and `T_b1_start` if the other end differs. The ends of the other dimensions take the mean of the two. Or give all values in `Ts_start`. `energyDynamics = FixedInitial` holds them.
 
 ## Example
 

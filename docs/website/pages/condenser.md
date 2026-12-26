@@ -52,6 +52,18 @@ checks:
   test: TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[7]", "unitTests.x[8]"]
   page: volume-energy-balance
+- kind: code
+  what: "Level of a lying `Condenser2` at 0.15 bar without heat to its tubes: 7 kg/s of cold water enter at the drain, and steam condenses on them"
+  reference: Balances of mass and energy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Vessels_GivenPressure
+  result: "0.8329 m after 600 s, 0.8329 m by the balances."
+  page: volume-energy-balance
+- kind: code
+  what: "Pressure and level of a lying `Condenserold` whose water rises from the hotwell into the shell"
+  reference: Balances of mass and energy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Condenserold_HotwellFills
+  result: "Pressure within 0.01 %, level within 0.2 mm."
+  page: volume-energy-balance
 not_covered: |
   - Heat transfer to the coolant in `Condenser` and `Condenser2`. The same equations as in `Condenser2` are checked in `Condenserold`.
   - The pressure at the drain of `Condenser2`: its test runs in Dymola only.
@@ -118,4 +130,4 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 
 {{code condenser.mo}}
 
-The pressure settles at 8.50 kPa, with steam at 42.7 °C and cooling water that leaves at 30.2 °C. The heat flow rate is 21.2 MW. By hand, 21.2 MW warm the water by 10.1 K, and the three resistances outside, in and inside the tubes add 4.7, 1.3 and 6.5 K.
+The pressure settles at 8.47 kPa, with steam at 42.6 °C and cooling water that leaves at 30.2 °C. The heat flow rate is 21.2 MW. By hand, 21.2 MW warm the water by 10.1 K, and the three resistances outside, in and inside the tubes add 4.7, 1.3 and 6.4 K.

@@ -74,8 +74,27 @@ checks:
   vars: ["unitTests.x[9]"]
   unit: "1/s"
   page: mathematical-functions
+- kind: code
+  what: "Parabola with its points in falling order, beyond the last point: one that opens upward and is kept at 0 or above, and one that opens downward (`quadraticCurve`)"
+  reference: "Parabola and its tangent, by hand"
+  test: TRANSFORMTest.Math.Parabola_BesselHighOrder
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "The same function: derivative in time beyond both ends. In OpenModelica only: Dymola does not differentiate the function."
+  reference: "Derivative of the parabola and of its tangents, calculated outside Modelica"
+  test: TRANSFORMTest.Math.Parabola_Derivative
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: mathematical-functions
+- kind: code
+  what: "The same where the value is kept at 0"
+  reference: "Zero"
+  test: TRANSFORMTest.Math.Parabola_Derivative
+  vars: ["unitTests.x[4]"]
+  unit: "1/s"
+  page: mathematical-functions
 not_covered: |
-  - `quadraticCurve` beyond its points and its lower limit of 0: a test records the values, without an outside reference.
   - `splineDerivatives` where it has to reduce the slopes.
   - `isMonotonic`, and the messages for points that are not in order.
 references:
@@ -87,7 +106,7 @@ references:
 | --- | --- |
 | Straight lines between points | `interpolate_wLimit` |
 | Table of two variables, straight lines | `interpolate2D` |
-| Smooth curve through two or more points | `cspline`, with slopes from `splineDerivatives` |
+| Smooth curve through two or more points | `cspline`, with slopes from `splineDerivatives`; the area below it, `csplineIntegral` |
 | Smooth curve between two points with known slopes | `cubicHermiteSpline`; with straight lines outside, `cubicHermiteSplineLinearExtrapolation` |
 | Parabola through three points | `quadraticCurve`; its coefficients, `quadraticCoefficients`; its highest value, `quadraticCurveMaximum` |
 | Curve of a pump at another speed | `PerformanceCurve`. Tools use `PerformanceCurve_der`, its derivative in time, by themselves. |

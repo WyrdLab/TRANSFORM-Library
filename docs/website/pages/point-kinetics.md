@@ -60,6 +60,18 @@ checks:
   vars: ["unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
+  what: "Precursors and decay heat after a power history that contains the decay heat: a rise in steps, a shutdown after a year, steady power"
+  reference: The same equations, integrated outside Modelica
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_DecayHeat
+  result: "Largest relative difference below 10⁻⁹"
+  page: reactor-kinetics
+- kind: code
+  what: "The same after a history of the fission power with a rise in 0.5 s and a step"
+  reference: The same equations, integrated along the history
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_Steps
+  result: "Largest relative difference below 10⁻⁶"
+  page: reactor-kinetics
+- kind: code
   level: system
   what: "`PointKinetics_L1_atomBased_external` in a circuit of molten salt: reactivity lost because the salt carries precursors out of the core"
   reference: Exact solution for salt that flows without mixing
@@ -86,7 +98,6 @@ not_covered: |
   - A power transient of a reactor, against a measurement.
   - Decay heat of `decayHeat_11_TRACEdefault`, against a standard or a measurement.
   - A step of reactivity above the fraction of delayed neutrons.
-  - Start from a power history. The function has tests against separate integrations, but no analysis page lists them.
 references:
 - {key: Zhou2015, text: "H. Zhou and others. *Measurements of effective delayed neutron fraction in a fast neutron reactor using the perturbation method.* arXiv:1510.06276, 2015. Table 5."}
 - {key: ORNL4233, text: "B. E. Prince, S. J. Ball, J. R. Engel, P. N. Haubenreich, T. W. Kerlin. *Zero-Power Physics Experiments on the Molten-Salt Reactor Experiment.* ORNL-4233, Oak Ridge National Laboratory, 1968. Section 3.6, Table 2, Figures 22 to 24."}
@@ -148,7 +159,7 @@ The source $G_{ij}$ (`mC_gens`) goes to the fluid volumes, which add what the fl
 - **One point.** A rod that moves changes the power of the whole core by the same factor. The local peak beside it is not calculated.
 - **Constant coefficients.** `Beta`, `Lambda` and the feedback coefficients do not change with burnup or temperature unless you change them through the inputs (`dBeta`, `dLambda`, `alphas_feedback`).
 - **Same worth everywhere.** With flowing fuel, a delayed neutron counts the same in every volume that you give to the model.
-- **No check of the data.** The shares `alphas` of the groups, `SF_Q_fission`, and the shares of fissile isotopes and fission types must each add up to 1. Other values give a wrong result without a message.
+- **Shares.** The shares `alphas` of the groups, `SF_Q_fission`, and the shares of fissile isotopes and fission types must each add up to 1. Only for `alphas` there is no warning at the start.
 - **Decay heat data.** `decayHeat_11_TRACEdefault` has no groups for U-239 and Np-239, which add heat in fuel with U-238.
 
 ## Use
@@ -169,8 +180,8 @@ For a step well below `Beta`, the power first rises within milliseconds by about
 ### Start
 
 - Set `energyDynamics = FixedInitial`. The run then begins at `Q_fission_start` with the precursors, the decay heat and the fission products of long operation at this power. It is steady if `rho` is 0 and no source is present. With `precursorGroups_6_TRACEdefault` and no feedback a slow fall remains, by the factor e in 150 days, because its shares add up to 0.999999.
-- Do not use `SteadyStateInitial` without a neutron source or a feedback that depends on the power. Nothing else sets the level of the power, and it can start at zero without a message.
-- **After a change of power:** set `use_history = true` and list time in s and fission power in W in `history`. If the power contains the decay heat, set `includeDH = true`. Let the history begin long before the event, because it starts without precursors and decay heat. Set `Q_fission_start` to its last fission power. Give steps as two rows with the same time. The times must not fall; there is no message if they do. The history does not set the fission products: give their atoms in `mCs_start`.
+- Do not use `SteadyStateInitial` without a neutron source or a feedback that depends on the power. Nothing else sets the level of the power, and it can start at zero, with a warning.
+- **After a change of power:** set `use_history = true` and list time in s and fission power in W in `history`. If the power contains the decay heat, set `includeDH = true`. Let the history begin long before the event, because it starts without precursors and decay heat. Set `Q_fission_start` to its last fission power. Give steps as two rows with the same time. Times that fall stop the run with a message. The history does not set the fission products: give their atoms in `mCs_start`.
 - **Slow transients:** `energyDynamics = SteadyState` with `traceDynamics = FixedInitial` replaces the fast jump by its end value. Set `decayheatDynamics` too, because both follow `energyDynamics` by default.
 
 ### Heat
@@ -185,7 +196,7 @@ For a step well below `Beta`, the power first rises within milliseconds by about
 - Give `mCs`, `mCs_FP`, `mCs_TR` and `Vs` for all parallel channels together.
 - Take `Beta` without the loss by the flow; the balances of the volumes add this loss. The steady reactivity is then above zero, because some delayed neutrons are born outside the core. Fission products count in full here, not with their change.
 - `Qs` contains the fission power and the part of the decay heat that stays in place. Add `fissionProducts.Qs_far`, the gamma rays, where they are absorbed. Leave this decay heat out of `w_f_start`.
-- The library has a worked circuit, `TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat`.
+- The library has a worked circuit, `TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat`. It also shows how the medium gets the names of its substances in a way that works in OpenModelica.
 
 ## Example
 

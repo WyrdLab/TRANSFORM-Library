@@ -18,7 +18,7 @@ equation
     lambda=Medium.thermalConductivity(film), lambda_fsat=Medium.thermalConductivity(film),
     rho_fsat=Medium.density(film), mu_fsat=Medium.dynamicViscosity(film),
     cp_fsat=Medium.specificHeatCapacityCp(film),
-    rho_gsat=Medium.density(steam), mu_gsat=Medium.dynamicViscosity(steam),
+    rho_gsat=Medium.density(steam),
     h_fg=Medium.dewEnthalpy(sat) - Medium.bubbleEnthalpy(sat),
-    T_state=T_sat, T_sat=T_sat, T_wall=T_wall);
+    T_sat=T_sat, T_wall=T_wall);
 end SteamOnPlate;

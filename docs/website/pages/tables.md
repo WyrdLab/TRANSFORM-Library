@@ -75,7 +75,7 @@ $$y_{ij} = u_{(i-1)\, n_{columns} + j}$$
 | `extrapolation = Periodic` | The table repeats |
 | `extrapolation = NoExtrapolation` | The run stops with a message |
 | `CombiTable1Ds_start` without a table | The model does not start; a message says that the table is empty |
-| `ArrayToMatrix` with `n` larger than `nrows*ncolumns` | The last elements are left out, without a message |
+| `ArrayToMatrix` with `n` larger than `nrows*ncolumns` | The last elements are left out, with a warning |
 | `ArrayToMatrix` with `n` smaller than `nrows*ncolumns` | The model does not translate |
 
 ## Use

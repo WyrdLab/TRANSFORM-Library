@@ -5,7 +5,7 @@ kind: correlation
 summary: This function calculates the local Nusselt number in a round pipe for any flow, from rest to turbulent. It includes the higher heat transfer behind the start of heating and, for rough walls, the roughness. A second function gives the turbulent part alone.
 limit: Between Reynolds numbers of 2300 and 10 000 the result is only a smooth join, not a prediction.
 scope:
-  code: Rough pipe in all regimes, smooth pipe laminar and turbulent
+  code: Rough and smooth pipe in all regimes, both directions of flow
   validation: No measurement compared yet beyond those behind the formulas
 not_applicable:
   calculation: The functions evaluate formulas. Nothing is divided in space or time.
@@ -36,6 +36,24 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
   vars: ["unitTests.x[4]"]
   page: heat-transfer-correlations
+- kind: code
+  what: "Smooth pipe 1.5 diameters from the start of heating, Prandtl number 5.5, Reynolds number 11 000 to 41 000"
+  reference: The formula, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
+  vars: ["unitTests.x[9]"]
+  page: single-phase-nusselt
+- kind: code
+  what: "`Nu_Turbulent_Local_Developed` with a smooth wall, 5 diameters from the start of heating, Prandtl number 2, Reynolds number 100 000 to 200 000"
+  reference: The formula, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
+  vars: ["unitTests.x[10]"]
+  page: single-phase-nusselt
+- kind: code
+  what: "Smooth pipe with a negative Reynolds number, −2000 to −20 000, Prandtl number 5"
+  reference: The formulas with the size of the Reynolds number, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Nusselt_PipesAndDuctsLimits
+  result: Within 0.0001 %
+  page: single-phase-nusselt
 not_covered: |
   - Measured heat transfer.
   - The join at Reynolds numbers other than its middle, 6150.
@@ -43,6 +61,7 @@ not_covered: |
 references:
 - {key: VDI2010, text: "*VDI Heat Atlas*, 2nd edition, 2010, section G1."}
 - {key: Nellis2009, text: "G. Nellis, S. Klein. *Heat Transfer*, 2009."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007."}
 - {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. Sections 7.3 and 7.5. [ahtt.mit.edu](https://ahtt.mit.edu)"}
 ---
 ## Choosing
@@ -82,8 +101,8 @@ $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Reynolds number | 0 to 1 000 000 | Above, the formula goes on, without a warning. `Nu_Turbulent_Local_Developed` alone keeps the value for 2300 below it. A negative value gives a wrong number: use the size of the flow |
-| Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: above 0.6 [Lienhard2024] | The formula goes on, without a warning. On a rough wall the result is much too high at 0.1 and can be negative. Not for liquid metals |
+| Reynolds number | 0 to 1 000 000, in either direction | Above, the formula goes on, without a warning. `Nu_Turbulent_Local_Developed` alone keeps the value for 2300 below it. The sign does not matter |
+| Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: 0.5 to 2000 [Incropera2007] | The formula goes on, without a warning. Not for liquid metals |
 | Distance `x` | Above 0 | At 0 the run stops with a division by zero |
 
 - **Roughness below 0.09 mm has no effect,** whatever the diameter. Above 0.11 mm the result rises with it, and in between it jumps: a wall at 0.11 mm has a Nusselt number 57 % higher than one at 0.09 mm in a pipe of 20 mm at a Reynolds number of 100 000 and a Prandtl number of 3.

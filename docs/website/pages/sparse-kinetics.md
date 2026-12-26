@@ -79,6 +79,24 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: reactor-kinetics
 - kind: code
+  what: "The same function for two isotopes that turn into each other, by capture and by decay, up to 90 % of the first one lost by capture"
+  reference: "Balance of the two isotopes, by hand"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.EquilibriumAmounts_Loop
+  result: "Agrees within 10⁻⁶"
+  page: reactor-kinetics
+- kind: code
+  what: "Change of the reactivity since the start at 14 MW, with xenon and iodine present and the fuel used up slowly"
+  reference: "The same balances, integrated outside Modelica"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_ReactivityChange
+  result: "Agrees within 10⁻⁵"
+  page: reactor-kinetics
+- kind: code
+  what: "The same: mass of Te-135 and I-135"
+  reference: "The same integration, with the atomic masses of AME2020"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_ReactivityChange
+  result: "Agrees within 10⁻⁵"
+  page: reactor-kinetics
+- kind: code
   what: "Energy of the electrons and of the gamma rays along the chain of `Isotopes_TeIXeU`"
   reference: Evaluated nuclear data [ENDF]
   test: TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources
@@ -113,7 +131,7 @@ Choose the data as `Data` of the isotope model:
 | `Isotopes_TeIXeU` | Te-135, I-135, Xe-135 and U-235 with cross-sections for neutrons of 2200 m/s |
 | `Isotopes_null` | The default, a placeholder. Replace it. |
 
-`fissileAmount` stops a run without fissile atoms with a message. `Initial_FissionProducts` calculates amounts at equilibrium. It is under construction and may change. `Initial_FissionProducts_Test` is an unfinished trial of it.
+`fissileAmount` stops a run without fissile atoms with a message. `Initial_FissionProducts` calculates amounts at equilibrium. It is under construction and may change. `Initial_FissionProducts_Test` shows a call of it.
 
 ## Equations
 
@@ -144,7 +162,7 @@ $\bar\nu$ (`nus`) is the number of neutrons per fission. The isotopes in `actini
 - **Burnup and reactivity.** The amount of fuel changes the flux and the reactivity of the absorbers, but not `rho` directly. Give the loss of reactivity through `rho_input`.
 - **One spectrum.** All cross-sections in a list must belong to the same neutrons. Those of `Isotopes_TeIXeU` are for 2200 m/s; averages of a real core are usually lower.
 - **One value of `nus`** holds for all fissile isotopes.
-- **No fissile atoms.** The flux is undefined, and the run stops with a message. With flowing fuel this holds for every volume.
+- **No fissile atoms.** At the start, or when the fuel is used up, the flux is undefined and the run stops with a message. With flowing fuel this holds for every volume.
 
 ## Use
 

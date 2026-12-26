@@ -90,6 +90,18 @@ checks:
   test: TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives
   vars: ["unitTests.x[1]"]
   page: fluid-properties
+- kind: code
+  what: "Temperature of a volume of `ConstantPropertyLiquidSodium` or `ConstantPropertyLiquidPbLi` that is heated"
+  reference: "Energy balance, by hand"
+  test: TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat
+  vars: ["unitTests.x[1]", "unitTests.x[4]"]
+  page: fluid-properties
+- kind: code
+  what: "Lead-lithium in a volume without a start temperature: it starts at 743 K"
+  reference: "Energy balance, by hand"
+  test: TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart
+  vars: ["unitTests.x[3]"]
+  page: fluid-properties
 not_covered: |
   - Measurements.
   - The viscosity of the sodium packages against [Fink1995] in a test. The deviations below were calculated outside Modelica.
@@ -132,7 +144,7 @@ The functions `d_T`, `cp_T`, `eta_T` and `lambda_T` in `Sodium.Utilities` and `N
 
 $$\rho = \rho_0 \left[1 - \beta (T - T_0) + \kappa (p - p_0)\right]$$
 
-$$h = h_0 + c_p (T - T_0) + \frac{1 - \beta T_0}{\rho_0}(p - p_0), \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
+$$h = h_0 + c_p (T - T_0) + \frac{1 - \beta T_0}{\rho_0}(p - p_0), \qquad c_v = c_p - \frac{T \beta^2 \rho_0}{\kappa \rho^2}$$
 
 $T_0$ is `reference_T`, 800 K for sodium and 550 K for NaK, and $p_0$ = 1 bar is `reference_p`. $\rho_0$ and $c_p$ are taken from the functions of the liquid at $T_0$. $\beta$ is `beta_const`, the thermal expansion, and $\kappa$ is `kappa_const`, the compressibility. $h_0$ is $c_p (T_0 - 273.15\,\mathrm{K})$, for sodium with 74 650 J/kg added. The functions, with $T$ in kelvin:
 
@@ -176,7 +188,7 @@ The origin of the coefficients for sodium is not known. They were compared with 
 ## Use
 
 - Redeclare the medium of every component of a circuit with the same package: `redeclare package Medium = TRANSFORM.Media.Fluids.Sodium.LinearSodium_pT`.
-- **Start values:** set the start temperatures of the components. The default is 800 K for most packages of sodium and for NaK, and 673 K for `Sodium_Incompressible`.
+- **Start values:** set the start temperatures of the components. The default is 800 K for most packages of sodium and for NaK, 673 K for `Sodium_Incompressible` and 743 K for lead-lithium.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. Sodium expands by 2.8 % per 100 K.
 - **Heat transfer:** the Prandtl number is about 0.004 to 0.015. Take a [correlation for liquid metals](../../../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_Borishanskii.html), not one for water.
 - **Enthalpies** of two packages have different zeros. `LinearSodium_pT` has 755.8 kJ/kg at 800 K, which contains the heat of melting. Compare differences only.

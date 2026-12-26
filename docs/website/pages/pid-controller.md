@@ -5,7 +5,7 @@ kind: component
 summary: These controllers move an output, such as a heater power or a valve opening, until a measurement reaches its set point. `LimPID` works as P, PI, PD or PID controller and keeps its output between two limits. It also has a feed forward input, an output bias and a reset.
 limit: The defaults for `k`, `Ti` and `Td` fit no plant, so set them. A controller with a derivative part also needs a start value; without one, its output jumps at the start of the run, which can shift the integral part for a long time.
 scope:
-  code: Closed loop next to the controller of the Modelica Standard Library, start at a given output
+  code: Closed loop next to the controller of the Modelica Standard Library, start at a given output or integral
   calculation: No refinement of the time step recorded
   validation: Not applicable
 none:
@@ -35,6 +35,12 @@ checks:
   vars: ["unitTests.x[3]"]
   unit: "%"
   relative_to: 3
+  page: pid-controllers
+- kind: code
+  what: "Output of `PID_Control2` that starts at a given integral, with a constant control error and `directActing = false`, 200 s"
+  reference: "Solution of the equations by hand"
+  test: TRANSFORMTest.Controls.Integral_StartAndOff
+  vars: ["unitTests.x[4]"]
   page: pid-controllers
 not_covered: |
   - `LimPID` that starts with `InitialOutput` or `SteadyState`.

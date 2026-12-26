@@ -3,7 +3,7 @@ title: Steam separators
 class: TRANSFORM.Fluid.Volumes.Separator
 kind: component
 summary: These models are volumes of wet steam that take out a part of the liquid that flows in. You give the fraction that is separated. Use `MoistureSeparator` for a separator whose efficiency you know, for example behind a high-pressure turbine.
-limit: In `Separator` and `Separator_2phaseOnly`, `eta_sep` counts the liquid at the steam quality of the volume, which is drier than the inflow. In steady flow they separate less than `eta_sep` says, 5.0 instead of 9.5 kg/s in the example below.
+limit: The separated fraction is a value that you give. The models do not calculate how it changes with the load, the pressure or the wetness of the steam.
 scope:
   code: Flow of the separated liquid, static head
   calculation: No refinement of the time step recorded
@@ -19,6 +19,12 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: volume-energy-balance
 - kind: code
+  what: "Flow at `port_Liquid` of all three classes with steam whose quality rises from 0.7 to 0.9, and of `Separator` with `portMixed = true`"
+  reference: Fraction of the liquid that flows in, by hand
+  test: TRANSFORMTest.Fluid.Volumes.Separators_Efficiency
+  result: "Within 0.03 % at a steady quality of 0.9."
+  page: volume-energy-balance
+- kind: code
   what: "Pressure at the inlet of `MoistureSeparator` above that in the middle, while gravity doubles"
   reference: "$\\rho g$ times half the height, by hand"
   test: TRANSFORMTest.Fluid.Gravity.Gravity_Vessels
@@ -27,8 +33,7 @@ checks:
   unit: "%"
   page: gravity
 not_covered: |
-  - The quality of the steam that leaves. The state of the volume hardly changes in the test.
-  - `portMixed = true`.
+  - The quality of the steam that leaves.
   - A volume that dries out or fills with liquid.
   - Trace substances and heat in a separator.
 references: []
@@ -37,35 +42,35 @@ references: []
 
 | Case | Class |
 | --- | --- |
-| A separator of known efficiency in a steam line | `MoistureSeparator` |
-| A mixed volume that loses liquid, with several connections; the steam leaves as wet as the volume is | `Separator` |
+| One inlet and one outlet, as in a steam line | `MoistureSeparator` |
+| Several connections, or steam that can leave at any of them | `Separator` |
 | The same, and the run has to stop when the volume is all liquid | `Separator_2phaseOnly` |
 | A drum or vessel with a level | [`BoilerDrum`](BoilerDrum.html), [`Deaerator`](Deaerator.html) |
 
 ## Equations
 
-The volume is mixed. It has balances of mass and energy like a [simple volume](SimpleVolume.html), with one more port. With the steam quality $x$ of the volume and the separated fraction $\eta$ = `eta_sep`, the flow out of `port_Liquid` is
+The volume is mixed. It has balances of mass and energy like a [simple volume](SimpleVolume.html), with one more port. With the separated fraction $\eta$ = `eta_sep`, the flow out of `port_Liquid` is
 
-$$\dot m_{liq} = \eta\, (1 - x) \sum \max(\dot m_i, 0)$$
+$$\dot m_{liq} = \eta \sum y_i \max(\dot m_i, 0)$$
 
-where $\dot m_i$ are the flows into the volume at the other ports. As long as the volume holds steam, the liquid leaves with the enthalpy $h_l$ of saturated liquid.
+where $\dot m_i$ are the flows into the volume at the other ports and $y_i$ is the fraction of liquid in them. `Separator` and `Separator_2phaseOnly` take $y_i$ from the inflow itself, at the pressure of the volume. `MoistureSeparator` takes $1 - x$, with the steam quality $x$ of the volume. As long as the volume holds steam, the liquid leaves with the enthalpy $h_l$ of saturated liquid.
 
 **Outlet.** From `Separator` the rest leaves with the specific enthalpy $h$ of the volume. From `MoistureSeparator` it leaves at `port_b` with
 
 $$h_b = \frac{h - \eta (1 - x) h_l}{1 - \eta (1 - x)}$$
 
-**In steady flow** without heat, `MoistureSeparator` has the steam quality $x_{in}$ of its inflow, so it separates the fraction $\eta$ of the liquid. `Separator` becomes drier than its inflow, because the liquid is taken out of a volume from which the wet steam leaves too. Its wetness $w = 1 - x$ follows from
+**In steady flow** without heat all three classes separate the fraction $\eta$ of the liquid that flows in. From an inflow with the steam quality $x_{in}$ the steam leaves with
 
-$$1 - x_{in} = (1 + \eta)\, w - \eta\, w^2$$
+$$x_{out} = 1 - \frac{(1 - \eta)(1 - x_{in})}{1 - \eta\, (1 - x_{in})}$$
 
-{{figure separator-dryness | Steady flow with one inlet and one outlet. With eta_sep = 1 the steam from Separator still holds liquid.}}
+{{figure separator-dryness | Steady flow with one inlet and one outlet, the same for all three classes.}}
 
 ## Assumptions and limits
 
 - **The separated fraction is constant.** Its change with steam velocity, pressure and wetness is not calculated. In `Separator` and `MoistureSeparator` it is an input, so you can give an expression.
 - **No storage of liquid as a layer.** The models have no level, and liquid does not drain when nothing flows in.
 - **All liquid:** `MoistureSeparator` and `Separator_2phaseOnly` stop with a message. `Separator` goes on.
-- **Changes of the inflow:** all three classes use the quality of the volume, which follows the inflow with a delay. Nothing is separated while the volume is superheated.
+- **Changes of the inflow:** the flow at `port_Liquid` of `Separator` follows them at once, and the steam that leaves follows with a delay. In `MoistureSeparator` both follow the volume with a delay, and nothing is separated while the volume is superheated.
 - **Pressure loss** is not included, apart from the static head for a `dheight` of the `Geometry`.
 
 ## Use
@@ -84,4 +89,4 @@ $$1 - x_{in} = (1 + \eta)\, w - \eta\, w^2$$
 
 {{code steam-separators.mo}}
 
-9.50 kg/s of liquid leave at `port_Liquid`, and 90.5 kg/s of steam at `port_b`. The steam leaves with 2766 kJ/kg, a quality of 0.994. By hand, 0.5 kg/s of the 10 kg/s of liquid stay in the steam, 0.55 % of 90.5 kg/s. `Separator` with the same data takes out 5.0 kg/s, and its steam has a quality of 0.947.
+9.50 kg/s of liquid leave at `port_Liquid`, and 90.5 kg/s of steam at `port_b`. The steam leaves with 2766 kJ/kg, a quality of 0.994. By hand, 0.5 kg/s of the 10 kg/s of liquid stay in the steam, 0.55 % of 90.5 kg/s.

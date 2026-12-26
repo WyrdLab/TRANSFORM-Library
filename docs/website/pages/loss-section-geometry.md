@@ -43,6 +43,24 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[6]"]
   page: fitting-losses
 - kind: code
+  what: "Laminar factor of a ring gap, diameter ratio from 0.001 to 0.79"
+  reference: Exact solution for laminar flow [Shah1971]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
+  vars: ["unitTests.x[1]"]
+  page: fitting-losses
+- kind: code
+  what: "Laminar and turbulent factor of a ring gap with diameters of 12 and 30 mm, the inner wall 7 mm off center to either side and at the center"
+  reference: Exact laminar factor and the corrections of the source [Idelchik2007], by hand
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.Annulus_OffCenter
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: fitting-losses
+- kind: code
+  what: "Trapezoid: perimeter without given angles, and hydraulic diameter with one given angle"
+  reference: Sides of the section, by hand
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: fitting-losses
+- kind: code
   what: "Laminar factor of a ring gap with diameters of 10 and 20 mm, the inner wall halfway off center"
   reference: Numerical solution for laminar flow, finite elements outside Modelica
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_Shapes
@@ -55,11 +73,12 @@ checks:
   vars: ["unitTests.x[6]"]
   page: fitting-losses
 not_covered: |
-  - A ring gap with a thin inner wall, below one tenth of the outer diameter.
+  - The laminar factor of a ring gap whose thin inner wall, below one tenth of the outer diameter, lies off center.
   - The turbulent factors against a second source. The check of the slot takes the factor from the same table.
   - Measurements of any of the shapes.
 references:
 - {key: Idelchik2007, text: "I. E. Idelchik, A. S. Ginevskii. *Handbook of Hydraulic Resistance.* Begell House, 2007. Diagrams 2.6 to 2.8."}
+- {key: Shah1971, text: "R. K. Shah, A. L. London. *Laminar flow forced convection heat transfer and flow friction in straight and curved ducts.* 1971. Equation 187."}
 ---
 ## Choosing
 
@@ -85,7 +104,7 @@ Each shape gives its flow area $A$, wetted perimeter $P$ and hydraulic diameter 
 | `Rectangle` | Table over the short side divided by the long one: 0.89 to 1.5 | Table: 1 to 1.1 |
 | `Trapezoid` | As a rectangle with the mean width and the same height | The same |
 | `Ellipse` | $D_h^2/8\, (1/a_0^2 + 1/b_0^2)$, exact | 1 |
-| `Annulus` | Table over $d_0/d_1$: 1 to 1.5, divided by $1 + B \bar{e}^2$ | $1.066 - 0.057\, (d_0/d_1 - 1)^2$, times $1 - 0.9\, (1 - \frac{2}{3} \bar{e})\, \bar{e}^2$ |
+| `Annulus` | $(1 - \kappa)^2 / (1 + \kappa^2 + (1 - \kappa^2)/\ln\kappa)$ with $\kappa = d_0/d_1$, exact [Shah1971]: 1 to 1.5. Divided by $1 + B \bar{e}^2$ | $1.066 - 0.057\, (d_0/d_1 - 1)^2$, times $1 - 0.9\, (1 - \frac{2}{3} \bar{e})\, \bar{e}^2$ |
 | `Triangle`, `CircleSector` | Tables over the half angle: 0.75 to 0.83, 0.75 to 1 | One table for both: 0.75 to 1 |
 | `Circle`, `Generic` | `k_lam`, 1 by default | `k_turb`, 1 by default |
 
@@ -104,8 +123,8 @@ $\bar{e}$ is the distance between the centers of the two walls, divided by the m
 
 - **Ellipse:** `a0` and `b0` are **half** the axes. Either may be the longer one. The sides of a rectangle, too, may be given in either order.
 - **Triangle:** `beta` is **half** the angle between the equal sides. In `CircleSector`, `theta` is the whole angle.
-- **Trapezoid:** `theta1` and `theta2` are the angles at the long side `a2`. They set the perimeter and must agree with `a1`, `a2` and `h`; there is no check. With equal sides both are $\arctan(2h/(a_2 - a_1))$.
-- **Annulus:** `d0` and `d1` are diameters. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`. `e_abs` must not be larger than the mean gap, $(d_1 - d_0)/2$; there is no check.
+- **Trapezoid:** `theta1` and `theta2` are the angles at the long side `a2`. Leave them out for a section with equal sides. With `theta1` alone, `theta2` follows from `a1`, `a2` and `h`. A warning says so if both are given and do not fit the other sizes.
+- **Annulus:** `d0` and `d1` are diameters. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`. The run stops with a message if `e_abs` is larger than the mean gap, $(d_1 - d_0)/2$, where the walls would cut each other.
 - **Circle with an area and a perimeter:** set `use_Dimension = false`. Both factors stay 1 unless you give them.
 - **Generic:** give `dimension`, `crossArea` and `perimeter`. Calculate `dimension` as $4A/P$ yourself: it is 10 mm by default and goes into the friction. With `dimension` and `perimeter` alone the area is that of a circle, and a warning says so.
 - `dlength` is the length, `angle` or `dheight` the rise from `port_a` to `port_b`, and `roughness` 0.025 mm by default. The rise adds the weight of the fluid to the pressure difference.

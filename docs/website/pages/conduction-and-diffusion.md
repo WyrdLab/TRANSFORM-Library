@@ -39,6 +39,12 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: conduction-closures
 - kind: code
+  what: "Concentrations and mean temperature of solids with even sources and start values for dimension 1 only, 2-D and 3-D"
+  reference: Mean of the given values and a constant rate, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.StartValues_OneDirection
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: conduction-closures
+- kind: code
   what: "Concentration in a closed cylinder whose radius grows and shrinks, 1-D"
   reference: "Amount over volume, by hand"
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_ChangingSize
@@ -102,7 +108,7 @@ $D$ is the diffusion coefficient at the temperature of the volume, $A$ the area 
 | --- | --- |
 | `GenericCoefficient` (default) | `D_ab0` in m²/s. The default is 2·10⁻¹⁶, practically zero |
 | `ArrheniusEquation` | A row of its table in `iTable`, one number for each substance, or own values |
-| `PowerLawTemperature` | Own values `D_ab0` and `n`. The default is 0. Its table has one row, used with `use_RecordData = true` |
+| `PowerLawTemperature` | Own values `D_ab0` and `n`. The default is 0, which gives a warning. Its table has one row, used with `use_RecordData = true` |
 
 With `use_RecordData = true` (default) `ArrheniusEquation` takes row 1 for every substance: tritium in LiF-BeF2, a molten salt. For hydrogen in stainless steel 316 set `iTable = {3}`. The help page lists all rows. Nothing checks the temperature range of the data.
 
@@ -114,7 +120,7 @@ After a step of the concentration, the exact time lag of a plane wall of the thi
 
 ### Start and connections
 
-- Set `nC`, the number of substances. The start concentration is 0 by default. Set `C_a1_start`, with two or three dimensions also `C_a2_start` and `C_a3_start`, or all values in `Cs_start`.
+- Set `nC`, the number of substances. The start concentration is 0 by default. Set `C_a1_start`, and `C_b1_start` if the other face differs. The sides of dimensions 2 and 3 take the mean of the two. Or give all values in `Cs_start`.
 - `traceDynamics` follows `energyDynamics`.
 - A fixed concentration at a port with an exposed state gives that state two start values. With `FixedInitial` the run does not start. Set `exposeState` of that port to false. It counts for heat and substances alike.
 - `portM_a1` and `portM_b1` carry the substances, `port_a1` and `port_b1` the heat. An open port passes nothing.

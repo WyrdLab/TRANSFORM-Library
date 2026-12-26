@@ -40,9 +40,15 @@ checks:
   test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayEnergies
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: adsorber-beds
+- kind: code
+  what: "Both beds while the flow falls to zero, rests and starts again: flows of a parent and its daughter, and of iodine-135 and xenon-135, behind the bed"
+  reference: "Decay during the residence time, by hand; no flow at rest"
+  test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: adsorber-beds
 not_covered: |
   - The warming of the bed over time (`energyDynamics` other than `SteadyState`).
-  - Zero and reverse flow, for which the models are not made.
+  - Reverse flow, for which the models are not made.
 ---
 ## Choosing
 
@@ -76,7 +82,7 @@ $c_p$ is the heat capacity of the adsorber (`cp_adsorber`), $\dot H_i$ the flow 
 - **Residence times follow the present flow.** After a change of flow, the outlet takes its new steady value at once.
 - **All decay energy stays in the bed.** Give a smaller `Qs_decay` for gamma rays that escape.
 - **The adsorption coefficient is an input.** It does not follow temperature, moisture or loading. A bed that warms up holds the gases for a shorter time; to include this, give `mAdsorber` and make `K` a function of a mean of `Ts_adsorber`. All volumes share one `K`.
-- **Flow from `port_a` to `port_b` only.** At zero flow the residence time is infinite and the run stops with a division by zero.
+- **Flow from `port_a` to `port_b` only.** In reverse flow the trace substances are not calculated, and a warning says so. The flow may stop: below `m_flow_small` ($10^{-9}$ kg/s) the residence times stop growing.
 - **Pressure drop** in proportion to the mass flow, `R` times $\dot m$.
 
 ## Use
@@ -94,7 +100,7 @@ A substance without parents is exact with any number of volumes. A daughter deca
 
 ### Decay data
 
-- **`TraceDecayAdsorberBed`:** set `lambdas`, `parents` and `Qs_decay`, each in the order of `extraPropertiesNames` of the medium. Without `parents` no daughters form. `Qs_decay` belongs to one unit of the substance: a value in J per decay needs concentrations in atoms per kg.
+- **`TraceDecayAdsorberBed`:** set `lambdas`, `parents` and `Qs_decay`, each in the order of `extraPropertiesNames` of the medium. Without `parents` no daughters form, and without `Qs_decay` the decay gives no heat. `Qs_decay` belongs to one unit of the substance: a value in J per decay needs concentrations in atoms per kg.
 - **`TraceDecayAdsorberBed_sparseMatrix`:** choose the records `Data_PG` and `Data_ISO`. The medium must hold the precursor groups first and then the isotopes. The energies come from the records. Check `w_near_decay` and `w_far_decay` there: in the default records they are zero.
 
 ### Heat

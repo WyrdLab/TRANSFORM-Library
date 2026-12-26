@@ -3,7 +3,7 @@ title: Bubbles, drops and the liquid surface in a volume
 class: TRANSFORM.Fluid.ClosureRelations.MassTransfer.Models.Lumped.Evaporation_PhaseSeparation_Hypothesis
 kind: correlation
 summary: These models calculate how fast steam leaves a boiling liquid as bubbles, how fast drops fall out of wet steam, and what passes through the surface between liquid and vapor. They are building blocks for a vessel model of your own with a liquid and a vapor region.
-limit: The rise velocity of the bubbles holds only for bubbles smaller than about 0.05 mm. The default diameter of 1 mm gives a velocity that is much too high.
+limit: The rise velocity of the bubbles holds only for bubbles smaller than about 0.05 mm. The default diameter of 1 mm gives a velocity that is much too high, and a warning.
 scope:
   code: Formulas for bubbles, drops and the surface
   calculation: Does not apply to formulas
@@ -107,7 +107,7 @@ $$\dot m = \alpha_M A (T_v - T_l), \qquad \dot m = f A \sqrt{\frac{M}{2 \pi R T_
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Reynolds number of the bubble, $\rho_l v d / \mu_l$ | Below 1: in water up to 0.05 mm at 1 bar and 0.03 mm at 70 bar | The velocity is too high, without a message |
+| Reynolds number of the bubble, $\rho_l v d / \mu_l$ | Below 1: in water up to 0.05 mm at 1 bar and 0.03 mm at 70 bar | The velocity is too high. The models give a warning, the function `v_Stokes` alone does not |
 | Enthalpy of the liquid region | Between boiling liquid and dry steam | Below: no bubbles leave. Above: none from the bubble size, $m/\tau$ from the time constant. |
 | Enthalpy of the vapor region | Below that of dry steam | No drops leave |
 | Fraction `f` | 0 to 1 | The formula goes on, without a message |

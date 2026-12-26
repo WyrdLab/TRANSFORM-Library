@@ -5,7 +5,7 @@ kind: component
 summary: "These classes connect the heat flow of a steady heat exchanger with its conductance and its four end temperatures. One finds the conductance for a given heat flow, one the area, one the heat flow. They hold for counter flow and parallel flow."
 limit: "Conductance and heat capacities are constant along the exchanger. If a fluid starts to boil or condense inside it, the four end temperatures give a wrong conductance, without a message."
 scope:
-  code: Conductance, area, heat flow and temperatures, both arrangements
+  code: Conductance, area, heat flow and temperatures, both arrangements, either direction of flow
   validation: No measurement compared yet
 not_applicable:
   calculation: The exchanger is one formula. Nothing is divided in space or time.
@@ -48,9 +48,33 @@ checks:
   test: TRANSFORMTest.HeatExchangers.LogMean_Signs
   vars: ["unitTests.x[1]"]
   page: log-mean-and-effectiveness
+- kind: code
+  what: "Function `logMean` while one difference falls to 0.01 K, and `LMTD` with the same differences"
+  reference: Exact log mean; zero where the temperatures cross
+  test: TRANSFORMTest.HeatExchangers.LogMean_SmallEnds
+  vars: ["unitTests.x[1]", "unitTests.x[4]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`LMTD_HX_Q` with 1 to 30 transfer units: heat flow in counter flow, with both streams reversed, and with one reversed"
+  reference: Effectiveness of counter and parallel flow
+  test: TRANSFORMTest.HeatExchangers.LMTD_HX_SmallEnds
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[6]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`LMTD_HX_UA`: conductance for 60 to 99.9 % of the largest possible heat flow"
+  reference: Effectiveness of counter flow
+  test: TRANSFORMTest.HeatExchangers.LMTD_HX_SmallEnds
+  vars: ["unitTests.x[4]"]
+  page: log-mean-and-effectiveness
+- kind: code
+  what: "`LMTD_HX_Q` in parallel flow with 32 to 190 transfer units, while flows and conductance change"
+  reference: Effectiveness of parallel flow
+  test: TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: log-mean-and-effectiveness
 not_covered: |
   - Measurements of a heat exchanger.
-  - Flow that reverses in the models with ports.
+  - A stream that stops or turns around during a run.
   - The function `UA`. The example of it below was calculated by hand.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
@@ -88,18 +112,19 @@ $$UA = \frac{A}{1/\alpha_1 + 1/\alpha_2}$$
 - **Counter or parallel flow.** There is no correction factor for cross flow or several passes.
 - **One phase, or phase change from inlet to outlet.** For anything between, use an exchanger [divided along its length](GenericDistributed_HX.html).
 - **Clean, thin wall in `LMTD_HX_A`:** the wall and fouling are not included. Reduce a coefficient to include them.
-- **End differences of opposite sign** have no log mean: the fluids would cross inside. In counter flow the cold fluid may leave hotter than the hot one leaves; that is no crossing. `UAdT_lm` and `LMTD` stop with a message. In the models with ports the mean goes to zero: `LMTD_HX_Q` never crosses, `LMTD_HX_UA` and `LMTD_HX_A` find no solution because the given heat flow is too large.
+- **End differences of opposite sign** have no log mean: the fluids would cross inside. In counter flow the cold fluid may leave hotter than the hot one leaves; that is no crossing. `UAdT_lm` stops with a message, `LMTD` gives zero with a warning. `LMTD_HX_Q` never crosses. `LMTD_HX_UA` and `LMTD_HX_A` warn when no exchanger can transfer the given heat flow; their conductance and area then have no meaning.
+- **End differences below 0.01 K:** `logMean` is lower than the exact log mean and goes to zero with the difference. `LMTD_HX_Q` then gives up to 0.4 % too little heat if the inlet temperatures are less than 2 K apart, and less than 0.1 % from 5 K on.
 
 ## Use
 
 ### Models with ports
 
 - `port_a1` and `port_a2` are the inlets. Set `counterCurrent` to false for parallel flow.
-- Give the heat flow as `Q_flow0`, in `LMTD_HX_UA` and `LMTD_HX_A`. The default is 0.5 MW. A negative value moves heat from side 2 to side 1. A conductance or area below zero means that the sign does not fit the temperatures.
+- Give the heat flow as `Q_flow0`, in `LMTD_HX_UA` and `LMTD_HX_A`. The default is 0.5 MW. A negative value moves heat from side 2 to side 1. A warning appears if the sign does not fit the temperatures.
 - Give the conductance as `UA0`, in `LMTD_HX_Q`. It has no default.
 - `alpha_1` and `alpha_2` in `LMTD_HX_A` have the defaults 800 and 4000 W/(m²·K). Set both.
 - `R_1` and `R_2` are the pressure losses over the flow in Pa/(kg/s). The default is 1, almost no loss.
-- Set the start values of flows and temperatures so that the hot side is hotter than the cold side. The tool solves the outlet temperatures by iteration.
+- `LMTD_HX_Q` finds its outlet temperatures by iteration. If the start fails, which can happen above 150 transfer units, set `T_start_1` and `T_start_2` near the temperatures of the arriving fluids.
 
 ### Without ports
 

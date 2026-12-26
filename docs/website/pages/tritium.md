@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates how fast fission products and tritium form and disappear in each volume of a molten salt in a reactor, and the reactivity they take. It has no balance of its own. The fluid volumes add its sources to what the flow brings and takes away.
 limit: Each reaction has one cross-section, the same in all volumes. The values for the salt are averages of one reactor type, so use those of your reactor.
 scope:
-  code: Tritium from lithium, xenon in two volumes
+  code: Tritium from lithium and beryllium, xenon in two volumes
   calculation: No refinement of the time step recorded
   validation: None
 none:
@@ -31,6 +31,18 @@ checks:
   vars: ["unitTests.x[3]"]
   page: reactor-kinetics
 - kind: code
+  what: "Li-6 that forms from Be-9 in salt without lithium, in two volumes of unequal flux, up to 6.3 years"
+  reference: "Exact solution, matrix exponential of the balances"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: reactor-kinetics
+- kind: code
+  what: "The same: Be-9 left in the second volume, and tritium in both"
+  reference: "The same exact solution"
+  test: TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  page: reactor-kinetics
+- kind: code
   what: "Atoms of Xe-135, sum of two volumes of unequal flux, at steady power, after a fall to half power and after shutdown"
   reference: Exact solution, matrix exponential of the decay chain
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange
@@ -51,7 +63,6 @@ checks:
 not_covered: |
   - Tritium made in a salt loop, against a measurement.
   - The cross-sections of `FLiBe`. The test takes them as given.
-  - Tritium that comes from Be-9.
   - The decay heat of `FissionProducts_externalBalance_withTritium_withDecayHeat`. It uses the formulas of the version for fuel that stays in place, which has a test.
 references:
 - {key: Stempien2015, text: "J. D. Stempien. *Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR).* PhD thesis, Massachusetts Institute of Technology, 2015. Table 2.1."}
@@ -110,7 +121,7 @@ The reactivity of the salt uses $\sigma_A + \sigma_T$. The sum over the volumes 
 - **Tritium needs its place.** Without a product named `1-H-3` in `Data`, the tritium from the salt is lost. A warning says so.
 - **Only sources.** Where the tritium goes after that, such as through a wall or into a gas, is the task of other models.
 - **No heat from the salt.** The decay of He-6 adds no heat.
-- **No check of the shares.** `SF_Q_fission`, `fissionSources_start` and each row of `fissionTypes_start` must add up to 1.
+- **Shares.** `SF_Q_fission`, `fissionSources_start` and each row of `fissionTypes_start` must add up to 1. A warning says when they do not.
 
 ## Use
 
@@ -123,7 +134,7 @@ The reactivity of the salt uses $\sigma_A + \sigma_T$. The sum over the volumes 
 
 ### Fuel data
 
-- With dissolved fuel, `Vs` are the salt volumes and `SigmaF_start` belongs to the salt.
+- With dissolved fuel, `Vs` are the salt volumes and `SigmaF_start` belongs to the salt. The defaults belong to no reactor; a warning comes only for a flux above 10²⁰ 1/(m²·s).
 - With solid fuel beside the salt, `Vs` and `SigmaF_start` belong to the fuel. Only their product counts.
 
 ### Enrichment of the lithium

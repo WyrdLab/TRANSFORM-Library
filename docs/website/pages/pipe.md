@@ -39,6 +39,18 @@ checks:
   unit: J/kg
   page: pipe-energy-work
 - kind: code
+  what: "Pressure drop from the change of velocity, `use_I_flows = true`: air that is heated on its way, both directions"
+  reference: Momentum and energy balance of the whole pipe, by hand
+  test: TRANSFORMTest.Fluid.Pipes.OpenEnds_MomentumFlux
+  result: "21.4 and 15.0 kPa, within 0.1 %"
+  page: pipe-energy-work
+- kind: code
+  what: "Mass and energy in a pipe with boiling water at 70 bar, slip ratio 2 and 1 to 1.8, `use_slipMass = true`"
+  reference: Energy balance of each volume and saturated water of IAPWS-IF97, by hand
+  test: TRANSFORMTest.Fluid.Pipes.SlipRatio_HeldMass
+  result: "3.907 and 3.787 kg, 5.046 MJ, within 0.01 %"
+  page: pipe-energy-work
+- kind: code
   what: Heat and trace substance made in the fluid, four parallel pipes
   reference: Balance of one pipe, by hand
   test: TRANSFORMTest.Fluid.Pipes.nParallel_SourcesAndWalls
@@ -137,7 +149,7 @@ The flow follows a change of pressure at once. With a dynamic `momentumDynamics`
 ## Assumptions and limits
 
 - **One temperature across the flow.** Hot fluid above cold fluid in a horizontal pipe needs another model.
-- **Liquid and vapor in balance.** They share one temperature and, unless the slip ratio is changed, one velocity. Steam appears only when the average enthalpy passes that of boiling liquid.
+- **Liquid and vapor in balance.** They share one temperature and, unless the slip ratio of the flow model is changed, one velocity. Steam appears only when the average enthalpy passes that of boiling liquid.
 - **Fully mixed volumes.** A sudden change of temperature is smeared out while it travels. More volumes reduce this.
 - **Developed flow** in the default heat transfer formulas. Close behind an inlet the real heat transfer is higher.
 - **Change of cross section between two components.** The change of pressure from the change of velocity is left out. A fitting such as `SharpEdgedAdaptor` adds only the loss.
@@ -164,7 +176,7 @@ At each connection one side gives the pressure and the other the flow. `exposeSt
 - Two pipes in a row work with the default settings.
 - **Pressure to pressure:** switch one `exposeState` off. Two pressures that are tied together are hard to solve, and a pressure boundary that jumps cannot be connected to such an end.
 - **Flow to flow** works, but the pressure in between needs good start values.
-- **Side ports:** `iVs = {2,5,5}` adds one port on volume 2 and two on volume 5. A side port has the pressure of its volume and no resistance, so put a valve or resistance behind it. Make one connection for each port. The number of a port is its place in the list: check the connections after a change of `iVs`.
+- **Side ports:** `iVs = {2,5,5}` adds one port on volume 2 and two on volume 5. A side port has the pressure of its volume and no resistance, so put a valve or resistance behind it. Make one connection for each port; with more, the run stops with a message. A model of your own that passes the ports on needs the same check with a limit of 2, because the pipe sees only the connection inside your model: `assert(cardinality(fluidPorts[q]) <= 2, "...")`. The number of a port is its place in the list: check the connections after a change of `iVs`.
 - **Parallel pipes:** `nParallel` equal pipes are calculated as one. Flows and heat at the ports are those of all pipes together; the geometry is that of one.
 
 ### Heat transfer
@@ -179,7 +191,7 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Boiling, also after the wall dries out | `Alphas_TwoPhase_4Region` |
 
 - **`Nus_SinglePhase_2Region`:** the turbulent default is for a fluid that is heated, at Reynolds numbers above about 10 000. For a fluid that is cooled, set `Nus_turb` with the exponent 0.3 for the Prandtl number. The laminar default, 4.36, is for a uniform heat flux.
-- **More than one surface:** set `nSurfaces` and the area of each surface in `Geometry` (`surfaceArea` in `StraightPipe`). By default only the first has an area, and the heat ports of the others carry no heat.
+- **More than one surface:** set `nSurfaces` and the area of each surface in `Geometry` (`surfaceArea` in `StraightPipe`). By default only the first has an area. The heat ports of a surface without area carry no heat, and a warning names this unless the model is `Ideal`.
 - **Slow steam between rods:** do not use these defaults below a Reynolds number of about 4000. The rods come out hundreds of kelvin too hot. The [analysis of the experiment](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/rod-bundle-steam/README.md#what-to-use-instead) gives settings that work better.
 - **`Alphas_TwoPhase_4Region`:** set `x_CHF` to the steam quality at which the wall dries out, less `dx_CHF` (0.1). The change is spread over `dx_CHF` on each side of `x_CHF`, so it is then complete at dryout. For dryout below a quality of 0.2, make `dx_CHF` smaller too, because `x_CHF` acts as at least `dx_CHF`. The default of `x_CHF` is for water in tubes at 500 kW/m². In a rod bundle it can come too late, and the rods come out hundreds of kelvin too cold. The default formula after dryout is for upward flow at 34 to 215 bar, 700 to 5300 kg/(m²·s) and a quality of 0.1 to 0.9. The change to a steam film at low quality (departure from nucleate boiling) is not calculated.
 - **Electric heater:** for even heating, keep `Ideal` and connect one `HeatFlow` source to each `heatPorts[i,1]`, with the total power divided by `nV`.
@@ -192,6 +204,9 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Boiling or condensing | `TwoPhase_Developed_2Region_NumStable` |
 | Flow driven by heat, or flow that stops and turns around | the same models with `useUpstreamScheme = false` |
 | Bends, valves and other losses in the pipe | either, with the loss coefficients `Ks_ab` and `Ks_ba` |
+
+- **Slip ratio other than 1** in the two-phase model: also set `use_slipMass = true` (Advanced tab) in the pipe. The volumes then hold the larger mass of liquid that goes with the slip. Without it they hold the mass of a mixture at one velocity, and a warning says so.
+- **`use_I_flows = true`:** set `momentumDynamics = FixedInitial`, or the run can stop in the first moments. The [two-phase flow models](../ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html#heated-and-cooled-pipes) explain why.
 
 ### Start
 

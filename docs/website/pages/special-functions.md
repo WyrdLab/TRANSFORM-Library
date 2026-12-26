@@ -5,7 +5,7 @@ kind: function
 summary: These functions calculate Bessel functions, the gamma function with its relatives, a hypergeometric series and the Arrhenius equation. They are for formulas of heat conduction, diffusion and reaction rates that you write yourself. One more function finds where a sum of cosines changes its sign.
 limit: Beyond the largest number of a computer, about 1.8·10³⁰⁸, the gamma function, the factorial and `besselI` give infinity without a message.
 scope:
-  code: Bessel functions J, Y and I, gamma function, series, Arrhenius equation
+  code: Bessel functions, gamma and digamma function, series, Arrhenius equation
 not_applicable:
   calculation: The functions evaluate formulas and series. Nothing is divided in space or time.
   validation: The functions are mathematics. There is nothing to measure.
@@ -100,8 +100,33 @@ checks:
   test: TRANSFORMTest.Blocks.MFBS_SwitchTimes
   vars: ["unitTests.x[9]"]
   page: blocks
+- kind: code
+  what: "Decimal logarithm of $K$ of the orders 1000 and 1500 and of $I$ of order 2000, arguments from 1000 on"
+  reference: "Recurrence and series in logarithms, calculated outside Modelica"
+  test: TRANSFORMTest.Math.Parabola_BesselHighOrder
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: mathematical-functions
+- kind: code
+  what: "Derivative in time of $I$ of the orders 0 and 2, of $K$ of order 0 and of the hypergeometric series"
+  reference: "Derivatives with 30 digits, calculated outside Modelica"
+  test: TRANSFORMTest.Math.Bessel_Derivatives
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[5]"]
+  unit: "1/s"
+  page: mathematical-functions
+- kind: code
+  what: "Derivative in time of $K$ of order 3 and of `pochhammer` with four factors"
+  reference: "The same"
+  test: TRANSFORMTest.Math.Bessel_Derivatives
+  vars: ["unitTests.x[4]", "unitTests.x[6]"]
+  page: mathematical-functions
+- kind: code
+  what: "Digamma function from 0.4 to 60.4 and from -6.8 to -6.1 (`psi`)"
+  reference: "SciPy"
+  test: TRANSFORMTest.Math.Digamma_Roots
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: mathematical-functions
 not_covered: |
-  - `besselK`, `psi` and `factorial` with a limit in a test.
+  - `factorial`, and `besselK` of low orders: only its derivative in time has a limit in a test.
   - The messages for inputs that the functions refuse.
 references:
 - {key: Abramowitz1964, text: "M. Abramowitz, I. A. Stegun. *Handbook of Mathematical Functions.* National Bureau of Standards, 1964. Chapter 9."}
@@ -152,7 +177,7 @@ $$S(t) = \sum_j w_j \cos(2 \pi h_j t)$$
 | `gamma_Lanczos` | | Below 171.6, not 0 and not a negative whole number. Below about -170 the result is 0. |
 | `psi` | | Not 0 and not a negative whole number |
 | `factorial` | | 0 to 170 |
-| `hypergeometric2F1` | `c` not 0 and not a negative whole number | $\lvert z \rvert < 1$ |
+| `hypergeometric2F1` | `c` not 0 and not a negative whole number | $\lvert z \rvert < 1$; also 1 if $c > a + b$, and -1 if $c > a + b - 1$; any if `a` or `b` is 0 or a negative whole number |
 
 - **Poles.** At 0 and at negative whole numbers the gamma function and `psi` have no value. Do not call them there: `gamma_Lanczos` then stops or gives a large number without meaning.
 - **Outside the other limits** the Bessel functions, `factorial`, `pochhammer` and `hypergeometric2F1` stop the run with a message. Results that are too large for a computer are infinite, without a message.

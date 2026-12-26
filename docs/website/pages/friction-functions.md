@@ -62,9 +62,33 @@ checks:
   scale: 100
   unit: "%"
   page: reynolds-relation
+- kind: code
+  what: "Detailed family with static head, through a flow model: pressure drop from the flow between water of 20 °C below and 90 °C 4 m above, up and down"
+  reference: Swamee and Jain and the weight of the water that enters, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd
+  result: Within 0.01 %
+  page: pipe-flow-models
+- kind: code
+  what: "The same pipe: flow from the pressure drop, up and down"
+  reference: Colebrook and the weight of the water that enters, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure
+  result: Within 0.02 %
+  page: pipe-flow-models
+- kind: code
+  what: "Detailed family: Reynolds number from the pressure drop at the end of the transition, both directions, `dp_MFLOW` and `dp_MFLOW_staticHead`"
+  reference: Cubic transition and equation of Colebrook, solved outside Modelica
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_JoinedLaws
+  result: Within 0.0001 %
+  page: pipe-flow-models
+- kind: code
+  what: "Quadratic family with static head: pressure drop and flow at Reynolds numbers from 1000 to 8000, relative roughness of 0.000001 and 0.001"
+  reference: Laws of Hagen-Poiseuille and of rough pipes and the cubic transition, calculated outside Modelica
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_QuadraticSmoothPipe
+  result: Within 0.0001 %. The pressure drop never falls while the flow rises.
+  page: pipe-flow-models
 not_covered: |
-  - Detailed family: `dp_DP`, `dp_DP_staticHead` and `dp_MFLOW`, and any static head. The pipe test uses `dp_MFLOW_staticHead` in a level pipe.
-  - The range between laminar and turbulent flow.
+  - Detailed family: `dp_DP`.
+  - The range between laminar and turbulent flow, against a measurement.
   - The smooth curve near zero flow, against an outside reference.
   - Measured pressure drop.
 references:
@@ -114,7 +138,7 @@ From `Re_turbulent` on, the friction factor is that of an infinite Reynolds numb
 
 $$f = \left[ 2 \log_{10} \left( 3.7\, \frac{D}{\varepsilon} \right) \right]^{-2}$$
 
-Below, a smooth curve leads to the laminar slope at zero flow. There, density and viscosity are the means of the two ends. The functions with static head are laminar up to $Re_1$.
+Below, a smooth curve leads to the laminar slope at zero flow. There, density and viscosity are the means of the two ends. The functions with static head are laminar up to $Re_1$. In smooth pipes they start the quadratic law later than `Re_turbulent`, so that the pressure drop rises with the flow everywhere. With `Re_turbulent = 4000` this acts below a relative roughness of 0.00007; at 0.000001 the law starts at 6238.
 
 ### Reynolds relation
 
@@ -136,10 +160,11 @@ The product of gravity $g$ and the rise in height is the input `g_times_height_a
 | Reynolds number, quadratic | High enough that friction depends on the roughness alone | Friction too low: by 18 % at 100 000, for a relative roughness of 0.0005. No warning. |
 | Relative roughness | Up to 0.05 | The formulas go on, without a warning |
 | Roughness, quadratic | Above 0.1 nm | The run stops with a message |
-| `A`, `B`, `C` | `A` and `B` not negative and not both 0, `C` below 2 | The run stops with a message |
+| `C` | Below 2 | The run stops with a message |
+| `A`, `B` | Not negative, not both 0 | The run stops with a message: `dp_MFLOW` always, `dp_DP` where the loss coefficient comes out negative |
 
 - **Duct that is not round.** The detailed family keeps the laminar factor 64. The quadratic family does not read the cross section and is wrong for any shape but a round one.
-- **Quadratic family with static head** between laminar and turbulent flow: in smooth pipes (relative roughness below 0.00007) and in rough ones (above 0.02) flow and pressure drop do not always rise together, and below 0.00001 the flow jumps. Use the detailed family there. The values are for `Re_turbulent = 4000`.
+- **Rough pipes in the quadratic family.** Between laminar and turbulent flow, the flow that `dp_MFLOW_staticHead` gives falls over a part of the range while the pressure drop rises. This happens above a relative roughness of about 0.02 with `Re_turbulent = 4000`. Use the detailed family there.
 
 ## Use
 

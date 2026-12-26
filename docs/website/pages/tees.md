@@ -3,9 +3,9 @@ title: Tees and wyes
 class: TRANSFORM.Fluid.FittingsAndResistances.TeeJunctionVolumeLoss
 kind: component
 summary: These models join three pipes in one small, well-mixed volume. One of them calculates the pressure losses of a tee or wye from its diameters, its angle and the split of the flow, one takes a resistance of your choice for each pipe, and one has no loss.
-limit: In the model with calculated losses, port_1 must carry the sum of the two other flows at all times. If another port does, the losses are wrong, and no message says so.
+limit: In the model with calculated losses, port_1 must carry the sum of the two other flows at all times. If another port does, the losses are wrong, and a warning says so.
 scope:
-  code: Loss coefficients, a wye and a tee in water, dividing and combining
+  code: Loss coefficients, wyes and a tee in water, dividing and combining
   calculation: No refinement of the time step recorded
   validation: No measurement compared yet
 none:
@@ -17,6 +17,13 @@ checks:
   reference: Equations and tables of the source, calculated outside Modelica [Crane2009]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Coefficients
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  unit: " "
+  page: fitting-losses
+- kind: code
+  what: "Loss coefficient of the branch of two dividing wyes of 60°, branches of 100 and 80 % of the pipe diameter, with 20 to 80 % of the flow in the branch"
+  reference: Equation and table of the source, by hand [Crane2009]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
   unit: " "
   page: fitting-losses
 - kind: code
@@ -47,7 +54,7 @@ checks:
   page: trace-substances
 not_covered: |
   - Measurements of a tee.
-  - The branch of a tee in dividing flow with a diameter of 67 to 99 % of the pipe, and a wye of 60° or more in dividing flow.
+  - The branch of a tee in dividing flow with a diameter of 67 to 99 % of the pipe, and angles between 60° and 90° in dividing flow.
   - The straight leg in combining flow at angles from 60° to 75°, and the step at 75°.
   - The time in which the flow turns around.
   - Flows in which `port_1` does not carry the sum of the two others.
@@ -88,7 +95,7 @@ The coefficients [Crane2009] depend on the share $q$ of the branch in the sum of
 
 | Factor | Value |
 | --- | --- |
-| $H$, $J$ | 1 and 2 for $\theta$ below 60° or $\beta$ up to 2/3; 0.3 and 0 otherwise |
+| $H$, $J$ | 1 and 2 for $\theta$ below 75° or $\beta$ up to 2/3; 0.3 and 0 otherwise |
 | $G$ below 75°, $\beta^2$ up to 0.35 | $1.1 - 0.7 q$ up to $q = 0.4$, then 0.85 |
 | $G$ below 75°, $\beta^2$ above 0.35 | $1 - 0.6 q$ up to $q = 0.6$, then 0.6 |
 | $G$ from 75° | 1 for $\beta^2$ up to 2/3, then $1 + 0.3 q^2$ |
@@ -100,11 +107,11 @@ The coefficients [Crane2009] depend on the share $q$ of the branch in the sum of
 
 ## Assumptions and limits
 
-- **Role of `port_1`.** The coefficients hold for flow from `port_1` into the other two, or from the other two into `port_1`. In any other case, such as flow from `port_1` and `port_2` into `port_3`, the results are wrong.
+- **Role of `port_1`.** The coefficients hold for flow from `port_1` into the other two, or from the other two into `port_1`. In any other case, such as flow from `port_1` and `port_2` into `port_3`, the results are wrong. A warning comes when `port_1` carries less than another port.
 - **Pipes.** The combined and the straight leg have the same diameter, and the branch is not wider than the pipe. A wider branch runs without a warning.
-- **Angle.** The factors are tabulated from 30° to 90°. For smaller angles $F$ goes on along its last line, without a warning.
+- **Angle.** In flow that combines, the factors are tabulated from 30° to 90°. For smaller angles $F$ goes on along its last line, without a warning. In flow that divides, the source has wyes up to 60° and tees of 90°. The functions take the factors of a wye below 75° and those of a tee from there on.
 - **Tee with a branch narrower than the pipe, dividing flow.** For a branch of more than two thirds of the diameter, the function takes $H = 0.3$ and $J = 0$, which the source gives for equal diameters. With the pair 1 and 2, the coefficient of a branch of 0.7 diameters that takes 90 % of the flow is 4.37 instead of 2.01.
-- **Steps.** The factors change by steps at the limits of the table. At $\theta$ = 60°, equal diameters and half the flow in the branch, the coefficient of the branch in dividing flow rises from 0.52 to 0.75.
+- **Steps.** The factors change by steps at the limits of the table. At $\theta$ = 75°, equal diameters and half the flow in the branch, the coefficient of the branch in dividing flow rises from 0.69 to 1.16.
 - **Negative coefficients.** A leg can gain pressure from the fast flow beside it. This belongs to the method.
 - **Turbulent flow.** The coefficients do not depend on the Reynolds number.
 
@@ -128,4 +135,4 @@ The coefficient of the branch is 0.510, and the pressure falls by 1060 Pa along 
 ## Implementation
 
 - **Change of direction.** Within `m_flow_reg` around zero combined flow, the pressure differences of the two directions are blended. `K_run` and `K_branch` in the results are blended too and do not give these differences there.
-- **Start of the solver.** For the first solution the losses can be replaced by a linear resistance `Rnom`. It does not change the result.
+- **Start of the solver.** For the first solution the losses can be replaced by a linear resistance `Rnom`. It does not change the result. Its default takes 1 bar for each kg/s. If the start stops with a pressure below zero, lower `Rnom` until the flow times `Rnom` is a small part of the pressure, as in the example.

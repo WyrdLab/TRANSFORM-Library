@@ -5,7 +5,7 @@ kind: component
 summary: These models give the heat that passes through a wall, a tube, a ball or a contact between two parts, from the temperatures at both sides. Connect them in a row for several layers and side by side for parallel paths.
 limit: A resistance stores no heat. The heat flow follows a change of temperature at once, in a thick wall much too early. Use `Conduction_1D` or `SimpleWall` when the wall has to warm up.
 scope:
-  code: Plane wall, given resistance, semi-infinite solid
+  code: All classes, hollow shapes
 not_applicable:
   calculation: Each model is one formula. Nothing is divided in space or time.
 none:
@@ -29,8 +29,20 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: given-coefficients
+- kind: code
+  what: "Heat flow and temperatures with a joint of 0 K/W, a contact whose resistance falls to 0, a tube layer without thickness and convection in a row"
+  reference: Resistances in a row, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoResistance
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: resistances
+- kind: code
+  what: "Sum of the temperatures of four bodies that cool through a plane, a tube wall, a shell and a semi-infinite solid while the conductivity falls to 0"
+  reference: Exponential solutions, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer
+  vars: ["unitTests.x[4]"]
+  page: resistances
 not_covered: |
-  - `Cylinder`, `Sphere` and `Contact`. The example on this page compares one tube and one contact with a hand calculation.
+  - `Cylinder` and `Sphere` without a hole.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 3 and 5."}
 ---
@@ -51,7 +63,7 @@ For a surface and a fluid see [convection](Convection.html), for [fins](../../Fi
 
 All models have the same balance. $Q$ is the heat flow from `port_a` to `port_b` and $R$ the resistance in K/W:
 
-$$Q = \frac{T_a - T_b}{R}$$
+$$Q\, R = T_a - T_b$$
 
 | Class | Resistance [Incropera2007] |
 | --- | --- |
@@ -71,7 +83,8 @@ $\lambda$ is the thermal conductivity.
 - **One direction.** Heat flows straight through the wall or along the radius. Edges and supports need a path of their own.
 - **A solid cylinder or sphere** joins the temperature at its center to that of its surface, for heat that is made evenly inside. It is not a resistance for heat that passes through.
 - **`SemiInfinitePlane`** is exact for a surface temperature that changes once and then stays. It does not remember what happened before. It holds until the heat reaches the far side of the solid, at a depth of about $4\sqrt{a t}$: 89 mm after 100 s in steel with $a$ = 5·10⁻⁶ m²/s. The run goes on after that without a message.
-- **Limits of the sizes.** An area of 0 passes no heat. A resistance of 0 joins both ports at one temperature. An outer radius that is not larger than the inner one stops the run with a message.
+- **Limits of the sizes.** An area or a conductivity of 0 passes no heat. An outer radius below the inner one stops the run with a message.
+- **A resistance of 0** joins both ports at one temperature. It needs another resistance in the row: the model does not start with a resistance of 0 alone between two fixed temperatures, or between two bodies that both start at a given temperature.
 
 ## Use
 

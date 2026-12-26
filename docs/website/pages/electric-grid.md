@@ -56,8 +56,14 @@ checks:
   vars: ["unitTests.x[5]"]
   unit: Hz
   page: generators
+- kind: code
+  what: "Frequency of a `Grid` with a droop of 4 %, and power of a generator with inertia on it, from a start at 49 Hz"
+  reference: "Balance of the inertia, integrated outside Modelica"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[3]", "unitTests.x[2]"]
+  page: generators
 not_covered: |
-  - `Grid` with a droop has no test. The example below agrees with its equation.
+  - Several generators with inertia on one `Grid`.
 ---
 ## Choosing
 
@@ -99,8 +105,8 @@ $W$ is the active power into the component at its port and $f$ the frequency.
 ## Use
 
 - **Sign.** `PowerSource` with a positive `W` supplies power; a load is negative. `port.W` of a grid is positive while the grid receives power.
-- **Something has to set the frequency** in each group of connected ports: a `Grid`, a `FrequencySource` or, without them, a generator. Several generators can share a grid. Two frequency sources cannot be connected to each other. With power sources alone nothing sets the frequency.
-- **Droop** is 0 by default: the frequency is then constant. `Q_nominal` then has no effect, but it needs a positive value. With a droop, `Q_nominal` is the power to which it refers, such as the total of the units that take part in the control.
+- **Something has to set the frequency** in each group of connected ports: a `Grid`, a `FrequencySource` or, without them, a generator. Several generators can share a grid. Two sources of fixed frequency cannot be connected to each other; a `Grid` without droop is one. With power sources alone nothing sets the frequency.
+- **Droop** is 0 by default: the frequency is then constant, and `Q_nominal` has no effect. You cannot change `droop` after translation. With a droop, `Q_nominal` is the power to which it refers, such as the total of the units that take part in the control.
 - **`parallelElecPower`:** put it between the system and the one unit you model. A component that has its own `nParallel` for the electrical port does not need it.
 - **`PowerSensor`** sits in the line and reads positive from `port_a` to `port_b`. `FrequencySensor` hangs on a connection and takes no power.
 - `iconUnit` sets the unit of the number on the icon and of the variable `y`, and `precision` the decimals on the icon. The outputs stay in W and Hz.

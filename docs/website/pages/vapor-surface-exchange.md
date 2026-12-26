@@ -50,7 +50,7 @@ Volumes with two regions, such as the pressurizer, have their own models for thi
 
 $$\dot m = f\, S\, \sqrt{\frac{M}{2 \pi R\, T}}\; (p_a - p_b)$$
 
-$S$ is the surface (`surfaceArea`), $M$ the molar mass of the fluid, $R$ the gas constant, and $p_a$ and $p_b$ the pressures at the two ports. $T$ is the temperature of the fluid that passes, at the pressure of `port_a`.
+$S$ is the surface (`surfaceArea`), $M$ the molar mass of the fluid, $R$ the gas constant, and $p_a$ and $p_b$ the pressures at the two ports. $T$ is the temperature of the fluid that passes, at the port where it enters.
 
 **Coefficient.** With `alphaM0`, the mass flow for each square meter and kelvin,
 

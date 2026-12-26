@@ -3,9 +3,9 @@ title: Pump characteristics, head from flow
 class: TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Head.PerformanceCurve
 kind: correlation
 summary: These models give head, efficiency and shaft power of one centrifugal pump from its volume flow. They hold the curves of the data sheet and scale them to other speeds and impeller diameters with the affinity laws. You choose them inside Pump and Pump_wShaft.
-limit: For forward flow at more than 5 % of the nominal speed. Beyond the first and last point the curves go on without a warning.
+limit: For forward flow at more than 5 % of the nominal speed. Beyond its first and last point a curve goes on without a warning, and not as that of your pump.
 scope:
-  code: Head, power and efficiency curves, affinity laws
+  code: Head, power and efficiency curves, affinity laws, flow past the curve
   validation: No measurement compared yet
 not_applicable:
   calculation: The models evaluate formulas. Nothing is divided in space or time.
@@ -56,6 +56,19 @@ checks:
   unit: "%"
   scale: 100
   page: pump-power-curves
+- kind: code
+  what: "Flow of Pump with Head.PerformanceCurve past the ends of the curve while the speed falls to zero, against 12 m and with 9 m of head. Flows up to 50 l/s"
+  reference: Straight line and flow resistance, calculated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_FlowPastCurve
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  unit: l/s
+  page: pump-flow-curve-check-valve
+- kind: code
+  what: "Flow of Pump with Head.Quadratic at nominal speed, half speed and at rest, 0.5 bar against a pump of 2 bar, also with a 1.2 times larger impeller"
+  reference: Affinity laws and flow resistance by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
+  vars: ["unitTests.x[2]", "unitTests.x[5]"]
+  page: pump-flow-curve-check-valve
 not_covered: |
   - Measurements of a real pump.
   - A head curve that first rises with flow.
@@ -66,12 +79,13 @@ not_covered: |
 | You have | Class |
 | --- | --- |
 | Points of head over flow | `Head.PerformanceCurve` |
-| The nominal point and the head at zero flow, or a pump that may stop | `Head.Quadratic` |
+| The nominal point and the head at zero flow | `Head.Quadratic` |
 | Three points of efficiency | `Efficiency.QuadraticCurve` |
 | One efficiency | `Efficiency.Constant` |
 | Points of shaft power over flow | `Power.PerformanceCurve` |
 | One shaft power at all flows and speeds | `Power.Constant` |
-| A function for a pump model of your own, three points of power | `power_quadraticCurve` |
+| A pump model of your own and three points of power | `power_quadraticCurve` |
+| A pump model of your own that needs the head or the flow past the ends of a curve | `headPastEnds`, `flowPastEnds` |
 
 `Functions.PerformanceCurve` and `Functions.PerformanceCurve_der` are the old names of the functions in `TRANSFORM.Math` and will be removed.
 
@@ -86,6 +100,12 @@ $$H = n^2 d^{\,2}\, f_H(\dot V'), \qquad W = n^3 d^{\,5}\, f_W(\dot V'), \qquad 
 With `impellerScaling = Trimmed` the exponent 3 of $d$ in $\dot V'$ becomes 1, and the 5 becomes 3.
 
 - **`PerformanceCurve`.** $f$ is a piecewise cubic through your points. When the points only rise or only fall, the curve between them does so too.
+- **Past the ends of a head curve.** With $x$ the head and $y$ the flow past the end, $s$ the slope of the curve there as flow per head at the speed of the pump, and $k$ the resistance of the pump:
+
+$$x = \begin{cases} y/s & y < 1/(2ks) \\ k\,y^2 + 1/(4ks^2) & \text{beyond} \end{cases} \qquad k = \frac{H_1 - H_2}{\dot V_2^2 - \dot V_1^2}\, d^{-4}$$
+
+  $(\dot V_1, H_1)$ and $(\dot V_2, H_2)$ are the first and the last point. With `Trimmed` $d^{-4}$ becomes 1. If the curve begins above zero flow, the straight line goes on at least to zero flow.
+
 - **`Head.Quadratic`.** $H_0$ is the head at zero flow. The curve needs no division by the speed:
 
 $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \frac{H_0 - H_{nom}}{\dot V_{nom}^2}$$
@@ -99,10 +119,11 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Flow, spline curves | First to last point | A straight line with the slope at the end |
+| Flow, `Head.PerformanceCurve` | First to last point | A straight line, further away a flow resistance |
+| Flow, `Power.PerformanceCurve` | First to last point | A straight line with the slope at the end |
 | Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end |
 | Flow, `power_quadraticCurve` | First to last point | The tangent at the end, never below 0 |
-| Speed, spline curves | Above 5 % of nominal | The curve is read as if the pump still turned, not at the similar flow. At zero speed the head is 0, so without a check valve the pump has no resistance |
+| Speed, spline curves | Above 5 % of nominal | The curve is not read at the similar flow. At zero speed the pump is a flow resistance in both directions |
 | Speed, `Head.Quadratic` | All | At zero speed a resistance in both directions |
 | Impeller trimmed | Small cuts | The law is an approximation. Use the curve for the trimmed diameter |
 
@@ -118,7 +139,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 ### Data
 
 - Enter volume flow in m³/s, head in m and shaft power in W, of one pump at nominal speed and diameter. The flow must rise from point to point.
-- Give points over the whole range of flow that the pump will see.
+- Give points over the whole range of flow that the pump will see in normal running.
 - The default points are not those of a real pump. The nominal point is the only one that follows from your data.
 
 | Class | Default points at 0, 1 and 1.5 times the nominal flow |

@@ -5,7 +5,7 @@ kind: function
 summary: "These functions solve $a x^3 + b x^2 + c x + d = 0$ by a formula, without iteration. One returns all roots, one the real roots, and one the only real root in an interval that you give."
 limit: The factor `a` must not be zero. The functions do not solve quadratic equations.
 scope:
-  code: Different, equal and complex roots, sizes from 1 to 1000
+  code: Different, equal and complex roots, sizes from 10⁻⁵ to 1000
 not_applicable:
   calculation: The functions evaluate a formula. Nothing is divided in space or time.
   validation: The functions are mathematics. There is nothing to measure.
@@ -40,9 +40,28 @@ checks:
   test: TRANSFORMTest.Math.AreaShares_CubicRoots
   vars: ["unitTests.x[12]", "unitTests.x[13]"]
   page: area-shares
+- kind: code
+  what: "Number of real roots while the roots grow from $10^{-5}$ to 794: one, two equal, three, and three or one where two roots or a complex pair are $10^{-6}$ of their size apart (`nRoots`)"
+  reference: "Factored equations, by hand"
+  test: TRANSFORMTest.Math.Digamma_Roots
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "Decimal logarithm of the only real root, for the same sizes"
+  reference: "Factored equation, by hand"
+  test: TRANSFORMTest.Math.Digamma_Roots
+  vars: ["unitTests.x[7]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "Two equal roots over their size, for the same sizes"
+  reference: "Factored equation, by hand"
+  test: TRANSFORMTest.Math.Digamma_Roots
+  vars: ["unitTests.x[8]"]
+  page: mathematical-functions
 not_covered: |
-  - Roots much smaller than 1, and roots that are close to each other but not equal.
-  - `nRoots`, and the imaginary parts of complex roots.
+  - The values of roots that are close to each other but not equal, and the imaginary parts of complex roots.
   - The messages of `cubicRoots_SingleReal`.
 ---
 ## Choosing

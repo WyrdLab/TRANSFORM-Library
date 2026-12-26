@@ -43,10 +43,16 @@ checks:
   test: TRANSFORMTest.Controls.LimPID_Hysteresis_NegativeOutput
   vars: ["unitTests.x[2]", "unitTests.x[4]"]
   page: pid-controllers
+- kind: code
+  what: "Output of `LimPID_Hysteresis` and `LimPID_HysteresisTimer` as PI controllers with different factors `k_s` and `k_m`: off for 100 s, then on for 100 s"
+  reference: "Integral that waits while off, by hand"
+  test: TRANSFORMTest.Controls.Integral_StartAndOff
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: pid-controllers
 not_covered: |
-  - Switching with an integral or a derivative part. The checks above use P controllers.
+  - Switching with a derivative part, and a second start of a PI controller.
   - The outputs `tOn`, `tOff` and `on`.
-  - `derMeas = false`, and factors `k_s` and `k_m` other than 1.
+  - `derMeas = false`.
 ---
 ## Choosing
 
@@ -65,7 +71,7 @@ $$e = u_s - u_m \quad (\texttt{directActing = true}), \qquad e = u_m - u_s \quad
 
 - The controller turns on when $e$ rises above `eOn`, and off when $e$ falls below `eOff`. Between the two it keeps its state.
 - While on, the output is that of a [`LimPID`](LimPID.html) with the same parameters. Its gain is `k`, or `-k` with `directActing = false`.
-- While off, the output is 0, also when `yMin` is larger. The `LimPID` inside gets the measurement as its set point, so that its error is 0.
+- While off, the output is 0, also when `yMin` is larger. The `LimPID` inside then gets a control error of 0.
 - `LimPID_HysteresisTimer` also waits: the output stays 0 until `minOffTime` has passed since $e$ last asked it to turn off. Its outputs `on`, `tOn` and `tOff` give the state and the time since it began.
 
 ## Assumptions and limits

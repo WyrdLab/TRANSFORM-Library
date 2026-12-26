@@ -75,7 +75,7 @@ Two ratios go into the correction factors of the method: the leakage $R_L = A_{l
 | Smallest distance of the tube centers over $d_o$ | 1.2 to 2 | Warning |
 | $D_i/d_o$ | Above 10 | Warning |
 | Bypass $R_B$ | At most 0.5 | Warning |
-| Distance of the tube centers | Above $d_o$ | The run stops |
+| Distance of the tube centers, also $2 s_2$ between staggered tubes two rows apart | Above $d_o$ | The run stops |
 | Holes, baffle and bundle | $d_B \ge d_o$. $D_l$, `DB` and `D_BE` at most $D_i$ | The run stops |
 | Baffle cut $H$ | Between 0 and half of $D_l$ | The run stops |
 | Number of tubes | $n_W \le n_T$, $n_T d_o^2 < D_i^2$ | The run stops |

@@ -5,7 +5,7 @@ kind: correlation
 summary: This block reads the critical heat flux of water in a tube of 8 mm from a table over pressure, mass flux and quality. Eight optional factors correct it for the diameter, for rod bundles, for the heat flux distribution and for the direction of flow.
 limit: All correction factors are off by default. The result is then for a vertical tube of 8 mm, whatever your channel is.
 scope:
-  code: Printed table values and all eight factors, 70 and 100 bar
+  code: Printed table values and all eight factors, 70 to 140 bar
   validation: No measurement compared yet beyond those behind the table
 not_applicable:
   calculation: The block reads a table. Nothing is divided in space or time.
@@ -38,10 +38,16 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: heat-transfer-correlations
+- kind: code
+  what: "Critical heat flux while the quality rises from 0.7 to 1.2: 1000 kg/(m²·s) at 70 bar, −2000 kg/(m²·s) at 140 bar with factors 1 and 6, and −100 kg/(m²·s) at 70 bar with factor 8"
+  reference: "Values of the table at qualities of 0.7, 0.8, 0.9 and 1, read outside Modelica, times the factors, and 0 above 1"
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_AboveSaturation
+  result: Within 0.0001 %
+  page: heat-transfer-correlations
 not_covered: |
   - Measured critical heat fluxes, in tubes and in rod bundles.
-  - The table at other pressures than 70 and 100 bar, and between its points.
-  - Several factors at the same time, except 7 and 8.
+  - The table at other pressures than 70, 100 and 140 bar, and between its points.
+  - Several factors at the same time, except 7 and 8, and 1 and 6.
 references:
 - {key: Groeneveld2007, text: "D. C. Groeneveld et al. *The 2006 CHF look-up table.* Nuclear Engineering and Design 237, 1909-1922, 2007. [doi:10.1016/j.nucengdes.2007.02.014](https://doi.org/10.1016/j.nucengdes.2007.02.014)"}
 - {key: IAEA2001, text: "*Thermohydraulic Relationships for Advanced Water Cooled Reactors.* IAEA-TECDOC-1203, International Atomic Energy Agency, 2001. Section 3.5 and Table 3.3. [PDF](https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf)"}
@@ -86,7 +92,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Pressure | 1 to 210 bar | The table goes on in a straight line, without a warning |
+| Pressure | 1 to 210 bar | The table goes on in a straight line, but not below 0, without a warning |
 | Mass flux | 0 to 8000 kg/(m²·s), up or down | The same |
 | Thermodynamic quality | −0.5 to 1 | The same below. Above 1 the result is 0 |
 | Diameter, factor 1 | From 2 mm | Factor 1, which is half its value just above 2 mm. Not usable |
@@ -106,7 +112,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **Connect** `P`, `x_th` and `G` as signals or set them by equations. `y` is the critical heat flux in W/m². The library SDF, which reads the table, must be installed.
 - **Tube of another diameter:** turn on factor 1. For a short heated length also factor 4.
 - **Rod bundle:** factors 1, 2 and 3, and 5 and 6 when the heat flux is uneven. `Pitch` and `D_htr` are the distance and the diameter of the rods, `D_hyd` is the hydraulic diameter of the channel between them.
-- **Set the inputs of each factor you turn on.** Factors 4, 7 and 8 need both densities, factor 7 also `f_L`. For factor 2 a pitch below the rod diameter stops the run. Factors 5 and 6 need a heat flux other than zero.
+- **Set the inputs of each factor you turn on.** The run warns when a diameter, the pitch or a heat flux of such a factor is still at its default, 1 m or 1 W/m². It does not warn for `K_g`, `L_sp`, `L_htd` and `f_L`. Factors 4, 7 and 8 need both densities: once there is steam, the run stops unless the liquid is denser than the vapor. For factor 2 a pitch below the rod diameter stops the run.
 - **`L_sp` is the distance to the last spacer upstream,** not the distance between two spacers.
 - **Use the thermodynamic quality.** It is negative in subcooled water.
 - **Margin:** the block compares at given flow and quality. More power also raises the quality, so a power that is higher by the factor $q_{crit}/q$ is already above the critical one.

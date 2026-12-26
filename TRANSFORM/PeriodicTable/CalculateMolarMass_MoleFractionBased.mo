@@ -24,6 +24,6 @@ algorithm
   annotation (Documentation(info="<html>
 <p>Molar mass in kg/mol of a mixture: the sum of the molar masses of the substances, each times its mole fraction. The formulas are read by <a href=\"modelica://TRANSFORM.PeriodicTable.CalculateMolarMass\">CalculateMolarMass</a>.</p>
 <p>For <code>chemicalFormula = {&quot;LiF&quot;,&quot;NaF&quot;,&quot;KF&quot;}</code> and <code>x_i = {0.465,0.115,0.42}</code> the result is 0.04129 kg/mol.</p>
-<p>The mole fractions must add up to 1 within 1e-10, otherwise the function stops with a message.</p>
+<p>The mole fractions must not be negative and must add up to 1 within 1e-10, otherwise the function stops with a message. A substance with a fraction below 1e-10 is left out, and its formula is not read.</p>
 </html>"));
 end CalculateMolarMass_MoleFractionBased;

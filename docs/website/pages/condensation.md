@@ -71,7 +71,7 @@ Many books use four times this number.
 
 - **Properties of the liquid:** take all at the mean of saturation and wall temperature, as in the example.
 - **`lambda` and `lambda_fsat`** are both the conductivity of the liquid. The first turns $Nu$ into $\alpha$, the second is in the formula. Give both the same value.
-- **`T_state` and `mu_gsat`** have no effect on the result.
+- **`T_state` and `mu_gsat`** are not used. They will be removed in version 2.0.0, so leave them out.
 - **Heat flow:** multiply `alpha` by the area and by $T_{sat} - T_w$. A pipe model multiplies its coefficient by the difference to the temperature of the fluid. In saturated vapor that is the same; in superheated vapor it is not.
 - **Switch it off** where the wall is not colder than saturation. The function does not do it.
 

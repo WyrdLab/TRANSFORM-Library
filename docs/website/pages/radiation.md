@@ -4,15 +4,22 @@ class: TRANSFORM.HeatAndMassTransfer.Resistances.Heat.Radiation
 kind: component
 summary: This model gives the heat that a surface exchanges by thermal radiation with surroundings of another temperature. It has one area and one emissivity.
 limit: It holds for a small surface in large surroundings. For two surfaces that face each other, give an effective emissivity; with the emissivity of one surface the heat is too large.
-scope: {}
+scope:
+  code: Cooling of a body, exact form
+  validation: No measurement compared yet
 not_applicable:
   calculation: The model evaluates a formula. Nothing is divided in space or time.
 none:
-  code: No test compares this class with an outside reference yet. The example on this page was compared with a hand calculation.
   validation: No measurement has been compared yet. The emissivity of a real surface is the largest unknown. Vary it over its likely range.
-checks: []
+checks:
+- kind: code
+  what: "Temperature of a body that cools from 1100 K by radiation to 300 K while the emissivity falls to 0"
+  reference: Integral of the radiation law, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer
+  vars: ["unitTests.x[3]"]
+  page: resistances
 not_covered: |
-  - The class as a whole. The same law inside the heat transfer models of a volume has a check of its own, [lumped wall radiation](https://github.com/WyrdLab/TRANSFORM-UnitTests/tree/main/docs/validation/lumped-wall-radiation).
+  - The form with the mean temperature, `useExact = false`.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 1 and 13."}
 ---

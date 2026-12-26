@@ -54,6 +54,12 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: geometry-face-areas
 - kind: code
+  what: "Temperature of one volume and mean temperature of heated plates with start values for dimension 1 only, 2-D"
+  reference: Mean of the given values and a constant rate, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.StartValues_OneDirection
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: conduction-closures
+- kind: code
   what: "Heat flow through a steel sphere of 3 layers, conductivity that rises with temperature, 1-D"
   reference: The steps between the layers in series, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.BackwardDifference_HeatAndMass
@@ -163,7 +169,7 @@ For a uniformly heated rod take `VolumetricHeatGeneration`. `TotalHeatGeneration
 
 ### Start values
 
-- Set the start temperature of every dimension: `T_a1_start`, and in `Conduction_2D` and `Conduction_3D` also `T_a2_start` and `T_a3_start`. They do not follow each other: with only `T_a1_start` = 600 K, a steel plate starts at 600 K on two sides, at 25 °C on the other two and at 449 K inside. Or give all values in `Ts_start`.
+- Set `T_a1_start`, 25 °C by default for most materials. `T_b1_start` takes the same value unless you set it, and the sides of dimensions 2 and 3 take the mean of the two. Or give all values in `Ts_start`.
 - `energyDynamics` leaves the start to the solver by default (`DynamicFreeInitial`). Take `FixedInitial` when the start temperatures must hold.
 
 ### Connections

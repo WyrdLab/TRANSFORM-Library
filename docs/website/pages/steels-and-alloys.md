@@ -46,15 +46,63 @@ checks:
   test: TRANSFORMTest.Media.Solids.Metals_Sources
   vars: ["unitTests.x[16]"]
   page: solid-properties
+- kind: code
+  what: "Heat capacity of `Cr225Mo1`, 20 to 1000 °C"
+  reference: "Table for steels with 2 % chromium [IAEA2008]"
+  test: TRANSFORMTest.Media.Solids.Alloys_Tables
+  vars: ["unitTests.x[1]"]
+  page: solid-properties
+- kind: code
+  what: "Enthalpy of `Cr225Mo1` above 25 °C, up to 1000 °C"
+  reference: "Equation for steels with 2 % chromium [IAEA2008]"
+  test: TRANSFORMTest.Media.Solids.Alloys_Tables
+  vars: ["unitTests.x[5]"]
+  page: solid-properties
+- kind: code
+  what: "Heat capacity of `Inconel625`, 21 to 982 °C"
+  reference: "Table of the supplier [SpecialMetals]"
+  test: TRANSFORMTest.Media.Solids.Alloys_Tables
+  vars: ["unitTests.x[2]"]
+  page: solid-properties
+- kind: code
+  what: "Conductivity of `Inconel625`, 21 to 982 °C"
+  reference: "Table of the supplier [SpecialMetals]"
+  test: TRANSFORMTest.Media.Solids.Alloys_Tables
+  vars: ["unitTests.x[3]"]
+  page: solid-properties
+- kind: code
+  what: "Conductivity of `Inconel690`, 100 to 1000 °C"
+  reference: "Table of the supplier [SpecialMetals]"
+  test: TRANSFORMTest.Media.Solids.Alloys_Tables
+  vars: ["unitTests.x[4]"]
+  page: solid-properties
+- kind: code
+  what: "Heat capacity of `SS304_TRACE` and `SS316_TRACE`, and their enthalpy above 25 °C, 300 to 1700 K"
+  reference: "Table of the source [Kim1975]"
+  test: TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: solid-properties
+- kind: code
+  what: "Heat capacity of `Hastelloy_N_Haynes`, 100 to 700 °C"
+  reference: "Table of the supplier [INL2011]"
+  test: TRANSFORMTest.Media.Solids.HastelloyN_HeatCapacity
+  vars: ["unitTests.x[1]"]
+  page: solid-properties
+- kind: code
+  what: "Enthalpy of `Hastelloy_N_Haynes` above 100 °C, up to 700 °C"
+  reference: "Integral of the table of the supplier [INL2011]"
+  test: TRANSFORMTest.Media.Solids.HastelloyN_HeatCapacity
+  vars: ["unitTests.x[2]"]
+  page: solid-properties
 not_covered: |
-  - `Inconel625`, `Inconel690` and `Cr225Mo1`.
+  - Conductivity of `Cr225Mo1` and heat capacity of `Inconel690` in a test. The deviations below were calculated outside Modelica.
   - Density and heat capacity of `HT9`, which are values for other steels.
   - Measurements of any property except the heat capacity of alloy N.
-  - Temperatures below 100 °C, and those above the ranges of the checks.
+  - Temperatures outside the ranges of the checks.
 references:
 - {key: AKSteel, text: "AK Steel. *304/304L Stainless Steel* and *316/316L Stainless Steel*. Product data bulletins."}
 - {key: Kim1975, text: "C. S. Kim. *Thermophysical Properties of Stainless Steels.* ANL-75-55, Argonne National Laboratory, 1975."}
-- {key: IAEA2008, text: "*Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data.* IAEA-THPH, International Atomic Energy Agency, 2008. Table 6.13 for low-alloy steels."}
+- {key: IAEA2008, text: "*Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data.* IAEA-THPH, International Atomic Energy Agency, 2008. Tables 6.10 and 6.13 and equation 6.23 for low-alloy steels."}
 - {key: Leibowitz1988, text: "L. Leibowitz, R. A. Blomquist. *Thermal Conductivity and Thermal Expansion of Stainless Steels D9 and HT9.* International Journal of Thermophysics 9, 873, 1988. Equations 6 and 7."}
 - {key: Betts, text: "W. S. Betts. *Metals Design Handbook.* DOE/HTGR-88106, General Atomics. [osti.gov/biblio/455553](https://www.osti.gov/biblio/455553)"}
 - {key: SpecialMetals, text: "Special Metals. *INCONEL alloy 625* and *INCONEL alloy 690*. Product bulletins."}
@@ -85,8 +133,8 @@ $T$ is the temperature in kelvin and $t = T/1000$. The density is $\rho$, the he
 | `SS304_TRACE` [Kim1975] | $7984 - 265.1\,t - 115.8\,t^2$ | $4184\,(0.1122 + 0.03222\,t)$ |
 | `SS316_TRACE` [Kim1975] | $8084 - 420.9\,t - 38.94\,t^2$ | $4184\,(0.1097 + 0.03174\,t)$ |
 | `HT9` | 7470 | 460 |
-| `Cr225Mo1` | 7990 | 500 |
-| `Inconel625` [SpecialMetals] | 8440 | $310.0 + 327.8\,t - 53.00\,t^2$ |
+| `Cr225Mo1` [IAEA2008] | 7800 | $482.1 - 298.3\,t + 740.7\,t^2$ |
+| `Inconel625` [SpecialMetals] | 8440 | $335.6 + 252.9\,t - 5.378\,t^2$ |
 | `Inconel690` [SpecialMetals] | 8190 | $370.3 + 269.4\,t - 1.341\,t^2$ |
 | `AlloyN` | 8860 | $488.9 - 340.2\,t + 461.4\,t^2$ |
 | `Hastelloy_N_Haynes` [INL2011] | 8860 | $409.9 + 142\,t + 39.25\,(T-845)/\sqrt{(T-845)^2+100}$ |
@@ -98,8 +146,8 @@ $T$ is the temperature in kelvin and $t = T/1000$. The density is $\rho$, the he
 | `SS316_TRACE` [Kim1975] | $9.248 + 15.71\,t$ |
 | `HT9` [Leibowitz1988] | $17.622 + 24.28\,t - 16.96\,t^2$ below 1027 K, $12.027 + 12.18\,t$ above 1050 K, joined smoothly |
 | `Cr225Mo1` [Betts] | $32.06 + 22.74\,t - 26.08\,t^2$, constant above 1089 K |
-| `Inconel625` [SpecialMetals] | $3.780 + 20.01\,t - 3.314\,t^2$ |
-| `Inconel690` [SpecialMetals] | $6.815 + 19.67\,t - 1.438\,t^2$ |
+| `Inconel625` [SpecialMetals] | $6.329 + 11.35\,t + 2.778\,t^2$ |
+| `Inconel690` [SpecialMetals] | $6.219 + 19.70\,t - 0.6818\,t^2$ |
 | `AlloyN` | $9.767 - 0.3208\,t + 14.64\,t^2$ |
 | `Hastelloy_N_Haynes` | $12.36 - 7.407\,t + 19.29\,t^2$ |
 
@@ -117,15 +165,14 @@ $$h(T) = \int_{298.15\,\mathrm{K}}^{T} c_p\, dT$$
 | `SS304_TRACE` | 0 to 3000 | Measured up to about 1330 °C, extended to melting near 1430 °C [Kim1975] |
 | `SS316_TRACE` | 0 to 3000 | Heat capacity and conductivity measured up to about 900 °C, extended to melting near 1430 °C [Kim1975] |
 | `HT9` | 0 to 1500 | Conductivity measured up to 930 °C [Leibowitz1988]. Density and heat capacity: constant values of stainless steels of the 400 series |
-| `Cr225Mo1` | 0 to 1500 | Conductivity: 21 to 816 °C, fitted within 3 %. Density and heat capacity: those of `SS316` |
-| `Inconel625` | 0 to 1500 | Conductivity: 21 to 982 °C. The fit is within 3 % of the table from 93 to 871 °C and 6 % low at 982 °C. Heat capacity: within 2 % up to 1093 °C |
-| `Inconel690` | 0 to 1500 | Conductivity: 100 to 1000 °C, within 4 %. Heat capacity: 25 to 1100 °C, within 0.2 % |
+| `Cr225Mo1` | 0 to 1500 | Conductivity: 21 to 816 °C, within 3 %. Heat capacity: steels with 2 % chromium, 20 to 1100 °C, without the peak near 750 °C. Density: a steel with 1 % chromium [IAEA2008] |
+| `Inconel625` | 0 to 1500 | Conductivity: 21 to 982 °C, within 1.2 %. Heat capacity: 21 to 1093 °C, within 0.5 %. Melting starts at 1290 °C [SpecialMetals] |
+| `Inconel690` | 0 to 1500 | Conductivity: 100 to 1000 °C, within 0.5 %. Heat capacity: 25 to 1100 °C, within 0.2 % |
 | `AlloyN`, `Hastelloy_N_Haynes` | 0 to 1500 | Conductivity: 200 to 700 °C. Heat capacity: 100 to 700 °C for `Hastelloy_N_Haynes`, 280 to 760 °C for `AlloyN`. The alloy melts from 1300 to 1400 °C [Haynes] |
 
-- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on without one. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
+- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on with a warning. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
 - **Melting** is not included, neither the heat nor the change of properties.
 - **Constant heat capacity.** At 700 °C `SS316_TRACE` has 588 J/(kg·K). `SS316` keeps 500 and so warms up 18 % faster there.
-- **`Cr225Mo1` in a transient.** Its heat capacity does not rise with temperature. A steel with 2 % chromium has 474 J/(kg·K) at 100 °C and 786 at 600 °C [IAEA2008]. Steady temperatures do not depend on it.
 - **Alloy N above 800 °C.** Conductivity and the heat capacity of `AlloyN` rise steeply there. The curves are extrapolated.
 
 ## Use

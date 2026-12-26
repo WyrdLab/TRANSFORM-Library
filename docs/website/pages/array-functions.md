@@ -78,6 +78,13 @@ checks:
   test: TRANSFORMTest.Math.Arrays_Sequences
   vars: ["unitTests.x[9]", "unitTests.x[12]"]
   page: mathematical-functions
+- kind: code
+  what: "Sum of nine samples of a sequence whose sum of cosines is exactly zero in the middle one, which has the lower level (`max_len_seq_sine`)"
+  reference: "By hand"
+  test: TRANSFORMTest.Math.Parabola_BesselHighOrder
+  vars: ["unitTests.x[6]"]
+  unit: " "
+  page: mathematical-functions
 not_covered: |
   - `linspace_2Dedge`, `linspaceRepeat_2Dedge` and `linspaceRepeat_3Dface`.
   - `mean`, `diff`, `exists` and the three functions `fillArray_...`.
@@ -91,10 +98,12 @@ not_covered: |
 | The same vector in every volume or node | `fillArray_1D`, `fillArray_2D`, `fillArray_3D` |
 | Layers that grow by a constant ratio | `logspace`; only the thicknesses `logspace_dx` |
 | Rings of equal volume | `radialspace` |
-| Sum, difference, mean, integral | `cumulativeSum`, `diff`, `mean`, `integral_TrapezoidalRule` |
+| Sum, difference, mean, integral | `cumulativeSum`, `diff`, `mean`, `integral_TrapezoidalRule`; of a smooth curve `csplineIntegral` |
 | Find, select, compare or exchange elements | `exists`, `indexFilter`, `xor`, `replaceArrayValues` |
 | Heat between areas with moving borders and fixed areas | `variableFactor`, `meanFactor` |
 | Sequence for exciting a system | Two levels `max_len_seq`, three levels `max_len_seq_ternary`, chosen frequencies `max_len_seq_sine` or `max_len_seq__sine_time` |
+
+The functions that end in `_der` are derivatives. Tools use them by themselves.
 
 ## Equations
 
@@ -127,7 +136,8 @@ $$y_i = \sum_j g_j\, y_{i - j} \bmod 3$$
 | `indexFilter` | Every element of `target` once in `source`, and `source` longer than `target` | The run stops with a message |
 | `xor` | Zeros and ones only | The run stops with a message |
 | `max_len_seq`, `max_len_seq_ternary` | A generator of full length; a seed that is not all zeros | The sequence repeats too soon, without a message; a seed of zeros stops the run |
-| `max_len_seq_sine`, `max_len_seq__sine_time` | Weights that do not add up to zero | The run stops |
+| `max_len_seq__sine_time` | Weights that do not add up to zero | The run stops with a message |
+| `max_len_seq_sine` | Largest harmonic at least 2 | The run stops with a message |
 
 - **One element:** `linspace_1D` and its relatives return the mean of the two ends, `logspace` the last value.
 - **Corners and edges:** where two edges or faces meet that both hold their value, `linspace_2Dedge` and `linspace_3Dface` take the mean.

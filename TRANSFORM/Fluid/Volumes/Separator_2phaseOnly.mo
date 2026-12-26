@@ -16,7 +16,7 @@ model Separator_2phaseOnly "Separator model for a volume that always holds vapor
         for i in 1:Medium.nC});
   parameter SI.Efficiency eta_sep(
     min=0,
-    max=1) = 0.99 "Fraction of the inflowing liquid that is separated, at the steam quality of the volume";
+    max=1) = 0.99 "Fraction of the inflowing liquid that is separated";
   SI.MassFlowRate m_cond "Mass flow rate at port_Liquid";
   SI.MassFraction x_abs "Steam quality of the volume";
   SI.MassFraction y_in_a[nPorts_a]={noEvent(if medium.p < p_crit then max(0, min(1, (h_vsat - inStream(port_a[i].h_outflow))/max(h_vsat - h_lsat, 1e-6))) else 0) for i in 1:nPorts_a}

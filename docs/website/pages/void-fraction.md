@@ -44,6 +44,12 @@ checks:
   test: TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare
   result: "Average enthalpy below boiling: 0 where up to 0.36 was measured. Quality 0 to 0.03: up to 0.26 too low. Above: 0.08 root mean square, 0.17 at most."
   page: experiments/subcooled-boiling
+- kind: code
+  what: "Mass and energy held in a pipe with boiling water at 70 bar, slip ratio 2 and 1 to 1.8, `use_slipMass = true`"
+  reference: Energy balance of each volume and saturated water of IAPWS-IF97, by hand
+  test: TRANSFORMTest.Fluid.Pipes.SlipRatio_HeldMass
+  result: "3.907 and 3.787 kg, 5.046 MJ, within 0.01 %"
+  page: pipe-energy-work
 not_covered: |
   - A slip ratio other than 1 against a measurement.
   - Downward and horizontal flow, and flow without heating.
@@ -58,6 +64,7 @@ references:
 | Void fraction in a pipe model | `Homogeneous_wSlipVelocity`, the default of the two-phase flow models |
 | The same formula in an equation of your own | `alphaV_Homogeneous_wSlipRatio` |
 | The slip ratio from two known velocities | `S_simpleVelocity` |
+| Mass and energy that a volume holds with slip | `HeldFluid`. Pipes contain it and turn it on with `use_slipMass` |
 
 ## Equations
 
@@ -81,7 +88,8 @@ In the classes the liquid is called the primary phase (`p`) and the vapor the se
 
 - **No formula for the slip.** `S` does not follow from pressure, flow or direction by itself.
 - **No vapor in subcooled liquid.** Bubbles at a hot wall below the boiling enthalpy are not calculated.
-- **Mass in the pipe.** In a pipe, `S` changes static head and friction only. The mass that the volumes hold stays that of equal velocities, so a transient that depends on it does not see the slip.
+- **Mass in the pipe.** In a pipe, `S` always acts on static head and friction. The volumes hold the mass that goes with it only with `use_slipMass = true`. Without it a warning appears, and at 70 bar with `S = 2` the mass is 14, 24 and 31 % too small for a quality of 0.02, 0.05 and 0.10.
+- **Slip ratio that depends on the mass flow rate.** With `use_slipMass = true` such a model can fail to translate.
 
 ## Use
 
@@ -89,7 +97,7 @@ In the classes the liquid is called the primary phase (`p`) and the vapor the se
 
 - **At low pressure** the void fraction rises steeply with the quality. The slip ratio matters most where both phases fill a large part of the pipe.
 - **`S_simpleVelocity`** needs the real velocities, not the superficial ones that are based on the whole cross section.
-- **In a pipe,** set the slip ratio inside the flow model, as in the example below. A pipe takes $x$ from the enthalpy of each volume.
+- **In a pipe,** set the slip ratio inside the flow model and `use_slipMass = true` in the pipe, as in the example below. A `GenericDistributed_HX` has `use_slipMass_shell` and `use_slipMass_tube`. A pipe takes $x$ from the enthalpy of each volume.
 - **Slip ratio that depends on the state.** Extend the model and give an equation for `S`. The inputs `rho_p`, `rho_s` and `x_abs` are at hand:
 
 ```

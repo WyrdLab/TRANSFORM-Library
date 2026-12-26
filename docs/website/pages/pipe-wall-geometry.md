@@ -25,6 +25,12 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[5]"]
   page: pipe-wall-geometry
 - kind: code
+  what: "Volume of a second wall of 3 mm around an inner one of 6 mm, in the part of a pipe where the inner wall is thicker than in the rest"
+  reference: Volume of the ring, by hand
+  test: TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness
+  result: "Within 10<sup>−6</sup> of its value"
+  page: pipe-wall-geometry
+- kind: code
   what: "Wetted wall divided over two transfer surfaces: inner radius for a round bore, for a slot and for a given radius, and the area at the wall"
   reference: Hand calculation
   test: TRANSFORMTest.Fluid.Pipes.WallRadius_SplitSurfaces
@@ -62,7 +68,7 @@ The inner radius of the wall follows from the wetted perimeters $P_j$ and the le
 
 $$r_{inner} = \frac{\sum_j P_j\, \Delta l_j}{2 \pi \sum_j \Delta l_j}$$
 
-For a round bore of constant size this is the radius of the bore. The first wall reaches from there to $r_{inner}$ + `th_wall`, the second from there on by `th_wall_2`. Each wall has `nR` (or `nR_2`) nodes along the radius and one along the pipe for each volume of the fluid. Pipes of nominal size take $r_{inner}$ and the thickness from the standard.
+For a round bore of constant size this is the radius of the bore. The first wall reaches from there to $r_{inner}$ + `th_wall`, the second from there on by `th_wall_2`. With thicknesses that differ from volume to volume, the second wall begins where the first one ends in each volume. Each wall has `nR` (or `nR_2`) nodes along the radius and one along the pipe for each volume of the fluid. Pipes of nominal size take $r_{inner}$ and the thickness from the standard.
 
 ## Assumptions and limits
 

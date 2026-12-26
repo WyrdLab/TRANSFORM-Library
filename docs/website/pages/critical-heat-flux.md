@@ -40,6 +40,18 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: heat-transfer-correlations
+- kind: code
+  what: "Critical quality by `Biasi_quality` for diameters from 2.1 to 13 mm, and at 60 bar for a flow from 2000 to −2000 kg/(m²·s)"
+  reference: The published heat flux solved with the heat balance, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality_Limits
+  result: Within 0.02 %
+  page: heat-transfer-correlations
+- kind: code
+  what: "`EPRI_quality` and `EPRI_flux` without flow, 0.2 to 0.8 MW/m²"
+  reference: The formulas at 1 kg/(m²·s), calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality_Limits
+  result: Within 0.02 %
+  page: heat-transfer-correlations
 - kind: validation
   what: "Dryout quality by `Konkov_quality` with the measured heat flux, 7949 points in tubes, 4.9 to 196 bar"
   reference: Measured dryout points [Groeneveld2019]
@@ -147,7 +159,8 @@ All are for water. Outside its range each formula goes on, without a warning.
 - **Biasi at 300 kg/(m²·s)** can jump. At 30 bar, 12 mm and a boiling length of 0.5 m it goes from 0.70 to 0.80.
 - **Biasi without boiling length:** for `L_B` of zero or less the result is 0.75, a fixed number.
 - **Heated walls only:** give a positive heat flux. Zero or a negative one gives a number without meaning.
-- **Zero flow:** below 1 kg/(m²·s) the results stay constant. They have no meaning there.
+- **Zero flow:** below 1 kg/(m²·s) the results stay constant. They have no meaning there. The direction of the flow does not matter.
+- **`x_th` of `EPRI_quality`** is not used. It will be removed in version 2.0.0, so leave it out.
 
 ## Use
 

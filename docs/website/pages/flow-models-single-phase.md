@@ -56,6 +56,24 @@ checks:
   scale: 100
   unit: "%"
   page: reynolds-relation
+- kind: code
+  what: "Friction and static head between cold and warm water, 0.2 kg/s up to 0.16 kg/s down, `continuousFlowReversal = true`: all models but `Nominal_Linear`"
+  reference: Swamee-Jain, fully rough flow and the weight of the water, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd
+  result: "Within 0.01 %"
+  page: pipe-flow-models
+- kind: code
+  what: "The same with the flow from the pressure drop, without `SinglePhase_Developed_2Region_Simple`"
+  reference: Colebrook, fully rough flow and the weight of the water, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure
+  result: "Within 0.02 % outside the join of the two directions"
+  page: pipe-flow-models
+- kind: code
+  what: "Change of velocity, `use_I_flows = true`: air heated on its way through a pipe, both directions"
+  reference: Momentum and energy balance of the whole pipe, by hand
+  test: TRANSFORMTest.Fluid.Pipes.OpenEnds_MomentumFlux
+  result: "21.4 and 15.0 kPa, within 0.1 %"
+  page: pipe-energy-work
 - kind: validation
   level: system
   what: "Oil driven by heat alone through two loops, 25 steady states, default flow model: flow of the upper loop"
@@ -80,8 +98,7 @@ checks:
   page: experiments/water-loop
 not_covered: |
   - Friction alone against a measurement. In the two loops, bends, heat losses and buoyancy count as well.
-  - `SinglePhase_Turbulent_MSL` and `Nominal_Linear` against a hand calculation. Tests with the first model only record its results.
-  - `SinglePhase_Developed_2Region_Simple` with a viscosity that changes along the pipe.
+  - `Nominal_Linear` against a hand calculation.
   - Friction of a gas.
 references:
 - {key: Colebrook1939, text: "C. F. Colebrook. *Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws.* Journal of the Institution of Civil Engineers 11, 133-156, 1939."}
@@ -108,7 +125,7 @@ A pipe is a row of volumes with a flow segment between neighbors. For the segmen
 
 $$p_i - p_{i+1} = \Delta p_f + \rho\, g\, \Delta z + \Delta p_K$$
 
-$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). A dynamic `momentumDynamics` adds the inertia of the fluid. `use_I_flows = true` adds the change of its velocity; it is the default where `momentumDynamics` is not `SteadyState`.
+$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). A dynamic `momentumDynamics` adds the inertia of the fluid. `use_I_flows = true` adds the change of its velocity; it is the default where `momentumDynamics` is not `SteadyState`. Set `momentumDynamics = FixedInitial` with it: with a steady momentum balance the run can stop at the start.
 
 ### Friction
 
@@ -136,7 +153,8 @@ $L$ is the length of the segment, $D$ the hydraulic diameter, $A$ the cross sect
 | Reynolds number, laminar to turbulent | About 2000 to 4000 | In between, a smooth curve joins the two. It is not a prediction. |
 | Reynolds number, `SinglePhase_Turbulent_MSL` | High enough that friction depends on the roughness alone | Friction too low: by 18 % at 100 000 and by 3 % at 1 000 000, for a relative roughness of 0.0005. No warning. |
 | Roughness, `SinglePhase_Turbulent_MSL` | Above 0.1 nm | The run stops with a message |
-| `A`, `B`, `C` | `A` and `B` not negative and not both 0, `C` below 2 | The run stops with a message |
+| `A` and `B` | Not negative | Warning. The run stops with a message where the loss coefficient of the flow is negative, and always with `from_dp = true`, also with `A` and `B` both 0 |
+| `C` | Below 2 | The run stops with a message |
 
 - **Inlet.** The higher friction of flow that is not developed is not included.
 - **Hot or cold wall.** The viscosity is that of the fluid, not that at the wall.
@@ -191,4 +209,4 @@ The pressure drop is 24 676 Pa with the default and 24 787 Pa with Blasius. The 
 
 - **`from_dp`** chooses whether the flow follows from the pressure difference or the reverse. It is `true` where the momentum balance is steady. In the default model it also chooses the friction equation: Colebrook with `true`, Swamee and Jain with `false`. In turbulent flow the two pressure drops differ by up to about 3 %, between laminar and turbulent flow by more than 10 %.
 - **Join at zero flow.** With upstream properties a smooth curve joins the two directions. It covers the pressure differences between the two static heads and `dp_small` divided by the number of segments beyond them, or, with `from_dp = false`, flows up to `m_flow_small`, and beyond it if the upper fluid is the denser one. Keep both well below the values that matter.
-- **`continuousFlowReversal = true`** leaves this curve out. It is for a constant density and viscosity.
+- **`continuousFlowReversal = true`** replaces this curve: the density of the static head changes within `m_flow_small` alone, so slow flow has the density of the upstream volume. With the lighter fluid below, several flows then belong to one pressure drop near zero flow.

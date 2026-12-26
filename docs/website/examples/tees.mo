@@ -10,7 +10,8 @@ model BranchOffAPipe "A 45 degree branch takes a quarter of the water out of a p
     redeclare package Medium = Medium,
     V=2e-4, d_run=0.05, d_branch=0.04,
     angle=Modelica.Units.Conversions.from_deg(45),
-    p_start=3e5, T_start=293.15);
+    p_start=3e5, T_start=293.15,
+    Rnom=1e3);                           // Pa per kg/s, only for the start
 
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T straight(
     redeclare package Medium = Medium,

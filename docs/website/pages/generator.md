@@ -42,10 +42,39 @@ checks:
   vars: ["unitTests.x[8]"]
   unit: W
   page: generators
+- kind: code
+  what: "`Generator` with an inertia on a `Grid` without droop, torque that rises: electrical power"
+  reference: "Torque times speed times efficiency, by hand"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[1]"]
+  page: generators
+- kind: code
+  what: "The same on a `Grid` with a droop of 4 %, from a start at 49 Hz: electrical power and frequency"
+  reference: "Balance of the inertia, integrated outside Modelica"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[2]", "unitTests.x[3]"]
+  page: generators
+- kind: code
+  what: "Inertia as a rotor on the shaft, `Grid` with a droop of 3 %: electrical power"
+  reference: "The same kind of integration"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[6]"]
+  page: generators
+- kind: code
+  what: "Inertia left out with `SteadyState`, frequency that rises: electrical power"
+  reference: "Torque times speed times efficiency, by hand"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[4]"]
+  page: generators
+- kind: code
+  what: "Generator without a grid that starts at 45 Hz and gets more power than its load takes: frequency"
+  reference: "Energy of the rotor, by hand"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[5]"]
+  page: generators
 not_covered: |
-  - `f_start` and the choices of `momentumDynamics`.
-  - A generator without a grid has no test. The example below agrees with a hand calculation.
-  - A shaft and a grid that both change their speed because of the inertia.
+  - `momentumDynamics = SteadyStateInitial`.
+  - Several generators with inertia on one grid.
 ---
 ## Choosing
 
@@ -64,7 +93,7 @@ $$f = \frac{n_p\, \omega}{2 \pi}$$
 
 - $\tau$ is the torque of the shaft into the machine, $\omega$ its speed and $J$ the inertia (`J`, 0 by default).
 - $P_{elec}$ is the electrical power given out (`Q_elec`), negative when the machine works as a motor. The port has the opposite sign: `port.W = -Q_elec`.
-- $\eta$ is `eta`, above 0 and at most 1 (default). Below 1 the conversion loses power in both directions.
+- $\eta$ is `eta`, 1 by default. Below 1 the conversion loses power in both directions. A value outside 0 to 1 stops the run with a message.
 - $n_p$ is the number of pole **pairs**, in spite of the name `nPoles`.
 
 `Generator_Basic` has the same efficiency in both directions (`efficiency`, 0.99 by default), a fixed speed and no inertia.
@@ -106,12 +135,12 @@ Connect `port` to a `PowerSource` with a negative power, the load. The generator
 
 | `momentumDynamics` | Start | Inertia |
 | --- | --- | --- |
-| `DynamicFreeInitial` (default) | `f_start` is a guess that the tool may replace | Acts |
-| `FixedInitial` | At `f_start` | Acts |
+| `DynamicFreeInitial` (default) | At `f_start`, unless another component or start value sets the speed | Acts |
+| `FixedInitial` | The same, with a warning if the start frequency is another one | Acts |
 | `SteadyStateInitial` | At constant speed | Acts |
-| `SteadyState` | At constant speed | Left out |
+| `SteadyState` | At the speed at which the powers balance | Left out all the time |
 
-On a grid of fixed frequency keep the default, because the grid already gives the speed.
+A grid of fixed frequency gives the start speed too. Do not fix a speed there with `fixed = true`, neither `omega_m` nor that of a rotor on the shaft. With a load alone or a grid with droop, `omega_m(fixed = true)` fixes the start at `f_start`, as in the example.
 
 ### `Generator_Basic`
 

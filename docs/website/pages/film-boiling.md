@@ -23,6 +23,12 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: wall-heat-transfer-models
 - kind: code
+  what: "Coefficient with given properties of water at 70 bar, quality 0 to 0.2, 1000 kg/(m²·s)"
+  reference: The formula, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality_Limits
+  result: Within 0.02 %
+  page: heat-transfer-correlations
+- kind: code
   what: "Coefficient in the same model divided by the value of a look-up table, 70, 100 and 150 bar"
   reference: Look-up table for film boiling in tubes [IAEA2001]
   test: TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions

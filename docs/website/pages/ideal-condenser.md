@@ -5,7 +5,7 @@ kind: component
 summary: This model condenses all steam that enters, at a pressure that you give. It calculates the heat that has to be removed for this and the volume of the liquid in the vessel. Use it as the cold end of a steam cycle when the cooling side is not of interest.
 limit: The pressure never changes. A loss of cooling water, or more steam than the real condenser can take, has no effect on the turbine.
 scope:
-  code: Liquid volume, mass, energy and heat flow rate
+  code: Liquid volume, mass, energy, heat flow rate, trace substances
   calculation: No refinement of the time step recorded
   validation: No measurement compared yet
 none:
@@ -36,6 +36,12 @@ checks:
   test: TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling
   vars: ["unitTests.x[7]"]
   page: volume-energy-balance
+- kind: code
+  what: "Trace substances in the drained liquid, in a vessel that fills and with `set_m_flow = true`"
+  reference: Balance of a mixed vessel, by hand
+  test: TRANSFORMTest.Fluid.Volumes.IdealCondenser_Trace
+  result: "After 300 s 3.443 and 3.738 g/kg of the first substance, 3.443 and 3.738 g/kg by hand."
+  page: trace-substances
 not_covered: |
   - Flow that turns around at either port.
   - The stop at a full vessel.
@@ -59,6 +65,7 @@ $Q$ is `Q_total`. It is negative when heat is removed.
 - **The condensate is at its boiling point.** Subcooling, which a pump behind the condenser may need, is not calculated.
 - **Superheated steam** gives off its superheat at once. The vapor in the vessel stays saturated.
 - **A full or an empty vessel** stops the run with a message.
+- **Trace substances** are mixed evenly over the liquid and the vapor. They start at `C_start`, 0 by default.
 
 ## Use
 

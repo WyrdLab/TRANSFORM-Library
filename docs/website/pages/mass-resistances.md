@@ -33,6 +33,18 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.BoundaryConditions.ParallelCounter_HeatAndMass
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: parallel-components
+- kind: code
+  what: "Flows of two substances and a concentration with a resistance of 0 for one of them in each of two `Specified_Resistance` in a row"
+  reference: Resistances in a row, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoResistance
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: resistances
+- kind: code
+  what: "Concentration in a volume that a substance leaves while its coefficient falls to 0, `Convection` and `Plane`"
+  reference: Exponential solutions, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  page: resistances
 - kind: calculation
   what: "Mean concentration of two substances in a slab of 20 volumes joined by `Plane`, from 100 s on"
   reference: Exact solution (series)
@@ -71,7 +83,7 @@ A wall that holds substances back for some time is a [solid divided into volumes
 
 For each substance, $J$ is the flow from `port_a` to `port_b` in mol/s, $C$ the concentration in mol/m³ and $R$ the resistance in s/m³:
 
-$$J = \frac{C_a - C_b}{R}$$
+$$J\, R = C_a - C_b$$
 
 | Class | Resistance |
 | --- | --- |
@@ -94,7 +106,8 @@ with the solubility coefficients `Ka` and `Kb` and the exponent `nb`.
 - **No storage.** The flow is the same at both ports at every moment.
 - **Solid cylinder and sphere** ($r_i = 0$) join the center to the surface for a substance that is made evenly inside. They are no resistance for a substance that passes through.
 - **Equilibrium at the interface.** `SolubilityInterface` has no speed of uptake. On thin metal at low pressure the surface can be slower than the wall, and the calculated flow is then far too high.
-- **Limits of the sizes.** A resistance of 0 joins both ports at one concentration. An outer radius that is not larger than the inner one stops the run with a message.
+- **Limits of the sizes.** An area or a coefficient of 0 passes nothing. An outer radius below the inner one stops the run with a message.
+- **A resistance of 0** joins both ports at one concentration. It needs another resistance in the row: the model does not start with a resistance of 0 alone between two fixed concentrations, or between two volumes that both start at a given one.
 
 ## Use
 

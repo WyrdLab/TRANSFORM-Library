@@ -78,8 +78,43 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[6]"]
   unit: " "
   page: mathematical-functions
+- kind: code
+  what: "`regFun3` with equal slopes at both points, flatter and steeper than the line between them, and with a slope that falls all the way"
+  reference: "Cubics from their end values and slopes. The slope of the line follows the rule of the function."
+  test: TRANSFORMTest.Math.RegFun3_Slopes
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[5]", "unitTests.x[6]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "Derivative in time of `sigmoid`, in the step"
+  reference: "Derivative by hand"
+  test: TRANSFORMTest.Math.Derivatives_Joints
+  vars: ["unitTests.x[2]"]
+  unit: "1/s"
+  page: mathematical-functions
+- kind: code
+  what: "Derivative in time of the smooth maximum and minimum `quadratic` and `cubic`, from equal values on"
+  reference: "Derivative by hand"
+  test: TRANSFORMTest.Math.Derivatives_Joints
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  unit: "1/s"
+  page: mathematical-functions
+- kind: code
+  what: "Power 4.5, also near zero (`regExponent_cinterp`)"
+  reference: "By hand"
+  test: TRANSFORMTest.Math.Derivatives_Joints
+  vars: ["unitTests.x[7]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "The same: derivative in time"
+  reference: "Derivative by hand"
+  test: TRANSFORMTest.Math.Derivatives_Joints
+  vars: ["unitTests.x[8]"]
+  unit: "1/s"
+  page: mathematical-functions
 not_covered: |
-  - `regStep`, `smoothMax_quadratic` and `smoothMax_cubic`.
+  - `regStep`, and the values of `smoothMax_quadratic` and `smoothMax_cubic`.
   - The derivative of `spliceTanh`, and derivatives above the first.
   - The slope that `regFun3` chooses for its straight line: the source leaves it open, and the test only locks it against change.
 references:
@@ -96,7 +131,7 @@ references:
 | Only the step itself | `sigmoid` from 0 to 1; `smoothing_cosN` from 1 to 0 |
 | Larger or smaller one of two values | `smoothMax_...`, `smoothMin_...` with the endings `exponential`, `quadratic`, `cubic` and `splice` |
 | Hard limits on a value, with corners | `clamp` |
-| Flow from a pressure difference that changes its sign | `regRoot_cinterp` for the square root, `regExponent_cinterp` for a power above 0 and up to 3 |
+| Flow from a pressure difference that changes its sign | `regRoot_cinterp` for the square root, `regExponent_cinterp` for another power above 0 |
 | Curve between two points with given slopes that only rises or only falls | `regFun3` |
 
 The functions that end in `_der` are derivatives. Tools use them by themselves.
@@ -137,7 +172,7 @@ The minimum is $-\max(-x_1, -x_2)$, so it lies below by the same amount.
 
 $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z - 3}\, x^2\right) x$$
 
-`regRoot_cinterp` is the case $z = 1/2$. Its slope at zero is $1.25/\sqrt{\Delta x}$.
+`regRoot_cinterp` is the case $z = 1/2$. Its slope at zero is $1.25/\sqrt{\Delta x}$. With $z > 3$ the power itself is flat enough at zero and is used everywhere.
 
 ### Curve between two points
 
@@ -147,7 +182,7 @@ $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z -
 
 - **Both laws are calculated everywhere.** `neg` and `pos` need a finite value for every `x`, also far outside their own range.
 - **Laws that are far apart** at the middle of the change can make the result fall and rise again, although each law alone only rises.
-- **Widths must be greater than zero.** The functions do not check it. Only `regStep` takes 0 and then jumps.
+- **Widths must be greater than zero.** The functions do not check it. Only `regStep`, `spliceTanh` and the ending `splice` take 0 and then jump.
 - **Constant inputs.** Keep `deltax` of the two powers and `z` constant in time: their derivatives leave them out.
 - **`smoothMax_exponential` is never exact:** at a distance of `dx` it is still 0.5 % of `dx` too high. `smoothMax_splice` lies below the larger value beside the crossing. The minimum has the same errors with the opposite sign.
 - **`spliceCosN` and `smoothing_cosN`** take `n` from 1 to 4; another value stops the run with a message. The first `n` derivatives are continuous.

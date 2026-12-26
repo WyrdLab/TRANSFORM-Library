@@ -55,6 +55,30 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
 - kind: code
+  what: "`PartialLinearFluid`: derivatives of the density by temperature, pressure and enthalpy, and internal energy, for FLiNaK at 200 bar"
+  reference: "Differences of the density equation, and h − p/ρ, outside Modelica"
+  test: TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: fluid-properties
+- kind: code
+  what: "`PartialLinearFluid`: temperature rise of a tank that is heated and filled at constant pressure"
+  reference: "Energy balance, by hand"
+  test: TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives
+  vars: ["unitTests.x[6]"]
+  page: fluid-properties
+- kind: code
+  what: "`PartialLinearFluid`: expansion coefficient, compressibility, velocity of sound, heat capacity at constant volume and isentropic exponent, for FLiNaK at 200 bar"
+  reference: "Differences of the density equation and thermodynamic relations, outside Modelica"
+  test: TRANSFORMTest.Media.Fluids.LinearFluid_VelocityOfSound
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: fluid-properties
+- kind: code
+  what: "`TableBased` with `enthalpyOfT = false` at 300 bar: enthalpy, internal energy, and temperature from the enthalpy"
+  reference: "Integral of the straight lines, by hand"
+  test: TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: fluid-properties
+- kind: code
   what: "`TableBased`: density, enthalpy, and temperature from enthalpy and entropy, for a liquid whose tables are straight lines"
   reference: "Integrals of the straight lines, by hand"
   test: TRANSFORMTest.Media.Fluids.TableBased_States
@@ -67,10 +91,10 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[6]"]
   page: fluid-properties
 - kind: code
-  what: "`PartialSimpleMedium_other`: its seven property functions"
+  what: "`PartialSimpleMedium_other`: its nine property functions"
   reference: "Straight lines, by hand"
   test: TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties
-  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
   page: fluid-properties
 - kind: code
   what: "`PartialSimpleMedium_other`: temperature from enthalpy and from entropy, for a heat capacity that rises steeply"
@@ -127,11 +151,11 @@ Look first whether your liquid is among the [salts](Fluids/FLiBe/LinearFLiBe_pT.
 
 $$\rho = \rho_0 \left[1 - \beta (T - T_0) + \kappa (p - p_0)\right], \qquad h = h_0 + c_p (T - T_0) + \frac{1 - \beta T_0}{\rho_0}(p - p_0)$$
 
-$$s = s_0 + c_p \frac{T - T_0}{T} - \frac{\beta}{\rho_0}(p - p_0), \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}, \qquad a = \left(\kappa \rho - \frac{\beta^2 T}{c_p}\right)^{-1/2}$$
+$$s = s_0 + c_p \frac{T - T_0}{T} - \frac{\beta}{\rho_0}(p - p_0), \qquad c_v = c_p - \frac{T \beta^2 \rho_0}{\kappa \rho^2}, \qquad a = \left(\kappa \rho_0 - \frac{T}{c_p} \frac{\beta^2 \rho_0^2}{\rho^2}\right)^{-1/2}$$
 
-$a$ is the velocity of sound. The temperature follows from enthalpy or entropy without iteration.
+$a$ is the velocity of sound, and the internal energy is $h - p/\rho$. The temperature follows from enthalpy or entropy without iteration.
 
-**`TableBased`** fits one polynomial of degree `npol` to each table by least squares. $\ln \eta$ is fitted over $1/T$. Enthalpy and entropy are the integrals of $c_p$ and $c_p/T$.
+**`TableBased`** fits one polynomial of degree `npol` to each table by least squares. $\ln \eta$ is fitted over $1/T$. Enthalpy and entropy are the integrals of $c_p$ and $c_p/T$. `enthalpyOfT = false` adds the effect of the pressure on the enthalpy.
 
 **`PartialSimpleMedium_other`** gives density, heat capacity, viscosity, conductivity and velocity of sound as $a T + b$. The enthalpy is the integral of $c_p$, and the internal energy is equal to it.
 
@@ -196,5 +220,5 @@ The density is 1158.9 kg/m³, the enthalpy 132.29 kJ/kg and the Prandtl number 4
 ## Implementation
 
 - The state of `PartialLinearFluid` is pressure and temperature. A volume that takes them as state variables needs no iteration to find the temperature.
-- `constantJacobian = true` takes the derivatives of the density, and the temperature in $c_v$, at the reference state. All liquids of the library use `false`.
+- `constantJacobian = true` takes temperature and density in $c_v$ at the reference state. The derivatives of the density are constant in any case. All liquids of the library use `false`.
 - `TableBased` fits its polynomials once and not during the run.

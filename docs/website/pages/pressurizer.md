@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates pressure and level of a closed vessel with water below its steam. Liquid and vapor share one pressure, but each has its own temperature. Water can enter and leave at the bottom, steam at the top, with spray, heaters and heat to the wall.
 limit: The liquid has one temperature. Cold water that enters at the bottom counts as mixed at once with the hot water at the surface. If it stays below in your vessel, switch the exchange at the surface off.
 scope:
-  code: Energy of the spray, vessel shapes, static head
+  code: Energy of the spray, outflow, vessel shapes, static head, trace substances
   calculation: No refinement of the time step recorded
   validation: Water pushed into and drawn from a small steel tank
 none:
@@ -42,6 +42,24 @@ checks:
   scale: 100
   unit: "%"
   page: gravity
+- kind: code
+  what: "Pressure of a saturated vessel at 70 bar that gives off 150 kg of steam in 100 s, and of one that gives off 600 kg of water"
+  reference: Balances of mass and energy, solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Pressurizer_NoFlowReversal
+  result: "61.012 and 68.153 bar, 61.012 and 68.154 bar by the balances."
+  page: pressurizer-spray
+- kind: code
+  what: "Trace substance in liquid and vapor of all three models, with water, spray or steam that flows in or out"
+  reference: Mixing by hand, and balances solved outside Modelica
+  test: TRANSFORMTest.Fluid.Volumes.Pressurizer_Trace
+  result: "Within 0.05 %."
+  page: trace-substances
+- kind: code
+  what: "Wall temperature in `Pressurizer_withWall`: its start, and a wall that is heated and gives nothing to the fluid"
+  reference: Saturation temperature, and one heat capacity by hand
+  test: TRANSFORMTest.Fluid.Volumes.Pressurizer_WallStart
+  result: "Start 558.98 K, 558.98 K by IAPWS-IF97. After 400 s the heated wall is at 501.28 K, 501.28 K by hand."
+  page: pressurizer-spray
 - kind: validation
   what: "Pressure while cold water is pushed into a steel tank of 1.14 m at 7 bar. The measured pressure rises by 1.53 bar."
   reference: Measured pressure [Kim1984], read from the figures of [Takasuo2006]
@@ -67,7 +85,7 @@ checks:
 not_covered: |
   - A vessel of the size and pressure of a power plant.
   - Exchange at the liquid surface, the heaters, and flow that reverses at the spray port.
-  - `Pressurizer_withWall` and `Pressurizer_Simple`: no result of either has been compared with a reference.
+  - Pressure and level of `Pressurizer_withWall` and `Pressurizer_Simple`.
 references:
 - {key: Kim1984, text: "S. Kim. *An Experimental and Analytical Model of a PWR Pressurizer During Transients.* Thesis, Massachusetts Institute of Technology, 1984. As cited in the next reference."}
 - {key: Takasuo2006, text: "E. Takasuo. *Modeling of Pressurizer Using APROS and TRACE Thermal Hydraulic Codes.* VTT Tiedotteita 2339, Espoo, 2006. Section 3.2, Figures 49 and 51. [Report](https://publications.vtt.fi/pdf/tiedotteet/2006/T2339.pdf)"}
@@ -112,8 +130,8 @@ The pressure at `surgePort` is $p$ plus the weight of the liquid up to the level
 - **Spray acts at once.** Subcooled spray reaches the boiling point as it enters, without a delay for the fall of the drops. Two-phase spray splits into liquid and vapor, and superheated spray joins the vapor.
 - **Flat ends take no heat.** The wall area is that of the side and of round caps. In `Integral`, the wall of the lower cylinder does not count either.
 - **A vessel that runs full:** the pressure rises steeply until the run stops at the limit of the steam tables. The shapes with a round top also stop with a message when there is more liquid than volume.
-- **One pure two-phase fluid,** without trace substances.
-- **`Pressurizer_Simple`** holds only while its share of vapor `alphaV` is between 0 and 1. Its two ports are at the pressure of the vessel, without the weight of the liquid.
+- **One pure two-phase fluid.** Trace substances pass between the regions with the bubbles, the drops and the condensed steam: nothing stays behind in evaporating water. In `Pressurizer_Simple` they are mixed evenly over liquid and vapor.
+- **`Pressurizer_Simple`** stops with a message when the vessel is full of liquid or has none. Its two ports are at the pressure of the vessel, without the weight of the liquid.
 
 ## Use
 
@@ -139,7 +157,8 @@ Every closure model has to be chosen. They are in `Fluid.Volumes.BaseClasses.Bas
 - **Heaters:** connect a heat source to `liquidHeater`.
 - **Closed ports:** leave `sprayPort` or `steamPort` open when it carries no flow.
 - **Defaults of the start** come from `inner TRANSFORM.Fluid.System system`. Set `p_start` and `Vfrac_liquid_start`, and `energyDynamics` and `massDynamics` to `FixedInitial`. Both regions then start at the boiling point.
-- **`Pressurizer_withWall`:** set the start temperature of the wall with `Capacitance_wall(T(start=600, fixed=true))`. Otherwise it starts near 20 °C and cools the steam. The steam port is `reliefPort`, and `heatTransfer_wall` is the outside of the wall.
+- **`Pressurizer_withWall`:** the wall starts at `T_wall_start`, the boiling point unless you set it. The steam port is `reliefPort`, and `heatTransfer_wall` is the outside of the wall.
+- **Trace substances** start at 0. Set `C_liquid_start` and `C_vapor_start`, in `Pressurizer_Simple` `C_start`.
 - **`Pressurizer_Simple`** has no closure models. Set `V_total`, `p_start` and the share of vapor `alphaV_start`, and give the heaters with `Q_heaters`.
 
 ## Example

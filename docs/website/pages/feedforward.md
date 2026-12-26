@@ -37,9 +37,21 @@ checks:
   test: TRANSFORMTest.Controls.FeedForward_Inverse
   vars: ["unitTests.x[2]"]
   page: pid-controllers
+- kind: code
+  what: "Speed of a third pump with `explicitCalculation = false`, from rest without flow and pressure rise"
+  reference: "The same equations, solved outside Modelica"
+  test: TRANSFORMTest.Controls.FeedForward_Inverse
+  vars: ["unitTests.x[6]"]
+  page: pid-controllers
+- kind: code
+  what: "Opening found from the flow of a `ValveIncompressible` with a Cv value, opening from 0.35 to 0.95"
+  reference: "Opening given to the valve"
+  test: TRANSFORMTest.Controls.FeedForward_Inverse
+  vars: ["unitTests.x[5]"]
+  page: pid-controllers
 not_covered: |
-  - Flow coefficients given as Av or Cv.
-  - A valve near zero pressure drop, and the agreement with the valve model itself.
+  - A flow coefficient given as Av.
+  - A valve near zero pressure drop.
   - The use together with a controller.
 ---
 ## Choosing
@@ -72,9 +84,9 @@ For $z$ much larger than $b$ this is $\dot m = f(o)\, A_v \sqrt{\rho\, \Delta p}
 ## Assumptions and limits
 
 - **Steady state.** Inertia of the pump, a slow valve and the filling of volumes are not included.
-- **Head curve as a parabola.** With more than three points it does not pass through all of them. With fewer than three different flows the parabola is not determined, and the model gives a speed without a message.
+- **Head curve as a parabola.** With more than three points it does not pass through all of them. With fewer than three different flows the parabola is not determined: the speed means nothing, and a warning says so.
 - **Small pressure drop over the valve.** The factor $f(o)$ is too large by $\sqrt{1 + b/|z|}$. For a linear valve the opening is then 0.5 % too large at the nominal pressure drop, 5 % at a tenth of it and 41 % at a hundredth. Set `b` smaller if you need this range. At a pressure drop of 0 no opening is determined, and the run fails.
-- **No speed exists** for some points with a negative pressure rise. The run then stops with a numerical error.
+- **No speed exists** for some points with a negative pressure rise. The run then stops with a message.
 - **Liquids.** The density at the inlet stands for the whole device. Boiling and choked flow in a valve are not included.
 
 ## Use
@@ -92,7 +104,6 @@ For $z$ much larger than $b$ this is $\dot m = f(o)\, A_v \sqrt{\rho\, \Delta p}
 - Always give `q_nom`, `head_nom` and `omega_RPM_nom`, with a point at zero flow and points on both sides of your operating range. The defaults belong to a small pump of 1 kg/s.
 - For the valve use the data and the `valveCharacteristic` of the [control valve](../../Fluid/Valves/ValveIncompressible.html). `CvData` chooses between `Av`, `Kv`, `Cv` and the nominal point.
 - With the nominal point (default), `m_flow_nom` is the flow of the **fully open** valve at `dp_nom`. If the valve has an `opening_nominal` below 1, this is more than its nominal flow. With the default `m_flow_nom = 0` the valve passes nothing and the run fails.
-- Keep `explicitCalculation = true`. Otherwise the tool solves the equation from a start value and can find the smaller solution.
 
 ### Together with a controller
 

@@ -8,7 +8,7 @@ const n=[1167.0521452767,-724213.16703206,-17.073846940092,12020.82470247,-32325
 const ps=T=>{const v=T+n[8]/(T-n[9]),A=v*v+n[0]*v+n[1],B=n[2]*v*v+n[3]*v+n[4],C=n[5]*v*v+n[6]*v+n[7];return 1e6*Math.pow(2*C/(-B+Math.sqrt(B*B-4*A*C)),4)};
 const mu=T=>{const t=T-273.15,d=20-t;return 1.002e-3*Math.pow(10,d/(t+96)*(1.2364-1.37e-3*d+5.7e-6*d*d))},lam=T=>{const s=T/298.15;return .6065*(-1.48445+4.12292*s-1.63866*s*s)};
 const cp=4180,N=1800,L=5,ri=.008,ro=.01,Ai=N*2*Math.PI*ri*L,Ao=N*2*Math.PI*ro*L,Rw=.002/(62.25*(Ai+Ao)/2),Tin=293.15;
-const alp=(G,T)=>{const d=2*ri,Re=G*d/mu(T),Pr=mu(T)*cp/lam(T),x=Math.pow(1.8*Math.log10(Re)-1.5,-2)/8;return x*Re*Pr/(1+12.7*Math.sqrt(x)*(Math.pow(Pr,2/3)-1))*lam(T)/d};
+const alp=(G,T)=>{const d=2*ri,Re=G*d/mu(T),Pr=mu(T)*cp/lam(T),x=Math.pow(1.8*Math.log10(Re)-1.5,-2)/8;return x*Re*Pr/(1+12.7*Math.sqrt(x)*(Math.pow(Pr,2/3)-1))*(1+Math.pow(2*d/L,2/3)/3)*lam(T)/d};
 const calc=(m,ao,mixed)=>{const G=m/(N*Math.PI*ri*ri);let Ts=320,Tf=310,Q,dT,ai,Tw,fl;for(let i=0;i<60;i++){Q=10*(2.3e6-4181*(Ts-273.15));dT=Q/(m*cp);ai=alp(G,Tf);const R=Rw/2+1/(ai*Ai);if(mixed){fl=Tin+dT;Tw=fl+Q*R}else{Tw=Tin+dT/(1-Math.exp(-dT/(Q*R)));fl=Tw-Q*R}Tf=fl+.5*Q/(ai*Ai);Ts=Tw+Q*(Rw/2+1/(ao*Ao))}
  return{T:Ts,p:ps(Ts),Ta:Tin+dT/(1-Math.exp(-dT/(Q*(Rw+1/(ai*Ai)+1/(ao*Ao))))),dT}};window.condenserFigure=calc;
 function draw(){const m=+$('cpM').value,ao=+$('cpA').value,a=calc(m,ao,true),b=calc(m,ao,false),pa=ps(b.Ta),s=box('cpv',210,270),x0=s?6:230,w=s?290:440,sc=w/20000;

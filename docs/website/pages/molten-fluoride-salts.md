@@ -72,6 +72,30 @@ checks:
   test: TRANSFORMTest.Media.Fluids.MolarMasses
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
+- kind: code
+  what: "Derivatives of the density and internal energy of FLiNaK at 200 bar, 700 to 1100 K"
+  reference: "Differences of the density equation, and h − p/ρ, outside Modelica"
+  test: TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: fluid-properties
+- kind: code
+  what: "Velocity of sound and heat capacity at constant volume of FLiNaK at 200 bar, 700 to 1100 K"
+  reference: "Thermodynamic relations, outside Modelica"
+  test: TRANSFORMTest.Media.Fluids.LinearFluid_VelocityOfSound
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  page: fluid-properties
+- kind: code
+  what: "Temperature of a volume of `ConstantPropertyLiquidFLiBe` or `ConstantPropertyLiquidNaFNaBF4` that is heated, and of FLiBe with a flow through it"
+  reference: "Energy balance, by hand"
+  test: TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat
+  vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[5]"]
+  page: fluid-properties
+- kind: code
+  what: "The same two liquids in a volume without a start temperature: they start at 950 and 813 K"
+  reference: "Energy balance, by hand"
+  test: TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: fluid-properties
 not_covered: |
   - Measurements.
   - Density and Prandtl number against the sources below 800 K and above 860 K.
@@ -113,7 +137,7 @@ $$h = h_0 + c_p (T - T_0) + \frac{1 - \beta T_0}{\rho_0}(p - p_0)$$
 
 $T_0$ = 800 K (`reference_T`) and $p_0$ = 1 bar (`reference_p`). The density $\rho_0$ and the heat capacity $c_p$ are taken from the functions of the salt at $T_0$. $\beta$ is `beta_const`, the thermal expansion; $\kappa$ is `kappa_const`, the compressibility. $h_0 = c_p (T_0 - 273.15\,\mathrm{K})$, so the enthalpy is zero at 0 °C and 1 bar. The heat capacity at constant volume follows from the others:
 
-$$c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
+$$c_v = c_p - \frac{T \beta^2 \rho_0}{\kappa \rho^2}$$
 
 The functions of the salts, with $T$ in kelvin and $\vartheta$ in °C:
 
@@ -157,7 +181,7 @@ The functions of the salts, with $T$ in kelvin and $\vartheta$ in °C:
 ## Use
 
 - Redeclare the medium of every component of a circuit with the same package: `redeclare package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT`.
-- **Start values:** set the start temperatures of the components. The default of the linear packages is 800 K.
+- **Start values:** set the start temperatures of the components. The default is 800 K for the linear packages, 950 K for `ConstantPropertyLiquidFLiBe` and 813 K for `ConstantPropertyLiquidNaFNaBF4`.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. The salts expand by 2 to 3.4 % per 100 K, and a circuit that is full cannot take it up.
 - **Frozen salt:** no component tells you. Compare the lowest temperature of the circuit with the table above.
 - **Trace substances:** name them with `extraPropertiesNames` where you declare the package, for example `package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT(extraPropertiesNames={"Tritium"})`.

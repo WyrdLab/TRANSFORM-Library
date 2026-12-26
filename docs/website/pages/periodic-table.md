@@ -5,7 +5,7 @@ kind: function
 summary: These functions calculate the molar mass of a substance from its chemical formula, or of a mixture from formulas and mole fractions. A table and one record for each element hold the atomic number, the name and the molar mass.
 limit: The molar masses are those of the elements as found in nature. They do not hold for enriched uranium, separated lithium-7 or heavy water.
 scope:
-  code: One mixture of gases and one of salts
+  code: Two mixtures, formulas, 20 elements
 none:
 not_applicable:
   calculation: The functions add molar masses. Nothing is divided in space or time.
@@ -23,11 +23,31 @@ checks:
   test: TRANSFORMTest.Utilities.MolarMass_Mixtures
   vars: ["unitTests.x[2]"]
   page: utilities-and-sensors
+- kind: code
+  what: "Mass of an amount of substance from formulas with a number before Eu and Er, and with numbers of two digits"
+  reference: "Standard atomic weights, by hand"
+  test: TRANSFORMTest.PeriodicTable.MolarMass_Formulas
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: utilities-and-sensors
+- kind: code
+  what: "Mass of an amount of zinc and of lead"
+  reference: "Standard atomic weights"
+  test: TRANSFORMTest.PeriodicTable.MolarMass_Formulas
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: utilities-and-sensors
+- kind: code
+  what: "Molar mass of 20 elements from hydrogen to uranium"
+  reference: "Isotope masses and abundances of NIST; standard atomic weight for Th and U"
+  test: TRANSFORMTest.PeriodicTable.Elements_AtomicWeights
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]", "unitTests.x[10]", "unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]", "unitTests.x[14]", "unitTests.x[15]", "unitTests.x[16]", "unitTests.x[17]", "unitTests.x[18]", "unitTests.x[19]", "unitTests.x[20]"]
+  page: solid-properties
 not_covered: |
-  - The molar mass of each element by itself. Most elements are in neither mixture.
+  - The molar masses of the other elements.
   - The messages for a wrong formula and for mole fractions that do not add up to 1.
 references:
 - {key: Baum2009, text: "E. M. Baum, M. C. Ernesti, H. D. Knox, T. R. Miller, A. M. Watson. *Nuclides and Isotopes: Chart of the Nuclides*, 17th edition. Bechtel Marine Propulsion Corporation, 2009. Inside cover."}
+- {key: CIAAW, text: "Commission on Isotopic Abundances and Atomic Weights. *Standard atomic weights*, 2021. [ciaaw.org](https://www.ciaaw.org/atomic-weights.htm)"}
+- {key: Wieser2006, text: "M. E. Wieser. *Atomic weights of the elements 2005 (IUPAC Technical Report).* Pure and Applied Chemistry 78, 2051-2066, 2006. [doi:10.1351/pac200678112051](https://doi.org/10.1351/pac200678112051)"}
 ---
 ## Choosing
 
@@ -42,17 +62,18 @@ references:
 
 $$M = \sum_k n_k\, M_k, \qquad M_{mix} = \sum_i x_i\, M_i$$
 
-$n_k$ is the number of atoms of element $k$ in the formula, $M_k$ its molar mass in the table, and $x_i$ the mole fraction of substance $i$. The table is from [Baum2009]. All molar masses are in kg/mol.
+$n_k$ is the number of atoms of element $k$ in the formula, $M_k$ its molar mass in the table, and $x_i$ the mole fraction of substance $i$. The table of elements is from [Baum2009]. The molar masses are the standard atomic weights of 2005 [Wieser2006], and for Zn, Ge, Se and Mo those of 2021 [CIAAW]. All are in kg/mol.
 
 ## Assumptions and limits
 
 | Case | What happens |
 | --- | --- |
 | Elements without a standard atomic weight: Tc, Pm, Po to Ac, and Np to Cn | The functions stop with a message. In the table and in the records, `MM` is the placeholder 999 kg/mol. |
-| Parentheses, spaces between elements, charges, or numbers that are not whole, as in `Ca(OH)2` or `UO2.02` | Stop with a message |
+| Parentheses, charges, or numbers that are not whole, as in `Ca(OH)2` or `UO2.02` | Stop with a message |
 | Isotopes | `D` and `T` stop with a message. `U235` is read as 235 atoms of uranium, without a message. |
-| Mole fractions that do not add up to 1 within 10<sup>-10</sup> | Stop with a message. A single negative fraction does not stop them. |
-| An empty formula | 0 kg/mol, without a message |
+| Mole fractions that do not add up to 1 within 10<sup>-10</sup> | Stop with a message. So does a negative fraction. |
+| An empty formula, or the number 0 after an element | Counts as no atom, without a message |
+| A mole fraction below 10<sup>-10</sup> | The substance is left out, and its formula is not read |
 
 ## Use
 

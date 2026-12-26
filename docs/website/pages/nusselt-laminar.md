@@ -36,6 +36,18 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt
   vars: ["unitTests.x[6]"]
   page: single-phase-nusselt
+- kind: code
+  what: "Round pipe with a negative Reynolds number, −200 to −2000, Prandtl numbers 5 and 7, at constant wall temperature and at constant heat flux"
+  reference: The formulas with the size of the Reynolds number, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Nusselt_PipesAndDuctsLimits
+  result: Within 0.0001 %
+  page: single-phase-nusselt
+- kind: code
+  what: "Rectangular ducts given by the longer over the shorter side, 1.25 to 8, both wall conditions"
+  reference: The formulas, calculated outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Nusselt_PipesAndDuctsLimits
+  result: Within 0.0001 %
+  page: single-phase-nusselt
 not_covered: |
   - Measurements.
   - The first diameters behind the start of heating, by an automatic test.
@@ -67,7 +79,7 @@ Far from the start they reach 3.66 and 4.354.
 
 ### Rectangular duct
 
-With the ratio $a$ of the shorter to the longer side, `AR` [Nellis2009]:
+With the ratio $a$ of the shorter to the longer side [Nellis2009]. `AR` can be given either way: a value above 1 counts as its inverse, so 4 is the same as 0.25.
 
 $$Nu_T = 7.541\,(1 - 2.610 a + 4.970 a^2 - 5.119 a^3 + 2.702 a^4 - 0.548 a^5)$$
 
@@ -79,10 +91,10 @@ The length in $Nu$ is the hydraulic diameter, four times the cross section over 
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Reynolds number | 0 to about 2300 | Above, the formulas go on, without a warning. A negative value gives a wrong number, which can be negative: use the size of the flow |
+| Reynolds number | 0 to about 2300, in either direction | Above, the formulas go on, without a warning. The sign does not matter |
 | Prandtl number, round pipe | 0.1 to 1000 | The formula goes on, without a warning |
 | Distance `x` | Above 0 | At 0 the run stops with a division by zero |
-| Ratio of the sides `AR` | 0 to 1 | No meaning, and no message. With 4 in place of 1/4 the result is −958 |
+| Ratio of the sides `AR` | 0 (parallel plates) or more | A negative value stops the run with a message |
 
 - **Developed velocity:** the velocity profile is developed where heating starts. If both start at the inlet of the pipe, the heat transfer there is higher.
 - **Error of the fit:** against a numerical solution of the energy equation, made for this page, the round pipe is up to 6 % too high at constant wall temperature. At constant heat flux it is between 4 % too low and 3 % too high.

@@ -41,6 +41,12 @@ checks:
   test: TRANSFORMTest.Fluid.TraceSubstances.Separators_StoppedCarrier
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: trace-substances
+- kind: code
+  what: "`TraceSeparator` without `port_sepFluid`: concentrations in the fluid and in the carrier"
+  reference: "Balance of each substance, by hand"
+  test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  page: adsorber-beds
 not_covered: |
   - Reverse flow, for which the models are not made.
 ---
@@ -71,19 +77,18 @@ Enthalpy and composition of each fluid do not change, and neither does the press
 
 ## Assumptions and limits
 
-- **Design direction only.** Both fluids must enter at `port_a` and `port_a_carrier`. The concentrations have no meaning in reverse flow.
+- **Design direction only.** Both fluids must enter at `port_a` and `port_a_carrier`. In reverse flow the concentrations have no meaning, and a warning says so.
 - **No heat** passes between the two fluids, and neither loses pressure.
 - **The carrier does not get heavier.** A trace substance has no mass of its own. If you remove much of a fluid, model it as a component of a mixture.
-- **The share is not checked.** Keep `eta` between 0 and 1; above 1 the concentration in the fluid becomes negative.
 - **Little or no carrier flow.** Below `m_flow_small_carrier` ($10^{-9}$ kg/s) less than `eta` goes over, and nothing at rest. What is not taken over stays in the fluid.
 
 ## Use
 
-- **`SimpleSeparator`:** `eta` has one value for each trace substance of the medium.
+- **`SimpleSeparator`:** `eta` has one value for each trace substance of the medium. In both models it must lie between 0 and 1, or the run stops with a message.
 - **`TraceSeparator`:** `iSep` lists the numbers of the substances to remove, in the order of `extraPropertiesNames` of `Medium`, each only once. `eta` and `iCar` have one entry for each of them; `iCar` holds the number the substance has in `Medium_carrier`. Two entries of `iCar` may be equal: the amounts are added.
 - **Set `iSep`.** The default is `{2,3}`. By default all of the listed substances are removed (`eta` = 1).
 - **Both media count amounts the same way.** If one counts atoms and the other moles, the amounts in the carrier are wrong.
-- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Keep it between zero and the flow that enters, also while the flow stops: the model does not check this. Connect this port also when the flow is zero, for example to a pressure boundary. Otherwise the model does not translate.
+- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Keep it between zero and the flow that enters, also while the flow stops; outside this range a warning comes. If nothing is drawn off, set `use_port_sepFluid = false`: the port then disappears. A port that is shown must be connected.
 
 ## Example
 

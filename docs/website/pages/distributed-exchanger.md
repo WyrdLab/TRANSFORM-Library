@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates pressure, flow and temperature of two fluids on both sides of a wall, and the temperature of the wall, in volumes along the flow. The two fluids flow in the same or in opposite directions. It is made for a known geometry, in steady state and in transients.
 limit: Choose a heat transfer model for both sides. By default each side of the wall is as hot as the fluid, and the heat flow is then too high without a message.
 scope:
-  code: Heat flow, heat stored in the wall, plates and round tubes
+  code: Heat flow, heat stored in the wall, trace substances through the wall, plates and round tubes
   calculation: No refinement of the volumes recorded
   validation: No measurement of a heat exchanger compared yet
 none:
@@ -48,10 +48,27 @@ checks:
   test: TRANSFORMTest.HeatExchangers.PlateWall_Layouts
   vars: ["unitTests.x[1]"]
   page: plate-heat-exchanger-channels
+- kind: code
+  what: "Heat flow of `GenericDistributed_HX` with one node in the wall of round tubes, two volumes"
+  reference: Heat balance of the volumes with the exact resistance of the tube wall
+  test: TRANSFORMTest.HeatExchangers.Distributed_TwoSurfaces
+  vars: ["unitTests.x[1]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Two trace substances that pass through the wall of `GenericDistributed_HX_withMass`: concentration at both outlets"
+  reference: Balances of the same volumes
+  test: TRANSFORMTest.HeatExchangers.Distributed_TwoSurfaces
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: plate-heat-exchanger-channels
+- kind: code
+  what: "Heat flow and temperatures with tubes whose diameter and volumes change along the length, counter and parallel flow"
+  reference: Heat balance of the volumes, solved outside Modelica
+  test: TRANSFORMTest.HeatExchangers.UnequalVolumes_Areas
+  result: "Within 0.02 %."
+  page: flow-path-shapes
 not_covered: |
   - Measurements of a heat exchanger, steady or in a transient.
   - The course of a transient. The tests compare steady states, and the heat stored on the way to them.
-  - Trace substances that pass through the wall of `GenericDistributed_HX_withMass`.
   - Boiling or condensing on either side.
 references:
 - {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
@@ -100,7 +117,7 @@ The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed t
 
 1. **Geometry:** choose a [shape](../Fluid/ClosureRelations/Geometry/Models/DistributedVolume_1D/HeatExchanger/StraightPipeHX.html). Nothing checks that the two sides fit together.
 2. **Heat transfer on both sides:** the default, `Ideal`, has no resistance between fluid and wall. In the example below it gives 2.3 times the heat flow.
-3. **Nodes of the wall,** not for `GenericDistributed_HX_Rwall`: set `nR` to 2 or more in the geometry. With the default, 1, and coefficients on both sides, the model is not translated; the message speaks of `nVs[1]` of the wall. With 2 nodes the wall conducts 0.4 % too well if it is a quarter of the inner radius thick, and 4 % if it is as thick as the radius. More nodes reduce this.
+3. **Nodes of the wall,** not for `GenericDistributed_HX_Rwall`: the default of `nR` in the geometry, 1, is for thin walls. If the wall is a quarter of the inner radius thick, it conducts 0.8 % too little with 1 node and 0.4 % too much with 2. If it is as thick as the radius, it is 8 % too little and 4 % too much. More nodes reduce this.
 
 | Side | Heat transfer | Flow model |
 | --- | --- | --- |
@@ -130,8 +147,8 @@ $UA$ is the conductance of the whole exchanger, the inverse of the sum of the th
 
 ### Flow direction
 
-- `counterCurrent = true` (default) is counter flow when both sides flow from `port_a` to `port_b`. If one side flows backward, it becomes parallel flow.
-- Values for each volume, such as the lengths in `GenericHX` or `heatPorts_addShell`, count from `port_a` of their own side. In counter flow, list the lengths of the shell in the opposite order of those of the tubes, and give the areas `surfaceAreas_shell` in that order too.
+- `counterCurrent = true` (default) is counter flow when both sides flow from `port_a` to `port_b`. If one side flows backward, it becomes parallel flow. With `allowFlowReversal_shell` or `allowFlowReversal_tube` = false, the run stops with a message when that side flows backward.
+- Values for each volume, such as the lengths in `GenericHX` or `heatPorts_addShell`, count from `port_a` of their own side. In counter flow, list the lengths of the shell in the opposite order of those of the tubes.
 - By default `port_a` gives a pressure and `port_b` a flow, on both sides. The [page of the pipe](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html#connections) says what to connect to them.
 
 ### Start

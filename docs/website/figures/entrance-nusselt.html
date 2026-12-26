@@ -7,7 +7,7 @@
 const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
 const spl=(p,n,x,d)=>x>=d?p:x<=-d?n:n+(p-n)*(1+Math.tanh(Math.tan(Math.PI/2*x/d)))/2,lg=Math.log10;
 const lam=(R,P,z)=>Math.cbrt(3.66**3+.7**3+(1.077*Math.cbrt(R*P/z)-.7)**3);
-const tur=(R,P,z,k)=>{R=Math.max(2300,R);if(k<.09/20){const X=(1.8*lg(R)-1.5)**-2;return .125*X*R*P/(1+12.7*Math.sqrt(.125*X)*(P**(2/3)-1))}const X=(-2*lg(2*k/7.54-5.02/R*lg(2*k/7.54+13/R)))**-2;return .125*X*(R-1000)*P/(1+12.7*Math.sqrt(.125*X)*(P**(2/3)-1))*(1+z**(-2/3)/3)};
+const tur=(R,P,z,k)=>{R=Math.max(2300,R);if(k<.09/20){const X=(1.8*lg(R)-1.5)**-2;return .125*X*R*P/(1+12.7*Math.sqrt(.125*X)*(P**(2/3)-1))*(1+z**(-2/3)/3)}const X=(-2*lg(2*k/7.54-5.02/R*lg(2*k/7.54+13/R)))**-2;return .125*X*(R-1000)*P/(1+12.7*Math.sqrt(.125*X)*(P**(2/3)-1))*(1+z**(-2/3)/3)};
 const nu=(R,P,z,k)=>spl(tur(R,P,z,k),lam(R,P,z),R-3150,850);window.localNusselt=nu;
 let k=.025/20;const n3=x=>x<100?x.toPrecision(2):Math.round(+x.toPrecision(3)).toString().replace(/\B(?=(\d{3})+$)/g,x>=10000?'\u00a0':'');
 function draw(){const R=10**+$('enE').value,P=10**+$('enP').value,s=box('env',300,290),W=s?352:748,H=s?238:250,L=s?48:60,X=z=>L+(lg(z)+.3)/2.6*(W-L),v1=nu(R,P,.5,k),v2=nu(R,P,200,k),top=Math.ceil(lg(v1*1.05)*4)/4,bot=Math.min(.5,top-1),Y=v=>H-(lg(v)-bot)/(top-bot)*(H-28);
@@ -16,7 +16,7 @@ function draw(){const R=10**+$('enE').value,P=10**+$('enP').value,s=box('env',30
  let d='';for(let i=0;i<=200;i++){const z=10**(-.3+2.6*i/200);d+=(d?'L':'M')+X(z).toFixed(1)+' '+Y(nu(R,P,z,k)).toFixed(1)}
  o+=`<path d="${d}" fill="none" stroke="var(--model)" stroke-width="3"/><text x="${L+4}" y="16">Nusselt number</text><text x="${((L+W)/2).toFixed(0)}" y="${H+42}" text-anchor="middle">Distance from the inlet, in diameters</text>`;
  $('env').innerHTML=o;$('enEO').textContent=n3(R);$('enPO').textContent=n3(P);const f=v=>v<100?v.toPrecision(3):v.toFixed(0);
- $('enO').innerHTML=`${R<=2300?'Laminar':R<4000?'Joining curve':'Turbulent'}: <b>${f(nu(R,P,1,k))}</b> one diameter from the inlet, <b>${f(nu(R,P,100,k))}</b> after 100 diameters.${R>=4000&&k<.0045?' The equation for smooth walls has no inlet effect.':''}`}
+ $('enO').innerHTML=`${R<=2300?'Laminar':R<4000?'Joining curve':'Turbulent'}: <b>${f(nu(R,P,1,k))}</b> one diameter from the inlet, <b>${f(nu(R,P,100,k))}</b> after 100 diameters.`}
 const set=r=>{k=r?.2/20:.025/20;$('enR').setAttribute('aria-pressed',r);$('enS').setAttribute('aria-pressed',!r);draw()};$('enR').onclick=()=>set(true);$('enS').onclick=()=>set(false);$('enE').oninput=$('enP').oninput=draw;small.addEventListener('change',draw);draw();
 }
 </script>

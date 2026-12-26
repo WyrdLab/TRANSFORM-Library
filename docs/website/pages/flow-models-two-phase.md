@@ -35,9 +35,21 @@ checks:
   test: TRANSFORMTest.Fluid.ClosureRelations.TwoPhaseFriction_StartOfBoiling
   vars: ["unitTests.x[1]", "unitTests.x[3]"]
   page: pipe-flow-models
+- kind: code
+  what: "Friction and static head between cold and warm water, 0.2 kg/s up to 0.16 kg/s down, `continuousFlowReversal = true`, both models"
+  reference: Swamee-Jain and the weight of the water, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd
+  result: "Within 0.01 %"
+  page: pipe-flow-models
+- kind: code
+  what: "Mass and energy held in a pipe at 70 bar with a slip ratio of 2, `use_slipMass = true`"
+  reference: Energy balance of each volume and saturated water of IAPWS-IF97, by hand
+  test: TRANSFORMTest.Fluid.Pipes.SlipRatio_HeldMass
+  result: "3.907 kg and 5.046 MJ, within 0.01 %"
+  page: pipe-energy-work
 not_covered: |
   - Measured pressure drop of a two-phase flow.
-  - Static head of a mixture; all comparisons are for horizontal pipes.
+  - Static head of a mixture. The comparisons with a mixture are for horizontal pipes.
   - `TwoPhaseFrictionMultiplier` as a function.
   - The pressure drop from the change of velocity while the fluid boils.
   - Two-phase flow that turns around during a run.
@@ -89,7 +101,7 @@ Set `FlowModel` of the pipe to `TwoPhase_Developed_2Region_NumStable`. The defau
 
 ### Heated and cooled pipes
 
-Where the quality changes along the pipe, set `use_I_flows = true` in the flow model and `useInnerPortProperties = true` in the pipe (both tab Advanced). Without the second, the density at the outlet follows from the enthalpy that would flow back from the next component, and the result can be far off. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 18.1 kPa with both settings.
+Where the quality changes along the pipe, set `use_I_flows = true` in the flow model and `momentumDynamics = FixedInitial` in the pipe. With a steady momentum balance, a start whose pressures drive flow in at both ends has no solution, and the run stops in the first moments. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 18.1 kPa with these settings.
 
 ### Multiplier
 
@@ -97,7 +109,7 @@ Multiply friction calculated with the density and viscosity of the **liquid** by
 
 ### Slip
 
-To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction. Loss coefficients do not change.
+To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction. Loss coefficients do not change. Also set `use_slipMass = true` in the pipe, so that its volumes hold the heavier mixture; without it the run gives a warning.
 
 ### Slow or reversing flow
 

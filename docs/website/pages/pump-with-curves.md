@@ -5,7 +5,7 @@ kind: component
 summary: These models calculate a centrifugal pump in normal running from the curves of its data sheet. The head follows from the flow, and the affinity laws scale the curves to other speeds and impeller diameters. The pump holds a set point or follows a shaft.
 limit: For normal pumping of liquids. Below 5 % of the nominal speed and in reverse flow, a warning says that the results are not those of a real pump.
 scope:
-  code: Head and power curves, affinity laws, start from rest
+  code: Head and power curves, affinity laws, start, trip and stop
   calculation: No refinement of the time step recorded
   validation: No measurement of a real pump compared yet
 none:
@@ -54,9 +54,36 @@ checks:
   test: TRANSFORMTest.Fluid.Machines.Pump_StartInFlow
   vars: ["unitTests.x[1]", "unitTests.x[5]"]
   page: pump-energy-balance
+- kind: code
+  level: system
+  what: "Speed of Pump_wShaft after a motor trip against 1.5 bar, efficiency 0.8, back pressure 1000 Pa higher from 100 s on"
+  reference: Balances of shaft and flow, integrated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_TripAtRest
+  vars: ["unitTests.x[1]"]
+  page: pump-energy-balance
+- kind: code
+  what: "Flow of Pump past the ends of its head curve while the speed falls to zero, against 12 m and with 9 m of head. Flows up to 50 l/s"
+  reference: Straight line and flow resistance, calculated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_FlowPastCurve
+  vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  unit: l/s
+  page: pump-flow-curve-check-valve
+- kind: code
+  what: "Temperature of water driven backward through Pump at rest with 50 bar of loss"
+  reference: Water throttled at constant enthalpy, IAPWS-95
+  test: TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest
+  vars: ["unitTests.x[1]"]
+  unit: K
+  page: pump-energy-balance
+- kind: code
+  what: "Shaft power and power taken by the water in Pump_wShaft, up to 10 % of the nominal speed in both directions of rotation, reverse flow"
+  reference: Head curve, efficiency and the equations of this page by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest
+  vars: ["unitTests.x[3]", "unitTests.x[5]", "unitTests.x[9]", "unitTests.x[11]", "unitTests.x[12]", "unitTests.x[13]"]
+  page: pump-energy-balance
 not_covered: |
   - Measurements of a real pump.
-  - Shaft power in reverse flow, and a shaft that turns backward.
+  - A shaft that turns backward at more than 10 % of the nominal speed.
   - A volume (`V` above 0) with balances that start in steady state.
   - Media with several substances.
 ---
@@ -77,19 +104,24 @@ $$\dot V = \frac{\dot m}{\rho_b}, \qquad p_b - p_a = \rho_b\, g\, H(\dot V, N, D
 
 $\rho_b$ is the density at the pressure of `port_b` and the enthalpy of the fluid in the pump. $\dot m$ is the flow of one pump.
 
-The shaft power $W$ of one pump follows from the efficiency $\eta$, in either flow direction, or is read from the power curve (`use_powerCharacteristic = true`):
+The shaft power $W$ of one pump follows from the efficiency $\eta$, or is read from the power curve (`use_powerCharacteristic = true`):
 
 $$W = \frac{|\dot m|\,(p_b - p_a)}{\rho_b\, \eta}$$
+
+In reverse flow this power is positive too, except below about `m_flow_small`, 1 % of the nominal flow. There it is negative, so that a pump on a shaft can stay at zero flow after a trip.
+
+Below 5 % of the nominal speed $W$ falls with the square of the speed. A pump at rest takes no power.
 
 All shaft power goes into the fluid. In steady forward flow:
 
 $$h_b = h_a + \frac{W}{\dot m}$$
 
-`Pump_wShaft` gives one pump the torque $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W \omega/\omega_s^2$, so that a shaft can start from rest. The fluid still takes $W$ then, more than the shaft gives.
+`Pump_wShaft` gives one pump the torque $\tau = W/\omega$. Below 5 % of the nominal speed it falls to 0 with the speed, so that a shaft can start from rest.
 
 ## Assumptions and limits
 
-- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`, 1 % of the nominal flow. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest speed that the pump takes is 0.001 rpm.
+- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest speed that the pump takes is 0.001 rpm.
+- **At rest and past the curve.** Further past its ends the head curve acts as a flow resistance. A stopped pump with the default curve passes 1.06 times its nominal flow backward at its nominal head.
 - **Efficiency must stay above 0.** The run stops when the efficiency curve gives 0 or less. The default points of the quadratic curve give 0 at zero flow.
 - **Power below the hydraulic power.** A warning appears in normal running when the power curve gives an efficiency above 1.01.
 - **Near zero flow without a volume.** With `V = 0` and a flow below `m_flow_small`, the outlet temperature is not physical, nor are the composition and trace substances at the outlet. `W_lost` reports the power that the flow does not carry away.

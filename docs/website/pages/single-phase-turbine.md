@@ -5,7 +5,7 @@ kind: component
 summary: This model calculates flow, outlet enthalpy and shaft power of a turbine with many stages that expands a gas. The flow follows Stodola's law and the outlet enthalpy an isentropic efficiency that you set.
 limit: Sized at one nominal point. The efficiency does not change with load or speed unless you give it as a function, and reverse flow is not that of a real turbine.
 scope:
-  code: Flow law, part load, energy balance
+  code: Flow law, part load, energy balance, start from rest
   calculation: No refinement of the time step recorded
   validation: No measurement of a real turbine compared yet
 none:
@@ -52,6 +52,28 @@ checks:
   unit: "%"
   scale: 100
   page: turbine-energy-balance
+- kind: code
+  what: "Flow of helium of 0.0022 kg/m³ by Stodola's law, inlet pressure up to 1.5 times the nominal value, and with use_Stodola = false"
+  reference: Stodola's law, and nominal flow times the pressure ratio, by hand
+  test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_LowDensity
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  page: turbine-energy-balance
+- kind: code
+  level: system
+  what: "Speed of a rotor without a load, started from rest and from backward rotation. Up to 880 rad/s"
+  reference: Balance of the shaft in closed form, and integrated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Turbines_StartFromRest
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[6]"]
+  unit: rad/s
+  page: turbine-energy-balance
+- kind: code
+  level: system
+  what: "Outlet temperature of helium in the first of these starts"
+  reference: Ideal gas by hand
+  test: TRANSFORMTest.Fluid.Machines.Turbines_StartFromRest
+  vars: ["unitTests.x[4]"]
+  unit: K
+  page: turbine-energy-balance
 not_covered: |
   - Measurements of a real turbine.
   - Reverse flow through the turbine.
@@ -77,7 +99,8 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 - **Partial arc.** `partialArc` lowers the flow without a loss of efficiency. For throttling put a valve before the turbine.
 - **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
-- **No inertia.** Connect an inertia to a shaft. Give it a start speed above 0, because the torque is the power over the speed.
+- **No inertia.** Connect an inertia to a shaft.
+- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. The default only keeps the torque finite, and near rest it is far too large. For a start set `omega_small` to the rated speed: the torque then falls in a straight line from twice the rated torque at rest.
 - **Medium.** Any medium with the function `isentropicEnthalpy`, such as the ideal gases of `Modelica.Media`. For steam use the [steam turbine](SteamTurbine.html).
 
 ## Use
@@ -88,7 +111,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Data
 
-- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. The outlet pressure must be below the inlet pressure.
+- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. The run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure.
 - With `use_T_nominal = false` the inlet density `d_nominal` takes the place of `T_nominal`. With `use_NominalInlet = false` you give $K_t$ yourself in `Kt_constant`.
 - `partialArc` is 1 when nothing is connected.
 - For an efficiency that follows the load, give `eta_is` an expression of your own.

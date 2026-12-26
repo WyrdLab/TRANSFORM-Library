@@ -75,7 +75,7 @@ $$\frac{d D}{d t} = -\frac{d E}{d x}\, \frac{\Phi}{d}$$
 - Set `mu_rho` for the energy of the photons and the material that receives the dose. The default, 0.0027 m²/kg, is 17 % below the value of water for 662 keV, 0.00326 m²/kg [Hubbell].
 - `E` is the energy of **all photons of one decay on average**: the energy of the photon times the number of photons per decay. For photons of several energies, use one model for each energy, because `mu_rho` differs, and add the doses.
 - Give energies in joules. 1 MeV is 1.602·10⁻¹³ J; `TRANSFORM.Units.Conversions.Functions.Energy_J.from_MeV` converts.
-- Give `dE_dx` as a negative number and per length, not per mass. With a positive stopping power the dose falls.
+- Give `dE_dx` as a negative number and per length, not per mass. A positive value stops the run with a message.
 - `D` is the dose since the start of the run, on top of `D_start`; the dose rate is `der(D)`. Set `D(fixed=true)`: without it `D_start` is only a proposal to the tool.
 - All inputs may change in time: a source that decays, a person who moves, a beam that is switched off.
 

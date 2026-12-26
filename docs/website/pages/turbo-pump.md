@@ -5,7 +5,7 @@ kind: component
 summary: These models calculate head and torque of a centrifugal pump at any speed and any flow, from a rated point and a published set of four-quadrant curves. The speed follows a shaft. The two models hold the same data in two forms.
 limit: For liquids. The curves are those of another pump, so the results hold as far as your pump resembles it.
 scope:
-  code: Both forms against the published curves, scaling with speed
+  code: Both forms against the published curves, scaling with speed, start from rest
   calculation: No refinement of the time step recorded
   validation: No measurement of a pump in a plant compared yet
 none:
@@ -60,6 +60,22 @@ checks:
   reference: Affinity law, square of the speed
   test: TRANSFORMTest.Fluid.Machines.TurboPump_DefaultSpeed
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  page: turbopump-homologous
+- kind: code
+  level: system
+  what: "Flow from rest to the rated speed in 5 s, in a loop with an orifice, both models. Up to 21.8 kg/s"
+  reference: Affinity law and a point of the published set by hand
+  test: TRANSFORMTest.Fluid.Machines.TurboPump_StartFromRest
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: kg/s
+  page: turbopump-homologous
+- kind: code
+  level: system
+  what: "The same: shaft torque, up to 23.1 N·m"
+  reference: Affinity law and a point of the published set by hand
+  test: TRANSFORMTest.Fluid.Machines.TurboPump_StartFromRest
+  vars: ["unitTests.x[3]", "unitTests.x[4]"]
+  unit: N·m
   page: turbopump-homologous
 not_covered: |
   - Measurements of a trip, a start or reverse flow of a real pump.

@@ -41,11 +41,29 @@ checks:
   test: TRANSFORMTest.Fluid.Valves.ValveVaporizing_Choking
   vars: ["unitTests.x[2]"]
   page: vaporizing-valve
+- kind: code
+  what: "Air through a `ValveCompressible` that closes, stays closed and opens, with a critical ratio that falls to zero with the opening"
+  reference: "Equations of the standard, by hand [IEC60534]"
+  test: TRANSFORMTest.Fluid.Valves.Valves_Closing
+  vars: ["unitTests.x[1]"]
+  page: vaporizing-valve
+- kind: code
+  what: "Water through a `ValveVaporizing` with `use_Re = true`, same openings"
+  reference: "The same"
+  test: TRANSFORMTest.Fluid.Valves.Valves_Closing
+  vars: ["unitTests.x[2]"]
+  page: vaporizing-valve
+- kind: code
+  what: "Water through a `ValveIncompressible` sized from an operating point at an opening of 0.4, same openings"
+  reference: "Flow coefficient times the opening, by hand"
+  test: TRANSFORMTest.Fluid.Valves.Valves_Closing
+  vars: ["unitTests.x[3]"]
+  page: vaporizing-valve
 not_covered: |
   - Measurements of a valve.
   - Two-phase fluid or steam at the inlet.
   - The flow coefficient `Cv`.
-  - The delayed opening (`filteredOpening`) and `use_Re`.
+  - The delayed opening (`filteredOpening`), and `use_Re` in the two other models.
   - Reverse flow in `ValveVaporizing`, and blocked flow with `checkValve = true`.
 references:
 - {key: IEC60534, text: "IEC 60534-2-1 (earlier IEC 534) and ISA S.75, standards for the sizing of control valves."}
@@ -85,7 +103,7 @@ The equations are written for flow from `port_a` to `port_b`. In reverse flow, `
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Gas in `ValveIncompressible` | Pressure drop below 20 % of the inlet pressure | The formula goes on. At 20 % it gives 15 % more flow than `ValveCompressible` with `Fxt_full = 0.5` |
-| Fluid at the inlet of `ValveVaporizing` | Liquid | The run stops with a message |
+| Fluid at `port_a` of `ValveVaporizing` | Liquid | With steam the flow is wrong and can go against the pressure. A warning says so. |
 | Reverse flow | `ValveIncompressible`, `ValveCompressible` | `ValveVaporizing` lets fluid back without choking |
 | Opening | 0 to 1 | Not limited. With a linear characteristic, 1.2 gives 20 % more flow than the open valve, and a negative opening turns the flow around |
 
@@ -98,7 +116,7 @@ The equations are written for flow from `port_a` to `port_b`. In reverse flow, `
 
 {{figure valve-choking | Flow against pressure drop at a fixed inlet pressure and opening. The lines follow the equations above; for water, the pressure recovery factor is 0.9, the default. 100 % stands for φ A_v √(ρ₁ p₁).}}
 
-`Fxt_full` and `Fl_nominal` are on the data sheet of a valve, often as $x_T$ and $F_L$. The defaults are 0.5 and 0.9. For a gas, `Fxt_full` is $x_T$ times the ratio of its isentropic exponent to 1.4. `xtCharacteristic` and `FlCharacteristic` make the two values depend on the opening; keep the result above zero for a closed valve.
+`Fxt_full` and `Fl_nominal` are on the data sheet of a valve, often as $x_T$ and $F_L$. The defaults are 0.5 and 0.9. For a gas, `Fxt_full` is $x_T$ times the ratio of its isentropic exponent to 1.4. `xtCharacteristic` and `FlCharacteristic` make the two values depend on the opening.
 
 ### Flow coefficient
 
@@ -111,9 +129,9 @@ The equations are written for flow from `port_a` to `port_b`. In reverse flow, `
 | `Av` | `Av` | m² |
 | `OpPoint` (default, not for `ValveVaporizing`) | One operating point | |
 
-- **`Kv`, `Cv` or `Av`:** if the chosen coefficient is missing, the run stops with a message. `dp_nominal` and `m_flow_nominal` are still needed; they set start values and the smoothing near zero flow, not the flow.
+- **`Kv`, `Cv` or `Av`:** without the chosen `Kv` or `Cv` the valve passes nothing, and a warning says so. Without `Av` the valve is sized as with `OpPoint`. `ValveVaporizing` stops with a message if its coefficient is missing. `dp_nominal` and `m_flow_nominal` are still needed; they set start values and the smoothing near zero flow, not the flow.
 - **`OpPoint`:** the model finds the coefficient from `m_flow_nominal`, `dp_nominal`, `opening_nominal` and `rho_nominal`, and for `ValveCompressible` also from `p_nominal`.
-- **Always set `rho_nominal` for steam and for gas under pressure.** Its default is the density at the default state of the medium, for water that of cold liquid. A steam valve sized for 10 kg/s at 60 bar and 300 °C then passes only 1.7 kg/s, without a message:
+- **Always set `rho_nominal` for steam and for gas under pressure.** Its default is the density at the default state of the medium, for water that of cold liquid. A steam valve sized for 10 kg/s at 60 bar and 300 °C then passes only 1.7 kg/s. While you use the default, a warning at the start says when the density at the inlet is more than 5 times larger or smaller:
 
 ```modelica
 TRANSFORM.Fluid.Valves.ValveCompressible valve(
@@ -146,5 +164,5 @@ The flow falls from 9.98 to 7.05 kg/s. At half opening the valve passes 71 % and
 
 ## Implementation
 
-- **Near zero flow** the root is replaced by a smooth curve below `dp_small`, which is 0.0001 of `dp_nominal` by default. With `use_Re = true` the smooth range is widened to a Reynolds number of 4000. Raise `dp_small` if the solver has trouble at a small pressure drop.
+- **Near zero flow** the root is replaced by a smooth curve below `dp_small`, which is 0.0001 of `dp_nominal` by default. With `use_Re = true` the smooth range is widened to a Reynolds number of 4000. If the valve is sized from an operating point that lies in this range, a warning says so. Raise `dp_small` if the solver has trouble at a small pressure drop.
 - **Conversion.** The factors for `Kv` and `Cv` are rounded; the flow is 0.3 % below the exact value for `Kv` and less than 0.1 % for `Cv`.

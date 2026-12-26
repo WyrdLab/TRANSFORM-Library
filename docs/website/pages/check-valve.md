@@ -30,8 +30,19 @@ checks:
   vars: ["unitTests.x[5]"]
   unit: K
   page: check-stop-valves
+- kind: code
+  what: "Mass flow through a valve with the default resistance in front of a linear resistance, while the pressure difference swings between 80 and -80 kPa"
+  reference: "Pressure difference over the resistance, or no flow, by hand"
+  test: TRANSFORMTest.Fluid.Valves.CheckValve_SmallResistance
+  vars: ["unitTests.x[1]"]
+  page: check-stop-valves
+- kind: code
+  what: "Mass of water that passed two such valves in 1.5 s, one closed and one open at the start"
+  reference: "The same flow, integrated by hand"
+  test: TRANSFORMTest.Fluid.Valves.CheckValve_SmallResistance
+  vars: ["unitTests.x[2]", "unitTests.x[3]"]
+  page: check-stop-valves
 not_covered: |
-  - The default resistance `R`. The test uses 10 000 Pa·s/kg.
   - Two check valves in one circuit.
 ---
 ## Equations

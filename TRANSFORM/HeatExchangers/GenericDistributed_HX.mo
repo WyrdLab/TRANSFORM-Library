@@ -717,7 +717,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Choose <code>HeatTransfer_shell</code> and <code>HeatTransfer_tube</code>. The default, <code>Ideal</code>, puts the wall at the temperature of the fluid, and the heat flow is then too high without a message.</li>
-<li>With a heat transfer coefficient on both sides, set <code>nR</code> of the geometry to 2 or more.</li>
+<li>The default of <code>nR</code> in the geometry, one node across the wall, is for thin walls. Set 2 or more for a thick one.</li>
 <li>The volumes are mixed, so few volumes give too little heat. Compare <code>nV</code> with <code>2*nV</code>.</li>
 <li>The lengths of the two sides may differ, and nothing checks that the two geometries fit together.</li>
 <li><code>counterCurrent = true</code> gives counter flow when both sides flow from <code>port_a</code> to <code>port_b</code>. If one side flows backward, it gives parallel flow.</li>

@@ -5,7 +5,7 @@ kind: component
 summary: These models calculate a centrifugal pump in normal running from the curves of its data sheet. The flow follows from the head, so the pump acts like a resistance between two pressures. Two ideal pumps that only fix a flow or a pressure are on this page too.
 limit: For normal pumping of liquids. Below 5 % of the nominal speed and in reverse flow, a warning says that the results are not those of a real pump.
 scope:
-  code: Flow and power curves, affinity laws, check valve, start from rest
+  code: Flow and power curves, affinity laws, check valve, start, trip and stop
   calculation: No refinement of the time step recorded
   validation: No measurement of a real pump compared yet
 none:
@@ -62,6 +62,39 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[7]", "unitTests.x[8]"]
   page: pump-energy-balance
 - kind: code
+  level: system
+  what: "Speed of Pump_Mechanical after a motor trip against 1.5 bar, efficiency 0.8, back pressure 1000 Pa higher from 100 s on"
+  reference: Balances of shaft and flow, integrated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_TripAtRest
+  vars: ["unitTests.x[2]"]
+  page: pump-energy-balance
+- kind: code
+  what: "Flow past the ends of the spline and table curves while the speed falls to zero, 15 and 20 m of head against the pump, 8 m with it and none. Flows up to 50 l/s"
+  reference: Straight line and flow resistance, calculated outside the library
+  test: TRANSFORMTest.Fluid.Machines.Pump_FlowPastCurve
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  unit: l/s
+  page: pump-flow-curve-check-valve
+- kind: code
+  what: "Flow with Flow.Quadratic at nominal speed, half speed and at rest, 0.5 bar against and with a pump of 2 bar, also with a 1.2 times larger impeller"
+  reference: Affinity laws and flow resistance by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_ZeroSpeed
+  vars: ["unitTests.x[1]", "unitTests.x[3]", "unitTests.x[4]"]
+  page: pump-flow-curve-check-valve
+- kind: code
+  what: "Temperature of water driven backward through Pump_Controlled at rest with 50 bar of loss"
+  reference: Water throttled at constant enthalpy, IAPWS-95
+  test: TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest
+  vars: ["unitTests.x[2]"]
+  unit: K
+  page: pump-energy-balance
+- kind: code
+  what: "Shaft power and power taken by the water in Pump_Mechanical, from rest to 10 % of the nominal speed, reverse flow"
+  reference: Head curve, efficiency and the equations of this page by hand
+  test: TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest
+  vars: ["unitTests.x[4]", "unitTests.x[6]", "unitTests.x[10]"]
+  page: pump-energy-balance
+- kind: code
   what: "Flow and trace substance through Pump_PressureBooster, forward and backward"
   reference: Balances by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage
@@ -71,7 +104,7 @@ not_covered: |
   - Measurements of a real pump.
   - `Pump_SimpleMassFlow` on its own. It only passes on the flow that you set.
   - The heat balance with the optional ports against an outside reference.
-  - `Pump_Mechanical` that holds zero flow while it turns, and a shaft that turns backward.
+  - A shaft that turns backward.
   - A volume (`V` above 0) with balances that start in steady state.
 ---
 ## Choosing
@@ -99,14 +132,16 @@ $$W = \frac{|\dot m|\, (p_b - p_a)}{\rho_a\, \eta} \qquad \text{or} \qquad W = n
 
 With `Trimmed` the exponent 5 becomes 3. All shaft power goes into the fluid: $h_b = h_a + W/\dot m$ in steady forward flow.
 
-`Pump_Mechanical` gives one pump the torque $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W \omega/\omega_s^2$, so that a shaft can start from rest. The fluid still takes $W$ then, more than the shaft gives.
+Below 5 % of the nominal speed $W$ falls with the square of the speed. A pump at rest takes no power. In reverse flow below about `m_flow_small`, 1 % of the nominal flow, the $W$ that follows from an efficiency is negative, so that a pump on a shaft can stay at zero flow after a trip.
+
+`Pump_Mechanical` gives one pump the torque $\tau = W/\omega$. Below 5 % of the nominal speed it falls to 0 with the speed, so that a shaft can start from rest.
 
 `Pump_PressureBooster` sets $p_b$ and `Pump_SimpleMassFlow` sets $\dot m$. Both leave the enthalpy unchanged.
 
 ## Assumptions and limits
 
-- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`, 1 % of the nominal flow. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest set speed that the pump takes is 0.001 rpm.
-- **Reverse flow without a check valve.** Above the head at zero flow, spline and table curves go on in a straight line into reverse flow. At low speed this flow gets far too large: against the nominal pressure rise it is 20 times the nominal flow at 5 % speed, and grows without limit towards zero speed. To stop the pump use `Flow.Quadratic` or a check valve.
+- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest set speed that the pump takes is 0.001 rpm.
+- **Reverse flow without a check valve.** Above the head at zero flow the water flows backward through the pump, against a flow resistance that follows from the ends of the curve. A stopped pump with the default curve passes 1.06 times its nominal flow backward at its nominal pressure rise. A check valve prevents this.
 - **Efficiency must stay above 0.** The run stops when the efficiency curve gives 0 or less. The default points of the quadratic curves give 0 at zero flow.
 - **Near zero flow without a volume.** With `V = 0`, a power curve and a flow below `m_flow_small`, the outlet temperature is not physical. `W_lost` reports the power that the flow does not carry away. The same holds for heat through the heat port, with `Q_lost`.
 - **Liquids.** The density at `port_a` stands for the whole pump. For gases use a compressor model.
@@ -128,7 +163,7 @@ With `Trimmed` the exponent 5 becomes 3. All shaft power goes into the fluid: $h
 | `Flow.PerformanceCurve` | Points of head and volume flow, in rising order of head | `checkValve` |
 | `Flow.PerformanceCurve_table` | The same as one table with two columns | `checkValve` |
 | `Flow.CombiTableCurve` | The same table, read with another smooth curve. Empty by default | None |
-| `Flow.Quadratic` | Head at zero flow, above the nominal one and by default 2 times that. The only curve that gives a stopped pump a resistance | `checkValve` |
+| `Flow.Quadratic` | Head at zero flow, above the nominal one and by default 2 times that. | `checkValve` |
 
 - `EfficiencyChar` is by default a constant efficiency. `PowerChar` is by default a constant power of 0 W, so choose one if you set `use_powerCharacteristic = true`. The default points of `Power.PerformanceCurve` fit the default flow curve; with `Flow.Quadratic` they give an efficiency of up to 1.04.
 - Curves of one pump class do not fit the other: these are in `Machines.BaseClasses.PumpCharacteristics`, those of `Pump` in `ClosureRelations.PumpCharacteristics.Models`.

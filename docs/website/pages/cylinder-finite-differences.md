@@ -3,7 +3,7 @@ title: Finite difference cylinder
 class: TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD
 kind: component
 summary: This model calculates the temperatures at nodes along the radius and the length of a rod or tube. Boundary conditions for rows of nodes, and connectors to pipes and reactor models, belong to it. The fuel models of the library use it.
-limit: For a new model take `Conduction_2D`. Here nothing checks that the axial nodes cover the whole length, or that a convection boundary has the area of its nodes. Either mistake gives a wrong temperature without a message.
+limit: For a new model take `Conduction_2D`. Outside the temperature range of the material this model only warns and goes on with extrapolated properties, where `Conduction_2D` stops.
 scope:
   code: Rods and tubes, end faces, connectors
   calculation: Cooling tubes with 5 and 20 nodes
@@ -46,6 +46,18 @@ checks:
   reference: Independent calculation of the overlaps
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.VariableArea_Balance
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  page: conduction-parts
+- kind: code
+  what: "Heat flows and temperatures while one of two or three zones is empty, `VariableArea`"
+  reference: Independent calculation of the overlaps
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.VariableArea_EmptyZone
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: conduction-parts
+- kind: code
+  what: "Temperature of an insulated tube of 0.7 to 3.1 m radius and of a rod of 24 volumes with an even source, heat made in the tube, `Cylinder_FD`"
+  reference: Heat source over heat capacity, by hand
+  test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: conduction-parts
 - kind: calculation
   what: "Temperature at the inner surface of tubes that cool from the outside, 5 and 20 nodes along the radius"
@@ -95,10 +107,11 @@ The mass is the volume at the start times the density at the reference temperatu
 
 - **Uniform heat, constant conductivity.** The steady temperatures of a solid rod cooled at its surface only are then exact at the nodes, also with few nodes. In other cases the error falls as the number of nodes rises.
 - **Fixed mass.** A size that changes during the run does not change the mass. Give the cold size.
+- **Range of the material.** Outside it the run goes on with a warning, and the properties are extrapolated.
 - **Ports have the temperature of a node.** A node at a corner belongs to two rows of ports. Fix its temperature in only one of them.
 - **AxVolCentered:** the bottom and top ports are at the centers of the first and the last volume. The half volumes up to the faces do not conduct along the axis.
 - **`NodeToVolumeHeatPort`** gives half of the heat of the first volume to the first node. This is an approximation where the heat flux changes along the first two nodes. A profile and its mirror image give slightly different results.
-- **`VariableArea`** stops the run if zones and wall do not have the same total area. Give no heat to a zone while it is empty: this heat is lost without a message, and the temperature of the zone is 0 K.
+- **`VariableArea`** stops the run if zones and wall do not have the same total area. An empty zone has the temperature of the wall at its border, and heat given to it goes there.
 
 ## Use
 
@@ -107,8 +120,8 @@ The mass is the volume at the start times the density at the reference temperatu
 {{figure cylinder-nodes | Right half of a rod with its nodes, and a pipe beside it. Dashed lines divide the material between the nodes.}}
 
 - `rs` holds the radii and `zs` the heights of the nodes. By default they are evenly spaced from the inner to the outer radius, and from 0 to `length`.
-- **`NodeCentered`:** `zs` has to start at 0 and end at `length`. If you give a shorter range, the rest of the rod is missing, with its heat, and no message appears.
-- **`AxVolCentered`:** set `zs` to the centers of the volumes, for $n$ equal ones from `length`/(2n) to `length` − `length`/(2n). The default `zs` stops the run with a message.
+- **`NodeCentered`:** `zs` has to start at 0 and end at `length`, within 1 % of the length. Otherwise the run stops with a message.
+- **`AxVolCentered`:** set `zs` to the centers of the volumes, for $n$ equal ones from `length`/(2n) to `length` − `length`/(2n). The volumes have to add up to `length` within 1 %. Otherwise the run stops with a message, also with the default `zs`.
 - Both numbers of nodes are at least 2. Heat only along the radius still needs two axial nodes. `AxialPowToNodeVolHeat_2DCyl` and `NodeToVolumeHeatPort` need at least 3.
 - The connectors for power take the power of equal axial sections, `nZ` − 1 for the `NodeCentered` methods and `nZ` for the `AxVolCentered` ones.
 
@@ -119,7 +132,7 @@ The mass is the volume at the start times the density at the reference temperatu
 
 ### Convection
 
-Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. The default is a row of values from 0 to 1 m² that fits no rod. In the example below it would put one end of the surface at 1535 K instead of 350 K. `Convection_constantArea_2DCyl` calculates the areas from `r_inner`, `r_outer` and `length`, which are 1 m by default. Its switches select the outer surface with `NodeCentered` nodes; `isVolCentered`, `isInner` and `isAxial` select the others.
+Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. Without `Areas` the run stops with a message. `Convection_constantArea_2DCyl` calculates the areas from `r_inner`, `r_outer` and `length`, which are 1 m by default: a value left out gives a wrong area without a message. Its switches select the outer surface with `NodeCentered` nodes; `isVolCentered`, `isInner` and `isAxial` select the others.
 
 ## Example
 

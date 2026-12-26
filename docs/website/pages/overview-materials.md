@@ -29,7 +29,7 @@ summary: This group holds the properties of fluids and solids that the Modelica 
 - **Boiling** needs a medium with both phases: `StandardWater`.
 - **One medium for each circuit.** Connected fluid components need the same package. The two sides of a [heat exchanger](../HeatExchangers/GenericDistributed_HX.html) may differ.
 - **Solids** go into `Material` of [`Conduction_1D`](../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html), walls and pipes with walls.
-- **Tritium and other substances** are added to a fluid with `extraPropertiesNames`. The pressurizers do not take them. Solubility and diffusion are on [a page of their own](../Media/ClosureModels/HenrysLawCoefficient/Models/ExponentialTemperature.html).
+- **Tritium and other substances** are added to a fluid with `extraPropertiesNames`. Solubility and diffusion are on [a page of their own](../Media/ClosureModels/HenrysLawCoefficient/Models/ExponentialTemperature.html).
 
 ### Not in this group
 

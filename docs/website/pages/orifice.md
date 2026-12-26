@@ -64,7 +64,7 @@ For the orifice, $a = (d/D)^2$ with the bore $d$ (`diameter_orifice`) and the pi
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Open share $a$ | Above 0, up to 1 | Above 1, a hole larger than the pipe: the run stops with a message about a square root |
+| Open share $a$ | Above 0, up to 1 | Above 1, holes larger than the pipe: the run stops with a message |
 | Flow | Turbulent | The same coefficient at any flow, without a warning |
 | Plate | Thin, sharp edges | The thickness and the shape of the edge cannot be entered |
 

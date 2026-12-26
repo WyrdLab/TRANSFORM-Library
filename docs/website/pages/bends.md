@@ -5,7 +5,7 @@ kind: correlation
 summary: These classes calculate the pressure loss of a round pipe that changes its direction, either in a smooth bend or at one sharp joint. They take the angle, the flow and, for the smooth bend, its radius and roughness.
 limit: For developed turbulent flow. In laminar flow, below a Reynolds number of about 2300, the models still give a loss, without a warning.
 scope:
-  code: Smooth bend of 75° and miter joint of 60°, turbulent water
+  code: Two smooth bends and two miter joints, turbulent water
   validation: No measurement compared yet
 not_applicable:
   calculation: The models evaluate a formula. Nothing is divided in space or time.
@@ -22,6 +22,18 @@ checks:
   what: "Pressure drop of a miter joint of 60°, same flows"
   reference: Equation of the source, calculated outside Modelica [Rennels2012]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Cones_Plates
+  vars: ["unitTests.x[2]"]
+  page: fitting-losses
+- kind: code
+  what: "Pressure drop of a miter joint of 0.7 rad that is entered with a negative angle, water of 320 K forward and 290 K backward"
+  reference: Equation of the source, by hand [Rennels2012]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles
+  vars: ["unitTests.x[1]"]
+  page: fitting-losses
+- kind: code
+  what: "Pressure drop of a smooth bend of 1.3 rad with a negative angle, a radius of 2 diameters and a rough wall, same flows, `Re_lam` equal to `Re_turb`"
+  reference: Equation of the source, by hand [Rennels2012]
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles
   vars: ["unitTests.x[2]"]
   page: fitting-losses
 not_covered: |
@@ -76,7 +88,7 @@ $$K = 0.42 \sin\frac{\alpha}{2} + 2.56 \sin^3\frac{\alpha}{2}$$
 {{figure bend-loss | Smooth bend (drawn to scale) and miter joint of the same angle, for a smooth wall. The figure uses the equations of the two functions.}}
 
 - **Length of the bend.** The coefficient of the smooth bend holds the friction along the arc. Leave the arc out of the length of the neighboring pipes, or it counts twice. A miter joint has no length: count the pipes up to the joint.
-- **Angle.** `angle` is the change of direction: 90° for a right angle, 0 for a straight pipe. It is positive whichever way the pipe turns; a negative angle gives a wrong loss or stops the run. Enter it in radians, or with `Modelica.Units.Conversions.from_deg(90)`.
+- **Angle.** `angle` is the change of direction: 90° for a right angle, 0 for a straight pipe. The sign does not matter. Enter it in radians, or with `Modelica.Units.Conversions.from_deg(90)`.
 - **Roughness.** The default 0 is a smooth wall. For a 90° bend with a radius of 1.5 diameters at a Reynolds number of 100 000, a roughness of 0.05 mm in a pipe of 50 mm raises the coefficient from 0.224 to 0.263.
 - **In a pipe model.** The loss coefficients `Ks_ab` and `Ks_ba` of the pipe can take the value of `K_smoothBend` or `K_miterBend`. They are arrays along the pipe: set one element for each bend, or the loss counts several times. For `K_smoothBend`, set `Re` to the Reynolds number at your operating point.
 - **Direction of flow.** Both components work in both directions with the same coefficient.

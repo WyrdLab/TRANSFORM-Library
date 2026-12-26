@@ -44,6 +44,12 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: wall-heat-transfer-models
 - kind: code
+  what: "Viscosity at the wall temperature for Sieder-Tate, 2 and 20 % hydrogen by mass in nitrogen, wall up to 100 K warmer"
+  reference: Formula of Wilke with tabulated viscosities, outside Modelica
+  test: TRANSFORMTest.Fluid.ClosureRelations.WallState_GasMixture
+  result: "Within 5 %. Equal to the viscosity of the gas where the wall has its temperature."
+  page: wall-heat-transfer-models
+- kind: code
   what: "Rod temperature in steam, with a Nusselt number at the wall temperature set as input, and radiation"
   reference: The same formula, by hand
   test: TRANSFORMTest.Experiments.RodBundle_SteamCooling_WallProperties
@@ -71,7 +77,7 @@ checks:
 not_covered: |
   - Laminar flow in a round tube against measurements, and the joining curve on its own.
   - Water in turbulent flow against measurements.
-  - Gas mixtures with Sieder-Tate.
+  - The Nusselt number of Sieder-Tate in a gas mixture. The viscosity at the wall is checked.
 references:
 - {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. [ahtt.mit.edu](https://ahtt.mit.edu)"}
 - {key: McCarthy1960, text: "J. R. McCarthy, H. Wolf. *The Heat Transfer Characteristics of Gaseous Hydrogen and Helium.* Report RR-60-12, 1960. [osti.gov/biblio/4842792](https://www.osti.gov/biblio/4842792)"}
@@ -127,7 +133,7 @@ The heat flow follows from $\alpha$ as described for a [given coefficient](Alpha
 | Joining curve | None | It is not a correlation |
 
 - Lienhard gives errors of +25 % to −40 % for the Dittus-Boelter formula [Lienhard2024].
-- Fluid properties are those at the mean temperature of the fluid. Only Sieder-Tate and McCarthy-Wolf correct for the wall temperature.
+- Fluid properties are those at the mean temperature of the fluid. Only Sieder-Tate and McCarthy-Wolf correct for the wall temperature. The fluid at the wall has the composition of the fluid in the segment.
 - No model here includes natural convection, spacer grids or the roughness of the wall.
 - Liquid metals have a Prandtl number far below these ranges. Set `Nus_turb` and `Nus_lam` to a correlation for them.
 

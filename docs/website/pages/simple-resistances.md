@@ -36,9 +36,22 @@ checks:
   test: TRANSFORMTest.Fluid.FittingsAndResistances.VaporFlux_MinorLoss
   vars: ["unitTests.x[2]"]
   page: fitting-losses
+- kind: code
+  what: "Flow of water of 440 K for a pressure difference from 5 bar to -5 bar, with the density of the water that arrives (`NominalLoss`)"
+  reference: "Square law with the density of IAPWS-IF97, by hand"
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_Reversal
+  vars: ["unitTests.x[4]"]
+  page: fitting-losses
+- kind: code
+  what: "Flow through a resistance in series with a height of 5 m, water of 300 K below water of 350 K, through zero and back (`NominalLoss` and `SpecifiedResistance`)"
+  reference: "Weight of the arriving water and the law of each resistance, by hand"
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_ZeroFlow
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: kg/s
+  page: fitting-losses
 not_covered: |
   - `PressureLoss` has no check of its own.
-  - `NominalLoss` with fluids of different density at its two ports, two-phase flow, and gas with a large pressure drop.
+  - `NominalLoss` in two-phase flow, and with gas and a large pressure drop.
 ---
 ## Choosing
 
@@ -64,7 +77,7 @@ $\Delta p$ is the pressure at `port_a` minus that at `port_b`, and $\dot m$ the 
 
 - $R$ is the resistance `R` in Pa·s/kg.
 - $\Delta p_{nom}$ and $\dot m_{nom}$ are the known operating point, `dp_nominal` and `m_flow_nominal`.
-- $\rho$ is the density of the fluid, and $\rho_{nom}$ that at the known point, `d_nominal`. It follows from `p_nominal` and `T_nominal`.
+- $\rho$ is the density of the fluid that flows in, and $\rho_{nom}$ that at the known point, `d_nominal`. It follows from `p_nominal` and `T_nominal`.
 - $\Delta p_0$ is the given drop `dp0`.
 - $K$, $\rho$ and $v$ of `MinorLossEstimate` are the loss coefficient, the density and the velocity that you enter. The result has the same sign in both directions.
 
@@ -72,13 +85,12 @@ $\Delta p$ is the pressure at `port_a` minus that at `port_b`, and $\dot m$ the 
 
 ## Assumptions and limits
 
-- **Density of** `NominalLoss`. The model takes the density of the fluid that arrives at `port_a`, also when the flow comes from `port_b`. If the two sides differ, connect `port_a` where the fluid comes from. For steam of 200 °C that flows back towards steam of 500 °C at 10 bar, the flow is 24 % too small.
 - **Gas.** One density is used for the whole part. The laws do not hold for a gas whose pressure drop is a large part of its pressure.
 - **No volume, no heat, no height.** The fluid passes with the same enthalpy.
 
 ## Use
 
-- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small, without a message.
+- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small. While you use the defaults, a warning at the start says when the density at `port_a` is more than 5 times larger or smaller than the nominal one.
 - **Resistance from one point.** For `SpecifiedResistance`, `R` is the pressure drop over the mass flow at that point. In turbulent flow, half the flow then has twice the real pressure drop.
 - **Changes during a run.** `R` and `dp0` can be expressions. A large `R` throttles the flow but does not stop it; use a valve for that. `R = 0` joins the two pressures.
 - **`PressureLoss` does not set the flow.** Another component of the same path must. Two given pressures with only a `PressureLoss` between them do not determine a flow. The drop also stays when the flow stops or turns around. It then drives the flow, so use the class only where the flow keeps its direction.

@@ -103,7 +103,7 @@ A core without a neutron source holds its power only at a total reactivity of 0.
 
 1. Declare `parameter Real rho_0(fixed=false, start=0)` and add it to `rho_input`.
 2. Set `energyDynamics` and `energyDynamics_fuel` to `SteadyStateInitial`. The kinetics follow the fuel.
-3. Add the initial equation `core.kinetics.Q_total = core.Q_nominal`. Without it nothing sets the level of the power, and it can start at zero.
+3. Add the initial equation `core.kinetics.Q_total = core.Q_nominal`. Without it nothing sets the level of the power, and it can start at zero, with a warning.
 
 Give start temperatures of the fuel, gap and cladding near those of operation. Their defaults are 20 °C.
 

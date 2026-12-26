@@ -79,6 +79,13 @@ checks:
   test: TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: log-mean-and-effectiveness
+- kind: code
+  what: "Outlet temperature of wet steam that loses 3 bar in the exchanger, on either side and in both directions"
+  reference: Saturation temperature at the outlet pressure, IAPWS-IF97
+  test: TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_PressureLoss
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  unit: K
+  page: log-mean-and-effectiveness
 not_covered: |
   - Measurements of a heat exchanger.
   - The warning for a fluid that boils or condenses in a part of the exchanger.
@@ -165,7 +172,7 @@ TRANSFORM.HeatExchangers.Sizing.Sizing_EffectivenessNTU sizing(
 
 - The default arrangement here is parallel flow.
 - `T_1_hot` and `T_1_cold` are the warm and the cold end of stream 1, not its inlet and outlet.
-- `Option2` has defaults that only counter flow can reach. In parallel flow, the hot stream must leave hotter than the cold one.
+- In parallel flow the hot stream must leave hotter than the cold one, otherwise the run stops. The default temperatures of `Option2` are for counter flow or cross flow.
 - If stream 2 is the hotter one, set `hotStream1 = false`. The given temperatures of `Option1` are then the outlets. To give the inlets, copy the record and make `T_2_hot` and `T_1_cold` the parameters. If they do not fit, the run stops with a message, except where the outlet temperatures cross: $\varepsilon (1 + C_r)$ above 1.
 
 ## Example

@@ -16,7 +16,7 @@ model HeatedTube "Water in a steel tube with electric heaters on the outside"
         TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Nus_SinglePhase_2Region,
     use_HeatTransferOuter=true,
     p_a_start=2e5, T_a_start=293.15, m_flow_a_start=0.2,
-    T_a1_start=293.15, T_a2_start=293.15);
+    T_a1_start=293.15);
 
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet(
     redeclare package Medium = Medium,

@@ -62,10 +62,10 @@ checks:
   vars: ["unitTests.x[26]"]
   page: fluid-properties
 - kind: code
-  what: "Molar mass of solar salt"
+  what: "Molar mass of solar salt and of the newer data of NaCl-KCl-MgCl₂"
   reference: "Sum over the composition, by hand"
   test: TRANSFORMTest.Media.Fluids.MolarMasses
-  vars: ["unitTests.x[6]"]
+  vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: fluid-properties
 not_covered: |
   - Measurements.
@@ -91,7 +91,7 @@ Density in kg/m³, heat capacity in J/(kg·K), conductivity in W/(m·K), viscosi
 | NaCl-KCl-MgCl₂, 30-20-50 mol %, older data | `LinearNaClKClMgCl2_30_20_50_pT` | 550 °C | 1798 | 1005 | 0.39 | 2.08 |
 | NaCl-KCl-MgCl₂, 21.6-40.9-37.5 mol %, newer data | `LinearNaClKClMgCl2_30_20_50_pT_option2` | 550 °C | 1651 | 1046 | 0.44 | 3.05 |
 
-- **The two packages of NaCl-KCl-MgCl₂ are two different salts.** The name of the second one says 30-20-50, but its data were measured with 21.6-40.9-37.5 mol % [Zhao2020]. Take the one whose composition is nearer to yours. The molar mass of the second one is still that of 30-20-50 mol %, 1.5 % too high for its salt.
+- **The two packages of NaCl-KCl-MgCl₂ are two different salts.** The name of the second one says 30-20-50, but its data were measured with 21.6-40.9-37.5 mol % [Zhao2020]. Take the one whose composition is nearer to yours.
 - The functions `d_T`, `cp_T`, `eta_T` and `lambda_T` in the `Utilities` packages give one property from the temperature alone. Those of NaCl-KCl-MgCl₂ choose the data with `option`, 1 for the older and 2 for the newer.
 
 ## Equations

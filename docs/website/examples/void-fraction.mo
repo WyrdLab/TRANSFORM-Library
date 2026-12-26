@@ -17,6 +17,7 @@ model SteamAndWaterRiser "Boiling water at 70 bar rises 10 m; the steam is twice
       TRANSFORM.Fluid.ClosureRelations.PressureLoss.Models.DistributedPipe_1D.TwoPhase_Developed_2Region_NumStable (
         redeclare model VoidFraction =
           TRANSFORM.Fluid.ClosureRelations.VoidFraction.Homogeneous_wSlipVelocity (S=2)),
+    use_slipMass=true,
     p_a_start=70.3e5, p_b_start=70e5,
     use_Ts_start=false, h_a_start=h, h_b_start=h, m_flow_a_start=m_flow);
 

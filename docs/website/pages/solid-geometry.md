@@ -3,7 +3,7 @@ title: Geometry of divided solids
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_1D_r
 kind: component
 summary: These models divide a plane wall, a cylinder or a sphere into volumes. They give the conduction models the size of each volume, the areas of its faces and its lengths. Sizes may differ from volume to volume and may change in time.
-limit: The default is one volume with a size of 1 m, solid and with the full angle. Angles are in radians. Sizes that make no sense, such as an outer radius below the inner one, give negative volumes.
+limit: "The default is one volume with a size of 1 m, solid and with the full angle. Angles are in radians: an angle in degrees stops the run only above 6.3."
 scope:
   code: Volumes, areas, lengths, closed rings
 not_applicable:
@@ -101,7 +101,7 @@ Volumes and areas in a plane wall are products of the lengths. The conduction mo
 - **Ways around the axis** are arcs at the middle radius. In a thick ring the inner part is shorter and carries more heat: divide it along the radius too.
 - **Volumes next to a pole** of a sphere give a rough value for the heat around the axis. No heat passes a pole. Leave ports at a pole open.
 - **Volumes of different cross-section.** The face between two volumes has the area that belongs to the volume with the higher number. A step in the cross-section is not smoothed.
-- **No general check of the sizes.** An outer radius below the inner one gives a negative mass, and an angle typed in degrees 57 times the mass, both without a message in OpenModelica.
+- **Sizes.** The run stops with a message if a volume is negative, for example with an outer radius below the inner one. It also stops if the angle around the axis is larger than a full circle, or the angle from the pole larger than half a circle. A smaller angle typed in degrees, such as 5, gives no message.
 
 ## Use
 
@@ -115,7 +115,7 @@ Volumes and areas in a plane wall are products of the lengths. The conduction mo
 ### Sizes
 
 - Give the overall size and the number of volumes, for example `r_inner`, `r_outer`, `length_z` and `nR`. All volumes then have the same thickness.
-- For volumes of different thickness set the arrays, for example `nR = 4` and `drs = {0.004, 0.003, 0.002, 0.001}` in `Cylinder_1D_r`. In 2-D and 3-D they have one value for every volume. They replace the overall size: with `drs` given, `r_outer` has no effect.
+- For volumes of different thickness set the arrays, for example `nR = 4` and `drs = {0.004, 0.003, 0.002, 0.001}` in `Cylinder_1D_r`. In 2-D and 3-D they have one value for every volume. They replace the overall size: with `drs` given, `r_outer` has no effect. `Cylinder_2D_r_z` also takes an inner radius for each height, `rs_inner`; `drs` then gives the thickness.
 - A solid body has `r_inner = 0`, the default. Use exactly 0, not a small number, and leave the port at the axis open.
 - For half a tube set `angle_theta = Modelica.Constants.pi`. By symmetry this can halve the number of volumes.
 

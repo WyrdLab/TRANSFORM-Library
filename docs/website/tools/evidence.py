@@ -36,6 +36,7 @@ for A in sys.argv[1:]:                                    # folders of one tool 
             fs=[f for f in glob.glob(f"{D}/{folder[T['model_id']]}/*.mat")]; assert len(fs)==1,(T['model_id'],fs); m=Mat(fs[0]); q={}
             for l in leaves(T['tree']):
                 if l['metric'] not in('points','range'): continue
+                if l['metric']=='points' and any('value' not in p for p in l['params']['points']): continue    # compared with a recorded run, not with a reference
                 t,y=m.get(l['variable']); P=l['params']
                 if l['metric']=='points':
                     w=None

@@ -73,7 +73,7 @@ $$Re_{max} = Re\, \frac{S_T}{2 (S_D - D)}, \qquad S_D = \sqrt{S_L^2 + (S_T/2)^2}
 | --- | --- | --- |
 | Reynolds number $Re_{max}$ | 2000 to 40 000 | The formula goes on, without a warning |
 | Prandtl number | Above 0.7 | The formula goes on, without a warning |
-| Free gap between tubes | $S_T > D$. Aligned: also $S_L > D$. Staggered: also $S_D > D$, and $2 S_L > D$ from three rows on | No meaning, and no message from the function |
+| Free gap between tubes | $S_T > D$. Aligned: also $S_L > D$. Staggered: also $S_D > D$, and $2 S_L > D$ from three rows on | The run stops with a message. Aligned tubes with $S_L \le D$ give a warning and the constants of the nearest edge |
 | $S_T/D$ | 1.25 to 3 | Constants of the nearest edge |
 | $S_L/D$, aligned tubes | 1.25 to 3 | Constants of the nearest edge |
 | $S_L/D$, staggered tubes | 0.6 to 3 | Constants of the nearest edge |
@@ -87,7 +87,7 @@ The source has no constants for ten staggered spacings: $S_L/D$ of 0.6 with $S_T
 
 - Calculate `Re` with the velocity **in front of** the bank, positive in both directions of flow, and the diameter of the tubes. The function finds the narrowest gap by itself.
 - Take the properties at the film temperature, the mean of the temperatures of fluid and wall [Incropera2007]. The pipe model described below takes them at the temperature of the fluid.
-- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches. Do not forget `S_L`: its default is `D`, which gives only a warning for aligned tubes and no message for staggered ones.
+- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches. Do not forget `S_L`: its default is `D`, and with it the run gives a warning.
 - **Two areas in the geometry of the pipe:** the cross section is the full area in front of the bank, without taking off the tubes. The heat transfer area (`surfaceArea` in `StraightPipe`) is the outside of all tubes; its default, perimeter times length of the pipe, is wrong here.
 
 ## Example

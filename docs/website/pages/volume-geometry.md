@@ -83,7 +83,7 @@ $$p_a = p + \rho g\, \frac{\Delta z}{2}, \qquad p_b = p - \rho g\, \frac{\Delta 
 
 - **Mixed:** the whole volume has one temperature and one composition, whatever its shape. Divide a tall vessel with layers into several volumes.
 - **Full:** the volume has no liquid level. For a vessel with a level see [shape of a vessel with a level](../TwoVolume_withLevel/Cylinder.html).
-- A volume that is not larger than zero stops the run with a message.
+- **Size of the volume:** a negative volume stops the run with a message. A volume of zero stores neither mass nor energy, and a warning says so.
 
 ## Use
 

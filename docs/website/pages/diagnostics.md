@@ -38,10 +38,16 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   unit: " "
   page: utilities-and-sensors
+- kind: code
+  what: "Names with running numbers up to two digits, by the length of one and the place of another (`fillNumString`)"
+  reference: "By hand"
+  test: TRANSFORMTest.Utilities.Visualizers.Displays_Limits
+  vars: ["unitTests.x[6]", "unitTests.x[7]"]
+  page: utilities-and-sensors
 not_covered: |
   - That `AssertEquality` and `AssertInequality` stop a run. The tests only check that they let a run go on while the condition holds or before `startTime`.
   - The relative errors, and `AbsRelRMS` with values near zero.
-  - `fillNumString` and `index`.
+  - `index`.
 ---
 ## Choosing
 

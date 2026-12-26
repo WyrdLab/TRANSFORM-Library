@@ -5,7 +5,7 @@ kind: component
 summary: These controllers calculate an output from the difference of a set point and a measurement, with a proportional part alone or with an integral part. Their output has no limits. A separate model opens and closes the drain of a tank between two levels.
 limit: No limit on the output. If the device behind a PI controller reaches its limit, the integral part goes on growing and the measurement overshoots. Use `LimPID` there.
 scope:
-  code: Exact solutions for ramps, start at a given output, cycles of a tank
+  code: Exact solutions for ramps, start at a given output or integral, cycles of a tank
   calculation: No refinement of the time step recorded
   validation: Not applicable
 none:
@@ -32,6 +32,12 @@ checks:
   vars: ["unitTests.x[1]"]
   unit: "%"
   relative_to: 3
+  page: pid-controllers
+- kind: code
+  what: "Output of `PI_Control2` that starts at a given integral, with a constant control error, 200 s"
+  reference: "Solution of the equations by hand"
+  test: TRANSFORMTest.Controls.Integral_StartAndOff
+  vars: ["unitTests.x[3]"]
   page: pid-controllers
 - kind: code
   what: "Level of a tank with `TankLevelControl` and constant inflow, and flow out of it, 120 s"

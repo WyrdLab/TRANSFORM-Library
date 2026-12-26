@@ -5,7 +5,7 @@ kind: material
 summary: A simple replacement for a full water medium, for liquid water near 15.5 MPa and 550 K. Density, enthalpy and heat capacity are straight lines or constant, so the equations are cheap to solve.
 limit: Heat capacity and density hold near 550 K only. At 600 K the heat capacity is 22 % too low and the density 8 % too high, and there is no message when the water would boil.
 scope:
-  code: Density at 550 and 580 K against the industrial formulation of water
+  code: Density and viscosity against the formulations of water
   validation: No measurement compared yet
 not_applicable:
   calculation: The properties are formulas. Nothing is divided in space or time.
@@ -19,10 +19,28 @@ checks:
   vars: ["unitTests.x[16]"]
   note: The error belongs to 580 K, where the straight line has left the curve of the density. The limit at 550 K is 0.5 %.
   page: fluid-properties
+- kind: code
+  what: "Density at 15.5 MPa by the function `d_T`, 300 to 600 K"
+  reference: "Industrial formulation of water, 1997 [IF97]"
+  test: TRANSFORMTest.Media.Fluids.HotWater_Properties
+  vars: ["unitTests.x[1]"]
+  page: fluid-properties
+- kind: code
+  what: "Viscosity at 15.5 MPa, by the function `eta_T` and by the medium, 300 to 600 K"
+  reference: "Formulation for the viscosity, 2008 [IAPWS2008]"
+  test: TRANSFORMTest.Media.Fluids.HotWater_Properties
+  vars: ["unitTests.x[2]", "unitTests.x[3]"]
+  page: fluid-properties
+- kind: code
+  what: "Density of the medium at 550 K, 10 to 22 MPa"
+  reference: "Industrial formulation of water, 1997 [IF97]"
+  test: TRANSFORMTest.Media.Fluids.HotWater_Properties
+  vars: ["unitTests.x[4]"]
+  page: fluid-properties
 not_covered: |
   - Measurements.
-  - Heat capacity, viscosity and conductivity, in a test. The deviations below were calculated outside Modelica.
-  - The density at other temperatures than 550 and 580 K, the enthalpy, and the effect of the pressure, in a test.
+  - Heat capacity and conductivity, in a test. The deviations below were calculated outside Modelica.
+  - The density of the medium at other temperatures than 550 and 580 K, and the enthalpy, in a test.
 references:
 - {key: IF97, text: "International Association for the Properties of Water and Steam. *Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam.*"}
 - {key: IAPWS2008, text: "International Association for the Properties of Water and Steam. *Release on the IAPWS Formulation 2008 for the Viscosity of Ordinary Water Substance.*"}
