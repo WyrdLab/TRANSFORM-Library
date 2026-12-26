@@ -1,7 +1,7 @@
 within TRANSFORM.Media.Solids;
 package Rhenium "Pure natural Rhenium"
 //cp from http://www.dtic.mil/docs/citations/AD0806940 via lambda ref below
-//lambda from http://www.dtic.mil/docs/citations/AD0807299
+//lambda from Ho, Powell and Liley, J. Phys. Chem. Ref. Data 1 (1972) 279
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy(
     mediumName="Rhenium",
     T_min=Modelica.Units.Conversions.from_degC(0),
@@ -9,8 +9,6 @@ package Rhenium "Pure natural Rhenium"
     MM_const=0.186207);
     constant Real A = 3.023e-2;
     constant Real B = 5.81e-6;
-    constant Real a = 0.601;
-    constant Real b = -0.712e-4;
 
   redeclare function extends specificEnthalpy
     "Specific enthalpy"
@@ -27,7 +25,8 @@ package Rhenium "Pure natural Rhenium"
   redeclare function extends thermalConductivity
     "Thermal conductivity"
   algorithm
-    lambda := (a + b*state.T)*100;
+    // max(state.T, 0): the value at 0 K is held below it, away from the pole at -150 K (see SS316).
+    lambda := 31.424 + 6.266e-3*max(state.T, 0) + 1.2609e-6*max(state.T, 0)^2 + 6542/(max(state.T, 0) + 150);
   end thermalConductivity;
 
   redeclare function extends specificHeatCapacityCp
@@ -40,12 +39,12 @@ package Rhenium "Pure natural Rhenium"
 <ul>
 <li><code>d = 20800</code> kg/m3</li>
 <li><code>cp = 4186.8*(0.03023 + 5.81e-6*T)</code> J/(kg.K)</li>
-<li><code>lambda = 60.1 - 0.00712*T</code> W/(m.K)</li>
+<li><code>lambda = 31.424 + 6.266e-3*T + 1.2609e-6*T^2 + 6542/(T + 150)</code> W/(m.K)</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Heat capacity: 3 % below the 138 J/(kg.K) of [IAEA2008] at 20 &deg;C; density 1 % below its 21020 kg/m3.</li>
-<li>Conductivity: it falls with temperature, whereas the recommended values of [Ho1972] have a minimum and then rise. It is 21 % higher than they are at 300 K, 3 % higher at 1500 K and 30 % lower at 2600 K.</li>
+<li>Conductivity: within 1 % of the recommended values of [Ho1972] from 273 to 2600 K, with a minimum near 750 K. Above 2600 K it is extrapolated.</li>
 <li>Enthalpy: integral of the heat capacity. It is about -1060 J/kg at <code>T_reference</code>, not zero; only differences matter.</li>
 </ul>
 <h4>References</h4>

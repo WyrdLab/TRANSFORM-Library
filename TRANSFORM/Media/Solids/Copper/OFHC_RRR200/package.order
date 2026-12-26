@@ -1,10 +1,15 @@
 x_lambda
 y_lambda
 d_lambda
+a_cp
+theta_cp
+b_cp
 tableResistivity
 x_rho
 y_rho
 d_rho
 thermalConductivity
+specificHeatCapacityCp
+specificEnthalpy
 linearExpansionCoefficient
 electricalResistivity
