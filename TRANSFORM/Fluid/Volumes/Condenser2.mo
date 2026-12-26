@@ -54,11 +54,7 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
     "Coolant start temperature"
     annotation (Dialog(tab="Initialization", group="Coolant"));
   parameter SI.MassFraction X_start_coolant[Medium_coolant.nX] = Medium_coolant.X_default "Coolant start mass fractions" annotation(Dialog(tab="Initialization",group="Coolant"));
-  Medium_coolant.ThermodynamicState state_coolant(h(start=
-          Medium_coolant.specificEnthalpy(Medium_coolant.setState_pTX(
-          p_start_coolant,
-          T_start_coolant,
-          X_start_coolant)))) "Coolant state at portCoolant_b";
+  Medium_coolant.ThermodynamicState state_coolant "Coolant state at portCoolant_b";
   SI.Power Q_cool "Heat flow rate to the coolant";
   SI.MassFlowRate m_flow "Steam mass flow rate into the shell";
   SI.Temperature Tcool_in "Cooling water inlet temperature";
@@ -69,7 +65,11 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}}),
         iconTransformation(extent={{-80,60},{-60,80}})));
   Interfaces.FluidPort_Flow portCoolant_b(redeclare package Medium =
-        Medium_coolant) "Coolant outlet port"
+        Medium_coolant, h_outflow(start=
+          Medium_coolant.specificEnthalpy(Medium_coolant.setState_pTX(
+          p_start_coolant,
+          T_start_coolant,
+          X_start_coolant)))) "Coolant outlet port"
     annotation (Placement(transformation(extent={{100,-30},{120,-10}}),
         iconTransformation(extent={{100,-30},{120,-10}})));
   Interfaces.FluidPort_Flow portCoolant_a(redeclare package Medium =
@@ -109,8 +109,8 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
     redeclare model HeatTransferCoeff =
         HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region,
     redeclare package Medium = Medium_coolant,
-    states=heatRes_inner.Medium.setState_pTX(fill(portCoolant_a.p, 1),
-        heatRes_inner.port_b.T),
+    states={Medium_coolant.setState_pTX(portCoolant_a.p,
+        heatRes_inner.port_b[1].T, actualStream(portCoolant_b.Xi_outflow))},
     m_flows={portCoolant_a.m_flow/geometry.nTubes},
     dlengths={geometry.length_tube},
     surfaceAreas={geometry.surfaceAreaInt_WInt}) "Convection from the tubes to the coolant"
@@ -157,13 +157,13 @@ equation
   state_coolant = Medium_coolant.setState_phX(
     portCoolant_b.p,
     actualStream(portCoolant_b.h_outflow),
-    Medium_coolant.X_default);
+    actualStream(portCoolant_b.Xi_outflow));
   // Boundary Conditions
   portCoolant_a.p = portCoolant_b.p;
   Tcool_in =Medium_coolant.temperature(Medium_coolant.setState_phX(
     portCoolant_a.p,
     actualStream(portCoolant_a.h_outflow),
-    Medium_coolant.X_default));
+    actualStream(portCoolant_a.Xi_outflow)));
   Tcool_out =Medium_coolant.temperature(state_coolant);
   dT_lm = TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
      - Tcool_in, tubeWall.material.T - Tcool_out);

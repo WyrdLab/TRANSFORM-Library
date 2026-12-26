@@ -56,11 +56,7 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     annotation (Dialog(tab="Advanced", group="Inputs"));
   parameter SI.Temperature Twall_start=300 "Tube wall temperature start value"
     annotation (Dialog(tab="Initialization"));
-  CoolMedium.ThermodynamicState state_coolingwater(h(start=
-          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
-          2e5,
-          Twall_start - 5,
-          CoolMedium.X_default)))) "Coolant state at drain_cool";
+  CoolMedium.ThermodynamicState state_coolingwater "Coolant state at drain_cool";
   SI.Volume V_liquid(start=V_hotwell + level_start*Aunit) "Liquid volume";
   SI.Power Q_cool "Heat flow rate to the coolant";
   SI.MassFlowRate m_flow "Steam mass flow rate into the shell";
@@ -81,7 +77,11 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
   Interfaces.FluidPort_State feed(redeclare package Medium = Medium)
     "Steam inlet port at the shell pressure" annotation (Placement(transformation(extent={{-80,60},{-60,80}}),
         iconTransformation(extent={{-80,60},{-60,80}})));
-  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium)
+  Interfaces.FluidPort_Flow drain_cool(redeclare package Medium = CoolMedium, h_outflow(start=
+          CoolMedium.specificEnthalpy(CoolMedium.setState_pTX(
+          2e5,
+          Twall_start - 5,
+          CoolMedium.X_default))))
     "Coolant outlet port" annotation (Placement(transformation(extent={{100,-30},{120,
             -10}}),iconTransformation(extent={{100,-30},{120,-10}})));
   Interfaces.FluidPort_Flow feed_cool(redeclare package Medium = CoolMedium)
@@ -111,8 +111,8 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
     redeclare model HeatTransferCoeff =
         HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region,
     redeclare package Medium = CoolMedium,
-    states=heatRes_inner.Medium.setState_pTX(fill(feed_cool.p, 1),
-        heatRes_inner.port_b.T),
+    states={CoolMedium.setState_pTX(feed_cool.p,
+        heatRes_inner.port_b[1].T, actualStream(drain_cool.Xi_outflow))},
     m_flows={feed_cool.m_flow/N_tubes},
     dlengths={tubelength},
     surfaceAreas={surfaceArea_inner}) "Convection from the tubes to the coolant"
@@ -159,13 +159,13 @@ equation
   state_coolingwater = CoolMedium.setState_phX(
     drain_cool.p,
     actualStream(drain_cool.h_outflow),
-    CoolMedium.X_default);
+    actualStream(drain_cool.Xi_outflow));
   // Boundary Conditions
   feed_cool.p = drain_cool.p;
   Tcool_in = CoolMedium.temperature(CoolMedium.setState_phX(
     feed_cool.p,
     actualStream(feed_cool.h_outflow),
-    CoolMedium.X_default));
+    actualStream(feed_cool.Xi_outflow)));
   Tcool_out = CoolMedium.temperature(state_coolingwater);
   dT_lm =TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
      - Tcool_in, tubeWall.material.T - Tcool_out);
