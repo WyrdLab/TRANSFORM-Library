@@ -60,7 +60,7 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
 //           X_start[1:Medium.nXi])),
 //     Xi(start=X_start[1:Medium.nXi]));
   Medium.BaseProperties medium(
-    each preferredMediumStates=true,
+    each preferredMediumStates=not use_VaporMass,
     p(start=p_start),
     h(start=if not use_T_start then h_start else Medium.specificEnthalpy_pTX(
           p_start,
@@ -81,8 +81,10 @@ partial model PartialVolume_wlevel "Base fluid volume model with a liquid level"
           X_start[1:Medium.nXi]))) "Fluid properties in the volume";
   // Total quantities
   input SI.Height level(start=level_start) "Liquid level" annotation(Dialog(group="Inputs"));
-  SI.Mass m "Mass";
-  SI.InternalEnergy U "Internal energy";
+  // With the vapor, the mass and energy are the states: from pressure and enthalpy a tool finds them with the derivatives of the
+  // density, which steam tables give less exactly for wet steam, and the balances drift.
+  SI.Mass m(stateSelect=if use_VaporMass then StateSelect.prefer else StateSelect.default) "Mass";
+  SI.InternalEnergy U(stateSelect=if use_VaporMass then StateSelect.prefer else StateSelect.default) "Internal energy";
   SI.Mass mXi[Medium.nXi] "Species mass";
   SItf.ExtraPropertyExtrinsic mC[Medium.nC] "Trace substance extrinsic value";
   SItf.ExtraPropertyExtrinsic[Medium.nC] mC_scaled(start=m_start*C_start ./ Medium.C_nominal) "Trace substance extrinsic value over Medium.C_nominal";

@@ -21,7 +21,7 @@ model TeeJunctionVolumeLoss
   parameter SI.MassFlowRate m_flow_reg=1e-4
     "Mass flow rate width for smoothing the dividing<->combining transition"
     annotation (Dialog(tab="Advanced"));
-  parameter Real Rnom(unit="Pa.s/kg") = 1e5
+  parameter Real Rnom(unit="Pa.s/kg") = 1e3
     "Nominal linear resistance used only for homotopy initialization"
     annotation (Dialog(tab="Advanced"));
 

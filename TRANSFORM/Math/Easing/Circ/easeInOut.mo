@@ -7,9 +7,9 @@ protected
   Real y_int;
 
 algorithm
-  if scaledX <= -0.999999999 then
+  if scaledX <= -1 then
     y_int := 0;
-  elseif scaledX >= 0.999999999 then
+  elseif scaledX >= 1 then
     y_int := 1;
   else
     y_int := if scaledX == 0.0 then 0.5 elseif scaledX < 0.0 then 0.5 - 0.5*sqrt(1 - (scaledX+1)^2) else 0.5 +

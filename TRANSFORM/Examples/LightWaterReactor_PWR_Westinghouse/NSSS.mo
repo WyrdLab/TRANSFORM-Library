@@ -10,7 +10,7 @@ model NSSS "Nuclear steam supply system"
       p=data.p_shellSide,
       h=Medium.specificEnthalpy_pT(port_a_nominal.p,data.T_inlet_shell),
       m_flow=data.m_flow_shellSide_total),
-    port_b_nominal(p=data.p_shellSide, h=data.h_vsat),
+    port_b_nominal(p=data.p_shellSide - data.dp_SG_steam, h=data.h_vsat),
     redeclare Data.Data_Basic data);
   package Medium_PHTS = Modelica.Media.Water.StandardWater
     "Primary heat transport system medium" annotation (Dialog(enable=false));
@@ -33,7 +33,7 @@ model NSSS "Nuclear steam supply system"
     Ts_start_1(each displayUnit="K"),
     Ts_start_2(each displayUnit="K"),
     Ts_start_3(each displayUnit="K"),
-    p_a_start(displayUnit="Pa") = data.p_nominal,
+    p_a_start(displayUnit="Pa") = p_loop_start,
     p_b_start(displayUnit="Pa"),
     Ts_start(each displayUnit="K"),
     T_a_start(displayUnit="K") = data.T_core_inlet_nominal,
@@ -63,7 +63,7 @@ model NSSS "Nuclear steam supply system"
         length=data.length_outlet_plenum,
         crossArea=data.crossArea_outlet_plenum,
         angle=1.5707963267949),
-    p_start=data.p_nominal,
+    p_start=p_loop_start,
     T_start=data.T_core_outlet_nominal)    annotation (Placement(transformation(
         extent={{6,-6},{-6,6}},
         rotation=-90,
@@ -75,7 +75,7 @@ model NSSS "Nuclear steam supply system"
         length=data.length_inlet_plenum,
         crossArea=data.crossArea_inlet_plenum,
         angle=1.5707963267949),
-    p_start(displayUnit="Pa") = data.p_nominal,
+    p_start(displayUnit="Pa") = p_loop_start,
     T_start(displayUnit="K") = data.T_core_inlet_nominal) annotation (Placement(
         transformation(
         extent={{-6,6},{6,-6}},
@@ -86,7 +86,7 @@ model NSSS "Nuclear steam supply system"
     redeclare package Medium = Medium_PHTS,
     energyDynamics=system.energyDynamics,
     momentumDynamics=system.momentumDynamics,
-    p_a_start(displayUnit="Pa") = data.p_nominal,
+    p_a_start(displayUnit="Pa") = p_loop_start,
     p_b_start(displayUnit="Pa"),
     T_a_start(displayUnit="K") = data.T_core_inlet_nominal,
     T_b_start(displayUnit="K"),
@@ -104,7 +104,7 @@ model NSSS "Nuclear steam supply system"
                                             PressurizerHeader(
     redeclare package Medium = Medium_PHTS,
     V=0.01,
-    p_start(displayUnit="Pa") = data.p_nominal,
+    p_start(displayUnit="Pa") = p_loop_start,
     T_start(displayUnit="K") = data.T_core_outlet_nominal)
     annotation (Placement(transformation(extent={{-32,48},{-24,56}})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_toPzr(R=1,
@@ -114,19 +114,19 @@ model NSSS "Nuclear steam supply system"
         rotation=90,
         origin={-28,63})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_coreOutlet(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         origin={-60,-8.5},
         extent={{-5.5,-5},{5.5,5}},
         rotation=90)));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_coreInlet(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         extent={{-5.5,-5},{5.5,5}},
         rotation=90,
         origin={-60,-50.5})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_toHeader(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         extent={{5,-5},{-5,5}},
         rotation=180,
@@ -188,32 +188,32 @@ model NSSS "Nuclear steam supply system"
     T_start=565.15)
     annotation (Placement(transformation(extent={{80,110},{100,130}})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_SGtubeOutlet(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         origin={24,-26.5},
         extent={{5.5,-5},{-5.5,5}},
         rotation=90)));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_SGtubeInlet(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         origin={24,24.5},
         extent={{5.5,-5},{-5.5,5}},
         rotation=90)));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_SGshellInlet(
-      redeclare package Medium = Medium, R=1*p_units/data.m_flow_shellSide_total)
+      redeclare package Medium = Medium, R=data.dp_SG_inlet/data.m_flow_shellSide_total)
     annotation (Placement(transformation(
         origin={36,-26.5},
         extent={{-5.5,-5},{5.5,5}},
         rotation=90)));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_SGshellOutlet(
-      redeclare package Medium = Medium, R=1*p_units/data.m_flow_shellSide_total)
+      redeclare package Medium = Medium, R=data.dp_SG_riser/data.m_flow_shellSide_total)
     annotation (Placement(transformation(
         origin={36,24.5},
         extent={{-5.5,-5},{5.5,5}},
         rotation=90)));
   Fluid.Volumes.SimpleVolume    SG_InletPlenum(
     redeclare package Medium = Medium_PHTS,
-    p_start=data.p_nominal,
+    p_start=p_loop_start,
     T_start=data.T_core_outlet_nominal,
     redeclare model Geometry =
         Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=1))
@@ -223,7 +223,7 @@ model NSSS "Nuclear steam supply system"
         origin={24,42})));
   Fluid.Volumes.SimpleVolume    SG_OutletPlenum(
     redeclare package Medium = Medium_PHTS,
-    p_start=data.p_nominal,
+    p_start=p_loop_start,
     T_start=data.T_core_inlet_nominal,
     redeclare model Geometry =
         Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=1))
@@ -235,7 +235,7 @@ model NSSS "Nuclear steam supply system"
     redeclare package Medium = Medium,
     energyDynamics=system.energyDynamics,
     nPorts_a=1,
-    p_start=data.p_shellSide,
+    p_start=p_SG_start + data.dp_SG_inlet,
     T_start=data.T_inlet_shell,
     nPorts_b=1,
     redeclare model Geometry =
@@ -262,7 +262,7 @@ model NSSS "Nuclear steam supply system"
     "Approximate nuclear fuel consumption [kg/s]"
     annotation (Placement(transformation(extent={{-96,108},{-84,120}})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res_fromHeader(
-      redeclare package Medium = Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+      redeclare package Medium = Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         extent={{5,-5},{-5,5}},
         rotation=180,
@@ -278,13 +278,13 @@ model NSSS "Nuclear steam supply system"
         Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_3Region,
     redeclare model HeatTransfer_tube =
         Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Nus_SinglePhase_2Region,
-    p_a_start_shell(displayUnit="bar") = data.p_shellSide,
+    p_a_start_shell(displayUnit="bar") = p_SG_start,
     p_b_start_shell(displayUnit="bar"),
     Ts_start_shell(each displayUnit="K"),
     T_a_start_shell(displayUnit="K"),
     T_b_start_shell(displayUnit="K"),
     use_Ts_start_shell=false,
-    p_a_start_tube(displayUnit="Pa") = data.p_nominal,
+    p_a_start_tube(displayUnit="Pa") = p_loop_start,
     p_b_start_tube(displayUnit="Pa"),
     T_a_start_tube=data.T_core_outlet_nominal,
     T_b_start_tube=data.T_core_inlet_nominal,
@@ -314,7 +314,7 @@ model NSSS "Nuclear steam supply system"
     annotation (Placement(transformation(extent={{-76,118},{-64,130}})));
   Fluid.Pipes.GenericPipe_MultiTransferSurface coldleg(
     redeclare package Medium = Medium_PHTS,
-    p_a_start(displayUnit="Pa") = data.p_nominal,
+    p_a_start(displayUnit="Pa") = p_loop_start,
     p_b_start(displayUnit="Pa"),
     T_a_start(displayUnit="K") = data.T_core_inlet_nominal,
     T_b_start(displayUnit="K"),
@@ -330,7 +330,7 @@ model NSSS "Nuclear steam supply system"
         origin={-16,-22})));
   Fluid.Pipes.GenericPipe_MultiTransferSurface hotLeg(
     redeclare package Medium = Medium_PHTS,
-    p_a_start(displayUnit="Pa") = data.p_nominal,
+    p_a_start(displayUnit="Pa") = p_loop_start,
     p_b_start(displayUnit="Pa"),
     T_b_start(displayUnit="K"),
     m_flow_a_start=data.m_flow_nominal,
@@ -346,22 +346,25 @@ model NSSS "Nuclear steam supply system"
         rotation=0,
         origin={2,52})));
   Fluid.FittingsAndResistances.SpecifiedResistance res_coldLeg(redeclare package Medium =
-                       Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+                       Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         origin={0,-22.5},
         extent={{-5.5,-5},{5.5,5}},
         rotation=180)));
   Fluid.FittingsAndResistances.SpecifiedResistance res_hotLeg(redeclare package Medium =
-               Medium_PHTS, R=1*p_units/data.m_flow_nominal) annotation (
+               Medium_PHTS, R=data.dp_primary/data.m_flow_nominal) annotation (
       Placement(transformation(
         origin={20,52.5},
         extent={{5.5,-5},{-5.5,5}},
         rotation=180)));
 protected
-  final parameter SI.Pressure p_units = 1;
+  final parameter SI.Pressure p_loop_start=data.p_nominal + Medium_PHTS.bubbleDensity(Medium_PHTS.setSat_p(data.p_nominal))*Modelica.Constants.g_n*data.Vfrac_liquid_pzr*data.length_pzr
+    "Start pressure of the primary loop: that of the pressurizer with the head of its liquid";
+  final parameter SI.Pressure p_SG_start=data.p_shellSide + data.dp_SG_riser + Medium.bubbleDensity(data.sat)*Modelica.Constants.g_n*drum.level_start
+    "Start pressure of the shell side: that of the drum with the head of its liquid and the loss of the separators";
 public
   Fluid.FittingsAndResistances.SpecifiedResistance res_downcomer(redeclare package Medium =
-                       Medium_PHTS, R=1*p_units/data.m_flow_nominal)
+                       Medium_PHTS, R=data.dp_primary/data.m_flow_nominal)
     annotation (Placement(transformation(
         origin={-32,-22.5},
         extent={{-5.5,-5},{5.5,5}},
@@ -389,7 +392,7 @@ public
     d_wall=7000)
     annotation (Placement(transformation(extent={{40,32},{60,52}})));
   Fluid.FittingsAndResistances.SpecifiedResistance           res_SGshellOutlet1(
-      redeclare package Medium = Medium, R=1*p_units/data.m_flow_shellSide_total)
+      redeclare package Medium = Medium, R=data.dp_SG_steam/data.m_flow_shellSide_total)
     annotation (Placement(transformation(
         origin={64,54.5},
         extent={{5.5,-5},{-5.5,5}},

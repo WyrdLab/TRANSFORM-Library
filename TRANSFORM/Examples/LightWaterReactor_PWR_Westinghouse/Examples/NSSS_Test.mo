@@ -6,21 +6,18 @@ model NSSS_Test "PWR steam supply system between fixed feedwater and steam condi
   SI.SpecificEnthalpy hs_tube[PHS.steamGenerator.geometry.nV] = PHS.steamGenerator.tube.mediums.h;
   SI.SpecificEnthalpy hs_shell[PHS.steamGenerator.geometry.nV] = PHS.steamGenerator.shell.mediums.h;
   parameter Real rho_start(fixed=false, start=0) "Reactivity that balances the feedback of the start temperatures";
-  final parameter SI.Pressure p_shell_start=PHS.data.p_shellSide + Modelica.Media.Water.StandardWater.bubbleDensity(PHS.data.sat)*Modelica.Constants.g_n*PHS.drum.level_start
-    "Shell side of the steam generator, below the liquid of the drum";
   TRANSFORM.Examples.LightWaterReactor_PWR_Westinghouse.NSSS PHS(
     redeclare TRANSFORM.Examples.LightWaterReactor_PWR_Westinghouse.CS_v2 CS(PID_CR(k=0.1, Ti=20)),
-    coreSubchannel(rho_input=rho_start + PHS.CR_reactivity.y),
-    steamGenerator(p_a_start_shell=p_shell_start, p_b_start_shell=p_shell_start))
+    coreSubchannel(rho_input=rho_start + PHS.CR_reactivity.y))
     annotation (Placement(transformation(extent={{-40,-42},{40,38}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=2, x={PHS.pressurizer.drum2Phase.p,
-        PHS.coreSubchannel.kinetics.Q_total})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={PHS.pressurizer.drum2Phase.p,
+        PHS.coreSubchannel.kinetics.Q_total,PHS.massFlowRate1.m_flow,PHS.drum.level,PHS.drum.medium_vapor.p})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   Modelica.Fluid.Sources.Boundary_ph sink1(
     redeclare package Medium = Modelica.Media.Water.StandardWater,
     use_p_in=false,
     nPorts=1,
-    p=PHS.data.p_shellSide,
+    p=PHS.data.p_shellSide - PHS.data.dp_SG_steam,
     h=PHS.data.h_vsat)
     annotation (Placement(transformation(extent={{69,9},{59,19}})));
   Modelica.Fluid.Sources.Boundary_pT sink2(
