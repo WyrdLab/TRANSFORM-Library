@@ -42,11 +42,10 @@ model IdealCondenser "Ideal condenser model at a fixed pressure"
     "Trace substances, mass-specific, the same in liquid and vapor";
   SI.Power Q_total "Heat flow rate into the fluid (negative when condensing)";
 initial equation
-  if massDynamics == Dynamics.FixedInitial then
+  // der(m_total) = 0 would only say that the flows balance at the start: at a given pressure the amount of liquid is in no equation.
+  // SteadyStateInitial therefore starts at V_liquid_start too.
+  if massDynamics == Dynamics.FixedInitial or massDynamics == Dynamics.SteadyStateInitial then
     V_liquid = V_liquid_start;
-    C = C_start;
-  elseif massDynamics == Dynamics.SteadyStateInitial then
-    V_liquid = V_liquid_start; //this seems incorrect
     C = C_start;
   end if;
 equation
@@ -157,7 +156,7 @@ equation
 <p>Condenser that stays at the pressure <code>p</code> and turns the steam that enters at <code>port_a</code> into saturated liquid at <code>port_b</code>, whatever heat flow that takes. That heat flow rate is <code>Q_total</code>, which is negative when heat is removed; it is not passed to any port. The vapor in the vessel is saturated; steam that enters superheated gives off its superheat at once. <code>Condenser</code> has coolant tubes and computes its pressure.</p>
 <h4>Use</h4>
 <ul>
-<li>With <code>set_m_flow=true</code> what enters is drained and the amount of liquid stays. With <code>set_m_flow=false</code> it follows from the flows, also with <code>massDynamics=SteadyState</code>; the run stops when the vessel is full or empty.</li>
+<li>With <code>set_m_flow=true</code> what enters is drained and the amount of liquid stays. With <code>set_m_flow=false</code> it follows from the flows, also with <code>massDynamics=SteadyState</code>. <code>SteadyStateInitial</code> starts at <code>V_liquid_start</code>, as <code>FixedInitial</code> does. The run stops when the vessel is full or empty.</li>
 <li>Trace substances are mixed evenly over the liquid and the vapor.</li>
 </ul>
 </html>"));
