@@ -5,7 +5,7 @@ kind: material
 summary: Density, heat capacity, conductivity and enthalpy of uranium dioxide, carbide and nitride, of a zirconium alloy for cladding and of zirconium hydride. All are for material that has not been irradiated.
 limit: Burnup is not included. It lowers the conductivity of the fuel, so the calculated fuel temperature is too low for irradiated fuel.
 scope:
-  code: Published equations for all five materials
+  code: Published equations for four materials, density of the hydride
   validation: No measurement compared yet
 not_applicable:
   calculation: The properties are formulas. Nothing is divided in space or time.
@@ -58,6 +58,7 @@ not_covered: |
   - Measurements, and fuel that has been irradiated.
   - `UO2`, `UC` and `UN` above 1500 K.
   - A porosity other than the default one.
+  - Heat capacity, conductivity and enthalpy of `ZircHydride`.
 references:
 - {key: Popov2000, text: "S. G. Popov, J. J. Carbajo, V. K. Ivanov, G. L. Yoder. *Thermophysical Properties of MOX and UO2 Fuels Including the Effects of Irradiation.* ORNL/TM-2000/351, Oak Ridge National Laboratory, 2000. Equations 4.1, 4.2 and 6.2."}
 - {key: IAEA2008, text: "*Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data.* IAEA-THPH, International Atomic Energy Agency, 2008. Nitride: equations 2.70, 2.72 and 2.74. Carbide: 2.80 to 2.84 and Table 2.36. Zirconium alloy: 6.20 to 6.22. Hydride: Table 4.2."}
@@ -91,7 +92,11 @@ $$\lambda = \frac{1-P}{1+2P} \left( \frac{115.8}{7.5408 + 17.692\,t + 3.6142\,t^
 
 $$\rho = \frac{(1-P)\, 10970}{f(T)^3}$$
 
-$f$ is the thermal expansion in length, with one polynomial below 923 K and one above.
+$f$ is the thermal expansion in length:
+
+$$f = 0.99734 + 0.009802\,t - 0.0002705\,t^2 + 0.0004391\,t^3 \quad \text{below 923 K}$$
+
+$$f = 0.99672 + 0.01179\,t - 0.002429\,t^2 + 0.001219\,t^3 \quad \text{above 923 K}$$
 
 ### Other materials
 
@@ -109,7 +114,7 @@ $f$ is the thermal expansion in length, with one polynomial below 923 K and one 
 | `ZrNb_E125` [IAEA2008] | $14 + 11.5\,t$ |
 | `ZircHydride` [INL2024] | $1000/(31.147 - 7.678\,t + 21.452\,t^2)$, from the thermal diffusivity times density and heat capacity |
 
-The enthalpy is the integral of the heat capacity, zero at 25 °C.
+The enthalpy is the integral of the heat capacity. It is zero at 25 °C, for `UO2` at 298 K.
 
 {{curves | Properties of the materials of this page, calculated with the library over the full range that each package accepts.}}
 
@@ -123,16 +128,17 @@ The enthalpy is the integral of the heat capacity, zero at 25 °C.
 | `ZrNb_E125` | 1 to 1100 K | 300 to 1100 K |
 | `ZircHydride` | 10 to 1200 K | Heat capacity 300 to 873 K. Conductivity up to 600 to 700 K; above, the hydride loses hydrogen during such measurements [LANL2025] |
 
-- **Outside the accepted range** the models of walls and fuel rods stop with a message. A function that you call alone gives a number without a message, and so does every class between the range of the source and the accepted range.
-- **Hot cladding.** A run in which `ZrNb_E125` gets hotter than 1100 K (827 °C) stops there. At 1140 K the alloy changes its structure and takes up 40 kJ/kg [IAEA2008]; this heat is not included.
+- **Outside the accepted range** the [divided solids](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html) stop with a message. The finite-difference cylinder, and with it the [fuel rod of three regions](../../Nuclear/FuelModels/Regions_3_FD2DCyl.html), goes on without one: compare its temperatures with this table. A function that you call alone gives a number without a message, and so does every class between the range of the source and the accepted range.
+- **Hot cladding.** `ZrNb_E125` holds up to 1100 K (827 °C). At 1140 K the alloy changes its structure and takes up 40 kJ/kg [IAEA2008]; this heat is not included.
 - **Conductivity of `UC`.** The source disagrees with itself: its equations, used here, give 21.7 W/(m·K) at 1000 °C, its Table 2.36 has 28.8. It reports that published data differ by up to a factor of two [IAEA2008].
 - **Conductivity of `ZircHydride`.** Published values differ widely. At 300 K the package gives 32 W/(m·K), at 600 K 29. A handbook has 45 and 35 for ZrH1.9 [LANL2025]; hydrided Zircaloy-4 has 19 to 23 from 320 to 770 K [LANL2024]. Repeat an important run with other values.
 - **Melting, cracks, swelling and chemical changes** are not included.
 
 ## Use
 
-- Redeclare the material of a [fuel rod](../../Nuclear/FuelModels/Regions_3_FD2DCyl.html) or of a [divided solid](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html): `redeclare package Material_1 = TRANSFORM.Media.Solids.UO2`.
-- **Porosity:** `package Fuel = TRANSFORM.Media.Solids.UO2(porosity=0.1)` gives a material with 10 % pores. At 1000 K the conductivity falls from 3.47 to 3.01 W/(m·K). In `UO2` the density follows. In `UC` and `UN` (default 0) `porosity` lowers only the conductivity, and the mass stays that of the solid without pores.
+- **Divided solid:** `redeclare package Material = TRANSFORM.Media.Solids.UO2`.
+- **Fuel rod:** `Material_1` is the fuel, `Material_2` the gap and `Material_3` the cladding. Redeclare all three.
+- **Porosity** is a fraction from 0 to below 1; nothing checks it. `package Fuel = TRANSFORM.Media.Solids.UO2(porosity=0.1)` gives a material with 10 % pores. At 1000 K the conductivity falls from 3.47 to 3.01 W/(m·K). In `UO2` the density follows. In `UC` and `UN` (default 0) `porosity` lowers only the conductivity, and the mass stays that of the solid without pores.
 - **Mass:** a solid keeps the mass that it has with the density at 25 °C. Give its cold size. `UN` uses its density for 1000 K, 14 093 instead of 14 333 kg/m³; `UN(use_constantDensity=false)` uses the formula.
 - **Irradiated fuel:** write a package that takes density, heat capacity and enthalpy from `UO2` and has a conductivity that holds for your burnup. [Materials of your own](CustomSolids/Lambda_20_d_7990_cp_500.html#change-one-property) shows how.
 

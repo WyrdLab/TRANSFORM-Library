@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[9]", "unitTests.x[10]"]
   page: solid-properties
 - kind: code
-  what: "Heat capacity and enthalpy of `Molybdenum`, 600 to 1500 K"
+  what: "Heat capacity of `Molybdenum` and its enthalpy above 25 °C, 600 to 1500 K"
   reference: "NIST-JANAF tables [Chase1998]"
   test: TRANSFORMTest.Media.Solids.Metals_Sources
   vars: ["unitTests.x[19]", "unitTests.x[25]"]
@@ -49,7 +49,7 @@ checks:
   vars: ["unitTests.x[11]"]
   page: solid-properties
 - kind: code
-  what: "Heat capacity of the graphites, 500 to 1500 K"
+  what: "Heat capacity of `Graphite_0`, 500 to 1500 K. The other graphites have the same formula"
   reference: "Table of recommended values [IAEA2008]"
   test: TRANSFORMTest.Media.Solids.Nonmetals_Sources
   vars: ["unitTests.x[11]"]
@@ -153,7 +153,7 @@ For fluids that flow take a package from `Media.Fluids` or `Media.IdealGases`.
 
 The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is the integral of the heat capacity; its zero is at 25 °C for most packages, and only differences count.
 
-{{curves | Properties of the materials of this page, calculated with the library over the full range that each package accepts. The conductivities reach from insulation to cold metals, so read the values of the chosen material below the curves.}}
+{{curves | Properties of the materials of this page, calculated with the library over the full range that each package accepts. The conductivities reach from insulation to cold metals, so read the values of the chosen material below the curves. The curves have 61 points each and miss the narrow peaks of cold tungsten, 8530 W/(m·K) at 8 K, and cold molybdenum, 362 at 35 K.}}
 
 ## Assumptions and limits
 
@@ -166,12 +166,13 @@ The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is th
 | `OFHC_RRR200` | 0 to 750 K | Heat capacity within 1.3 % of [NISTcryo] and [Chase1998] from 30 K. Conductivity from 50 K; below, it is held at 1100 W/(m·K), whereas that of copper goes on rising |
 | `Graphite_0` to `Graphite_4` | 0 to 1500 °C | Heat capacity within 3 % of [IAEA2008] from 500 to 1700 K, 8 % high at 25 °C |
 | `Alumina` | 0 to 1500 °C | Within 4 % (heat capacity) and 14 % (conductivity) of [Auerkari1996] from 25 to 1000 °C |
+| `YSZ` | 0.15 to 3000 K | Not known, nor is the share of yttria |
 | `FOAMGLAS` | 0 to 1500 °C | Conductivity 10 to 204 °C. The supplier allows the material up to 482 °C [Owens] |
 | `FiberGlassGeneric` | 0 to 1500 °C | Heat capacity of organically bonded glass fiber of 80 kg/m³ [NCEL1983]. Not for the high end of the range |
 | `Helium` | 0 to 1500 °C | 100 to 1100 °C [IAEA2008] |
 | `Sodium` | 0 to 1500 °C | About 670 °C. At 200 °C the density is about 900 kg/m³ and the conductivity about 80 W/(m·K) |
 
-- **Outside the accepted range** the models of walls stop with a message. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range. Melting is not included.
+- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on without one. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range. Melting is not included.
 - **Grade of beryllium.** The conductivity is that of hot-pressed beryllium after 1000 h at 1300 K, 156 W/(m·K) at 300 K. The source has 182 without this treatment, 200 for annealed beryllium of high purity and 97 for cold-pressed beryllium [IAEA2008].
 - **Change of structure of beryllium at 1527 K.** The enthalpy contains its heat, 760 kJ/kg, spread over 100 K to both sides. The heat capacity does not contain it.
 - **Graphite.** Irradiation changes only the conductivity here. The temperature of the irradiation is not known.
@@ -184,7 +185,7 @@ The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is th
 - **Mass:** a solid keeps the mass that it has with the density at 25 °C.
 - **Start temperature:** set it. The default of [divided solids](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html) is the reference temperature of the material.
 - **Electric heating:** `OFHC_RRR200` is the only solid of the library with an electrical resistivity, from 50 to 500 K. `OhmicHeatGeneration` needs it.
-- **Molar mass:** `Rhenium`, `Beryllium` and `YSZ` have their own. The others keep the placeholder 0.1 kg/mol.
+- **Molar mass:** `Rhenium`, `Beryllium` and `YSZ` have their own, `YSZ` that of pure zirconia. The others keep the placeholder 0.1 kg/mol.
 - **Other product:** [materials of your own](CustomSolids/Lambda_20_d_7990_cp_500.html) shows a package to copy.
 
 ## Example

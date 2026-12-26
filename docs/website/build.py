@@ -119,8 +119,11 @@ REV=R[0]['tests'] if public else 'origin/main'; GH='https://github.com/WyrdLab/T
 FILES=set(subprocess.run(['git','-C',UT,'ls-tree','-r','--name-only',REV],capture_output=True,text=True,check=True).stdout.split('\n'))
 def link(path,text,tip=''): return f'<a href="{GH}{path}" title="{esc(tip)}">{text}</a>' if path in FILES else f'<span title="{esc(tip)}">{text}</span> (not public yet)'
 def sec_text(b,n): m=re.search(r'^## '+n+r'\n(.*?)(?=^## |\Z)',b,flags=re.M|re.S); return m[1] if m else ''
+def front(p,fm):
+    try: return yaml.safe_load(fm)
+    except yaml.YAMLError as e: stop(p,'front matter: '+str(e).split('\n')[0]+f' (line {e.problem_mark.line+2}); a text with a colon needs quotes')
 def page(f):
-    raw=open(f).read(); _,fm,body=raw.split('---\n',2); P=yaml.safe_load(fm); p=os.path.basename(f); key=p[:-3]; kind=P['kind']
+    raw=open(f).read(); _,fm,body=raw.split('---\n',2); p=os.path.basename(f); P=front(p,fm); key=p[:-3]; kind=P['kind']
     if key not in PLAN and kind!='package': stop(p,'not in plan.txt')
     C=PLAN[key]['classes'] if key in PLAN else []; cls=P['class']; group=PLAN[key]['group'] if key in PLAN else P['group']
     if C and cls!='TRANSFORM.'+C[0]: stop(p,f'class is not the main one of plan.txt, TRANSFORM.{C[0]}')

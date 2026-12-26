@@ -35,7 +35,7 @@ annotation (Documentation(info="<html>
 <ul>
 <li><code>d = 7990</code> kg/m3</li>
 <li><code>cp = 500</code> J/(kg.K)</li>
-<li><code>lambda = 32.058 + 0.022743*T - 2.6083e-5*T^2</code> W/(m.K), a fit to a table [Betts], held at its last value above 1088.71 K</li>
+<li><code>lambda = 32.058 + 0.022743*T - 2.6083e-5*T^2</code> W/(m.K), a fit to a table [Betts]. Above 1088.71 K it stays at 25.90</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>

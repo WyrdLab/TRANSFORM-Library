@@ -3,7 +3,7 @@ title: Solubility and diffusion of gases in liquids and metals
 class: TRANSFORM.Media.ClosureModels.HenrysLawCoefficient.Models.ExponentialTemperature
 kind: correlation
 summary: These models give how much of a gas dissolves in a liquid (Henry's law) or in a metal (Sieverts' law), and how fast it diffuses there, as functions of temperature. They hold published data for hydrogen, tritium and hydrogen fluoride.
-limit: The temperature range of the data is not checked. Two sources can differ much for one metal: for diffusion in austenitic steel the rows of this library differ by a factor of 3 to 5.
+limit: The temperature range of the data is not checked. Two sources of one metal can differ much. The rows for diffusion in austenitic steel differ by a factor of 3 to 5.
 scope:
   code: All models of Henry's law and the power law of diffusion against their equations
   validation: No measurement compared yet

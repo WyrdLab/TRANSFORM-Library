@@ -119,10 +119,10 @@ $$h(T) = \int_{298.15\,\mathrm{K}}^{T} c_p\, dT$$
 | `HT9` | 0 to 1500 | Conductivity measured up to 930 °C [Leibowitz1988]. Density and heat capacity: constant values of stainless steels of the 400 series |
 | `Cr225Mo1` | 0 to 1500 | Conductivity: 21 to 816 °C, fitted within 3 %. Density and heat capacity: those of `SS316` |
 | `Inconel625` | 0 to 1500 | Conductivity: 21 to 982 °C. The fit is within 3 % of the table from 93 to 871 °C and 6 % low at 982 °C. Heat capacity: within 2 % up to 1093 °C |
-| `Inconel690` | 0 to 1500 | Conductivity: 100 to 1000 °C, within 4 %. Heat capacity: 25 to 1100 °C, within 0.1 % |
-| `AlloyN`, `Hastelloy_N_Haynes` | 0 to 1500 | 100 to 700 °C, the measured heat capacity of `AlloyN` from 280 to 760 °C. The alloy melts from 1300 to 1400 °C [Haynes] |
+| `Inconel690` | 0 to 1500 | Conductivity: 100 to 1000 °C, within 4 %. Heat capacity: 25 to 1100 °C, within 0.2 % |
+| `AlloyN`, `Hastelloy_N_Haynes` | 0 to 1500 | Conductivity: 200 to 700 °C. Heat capacity: 100 to 700 °C for `Hastelloy_N_Haynes`, 280 to 760 °C for `AlloyN`. The alloy melts from 1300 to 1400 °C [Haynes] |
 
-- **Outside the accepted range** the models of walls stop with a message. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
+- **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on without one. A function that you call alone gives a number without a message, and so does every class between the end of its data and the end of its accepted range.
 - **Melting** is not included, neither the heat nor the change of properties.
 - **Constant heat capacity.** At 700 °C `SS316_TRACE` has 588 J/(kg·K). `SS316` keeps 500 and so warms up 18 % faster there.
 - **`Cr225Mo1` in a transient.** Its heat capacity does not rise with temperature. A steel with 2 % chromium has 474 J/(kg·K) at 100 °C and 786 at 600 °C [IAEA2008]. Steady temperatures do not depend on it.

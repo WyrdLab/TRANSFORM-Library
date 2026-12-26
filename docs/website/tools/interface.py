@@ -49,6 +49,7 @@ def one(d):
         if (n in MOD and MOD[n][1]) or n in seen or p.get('public') is False or p.get('final') or e['$kind'] not in('component','class'): continue
         rp=p.get('replaceable'); rp=rp if isinstance(rp,dict) else {}; cc=rp.get('comment'); an={**(rp.get('annotation') or {}),**(e.get('annotation') or {})}; dl=an.get('Dialog') or {}
         if n in('BaseProperties','ThermodynamicState'): continue
+        if d['restriction']=='package' and e['$kind']=='class': continue      # functions and records of a medium are no parameters
         dims=(e.get('dims') or {}).get('absyn') or []
         nm=n+('['+', '.join(re.sub(r'\s','',str(x)) for x in dims)+']' if dims else '')
         raw=e.get('modifiers'); b=(e.get('value') or {}).get('binding'); src=raw if isinstance(raw,str) else (raw or {}).get('$value') if isinstance(raw,dict) else None
@@ -60,7 +61,7 @@ def one(d):
         if 'connector' in str(res): ports.append(r)
         elif d['restriction']=='function' and p.get('direction')=='input': ins.append(r)
         elif d['restriction']=='function' and p.get('direction')=='output': outs.append(r)
-        elif p.get('variability')=='parameter' or p.get('direction')=='input' or (p.get('replaceable') and e['$kind']=='class'):
+        elif p.get('variability')=='parameter' or (d['restriction']=='package' and p.get('variability')=='constant' and n in('T_min','T_max','T_reference','MM_const')) or p.get('direction')=='input' or (p.get('replaceable') and e['$kind']=='class'):
             if e['$kind']=='class': r['default']=re.sub(r'^SItf\.','TRANSFORM.Units.',MOD[n][0]) if n in MOD else (t.get('name') if isinstance(t,dict) else '') or str((e.get('baseClass') or ''))
             tab=dl.get('tab') or 'General'; g=dl.get('group') or 'Parameters'; G.setdefault((tab,g),[]).append(r)
         elif 'record' in str(d['restriction']) and e['$kind']=='component': fields.append(r)

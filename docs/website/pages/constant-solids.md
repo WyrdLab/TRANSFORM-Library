@@ -5,7 +5,7 @@ kind: material
 summary: Solids with a constant conductivity, density and heat capacity, given in the name of the package. They serve for tests, first estimates and comparisons with exact solutions. The page also shows how to write a material of your own.
 limit: These are not data of real materials. The packages accept any temperature up to 1 000 000 K, so nothing warns you when a wall would long have melted.
 scope:
-  code: Two of 19 packages, against the numbers in the name
+  code: One of 19 packages, against the numbers in its name
 not_applicable:
   calculation: The properties are constants and formulas. Nothing is divided in space or time.
   validation: The values stand for no real material.
@@ -16,14 +16,8 @@ checks:
   test: TRANSFORMTest.Media.Solids.Nonmetals_Sources
   vars: ["unitTests.x[21]", "unitTests.x[22]"]
   page: solid-properties
-- kind: code
-  what: "Enthalpy of `Lambda_fT_d_7763_cp_fT` above 25 °C, 500 to 1500 K"
-  reference: Integral of the heat capacity of the package, by hand
-  test: TRANSFORMTest.Media.Solids.Nonmetals_Sources
-  vars: ["unitTests.x[24]"]
-  page: solid-properties
 not_covered: |
-  - The other 17 packages have no test of their own values. Many tests of walls compare with exact solutions that use the numbers in the name.
+  - The other 18 packages have no check of their own values. Many tests of walls compare with exact solutions that use the numbers in the name.
 ---
 ## Choosing
 
@@ -56,10 +50,12 @@ $$h(T) = c_p\, (T - 298.15\,\mathrm{K})$$
 
 $$\lambda = 76.813 - 0.0469\,T, \qquad c_p = 341.74 + 0.3986\,T, \qquad \rho = 7763$$
 
+$$h = 341.74\,(T - 298.15) + 0.1993\,(T^2 - 298.15^2)$$
+
 ## Assumptions and limits
 
-- **Range:** the constant packages accept 0 to 1 000 000 K. Outside, the models of walls stop with a message.
-- **`Lambda_fT_d_7763_cp_fT`:** its material is not known. The conductivity reaches zero at 1638 K and is negative above. A warning says so, but the run goes on, with heat flowing from cold to hot. Stay well below that temperature.
+- **Range:** the constant packages accept 0 to 1 000 000 K. Outside, the divided solids stop with a message.
+- **`Lambda_fT_d_7763_cp_fT`:** its material is not known. The conductivity reaches zero at 1638 K and is negative above. The divided solids then give a warning, but the run goes on, with heat flowing from cold to hot. Stay well below that temperature.
 - **Molar mass:** the packages keep the placeholder 0.1 kg/mol.
 - **No emissivity and no electrical resistivity.**
 
@@ -72,23 +68,27 @@ $$\lambda = 76.813 - 0.0469\,T, \qquad c_p = 341.74 + 0.3986\,T, \qquad \rho = 7
 
 Extend `TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy`, set `T_min` and `T_max` to the range of your data, and give four functions of `state.T`, the temperature in kelvin: density, heat capacity, enthalpy and conductivity. The [example](#example) is a package to copy.
 
+Keep 298.15 K inside the range, or set `T_reference` and `T_default` too: walls take their mass and their default start temperature from `T_reference`.
+
 The enthalpy must be the integral of the heat capacity. The walls store heat with the enthalpy alone. If the two do not match, a wall warms up at the wrong speed, without a message.
 
 ### Your own tables
 
-`PartialSimpleAlloy_SplineBased` draws a smooth curve through tables of temperature and value, and calculates the enthalpy itself:
+`PartialSimpleAlloy_SplineBased` draws a smooth curve through tables of temperature and value:
 
 ```
 package MySteel
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy_SplineBased(
-    mediumName="MySteel", T_min=300, T_max=900,
-    tableDensity=[300,7800; 900,7800],
-    tableHeatCapacity=[300,460; 500,530; 700,610; 900,760],
-    tableConductivity=[300,45; 500,42; 700,37; 900,30]);
+    mediumName="MySteel", T_min=290, T_max=900,
+    tableDensity=[290,7800; 900,7800],
+    tableHeatCapacity=[290,457; 500,530; 700,610; 900,760],
+    tableConductivity=[290,45; 500,42; 700,37; 900,30]);
 end MySteel;
 ```
 
-`PartialSimpleAlloy_TableBased` fits a polynomial instead, of degree 2 unless you change `npol`. It suits scattered data, and it can miss a table that bends: compare the result with your values.
+Give each table at least two rows, in rising order of temperature. The package calculates the enthalpy itself, with straight lines between the rows of the heat capacity: put the rows close together where it bends.
+
+`PartialSimpleAlloy_TableBased` fits a polynomial instead, of degree 2 unless you change `npol`. It suits scattered data, and it can miss a table that bends: compare the result with your values. Each table needs more rows than the degree. For a density with two rows set `npolDensity=1`; with degree 2 the fit is wrong between them, without a message.
 
 ### Change one property
 

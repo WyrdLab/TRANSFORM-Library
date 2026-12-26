@@ -23,7 +23,7 @@ package Inconel690 "IN690: Inconel 690"
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>Heat capacity: within 0.1 % of the table from 25 to 1100 &deg;C.</li>
+<li>Heat capacity: within 0.2 % of the table from 25 to 1100 &deg;C.</li>
 <li>Conductivity: within 4 % of the table from 100 to 1000 &deg;C.</li>
 <li>Up to 1500 &deg;C, <code>T_max</code>, both are extrapolated. Melting is not included.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
