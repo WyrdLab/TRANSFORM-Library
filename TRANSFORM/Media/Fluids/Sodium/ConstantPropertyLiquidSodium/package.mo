@@ -14,7 +14,7 @@ Properties have been calculated based on a weighted average basis between T_min 
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidSodium",
     cp_const=1251,
-    cv_const=1076,
+    cv_const=1251,
     d_const=863,
     eta_const=2.9957e-4,
     lambda_const=71.016,
