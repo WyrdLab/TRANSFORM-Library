@@ -80,7 +80,7 @@ equation
         // d,h,X given
         medium.d = d;
         medium.h = h;
-        state = Medium.setState_dTX(d,T,X);
+        state = medium.state;
      end if;
   end if;
   medium.Xi = X[1:Medium.nXi];
