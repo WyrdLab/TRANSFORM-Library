@@ -572,6 +572,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Media.Fluids.PbLi.ConstantPropertyLiquidPbLi`: the internal energy changes with the temperature as the enthalpy does, `cv_const = cp_const = 188` J/(kg.K) instead of 141: without expansion the two heat capacities are the same. A heated volume of this medium warmed up by 33 % too much; transients change, steady states do not. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_HeatUp`.
 - `Media.Fluids.FLiBe.ConstantPropertyLiquidFLiBe`, `NaFNaBF4.ConstantPropertyLiquidNaFNaBF4` and `PbLi.ConstantPropertyLiquidPbLi`: the default temperature `T_default` lies inside the range of the medium, at 950, 813 and 743 K. It was 293.15 K, so a component without a start temperature stopped at once with the message about the range. Test: `TRANSFORMTest.Media.Fluids.ConstantLiquids_HeatUp`.
 - `Media.Fluids.Water.LinearWaterHot_pT`: `kappa_const` is 1.79e-9 1/Pa, the compressibility of water at the reference state of 550 K and 15.5 MPa [IAPWS-IF97], instead of 5.04e-9, that at 600 K. A closed volume was 2.8 times too soft and pressure waves 1.7 times too slow; the density changes by less than 0.4 % per 10 bar. Test: `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives`.
+- `Media.Interfaces.Fluids.PartialSimpleMedium_other`, so `Media.Fluids.Sodium.Sodium_simpleLinear`: the function `isobaricExpansionCoefficient` gives the expansion coefficient of the straight line of the density. It returned 0. Test: `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives`.
 
 ## [1.3.0] - 2026-11-18
 
