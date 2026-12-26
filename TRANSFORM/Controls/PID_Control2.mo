@@ -45,6 +45,7 @@ model PID_Control2 "PID controller from blocks, without output limits"
   Modelica.Blocks.Continuous.Integrator I(
     k=unitTime/Ti,
     y_start=xi_start,
+    y(start=xi_start),
     initType=if initType == Init.InitialOutput then Init.NoInit else initType)
     "Integral part before the gain"
     annotation (Placement(transformation(extent={{0,-10},{20,10}})));
