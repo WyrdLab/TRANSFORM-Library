@@ -12,6 +12,7 @@ model Generator_Basic "Generator that holds a shaft at a fixed speed"
     "Fixed speed of the shaft";
   Modelica.Units.SI.Power power "Electrical power generated, negative if taken";
 equation
+  assert(efficiency >= 0 and efficiency <= 1, "The efficiency of the generator is " + String(efficiency) + ". Set it from 0 to 1.");
   // Assumes that the rotational inertia rotates with a fixed speed, i.e. the acceleration is 0
   power = smooth(0, noEvent(if shaft.tau*omega_m >= 0 or efficiency <= 0 then shaft.tau*omega_m*efficiency else shaft.tau*omega_m/efficiency));
   phi =shaft.phi;

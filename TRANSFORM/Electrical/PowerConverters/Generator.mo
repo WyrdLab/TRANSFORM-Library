@@ -2,13 +2,13 @@ within TRANSFORM.Electrical.PowerConverters;
 model Generator "Synchronous generator driven by a shaft"
   parameter SI.Efficiency eta=1.0 "Power given out per power taken in, in both directions";
   parameter SI.MomentOfInertia J=0 "Moment of inertia, 0 to neglect it";
-  parameter Integer nPoles=2 "# of pole pairs, half the # of poles";
+  parameter Integer nPoles(min=1)=2 "# of pole pairs, half the # of poles";
   parameter SI.Frequency f_start=60 "Start frequency, which gives the start speed of the shaft"
     annotation (Dialog(tab="Initialization"));
   /* Assumptions */
   parameter Modelica.Fluid.Types.Dynamics momentumDynamics=
     Modelica.Fluid.Types.Dynamics.DynamicFreeInitial
-    "Formulation of the momentum balance of the shaft"
+    "Formulation of the momentum balance of the shaft, SteadyState to neglect J"
     annotation(Evaluate=true, Dialog(tab = "Assumptions", group="Dynamics"));
   SI.Power Q_mech "Power from the shaft";
   SI.Power Q_elec "Electrical power delivered at the port";
@@ -30,12 +30,21 @@ initial equation
   if momentumDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial then
     der(omega_m) = 0;
   end if;
+initial algorithm
+  // A message and no initial equation for the speed: at a source of fixed frequency that is one too many, and Dymola then stops
+  assert(momentumDynamics <> Modelica.Fluid.Types.Dynamics.FixedInitial or abs(omega_m*nPoles/(2*Modelica.Constants.pi) - f_start) <= 1e-3*abs(f_start),
+    "The generator starts at " + String(omega_m*nPoles/(2*Modelica.Constants.pi)) + " Hz and not at f_start = " + String(f_start) + " Hz: another component or start value sets the speed.",
+    level=AssertionLevel.warning);
 equation
+  assert(eta > 0 and eta <= 1, "The efficiency eta of the generator is " + String(eta) + ". Set it above 0 and up to 1.");
+  assert(nPoles >= 1, "The number of pole pairs nPoles of the generator is " + String(nPoles) + ". Set it to 1 or more.");
   omega_m =der(shaft.phi)   "Mechanical boundary condition";
   omega_e = omega_m*nPoles;
   f = omega_e/(2*Modelica.Constants.pi) "Electrical frequency";
   Q_mech = omega_m*tau;
-  if J > 0 then
+  if momentumDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
+    Q_loss = 0;
+  elseif J > 0 then
     Q_loss = J*der(omega_m)*omega_m;
   else
     Q_loss = 0;
@@ -72,5 +81,13 @@ equation
 <p>Synchronous generator between a shaft and an electrical port, whose frequency is proportional to the shaft speed. Connected to a component that sets the frequency, such as <a href=\"modelica://TRANSFORM.Electrical.Grid\">Grid</a>, it holds the shaft at the matching speed. <a href=\"modelica://TRANSFORM.Electrical.PowerConverters.Generator_Basic\">Generator_Basic</a> holds a fixed speed and has no electrical port.</p>
 <p>The frequency is <code>nPoles*omega_m/(2*pi)</code>, with <code>nPoles</code> the number of pole pairs: at 60 Hz a machine with 2 poles (<code>nPoles = 1</code>) turns at 3600 rpm, one with 4 poles (<code>nPoles = 2</code>) at 1800 rpm.</p>
 <p>If the grid drives the shaft, both powers are negative and the grid gives more than the shaft takes: <code>Q_elec = Q_mech/eta</code>.</p>
+<h4>Start and inertia</h4>
+<p><code>momentumDynamics</code> chooses how the speed starts:</p>
+<ul>
+<li><code>DynamicFreeInitial</code> (default): the start speed is that of <code>f_start</code>, unless another component sets the speed or gives another start value.</li>
+<li><code>FixedInitial</code>: the same, with a warning if the generator starts at another frequency. To fix the speed, set <code>omega_m(fixed=true)</code>.</li>
+<li><code>SteadyStateInitial</code>: the speed does not change at the start.</li>
+<li><code>SteadyState</code>: the inertia <code>J</code> is neglected all the time. The grid must then set the frequency; with a load of fixed power alone there is no solution.</li>
+</ul>
 </html>"));
 end Generator;
