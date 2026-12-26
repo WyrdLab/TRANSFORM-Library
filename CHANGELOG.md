@@ -584,6 +584,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Media.Solids.UC` and `FOAMGLAS`: the message about the temperature range names this material; it named alloy N and glass fiber.
 - `Media.Solids.Cr225Mo1`: density 7800 kg/m3 and a heat capacity that rises with temperature, 474 J/(kg.K) at 100 &deg;C and 786 at 600 &deg;C, for steels with about 2 % chromium [IAEA-THPH, 2008]. They were the 7990 and 500 of SS316, so a hot wall warmed up too fast. Steady temperatures do not change. Test: `TRANSFORMTest.Media.Solids.Alloys_Tables`.
 - `Media.Solids.Inconel625`: conductivity and heat capacity follow the table of the supplier within 1.2 %. The fit held values that the table does not have (the last conductivity repeated at 1093 and 1227 &deg;C, the last heat capacity at 1227 &deg;C) and the heat capacity of -18 &deg;C at 21 &deg;C. The conductivity changes by +5 % at 300 K, -3 % at 600 K and +5 % at 1255 K. Test: `TRANSFORMTest.Media.Solids.Alloys_Tables`.
+- `Media.Solids.Inconel690`: the conductivity follows the table of the supplier within 0.5 %. The fit held two values that the table does not have, at 25 and 1100 &deg;C. It changes by -2.4 % at 500 K, -1.7 % at 600 K and +2 % at 1250 K, so heat exchangers with tubes of this alloy pass slightly less heat below 800 K. Test: `TRANSFORMTest.Media.Solids.Alloys_Tables`.
 
 ## [1.3.0] - 2026-11-18
 
