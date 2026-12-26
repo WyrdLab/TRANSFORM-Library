@@ -574,6 +574,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - `Cylinder_FD` stops if the node positions `zs` do not cover `length` within 0.1 %. With `zs` from 0.4 to 0.6 m of a rod of 1 m, a fifth of the rod was heated and stored heat, and `T_effective` was too low.
   - `BoundaryConditions.Convection_FD` stops if `Areas` is not given; the old default, 0 to 1 m2 from the first node to the last, fitted no model. `Convection_constantArea_2DCyl` stops at an end face without area, as with the default radii.
   - Upgrade: give `zs` for the whole `length`, and `Areas`.
+- `HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Conduction_1D`, `Conduction_12D` and `Conduction_123D`: in a closed ring (an angle of 360 degrees whose two ports are joined) the step from the last volume to the first was half as long as it should be and the step beside it half as long again. In a ring of six equal sectors, heated in one and cooled in the opposite one, the temperature difference was 2.8 % too small. In a sphere from pole to pole the end volumes of `Conduction_12D` and `Conduction_123D` with states at both ends counted from the poles and not from their centers. The steps are now those of `DiscritizedModels.Conduction_1D`, `Conduction_2D` and `Conduction_3D`.
+  - Who is affected: only these closed shapes. Test: `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Ring`. Upgrade: nothing to change.
 
 ## [1.3.0] - 2026-11-18
 
