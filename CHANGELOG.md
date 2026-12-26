@@ -563,6 +563,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Math.quadraticCurve`, with it the quadratic efficiency and power curves of the pumps: whether the curve is convex, and so held at 0 or above, no longer depends on the order of the points. With falling `x_curve` it was the wrong way round. Curves with rising `x_curve`, as in all library models, give the same results. Test: `TRANSFORMTest.Math.Selections_Orders`.
 - `Math.besselK` and `besselI`: a high order with a large argument no longer gives 0 where the result is a very small number (K of order 1000 at 1000 is 1.298e-233). Other results are the same. Test: `TRANSFORMTest.Math.Selections_Orders`.
 - Functions of `Math` that returned a meaningless value for an input outside their definition now stop with a message: `indexFilter` if an element of `target` is not in `source` (before, a 0 in the result), `factorial` and `pochhammer` for a negative `n` (before, 1), `hypergeometric2F1` for `abs(z) > 1` where the series has no sum. `max_len_seq_sine` names a largest harmonic below 2, and no longer stops with a division by zero where the sum of the cosines is exactly 0: such a sample has the lower level.
+- `Math.sigmoid`: its time derivative no longer stops the run with a division of infinite numbers far from the step (`k*x` below -355). It comes from the new function `sigmoid_der`. Values are the same. Test: `TRANSFORMTest.Math.Derivatives_Joints`.
 
 ## [1.3.0] - 2026-11-18
 

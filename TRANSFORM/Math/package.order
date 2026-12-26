@@ -5,6 +5,7 @@ cubicRoots_Real
 cubicRoots_SingleReal
 spliceSigmoid
 sigmoid
+sigmoid_der
 spliceTanh
 spliceTanh_der
 spliceCosN
