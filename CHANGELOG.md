@@ -562,6 +562,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.Machines.SteamTurbine` and `MultiStageTurbine`: a warning when the shares `Q_fracs` of the units do not add up to 1. The shaft then gets only this share of the power that the steam gives up. No result changes.
 - `Fluid.Machines.Turbine_SinglePhase_Stodola` with a gas thinner than 0.01 kg/m3 at the inlet: the flow was calculated with 0.01 kg/m3. Helium at 58 mbar and 850 degC (0.0025 kg/m3) flowed at twice the nominal flow. The limit is removed. Test: `TRANSFORMTest.Fluid.Machines.StodolaTurbines_LowDensity`.
 - `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`: with both the shaft and the fluid at rest at the start, the run did not start in Dymola. The curves were divisions by the squares of speed and flow; they are now multiplications. Other results are the same.
+- `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`, output `region`: for reverse flow `TurboPump` gave -3 to 0 where `TurboPump_homologouscurves` gives 5 to 8, and 5 instead of 4 at the end of the fourth region. Both now number the regions 1 to 8. No other result changes. Test: `TRANSFORMTest.Fluid.Machines.TurboPump_Regions`.
 
 ## [1.3.0] - 2026-11-18
 
