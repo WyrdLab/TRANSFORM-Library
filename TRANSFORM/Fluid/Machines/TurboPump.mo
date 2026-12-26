@@ -65,8 +65,9 @@ gamma = d_a/d_nominal;
 eta_actual = noEvent(if abs(alpha*beta) > Modelica.Constants.eps then V_flow_a*dp/(tau*omega) else 0);
 eta_curve = noEvent(if abs(alpha*beta) > Modelica.Constants.eps then v*h*gamma*eta_nominal/(alpha*beta) else 0);
 
-// min: a_tan = pi belongs to octant 4
-region = if a_tan < 0 then integer(a_tan*4/Modelica.Constants.pi) + 9 else min(integer(a_tan*4/Modelica.Constants.pi), 3) + 1;
+// 1e-6: the rated point (v = alpha) and zero flow lie beside the line between two octants, not on it, where the
+// number would change at every step
+region = integer(mod(a_tan*4/Modelica.Constants.pi + 1e-6, 8)) + 1;
 
   connect(theta_tables.y, h_table.u[1])
     annotation (Line(points={{-29,-15},{-20,-15},{-20,0},{-12,0}}, color={0,0,127}));
