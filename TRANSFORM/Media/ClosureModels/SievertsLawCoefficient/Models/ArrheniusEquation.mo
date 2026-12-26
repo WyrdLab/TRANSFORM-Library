@@ -55,7 +55,7 @@ equation
 <tr><td>6</td><td>H2_Nichrom</td><td>1.98</td><td>23100</td><td>[Tanabe1984]</td></tr>
 <tr><td>7</td><td>H2_Monel</td><td>1.84</td><td>17200</td><td>[Tanabe1984]</td></tr>
 <tr><td>8</td><td>H2_Cu</td><td>0.137</td><td>31200</td><td>[Tanabe1984]</td></tr>
-<tr><td>9</td><td>H2_Ni</td><td>0.953</td><td>10700</td><td>[Tanabe1984]</td></tr>
+<tr><td>9</td><td>H2_Ni</td><td>0.953</td><td>10700</td><td>[Yamanishi1983, Tables 2 and 3]</td></tr>
 <tr><td>10</td><td>H2_gammaFe</td><td>0.955</td><td>26700</td><td>[Tanabe1984]</td></tr>
 <tr><td>11</td><td>H2_Graphite</td><td>0.019</td><td>-19200</td><td>[Causey2012]</td></tr>
 <tr><td>12</td><td>H2_Aluminum</td><td>0.0232</td><td>39700</td><td>[Causey2012]</td></tr>
@@ -75,6 +75,7 @@ equation
 <tr><td>26</td><td>Constant</td><td>1</td><td>0</td><td>-</td></tr>
 </table>
 <p><code>kS0</code> counts moles of H2, not of atoms.</p>
+<p>Row 9 is the ratio of the permeability and the diffusivity in the source. At 1000 K it is three times row 16. The source writes mol without saying whether molecules or atoms are meant.</p>
 <p>Row 12 gives 2.6e-6 mol/(m3.MPa^0.5) at 298 K. The largest of the values reviewed in [SanMarchi2007] is about 2.5e-6; others are much smaller.</p>
 <p>Row 13: hydrogen in vanadium does not follow Sieverts' law exactly. In the measurements of [Charlot1972, Figure 5] from 1073 to 1273 K the coefficient rises with the content. Row 13 fits them within about 20 % up to 10 ppm of hydrogen by weight and is 35 to 40 % too low at 50 to 185 ppm.</p>
 <p>Row 18 is for alpha zirconium without hydrides, from 602 to 1069 K. It agrees within 15 % with [Douglas1963, Eq. 71] from 820 to 1069 K and is 20 to 35 % lower from 650 to 750 K.</p>
@@ -83,6 +84,7 @@ equation
 <p>[Causey2012] Causey, R. A., Karnesky, R. A. and San Marchi, C. <i>Tritium Barriers and Tritium Diffusion in Fusion Reactors</i>. In: Konings, R. J. M. (Ed.), Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012.</p>
 <p>[Charlot1972] Charlot, L. A., Johnson, A. B. and Westerman, R. E. <i>Solubilities and Diffusivities of Hydrogen Isotopes in Niobium, Niobium-Zirconium Alloys, and Vanadium at High Temperatures</i>. BNWL-SA-4473, 1972. https://doi.org/10.2172/4573375.</p>
 <p>[Fuerst2025] Fuerst, T. F. et al. <i>Deuterium Extraction from Helium with a Vanadium Vacuum Permeator: Commissioning of the Tritium Extraction eXperiment</i>. INL/JOU-24-80797, 2025. https://www.osti.gov/biblio/3017295.</p>
+<p>[Yamanishi1983] Yamanishi, Y., Tanabe, T. and Imoto, S. <i>Hydrogen Permeation and Diffusion through Pure Fe, Pure Ni and Fe-Ni Alloys</i>. Transactions of the Japan Institute of Metals 24 (1), 49-58, 1983.</p>
 <p>[Kearns1967] Kearns, J. J. <i>Terminal solubility and partitioning of hydrogen in the alpha phase of zirconium, Zircaloy-2 and Zircaloy-4</i>. Journal of Nuclear Materials 22, 292-303, 1967 (relation of pressure and content in the abstract). https://doi.org/10.1016/0022-3115(67)90047-5.</p>
 <p>[Douglas1963] Douglas, T. B. <i>High-Temperature Thermodynamic Functions for Zirconium and Unsaturated Zirconium Hydrides</i>. Journal of Research of the National Bureau of Standards 67A, 403-426, 1963.</p>
 <p>[SanMarchi2007] San Marchi, C. <i>Technical Reference on Hydrogen Compatibility of Materials: Aluminum Alloys, Non-Heat Treatable Alloys: Pure Aluminum (code 3001)</i>. SAND2007-0458P, 2007. https://www.osti.gov/biblio/1724464.</p>
