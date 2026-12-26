@@ -314,7 +314,7 @@ enthalpy and the term p/d of the internal energy are neglected.
   redeclare function extends isobaricExpansionCoefficient
     "Returns overall the isobaric expansion coefficient beta"
   algorithm
-    beta := -d_T_coef[1]/density_T(state.T);
+    beta := 0.0;
     annotation (Inline=true);
   end isobaricExpansionCoefficient;
 

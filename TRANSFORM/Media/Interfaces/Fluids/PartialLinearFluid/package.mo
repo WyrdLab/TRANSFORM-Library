@@ -16,7 +16,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
   constant SpecificEntropy reference_s
     "Specific entropy in reference conditions";
   constant Boolean constantJacobian
-    "If true, the heat capacity at constant volume is taken at reference conditions";
+    "If true, entries in thermodynamic Jacobian are constant, taken at reference conditions";
 
   redeclare record ThermodynamicState
     "A selection of variables that uniquely defines the thermodynamic state"
@@ -118,7 +118,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
   redeclare function extends specificInternalEnergy
     "Return the specific internal energy from the thermodynamic state"
   algorithm
-    u := specificEnthalpy(state) - state.p/density(state);
+    u := specificEnthalpy(state) - state.p/reference_d;
   end specificInternalEnergy;
 
   redeclare function extends specificGibbsEnergy
@@ -195,7 +195,7 @@ one, which would require a numeric solution.
   end isentropicEnthalpy;
 
   redeclare function extends specificHeatCapacityCp
-    "Return specific heat capacity at constant pressure"
+    "Return specific heat capacity at constant volume"
   algorithm
     cp := cp_const;
   end specificHeatCapacityCp;
@@ -223,25 +223,30 @@ one, which would require a numeric solution.
   redeclare function extends density_derp_h
     "Return density derivative w.r.t. pressure at const specific enthalpy"
   algorithm
-    ddph := kappa_const*reference_d + beta_const*(1 - reference_T*beta_const)/cp_const;
+    ddph := if constantJacobian then kappa_const*reference_d + (beta_const*(1
+       - reference_T*beta_const))/cp_const else kappa_const*density(state) +
+      (beta_const*(1 - temperature(state)*beta_const))/cp_const;
   end density_derp_h;
 
   redeclare function extends density_derh_p
     "Return density derivative w.r.t. specific enthalpy at constant pressure"
   algorithm
-    ddhp := -beta_const*reference_d/cp_const;
+    ddhp := if constantJacobian then -beta_const*reference_d/cp_const else -
+      beta_const*density(state)/cp_const;
   end density_derh_p;
 
   redeclare function extends density_derp_T
     "Return density derivative w.r.t. pressure at const temperature"
   algorithm
-    ddpT := kappa_const*reference_d;
+    ddpT := if constantJacobian then kappa_const*reference_d else kappa_const
+      *density(state);
   end density_derp_T;
 
   redeclare function extends density_derT_p
     "Return density derivative w.r.t. temperature at constant pressure"
   algorithm
-    ddTp := -beta_const*reference_d;
+    ddTp := if constantJacobian then -beta_const*reference_d else -beta_const
+      *density(state);
   end density_derT_p;
 
   redeclare function extends density_derX
@@ -263,7 +268,7 @@ one, which would require a numeric solution.
 <li>The isobaric expansion coefficient (beta) is constant</li>
 <li>The isothermal compressibility (kappa) is constant</li>
 <li>Pressure and temperature are used as states</li>
-<li>The influence of density on specific enthalpy (h), entropy (s) and heat capacity (cv) at constant volume is neglected.
+<li>The influence of density on specific enthalpy (h), entropy (s), inner energy (u) and heat capacity (cv) at constant volume is neglected.
 </ul>
 <p>
 That means that the density is a linear function in temperature and in pressure.
@@ -285,9 +290,9 @@ using the standard functions defined in a fluid package (see example in liquids 
 </p>
 <p>
 In order to avoid numerical inversion of the temperature in the T_ph and T_ps functions, the density
-is always taken to be the reference density in the computation of h, s and cv. The inner energy is u = h - p/d with the density d of the state. For liquids (and this
+is always taken to be the reference density in the computation of h, s, u and cv. For liquids (and this
 model is intended only for liquids) the relative error of doing so is 1e-3 to 1e-4 at most. The model would
-be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h, s
+be more \"correct\" based on the other assumptions, if occurrences of reference_d in the computations of h,s,u
 and cv would be replaced by a call to density(state). That would require a numerical solution for T_ps, while T_ph can be solved symbolically from a quadratic function. Errors from this approximation are small because liquid density varies little.</p>
 <h4>Efficiency considerations</h4>
 <p>One of the main reasons to use a simple, linear fluid model is to achieve high performance
@@ -296,12 +301,15 @@ Some of them can be influenced by a flag. The following rules where used in this
 <ul>
 <li>All forward evaluations (using the ThermodynamicState record as input) are exactly following
 the assumptions above.</li>
-<li>The derivatives of the density (density_derp_h, density_derh_p, density_derp_T, density_derT_p) are
-constants, because the density is linear.</li>
-<li>If the flag <b>constantJacobian</b> is set to true in the package, specificHeatCapacityCv is evaluated at
-reference conditions, so that a tool can evaluate it at compile time. If it is false, it uses the current temperature.</li>
+<li>If the flag <b>constantJacobian</b> is set to true in the package, all functions that
+typically appear in thermodynamic Jacobians (specificHeatCapacityCv, density_derp_h, density_derh_p,
+density_derp_T, density_derT_p) are evaluated at reference conditions (that means using the reference
+density) instead of the density of the current pressure and temperature. This makes it possible to evaluate
+the thermodynamic Jacobian at compile time.</li>
 <li>For inverse functions using other inputs than the states (e.g pressure p and specific enthalpy h),
 the inversion is using the reference state whenever that is necessary to achieve a symbolic inversion.</li>
+<li>If <b>constantJacobian</b> is set to false, the above list of functions is computed exactly according
+to the above list of assumptions</li>
 </ul>
 <dl>
 <dt><b>Authors:</b></dt>

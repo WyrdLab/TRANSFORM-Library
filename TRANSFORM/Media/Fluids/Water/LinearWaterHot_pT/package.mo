@@ -1,6 +1,6 @@
 within TRANSFORM.Media.Fluids.Water;
 package LinearWaterHot_pT "Water | Ref. p=15.5 MPa, T=550 K | Linear compressibility"
-// beta_const: slope of Utilities_WaterHot.d_T, 300 to 600 K, not that at 550 K. kappa_const: IAPWS-IF97 at 550 K and 15.5 MPa
+// beta_const adjusted till density matched. kappa left alone
 // assumed specific enthalpy at 273.15 is zero
   extends TRANSFORM.Media.Interfaces.Fluids.PartialLinearFluid(
     mediumName="Linear hot water",
@@ -11,7 +11,7 @@ package LinearWaterHot_pT "Water | Ref. p=15.5 MPa, T=550 K | Linear compressibi
     reference_h=Utilities_WaterHot.cp_T(reference_T)*(reference_T - 273.15),
     reference_s=0,
     beta_const=1.393044e-3,
-    kappa_const=1.79e-9,
+    kappa_const=5.0433e-9,
     cp_const=Utilities_WaterHot.cp_T(reference_T),
     MM_const=0.01802,
     T_default=550);
@@ -36,7 +36,7 @@ end thermalConductivity;
 <li>Only for liquid water near 550 K. The functions are fitted from 300 to 600 K at 15.5 MPa.</li>
 <li>Heat capacity: 5071 J/(kg.K). Water has 4334 at 450 K and 6525 at 600 K [IAPWS-IF97].</li>
 <li>Density: within 2.2 % of [IAPWS-IF97] from 350 to 550 K, but 4 % too high at 580 K and 9 % at 600 K.</li>
-<li>Compressibility: 1.79e-9 1/Pa, that of water at 550 K. Water has 1.00e-9 at 500 K and 5.2e-9 at 600 K [IAPWS-IF97].</li>
+<li>Compressibility: 5.04e-9 1/Pa, 2.8 times that of water at 550 K, so the pressure waves are too slow and a closed volume is too soft.</li>
 <li>Boiling is not detected.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>

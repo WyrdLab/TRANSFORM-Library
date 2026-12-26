@@ -14,7 +14,7 @@ Properties have been calculated at 470C (743K)
   extends Modelica.Media.Interfaces.PartialSimpleMedium(
     mediumName="SimpleLiquidPbLi",
     cp_const=188,
-    cv_const=188,
+    cv_const=141,
     d_const=9637,
     eta_const=0.001231,
     lambda_const=16.4,
@@ -23,7 +23,6 @@ Properties have been calculated at 470C (743K)
     T_max=1000,
     T0=298.15,
     MM_const=0.17576,
-    T_default=743,
     fluidConstants=simplePbLiConstants);
 
   annotation (Documentation(info="<html>

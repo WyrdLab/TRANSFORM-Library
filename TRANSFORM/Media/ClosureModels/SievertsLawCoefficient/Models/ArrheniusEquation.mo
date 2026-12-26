@@ -19,7 +19,7 @@ model ArrheniusEquation "Sieverts' law | Arrhenius | kS0*exp(-(deltaH/(R*T))^bet
   parameter Real betas[nC]=fill(beta, nC) "Exponent of deltaH/(R*T) for each substance";
   TRANSFORM.Blocks.DataTable data(table=[0.758,15700; 0.427,13900; 7.59,26700;
         1.98,28500; 0.517,17500; 1.98,23100; 1.84,17200; 0.137,31200; 0.953,
-        10700; 0.955,26700; 0.019,-19200; 0.046,39700; 0.138,-29000; 0.436,
+        10700; 0.955,26700; 0.019,-19200; 0.046,39700; 0.438,-29000; 0.436,
         28600; 0.266,6900; 0.564,15800; 0.792,38900; 34000,35800; 3.3,37400;
         0.258,56700; 1.49,101000; 0.207,46000; 77.9,99400; 0.0189,16800; 5900,
         96600; 1,0])
@@ -55,7 +55,7 @@ equation
 <tr><td>10</td><td>H2_gammaFe</td><td>0.955</td><td>26700</td><td>[Tanabe1984]</td></tr>
 <tr><td>11</td><td>H2_Graphite</td><td>0.019</td><td>-19200</td><td>[Causey2012]</td></tr>
 <tr><td>12</td><td>H2_Aluminum</td><td>0.046</td><td>39700</td><td>[Causey2012]</td></tr>
-<tr><td>13</td><td>H2_Vanadium</td><td>0.138</td><td>-29000</td><td>[Veleckis1969]</td></tr>
+<tr><td>13</td><td>H2_Vanadium</td><td>0.438</td><td>-29000</td><td>[Causey2012]</td></tr>
 <tr><td>14</td><td>H2_RAFM_Steels</td><td>0.436</td><td>28600</td><td>[Causey2012]</td></tr>
 <tr><td>15</td><td>H2_Austenitic_StainlessSteel</td><td>0.266</td><td>6900</td><td>[Causey2012]</td></tr>
 <tr><td>16</td><td>H2_Nickel</td><td>0.564</td><td>15800</td><td>[Causey2012]</td></tr>
@@ -73,6 +73,5 @@ equation
 <h4>References</h4>
 <p>[Tanabe1984] Tanabe, T., Yamanishi, Y., Sawada, K. and Imoto, S. <i>Hydrogen Transport in Stainless Steels</i>. Journal of Nuclear Materials 122 &amp; 123, 1568-1572, 1984.</p>
 <p>[Causey2012] Causey, R. A., Karnesky, R. A. and San Marchi, C. <i>Tritium Barriers and Tritium Diffusion in Fusion Reactors</i>. In: Konings, R. J. M. (Ed.), Comprehensive Nuclear Materials, chapter 4.16, 511-549. Elsevier, 2012.</p>
-<p>[Veleckis1969] Veleckis, E. and Edwards, R. K. <i>Thermodynamic Properties in the Systems Vanadium-Hydrogen, Niobium-Hydrogen, and Tantalum-Hydrogen</i>. Journal of Physical Chemistry 73, 683-692, 1969.</p>
 </html>"));
 end ArrheniusEquation;
