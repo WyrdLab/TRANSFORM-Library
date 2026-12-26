@@ -39,7 +39,7 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
     T = state.T;
     MM = MM_const;
     R_s = 8.3144/MM;
-    assert(reference_T*beta_const^2 < cp_const*kappa_const*reference_d, "beta_const, kappa_const, cp_const and reference_d of the medium "
+    assert(beta_const == 0 or reference_T*beta_const^2 < cp_const*kappa_const*reference_d, "beta_const, kappa_const, cp_const and reference_d of the medium "
       + mediumName + " do not fit each other: the heat capacity at constant volume at reference_T, cp_const - reference_T*beta_const^2/(kappa_const*reference_d), is not above zero. Change kappa_const together with beta_const.",
       AssertionLevel.warning);
   end BaseProperties;
@@ -146,8 +146,9 @@ partial package PartialLinearFluid "Generic pure liquid model with constant cp, 
     Real dddp_s=isothermalCompressibility(state)*density(state) - isobaricExpansionCoefficient(state)^2*state.T/cp_const
       "Derivative of the density by the pressure at constant entropy, s2/m2";
   algorithm
-    assert(dddp_s > 0, "No velocity of sound at " + String(state.T) + " K: beta_const is too large for kappa_const, cp_const and reference_d of the medium " + mediumName + ".");
-    a := sqrt(1/dddp_s);
+    assert(dddp_s > 0, "The velocity of sound is set to 0 at " + String(state.T) + " K: beta_const is too large for kappa_const, cp_const and reference_d of the medium " + mediumName + ".",
+      AssertionLevel.warning);
+    a := sqrt(max(0, 1/dddp_s));
   end velocityOfSound;
 
   redeclare function extends isentropicExponent
@@ -213,7 +214,8 @@ one, which would require a numeric solution.
     cv := if constantJacobian then cp_const - reference_T*beta_const*
       beta_const/(kappa_const*reference_d) else cp_const - state.T*
       isobaricExpansionCoefficient(state)^2/(isothermalCompressibility(state)*density(state));
-    assert(cv > 0, "The heat capacity at constant volume is " + String(cv) + " J/(kg.K) at " + String(state.T) + " K: beta_const is too large for kappa_const, cp_const and reference_d of the medium " + mediumName + ".");
+    assert(cv > 0, "The heat capacity at constant volume is " + String(cv) + " J/(kg.K) at " + String(state.T) + " K: beta_const is too large for kappa_const, cp_const and reference_d of the medium " + mediumName + ".",
+      AssertionLevel.warning);
   end specificHeatCapacityCv;
 
   redeclare function extends isothermalCompressibility
