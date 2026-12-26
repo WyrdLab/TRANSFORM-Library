@@ -71,9 +71,9 @@ protected
     "share_carrier/port_a_carrier.m_flow, without 0/0 at rest";
 equation
   assert(min(eta) >= -1e-6 and max(eta) <= 1 + 1e-6, "Each fraction eta that the separator removes must be between 0 and 1");
-  assert(port_a.m_flow >= -1e-9 and port_a_carrier.m_flow >= -1e-9, "The flow of a fluid through the separator is reversed. It only separates for flow from port_a to port_b and from port_a_carrier to port_b_carrier",
+  assert(noEvent(port_a.m_flow >= -1e-9 and port_a_carrier.m_flow >= -1e-9), "The flow of a fluid through the separator is reversed. It only separates for flow from port_a to port_b and from port_a_carrier to port_b_carrier",
     AssertionLevel.warning);
-  assert(m_flow_sep >= -1e-9 and m_flow_sep <= max(port_a.m_flow, 0) + 1e-9, "m_flow_sepFluid is larger than the flow into port_a, so that fluid is drawn in through port_b, or negative",
+  assert(noEvent(m_flow_sep >= -1e-9 and m_flow_sep <= max(port_a.m_flow, 0) + 1e-9), "m_flow_sepFluid is larger than the flow into port_a, so that fluid is drawn in through port_b, or negative",
     AssertionLevel.warning);
   for i in 1:nSep loop
     assert(sum(if iSep[j] == iSep[i] then 1 else 0 for j in 1:nSep) == 1, "Each trace substance may stand only once in iSep");

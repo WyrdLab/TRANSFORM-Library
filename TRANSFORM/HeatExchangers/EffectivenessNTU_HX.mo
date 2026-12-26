@@ -156,9 +156,9 @@ equation
 
   assert(cp_1 > 0 and cp_2 > 0, "The medium of side 1 or side 2 has no heat capacity at the inlet, as in some two-phase states. If the fluid boils or condenses in the whole exchanger, set its cp_1 or cp_2 to a very large value; otherwise use a discretized exchanger such as GenericDistributed_HX.");
   // The mean heat capacity between inlet and outlet is at most a factor of 2 from the one used; 1 K of margin.
-  assert(abs(dh_1) <= 2*cp_1*(abs(T_iso_1 - T_in_1) + 1) and abs(dh_1) >= 0.5*cp_1*(abs(T_iso_1 - T_in_1) - 1), "The heat capacity of side 1 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_1 to a very large value.",
+  assert(noEvent(abs(dh_1) <= 2*cp_1*(abs(T_iso_1 - T_in_1) + 1) and abs(dh_1) >= 0.5*cp_1*(abs(T_iso_1 - T_in_1) - 1)), "The heat capacity of side 1 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_1 to a very large value.",
     AssertionLevel.warning);
-  assert(abs(dh_2) <= 2*cp_2*(abs(T_iso_2 - T_in_2) + 1) and abs(dh_2) >= 0.5*cp_2*(abs(T_iso_2 - T_in_2) - 1), "The heat capacity of side 2 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_2 to a very large value.",
+  assert(noEvent(abs(dh_2) <= 2*cp_2*(abs(T_iso_2 - T_in_2) + 1) and abs(dh_2) >= 0.5*cp_2*(abs(T_iso_2 - T_in_2) - 1)), "The heat capacity of side 2 changes too much between inlet and outlet for the effectiveness-NTU method: the fluid boils, condenses or passes the critical region in a part of the exchanger. Use a discretized exchanger such as GenericDistributed_HX. If the fluid boils or condenses in the whole exchanger, set cp_2 to a very large value.",
     AssertionLevel.warning);
 
   // Side 1 port definitions

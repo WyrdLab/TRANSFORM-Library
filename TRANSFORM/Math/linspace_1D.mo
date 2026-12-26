@@ -7,15 +7,9 @@ function linspace_1D
   input Integer n "Array size";
   output Real y[n] "Array";
 algorithm
-  if n == 1 then
-    y[1] := 0.5*(x1 + x2);
-  else
-    y := linspace(
-      x1,
-      x2,
-      n);
-  end if;
-  annotation (Documentation(info="<html>
+  // One expression and Inline: so Dymola sees that a wall and a fluid which must be equal also start equal
+  y := {if n == 1 then 0.5*(x1 + x2) else x1 + (x2 - x1)*(i - 1)/max(n - 1, 1) for i in 1:n};
+  annotation (Inline=true, Documentation(info="<html>
 <p>Evenly spaced values from <code>x1</code> to <code>x2</code>, both included. Unlike <code>linspace</code> of the Modelica language it accepts <code>n = 1</code> and then returns the mean, for example for the start temperature of a pipe with one volume.</p>
 </html>"));
 end linspace_1D;

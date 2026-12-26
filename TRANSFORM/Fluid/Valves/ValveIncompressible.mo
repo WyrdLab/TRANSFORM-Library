@@ -25,9 +25,10 @@ initial equation
     *Modelica.Fluid.Utilities.regRoot(dp_nominal, dp_small)
     "Determination of Av by the operating point";
   end if;
-  assert(not use_Re or CvData <> CvTypes.OpPoint or dp_turbulent*max(valveCharacteristic(opening_actual), 0.001) <= 0.2*dp_nominal*valveCharacteristic(opening_nominal), "The flow at the nominal operating point is not turbulent (use_Re = true), so the valve passes less than m_flow_nominal there. Give Av, Kv or Cv instead, or set use_Re = false.",
-    AssertionLevel.warning);
 equation
+  // Not among the initial equations: there it makes a tool solve the flow for the start, which can fail at zero flow
+  assert(noEvent(not use_Re or CvData <> CvTypes.OpPoint or dp_turbulent*max(valveCharacteristic(opening_actual), 0.001) <= 0.2*dp_nominal*valveCharacteristic(opening_nominal)), "The flow at the nominal operating point is not turbulent (use_Re = true), so the valve passes less than m_flow_nominal there. Give Av, Kv or Cv instead, or set use_Re = false.",
+    AssertionLevel.warning);
   // m_flow = valveCharacteristic(opening)*Av*sqrt(d)*sqrt(dp);
   relativeFlowCoefficient = valveCharacteristic(opening_actual);
   if checkValve then

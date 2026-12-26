@@ -139,7 +139,7 @@ equation
   mC = m*C;
   if massDynamics == Dynamics.SteadyState then
     // With one port there is no steady through-flow, so the level and the temperature are held.
-    assert(abs(port.m_flow) <= 1e-6*m and abs(Q_flow_internal + Q_gen) <= 1e-3*m,
+    assert(noEvent(abs(port.m_flow) <= 1e-6*m and abs(Q_flow_internal + Q_gen) <= 1e-3*m),
       "Flow or heat enters or leaves a tank with one port and massDynamics = SteadyState, which holds the level and the temperature: this mass and energy are lost. Choose another massDynamics.",
       AssertionLevel.warning);
     der(m) = 0;
@@ -160,7 +160,7 @@ equation
   // Trace Balance. Held only with a held mass: see BaseClasses.PartialVolume
   if traceDynamics == Dynamics.SteadyState and massDynamics == Dynamics.SteadyState then
     for i in 1:Medium.nC loop
-      assert(abs(mC_gen[i] + mC_flow_internal[i]) <= 1e-6*m*Medium.C_nominal[i],
+      assert(noEvent(abs(mC_gen[i] + mC_flow_internal[i]) <= 1e-6*m*Medium.C_nominal[i]),
         "Trace substances are given to or taken from a tank with one port, massDynamics = SteadyState and traceDynamics = SteadyState, which holds their content: this amount is lost. Choose another traceDynamics.",
         AssertionLevel.warning);
     end for;

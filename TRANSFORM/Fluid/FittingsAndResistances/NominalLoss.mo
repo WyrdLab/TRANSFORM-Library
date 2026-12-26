@@ -22,11 +22,11 @@ model NominalLoss "Quadratic pressure loss model set by a nominal operating poin
 protected
   constant SI.PressureDifference dp_unit=1 "Takes the unit off dp";
   constant SI.MassFlowRate m_flow_unit=1 "Takes the unit off m_flow";
-initial equation
-  // Only with the default p_nominal and T_nominal: a rated state that is given may be far from the start
-  assert(abs(p_nominal - 1e5) > 1 or abs(T_nominal - 298.15) > 1e-3 or (d < 5*d_nominal and d > d_nominal/5), "NominalLoss: d_nominal is more than 5 times larger or smaller than the density of the arriving fluid. By default it is the density at 1 bar and 25 degC. Set p_nominal and T_nominal, or d_nominal, to the state in which m_flow_nominal gives dp_nominal.",
-    AssertionLevel.warning);
 equation
+  // Only with the default p_nominal and T_nominal: a rated state that is given may be far from the start.
+  // Not among the initial equations: there it makes a tool solve the flow for the start, which can fail at zero flow
+  assert(noEvent(abs(p_nominal - 1e5) > 1 or abs(T_nominal - 298.15) > 1e-3 or (d < 5*d_nominal and d > d_nominal/5)), "NominalLoss: d_nominal is more than 5 times larger or smaller than the density of the arriving fluid. By default it is the density at 1 bar and 25 degC. Set p_nominal and T_nominal, or d_nominal, to the state in which m_flow_nominal gives dp_nominal.",
+    AssertionLevel.warning);
   d = Medium.density(state);
   T = Medium.temperature(state);
   if from_dp then
