@@ -155,6 +155,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Fixed
 
+- `Blocks.Noise.MFBS` with the second or third predefined set of weights (`use_SetWeight = 2` or `3`) did not translate in OpenModelica 1.28. The sets are now read from a table; no result changes (tests `MFBS_SwitchTimes`, `Binary_Ternary_Sequences`). Upgrade: nothing to change.
 - `Fluid.FittingsAndResistances.TeeJunctionVolumeLoss`: the default of `Rnom`, the resistance that replaces the losses in the first solution of the start only, is 1e3 instead of 1e5 Pa.s/kg. It took 1 bar for each kg/s from the pressure of a leg, so that a tee at 3 bar with 3 kg/s in one leg could stop at the start in OpenModelica. Results do not change. Test: `TRANSFORMTest.Fluid.FittingsAndResistances.Tee_StartLowPressure`.
 - `Math.Easing.Circ.easeIn` and `easeOut`: a jump of up to 2.2e-5 of the step at the steep end. `easeIn`, `easeOut` and `easeInOut` now reach their end values exactly at `x = -deltax` and `x = deltax`. Test: `TRANSFORMTest.Math.Easing_CircleEnds`.
 - `HeatAndMassTransfer.Volumes.SimpleWall_noMedia` and `UnitVolume` (with `BaseClasses.PartialVolume_noMedia`, `UnitVolume_wTraceMass` and `DiscritizedModels.ModelicaMethod.Conduction_1D/12D/123D` built on them) store the right heat where the heat capacity `cp` depends on the temperature. The energy was `m*cp(T)*(T - T_reference)`, so the heat capacity of the wall was not `m*cp`: 22 % too high at 600 K with the default `cp` of `SimpleWall_noMedia`.
