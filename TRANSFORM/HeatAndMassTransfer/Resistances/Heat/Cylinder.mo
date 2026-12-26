@@ -8,7 +8,7 @@ model Cylinder "Radial cylinder conduction resistance model"
   input SI.Length r_out "Outer radius" annotation(Dialog(group="Inputs"));
   input SI.ThermalConductivity lambda "Thermal conductivity" annotation(Dialog(group="Inputs"));
 equation
-  R = if r_in > 0 then log(r_out/max(r_in, Modelica.Constants.small))/(2*pi*L*lambda) else 1/(4*pi*L*lambda);
+  R = if r_in > 0 then log(r_out/max(r_in, Modelica.Constants.small))/max(Modelica.Constants.eps, 2*pi*L*lambda) else 1/max(Modelica.Constants.eps, 4*pi*L*lambda);
   annotation (defaultComponentName="cylinder",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-40,-100},{40,-30}}, fileName=

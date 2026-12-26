@@ -8,7 +8,10 @@ model Cylinder "Radial cylinder diffusion resistance model"
   input SI.Length r_out "Outer radius" annotation(Dialog(group="Inputs"));
   input SI.DiffusionCoefficient D_ab[nC] "Diffusion coefficient" annotation(Dialog(group="Inputs"));
 equation
-  R = if r_in > 0 then log(r_out/max(r_in, Modelica.Constants.small))./(2*pi*L*D_ab) else 1.0./(4*pi*L*D_ab);
+  // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
+  for i in 1:nC loop
+    R[i] = if r_in > 0 then log(r_out/max(r_in, Modelica.Constants.small))/max(Modelica.Constants.eps^2, 2*pi*L*D_ab[i]) else 1/max(Modelica.Constants.eps^2, 4*pi*L*D_ab[i]);
+  end for;
   annotation (defaultComponentName="cylinder",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={
           Bitmap(extent={{-40,-100},{40,-30}}, fileName=
