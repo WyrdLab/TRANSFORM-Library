@@ -196,7 +196,7 @@ one, which would require a numeric solution.
   end isentropicEnthalpy;
 
   redeclare function extends specificHeatCapacityCp
-    "Return specific heat capacity at constant volume"
+    "Return specific heat capacity at constant pressure"
   algorithm
     cp := cp_const;
   end specificHeatCapacityCp;
