@@ -3,7 +3,7 @@ title: Fission products and xenon
 class: TRANSFORM.Nuclear.ReactorKinetics.Reactivity.FissionProducts
 kind: component
 summary: This model calculates the amounts of fission products such as xenon-135 in fuel that stays in place, and the reactivity they take. It needs the fission power, the fuel volume and its fission cross-section. The page also covers the data records and two helpers for substances that a fluid carries.
-limit: All fuel has one neutron flux and one set of cross-sections. Give `V_start` and `SigmaF_start` of your fuel; their defaults belong to no reactor. A warning comes only for a flux above 10²⁰ 1/(m²·s).
+limit: All fuel has one neutron flux and one set of cross-sections. Give `V_start` and `SigmaF_start` of your fuel; their defaults belong to no reactor. A warning comes only if the flux is above 10²⁰ 1/(m²·s) at the start.
 scope:
   code: Iodine and xenon over time, start values, absorbers, decay heat
   calculation: No refinement of the time step recorded
@@ -182,7 +182,7 @@ The near part is the energy of the electrons, which stays in the fuel. The far p
 - **One flux.** `SigmaF_start` and the absorption cross-sections must belong to the same spectrum of neutrons. The cross-section of Xe-135 in the records, 2.6 million barn (2.65 million in the two long records), is for thermal neutrons.
 - **Absorption ends a product.** The nucleus that forms when a product absorbs a neutron is not made. Cs-134 from Cs-133 is therefore missing.
 - **No Xe-135m in the two short records.** In reality 16.5 % of the I-135 decays through it. At steady power the amount of Xe-135 is right, but 527 keV for each such decay are missing, 429 keV of them gamma rays.
-- **Products without a loss** have no equilibrium: those that neither decay nor absorb, and at zero power all stable ones. They start from 0; for a restart give their atoms in `mCs_start`. `SteadyStateInitial` has no solution with such a product, and both long records have some.
+- **Products without a loss** have no equilibrium: those that neither decay nor absorb, and at zero power all stable ones. They start from 0; for a restart give their atoms in `mCs_start`. `SteadyStateInitial` cannot start with such a product, and both long records have some.
 - **`fissionProducts_cut6_U235_Pu239`** gives the whole decay heat after thermal fission within 9 % of the standard from 1 s to 100 000 s after shutdown, and within about 15 % up to 1 000 000 s. Do not use it for later times. The heat of a single kind of element is less certain: at single times it can be 40 % off and more, for the gases up to a factor of 3.
 - **`fissionProducts_91_U235_Pu239`** is for the amounts of single products only:
   - The short-lived products that make most of the decay heat are not in it, and the energies per decay are too large.
@@ -234,4 +234,4 @@ At full power the flux is 3.12·10¹⁷ 1/(m²·s), and xenon takes 2115 pcm of 
 ## Implementation
 
 - **Scaling.** The states are the amounts divided by `mC_nominal`. This changes no result.
-- **Search for the equilibrium.** `Initial_FissionProducts` goes through the list until nothing changes. The products may stand in any order, and may form a loop. A warning comes if 1000 passes are not enough.
+- **Search for the equilibrium.** `Initial_FissionProducts` goes through the list until nothing changes. The products may stand in any order, and may form a loop. If the search does not end, a warning comes and the amounts are not those at equilibrium.

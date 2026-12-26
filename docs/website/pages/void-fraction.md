@@ -48,7 +48,7 @@ checks:
   what: "Mass and energy held in a pipe with boiling water at 70 bar, slip ratio 2 and 1 to 1.8, `use_slipMass = true`"
   reference: Energy balance of each volume and saturated water of IAPWS-IF97, by hand
   test: TRANSFORMTest.Fluid.Pipes.SlipRatio_HeldMass
-  result: "3.907 and 3.787 kg, 5.046 MJ, within 0.01 %"
+  result: "3.907 kg and 5.046 MJ at slip ratio 2, 3.787 kg at 1.8, within 0.01 %"
   page: pipe-energy-work
 not_covered: |
   - A slip ratio other than 1 against a measurement.
@@ -88,7 +88,7 @@ In the classes the liquid is called the primary phase (`p`) and the vapor the se
 
 - **No formula for the slip.** `S` does not follow from pressure, flow or direction by itself.
 - **No vapor in subcooled liquid.** Bubbles at a hot wall below the boiling enthalpy are not calculated.
-- **Mass in the pipe.** In a pipe, `S` always acts on static head and friction. The volumes hold the mass that goes with it only with `use_slipMass = true`. Without it a warning appears, and at 70 bar with `S = 2` the mass is 14, 24 and 31 % too small for a quality of 0.02, 0.05 and 0.10.
+- **Mass in the pipe.** In a pipe, `S` acts on static head and friction. The volumes hold the mass that goes with it only with `use_slipMass = true`. Without it a warning appears, and at 70 bar with `S = 2` the mass is 14, 24 and 31 % too small for a quality of 0.02, 0.05 and 0.10.
 - **Slip ratio that depends on the mass flow rate.** With `use_slipMass = true` such a model can fail to translate.
 
 ## Use

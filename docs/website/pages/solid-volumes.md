@@ -18,13 +18,13 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]"]
   page: lumped-solids
 - kind: code
-  what: "Steady heat flow through insulation and steel between a face at 450 to 750 K and 290 K, conductivity that changes with temperature, and an insulation that cools; one port at the wall temperature, all three walls"
+  what: "Steady heat flow from a face at 450 to 750 K through the insulation of a pipe and flat insulation to air at 290 K, and through a plate to a face at 290 K; outer temperature of the pipe insulation, and temperature of an insulation that cools. Conductivity linear in the temperature, one port at the wall temperature, all three walls"
   reference: Integral of the conductivity over the temperature, and the balance of the cooling wall, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_ExposedState
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: lumped-solids
 - kind: code
-  what: "Temperatures and heat flows of steel walls that heat up from 700 to 1400 K and from 850 to 1556 K, `SimpleWall_noMedia` with its defaults and `SimpleWall`"
+  what: "Temperatures and heat flows of walls that heat up from 700 to 1400 K and from 850 to 1556 K, `SimpleWall_noMedia` with its default properties and `SimpleWall` with the same"
   reference: Energy balance, integrated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_HotDefault
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
@@ -97,7 +97,7 @@ $$Q_a = \frac{T_a - T}{R/2}, \qquad Q_b = \frac{T_b - T}{R/2}$$
 | Round, length $L$, radii $r_i$ and $r_o$ | $R = \dfrac{\ln(r_o/r_i)}{2 \pi \lambda L}$ |
 | Solid rod | $R = \dfrac{1}{4 \pi \lambda L}$ |
 
-The conductivity $\lambda$ is that at the mean temperature of the wall: at $T$, or at the mean of the two ports if one of them has the wall temperature. The steady heat flow through a wall is then exact for a conductivity that changes in proportion to the temperature.
+The conductivity $\lambda$ is that at the mean temperature of the wall: at $T$, or at the mean of the two ports if one of them has the wall temperature. The steady heat flow through a wall is then exact if the conductivity changes linearly over all temperatures between its faces.
 
 Leave one port of a solid rod open and cool the other one. In the steady state, with uniform heating and constant conductivity, $T$ is then the exact average of the rod.
 
@@ -129,7 +129,7 @@ The Biot number is the heat transfer coefficient times half the thickness over t
 ### Values to set
 
 - `UnitVolume_withMedia` and `UnitVolume_wTraceMass_withMedia` have no usable default for `Material`. `SimpleWall` and `SimpleWall_Cylinder` take stainless steel 304.
-- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity that belong to one steel. Give all three for another material: a forgotten one keeps the value of the steel without a message.
+- `SimpleWall_noMedia` has defaults for density, heat capacity and conductivity whose material and source are not known; they resemble carbon steel. Give all three for your material: a forgotten one keeps its default without a message.
 - If you write `lambda` of `SimpleWall_noMedia` as an expression of the temperature and expose one port, use the mean of the two port temperatures. `T` is then the temperature of that port, not of the middle.
 - In the classes with given properties the variable `U` is the stored energy only if `cp` is constant.
 - `T_start` is 25 °C by default. `energyDynamics = FixedInitial` holds it at the start.

@@ -82,7 +82,7 @@ algorithm
 <h4>Assumptions and limits</h4>
 <ul>
 <li><code>a</code> must not be zero, or the run stops with a message.</li>
-<li><code>nRoots</code> tells how many different real roots there are. It is 2 if two or all three roots are equal.</li>
+<li><code>nRoots</code> is 1 for one real root and two complex ones, 3 for three different real roots, and 2 if two or all three roots are equal.</li>
 <li>The roots are not sorted.</li>
 </ul>
 <h4>Use</h4>

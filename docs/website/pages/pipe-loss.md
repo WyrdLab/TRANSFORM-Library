@@ -55,14 +55,14 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: fitting-losses
 - kind: code
-  what: "Flow in a pipe of 2 mm that rises by 5 m, water of 300 K below water of 350 K, through zero and back"
+  what: "Flow in a pipe of 2 mm that rises by 5 m, water of 300 K below water of 350 K: up, at rest and down"
   reference: "The same equations by hand; no flow between the two static heads"
   test: TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_ZeroFlow
   vars: ["unitTests.x[4]"]
   unit: g/s
   page: fitting-losses
 - kind: code
-  what: "The same in a pipe of 500 mm, flows of 415 kg/s up to 520 kg/s down"
+  what: "The same in a pipe of 500 mm, 415 kg/s up, at rest and 520 kg/s down"
   reference: "The same"
   test: TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_ZeroFlow
   vars: ["unitTests.x[5]"]
@@ -77,6 +77,7 @@ checks:
 not_covered: |
   - Measurements of a pressure drop.
   - The turbulent factors of the shapes: they come from one handbook table without a second source.
+  - The denser fluid on top with a pressure difference between the two static heads.
   - The flow between laminar and turbulent, two-phase flow, and gas with a large pressure drop.
 references:
 - {key: Swamee1976, text: "P. K. Swamee, A. K. Jain. *Explicit equations for pipe-flow problems.* Journal of the Hydraulics Division, ASCE 102(5), 657-664, 1976."}
@@ -105,7 +106,7 @@ The last term is the static head of the fluid in the pipe, with gravity $g_n$ an
 
 ## Assumptions and limits
 
-- **Denser fluid on top.** A pressure difference between the static heads of the two fluids can then drive a flow in either direction. The solver finds one of the two, depending on the start. In a real pipe both can flow at the same time, one beside the other; the model does not know that.
+- **Denser fluid on top.** A pressure difference between the static heads of the two fluids can then drive a flow in either direction. The solver finds one of the two, or almost no flow, depending on the start. In a real pipe both can flow at the same time, one beside the other; the model does not know that.
 - **Developed flow.** The larger friction near the entrance is not included.
 - **Constant properties along the pipe.** A change of density on the way, by heat or by the pressure drop, is not seen.
 - **No heat.** The fluid passes with the same enthalpy.
@@ -129,4 +130,4 @@ The friction takes 1690 Pa and the fittings 780 Pa, together 2470 Pa, at a Reyno
 ## Implementation
 
 - **At rest.** Friction is calculated with $f\,Re^2$, which has a value at zero flow.
-- **Reversal.** The sign of the losses changes without an event. With the lighter fluid on top, the density goes over from one fluid to the other near zero flow, below `m_flow_blend`. That is 0.3 % of the flow whose losses equal the difference between the two static heads.
+- **Reversal.** The sign of the losses changes without an event. With the lighter fluid on top, the density goes over from one fluid to the other near zero flow, below `m_flow_blend`. That is about 0.3 % of the flow whose losses equal the difference between the two static heads, plus 0.001 kg/s for each m² of flow area.

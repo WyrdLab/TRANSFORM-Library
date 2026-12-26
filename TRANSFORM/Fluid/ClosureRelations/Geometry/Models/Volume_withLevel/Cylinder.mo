@@ -34,7 +34,7 @@ equation
 <p>Closed cylinder with flat ends, standing or lying, that finds the level and the areas from the liquid volume <code>V_liquid</code>. <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.Geometry.Models.TwoVolume_withLevel.Cylinder\">TwoVolume_withLevel.Cylinder</a> is the same vessel for a liquid and a vapor volume.</p>
 <ul>
 <li><code>level</code> is counted from the bottom, <code>level_meas</code> from <code>level_0</code>, which is the mid-height of the cylinder unless given: <code>level_meas</code> is then zero in a half-full vessel and negative below that. <code>level_meas_percentage</code> is 0 in an empty and 100 in a full vessel, unless other limits are given; they change only this value.</li>
-<li>An empty vessel and one with more liquid than it holds stop the run.</li>
+<li>The run stops when there is more liquid than the vessel holds, and when the level falls below the bottom, in a lying vessel as soon as it reaches it.</li>
 <li><code>surfaceArea_WL</code> is the part of the inner wall below the level, with the ends. <code>surfaceArea_VL</code> is the free surface.</li>
 <li><code>surfaceArea_outer</code> is the whole outer surface: the end plates have the thickness <code>th_wall</code> of the shell, so the outer length is <code>length + 2*th_wall</code>.</li>
 </ul>

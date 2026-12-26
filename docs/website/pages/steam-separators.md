@@ -59,7 +59,7 @@ where $\dot m_i$ are the flows into the volume at the other ports and $y_i$ is t
 
 $$h_b = \frac{h - \eta (1 - x) h_l}{1 - \eta (1 - x)}$$
 
-**In steady flow** without heat all three classes separate the fraction $\eta$ of the liquid that flows in. From an inflow with the steam quality $x_{in}$ the steam leaves with
+**In steady flow** without heat, and with the default `portMixed = false`, all three classes separate the fraction $\eta$ of the liquid that flows in. From an inflow with the steam quality $x_{in}$ the steam leaves with
 
 $$x_{out} = 1 - \frac{(1 - \eta)(1 - x_{in})}{1 - \eta\, (1 - x_{in})}$$
 
@@ -70,7 +70,7 @@ $$x_{out} = 1 - \frac{(1 - \eta)(1 - x_{in})}{1 - \eta\, (1 - x_{in})}$$
 - **The separated fraction is constant.** Its change with steam velocity, pressure and wetness is not calculated. In `Separator` and `MoistureSeparator` it is an input, so you can give an expression.
 - **No storage of liquid as a layer.** The models have no level, and liquid does not drain when nothing flows in.
 - **All liquid:** `MoistureSeparator` and `Separator_2phaseOnly` stop with a message. `Separator` goes on.
-- **Changes of the inflow:** the flow at `port_Liquid` of `Separator` follows them at once, and the steam that leaves follows with a delay. In `MoistureSeparator` both follow the volume with a delay, and nothing is separated while the volume is superheated.
+- **Changes of the inflow:** the flow at `port_Liquid` follows the mass flow at once. It also follows the quality of the inflow at once in `Separator` and `Separator_2phaseOnly`, but with the delay of the volume in `MoistureSeparator`, which separates nothing while the volume is superheated. The steam that leaves follows with a delay in all three.
 - **Pressure loss** is not included, apart from the static head for a `dheight` of the `Geometry`.
 
 ## Use
@@ -80,7 +80,7 @@ $$x_{out} = 1 - \frac{(1 - \eta)(1 - x_{in})}{1 - \eta\, (1 - x_{in})}$$
 - **`port_a` and `port_b`** give a pressure. Connect them to components that give a flow, such as a pipe, a valve or a resistance.
 - **`Medium`** has no default. Choose a two-phase medium such as `Modelica.Media.Water.StandardWater`.
 - **Start:** set `p_start`, `use_T_start = false` and an `h_start` of wet steam. The default start is cold liquid, and `MoistureSeparator` and `Separator_2phaseOnly` then stop.
-- **Volume:** set `V` or the dimensions in `Geometry`. It changes how fast the state follows the inflow, not the steady state.
+- **Volume:** set it in `Geometry`, as in the example. It changes how fast the state follows the inflow, not the steady state.
 - **Several inlets and outlets on one side of `Separator`:** its ports are arrays, set `nPorts_a` and `nPorts_b`. Each inflow counts on its own. With `portMixed = true` only the net inflow of `port_a`, and of `port_b`, counts.
 
 ## Example

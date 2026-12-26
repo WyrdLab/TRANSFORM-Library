@@ -98,11 +98,13 @@ equation
 <p>Mass and energy that a volume holds beyond those of a mixture without slip. Vapor that moves faster than the liquid takes less room than its share of the flow, so the volume holds more liquid. A pipe with <code>use_slipMass = true</code> uses it.</p>
 <h4>Equations</h4>
 <pre>ds_slip = (alphaV_hom - alphaV)*(rho_l - rho_v)
-us_slip = (alphaV_hom - alphaV)*(rho_l*(h_l - u) - rho_v*(h_v - u)),  u = h - p/d</pre>
+us_slip = (alphaV_hom - alphaV)*(rho_l*(h_l - u) - rho_v*(h_v - u)),  u = h - p/d
+m = V*(d + ds_slip)
+U = m*u + V*us_slip</pre>
 <p><code>alphaV</code> comes from <code>VoidFraction</code>, <code>alphaV_hom</code> is its value for a slip ratio of 1. Liquid and vapor are saturated.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The enthalpy <code>h</code> is that of the flowing mixture, <code>x*h_v + (1 - x)*h_l</code> with the share <code>x</code> of the vapor in the mass flow. The held fluid has a lower mean enthalpy.</li>
+<li>The enthalpy <code>h</code> is that of the flowing mixture, <code>x*h_v + (1 - x)*h_l</code> with the share <code>x</code> of the vapor in the mass flow. With a slip ratio above 1 the held fluid has a lower mean enthalpy.</li>
 <li>Without slip, in subcooled liquid and in superheated vapor both results are zero.</li>
 <li>The tools differentiate the void fraction with respect to time. A slip ratio that depends on the mass flow rate can therefore fail to translate, or make it a state.</li>
 </ul>

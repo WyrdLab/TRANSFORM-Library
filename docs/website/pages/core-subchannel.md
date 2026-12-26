@@ -31,7 +31,7 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: reactor-kinetics
 - kind: code
-  what: "Rise of the water temperature in the first, the middle and the last of seven volumes, steady state, with equal shares of the power and with a sine shape, bare fuel"
+  what: "Rise of the water temperature in a core of seven volumes, steady state, bare fuel: first and last volume with equal shares of the power, first, middle and last with a sine shape"
   reference: Energy balance, by hand
   test: TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -75,7 +75,7 @@ $P_i$ is the power in the volume $i$ of all rods together, $s_i$ its share (`SF_
 - **One power for the whole core.** The profile of the power along the channel stays as given.
 - **Equal channels.** All channels have the same flow and the same power, and they do not exchange coolant. The hottest rod needs a second model, see [Use](#use).
 - **Heat only in the fuel.** All power, also that of gamma rays, is made in region 1, evenly over its cross section.
-- **Boiling.** The feedback follows the temperature of the coolant. There is no feedback from the void itself.
+- **Boiling.** The feedback follows the temperature of the coolant. There is no feedback from the void itself. If the flow model has a slip ratio, set `use_slipMass = true`, so that the volumes hold the mass that goes with it.
 - **Gap.** Region 2 of `Regions_3` is a solid that conducts. Radiation and contact have to be part of the conductivity of its material.
 - **Fuel in place.** The fuel and its precursors do not move.
 
@@ -105,7 +105,7 @@ A core without a neutron source holds its power only at a total reactivity of 0.
 2. Set `energyDynamics` and `energyDynamics_fuel` to `SteadyStateInitial`. The kinetics follow the fuel.
 3. Add the initial equation `core.kinetics.Q_total = core.Q_nominal`. Without it nothing sets the level of the power, and it can start at zero, with a warning.
 
-Give start temperatures of the fuel, gap and cladding near those of operation. Their defaults are 20 °C.
+Give start temperatures of the fuel, gap and cladding near those of operation. With the materials of the library their defaults are 20 °C.
 
 ### Decay heat, fission products and absorbers
 
@@ -123,4 +123,4 @@ A water-cooled core of 50 000 rods makes 3000 MW. At 100 s the control rods add 
 
 {{code core-subchannel.mo}}
 
-The power settles at 3160 MW. The average fuel temperature rises from 967.1 K to 990.8 K and that of the water from 585.2 K to 586.2 K. By hand: these rises give a feedback of −0.000711 and −0.000288, together the 0.001 that the control rods added.
+The power settles at 3160 MW. The average fuel temperature rises from 967.1 K to 990.8 K and that of the water from 585.2 K to 586.2 K. By hand: rises of 23.7 K and 0.96 K give a feedback of −0.000711 and −0.000288, together the 0.001 that the control rods added.

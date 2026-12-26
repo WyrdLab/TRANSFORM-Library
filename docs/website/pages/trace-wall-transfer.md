@@ -47,7 +47,7 @@ not_covered: |
   - A diffusion coefficient that depends on the temperature.
 references:
 - {key: Stempien2015, text: "J. D. Stempien. *Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR).* PhD thesis, Massachusetts Institute of Technology, 2015, pages 155-157. [hdl.handle.net/1721.1/103727](http://hdl.handle.net/1721.1/103727)"}
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007, chapter 8."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007, chapter 8."}
 ---
 ## Choosing
 

@@ -11,6 +11,6 @@ protected
 algorithm
   der_y := y*(1 - y)*(k*der_x + x*der_k);
   annotation (Documentation(info="<html>
-<p>Derivative of <a href=\"modelica://TRANSFORM.Math.sigmoid\">sigmoid</a>. It has no exponential that overflows far from the step.</p>
+<p>Derivative of <a href=\"modelica://TRANSFORM.Math.sigmoid\">sigmoid</a>. It is calculated from the result of <code>sigmoid</code> as <code>y*(1 - y)</code>, so that it is 0 and not undefined far from the step.</p>
 </html>"));
 end sigmoid_der;

@@ -115,7 +115,7 @@ $C_1$ is 1 below $\varepsilon = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\varepsilon
 - **Set the inputs of each factor you turn on.** The run warns when a diameter, the pitch or a heat flux of such a factor is still at its default, 1 m or 1 W/m². It does not warn for `K_g`, `L_sp`, `L_htd` and `f_L`. Factors 4, 7 and 8 need both densities: once there is steam, the run stops unless the liquid is denser than the vapor. For factor 2 a pitch below the rod diameter stops the run.
 - **`L_sp` is the distance to the last spacer upstream,** not the distance between two spacers.
 - **Use the thermodynamic quality.** It is negative in subcooled water.
-- **Margin:** the block compares at given flow and quality. More power also raises the quality, so a power that is higher by the factor $q_{crit}/q$ is already above the critical one.
+- **Margin:** the block compares at given flow and quality. More power also raises the quality, so a power that is higher by the factor $q_{crit}/q$ is usually above the critical one.
 
 ## Example
 

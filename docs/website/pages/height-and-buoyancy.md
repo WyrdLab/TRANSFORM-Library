@@ -3,7 +3,7 @@ title: Height and buoyancy without a pipe
 class: TRANSFORM.Fluid.FittingsAndResistances.ElevationChange
 kind: component
 summary: One model gives the pressure difference of a fluid column between two heights. Two others give the flow through a passage with the denser fluid on top, driven by the density difference between its ends, with a given or a calculated friction factor.
-limit: "In the two buoyancy models the pressure difference between the ports does not drive the flow, and a flow goes on against it. Close the way back outside the passage in your model."
+limit: "In the two buoyancy models the pressure difference between the ports does not drive the flow, and a flow goes on against it. Give the flow a way back outside the passage in your model."
 scope:
   code: Columns of oil and water, passages with helium and water
   validation: No measurement compared yet
@@ -22,7 +22,7 @@ checks:
   page: gravity
 - kind: code
   what: "Flow of helium up a passage of 2 m between 600 and 500 °C while gravity doubles, given friction factor"
-  reference: Balance of buoyancy and friction, by hand
+  reference: Balance of buoyancy and friction, by hand, with the density of the moving gas from the model
   test: TRANSFORMTest.Fluid.Gravity.Gravity_FittingsAndVolumes
   vars: ["unitTests.x[3]"]
   scale: 100
@@ -30,7 +30,7 @@ checks:
   page: gravity
 - kind: code
   what: "The same with a calculated friction factor: friction against buoyancy"
-  reference: Balance of buoyancy and friction, with the friction factor of the model
+  reference: Balance of buoyancy and friction, with the friction factor and the density of the moving gas from the model
   test: TRANSFORMTest.Fluid.Gravity.Gravity_FittingsAndVolumes
   vars: ["unitTests.x[4]"]
   scale: 100

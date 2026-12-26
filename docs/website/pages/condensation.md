@@ -19,7 +19,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "The same with a wall that cools from 90 to 70 °C, properties of the film held at 95 °C"
+  what: "The same plate at 50 K of superheat, with a wall that cools from 90 to 70 °C, properties of the film held at 95 °C"
   reference: The equations below, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat
   vars: ["unitTests.x[2]"]
@@ -29,7 +29,7 @@ not_covered: |
   - Fluids other than water.
   - A wall at saturation temperature or warmer.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007."}
 - {key: Lienhard2024, text: "J. H. Lienhard IV, J. H. Lienhard V. *A Heat Transfer Textbook*, 6th edition, Phlogiston Press, 2024. Section 8.5. [ahtt.mit.edu](https://ahtt.mit.edu)"}
 ---
 ## Equations
@@ -71,7 +71,7 @@ Many books use four times this number.
 
 - **Properties of the liquid:** take all at the mean of saturation and wall temperature, as in the example.
 - **`lambda` and `lambda_fsat`** are both the conductivity of the liquid. The first turns $Nu$ into $\alpha$, the second is in the formula. Give both the same value.
-- **`T_state` and `mu_gsat`** are not used. They will be removed in version 2.0.0, so leave them out.
+- **`T_state` and `mu_gsat`** are not used. They will be removed in version 2.0.0, so leave them out and give the other inputs by name.
 - **Heat flow:** multiply `alpha` by the area and by $T_{sat} - T_w$. A pipe model multiplies its coefficient by the difference to the temperature of the fluid. In saturated vapor that is the same; in superheated vapor it is not.
 - **Switch it off** where the wall is not colder than saturation. The function does not do it.
 

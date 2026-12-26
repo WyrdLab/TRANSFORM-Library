@@ -3,7 +3,7 @@ title: Steam turbine
 class: TRANSFORM.Fluid.Machines.SteamTurbine
 kind: component
 summary: This model calculates flow, outlet enthalpy and shaft power of a steam turbine, or of a group of its stages, between two pressures. The flow follows Stodola's law and the outlet enthalpy an isentropic efficiency, which can fall with moisture. A second model joins several of these turbines with taps for extraction.
-limit: Sized at one nominal point. The efficiency does not change with load or speed, and reverse flow is not that of a real turbine.
+limit: Sized at one nominal point. The efficiency does not change with load, nor with speed above `omega_small`, and reverse flow is not that of a real turbine.
 scope:
   code: Flow law, part load, wet steam, extraction between stages, start from rest
   calculation: No refinement of the time step recorded
@@ -77,7 +77,7 @@ checks:
   page: turbine-energy-balance
 - kind: code
   level: system
-  what: "Speed of a rotor without a load, started from rest by two turbine units with a time constant of 3 s. Up to 880 rad/s"
+  what: "Speed of a rotor without a load, started from rest by two turbine units with a time constant of 3 s: 447 rad/s after 10 s"
   reference: Balance of the shaft in closed form
   test: TRANSFORMTest.Fluid.Machines.Turbines_StartFromRest
   vars: ["unitTests.x[3]"]
@@ -109,7 +109,7 @@ $$\dot m = K_t\, a \sqrt{p_{in}\, \rho_{in}}\, \sqrt{1 - \left(\frac{p_{out}}{p_
 
 $K_t$ is calculated so that the nominal flow passes at the nominal pressures, inlet density and arc. With `use_Stodola = false` the flow is proportional to the inlet pressure and the arc, and the outlet pressure has no effect.
 
-Outlet enthalpy and shaft power, with $h_{is}$ behind an expansion at constant entropy:
+Outlet enthalpy and shaft power at speeds above `omega_small`, with $h_{is}$ behind an expansion at constant entropy:
 
 $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\, (h_{in} - h_{out})$$
 
@@ -123,13 +123,13 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ## Assumptions and limits
 
-- **Efficiency** changes with moisture only, not with load, speed or pressure ratio.
+- **Efficiency** changes with moisture, not with load or pressure ratio, and with speed only below `omega_small`.
 - **Partial arc.** `partialArc` lowers the flow without a loss of efficiency. For throttling put a valve before the turbine.
 - **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
 - **No moisture is taken out** and no loss at the outlet is calculated.
 - **No inertia.** Connect an inertia to a shaft.
-- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. The default only keeps the torque finite, and near rest it is far too large. For a start set `omega_small` to the rated speed: the torque then falls in a straight line from twice the rated torque at rest.
+- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. The default only keeps the torque finite, and near rest it is far too large. For a start set `omega_small` to the rated speed: at constant flow the torque then falls in a straight line from twice the rated torque at rest.
 - **`ReverseVapourEnthalpy` does not conserve energy** in reverse flow: it turns whatever comes back into saturated steam. Use it for small and short reverse flows below the critical pressure.
 - **Steam properties.** The medium must have two phases, such as water in `Modelica.Media.Water.StandardWater`.
 
@@ -137,7 +137,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Data of `SteamTurbine`
 
-- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start flow is 0 kg/s. The run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure. `T_nominal` must be on the steam side of saturation.
+- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start flow is 0 kg/s. With Stodola's law sized at the nominal point, the default, the run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure. `T_nominal` must be on the steam side of saturation.
 - For wet or saturated steam a temperature does not fix the density. Set `use_T_nominal = false` and `d_nominal`, or start from an enthalpy (`use_T_start = false`, `h_a_start`).
 - `partialArc` is 1 when nothing is connected.
 - `eta_mech` is 1 by default.
@@ -156,7 +156,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 ### Connections
 
 - `SteamTurbine` holds no fluid. The pressures at both fluid ports come from the parts next to it, such as volumes or boundaries.
-- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change flow or efficiency.
+- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change the flow, and above `omega_small` not the efficiency.
 - `ReverseVapourEnthalpy` has the turbine at `port_a` and the volume at `port_b`. In `MultiStageTurbine`, `use_vapourBackflow_b = true` puts it at the outlet.
 
 ## Example

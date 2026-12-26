@@ -70,7 +70,7 @@ partial package PartialSimpleAlloy "Material properties based on tables"
   annotation (Documentation(info="<html>
 <p>Base of a solid material whose properties depend only on the temperature. To make a material, extend it and give</p>
 <ul>
-<li><code>mediumName</code>, <code>T_min</code> and <code>T_max</code>: a model stops with a message when the temperature leaves this range;</li>
+<li><code>mediumName</code>, <code>T_min</code> and <code>T_max</code>: a model that uses <code>BaseProperties</code> stops with a message when the temperature leaves this range, and the finite-difference cylinder gives a warning;</li>
 <li>the functions <code>density</code>, <code>specificHeatCapacityCp</code>, <code>specificEnthalpy</code> and <code>thermalConductivity</code> of <code>state.T</code>, written as <code>redeclare replaceable function extends</code>.</li>
 </ul>
 <p>The enthalpy is the integral of the heat capacity from <code>T_reference</code> (25 &deg;C) plus <code>h_reference</code> (0). The internal energy is equal to the enthalpy.</p>

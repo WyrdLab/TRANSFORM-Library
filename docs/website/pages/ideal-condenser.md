@@ -9,7 +9,7 @@ scope:
   calculation: No refinement of the time step recorded
   validation: No measurement compared yet
 none:
-  calculation: No refinement of the time step has been recorded. The vessel is not divided and its pressure is constant, so only the error in time of the liquid volume is left.
+  calculation: No refinement of the time step has been recorded. The vessel is not divided and its pressure is constant, so only the error in time of the liquid volume and the trace substances is left.
   validation: No measurement has been compared yet. The model calculates balances at a given pressure, so compare the heat flow rate and the change of the liquid volume with your data at the same pressure.
 checks:
 - kind: code
@@ -44,7 +44,8 @@ checks:
   page: trace-substances
 not_covered: |
   - Flow that turns around at either port.
-  - The stop at a full vessel.
+  - The stops at a full and at an empty vessel.
+  - Other choices of `massDynamics` than `FixedInitial`.
 references: []
 ---
 ## Equations
@@ -64,8 +65,8 @@ $Q$ is `Q_total`. It is negative when heat is removed.
 - **Any steam flow condenses.** The model has no coolant, no tubes and no limit of the heat flow rate.
 - **The condensate is at its boiling point.** Subcooling, which a pump behind the condenser may need, is not calculated.
 - **Superheated steam** gives off its superheat at once. The vapor in the vessel stays saturated.
-- **A full or an empty vessel** stops the run with a message.
-- **Trace substances** are mixed evenly over the liquid and the vapor. They start at `C_start`, 0 by default.
+- **The run stops with a message** when the vessel is full, or when more is drained than it holds.
+- **Trace substances** are mixed evenly over the liquid and the vapor.
 
 ## Use
 
@@ -75,7 +76,7 @@ $Q$ is `Q_total`. It is negative when heat is removed.
     - `true`: the drain takes what enters, so the liquid volume is constant. The port then gives a flow and needs a component that holds a pressure behind it, such as a boundary or a volume. The pressure there can be higher than `p`: the model acts as a pump without power. A pump in your cycle must then not set the flow too.
 - **The height of the liquid** does not add to the pressure at the drain. Add an elevation behind it if the pump inlet pressure matters.
 - **Heat:** `Q_total` goes to no port. To warm a cooling circuit, use it in an equation, or use the [condenser with coolant tubes](Condenser.html).
-- **Start:** `V_liquid_start` is 15 % of `V_total` by default. Set `massDynamics = FixedInitial` to start there exactly. The default comes from the component `system` of the class `Modelica.Fluid.System`, not from `systemTF`.
+- **Start:** `V_liquid_start` is 15 % of `V_total` by default, `C_start` of the trace substances is 0. Set `massDynamics = FixedInitial` to start there exactly. The default comes from the component `system` of the class `Modelica.Fluid.System`, not from `systemTF`.
 
 ## Example
 

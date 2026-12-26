@@ -95,7 +95,7 @@ $$p_a = p + \rho g\, \frac{\Delta z}{2}, \qquad p_b = p - \rho g\, \frac{\Delta 
 - **`GenericVolume` has no length,** so `angle` alone does nothing there. Give `dheight`.
 - **Several ports:** `MixingVolume` has all ports of one side at the same height.
 - **Shapes divided into nodes:** for a section that is not round, set `use_Dimension = false` in `StraightPipe`, or `use_Dimensions = false` in `Generic`, and give the area and the perimeter. `Flow.Generic` takes `nNodes + 1` sections, `Volume.Generic` takes `nNodes`. `nParallel` is part of these shapes: results whose names end in `_total` or `_parallel` are for all paths together.
-- **Plates:** the heated area is $L\, W\, (2\, nParallel - nAreas\_NoHT)$. `nAreas_NoHT` is 0 by default; set it to 2 when the outer faces of the stack pass no heat.
+- **Plates:** the heated area is $L\, W\, (2\, nParallel - nAreas\_NoHT)$. `nAreas_NoHT` is 0 by default; it counts the plate faces of this fluid that pass no heat, 2 if both outer gaps of the stack hold this fluid and 1 if one does.
 
 ## Example
 

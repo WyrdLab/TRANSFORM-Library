@@ -8,7 +8,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Liquid that falls out of a vapor region: its liquid mass leaves within the time constant <code>tau</code>.</p>
+<p>Liquid that falls out of a vapor region: its liquid mass leaves at a rate given by the time constant <code>tau</code>.</p>
 <h4>Equations</h4>
 <pre>m_flow = (1 - x)*m/tau</pre>
 <p>with the steam quality <code>x</code> and the mass <code>m</code> of the region.</p>

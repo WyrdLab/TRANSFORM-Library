@@ -47,7 +47,7 @@ algorithm
 <li>The Reynolds number is that of the smaller section, with its hydraulic diameter.</li>
 <li>The turbulent equation takes over from the table at a Reynolds number of 3500, the end of the table.</li>
 <li>Between Reynolds numbers of 2000 and 3000 the value is not always read in a straight line: where the pressure loss would then fall while the flow rises, a curve through the same two points is used, so that one pressure drop gives one flow. It lies up to 11 % below the line, for area ratios from about 0.13 to 0.27 and above 0.33.</li>
-<li>For area ratios above 0.5 the table itself falls too fast. There the value is held above the table for the same reason, by up to 16 % at a Reynolds number of 3000 and a ratio of 0.6, until it meets the turbulent equation near 3600.</li>
+<li>For area ratios above 0.5 the table itself falls too fast. For the same reason the curve then ends above the table at a Reynolds number of 3000, by up to 16 % at a ratio of 0.6, and meets the turbulent equation near 3600.</li>
 <li>Below a Reynolds number of 10 the coefficient goes over to <code>30/Re</code>.</li>
 <li>The table covers area ratios from 0.1 to 0.6. Below 0.1 the value at 0.1 is used. Above 0.6 the value falls to zero at equal areas, an assumption without data.</li>
 <li>For a uniform velocity in the smaller section. A developed profile there, laminar above all, gives a larger loss.</li>

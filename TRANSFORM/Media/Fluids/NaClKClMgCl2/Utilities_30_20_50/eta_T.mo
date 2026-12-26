@@ -12,13 +12,13 @@ algorithm
     assert(false, "eta_T: option must be 1 or 2");
   end if;
   annotation (Documentation(info="<html>
-<p>Dynamic viscosity of the salt NaCl-KCl-MgCl2 (30-20-50 mol %), from two sources, in Pa.s:</p>
+<p>Dynamic viscosity of two NaCl-KCl-MgCl2 salts, option 1 with 30-20-50 mol % and option 2 with 21.6-40.9-37.5 mol %, in Pa.s:</p>
 <pre>option 1: eta = 0.001*exp(3040/T - 2.96)
 option 2: eta = 6.89e-4*exp(1224.73/T)</pre>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Option 1 is for 400 to 550 &deg;C [Raseman1960], option 2 for 450 to 700 &deg;C [Zhao2020, Table 12].</li>
-<li>Option 2 was measured with 21.6-40.9-37.5 mol %, which is not the composition of option 1 [Zhao2020, Table 9].</li>
+<li>The composition of option 2 is that of the measurements [Zhao2020, Table 9]. Only the name of the package says 30-20-50.</li>
 <li><code>option</code> selects the source, 1 or 2. Another number stops the run.</li>
 </ul>
 <h4>References</h4>

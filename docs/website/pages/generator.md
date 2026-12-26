@@ -49,7 +49,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: generators
 - kind: code
-  what: "The same on a `Grid` with a droop of 4 %, from a start at 49 Hz: electrical power and frequency"
+  what: "The same with a constant torque on a `Grid` with a droop of 4 %, from a start at 49 Hz: electrical power and frequency"
   reference: "Balance of the inertia, integrated outside Modelica"
   test: TRANSFORMTest.Electrical.Generator_Inertia
   vars: ["unitTests.x[2]", "unitTests.x[3]"]
@@ -93,7 +93,7 @@ $$f = \frac{n_p\, \omega}{2 \pi}$$
 
 - $\tau$ is the torque of the shaft into the machine, $\omega$ its speed and $J$ the inertia (`J`, 0 by default).
 - $P_{elec}$ is the electrical power given out (`Q_elec`), negative when the machine works as a motor. The port has the opposite sign: `port.W = -Q_elec`.
-- $\eta$ is `eta`, 1 by default. Below 1 the conversion loses power in both directions. A value outside 0 to 1 stops the run with a message.
+- $\eta$ is `eta`, 1 by default. Below 1 the conversion loses power in both directions; with 0 there is no electrical power. A value outside 0 to 1 stops the run with a message.
 - $n_p$ is the number of pole **pairs**, in spite of the name `nPoles`.
 
 `Generator_Basic` has the same efficiency in both directions (`efficiency`, 0.99 by default), a fixed speed and no inertia.
@@ -140,7 +140,7 @@ Connect `port` to a `PowerSource` with a negative power, the load. The generator
 | `SteadyStateInitial` | At constant speed | Acts |
 | `SteadyState` | At the speed at which the powers balance | Left out all the time |
 
-A grid of fixed frequency gives the start speed too. Do not fix a speed there with `fixed = true`, neither `omega_m` nor that of a rotor on the shaft. With a load alone or a grid with droop, `omega_m(fixed = true)` fixes the start at `f_start`, as in the example.
+A grid of fixed frequency gives the start speed too. Do not fix a speed there with `fixed = true`, neither `omega_m` nor that of a rotor on the shaft. With a load alone or a grid with droop, and an inertia, `omega_m(fixed = true)` fixes the start at `f_start`, as in the example.
 
 ### `Generator_Basic`
 

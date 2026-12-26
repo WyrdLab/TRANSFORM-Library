@@ -271,7 +271,7 @@ equation
 <p><code>Pressurizer</code> with the heat capacity of its wall. The wall has one temperature and touches both the liquid and the vapor, so it carries heat from one to the other with no resistance of its own.</p>
 <h4>Use</h4>
 <ul>
-<li>The wall starts at <code>T_wall_start</code>, the saturation temperature unless given.</li>
+<li>The wall starts at <code>T_wall_start</code>, the saturation temperature unless given, if nothing connected to it fixes its temperature.</li>
 </ul>
 </html>"));
 end Pressurizer_withWall;

@@ -85,7 +85,7 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 - **No limit on the rate.** Only the value of the output is limited.
 - **No limits by default.** `yMax` is infinite, and `yMin` is `-yMax`. For a heater, a valve or a pump, set both.
 - **Limits in the wrong order** stop the run with a message. So does a start value `y_start` outside the limits with `InitialOutput`.
-- **Gain of zero.** With an integral part, `k = 0` stops the run with a division by zero.
+- **Gain of zero.** In `LimPID` with an integral part, `k = 0` stops the run with a division by zero.
 
 ## Use
 
@@ -102,7 +102,7 @@ $$D = T_d \frac{d z}{d t}, \qquad z + \frac{T_d}{N_d} \frac{d z}{d t} = -k_m u_m
 | `PD`, `PID` | The derivative part damps the loop, so a larger gain is possible. It also amplifies noise: a jump of the measurement gives this part a peak of `k*Nd` times its height. |
 
 - Start with `P` and wide limits, and raise `k` until the answer gets no better. Change to `PI`, with `Ti` near the period of the swings that remain, and adjust both. Add `Td` only if the loop has to be faster. Then set the limits of the device and check the loop again. The help page of the block in the Modelica Standard Library describes these steps.
-- **Set `Ti` for your plant.** The defaults, 0.5 s for `Ti` and 0.1 s for `Td`, are far too short for a plant with time constants of minutes, and the loop can swing without end.
+- **Set `Ti` for your plant.** The defaults, 0.5 s (1 s in `PID_Control2`) and 0.1 s for `Td`, are far too short for a plant with time constants of minutes, and the loop can swing without end.
 - `k` has the unit of the output divided by the unit of the measurement, for example W/K. To work with relative values, set `k_s` and `k_m` to the same factor, 1 over the nominal value. The unit of `k` is then that of the output. With two different factors a controller with an integral part settles at $u_m = u_s k_s/k_m$.
 - Where a larger output lowers the measurement, as with a cooling flow, `k` must be negative. With the wrong sign the output runs to a limit and stays there.
 - `wp` below 1 makes the answer to a set point step softer and leaves the answer to a load as it is. Without an integral part it changes the remaining error.

@@ -9,7 +9,7 @@ model SimpleWall_noMedia "Lumped plane wall model with properties as inputs"
     final V=th*surfaceArea,
     d=7763,
     cp=0.3986*T + 341.74);
-  input SI.ThermalConductivity lambda=-0.0469*min(if exposeState_a == exposeState_b then T else 0.5*(port_a.T + port_b.T), 1073.15) + 76.813 "Thermal conductivity, the default is that of a steel"
+  input SI.ThermalConductivity lambda=-0.0469*min(if exposeState_a == exposeState_b then T else 0.5*(port_a.T + port_b.T), 1073.15) + 76.813 "Thermal conductivity, the default resembles that of carbon steel"
     annotation (Dialog(group="Inputs"));
   input SI.ThermalResistance R=th/(lambda*surfaceArea) "Thermal resistance"
     annotation (Dialog(group="Inputs"));

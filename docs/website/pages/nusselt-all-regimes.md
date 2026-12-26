@@ -5,7 +5,7 @@ kind: correlation
 summary: This function calculates the local Nusselt number in a round pipe for any flow, from rest to turbulent. It includes the higher heat transfer behind the start of heating and, for rough walls, the roughness. A second function gives the turbulent part alone.
 limit: Between Reynolds numbers of 2300 and 10 000 the result is only a smooth join, not a prediction.
 scope:
-  code: Rough and smooth pipe in all regimes, both directions of flow
+  code: Rough and smooth pipe in all regimes, backward flow in a smooth one
   validation: No measurement compared yet beyond those behind the formulas
 not_applicable:
   calculation: The functions evaluate formulas. Nothing is divided in space or time.
@@ -56,7 +56,7 @@ checks:
   page: single-phase-nusselt
 not_covered: |
   - Measured heat transfer.
-  - The join at Reynolds numbers other than its middle, 6150.
+  - Rough pipes in the join at Reynolds numbers other than its middle, 6150.
   - A roughness between 0.09 and 0.11 mm.
 references:
 - {key: VDI2010, text: "*VDI Heat Atlas*, 2nd edition, 2010, section G1."}
@@ -77,7 +77,7 @@ For a wall and a fluid without a pipe model, [Nus_SinglePhase_2Region](../../../
 
 ### Turbulent flow
 
-With the Reynolds number $Re$, the Prandtl number $Pr$, the diameter $D$ and the distance $x$ from the start of heating or cooling:
+With the magnitude $Re$ of the Reynolds number, the Prandtl number $Pr$, the diameter $D$ and the distance $x$ from the start of heating or cooling:
 
 $$Nu_{turb} = \frac{(\xi/8)(Re - Re_0) Pr}{1 + 12.7 \sqrt{\xi/8}\, (Pr^{2/3} - 1)} \left[1 + \frac{1}{3} \left(\frac{D}{x}\right)^{2/3}\right]$$
 
@@ -102,7 +102,7 @@ $$Nu = Nu_{lam} + \frac{Nu_{turb} - Nu_{lam}}{2}\left[1 + \tanh\left(\tan\left(\
 | Quantity | Range | Outside |
 | --- | --- | --- |
 | Reynolds number | 0 to 1 000 000, in either direction | Above, the formula goes on, without a warning. `Nu_Turbulent_Local_Developed` alone keeps the value for 2300 below it. The sign does not matter |
-| Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: 0.5 to 2000 [Incropera2007] | The formula goes on, without a warning. Not for liquid metals |
+| Prandtl number | 0.1 to 1000 [VDI2010]. Rough wall: 0.5 to 2000 [Incropera2007] | The formula goes on, without a warning; for a rough wall its denominator is held at 0.45 or more. Not for liquid metals |
 | Distance `x` | Above 0 | At 0 the run stops with a division by zero |
 
 - **Roughness below 0.09 mm has no effect,** whatever the diameter. Above 0.11 mm the result rises with it, and in between it jumps: a wall at 0.11 mm has a Nusselt number 57 % higher than one at 0.09 mm in a pipe of 20 mm at a Reynolds number of 100 000 and a Prandtl number of 3.

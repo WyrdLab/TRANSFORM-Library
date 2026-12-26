@@ -31,13 +31,13 @@ checks:
   unit: K
   page: check-stop-valves
 - kind: code
-  what: "Mass flow through a valve with the default resistance in front of a linear resistance, while the pressure difference swings between 80 and -80 kPa"
+  what: "Mass flow through a valve with the default resistance in front of a linear resistance, while the pressure difference over both swings between 80 and -80 kPa"
   reference: "Pressure difference over the resistance, or no flow, by hand"
   test: TRANSFORMTest.Fluid.Valves.CheckValve_SmallResistance
   vars: ["unitTests.x[1]"]
   page: check-stop-valves
 - kind: code
-  what: "Mass of water that passed two such valves in 1.5 s, one closed and one open at the start"
+  what: "Mass of water that passed this valve, closed at the start, and a second one with the opposite swing, open at the start, in 1.5 s"
   reference: "The same flow, integrated by hand"
   test: TRANSFORMTest.Fluid.Valves.CheckValve_SmallResistance
   vars: ["unitTests.x[2]", "unitTests.x[3]"]
@@ -63,7 +63,7 @@ With `checkValve = false` the valve is a plain resistance for both directions, $
 ## Use
 
 - **Set `R`.** The default is practically zero. That is fine where a pipe or another resistance in the same path limits the flow. Between two given pressures the flow would be absurd: 1 bar gives more than 10²⁰ kg/s. A value that loses a few percent of the pressure drop of the path at normal flow is a good start.
-- **Start:** the valve can start open or closed. If the solver has trouble at the start, set `m_flow_start` to the expected flow. It is a first guess and does not fix the flow.
+- **Start:** the valve can start open or closed. If the solver has trouble at the start, set `m_flow_start` to the expected flow, or to a negative number for a closed valve. It is a first guess and does not fix the flow.
 - **Closed valve:** both sides need a pressure of their own, from a boundary, or from a volume if the density of the medium depends on the pressure.
 - **With a real loss:** the [control valves](ValveIncompressible.html) with a flow coefficient have the same option, `checkValve = true`. The [four-quadrant pump](../Machines/Pump_FourQuadrant.html) has it too, so a pump needs no separate valve.
 

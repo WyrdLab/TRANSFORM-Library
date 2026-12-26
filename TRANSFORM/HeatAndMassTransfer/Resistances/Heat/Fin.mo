@@ -13,7 +13,7 @@ equation
                                                                  Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Heat transfer from fins to the fluid around them, as a resistance between the base of the fins and the fluid, <code>R = 1/(eta*alpha*surfaceArea)</code>.</p>
+<p>Heat transfer from fins to the fluid around them, as a resistance between the base of the fins and the fluid, <code>R = 1/(eta*alpha*surfaceArea)</code>. If one of the three is 0, practically no heat flows.</p>
 <h4>Use</h4>
 <ul>
 <li>Take the efficiency <code>eta</code> from a model in <code>FinEfficiency</code>. <code>surfaceArea</code> is the area of that model times the number of fins.</li>

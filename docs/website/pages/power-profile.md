@@ -3,7 +3,7 @@ title: Power profile from given shares
 class: TRANSFORM.Nuclear.PowerProfiles.GenericPowerProfile
 kind: component
 summary: This block splits a total power over the volumes of a rod or channel. Each volume gets a constant share.
-limit: The shares must add up to 1. Otherwise the volumes together get more or less than the total power, and a warning says so.
+limit: The shares must add up to 1. Otherwise the volumes together get more or less than the total power. A warning says so from a difference of 0.001 on.
 scope:
   code: Two shares of a power that changes
   validation: Does not apply, the shares are given

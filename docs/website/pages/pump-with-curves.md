@@ -108,9 +108,9 @@ The shaft power $W$ of one pump follows from the efficiency $\eta$, or is read f
 
 $$W = \frac{|\dot m|\,(p_b - p_a)}{\rho_b\, \eta}$$
 
-In reverse flow this power is positive too, except below about `m_flow_small`, 1 % of the nominal flow. There it is negative, so that a pump on a shaft can stay at zero flow after a trip.
+In reverse flow this power is positive too, except in a small one. There its sign changes smoothly, between twice `m_flow_small` and zero flow, and $W$ is 0 at `m_flow_small` (1 % of the nominal flow). So a pump on a shaft can stay at zero flow after a trip.
 
-Below 5 % of the nominal speed $W$ falls with the square of the speed. A pump at rest takes no power.
+Below 5 % of the nominal speed $N_{nom}$ both powers are multiplied by $(N/(0.05\, N_{nom}))^2$: a pump at rest takes no power.
 
 All shaft power goes into the fluid. In steady forward flow:
 
@@ -120,7 +120,7 @@ $$h_b = h_a + \frac{W}{\dot m}$$
 
 ## Assumptions and limits
 
-- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`. With a shaft and an efficiency it also appears near zero flow. The run goes on. The lowest speed that the pump takes is 0.001 rpm.
+- **Normal running only.** A warning appears below 5 % of `N_nominal` and in reverse flow above `m_flow_small`. With a shaft and an efficiency it also appears near zero flow. The run goes on. The curves are read at 0.001 rpm or more, also when a shaft turns the pump backward.
 - **At rest and past the curve.** Further past its ends the head curve acts as a flow resistance. A stopped pump with the default curve passes 1.06 times its nominal flow backward at its nominal head.
 - **Efficiency must stay above 0.** The run stops when the efficiency curve gives 0 or less. The default points of the quadratic curve give 0 at zero flow.
 - **Power below the hydraulic power.** A warning appears in normal running when the power curve gives an efficiency above 1.01.
@@ -139,7 +139,7 @@ $$h_b = h_a + \frac{W}{\dot m}$$
 - Give `dp_nominal`, `m_flow_nominal`, `N_nominal` and `d_nominal`. By default `d_nominal` is the density of the start values, so that a new start value changes the pump.
 - `FlowChar` is the head curve, by default a smooth curve through 2, 1 and 0 times the nominal head at 0, 1 and 1.5 times the nominal flow. Enter your points as volume flow in m³/s and head in m, in rising order of flow.
 - `EfficiencyChar` is by default a constant efficiency of 1. `PowerChar` is by default a constant power of 0 W, so choose one if you set `use_powerCharacteristic = true`.
-- Set `useSpeedScaling = true` in `Efficiency.QuadraticCurve` when the speed changes. Without it the efficiency is read at the flow itself, not at the similar flow.
+- Set `useSpeedScaling = true` in `Efficiency.QuadraticCurve` when the speed changes. Without it the flow is not scaled to the nominal speed before the efficiency is read.
 
 ### Set point
 

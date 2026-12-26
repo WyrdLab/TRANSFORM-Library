@@ -37,7 +37,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: flow-path-shapes
 - kind: code
-  what: "Inner diameters of NPS 8 schedule 30 and of NPS 12 schedule 40"
+  what: "Inner diameter of NPS 8 schedule 30, and its sum with that of NPS 12 schedule 40"
   reference: Diameters of the standard [ASMEB36]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
   vars: ["unitTests.x[6]"]

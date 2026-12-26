@@ -32,8 +32,8 @@ checks:
   vars: ["unitTests.x[1]"]
   page: pid-controllers
 - kind: code
-  what: "Opening of a valve with a quadratic characteristic and a Kv value, flow in the opposite direction"
-  reference: Definition of the Kv value
+  what: "Opening of a valve with a quadratic characteristic and a Kv value, flow in the opposite direction, `b` = 1e-9"
+  reference: Valve equation with the conversion of Kv in `Modelica.Fluid`
   test: TRANSFORMTest.Controls.FeedForward_Inverse
   vars: ["unitTests.x[2]"]
   page: pid-controllers
@@ -44,7 +44,7 @@ checks:
   vars: ["unitTests.x[6]"]
   page: pid-controllers
 - kind: code
-  what: "Opening found from the flow of a `ValveIncompressible` with a Cv value, opening from 0.35 to 0.95"
+  what: "Opening found from the flow of a `ValveIncompressible` with a Cv value, opening from 0.35 to 0.95, `b` = 1e-9"
   reference: "Opening given to the valve"
   test: TRANSFORMTest.Controls.FeedForward_Inverse
   vars: ["unitTests.x[5]"]

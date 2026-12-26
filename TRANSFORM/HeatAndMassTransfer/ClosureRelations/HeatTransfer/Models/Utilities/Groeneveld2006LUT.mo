@@ -61,7 +61,7 @@ model Groeneveld2006LUT "Critical heat flux model from the 2006 look-up table"
       Placement(transformation(extent={{-140,-60},{-100,-20}}),
         iconTransformation(extent={{-140,-60},{-100,-20}})));
   SItf.NonDim x_abs=noEvent(max(0.0, min(1.0, x_th)))
-    "Absolute quality. Used in table interpolation and K = 2,4,5,6,7,8";
+    "Quality limited to 0 to 1. Used in K = 2,4,5,6,7,8, not in the table";
   SDF.NDTable q(
     nin=3,
     readFromFile=true,

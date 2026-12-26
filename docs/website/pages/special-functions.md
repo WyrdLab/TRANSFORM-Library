@@ -114,10 +114,16 @@ checks:
   unit: "1/s"
   page: mathematical-functions
 - kind: code
-  what: "Derivative in time of $K$ of order 3 and of `pochhammer` with four factors"
+  what: "Derivative in time of $K$ of order 3"
   reference: "The same"
   test: TRANSFORMTest.Math.Bessel_Derivatives
-  vars: ["unitTests.x[4]", "unitTests.x[6]"]
+  vars: ["unitTests.x[4]"]
+  page: mathematical-functions
+- kind: code
+  what: "Derivative in time of `pochhammer` with four factors"
+  reference: "The same"
+  test: TRANSFORMTest.Math.Bessel_Derivatives
+  vars: ["unitTests.x[6]"]
   page: mathematical-functions
 - kind: code
   what: "Digamma function from 0.4 to 60.4 and from -6.8 to -6.1 (`psi`)"
@@ -127,6 +133,7 @@ checks:
   page: mathematical-functions
 not_covered: |
   - `factorial`, and `besselK` of low orders: only its derivative in time has a limit in a test.
+  - `hypergeometric2F1` with $\lvert z \rvert$ near 1 or above.
   - The messages for inputs that the functions refuse.
 references:
 - {key: Abramowitz1964, text: "M. Abramowitz, I. A. Stegun. *Handbook of Mathematical Functions.* National Bureau of Standards, 1964. Chapter 9."}
@@ -140,7 +147,7 @@ references:
 | Conduction in a cylinder or a round fin with heat loss | `besselI`, `besselK` |
 | Factorial of a whole number | `factorial` |
 | Factorial of any number, $\Gamma(z) = (z - 1)!$ | `gamma_Lanczos` |
-| Derivative of $\ln \Gamma$ | `psi` |
+| Derivative of $\ln \lvert \Gamma \rvert$ | `psi` |
 | Series $_2F_1(a, b; c; z)$ | `hypergeometric2F1`, with the factors of `pochhammer` |
 | Reaction rate or diffusion coefficient over the temperature | `arrheniusEquation` |
 | Times at which a test signal of several cosines changes its level | `cosineSum_signChanges` |
@@ -153,7 +160,7 @@ $$x^2 y'' + x y' + (x^2 - n^2)\, y = 0, \qquad x^2 y'' + x y' - (x^2 + n^2)\, y 
 
 - **Digamma function** [Olver2010]:
 
-$$\psi(x) = \frac{d \ln \Gamma(x)}{d x}$$
+$$\psi(x) = \frac{d \ln \lvert \Gamma(x) \rvert}{d x}$$
 
 - **Hypergeometric series,** with $n + 1$ terms and the rising factorial $(a)_i = a (a + 1) \cdots (a + i - 1)$:
 
@@ -187,7 +194,7 @@ $$S(t) = \sum_j w_j \cos(2 \pi h_j t)$$
 ## Use
 
 - **`arrheniusEquation`:** the result has the unit of `A`. `beta` is not the exponent of the temperature in $A\,T^n \exp(-E_a/(R T))$; for that form multiply `A` by $T^n$. Give `Ea` per mole, or change `R`, and $T$ in kelvin.
-- **`hypergeometric2F1`:** the default of 10 terms after the first is enough for small $z$ only. For $_2F_1(1, 1; 2; z)$ the result is 0.005 % too small at $z = 0.5$ and 7 % too small at $z = 0.9$. Double `n` until the result stays the same.
+- **`hypergeometric2F1`:** the default of 10 terms after the first is enough for small $z$ only. For $_2F_1(1, 1; 2; z)$ the result is 0.005 % too small at $z = 0.5$ and 7 % too small at $z = 0.9$. Double `n` until the result stays the same. If `a` or `b` is a negative whole number $-m$, set `n` to at least $m$: the series then ends by itself.
 - **`cosineSum_signChanges`** returns the number of changes and then their places, filled up with zeros. The weights must not add up to zero. A sum that only touches zero has no change there. Two changes closer than about $10^{-5}$ divided by the highest $h_j$ can be missed. [`max_len_seq__sine_time`](linspace_1D.html) makes a test signal of them.
 - **Time of a call:** for `besselJ` it grows with the larger one of order and argument. Calculate what is constant once, as a `final parameter`.
 

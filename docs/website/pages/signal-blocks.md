@@ -122,7 +122,7 @@ $$r = c\, \frac{d}{2} \quad (|h| > d), \qquad r = c \left(\frac{d^2}{4\, |h|} + 
 | `EasingRamp`: height of 0, or duration of 0 | A constant, or a step |
 | `deltax` of `SmoothTransition` of 0 | The output jumps at $x = 0$ |
 | `dt` of `Easing` of 0 | The run fails |
-| The same, negative | The step goes the other way, without a message |
+| `deltax` or `dt` negative | The step goes the other way, without a message |
 | `Easing` with an `easeIn` or `easeOut` function | The slope jumps at one end. The default, `Sine.easeInOut`, starts and ends with slope 0 |
 | `Easing` with the shapes `Back` or `Elastic` | The signal goes beyond one or both end values. Do not use them for a value with a limit, such as a valve opening |
 | `IntegratorWithReset`: `trigger` true from the start | No reset. A pulse at the first instant, such as that of `SampleTrigger`, does reset it |

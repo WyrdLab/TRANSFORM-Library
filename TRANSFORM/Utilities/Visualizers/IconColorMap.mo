@@ -2,8 +2,8 @@ within TRANSFORM.Utilities.Visualizers;
 model IconColorMap "Color of a variable for use in an icon"
   parameter Boolean showColors = false "Toggle dynamic color display"  annotation(Dialog(tab="Visualization",group="Color Coding"));
   input Real val "Variable shown as a color" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
-  input Real val_min "val <= val_min is mapped to colorMap[1,:]" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
-  input Real val_max "val >= val_max is mapped to colorMap[end,:]" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
+  input Real val_min "Value with the first color, colorMap[1,:]; values beyond it have this color too" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
+  input Real val_max "Value with the last color, colorMap[end,:]; values beyond it have this color too" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
   parameter Integer n_colors=64 "# of colors in the color map, best a multiple of 4" annotation(Dialog(tab="Visualization",group="Color Coding",enable=showColors));
   replaceable function colorMap =
       Modelica.Mechanics.MultiBody.Visualizers.Colors.ColorMaps.jet

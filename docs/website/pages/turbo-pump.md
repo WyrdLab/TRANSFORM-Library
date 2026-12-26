@@ -112,11 +112,11 @@ Suter form [Wylie1978]:
 
 $$\frac{h}{\alpha^2 + v^2} = \frac{W_H(\theta)}{h_{CCF}}, \quad \frac{\beta}{\alpha^2 + v^2} = \gamma\, \frac{W_B(\theta)}{t_{CCF}}, \qquad \theta = \pi + \operatorname{atan2}(v, \alpha)$$
 
-$h_{CCF}$ and $t_{CCF}$ belong to the set. They are the values of its curves at the rated point, for the Suter form twice these values, because $\alpha^2 + v^2 = 2$ there. The rated torque follows from the rated efficiency:
+$h_{CCF}$ and $t_{CCF}$ belong to the set. They are the values of its curves at the rated point, for the Suter form twice these values, because $\alpha^2 + v^2 = 2$ there. At rest, without speed and flow, head and torque are zero. The rated torque follows from the rated efficiency:
 
 $$\tau_R = \frac{\Delta p_R\, \dot V_R}{\eta_R\, \omega_R}, \qquad p_b - p_a = \rho\, g\, H, \qquad W = \omega\, \tau$$
 
-All shaft power $W$ goes into the fluid.
+All shaft power $W$ goes into the fluid, except near zero flow in a pump without a volume.
 
 ## Assumptions and limits
 

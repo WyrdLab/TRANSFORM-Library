@@ -38,7 +38,7 @@ equation
           visible=DynamicSelect(true,showName))}),               Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Steady log mean heat exchanger that calculates the area needed for a given heat flow, from a heat transfer coefficient for each side. Which side is the hot one and where the log mean fails is on <a href=\"modelica://TRANSFORM.HeatExchangers.BaseClasses.Partial_LMTD_HX\">Partial_LMTD_HX</a>.</p>
+<p>Steady log mean heat exchanger that calculates the area needed for a given heat flow, from a heat transfer coefficient for each side. The sign of the heat flow and where the log mean fails are on <a href=\"modelica://TRANSFORM.HeatExchangers.BaseClasses.Partial_LMTD_HX\">Partial_LMTD_HX</a>.</p>
 <h4>Equations</h4>
 <pre>
 Q_flow = UA*dT_LM

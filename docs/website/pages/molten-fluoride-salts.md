@@ -67,13 +67,13 @@ checks:
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
   page: fluid-properties
 - kind: code
-  what: "Molar mass of the two fuel salts, that of the experiment with 64-30-5-1 mol %, and of `ConstantPropertyLiquidFLiBe`"
+  what: "Molar mass of the two fuel salts, that of the experiment with the nominal 64-30-5-1 mol %, and of `ConstantPropertyLiquidFLiBe`"
   reference: "Sum over the composition, by hand"
   test: TRANSFORMTest.Media.Fluids.MolarMasses
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
 - kind: code
-  what: "Derivatives of the density and internal energy of FLiNaK at 200 bar, 700 to 1100 K"
+  what: "Internal energy of FLiNaK, and derivatives of its density by temperature, pressure and enthalpy, at 200 bar, 700 to 1100 K"
   reference: "Differences of the density equation, and h − p/ρ, outside Modelica"
   test: TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -91,7 +91,7 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[5]"]
   page: fluid-properties
 - kind: code
-  what: "The same two liquids in a volume without a start temperature: they start at 950 and 813 K"
+  what: "The same two liquids in a volume with a fixed start (`FixedInitial`) but no start temperature: they start at 950 and 813 K"
   reference: "Energy balance, by hand"
   test: TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -151,7 +151,7 @@ The functions of the salts, with $T$ in kelvin and $\vartheta$ in °C:
 | `LinearKFZrF4_pT` | $3658 - 0.887\,T$ | $0.159\,e^{3179/T}$ | $-0.032 + 0.0005\,T$ | [Williams2006a] [Williams2006b] |
 | `LinearNaFZrF4_pT` | $3827 - 0.889\,T$ | $0.0767\,e^{3977/T}$ | $0.0052 + 0.0005\,T$ | [Williams2006a] [Williams2006b] |
 
-**Constant packages.** All properties have one value. The enthalpy is $h = c_p (T - 298.15\,\mathrm{K})$ and does not depend on the pressure.
+**Constant packages.** All properties have one value. Enthalpy and internal energy are both $c_p (T - 298.15\,\mathrm{K})$ and do not depend on the pressure.
 
 {{curves | Properties of the salts of this page, calculated with the library.}}
 

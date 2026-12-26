@@ -77,7 +77,7 @@ checks:
   vars: ["unitTests.x[4]"]
   page: solid-properties
 - kind: code
-  what: "Heat capacity of `SS304_TRACE` and `SS316_TRACE`, and their enthalpy above 25 °C, 300 to 1700 K"
+  what: "Heat capacity of `SS304_TRACE` and `SS316_TRACE`, 300 to 1700 K, and their enthalpy above 25 °C, 400 to 1700 K"
   reference: "Table of the source [Kim1975]"
   test: TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]

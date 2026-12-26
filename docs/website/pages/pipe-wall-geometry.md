@@ -81,7 +81,7 @@ For a round bore of constant size this is the radius of the bore. The first wall
 {{figure pipe-wall-radius | The walls that belong to three flow paths. Dashed lines bound the radial nodes, evenly spaced here.}}
 
 - **Outer wall of an annulus** with the radii $r_i$ and $r_o$: set `crossArea` to $\pi (r_o^2 - r_i^2)$, `perimeter` to $2 \pi (r_o + r_i)$, `r_inner` to $r_o$, and `surfaceArea` to the inner surface of that wall, $2 \pi r_o L$.
-- **Thickness:** set `th_wall`; the default is 10 mm. The second wall takes the value of `th_wall` too, unless `th_wall_2` or `dr_2` is set. The general shapes take `ths_wall` and `ths_wall_2`, one value for each volume.
+- **Thickness:** set `th_wall`; the default is 10 mm. The second wall takes the value of `th_wall` too, unless `th_wall_2` or `dr_2` is set, also where `dr` gives the thickness of the first. The general shapes take `ths_wall` and `ths_wall_2`, one value for each volume.
 - **Heat to the outside:** set `use_HeatTransferOuter = true` in the pipe model and connect its `heatPorts`. Without it the outer face is insulated.
 - **Number of nodes:** `nR` is 1 by default. A single node is right for a thin wall that conducts well. The page of the [pipe with walls](../../../../../Pipes/GenericPipe_withWall.html) shows when more are needed.
 - **Nodes of unequal thickness:** give their thicknesses from the inside out in `dr`. In `StraightPipe` the wall is then as thick as their sum. In `StandardPipe` their sum must be the thickness of the pipe size. In `GenericPipe` give `drs` **and** `ths_wall`, because the one does not follow from the other.

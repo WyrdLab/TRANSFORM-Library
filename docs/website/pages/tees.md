@@ -54,7 +54,7 @@ checks:
   page: trace-substances
 not_covered: |
   - Measurements of a tee.
-  - The branch of a tee in dividing flow with a diameter of 67 to 99 % of the pipe, and angles between 60° and 90° in dividing flow.
+  - In dividing flow, the branch of a 90° tee that is narrower than the pipe, and angles between 60° and 90°.
   - The straight leg in combining flow at angles from 60° to 75°, and the step at 75°.
   - The time in which the flow turns around.
   - Flows in which `port_1` does not carry the sum of the two others.
@@ -135,4 +135,4 @@ The coefficient of the branch is 0.510, and the pressure falls by 1060 Pa along 
 ## Implementation
 
 - **Change of direction.** Within `m_flow_reg` around zero combined flow, the pressure differences of the two directions are blended. `K_run` and `K_branch` in the results are blended too and do not give these differences there.
-- **Start of the solver.** For the first solution the losses can be replaced by a linear resistance `Rnom`. It does not change the result. Its default takes 1 bar for each kg/s. If the start stops with a pressure below zero, lower `Rnom` until the flow times `Rnom` is a small part of the pressure, as in the example.
+- **Start of the solver.** For the first solution the losses can be replaced by a linear resistance `Rnom`. It does not change the result.

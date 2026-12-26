@@ -63,7 +63,7 @@ references:
 - {key: Stempien2015, text: "J. D. Stempien. *Tritium Transport, Corrosion, and Fuel Performance Modeling in the Fluoride Salt-Cooled High-Temperature Reactor (FHR).* PhD thesis, Massachusetts Institute of Technology, 2015, pages 149-157. [hdl.handle.net/1721.1/103727](http://hdl.handle.net/1721.1/103727)"}
 - {key: Whitaker1972, text: "S. Whitaker. *Forced convection heat transfer correlations for flow in pipes, past flat plates, single cylinders, single spheres, and for flow in packed beds and tube bundles.* AIChE Journal 18, 361-371, 1972. [doi:10.1002/aic.690180219](https://doi.org/10.1002/aic.690180219)"}
 - {key: Sassanis2021, text: "V. Sassanis, L. Gamet, M. Rolland, R. Ma, V. Pozzobon. *Numerical determination of the volumetric heat transfer coefficient in fixed beds of wood chips.* Chemical Engineering Journal 417, 128009, 2021. Table 3. [doi:10.1016/j.cej.2020.128009](https://doi.org/10.1016/j.cej.2020.128009)"}
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007, chapter 8."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007, chapter 8."}
 ---
 ## Choosing
 

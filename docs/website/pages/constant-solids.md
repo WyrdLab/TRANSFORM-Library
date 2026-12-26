@@ -21,7 +21,7 @@ checks:
   reference: "Constant for plain carbon steel [EN1993]"
   test: TRANSFORMTest.Media.Solids.Nonmetals_Sources
   vars: ["unitTests.x[23]"]
-  note: The limit of 3.5 % holds from 800 °C on. Below, no source is known.
+  note: Compared at 977 and 1227 °C, within 3.5 %. EN 1993 gives its constant for 800 to 1200 °C. Below 800 °C no source is known.
   page: solid-properties
 - kind: code
   what: "`UO2` with a conductivity of its own: temperature difference over a heated plate, and the heat capacity, which is not replaced"
@@ -36,7 +36,7 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: solid-properties
 - kind: code
-  what: "Enthalpy of a material from tables with four rows, 260 to 1360 K"
+  what: "Enthalpy of a material with a heat capacity table of four rows, 260 to 1360 K, also outside the table"
   reference: "Integral of the curve, outside Modelica"
   test: TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy
   vars: ["unitTests.x[4]"]
@@ -49,7 +49,7 @@ references:
 ---
 ## Choosing
 
-The name gives the values: `Lambda_20_d_7990_cp_500` has a conductivity of 20 W/(m·K), a density of 7990 kg/m³ and a heat capacity of 500 J/(kg·K). An underscore between digits is the decimal point. All names begin with `Lambda_`.
+The name gives the values: `Lambda_20_d_7990_cp_500` has a conductivity of 20 W/(m·K), a density of 7990 kg/m³ and a heat capacity of 500 J/(kg·K). An underscore between digits is the decimal point. All names begin with `Lambda_`. One old name does not fit: `Lambda_28_5_d_7990_cp_500` is deprecated and has the values of `Lambda_28_5_d_7000_cp_680`.
 
 | Density, heat capacity | Conductivities on offer |
 | --- | --- |
@@ -80,8 +80,8 @@ $$h = 341.74\,(T - 298.15) + 0.1993\,(T^2 - 298.15^2)$$
 
 ## Assumptions and limits
 
-- **Range:** the constant packages accept 0 to 1 000 000 K. Outside, the divided solids stop with a message.
-- **`Lambda_fT_d_7763_cp_fT`:** its material and the source of its lines are not known. Its conductivity is near that of plain carbon steel: it falls up to 800 °C and stays at 26.5 W/(m·K) above, where the steel has 27.3 [EN1993].
+- **Range:** the constant packages accept 0 to 1 000 000 K. Outside, `Conduction_1D` to `Conduction_3D` and `SimpleWall` stop with a message.
+- **`Lambda_fT_d_7763_cp_fT`:** its material and the source of its lines are not known. Its conductivity is near that of plain carbon steel: it falls up to 800 °C and stays at 26.5 W/(m·K) above, where the steel has 27.3 up to 1200 °C [EN1993].
 - **Molar mass:** the packages keep the placeholder 0.1 kg/mol.
 - **No emissivity and no electrical resistivity.**
 
@@ -92,11 +92,11 @@ $$h = 341.74\,(T - 298.15) + 0.1993\,(T^2 - 298.15^2)$$
 
 ### Your own formulas
 
-Extend `TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy`, set `T_min` and `T_max` to the range of your data, which the models of solids check, and give four functions of `state.T`, the temperature in kelvin: density, heat capacity, enthalpy and conductivity. The [example](#example) is a package to copy.
+Extend `TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy`, set `T_min` and `T_max` to the range of your data, which the divided solids and `SimpleWall` check, and give four functions of `state.T`, the temperature in kelvin: density, heat capacity, enthalpy and conductivity. The [example](#example) is a package to copy.
 
-Keep 298.15 K inside the range, or set `T_reference` and `T_default` too: walls take their mass and their default start temperature from `T_reference`.
+Keep 298.15 K inside the range, or set `T_reference` and `T_default` too: walls take their mass from the density at `T_reference`, and divided walls also their default start temperature. `SimpleWall` starts at 298.15 K unless you set `T_start`.
 
-The enthalpy must be the integral of the heat capacity. The walls store heat with the enthalpy alone. If the two do not match, a wall warms up at the wrong speed, without a message.
+The enthalpy must be the integral of the heat capacity. The walls store heat with the enthalpy alone, some [older models](../../../HeatAndMassTransfer/DiscritizedModels/ModelicaMethod/Conduction_1D.html) with the heat capacity alone. If the two do not match, a wall warms up at the wrong speed, without a message.
 
 ### Your own tables
 

@@ -35,7 +35,7 @@ algorithm
 <p><code>(a)_i</code> is the rising factorial, <a href=\"modelica://TRANSFORM.Math.pochhammer\">pochhammer</a>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li><code>abs(z)</code> must be below 1: above it the terms grow without limit. The series also has a sum at <code>z = 1</code> if <code>c &gt; a + b</code>, and at <code>z = -1</code> if <code>c &gt; a + b - 1</code>. Only if <code>a</code> or <code>b</code> is zero or a negative whole number does the series end by itself.</li>
+<li><code>abs(z)</code> must be below 1. The series also has a sum at <code>z = 1</code> if <code>c &gt; a + b</code>, and at <code>z = -1</code> if <code>c &gt; a + b - 1</code>. If <code>a</code> or <code>b</code> is zero or a negative whole number <code>-m</code>, the series ends by itself and <code>z</code> may have any value: give <code>n</code> at least the value <code>m</code>.</li>
 <li>The closer <code>abs(z)</code> is to 1, the more terms are needed. For <code>2F1(1, 1; 2; z)</code>, <code>n = 10</code> gives a result that is 0.005 % too small at <code>z = 0.5</code> and 7 % too small at <code>z = 0.9</code>.</li>
 <li><code>c</code> must not be zero or a negative whole number: the terms are then divided by zero.</li>
 </ul>

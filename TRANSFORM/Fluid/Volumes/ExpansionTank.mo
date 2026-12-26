@@ -215,7 +215,7 @@ equation
 <li>The balance of the trace substances is steady only when both <code>traceDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores them also with <code>traceDynamics=SteadyState</code>.</li>
 </ul>
 <h4>Use</h4>
-<p>With <code>massDynamics=SteadyState</code> the tank holds its level and its temperature at the start values, and with them the pressure at its ports. It does not balance the flows: mass or heat that enters and does not leave is lost, with a warning. Use another <code>massDynamics</code> to follow them.</p>
+<p>With <code>massDynamics=SteadyState</code> the tank holds its mass and its energy. At a constant <code>p_surface</code>, its level, its temperature and the pressure at its ports then stay the same. It does not balance the flows: mass or heat that enters and does not leave is lost, with a warning. Use another <code>massDynamics</code> to follow them.</p>
 <p>When a port connects directly to a component that holds a pressure (a volume, or a pipe end that exposes its state), that pressure ties the tank's level and temperature to it, and a tool keeps only some of them as states. With a free start (<code>massDynamics=DynamicFreeInitial</code>), the tank may then start from the other component's start pressure instead of its own start values. Start the tank with <code>massDynamics=FixedInitial</code> and that component with <code>massDynamics=DynamicFreeInitial</code>, or join the two through a flow resistance.</p>
 </html>"));
 end ExpansionTank;

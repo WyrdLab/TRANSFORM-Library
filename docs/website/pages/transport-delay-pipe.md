@@ -10,10 +10,10 @@ scope:
   validation: No measurement compared yet
 checks:
 - kind: code
-  what: "Specific enthalpy and trace substance that leave at both ends while the flow turns four times, each time before the pipe is flushed, inlet values that change with time"
+  what: "Specific enthalpy and trace substance that leave at both ends while the flow turns four times and the inlet values change with time"
   reference: 4000 water particles followed through the pipe, calculated outside Modelica
   test: TRANSFORMTest.Fluid.Pipes.TransportDelay_Reversal
-  result: "Within 0.1 % in Dymola. OpenModelica gives the value of the step before."
+  result: "Within 0.1 % in Dymola, except in the last 0.2 s before a front arrives, where Dymola smooths it. OpenModelica gives the value of the step before."
   page: pipe-energy-work
 - kind: code
   what: Static head while gravity doubles
@@ -27,7 +27,7 @@ none:
   calculation: No refinement of the time step has been recorded. The pipe is not divided in space. To check a run, repeat it with a tenfold smaller solver tolerance and shorter output steps.
   validation: No measurement of a traveling change has been compared yet. A real front is smeared by mixing and by the heat stored in the wall. This model leaves out both.
 not_covered: |
-  - The pressure drop by friction and loss coefficients. In the example below it agrees with a hand calculation.
+  - The loss coefficients. Friction is only compared by hand, in the example below.
   - Mixtures of several substances.
   - Gas with a density that changes along the pipe.
 references:
@@ -96,6 +96,6 @@ The outlet steps to 40 °C at 41.2 s. By hand, the delay is 992.3 kg/m³ · 3.14
 ## Implementation
 
 - **Transport:** the Modelica operator `spatialDistribution` keeps the profile, separately for the enthalpy and each substance.
-- **Output steps:** in OpenModelica the outlet value is that of one output step before. Keep the output step short compared with the delay.
+- **Output steps:** in OpenModelica the outlet value is that of one step before, of the output or of the solver. Keep the output step short compared with the delay.
 - **Flow that turns:** in OpenModelica 1.27 the run can stop when the flow turns after it has flushed the pipe many times, or near rest. The operator does so by itself. Use Dymola or a [`GenericPipe_MultiTransferSurface`](GenericPipe_MultiTransferSurface.html) with many volumes for such a case.
 - **Near zero flow** the model blends the properties of the fluids at the two ends, within `m_flow_smooth` (0.001 kg/s) of zero. Reduce it if your normal flow is that small.

@@ -136,21 +136,22 @@ $$y_i = \sum_j g_j\, y_{i - j} \bmod 3$$
 | `indexFilter` | Every element of `target` once in `source`, and `source` longer than `target` | The run stops with a message |
 | `xor` | Zeros and ones only | The run stops with a message |
 | `max_len_seq`, `max_len_seq_ternary` | A generator of full length; a seed that is not all zeros | The sequence repeats too soon, without a message; a seed of zeros stops the run |
-| `max_len_seq__sine_time` | Weights that do not add up to zero | The run stops with a message |
+| `max_len_seq__sine_time` | At least one harmonic that is not 0, and weights that do not add up to zero | The run stops with a message |
+| `csplineIntegral` | At least two points with rising `x`, and the slopes there, from `splineDerivatives` | Not checked. Outside the points the curve goes on as a straight line |
 | `max_len_seq_sine` | Largest harmonic at least 2 | The run stops with a message |
 
-- **One element:** `linspace_1D` and its relatives return the mean of the two ends, `logspace` the last value.
+- **One element:** `linspace_1D`, `linspaceRepeat_1D` and `linspaceRepeat_1D_multi` return the mean of the two ends, `logspace` the last value.
 - **Corners and edges:** where two edges or faces meet that both hold their value, `linspace_2Dedge` and `linspace_3Dface` take the mean.
-- **A division of one element** leaves out the two values at its ends, unless all divisions have one element.
+- **A division of one element:** `linspace_2Dedge` and `linspace_3Dface` leave out the two values at its ends, unless all divisions have one element. `linspace_2Dcorner` takes the means of the corners it joins.
 
 ## Use
 
 - **Number of points:** `n` counts the points in all functions for spacing. For four rings, `radialspace` needs `n = 5`.
-- **`linspace_2Dedge`:** set the element of `exposeState` to `false` for an edge whose value should not be held, for example `{true,true,true,false}`. The elements of this edge are then the mean of its value and the straight line between the two edges beside it.
+- **`linspace_2Dedge`:** set the element of `exposeState` to `false` for an edge whose value should not be held, for example `{true,true,true,false}`. The elements of this edge are then the mean of its value and the straight line between the two edges beside it. Its corners take the value of the edge beside it, if that edge is held.
 - **`mean`** counts all elements the same. For volumes or areas of different size, weight them yourself.
 - **`exists`** compares exactly by default. Give `eps` when the numbers were calculated.
 - **Test signals:** the blocks [`PRBS`](../Blocks/Noise/PRBS.html), `PRTS` and `MFBS` make signals of these sequences and have generators of full length ready. Use the functions only if you need the numbers themselves.
-- **`max_len_seq__sine_time`:** the last element of the result is the first level, not a time. `max_len_seq_sine` gives samples at even steps, both ends of the period included.
+- **`max_len_seq__sine_time`:** the last element of the result is the first level, not a time. `max_len_seq_sine` gives as many samples as the square of the largest harmonic, at even steps, both ends of the period included.
 
 ## Example
 

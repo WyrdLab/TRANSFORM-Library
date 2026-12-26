@@ -28,7 +28,8 @@ checks:
   what: "Pressure drop for a given flow and flow for a given pressure difference, both through zero, water lighter than at the nominal point (`NominalLoss` with `from_dp = false`)"
   reference: Square law, evaluated in the test
   test: TRANSFORMTest.Fluid.FittingsAndResistances.NominalLoss_Reversal
-  result: "Below 10<sup>−9</sup> of the nominal value. The limit of the test is 10<sup>−6</sup>."
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: of the nominal value
   page: nominal-loss
 - kind: code
   what: "Pressure loss from a coefficient of 2.5, a density of 900 kg/m³ and a velocity from 3 to -3 m/s (`MinorLossEstimate`)"
@@ -43,7 +44,7 @@ checks:
   vars: ["unitTests.x[4]"]
   page: fitting-losses
 - kind: code
-  what: "Flow through a resistance in series with a height of 5 m, water of 300 K below water of 350 K, through zero and back (`NominalLoss` and `SpecifiedResistance`)"
+  what: "Flow through a resistance in series with a height of 5 m, water of 300 K below water of 350 K, upward, at zero and downward (`NominalLoss` and `SpecifiedResistance`)"
   reference: "Weight of the arriving water and the law of each resistance, by hand"
   test: TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_ZeroFlow
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -90,7 +91,7 @@ $\Delta p$ is the pressure at `port_a` minus that at `port_b`, and $\dot m$ the 
 
 ## Use
 
-- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small. While you use the defaults, a warning at the start says when the density at `port_a` is more than 5 times larger or smaller than the nominal one.
+- **Nominal state of** `NominalLoss`. The defaults are 1 bar and 25 °C. For any other fluid state, set `p_nominal` and `T_nominal` to the state in which the operating point was measured. With the defaults and steam of 300 °C at 10 bar, the nominal density is that of cold water. At the nominal pressure drop the flow is then 21 times too small. While you use the defaults, a warning at the start says when the density of the arriving fluid is 5 times larger or smaller than the nominal one, or more.
 - **Resistance from one point.** For `SpecifiedResistance`, `R` is the pressure drop over the mass flow at that point. In turbulent flow, half the flow then has twice the real pressure drop.
 - **Changes during a run.** `R` and `dp0` can be expressions. A large `R` throttles the flow but does not stop it; use a valve for that. `R = 0` joins the two pressures.
 - **`PressureLoss` does not set the flow.** Another component of the same path must. Two given pressures with only a `PressureLoss` between them do not determine a flow. The drop also stays when the flow stops or turns around. It then drives the flow, so use the class only where the flow keeps its direction.

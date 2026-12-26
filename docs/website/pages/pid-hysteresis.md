@@ -71,7 +71,7 @@ $$e = u_s - u_m \quad (\texttt{directActing = true}), \qquad e = u_m - u_s \quad
 
 - The controller turns on when $e$ rises above `eOn`, and off when $e$ falls below `eOff`. Between the two it keeps its state.
 - While on, the output is that of a [`LimPID`](LimPID.html) with the same parameters. Its gain is `k`, or `-k` with `directActing = false`.
-- While off, the output is 0, also when `yMin` is larger. The `LimPID` inside then gets a control error of 0.
+- While off, the output is 0, also when `yMin` is larger. The `LimPID` inside then gets a scaled control error, $k_s u_s - k_m u_m$, of 0.
 - `LimPID_HysteresisTimer` also waits: the output stays 0 until `minOffTime` has passed since $e$ last asked it to turn off. Its outputs `on`, `tOn` and `tOff` give the state and the time since it began.
 
 ## Assumptions and limits
@@ -102,7 +102,7 @@ For a cooler do not use a negative `k` with `directActing = true`: the controlle
 
 ### Integral part
 
-Switching off does not reset the integral part. While the controller is off, the integral part only moves until the hidden output lies within the limits, so it rises to about `yMin/k` if it was lower. The next start adds the proportional part to what is there. In the example the first start gives 0.51 and not 0.3. For the lowest output at each start, use a P controller with a small `k`.
+Switching off does not reset the integral part. While the controller is off, the integral part only moves until the hidden output lies within the limits, so in the example it rises to about `yMin/k`. The next start adds the proportional part to what is there. In the example the first start gives 0.51 and not 0.3. For the lowest output at each start, use a P controller with a small `k`.
 
 The start values work as in [`LimPID`](LimPID.html), and a controller with a derivative part needs them. With `InitialOutput`, `y_start` must lie between `yMin` and `yMax`, although the output is 0 while the controller is off.
 

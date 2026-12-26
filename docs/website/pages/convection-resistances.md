@@ -5,7 +5,7 @@ kind: component
 summary: These models give the heat that passes between a surface and a fluid. The heat transfer coefficient is a value you give, or it follows from the flow with a correlation chosen from a list.
 limit: The heat ports carry only temperature and heat flow. In the classes with a correlation you have to give pressure, flow and size as well. The default pressure is 1 bar and the default flow is zero, without a message.
 scope:
-  code: Given coefficients down to 0, default areas
+  code: Given coefficients down to 0, default areas, water in a tube
 not_applicable:
   calculation: Each segment is one formula. How many segments a tube needs depends on the correlation.
 none:
@@ -22,6 +22,12 @@ checks:
   reference: Coefficient times area times temperature difference, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Defaults
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: given-coefficients
+- kind: code
+  what: "Heat flow and resistance of `ConvectionMedia_singleNode` with the correlation `Nus_SinglePhase_2Region`, turbulent water of 300 K in a tube of 20 mm, wall at 350 K"
+  reference: Equation for a smooth tube with properties of water from IAPWS-IF97, outside Modelica
+  test: TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Water
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: given-coefficients
 - kind: code
   what: "Heat flow, `ConvectionMediaSimple` with water"
@@ -43,7 +49,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[8]"]
   page: conduction-parts
 not_covered: |
-  - `ConvectionMedia` and `ConvectionMedia_singleNode` with a correlation. The correlations have checks of their own on [their page](../../ClosureRelations/HeatTransfer/Models/Nus_SinglePhase_2Region.html).
+  - `ConvectionMedia` with a correlation. The correlations have checks of their own on [their page](../../ClosureRelations/HeatTransfer/Models/Nus_SinglePhase_2Region.html).
 ---
 ## Choosing
 
@@ -87,7 +93,7 @@ The equations of the [heat transfer models](../../ClosureRelations/HeatTransfer/
 | Fluid | `Medium` | `Medium` | Moist air |
 | State | `p`, or the whole `state` | `states` | 1 bar, at the temperature of `port_b` |
 | Flow | `v` or `m_flow` | `m_flows` | At rest |
-| Size | `dimension`, or `crossArea` and `perimeter` | `dimensions` | One segment: you have to give it, and no message names a forgotten size. Several: 1 m |
+| Size | `dimension`, or `crossArea` and `perimeter` | `dimensions` | `ConvectionMedia_singleNode`: you have to give it, and no message names a forgotten size. `ConvectionMedia`: 1 m |
 | Length along the flow | `dlength` | `dlengths` | 1 m each |
 | Areas, when the channel is not round | From `crossArea` and `perimeter` | `crossAreas`, `surfaceAreas` | Those of a round tube |
 

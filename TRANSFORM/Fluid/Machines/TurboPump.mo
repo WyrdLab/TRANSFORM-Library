@@ -13,9 +13,9 @@ model TurboPump "Shaft-driven four-quadrant pump model with Suter curves"
   final parameter SI.Torque tau_nominal = Modelica.Constants.g_n*d_nominal*head_nominal*V_flow_nominal/(eta_nominal*omega_nominal) "Rated shaft torque";
   parameter SI.Efficiency eta_nominal = 0.8 "Rated efficiency";
   SItf.NonDim eta_actual
-    "Efficiency from pressure rise and shaft power, 0 at zero power, negative where they differ in sign";
+    "Hydraulic power V_flow_a*dp over shaft power, 0 at zero shaft power, negative where the two differ in sign";
   SItf.NonDim eta_curve
-    "Efficiency from the curves, 0 at zero shaft power, negative as eta_actual";
+    "The same from the curves, 0 at zero shaft power";
   Integer region "Octant of the operating point";
 
   Modelica.Blocks.Tables.CombiTable1Dv h_table(

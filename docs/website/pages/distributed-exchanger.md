@@ -71,7 +71,7 @@ not_covered: |
   - The course of a transient. The tests compare steady states, and the heat stored on the way to them.
   - Boiling or condensing on either side.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
 ---
 ## Choosing
 
@@ -126,6 +126,7 @@ The resistances of a round tube are those of [Incropera2007]. $T$ is the mixed t
 | Shell with baffles | [`BaffledShell_BellDelaware`](../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/Nu_BellDelaware_BaffledShell.html) | [The same name](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/BaffledShell_BellDelaware.html) |
 | Boiling | [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) | [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html) |
 
+- With a slip ratio in a two-phase flow model, set `use_slipMass_shell` or `use_slipMass_tube` = true, so that the volumes of that side hold the mass that goes with it.
 - The turbulent formula of `Nus_SinglePhase_2Region` is for a fluid that is heated. One of the two fluids is cooled: set `Nus_turb` there.
 - Its formulas are for round tubes. For flow along the outside of tubes they are an estimate with the hydraulic diameter.
 - Losses at the inlet and outlet of the tubes are 0 by default. Give them in `FlowModel_tube` as `Ks_ab`, one value for each flow segment, and as `Ks_ba` for flow from b to a.

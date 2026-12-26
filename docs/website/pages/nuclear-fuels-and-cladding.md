@@ -55,7 +55,7 @@ checks:
   vars: ["unitTests.x[20]"]
   page: solid-properties
 - kind: code
-  what: "Heat capacity of `ZircHydride` and its enthalpy above 25 °C, 300 to 900 K"
+  what: "Heat capacity of `ZircHydride`, 300 to 900 K, and its enthalpy above 25 °C, 400 to 900 K"
   reference: "Equation of the source, and its integral outside Modelica [LANL2024]"
   test: TRANSFORMTest.Media.Solids.ZircHydride_Properties
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -133,13 +133,13 @@ The enthalpy is the integral of the heat capacity. It is zero at 25 °C, for `UO
 
 | Class | Accepts | Range of the source |
 | --- | --- | --- |
-| `UO2` | 273 to 3120 K | 298 to 3120 K, the melting point. Uncertainty: conductivity 10 % up to 2000 K and 20 % above, heat capacity 2 % up to 1800 K and 13 % above [Popov2000] |
-| `UC` | 273 to 3273 K | Conductivity 323 to 2573 K. Melts between 2473 and 2805 K [IAEA2008] |
+| `UO2` | 273.15 to 3120 K | 298 to 3120 K, the melting point. Uncertainty: conductivity 10 % up to 2000 K and 20 % above, heat capacity 2 % up to 1800 K and 13 % above [Popov2000] |
+| `UC` | 273.15 to 3273 K | Conductivity 323 to 2573 K. Melts between 2473 and 2805 K [IAEA2008] |
 | `UN` | 10 to 3170 K | Density and heat capacity 298 to 2523 K, conductivity 273 to 2300 K. At high temperature it decomposes unless nitrogen is present [IAEA2008] |
 | `ZrNb_E125` | 1 to 1100 K | 300 to 1100 K |
-| `ZircHydride` | 10 to 1200 K | Heat capacity 300 to 873 K. Conductivity up to 600 to 700 K; above, the hydride loses hydrogen during such measurements [LANL2025] |
+| `ZircHydride` | 10 to 1200 K | Heat capacity 300 to 873 K, measured on hydrided Zircaloy-4. Conductivity up to 600 to 700 K; above, the hydride loses hydrogen during such measurements [LANL2025] |
 
-- **Outside the accepted range** the [divided solids](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html) stop with a message. The finite-difference cylinder, and with it the [fuel rod of three regions](../../Nuclear/FuelModels/Regions_3_FD2DCyl.html), goes on with a warning. A function that you call alone gives a number without a message, and so does every class between the range of the source and the accepted range.
+- **Outside the accepted range** the [divided solids](../../HeatAndMassTransfer/DiscritizedModels/Conduction_1D.html) stop with a message. The finite-difference cylinder, and with it the [fuel rod of three regions](../../Nuclear/FuelModels/Regions_3_FD2DCyl.html), goes on with a warning. A function that you call alone does not check the range. Between the range of the source and the accepted range no class gives a message.
 - **Hot cladding.** `ZrNb_E125` holds up to 1100 K (827 °C). At 1140 K the alloy changes its structure and takes up 40 kJ/kg [IAEA2008]; this heat is not included.
 - **Conductivity of `UC`.** The source disagrees with itself: its equations, used here, give 21.7 W/(m·K) at 1000 °C, its Table 2.36 has 28.8. It reports that published data differ by up to a factor of two [IAEA2008].
 - **Conductivity of `ZircHydride`.** Published values differ widely. At 300 K the package gives 32 W/(m·K), at 600 K 29. A handbook has 45 and 35 for ZrH1.9 [LANL2025]; hydrided Zircaloy-4 has 19 to 23 from 320 to 770 K [LANL2024]. Repeat an important run with other values.

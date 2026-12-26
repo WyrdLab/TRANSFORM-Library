@@ -42,7 +42,7 @@ not_covered: |
   - The ten staggered spacings for which the source has no constants.
 references:
 - {key: Grimison1937, text: "E. D. Grimison. *Correlation and Utilization of New Data on Flow Resistance and Heat Transfer for Cross Flow of Gases over Tube Banks.* Transactions of the ASME 59, 583-594, 1937. [doi:10.1115/1.4020557](https://doi.org/10.1115/1.4020557)"}
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Equations 7.60 to 7.63, Tables 7.5 and 7.6."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Equations 7.60 to 7.63, Tables 7.5 and 7.6."}
 ---
 ## Choosing
 
@@ -87,7 +87,7 @@ The source has no constants for ten staggered spacings: $S_L/D$ of 0.6 with $S_T
 
 - Calculate `Re` with the velocity **in front of** the bank, positive in both directions of flow, and the diameter of the tubes. The function finds the narrowest gap by itself.
 - Take the properties at the film temperature, the mean of the temperatures of fluid and wall [Incropera2007]. The pipe model described below takes them at the temperature of the fluid.
-- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches. Do not forget `S_L`: its default is `D`, and with it the run gives a warning.
+- **In a pipe model,** set `use_HeatTransfer = true` and choose `FlowAcrossTubeBundles_Grimison` as `HeatTransfer`. Set the outer diameter `D` and both pitches. In the model for several surfaces both pitches are `D` by default: without `S_T` the run stops with a message, without `S_L` it gives a warning.
 - **Two areas in the geometry of the pipe:** the cross section is the full area in front of the bank, without taking off the tubes. The heat transfer area (`surfaceArea` in `StraightPipe`) is the outside of all tubes; its default, perimeter times length of the pipe, is wrong here.
 
 ## Example

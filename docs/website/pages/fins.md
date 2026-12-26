@@ -30,7 +30,7 @@ checks:
   vars: ["unitTests.x[8]"]
   page: fin-efficiencies
 - kind: code
-  what: "Efficiency times area of all seven shapes with a given `mL` of 0.3 to 2.2 and without `alpha` and `lambda`; `eta_overall` of the ring"
+  what: "Efficiency times area with a given `mL` of 0.3 to 1.7 and without `alpha` and `lambda`: the four flat and general fins one by one, the sum of the two pins, and the ring together with the open tube"
   reference: Formulas of the exact solutions, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
@@ -44,7 +44,7 @@ checks:
 not_covered: |
   - Thick fins, whose temperature varies over the thickness.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 3."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 3."}
 ---
 ## Choosing
 
@@ -114,7 +114,7 @@ $$\eta = \frac{\eta_0 + a}{(1 + (mL)^2\, a\, \eta_0)(1 + a)}$$
 ### Values
 
 - Give the same `alpha` to the efficiency model and to `Fin`.
-- `use_NonDimensional = true` opens `mL` in the dialog, for the ring `mr_inner` and `mr_outer`. `alpha` and `lambda` are then not needed. The sizes are, for the area. In a text model a value for `mL` counts with either setting.
+- `use_NonDimensional = true` opens `mL` in the dialog, for the ring `mr_inner` = $m r_1$ and `mr_outer` = $m r_c$. `alpha` and `lambda` are then not needed. The sizes are, for the area. In a text model a value for `mL` counts with either setting.
 - With neither `alpha` and `lambda` nor `mL` the run stops with a message.
 
 ## Example

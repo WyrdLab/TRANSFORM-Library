@@ -3,7 +3,7 @@ title: Bubbles, drops and the liquid surface in a volume
 class: TRANSFORM.Fluid.ClosureRelations.MassTransfer.Models.Lumped.Evaporation_PhaseSeparation_Hypothesis
 kind: correlation
 summary: These models calculate how fast steam leaves a boiling liquid as bubbles, how fast drops fall out of wet steam, and what passes through the surface between liquid and vapor. They are building blocks for a vessel model of your own with a liquid and a vapor region.
-limit: The rise velocity of the bubbles holds only for bubbles smaller than about 0.05 mm. The default diameter of 1 mm gives a velocity that is much too high, and a warning.
+limit: The rise velocity holds only for small bubbles, in water up to about 0.05 mm at 1 bar and 0.03 mm at 70 bar. The default diameter of 1 mm gives a velocity that is much too high, and a warning.
 scope:
   code: Formulas for bubbles, drops and the surface
   calculation: Does not apply to formulas
@@ -38,7 +38,7 @@ checks:
   vars: ["unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: phase-separation
 - kind: code
-  what: "Bubbles and drops that leave within a time constant"
+  what: "Flow of bubbles and drops from a time constant"
   reference: Mass over time constant, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -72,9 +72,9 @@ references:
 | What passes | How | Class |
 | --- | --- | --- |
 | Bubbles, liquid to vapor | From the bubble size and the surface | `Evaporation_PhaseSeparation_Hypothesis`, `PhaseSeparationHypothesis` |
-| | Within a time constant | `Evaporation.ConstantTimeDelay` |
+| | From a time constant | `Evaporation.ConstantTimeDelay` |
 | Drops, vapor to liquid | From the fall velocity and height | `Condensation_PhaseSeparation_TerminalVelocity`, `PhaseSeparation_TerminalVelocity` |
-| | Within a time constant | `Condensation.ConstantTimeDelay`, `Lumped.ConstantTimeDelay` |
+| | From a time constant | `Condensation.ConstantTimeDelay`, `Lumped.ConstantTimeDelay` |
 | Mass at the surface | From a coefficient | `Interface_MassTransportCoefficient`, `ConstantMassTransportCoefficient` |
 | | From the pressure difference | `Interface_GasKineticTheory`, `GasKineticTheory` |
 | Heat at the surface | From a coefficient | `ConstantHeatTransferCoefficient` |
@@ -118,7 +118,7 @@ $$\dot m = \alpha_M A (T_v - T_l), \qquad \dot m = f A \sqrt{\frac{M}{2 \pi R T_
 
 ## Use
 
-- Put the model into your own vessel model. Give it the `state` of the region and its mass, volume or area, and use its result `m_flow` or `Q_flow` in the balances of both regions.
+- Put the model into your own vessel model. Give it the `state` of the region and its mass, volume or area; at the surface it needs the states of both regions and the area. Use its result `m_flow` or `Q_flow` in the balances of both regions.
 - Steam bubbles carry the enthalpy of saturated steam, drops that of saturated liquid. The model gives the mass flow rate only; your balance has to add the enthalpy.
 - **Larger bubbles:** the diameter `d_e` is then no more than a way to set the velocity. Choose it so that `v_bub` has the value that you expect, or use the time constant: the depth of the liquid over the rise velocity.
 - **Drops:** `v_drop` is 0.79 m/s by default.

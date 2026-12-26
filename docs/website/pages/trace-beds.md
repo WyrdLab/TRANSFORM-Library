@@ -82,7 +82,7 @@ $c_p$ is the heat capacity of the adsorber (`cp_adsorber`), $\dot H_i$ the flow 
 - **Residence times follow the present flow.** After a change of flow, the outlet takes its new steady value at once.
 - **All decay energy stays in the bed.** Give a smaller `Qs_decay` for gamma rays that escape.
 - **The adsorption coefficient is an input.** It does not follow temperature, moisture or loading. A bed that warms up holds the gases for a shorter time; to include this, give `mAdsorber` and make `K` a function of a mean of `Ts_adsorber`. All volumes share one `K`.
-- **Flow from `port_a` to `port_b` only.** In reverse flow the trace substances are not calculated, and a warning says so. The flow may stop: below `m_flow_small` ($10^{-9}$ kg/s) the residence times stop growing.
+- **Flow from `port_a` to `port_b` only.** In reverse flow the trace substances pass without decay, and a warning says so. The flow may stop: below `m_flow_small` ($10^{-9}$ kg/s) the residence times stop growing.
 - **Pressure drop** in proportion to the mass flow, `R` times $\dot m$.
 
 ## Use

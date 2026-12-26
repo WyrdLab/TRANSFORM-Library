@@ -75,7 +75,7 @@ checks:
   unit: "1/s"
   page: mathematical-functions
 - kind: code
-  what: "Parabola with its points in falling order, beyond the last point: one that opens upward and is kept at 0 or above, and one that opens downward (`quadraticCurve`)"
+  what: "Parabola with its points in falling order, up to and above the largest abscissa: one that opens upward and is kept at 0 or above, and one that opens downward (`quadraticCurve`)"
   reference: "Parabola and its tangent, by hand"
   test: TRANSFORMTest.Math.Parabola_BesselHighOrder
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -96,6 +96,7 @@ checks:
   page: mathematical-functions
 not_covered: |
   - `splineDerivatives` where it has to reduce the slopes.
+  - `csplineIntegral` by itself.
   - `isMonotonic`, and the messages for points that are not in order.
 references:
 - {key: Fritsch1980, text: "F. N. Fritsch, R. E. Carlson. *Monotone piecewise cubic interpolation.* SIAM Journal on Numerical Analysis 17, 238-246, 1980. [doi:10.1137/0717021](https://doi.org/10.1137/0717021)"}
@@ -106,7 +107,7 @@ references:
 | --- | --- |
 | Straight lines between points | `interpolate_wLimit` |
 | Table of two variables, straight lines | `interpolate2D` |
-| Smooth curve through two or more points | `cspline`, with slopes from `splineDerivatives`; the area below it, `csplineIntegral` |
+| Smooth curve through two or more points | `cspline`, with slopes from `splineDerivatives`; its integral from the first point, `csplineIntegral` |
 | Smooth curve between two points with known slopes | `cubicHermiteSpline`; with straight lines outside, `cubicHermiteSplineLinearExtrapolation` |
 | Parabola through three points | `quadraticCurve`; its coefficients, `quadraticCoefficients`; its highest value, `quadraticCurveMaximum` |
 | Curve of a pump at another speed | `PerformanceCurve`. Tools use `PerformanceCurve_der`, its derivative in time, by themselves. |
@@ -125,7 +126,7 @@ $$y = (2t^3 - 3t^2 + 1)\, y_1 + (t^3 - 2t^2 + t)\, h\, d_1 + (3t^2 - 2t^3)\, y_2
 
 ### Slopes from the points
 
-`splineDerivatives` takes the mean of the slopes of the two neighboring intervals, and at the first and the last point the slope of the only interval. With `ensureMonotonicity = true` it then reduces the slopes in an interval of slope $\delta$ where $\sqrt{d_i^2 + d_{i+1}^2} > 3 \lvert \delta \rvert$, so that the curve only rises or only falls [Fritsch1980]. In a flat interval both slopes become zero. This is the default where the values only rise or only fall. For other values it stops the run with a message.
+`splineDerivatives` takes the mean of the slopes of the two neighboring intervals, and at the first and the last point the slope of the only interval. With `ensureMonotonicity = true` it then reduces the slopes in an interval of slope $\delta$ where $\sqrt{d_i^2 + d_{i+1}^2} > 3 \lvert \delta \rvert$, so that the curve only rises or only falls [Fritsch1980]. In a flat interval both slopes become zero. It is `true` by default where the values only rise or only fall, and `false` for other values. For those, `true` stops the run with a message.
 
 ### Curve at another speed
 

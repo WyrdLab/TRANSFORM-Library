@@ -55,7 +55,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: plate-heat-exchanger-channels
 - kind: code
-  what: "Ten tubes in two volumes, 1 m of 20 mm and 3 m of 28 mm (`GenericHX`): heat flow and one temperature of each side, in counter flow and in parallel flow"
+  what: "Ten tubes in two volumes, 1 m of 20 mm and 3 m of 28 mm (`GenericHX`): heat flow in counter flow and in parallel flow, and temperatures of first volumes"
   reference: Steady heat balances of the two pairs of volumes, calculated outside Modelica
   test: TRANSFORMTest.HeatExchangers.UnequalVolumes_Areas
   result: "Within 0.02 %"

@@ -22,7 +22,7 @@ model getRPM_centrifugalPump
   input Modelica.Units.SI.Density d_inlet=d_nom "Density at the pump inlet"
     annotation (Dialog(group="Inputs"));
  input Real dp "Pressure rise of the pump [Pa]" annotation(Dialog(group="Inputs"));
- parameter Boolean explicitCalculation=true "= true to solve for y directly, false to leave it to the tool";
+ parameter Boolean explicitCalculation=true "= true to solve for y directly, false to let the tool solve an equation with the same solution";
   constant Modelica.Units.SI.Acceleration g=Modelica.Constants.g_n "Gravitational acceleration";
  Real a,b,c; // a*n^2+b*b+c=0
  Real ABC[3] "Coefficients of the parabola of g*head over flow";

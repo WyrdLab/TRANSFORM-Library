@@ -36,7 +36,7 @@ protected
   Real[size(N_L, 1)] C_2a={0.64,0.80,0.87,0.90,0.92,0.94,0.96,0.98,0.99,1.0};
   Real[size(N_L, 1)] C_2s={0.68,0.75,0.83,0.89,0.92,0.95,0.97,0.98,0.99,1.0};
 algorithm
-  assert(S_T > D and (tubesAligned or S_D > D and (nRows < 3 or 2*S_L > D)), "The tubes of the bank touch or overlap: set S_T and S_L so that the pitches are larger than the tube diameter D. In a staggered bank of three rows or more, tubes two rows apart stand behind each other, so 2*S_L must be larger than D.");
+  assert(S_T > D and (tubesAligned or S_D > D and (nRows < 3 or 2*S_L > D)), "The tubes of the bank touch or overlap: S_T must be larger than the tube diameter D. In a staggered bank the diagonal distance sqrt(S_L^2 + (S_T/2)^2) must be larger than D too and, with three rows or more, also 2*S_L, because tubes two rows apart stand behind each other.");
   assert(not tubesAligned or S_L > D, "The aligned tubes of the bank touch in the direction of flow: the correlation is used at the edge of its table, S_L = 1.25*D. Set S_L.",
     level=AssertionLevel.warning);
   if tubesAligned then
@@ -101,7 +101,7 @@ S_D = sqrt(S_L^2 + (S_T/2)^2)
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For Prandtl numbers above 0.7 and 2000 &lt; <code>Re_Dmax</code> &lt; 40000. <code>Re_Dmax</code> belongs to the velocity in the narrowest gap. The function computes it from <code>Re</code>, which belongs to the velocity in front of the bank.</li>
-<li>The constants are tabulated for <code>S_T/D</code> from 1.25 to 3 and for <code>S_L/D</code> from 1.25 to 3 (aligned) or 0.6 to 3 (staggered). Outside, the value at the edge of the table is used.</li>
+<li>The constants are tabulated for <code>S_T/D</code> from 1.25 to 3 and for <code>S_L/D</code> from 1.25 to 3 (aligned) or 0.6 to 3 (staggered). Outside, the value at the edge of the table is used. Tubes that touch or overlap stop the run, or give a warning if they are aligned and touch in the direction of flow.</li>
 <li>For some staggered pitches the source has no constants: <code>S_L/D</code> of 0.6 with <code>S_T/D</code> of 1.25, 1.5 and 2; 0.9 with 1.25 and 1.5; 1 with 1.25, 2 and 3; 1.125 with 1.25 and 1.5. The function fills these from the neighboring <code>S_L/D</code> at the same <code>S_T/D</code>, so there and between them its values do not rest on measurements.</li>
 </ul>
 <p><img src=\"modelica://TRANSFORM/Resources/Images/Information/Grimison_tubeArrangement.jpg\" alt=\"Aligned and staggered tube arrangements with pitches S_L, S_T, S_D and diameter D\"/></p>

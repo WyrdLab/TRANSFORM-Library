@@ -44,13 +44,13 @@ checks:
   page: fitting-losses
 - kind: code
   what: "Loss coefficients of a sudden expansion at area ratios of 0.3 and 0.6, Reynolds numbers of 2000 to 4000"
-  reference: Table and equation of the source and the join between them, by hand [Idelchik2007]
+  reference: Table and equation of the source, and the rule of the model that the loss rises, by hand [Idelchik2007]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: fitting-losses
 - kind: code
-  what: "Loss coefficient of a sudden contraction at an area ratio of 0.1, Reynolds numbers of 6000 to 12 000"
-  reference: Table and equation of the source and the join between them, by hand [Idelchik2007]
+  what: "Loss coefficient of a sudden contraction at an area ratio of 0.1, Reynolds numbers of 6000, 7500 and 12 000"
+  reference: Table and equation of the source, by hand [Idelchik2007]
   test: TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent
   vars: ["unitTests.x[3]"]
   page: fitting-losses
@@ -67,6 +67,7 @@ not_covered: |
   - Two fittings close to each other.
 references:
 - {key: Idelchik2007, text: "I. E. Idelchik, A. S. Ginevskiy. *Handbook of Hydraulic Resistance.* Begell House, 2007. Diagrams 4.1, 4.9 and 4.10."}
+- {key: Idelchik1966, text: "I. E. Idelchik. *Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction.* AEC-tr-6630, U.S. Atomic Energy Commission, 1966. Diagram 4-1."}
 - {key: Rennels2012, text: "D. C. Rennels, H. M. Hudson. *Pipe Flow: A Practical and Comprehensive Guide.* Wiley, 2012. Conical diffuser and conical contraction."}
 ---
 ## Choosing
@@ -88,13 +89,13 @@ All coefficients $K$ refer to the velocity in the **smaller** area $A_0$, whiche
 
 $$\Delta p = K\, \frac{\dot m\, |\dot m|}{2\, \rho\, A_0^2}$$
 
-The two components choose expansion or contraction by the direction of the flow. The Reynolds number $Re$ is that in the smaller area. The variable `K` in the results carries the sign of the flow.
+The two components choose expansion or contraction by the direction of the flow. The Reynolds number $Re$ is that in the smaller area. In the equation $K$ is positive; the variable `K` in the results carries the sign of the flow.
 
 **Sudden change** to or from the larger area $A_1$, in turbulent flow [Idelchik2007]:
 
 $$K_{expansion} = \left(1 - \frac{A_0}{A_1}\right)^2, \qquad K_{contraction} = 0.5 \left(1 - \frac{A_0}{A_1}\right)^{0.75}$$
 
-At lower Reynolds numbers $K$ comes from tables over $A_0/A_1$ and $Re$, and below a Reynolds number of 10 it passes to $30/Re$ [Idelchik2007].
+At lower Reynolds numbers $K$ comes from tables over $A_0/A_1$ and $Re$, and below a Reynolds number of 10 it passes to $30/Re$ [Idelchik2007]. The table of the expansion is that of the edition of 1966 [Idelchik1966].
 
 **Cone.** $\alpha$ is the total angle between the walls, twice the parameter `angle` of `SmoothAdaptor`. $\beta$ is the smaller diameter over the larger one, and $f$ the friction factor of the pipe at the narrow end [Rennels2012].
 
@@ -157,6 +158,6 @@ The sudden change has a coefficient of 0.309 and loses 309 Pa. The cone has 0.05
 ## Implementation
 
 - **Change from the tables to the equations.** The two are blended at Reynolds numbers between 3300 and 3700 in a sudden expansion and between 9000 and 11 000 in a sudden contraction. They do not meet: at an area ratio of 0.5 the table of the contraction ends with 0.25, and the equation gives 0.297.
-- **The loss rises with the flow.** Where the values of the table would let the loss of an expansion fall while the flow rises, the function departs from them. Between Reynolds numbers of 2000 and 3000 the coefficient is up to 11 % lower than a straight line between the values. At area ratios above 0.5 it stays up to 16 % above the table, to a Reynolds number of about 3600.
+- **The loss rises with the flow.** Where the values of the table would let the loss of an expansion fall while the flow rises, the function departs from them. Between Reynolds numbers of 2000 and 3000 the coefficient is up to 11 % lower than a straight line between the values. At area ratios above 0.5 it is up to 16 % above the table at 3000, and meets the turbulent equation at about 3600.
 - **Slow flow.** Below a Reynolds number of 5 the loss of a sudden change is proportional to the flow. Between 5 and 10 the coefficient of a contraction passes through a dip: at an area ratio of 0.5 it falls from 6 to 4.5 and rises again to 5.
 - **Nearly equal areas.** Within 1 % of equal areas, expansion and contraction are blended, so the areas can change during a run.

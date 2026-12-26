@@ -13,7 +13,7 @@ none:
   validation: No measurement has been compared yet. The emissivity of a real surface is the largest unknown. Vary it over its likely range.
 checks:
 - kind: code
-  what: "Temperature of a body that cools from 1100 K by radiation to 300 K while the emissivity falls to 0"
+  what: "Temperature of a body that cools from 1100 to 705 K by radiation to surroundings at 300 K, while the emissivity falls from 0.7 to 0"
   reference: Integral of the radiation law, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoTransfer
   vars: ["unitTests.x[3]"]
@@ -21,7 +21,7 @@ checks:
 not_covered: |
   - The form with the mean temperature, `useExact = false`.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 1 and 13."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 1 and 13."}
 ---
 ## Equations
 
@@ -44,7 +44,7 @@ This form gives too little heat. The missing share is $x^2/(1+x^2)$ with $x = (T
 ## Assumptions and limits
 
 - **Gray surfaces.** One emissivity for all wavelengths, which is also the absorptivity.
-- **Two bodies only.** There is no view factor. For several black surroundings use one `Radiation` for each, with its view factor as `epsilon`. Between several gray surfaces the reflections count as well: calculate the exchange for the whole enclosure.
+- **Two bodies only.** There is no view factor. For several black surroundings use one `Radiation` for each, with the emissivity of the surface times the view factor as `epsilon`. Between several gray surfaces the reflections count as well: calculate the exchange for the whole enclosure.
 - **`epsilon` from 0 to 1.** A value outside this range, such as 80 for 80 %, stops the run with a message.
 - **Nothing in between.** Steam, carbon dioxide and dust absorb and emit; the model does not know them.
 - **Temperatures in kelvin.** The ports always carry kelvin.

@@ -96,7 +96,7 @@ The gain $K_c$ is `k`, or `-k` with `directActing = false`. $y_b$ is the bias `y
 
 ### Start of a run
 
-- With the default `NoInit`, `PI_Control` and `PI_Control2` start from the integral `x_start` or `xi_start`, 0 by default, if nothing else fixes it. The first output is then $y_b + K_c\,e$. If the run starts at the set point, set `yb` to the output that is needed there. Otherwise use the next option.
+- With the default `NoInit`, `PI_Control` and `PI_Control2` start from the integral `x_start` or `xi_start` if nothing else fixes it. With the default 0 the first output is $y_b + K_c\,e$. If the run starts at the set point, set `yb` to the output that is needed there. Otherwise use the next option.
 - `initType = InitialOutput` starts at `y_start`, and the integral part follows from it. Needs a gain other than 0.
 - `initType = InitialState` starts from a given integral: `x_start` is $x$ in `PI_Control`, and `xi_start` is $I = x/T_i$ in `PI_Control2`.
 - `initType = SteadyState` asks for a control error of 0 at the start. The plant must leave a state free for this.

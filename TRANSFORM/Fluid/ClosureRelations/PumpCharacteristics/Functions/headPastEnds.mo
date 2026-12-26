@@ -15,8 +15,7 @@ algorithm
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Head of a pump at a flow outside its curve, on top of the straight line that continues the curve: below the flow of the first point, where the flow reverses, or above that of the last.</p>
 <h4>Equations</h4>
-<pre>dh = slope*dV                          while dV &lt; slope/(2*k_res)
-dh = k_res*dV^2 + slope^2/(4*k_res)    beyond</pre>
-<p>Here <code>dV</code> is the flow past the end of the curve and <code>dh</code> the head past it. Below a first point above zero flow the straight line goes on at least to zero flow. The function gives the difference between the second line and the first, which is <code>k_res*(dV - slope/(2*k_res))^2</code>. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. <code>flowPastEnds</code> is the same law for a curve that gives the flow.</p>
+<pre>dh = slope*dV + k_res*max(0, dV - a)^2,    a = slope/(2*k_res)</pre>
+<p>Here <code>dV</code> is the flow past the end of the curve and <code>dh</code> the head past it. Below a first point above zero flow, <code>a</code> is at least the flow of that point: the straight line goes on at least to zero flow. The function gives the second term only, with its sign. Add it to the head of the straight line. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. <code>flowPastEnds</code> is the same law for a curve that gives the flow.</p>
 </html>"));
 end headPastEnds;

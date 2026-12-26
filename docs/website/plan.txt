@@ -124,7 +124,7 @@ generator | component | Electrical.PowerConverters.Generator | Electrical.PowerC
 battery | component | Electrical.Batteries.SimpleBattery |
 motor | component | Mechanics.SimpleMotor | Mechanics.*
 ## K Tools
-interpolation | function | Math.cubicHermiteSpline | Math.cubicHermiteSplineLinearExtrapolation Math.cspline Math.interpolate2D Math.interpolate_wLimit Math.splineDerivatives Math.isMonotonic Math.findPlace Math.quadraticCurve Math.quadraticCoefficients Math.quadraticCurveMaximum Math.PerformanceCurve Math.PerformanceCurve_der
+interpolation | function | Math.cubicHermiteSpline | Math.cubicHermiteSplineLinearExtrapolation Math.cspline Math.csplineIntegral Math.csplineIntegral_der Math.interpolate2D Math.interpolate_wLimit Math.splineDerivatives Math.isMonotonic Math.findPlace Math.quadraticCurve Math.quadraticCoefficients Math.quadraticCurveMaximum Math.PerformanceCurve Math.PerformanceCurve_der
 special-functions | function | Math.besselJ | Math.besselI Math.besselK Math.besselY Math.gamma_Lanczos Math.hypergeometric2F1 Math.pochhammer Math.psi Math.factorial Math.arrheniusEquation Math.cosineSum_signChanges
 polynomial-roots | function | Math.cubicRoots_Real | Math.cubicRoots_SingleReal Math.ComplexMath.*
 smooth-transitions | function | Math.spliceTanh | Math.spliceTanh_der Math.spliceSigmoid Math.spliceCosN Math.sigmoid Math.smoothing_cosN Math.regStep Math.regFun3 Math.regRoot_cinterp Math.regRoot_cinterp_der Math.regExponent_cinterp Math.regExponent_cinterp_der Math.smoothMax_splice Math.smoothMax_exponential Math.smoothMax_exponential_der Math.smoothMax_cubic Math.smoothMax_quadratic Math.smoothMin_splice Math.smoothMin_exponential Math.smoothMin_cubic Math.smoothMin_quadratic Math.clamp

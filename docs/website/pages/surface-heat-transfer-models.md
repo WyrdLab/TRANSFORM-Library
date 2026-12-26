@@ -12,7 +12,7 @@ none:
   validation: No measurement has been compared yet. The page on heat transfer in pipes has comparisons for related correlations.
 checks:
 - kind: code
-  what: "Coefficient of liquid water at 530 K and of steam at 610 K in turbulent flow, 70 bar, wall from 440 to 680 K"
+  what: "Coefficient in turbulent flow at 70 bar: liquid water at 530 K with a wall up to 680 K, and steam at 610 K with a wall down to 440 K"
   reference: The equation for smooth walls at the film temperature, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
   vars: ["unitTests.x[2]", "unitTests.x[4]"]
@@ -36,13 +36,13 @@ checks:
   vars: ["unitTests.x[14]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "Five regions with water at 70 bar, hot and cold walls, quality 0 to 1.1"
+  what: "Five regions with water at 70 bar: hot wall, quality 0 to 0.95, and cold wall, quality 0.5 to 1.1"
   reference: The correlations of the regions and their changes, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
   vars: ["unitTests.x[8]", "unitTests.x[9]"]
   page: heat-transfer-correlations
 - kind: code
-  what: "The same at a mass flux of 100 kg/(m²·s)"
+  what: "The same with a hot wall at a mass flux of 100 kg/(m²·s), quality 0.5 to 1.1"
   reference: The correlations of the regions and their changes, calculated outside Modelica
   test: TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation
   vars: ["unitTests.x[10]"]
@@ -108,7 +108,7 @@ $$Nu_{turb} = \frac{(\xi/8)\,Re\,Pr}{1 + 12.7\sqrt{\xi/8}\,(Pr^{2/3} - 1)} \left
 
 From a roughness of 0.11 mm on, an [equation with the roughness](../Functions/SinglePhase/InternalFlow/Nu_Overall_Local_Developed_Circular.html#equations) takes its place [Nellis2009]. It has the same factor for the inlet, the bracket. Between $Re$ 2300 and 4000 a smooth curve joins laminar and turbulent.
 
-`Alphas_TwoPhase_5Region` has the regions and changes of the [pipe model of the same name](../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html#equations). Its liquid and vapor coefficients are the ones above.
+`Alphas_TwoPhase_5Region` has the regions and changes of the [pipe model of the same name](../../../../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html#equations). Its liquid and vapor coefficients are the ones above. For wet steam, the vapor coefficient takes the Reynolds number of vapor at the velocity of the mixture.
 
 {{figure entrance-nusselt | Local Nusselt number of `Nus_SinglePhase_2Region` along a tube of 20 mm. The figure uses the equations of the class.}}
 
@@ -122,7 +122,7 @@ From a roughness of 0.11 mm on, an [equation with the roughness](../Functions/Si
 
 - **Film near saturation:** if the mean temperature lies on the other side of saturation than the fluid, the film stays liquid or vapor, like the fluid, 0.1 to 1.05 K from saturation. Close to the critical pressure this rule fades out, for water between about 215 and 219 bar, and the coefficient can jump there.
 - **R134a and similar media** have no state within 1 K of saturation. The mean of wall and fluid temperature must stay outside this range.
-- **Boiling:** `x_CHF`, the quality at dryout, is one value for all segments, by default the lowest. After dryout the vapor coefficient is too high, as in the pipe models.
+- **Boiling:** `x_CHF`, the quality at dryout, is one value for all segments. By default it is the lowest that Kon'kov's equation gives for a heat flux `q_CHF` of 500 kW/m², at most 0.9; set `q_CHF` to the heat flux of your wall. After dryout the vapor coefficient is too high, as in the pipe models.
 
 ## Use
 

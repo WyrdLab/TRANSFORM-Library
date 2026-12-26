@@ -8,7 +8,7 @@ scope:
   code: Loss of four shells, with reversed flow for three. Its parts in forward flow
   validation: The published method against one measured shell, about 20 % too low
 not_applicable:
-  calculation: The loss is a formula for the whole shell. The number of volumes only shares it out, and a test shows the same loss with 1, 5 and 20.
+  calculation: The loss is a formula for the whole shell. With constant properties the number of volumes only shares it out, and a test shows the same loss with 1, 5 and 20.
 none:
   validation: "No test compares this code with a measurement. In a published comparison, the same method is about 20 % below the loss measured on a shell of 200 mm with 85 tubes and 9 baffles [Cieslinski2026]. Most of that loss is in the nozzles, and their diameter is not given, so the comparison cannot be repeated with the library."
 checks:

@@ -14,7 +14,7 @@ none:
 checks:
 - kind: code
   what: "Li-6 left after up to 231 days, sum of two volumes of unequal flux"
-  reference: Exact solution, exponential burnup
+  reference: "Exact solution, matrix exponential of the balances"
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium
   vars: ["unitTests.x[1]"]
   page: reactor-kinetics
@@ -37,8 +37,9 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
-  what: "The same: Be-9 left in the second volume, and tritium in both"
+  what: "The same: Be-9 left in the second volume, and tritium in both, also from fission"
   reference: "The same exact solution"
+  note: Limit of Be-9. For the tritium it is 0.001 %.
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium
   vars: ["unitTests.x[3]", "unitTests.x[4]"]
   page: reactor-kinetics
@@ -129,19 +130,19 @@ The reactivity of the salt uses $\sigma_A + \sigma_T$. The sum over the volumes 
 
 - Add `mC_gens` and `mC_gens_TR` to the trace substances of the fluid volumes. They already contain decay, absorption and the tritium. Volumes outside the core need their decay from you.
 - Give `mCs`, `mCs_TR` and `Vs` for all parallel channels together. The amounts are atoms, not concentrations.
-- All these amounts have defaults of zero. Without `mCs_TR` the salt makes no tritium, only fission does, and there is no message.
+- `mCs` and `mCs_TR` are zero by default. Without `mCs_TR` the salt makes no tritium, only fission does, and there is no message.
 - `summary_traceSubstances` gives the names, decay constants and decay chains of all substances in one order, for the medium and for the volumes outside the core. Give it the same records as this model; its default is invented test data.
 
 ### Fuel data
 
-- With dissolved fuel, `Vs` are the salt volumes and `SigmaF_start` belongs to the salt. The defaults belong to no reactor; a warning comes only for a flux above 10²⁰ 1/(m²·s).
+- With dissolved fuel, `Vs` are the salt volumes and `SigmaF_start` belongs to the salt. The defaults belong to no reactor; a warning comes only for a flux above 10²⁰ 1/(m²·s) at the start.
 - With solid fuel beside the salt, `Vs` and `SigmaF_start` belong to the fuel. Only their product counts.
 
 ### Enrichment of the lithium
 
-{{figure tritium-salt | Tritium made per day in 10 t of the salt 2 LiF + BeF₂ that stay in the flux, with the data `FLiBe`. Tritium from fission is not in it. The figure uses the exact solution and takes Li-7 and Be-9 as constant.}}
+{{figure tritium-salt | Tritium made per day in 10 t of the salt 2 LiF + BeF₂ that stay in the flux, with the data `FLiBe`. Tritium from fission is not in it. The figure uses the exact solution for constant Li-7 and Be-9, with He-6 that decays at once.}}
 
-Fresh salt makes most of its tritium from the rest of Li-6. This burns away with the time constant $1/((\sigma_T + \sigma_A)\phi)$. What stays comes from Be-9 and Li-7 and does not depend on the enrichment. In a loop only the salt in the core is in the flux, so the change takes longer by the ratio of the whole salt to the salt in the core.
+Fresh salt makes most of its tritium from the rest of Li-6. This moves to its balance with Be-9 with the time constant $1/((\sigma_T + \sigma_A)\phi)$: it burns away, and rises only in lithium with more than 99.9988 % Li-7. The tritium in the long run comes from Be-9 and Li-7 and hardly depends on the enrichment. In a loop only the salt in the core is in the flux, so the change takes longer by the ratio of the whole salt to the salt in the core.
 
 ### Decay heat
 

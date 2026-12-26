@@ -88,7 +88,8 @@ not_covered: |
 references:
 - {key: Reddy1983, text: "D. G. Reddy, C. F. Fighetti. *Parametric Study of CHF Data, Volume 2: A Generalized Subchannel CHF Correlation for PWR and BWR Fuel Assemblies.* EPRI NP-2609, 1983."}
 - {key: Cheng2003, text: "X. Cheng, U. Müller. *Review on Critical Heat Flux in Water Cooled Reactors.* Forschungszentrum Karlsruhe, FZKA 6825, 2003. Pages 26-27."}
-- {key: Jauregui2017, text: "V. Jauregui Chavez, U. Imke, J. Jimenez, V. Sanchez-Espinoza. *Implementation and validation of CHF models in the two-phase flow porous media code TWOPORFLOW.* NURETH-17, 2017. Equations 1 to 5. [publikationen.bibliothek.kit.edu/1000079291](https://publikationen.bibliothek.kit.edu/1000079291)"}
+- {key: Jauregui2017, text: "V. Jauregui Chavez, U. Imke, J. Jimenez, V. Sanchez-Espinoza. *Implementation and validation of CHF models in the two-phase flow porous media code TWOPORFLOW.* NURETH-17, 2017. Equation 1. [publikationen.bibliothek.kit.edu/1000079291](https://publikationen.bibliothek.kit.edu/1000079291)"}
+- {key: Jauregui2022, text: "V. Jauregui Chavez, U. Imke, V. H. Sanchez-Espinoza. *Implementation and validation of CHF-models in the two-phase porous-media code TWOPORFLOW.* Nuclear Engineering and Design 388, 111631, 2022. Equations 2 to 7. [doi:10.1016/j.nucengdes.2021.111631](https://doi.org/10.1016/j.nucengdes.2021.111631)"}
 - {key: Koehler1986, text: "W. Koehler, D. Hein. *Influence of the Wetting State of a Heated Surface on Heat Transfer and Pressure Loss in an Evaporator Tube.* NUREG/IA-0003, 1986. Equation 3-2."}
 - {key: Groeneveld2019, text: "U.S. Nuclear Regulatory Commission. NUREG/KM-0011, data file ML22264A009."}
 - {key: OSTI2014, text: "*Critical Heat Flux Phenomena at High Pressure and Low Mass Fluxes.* OSTI 1183661, 2014. Table 2-4."}
@@ -113,7 +114,7 @@ $$q_{crit} = \frac{A\, F_A - x_{in}}{C\, F_C\, F_g\, F_{nu} + (x - x_{in})/q}, \
 
 $$A = 0.5328\, p_r^{0.1212}\, G^{-0.3040 - 0.3285 p_r}, \qquad C = 1.6151\, p_r^{1.4066}\, G^{0.4843 - 2.0749 p_r}$$
 
-$p_r$ is the pressure over the critical pressure. In these formulas the mass flux $G$ is in 10⁶ lb/(ft²·h) and heat fluxes are in 10⁶ Btu/(ft²·h). The functions take and give SI units.
+$p_r$ is the pressure over the critical pressure. In these formulas the mass flux $G$, without its sign, is in 10⁶ lb/(ft²·h) and heat fluxes are in 10⁶ Btu/(ft²·h). The functions take and give SI units.
 
 | Factor | Turned on by | Value |
 | --- | --- | --- |
@@ -133,19 +134,19 @@ $$q = K\, x_{crit}^{-8}\, G^{-2.664}\, (1000 D)^{-0.56}\, e^{b p}$$
 
 The lowest of the three laws applies, so the result has no steps. The source prints −0.00636 for the last $b$. That is taken as a misprint, because the laws come close at 98 bar only with −0.0636. The function has rounded constants: its laws change at 30 and 94 bar, and the quality is within 0.3 % of the printed equation.
 
-**Biasi** [Jauregui2017]. The critical heat flux is the larger of two relations, with $p$ in bar and the rest in SI units:
+**Biasi** [Jauregui2022]. The critical heat flux is the larger of two relations, with $p$ in bar and the rest in SI units:
 
 $$q_1 = \frac{15.048 \cdot 10^7\, H}{(100 D)^{n}\, G^{0.6}}\, (1 - x), \qquad q_2 = \frac{2.764 \cdot 10^7}{(100 D)^{n}\, G^{1/6}} \left(\frac{1.468\, F}{G^{1/6}} - x\right)$$
 
 $$F = 0.7249 + 0.099\, p\, e^{-0.032 p}, \qquad H = -1.159 + 0.149\, p\, e^{-0.019 p} + \frac{8.99\, p}{10 + p^2}$$
 
-$n$ is 0.4 for tubes of 10 mm or more and 0.6 for smaller ones. Below 300 kg/(m²·s) only $q_1$ holds. The function solves each relation together with the heat balance $x = 4 q L_B/(G D h_{lv})$ and gives the larger quality. $L_B$ is the boiling length, from the point where the water reaches saturation, and $h_{lv}$ the latent heat. The result is multiplied by `perimeter_htd/perimeter` and by $\sqrt{1/R_f}$, both 1 by default.
+$n$ is 0.4 for tubes of 10 mm or more and 0.6 for smaller ones. Below 300 kg/(m²·s) only $q_1$ holds [Jauregui2017]. The function solves each relation together with the heat balance $x = 4 q L_B/(G D h_{lv})$ and gives the larger quality. $L_B$ is the boiling length, from the point where the water reaches saturation, and $h_{lv}$ the latent heat. The result is multiplied by `perimeter_htd/perimeter` and by $\sqrt{1/R_f}$, both 1 by default.
 
 ## Assumptions and limits
 
 All are for water. Outside its range each formula goes on, without a warning.
 
-| Quantity | EPRI [Cheng2003] | Kon'kov [Koehler1986] | Biasi [Jauregui2017] |
+| Quantity | EPRI [Cheng2003] | Kon'kov [Koehler1986] | Biasi [Jauregui2022] |
 | --- | --- | --- | --- |
 | Channel | Square rod bundles, by subchannel | Round tubes | Round tubes, evenly heated |
 | Diameter | 8.9 to 14 mm, hydraulic | 4 to 32 mm | 3 to 37.5 mm |
@@ -160,7 +161,7 @@ All are for water. Outside its range each formula goes on, without a warning.
 - **Biasi without boiling length:** for `L_B` of zero or less the result is 0.75, a fixed number.
 - **Heated walls only:** give a positive heat flux. Zero or a negative one gives a number without meaning.
 - **Zero flow:** below 1 kg/(m²·s) the results stay constant. They have no meaning there. The direction of the flow does not matter.
-- **`x_th` of `EPRI_quality`** is not used. It will be removed in version 2.0.0, so leave it out.
+- **`x_th` of `EPRI_quality`** is not used. It will be removed in version 2.0.0, so leave it out and give the inputs after it by name, such as `G = ...`.
 
 ## Use
 

@@ -24,7 +24,7 @@ algorithm
   psi := log(z) - 1/(2*z) - 1/(12*z^2) + 1/(120*z^4) - 1/(252*z^6) - sum;
 
   annotation (Documentation(info="<html>
-<p>Digamma function, the derivative of the logarithm of the gamma function: <code>psi(x) = d(ln(gamma(x)))/dx</code>.</p>
+<p>Digamma function, the derivative of the logarithm of the magnitude of the gamma function: <code>psi(x) = d(ln(abs(gamma(x))))/dx</code>.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>At 0 and at negative whole numbers the function has no value; do not call it there.</li>

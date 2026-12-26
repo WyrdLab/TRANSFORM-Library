@@ -39,7 +39,7 @@ checks:
   unit: J/kg
   page: pipe-energy-work
 - kind: code
-  what: "Pressure drop from the change of velocity, `use_I_flows = true`: air that is heated on its way, both directions"
+  what: "Pressure drop from loss coefficients and the change of velocity, `use_I_flows = true`: air that is heated on its way, forward, and backward in `GenericPipe`"
   reference: Momentum and energy balance of the whole pipe, by hand
   test: TRANSFORMTest.Fluid.Pipes.OpenEnds_MomentumFlux
   result: "21.4 and 15.0 kPa, within 0.1 %"
@@ -144,7 +144,7 @@ $$p_i - p_{i+1} = \Delta p_{friction} + \sum K\,\frac{\dot m \lvert\dot m\rvert}
 
 $K$ is a loss coefficient, $\rho$ the density, $A$ the cross section and $\Delta z$ the rise in height. `Ks_ab` and `Ks_ba` give $K$ for the two directions of flow, with density and cross section of the volume upstream. Each has one value for each flow calculation of the pipe (see [Connections](#connections)), so the loss of a fitting belongs to one of them only. Both are 0 by default. Below about 1 Pa the loss becomes linear in the flow. It is up to 0.25 Pa larger than the equation, which matters only where a few Pa drive the flow.
 
-The flow follows a change of pressure at once. With a dynamic `momentumDynamics` the inertia of the fluid is added, and also the change of velocity along the pipe (`use_I_flows`).
+The flow follows a change of pressure at once. With a dynamic `momentumDynamics` the inertia of the fluid is added. The pressure change from the change of velocity along the pipe is added with `use_I_flows = true`, the default when `momentumDynamics` is dynamic.
 
 ## Assumptions and limits
 
@@ -191,7 +191,7 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Boiling, also after the wall dries out | `Alphas_TwoPhase_4Region` |
 
 - **`Nus_SinglePhase_2Region`:** the turbulent default is for a fluid that is heated, at Reynolds numbers above about 10 000. For a fluid that is cooled, set `Nus_turb` with the exponent 0.3 for the Prandtl number. The laminar default, 4.36, is for a uniform heat flux.
-- **More than one surface:** set `nSurfaces` and the area of each surface in `Geometry` (`surfaceArea` in `StraightPipe`). By default only the first has an area. The heat ports of a surface without area carry no heat, and a warning names this unless the model is `Ideal`.
+- **More than one surface:** set `nSurfaces` and the area of each surface in `Geometry` (`surfaceArea` in `StraightPipe`). By default only the first has an area. Unless the model is `Ideal`, the heat ports of a surface without area carry no heat, and a warning names this.
 - **Slow steam between rods:** do not use these defaults below a Reynolds number of about 4000. The rods come out hundreds of kelvin too hot. The [analysis of the experiment](https://github.com/WyrdLab/TRANSFORM-UnitTests/blob/main/docs/validation/experiments/rod-bundle-steam/README.md#what-to-use-instead) gives settings that work better.
 - **`Alphas_TwoPhase_4Region`:** set `x_CHF` to the steam quality at which the wall dries out, less `dx_CHF` (0.1). The change is spread over `dx_CHF` on each side of `x_CHF`, so it is then complete at dryout. For dryout below a quality of 0.2, make `dx_CHF` smaller too, because `x_CHF` acts as at least `dx_CHF`. The default of `x_CHF` is for water in tubes at 500 kW/m². In a rod bundle it can come too late, and the rods come out hundreds of kelvin too cold. The default formula after dryout is for upward flow at 34 to 215 bar, 700 to 5300 kg/(m²·s) and a quality of 0.1 to 0.9. The change to a steam film at low quality (departure from nucleate boiling) is not calculated.
 - **Electric heater:** for even heating, keep `Ideal` and connect one `HeatFlow` source to each `heatPorts[i,1]`, with the total power divided by `nV`.
@@ -205,7 +205,7 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Flow driven by heat, or flow that stops and turns around | the same models with `useUpstreamScheme = false` |
 | Bends, valves and other losses in the pipe | either, with the loss coefficients `Ks_ab` and `Ks_ba` |
 
-- **Slip ratio other than 1** in the two-phase model: also set `use_slipMass = true` (Advanced tab) in the pipe. The volumes then hold the larger mass of liquid that goes with the slip. Without it they hold the mass of a mixture at one velocity, and a warning says so.
+- **Slip ratio other than 1** in the two-phase model: also set `use_slipMass = true` (Advanced tab) in the pipe. The volumes then hold the mass and energy that go with the slip. Without it they hold those of a mixture at one velocity.
 - **`use_I_flows = true`:** set `momentumDynamics = FixedInitial`, or the run can stop in the first moments. The [two-phase flow models](../ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html#heated-and-cooled-pipes) explain why.
 
 ### Start
@@ -224,5 +224,5 @@ After 200 s the water leaves at 75.9 °C, and the pressure drop is 2.80 kPa.
 
 - **Upstream values.** Each flow carries the enthalpy of the volume it leaves. This keeps the solution free of oscillations and causes the smearing.
 - **Staggered grid.** Flows are calculated at the borders between volumes. A pipe with one end that gives the pressure has `nV` flow calculations; with two such ends it has one less and needs at least two volumes. With `useLumpedPressure = true` the volumes share one pressure, or two if both ends give it, and only one or two flow calculations are left.
-- **Side flows.** With a dynamic `momentumDynamics`, a flow that enters through a side port brings no momentum along the pipe, and one that leaves takes that of its volume with it.
+- **Side flows.** With `use_I_flows = true`, a flow that enters through a side port brings no momentum along the pipe, and one that leaves takes that of its volume with it.
 - **Near zero flow** friction and losses pass smoothly through zero, so that the flow can stop and turn around.

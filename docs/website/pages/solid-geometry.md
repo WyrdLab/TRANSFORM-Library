@@ -3,7 +3,7 @@ title: Geometry of divided solids
 class: TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Cylinder_1D_r
 kind: component
 summary: These models divide a plane wall, a cylinder or a sphere into volumes. They give the conduction models the size of each volume, the areas of its faces and its lengths. Sizes may differ from volume to volume and may change in time.
-limit: "The default is one volume with a size of 1 m, solid and with the full angle. Angles are in radians: an angle in degrees stops the run only above 6.3."
+limit: "The default is one volume with a size of 1 m, solid and with the full angle. Angles are in radians: a small angle in degrees, such as 3, gives no message."
 scope:
   code: Volumes, areas, lengths, closed rings
 not_applicable:
@@ -101,7 +101,7 @@ Volumes and areas in a plane wall are products of the lengths. The conduction mo
 - **Ways around the axis** are arcs at the middle radius. In a thick ring the inner part is shorter and carries more heat: divide it along the radius too.
 - **Volumes next to a pole** of a sphere give a rough value for the heat around the axis. No heat passes a pole. Leave ports at a pole open.
 - **Volumes of different cross-section.** The face between two volumes has the area that belongs to the volume with the higher number. A step in the cross-section is not smoothed.
-- **Sizes.** The run stops with a message if a volume is negative, for example with an outer radius below the inner one. It also stops if the angle around the axis is larger than a full circle, or the angle from the pole larger than half a circle. A smaller angle typed in degrees, such as 5, gives no message.
+- **Sizes.** The run stops with a message if a volume is negative, for example with an outer radius below the inner one. It also stops if the angle around the axis is larger than a full circle, or the angle from the pole larger than half a circle. A smaller number typed in degrees, such as 3, gives no message.
 
 ## Use
 

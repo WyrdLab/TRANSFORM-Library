@@ -104,10 +104,10 @@ with the solubility coefficients `Ka` and `Kb` and the exponent `nb`.
 
 - **Trace amounts.** The substances do not act on each other, on the flow or on the heat.
 - **No storage.** The flow is the same at both ports at every moment.
-- **Solid cylinder and sphere** ($r_i = 0$) join the center to the surface for a substance that is made evenly inside. They are no resistance for a substance that passes through.
+- **Solid cylinder and sphere** ($r_i = 0$) join the center to the surface for a substance that is made evenly inside. Do not use them for a substance that passes through.
 - **Equilibrium at the interface.** `SolubilityInterface` has no speed of uptake. On thin metal at low pressure the surface can be slower than the wall, and the calculated flow is then far too high.
-- **Limits of the sizes.** An area or a coefficient of 0 passes nothing. An outer radius below the inner one stops the run with a message.
-- **A resistance of 0** joins both ports at one concentration. It needs another resistance in the row: the model does not start with a resistance of 0 alone between two fixed concentrations, or between two volumes that both start at a given one.
+- **Limits of the sizes.** An area or a coefficient of 0 passes nothing, except in `ConvectionMedia` with the default `Ideal`. An outer radius below the inner one stops the run with a message.
+- **A resistance of 0** joins both ports at one concentration. Something else must set the flow, such as another resistance in the row: the model does not start with a resistance of 0 alone between two fixed concentrations, or between two volumes that both start at a given one.
 
 ## Use
 

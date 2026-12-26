@@ -96,7 +96,7 @@ Viscosity and conductivity of the medium follow the temperature with these funct
 {{figure hot-water-line | Density and heat capacity of the medium against water at 15.5 MPa. The line of the medium goes through the value at `reference_T`, and `beta_const` sets its slope.}}
 
 - **Set `reference_T` to the mean temperature of the process** where you declare the package. Density and heat capacity are then taken there.
-- **Set `beta_const` with it** when the density matters, as for natural circulation. It is the fall of the density per kelvin over the density, both at `reference_T`. The figure shows the value.
+- **Set `beta_const` and `kappa_const` with it,** always both. `beta_const` is the fall of the density per kelvin over the density, both at `reference_T`; the figure shows the value. It sets the driving pressure of natural circulation. `kappa_const` is the compressibility there: 1.8 · 10⁻⁹ 1/Pa at 550 K, 3.2 · 10⁻⁹ at 582 K and 5.2 · 10⁻⁹ at 600 K [IF97]. With a steep density and a small compressibility, the velocity of sound and the heat capacity at constant volume are wrong.
 - **All components of one circuit** need the same package with the same settings. Declare it once and use its name.
 - **Enthalpies** have another zero than those of the full water media. Compare differences only, and do not connect the two media with each other.
 - **Start values:** the default start temperature is 550 K. Set the start pressures, whose default does not belong to a circuit at 15.5 MPa.
@@ -110,7 +110,7 @@ Water at 565 K and 15.5 MPa takes up 200 kJ/kg, about as in the core of a pressu
 | Medium | Temperature at the outlet | Density at the outlet |
 | --- | --- | --- |
 | `LinearWaterHot_pT` | 604.4 K | 711 kg/m³ |
-| The same with `reference_T = 582` and `beta_const = 3.2e-3` | 599.9 K | 667 kg/m³ |
+| The same with the values of 582 K | 599.9 K | 667 kg/m³ |
 | `StandardWater` | 599.7 K | 662 kg/m³ |
 
 By hand: 565 K + 200 kJ/kg / 5071 J/(kg·K) = 604.4 K, and with 5738 J/(kg·K) it is 599.9 K. As it is, the package makes the density at the outlet 7 % too high.

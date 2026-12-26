@@ -64,7 +64,7 @@ equation
           visible=DynamicSelect(true, showName))}),
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Two-phase volume that takes a part of the incoming liquid out through <code>port_Liquid</code>. It is the fraction <code>eta_sep</code> of the liquid that each inflow carries at the pressure of the volume.</p>
+<p>Two-phase volume that takes a part of the incoming liquid out through <code>port_Liquid</code>. It is the fraction <code>eta_sep</code> of the liquid that each inflow carries at the pressure of the volume. With <code>portMixed = true</code> only the net inflow of <code>port_a</code>, and of <code>port_b</code>, counts.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The fluid that leaves through <code>port_a</code> and <code>port_b</code> has the mixed state of the volume. In steady flow it holds the liquid that was not separated, as behind <code>MoistureSeparator</code>. After a change of the inflow it follows with a delay.</li>

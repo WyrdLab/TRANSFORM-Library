@@ -42,20 +42,23 @@ checks:
   vars: ["unitTests.x[2]"]
   page: vaporizing-valve
 - kind: code
-  what: "Air through a `ValveCompressible` that closes, stays closed and opens, with a critical ratio that falls to zero with the opening"
+  what: "Air through a `ValveCompressible` that closes, stays closed and opens, with a critical ratio that falls with the opening, almost to zero"
   reference: "Equations of the standard, by hand [IEC60534]"
+  note: "Limit of the open valve. Half open it is 0.2 %, closed 10⁻⁹ kg/s."
   test: TRANSFORMTest.Fluid.Valves.Valves_Closing
   vars: ["unitTests.x[1]"]
   page: vaporizing-valve
 - kind: code
   what: "Water through a `ValveVaporizing` with `use_Re = true`, same openings"
   reference: "The same"
+  note: "Limit of the open valve. Half open it is 0.2 %, closed 10⁻⁹ kg/s."
   test: TRANSFORMTest.Fluid.Valves.Valves_Closing
   vars: ["unitTests.x[2]"]
   page: vaporizing-valve
 - kind: code
-  what: "Water through a `ValveIncompressible` sized from an operating point at an opening of 0.4, same openings"
+  what: "Water through a `ValveIncompressible` without a value for `Av`, sized for an opening of 0.4, same openings"
   reference: "Flow coefficient times the opening, by hand"
+  note: "Limit of the open valve. Half open it is 0.2 %, closed 10⁻⁹ kg/s."
   test: TRANSFORMTest.Fluid.Valves.Valves_Closing
   vars: ["unitTests.x[3]"]
   page: vaporizing-valve
@@ -129,7 +132,7 @@ The equations are written for flow from `port_a` to `port_b`. In reverse flow, `
 | `Av` | `Av` | m² |
 | `OpPoint` (default, not for `ValveVaporizing`) | One operating point | |
 
-- **`Kv`, `Cv` or `Av`:** without the chosen `Kv` or `Cv` the valve passes nothing, and a warning says so. Without `Av` the valve is sized as with `OpPoint`. `ValveVaporizing` stops with a message if its coefficient is missing. `dp_nominal` and `m_flow_nominal` are still needed; they set start values and the smoothing near zero flow, not the flow.
+- **`Kv`, `Cv` or `Av`:** without the chosen `Kv` or `Cv` the valve passes nothing, and a warning says so. Do not leave out `Av`: the valve then gets the size that `OpPoint` gives for a liquid, and a gas valve passes too little, by a third at a nominal $x$ of $F_{xt}$. `ValveVaporizing` stops with a message if its coefficient is missing. `dp_nominal` and `m_flow_nominal` are still needed; they set start values and the smoothing near zero flow, not the flow.
 - **`OpPoint`:** the model finds the coefficient from `m_flow_nominal`, `dp_nominal`, `opening_nominal` and `rho_nominal`, and for `ValveCompressible` also from `p_nominal`.
 - **Always set `rho_nominal` for steam and for gas under pressure.** Its default is the density at the default state of the medium, for water that of cold liquid. A steam valve sized for 10 kg/s at 60 bar and 300 °C then passes only 1.7 kg/s. While you use the default, a warning at the start says when the density at the inlet is more than 5 times larger or smaller:
 

@@ -85,7 +85,7 @@ not_covered: |
 | Points of shaft power over flow | `Power.PerformanceCurve` |
 | One shaft power at all flows and speeds | `Power.Constant` |
 | A pump model of your own and three points of power | `power_quadraticCurve` |
-| A pump model of your own that needs the head or the flow past the ends of a curve | `headPastEnds`, `flowPastEnds` |
+| A pump model of your own that needs the head or the flow past the ends of a curve | `headPastEnds`, to add to the head of the straight line; `flowPastEnds`, the flow itself |
 
 `Functions.PerformanceCurve` and `Functions.PerformanceCurve_der` are the old names of the functions in `TRANSFORM.Math` and will be removed.
 
@@ -100,11 +100,11 @@ $$H = n^2 d^{\,2}\, f_H(\dot V'), \qquad W = n^3 d^{\,5}\, f_W(\dot V'), \qquad 
 With `impellerScaling = Trimmed` the exponent 3 of $d$ in $\dot V'$ becomes 1, and the 5 becomes 3.
 
 - **`PerformanceCurve`.** $f$ is a piecewise cubic through your points. When the points only rise or only fall, the curve between them does so too.
-- **Past the ends of a head curve.** With $x$ the head and $y$ the flow past the end, $s$ the slope of the curve there as flow per head at the speed of the pump, and $k$ the resistance of the pump:
+- **Past the ends of a head curve.** With $x$ the head and $y$ the flow past the end, both positive, $s$ the flow gained per head lost there at the speed of the pump, and $k$ the resistance of the pump:
 
-$$x = \begin{cases} y/s & y < 1/(2ks) \\ k\,y^2 + 1/(4ks^2) & \text{beyond} \end{cases} \qquad k = \frac{H_1 - H_2}{\dot V_2^2 - \dot V_1^2}\, d^{-4}$$
+$$x = \frac{y}{s} + k \max(0,\ y - a)^2, \qquad a = \frac{1}{2ks}, \qquad k = \frac{H_1 - H_2}{\dot V_2^2 - \dot V_1^2}\, d^{-4}$$
 
-  $(\dot V_1, H_1)$ and $(\dot V_2, H_2)$ are the first and the last point. With `Trimmed` $d^{-4}$ becomes 1. If the curve begins above zero flow, the straight line goes on at least to zero flow.
+  $(\dot V_1, H_1)$ and $(\dot V_2, H_2)$ are the first and the last point. With `Trimmed` $d^{-4}$ becomes 1. If the curve begins above zero flow, $a$ is there at least the first flow, so that the straight line goes on to zero flow.
 
 - **`Head.Quadratic`.** $H_0$ is the head at zero flow. The curve needs no division by the speed:
 
@@ -121,7 +121,7 @@ $$H = H_0\, n |n|\, d^{\,2} - k\, \frac{\dot V |\dot V|}{d^{\,4}}, \qquad k = \f
 | --- | --- | --- |
 | Flow, `Head.PerformanceCurve` | First to last point | A straight line, further away a flow resistance |
 | Flow, `Power.PerformanceCurve` | First to last point | A straight line with the slope at the end |
-| Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end |
+| Flow, `Efficiency.QuadraticCurve` | First to last point | The value at the end. With the default points this is 0 at zero flow, and the pump stops the run with a message |
 | Flow, `power_quadraticCurve` | First to last point | The tangent at the end, never below 0 |
 | Speed, spline curves | Above 5 % of nominal | The curve is not read at the similar flow. At zero speed the pump is a flow resistance in both directions |
 | Speed, `Head.Quadratic` | All | At zero speed a resistance in both directions |

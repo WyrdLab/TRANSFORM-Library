@@ -40,9 +40,8 @@ algorithm
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Volume flow rate of a pump at a head outside its curve: above the head of the last point, where the flow reverses, or below that of the first.</p>
 <h4>Equations</h4>
-<pre>dV = s*dh                                      while 2*k_res*s^2*dh &lt; 1
-dV = sqrt(dh/k_res - 1/(2*k_res*s)^2)          beyond</pre>
-<p>Here <code>dh</code> is the head past the end of the curve, <code>dV</code> the flow past it and <code>s</code> the slope of the straight line. The two parts meet with the same value and slope. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. Above the head of a last point that lies above zero flow, the straight line goes on at least to zero flow. <code>headPastEnds</code> is the same law for a curve that gives the head.</p>
+<pre>dh = dV/s + k_res*max(0, dV - a)^2,    a = 1/(2*k_res*s)</pre>
+<p>Here <code>dh</code> is the head past the end of the curve, <code>dV</code> the flow past it and <code>s</code> the slope of the straight line. The function solves this for <code>dV</code> and returns the whole flow, not a correction. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. Above the head of a last point that lies above zero flow, <code>a</code> is at least the flow of that point: the straight line goes on at least to zero flow. <code>headPastEnds</code> is the same law for a curve that gives the head.</p>
 <p>By the affinity laws <code>s</code> grows with one over the speed. Below <code>r_N_small</code> it is held near its value there, so that the flow of a stopped pump also changes smoothly at zero head.</p>
 </html>"));
 end flowPastEnds;

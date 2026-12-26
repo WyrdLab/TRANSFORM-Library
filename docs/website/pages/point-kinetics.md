@@ -60,16 +60,16 @@ checks:
   vars: ["unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
-  what: "Precursors and decay heat after a power history that contains the decay heat: a rise in steps, a shutdown after a year, steady power"
+  what: "Largest relative difference of precursors and decay heat after a power history that contains the decay heat: a rise with two ramps, a shutdown after a year, steady power"
   reference: The same equations, integrated outside Modelica
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_DecayHeat
-  result: "Largest relative difference below 10⁻⁹"
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: reactor-kinetics
 - kind: code
   what: "The same after a history of the fission power with a rise in 0.5 s and a step"
   reference: The same equations, integrated along the history
   test: TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_Steps
-  result: "Largest relative difference below 10⁻⁶"
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: reactor-kinetics
 - kind: code
   level: system
@@ -108,7 +108,7 @@ references:
 | --- | --- |
 | Fuel that stays in place | `PointKinetics_L1_powerBased`: the model balances precursors, decay heat and fission products itself |
 | Fuel that flows | `PointKinetics_L1_atomBased_external`: the fluid volumes balance precursors, fission products and tritium |
-| Start from a changing power before time 0 | `use_history = true`, which calls the function `Initial_powerBased_powerHistory` |
+| Fuel that stays in place, start from a changing power before time 0 | `use_history = true`, which calls the function `Initial_powerBased_powerHistory` |
 
 The other classes are data. Choose them as `Data` and `Data_DH`:
 
@@ -179,6 +179,8 @@ For a step well below `Beta`, the power first rises within milliseconds by about
 
 ### Start
 
+The history and the start values of long operation belong to `PointKinetics_L1_powerBased`. With flowing fuel, the fluid volumes set the precursors and products at the start, and `Q_fission_start` is `Q_nominal` by default.
+
 - Set `energyDynamics = FixedInitial`. The run then begins at `Q_fission_start` with the precursors, the decay heat and the fission products of long operation at this power. It is steady if `rho` is 0 and no source is present. With `precursorGroups_6_TRACEdefault` and no feedback a slow fall remains, by the factor e in 150 days, because its shares add up to 0.999999.
 - Do not use `SteadyStateInitial` without a neutron source or a feedback that depends on the power. Nothing else sets the level of the power, and it can start at zero, with a warning.
 - **After a change of power:** set `use_history = true` and list time in s and fission power in W in `history`. If the power contains the decay heat, set `includeDH = true`. Let the history begin long before the event, because it starts without precursors and decay heat. Set `Q_fission_start` to its last fission power. Give steps as two rows with the same time. Times that fall stop the run with a message. The history does not set the fission products: give their atoms in `mCs_start`.
@@ -186,7 +188,7 @@ For a step well below `Beta`, the power first rises within milliseconds by about
 
 ### Heat
 
-- `Q_nominal` contains the decay heat: by default the fission power starts at `Q_nominal/(1 + sum(efs))`. Heat the fuel with `Q_total`. With `specifyPower = true`, `Q_fission_input` is the fission power alone, and its default is all of `Q_nominal`.
+- `Q_nominal` contains the decay heat: in `PointKinetics_L1_powerBased` the fission power starts by default at `Q_nominal/(1 + sum(efs))`. Heat the fuel with `Q_total`. With `specifyPower = true`, `Q_fission_input` is the fission power alone, and its default is all of `Q_nominal`.
 - With decay heat groups, `w_f_start` must be the energy of a fission without the decay heat. With the usual 200 MeV and the eleven groups, enter 200/1.07 = 187 MeV. Otherwise the calculated neutron flux is about 7 % too low.
 - Decay energies in the fission product data are not added to `Q_total`.
 
@@ -209,4 +211,4 @@ The power jumps to 118.7 MW within half a second and settles at 112.5 MW, with t
 ## Implementation
 
 - **Stiffness.** The prompt neutrons react within `Lambda/(Beta - rho)`, about 1.5 ms with the default values, the precursors within seconds to minutes. Use a stiff solver, such as DASSL.
-- **Power history.** Between two points of the history the power is linear, and the function uses the exact solution for it. The length of the intervals does not matter.
+- **Power history.** Between two points of the history the fission power is linear, also with `includeDH = true`, and the function uses the exact solution for it.

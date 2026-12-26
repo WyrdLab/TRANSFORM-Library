@@ -97,7 +97,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[4]"]
   page: fluid-properties
 - kind: code
-  what: "Lead-lithium in a volume without a start temperature: it starts at 743 K"
+  what: "Lead-lithium in a volume with a fixed start (`FixedInitial`) but no start temperature: it starts at 743 K"
   reference: "Energy balance, by hand"
   test: TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart
   vars: ["unitTests.x[3]"]
@@ -161,7 +161,7 @@ The origin of the coefficients for sodium is not known. They were compared with 
 
 **`Sodium_Incompressible`** fits straight lines to tables from 400 to 1500 K, and for the viscosity a line for $\ln \eta$ over $1/T$. The enthalpy is the integral of the heat capacity.
 
-**Constant packages.** All properties have one value, and $h = c_p (T - 298.15\,\mathrm{K})$.
+**Constant packages.** All properties have one value, and enthalpy and internal energy are both $c_p (T - 298.15\,\mathrm{K})$.
 
 {{curves | Properties of the liquids of this page, calculated with the library.}}
 
@@ -190,7 +190,7 @@ The origin of the coefficients for sodium is not known. They were compared with 
 - Redeclare the medium of every component of a circuit with the same package: `redeclare package Medium = TRANSFORM.Media.Fluids.Sodium.LinearSodium_pT`.
 - **Start values:** set the start temperatures of the components. The default is 800 K for most packages of sodium and for NaK, 673 K for `Sodium_Incompressible` and 743 K for lead-lithium.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. Sodium expands by 2.8 % per 100 K.
-- **Heat transfer:** the Prandtl number is about 0.004 to 0.015. Take a [correlation for liquid metals](../../../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_Borishanskii.html), not one for water.
+- **Heat transfer:** the Prandtl number is about 0.004 to 0.03. Take a [correlation for liquid metals](../../../HeatAndMassTransfer/ClosureRelations/HeatTransfer/Functions/SinglePhase/ExternalFlow/LiquidMetal/Nu_Borishanskii.html), not one for water.
 - **Enthalpies** of two packages have different zeros. `LinearSodium_pT` has 755.8 kJ/kg at 800 K, which contains the heat of melting. Compare differences only.
 - **Cold sodium:** for a loop near 500 K, `LinearSodium_pT(reference_T=500, beta_const=2.68e-4)` takes the density and its slope there.
 

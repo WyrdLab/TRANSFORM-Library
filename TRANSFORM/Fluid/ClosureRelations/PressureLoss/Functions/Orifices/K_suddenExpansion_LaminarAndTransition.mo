@@ -36,7 +36,7 @@ algorithm
     Re - 7.5,
     2.5)*(if R_F0F1 > 0.6 then ((1 - R_F0F1)/(1 - 0.6))^2 else 1);
   annotation (Documentation(info="<html>
-<p>Loss coefficient of a sudden expansion for laminar and transitional flow [Idelchik2007, Diagram 4.1]: a table over the area ratio and the Reynolds number. The loss of total pressure is <code>K*rho*v^2/2</code> with the velocity <code>v</code> in the smaller area.</p>
+<p>Loss coefficient of a sudden expansion for laminar and transitional flow [Idelchik2007, Diagram 4.1]: a table, that of the edition of 1966 [Idelchik1966, Diagram 4-1], over the area ratio and the Reynolds number. The loss of total pressure is <code>K*rho*v^2/2</code> with the velocity <code>v</code> in the smaller area.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The Reynolds number is that of the smaller section, with its hydraulic diameter.</li>
@@ -47,6 +47,7 @@ algorithm
 <li>The function does not know the direction of the flow. For flow from the larger to the smaller area, use <code>K_suddenContraction_LaminarAndTransition</code>.</li>
 </ul>
 <h4>References</h4>
+<p>[Idelchik1966] Idelchik, I. E. <i>Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction</i>. AEC-tr-6630, U.S. Atomic Energy Commission, 1966.</p>
 <p>[Idelchik2007] Idelchik, I. E. and Ginevskiy, A. S. <i>Handbook of Hydraulic Resistance</i>. Begell House, 2007.</p>
 </html>"));
 end K_suddenExpansion_LaminarAndTransition;

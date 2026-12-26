@@ -1,6 +1,6 @@
 within TRANSFORM.Media.Fluids.EthyleneGlycol;
 package LinearEthyleneGlycol_50_Water "Ethylene_Glycol_50%Water by Mass | C2H6O2 | cp @ 20 C"
-// beta_const is the slope of Utilities_EthyleneGlycol_50_Water.d_T at reference_T
+// beta_const is the fall of Utilities_EthyleneGlycol_50_Water.d_T per kelvin over the density, both at reference_T
 // assumed specific enthalpy at 273.15 is zero
 extends TRANSFORM.Media.Interfaces.Fluids.PartialLinearFluid(
   mediumName="Linear Ethylene Glycol",
@@ -36,7 +36,7 @@ end thermalConductivity;
 <ul>
 <li>The functions cover about -18 to 120 &deg;C.</li>
 <li>Heat capacity: 3467 J/(kg.K). It rises by 3.1 J/(kg.K) per kelvin; at 100 &deg;C the constant value is 7 % low.</li>
-<li>Density: <code>beta_const</code> is the slope of the function at 20 &deg;C. The function is curved, so the density is 1 % too high at 100 &deg;C and 2 % at 120 &deg;C. For natural circulation enter a <code>beta_const</code> that fits the working range.</li>
+<li>Density: <code>beta_const</code> is the fall of the function per kelvin over the density, both at 20 &deg;C. The function is curved, so the density is 1 % too high at 100 &deg;C and 2 % at 120 &deg;C. For natural circulation enter a <code>beta_const</code> that fits the working range.</li>
 <li>The compressibility <code>kappa_const</code> is an assumed value, not data of this liquid.</li>
 <li>Specific enthalpy: zero at 273.15 K.</li>
 </ul>

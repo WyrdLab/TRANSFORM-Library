@@ -3,7 +3,7 @@ title: Turbine for gases
 class: TRANSFORM.Fluid.Machines.Turbine_SinglePhase_Stodola
 kind: component
 summary: This model calculates flow, outlet enthalpy and shaft power of a turbine with many stages that expands a gas. The flow follows Stodola's law and the outlet enthalpy an isentropic efficiency that you set.
-limit: Sized at one nominal point. The efficiency does not change with load or speed unless you give it as a function, and reverse flow is not that of a real turbine.
+limit: Sized at one nominal point. In normal running the efficiency does not change with load or speed unless you give it as a function, and reverse flow is not that of a real turbine.
 scope:
   code: Flow law, part load, energy balance, start from rest
   calculation: No refinement of the time step recorded
@@ -53,8 +53,8 @@ checks:
   scale: 100
   page: turbine-energy-balance
 - kind: code
-  what: "Flow of helium of 0.0022 kg/m³ by Stodola's law, inlet pressure up to 1.5 times the nominal value, and with use_Stodola = false"
-  reference: Stodola's law, and nominal flow times the pressure ratio, by hand
+  what: "Flow of helium, inlet pressure up to 1.5 times the nominal value: from 0.0022 kg/m³ on by Stodola's law, and from 20 bar on with use_Stodola = false"
+  reference: Stodola's law, and nominal flow times inlet pressure over nominal inlet pressure, by hand
   test: TRANSFORMTest.Fluid.Machines.StodolaTurbines_LowDensity
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
   page: turbine-energy-balance
@@ -95,12 +95,12 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ## Assumptions and limits
 
-- **Efficiency.** `eta_is` and `eta_mech` are inputs, 1 by default. They do not follow load or speed by themselves.
+- **Efficiency.** `eta_is` and `eta_mech` are inputs, 1 by default. They do not follow load or speed by themselves, except at low speed, see below.
 - **Partial arc.** `partialArc` lowers the flow without a loss of efficiency. For throttling put a valve before the turbine.
 - **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
 - **No inertia.** Connect an inertia to a shaft.
-- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. The default only keeps the torque finite, and near rest it is far too large. For a start set `omega_small` to the rated speed: the torque then falls in a straight line from twice the rated torque at rest.
+- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. A shaft that turns backward is braked, and its power heats the gas. The default only keeps the torque finite, and near rest it is far too large. For a start set `omega_small` to the rated speed: at the nominal point the torque then falls in a straight line from twice the rated torque at rest.
 - **Medium.** Any medium with the function `isentropicEnthalpy`, such as the ideal gases of `Modelica.Media`. For steam use the [steam turbine](SteamTurbine.html).
 
 ## Use
@@ -111,7 +111,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 
 ### Data
 
-- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. The run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure.
+- Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. If $K_t$ is calculated from them, the run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure.
 - With `use_T_nominal = false` the inlet density `d_nominal` takes the place of `T_nominal`. With `use_NominalInlet = false` you give $K_t$ yourself in `Kt_constant`.
 - `partialArc` is 1 when nothing is connected.
 - For an efficiency that follows the load, give `eta_is` an expression of your own.
@@ -119,7 +119,7 @@ $$h_{out} = h_{in} - \eta_{is}\, (h_{in} - h_{is}), \qquad W = \eta_m\, \dot m\,
 ### Connections
 
 - The turbine holds no fluid. The pressures at both fluid ports come from the parts next to it, such as volumes or boundaries.
-- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change flow or efficiency.
+- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change the flow, and the efficiency only below `omega_small`.
 
 ## Example
 

@@ -6,11 +6,9 @@ summary: These models give how much of a gas dissolves in a liquid (Henry's law)
 limit: The temperature range of the data is not checked. Two sources of one metal can differ much. The rows for diffusion in austenitic steel differ by a factor of 3 to 5.
 scope:
   code: The models against their equations, six metals against published values
-  validation: No measurement compared yet
+  validation: One metal compared with measurements
 not_applicable:
   calculation: The models evaluate a formula. Nothing is divided in space or time.
-none:
-  validation: The coefficients were fitted to measurements by the authors of the sources. No measurement has been compared directly yet.
 checks:
 - kind: code
   what: "Henry's coefficient of hydrogen and of hydrogen fluoride in FLiBe by `ExponentialInverseTemperature`, 800 and 1000 K"
@@ -67,13 +65,31 @@ checks:
   vars: ["unitTests.x[2]"]
   page: henrys-law
 - kind: code
-  what: "The same in copper, nickel and austenitic steel, rows 17, 16 and 15, 620 to 1060 K"
-  reference: "Published relations [Sandia] [Louthan1975]"
+  what: "The same in copper, row 17, 620 to 1060 K"
+  reference: "Published relation [Sandia]"
   test: TRANSFORMTest.Media.SolubilityInMetals
-  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  vars: ["unitTests.x[3]"]
+  page: henrys-law
+- kind: code
+  what: "The same in nickel, row 16, 620 to 1060 K"
+  reference: "Published relation [Louthan1975]"
+  test: TRANSFORMTest.Media.SolubilityInMetals
+  vars: ["unitTests.x[4]"]
+  page: henrys-law
+- kind: code
+  what: "The same in austenitic steel, row 15, 620 to 1060 K"
+  reference: "Published relation [Sandia]"
+  test: TRANSFORMTest.Media.SolubilityInMetals
+  vars: ["unitTests.x[5]"]
+  page: henrys-law
+- kind: validation
+  what: "Sieverts' coefficient of hydrogen in vanadium, row 13, 1073 to 1273 K"
+  reference: "Measurements [Charlot1972]"
+  test: TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients
+  result: "−15 to +21 % up to 10 ppm of hydrogen by weight, −34 to −40 % at 50 to 185 ppm. The test runs the row from 700 to 880 K."
   page: henrys-law
 not_covered: |
-  - Measurements.
+  - Measurements for the other rows.
   - `ExponentialTemperature`, in a test of its own. `ExponentialTemperature_withT_reference` has the same equation and is tested.
   - `ArrheniusEquation` of diffusion, with the rows for metals, in a test of its own.
   - The other rows for metals against a printed copy of their sources.
@@ -141,23 +157,23 @@ The rows for metals are from [Tanabe1984] and [Causey2012]; for Sieverts' law, t
 
 | Quantity | Range | Outside |
 | --- | --- | --- |
-| Temperature | That of the source of the row; the models do not name it | The formula goes on, without a message |
+| Temperature | That of the source of the row. Row 18 for Sieverts' law, zirconium without hydrides: 602 to 1069 K. The help pages do not give it for the other rows | The formula goes on, without a message |
 | Concentration | Small, so that the laws of Henry, Sieverts and Fick hold | No message |
 | Partial pressure | Not an input: the coefficients do not depend on it | |
 
 - **`ExponentialInverseTemperature`** has rows that are fitted to those of `ExponentialTemperature`. They are equal at 800 and 1000 K, 17 % lower (hydrogen) and 20 % higher (hydrogen fluoride) at 700 K, and 11 % lower and 12 % higher at 1100 K. Use the original.
 - **Atoms or molecules.** The rows for Sieverts' law count moles of H₂. Use solubilities of both sides of an interface that count the same; counted in atoms the values are twice as large. Row 9, nickel, is not certain: its source does not say what it counts, and at 1000 K it is three times row 16.
-- **Vanadium,** row 13, does not follow Sieverts' law exactly, because the coefficient rises with the content. The row is 35 to 40 % low at 50 to 185 ppm of hydrogen by weight [Charlot1972].
+- **Vanadium,** row 13, does not follow Sieverts' law exactly, because the coefficient rises with the content. The row is 34 to 40 % low at 50 to 185 ppm of hydrogen by weight, from 1073 to 1273 K [Charlot1972].
 - **Tritium with data for hydrogen.** The rows for metals belong to hydrogen. A heavier isotope diffuses more slowly. No correction is made.
 - **Surface.** Oxide layers and a slow surface reaction can reduce the flow through a wall. They are not part of these models.
 
 ## Use
 
 - **Diffusion:** pipes with trace substances and walls have a choice `DiffusionCoeff`: `redeclare model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation(iTable={3})`.
-- **Solubility:** put a coefficient model into your model and give its result to the component, for example `Kb = sieverts.kSs` and `nb = {2}` in a `SolubilityInterface`. The exponent 2 makes it Sieverts' law; the default 1 is Henry's.
+- **Solubility:** put a coefficient model into your model and give its result to the component, for example `Kb = sieverts.kSs` and `nb = {2}` in a `SolubilityInterface`. The exponent 2 makes it Sieverts' law; the default 1 is Henry's. Set `Ka` of the other side too, its default is 1: the Henry coefficient of a liquid, or $1/(R T)$ for a gas.
 - **The two tables have different numbers for one metal.** Steel 316 is row 3 for diffusion and row 2 for Sieverts' law. The default is row 1: tritium in FLiBe for diffusion, steel 304 for Sieverts' law.
 - **Several substances:** `nC` is their number, and `iTable` needs one entry for each.
-- **Own coefficients:** set `use_RecordData = false`. The default is `true`, except in `PowerLawTemperature`, and own coefficients are then not read. A warning appears when every coefficient is 0.
+- **Own coefficients:** set `use_RecordData = false`. The default is `true`, except in `PowerLawTemperature`, and own coefficients are then not read, except `beta` and `T_reference`. A warning appears when every coefficient is 0.
 - **`GenericCoefficient`** starts with 0 for the solubilities and with 2.2 · 10⁻¹⁶ m²/s for the diffusion. Give a value: an interface divides by the solubility, and with this diffusion a substance needs about 40 years to cross 0.5 mm.
 - [Resistances for diffusion](../../../../HeatAndMassTransfer/Resistances/Mass/Plane.html) and [trace transfer at a pipe wall](../../../../Fluid/ClosureRelations/MassTransfer/Models/DistributedPipe_TraceMass_1D_MultiTransferSurface/Shs_SinglePhase_2Region.html) use these coefficients.
 

@@ -3,13 +3,11 @@ title: Heat conduction and diffusion of substances in a solid
 class: TRANSFORM.HeatAndMassTransfer.DiscritizedModels.HMTransfer_1D
 kind: component
 summary: These models are the heat conduction models with trace substances added. In each volume of the solid they calculate the temperature and the concentration of each substance, which diffuses by Fick's law. Use them for tritium or hydrogen that passes through walls.
-limit: The default diffusion coefficient is practically zero, so nothing diffuses and no message appears. Choose a `DiffusionCoeff` model and give its data.
+limit: The default diffusion coefficient is practically zero, so next to nothing diffuses and no message appears. Choose a `DiffusionCoeff` model and give its data.
 scope:
   code: Steady and fading profiles, sources, changing size
-  calculation: No refinement recorded
+  calculation: Plane wall of 40 layers
   validation: Deuterium through palladium, uptake data fitted
-none:
-  calculation: No refinement has been recorded. The error of the outflow for a given number of volumes is shown in the figure under [Number of volumes](#number-of-volumes). For other cases, repeat the run with twice the volumes and compare.
 adverse:
   validation: With literature data for the uptake at the surface, the flow is 3 to 90 times too high.
 checks:
@@ -39,7 +37,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: conduction-closures
 - kind: code
-  what: "Concentrations and mean temperature of solids with even sources and start values for dimension 1 only, 2-D and 3-D"
+  what: "Solids with even sources and start values for dimension 1 only: concentration of one volume in 2-D, mean temperature and mean concentration in 3-D"
   reference: Mean of the given values and a constant rate, by hand
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.StartValues_OneDirection
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -50,11 +48,12 @@ checks:
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_ChangingSize
   vars: ["unitTests.x[4]"]
   page: wall-heat-storage
-- kind: code
+- kind: calculation
   what: "Flow of the same two substances through the wall divided into 40 equal layers"
   reference: Exact flow through a wall whose coefficient varies
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.BackwardDifference_VaryingDiffusion
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
+  note: With the 5 unequal layers the flow is up to 3.8 % above the exact one.
   page: conduction-closures
 - kind: validation
   what: "Deuterium gas that passes each m² of palladium foil, 50 µm at 825 K and 25 µm at 825 and 865 K, 0.00024 to 0.12 Pa, 24 points, 5 layers, 1-D"
@@ -107,7 +106,7 @@ $D$ is the diffusion coefficient at the temperature of the volume, $A$ the area 
 | `DiffusionCoeff` | You give |
 | --- | --- |
 | `GenericCoefficient` (default) | `D_ab0` in m²/s. The default is 2·10⁻¹⁶, practically zero |
-| `ArrheniusEquation` | A row of its table in `iTable`, one number for each substance, or own values |
+| `ArrheniusEquation` | A row of its table in `iTable`, one number for each substance, or own values with `use_RecordData = false` |
 | `PowerLawTemperature` | Own values `D_ab0` and `n`. The default is 0, which gives a warning. Its table has one row, used with `use_RecordData = true` |
 
 With `use_RecordData = true` (default) `ArrheniusEquation` takes row 1 for every substance: tritium in LiF-BeF2, a molten salt. For hydrogen in stainless steel 316 set `iTable = {3}`. The help page lists all rows. Nothing checks the temperature range of the data.
@@ -116,11 +115,11 @@ With `use_RecordData = true` (default) `ArrheniusEquation` takes row 1 for every
 
 {{figure diffusion-breakthrough | Hydrogen starts to diffuse through 2 mm of stainless steel. Outflow over time in minutes, in % of its final value.}}
 
-After a step of the concentration, the exact time lag of a plane wall of the thickness $L$ is $L^2/(6D)$. With one or two volumes the outflow starts too early and then rises too slowly. The final flow through a plane wall with constant $D$ and no source is exact with any number of volumes. For a tube or a heated wall, use more volumes or `ParabolicFluxMass`.
+After a step of the concentration, the exact time lag of a plane wall of the thickness $L$ is $L^2/(6D)$. With one or two volumes the outflow starts too early and then rises too slowly. The final flow through a plane wall with constant $D$ and no source is exact with any number of volumes. For a tube or a heated wall, use more volumes or `ParabolicFluxMass`, repeat the run with twice the volumes and compare.
 
 ### Start and connections
 
-- Set `nC`, the number of substances. The start concentration is 0 by default. Set `C_a1_start`, and `C_b1_start` if the other face differs. The sides of dimensions 2 and 3 take the mean of the two. Or give all values in `Cs_start`.
+- Set `nC`, the number of substances. The start concentration is 0 by default. Set `C_a1_start`, and `C_b1_start` if the other face differs. The sides of dimensions 2 and 3 take the mean of the two, and a volume where sides meet takes the mean of these sides. For another profile give all values in `Cs_start`.
 - `traceDynamics` follows `energyDynamics`.
 - A fixed concentration at a port with an exposed state gives that state two start values. With `FixedInitial` the run does not start. Set `exposeState` of that port to false. It counts for heat and substances alike.
 - `portM_a1` and `portM_b1` carry the substances, `port_a1` and `port_b1` the heat. An open port passes nothing.

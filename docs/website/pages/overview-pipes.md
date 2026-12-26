@@ -33,7 +33,7 @@ summary: This group holds the pipes, the boundaries that end a fluid system, sen
 | `FlowModel` | The default; for boiling [`TwoPhase_Developed_2Region_NumStable`](../Fluid/ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html), with `use_I_flows = true`, because the fluid speeds up |
 | `HeatTransfer`, with `use_HeatTransfer = true` | [`Nus_SinglePhase_2Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Nus_SinglePhase_2Region.html); for boiling [`Alphas_TwoPhase_4Region`](../Fluid/ClosureRelations/HeatTransfer/Models/DistributedPipe_1D_MultiTransferSurface/Alphas_TwoPhase_4Region.html) with your `x_CHF`, the quality at dryout |
 
-The default of `HeatTransfer` has no resistance between wall and fluid. With `use_I_flows` set `momentumDynamics = FixedInitial` in the pipe, or the run can stop at the start. With a slip ratio in the flow model set `use_slipMass = true`. For more cases see the [closure models](overview-closures.html).
+The default of `HeatTransfer` has no resistance between wall and fluid. With `use_I_flows` set `momentumDynamics = FixedInitial` in the pipe, or the run can stop at the start, and `m_flow_a_start`, the flow it starts with, 0 by default. With a slip ratio other than 1 in the flow model set `use_slipMass = true`. For more cases see the [closure models](overview-closures.html).
 
 ### Which port to which
 

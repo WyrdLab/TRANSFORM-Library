@@ -101,7 +101,7 @@ Set `FlowModel` of the pipe to `TwoPhase_Developed_2Region_NumStable`. The defau
 
 ### Heated and cooled pipes
 
-Where the quality changes along the pipe, set `use_I_flows = true` in the flow model and `momentumDynamics = FixedInitial` in the pipe. With a steady momentum balance, a start whose pressures drive flow in at both ends has no solution, and the run stops in the first moments. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 18.1 kPa with these settings.
+Where the quality changes along the pipe, set `use_I_flows = true` in the flow model and `momentumDynamics = FixedInitial` in the pipe, with the flow at the start in `m_flow_a_start`, 0 by default. With a steady momentum balance, a start whose pressures drive flow in at both ends can have no solution, and the run then stops in the first moments. Example: water that starts to boil at 70 bar and leaves a horizontal tube of 12 mm and 2 m with a quality of 0.30, at 1000 kg/(m²·s) and 20 volumes. The pressure drop is 10.7 kPa with the default and 18.1 kPa with these settings.
 
 ### Multiplier
 
@@ -109,7 +109,7 @@ Multiply friction calculated with the density and viscosity of the **liquid** by
 
 ### Slip
 
-To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction. Loss coefficients do not change. Also set `use_slipMass = true` in the pipe, so that its volumes hold the heavier mixture; without it the run gives a warning.
+To let the vapor move faster than the liquid, set the [void fraction model](../../../VoidFraction/Homogeneous_wSlipVelocity.html). This makes the mixture heavier and, in this model, also lowers its friction. Loss coefficients do not change. Also set `use_slipMass = true` in the pipe, so that its volumes hold the heavier mixture.
 
 ### Slow or reversing flow
 

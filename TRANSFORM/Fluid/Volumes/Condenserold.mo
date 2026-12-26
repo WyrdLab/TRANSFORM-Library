@@ -209,8 +209,8 @@ equation
 <ul>
 <li>The state fills the whole vessel: the vapor above the liquid holds mass and energy. The volume of the tubes is not subtracted.</li>
 <li>The coolant stores nothing and drives the heat transfer with its logarithmic mean temperature difference to the tube wall. The model needs a coolant flow at all times, in either direction.</li>
-<li>As the liquid level goes to zero, the drain enthalpy will approach the mixed volume enthalpy. This will most often result in too low pressure, and is protected with an assert(p&GT;1000 Pa).</li>
-<li>The drum liquid level should not be too large, an assert is triggered when the condenser gets full.</li>
+<li>When the vessel holds more vapor than liquid by mass, the drain takes some of the vapor too: its enthalpy goes over from that of the liquid to the mean of the vessel. The run stops at a pressure below 1000 Pa. There is no message for an empty vessel.</li>
+<li>The run stops when the level reaches 99 % of the height of the shell.</li>
 </ul>
 <h4>Use</h4>
 <ul>

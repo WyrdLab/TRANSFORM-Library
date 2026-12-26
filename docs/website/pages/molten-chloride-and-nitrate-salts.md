@@ -63,7 +63,7 @@ checks:
   page: fluid-properties
 - kind: code
   what: "Molar mass of solar salt and of the newer data of NaCl-KCl-MgCl₂"
-  reference: "Sum over the composition, by hand"
+  reference: "From the composition, by mass for solar salt and by moles for the other, by hand"
   test: TRANSFORMTest.Media.Fluids.MolarMasses
   vars: ["unitTests.x[6]", "unitTests.x[7]"]
   page: fluid-properties
@@ -134,7 +134,7 @@ The functions, with $T$ in kelvin and $\vartheta$ in °C:
 ## Use
 
 - Redeclare the medium of every component of a circuit with the same package.
-- **Start values:** set the start temperatures of the components. The defaults are the reference temperatures. That of KCl-MgCl₂, 1150 K, is above the range of its data.
+- **Start values:** set the start temperatures of the components. The defaults, `T_default`, are the reference temperatures above and do not follow a `reference_T` that you change. That of KCl-MgCl₂, 1150 K, is above the range of its data.
 - **Closed circuit:** put an expansion tank or a pressure boundary into it. Between 290 and 565 °C solar salt expands by 10 %.
 - **Another temperature range:** set `reference_T` to the mean temperature, for example `LinearNaClKClMgCl2_30_20_50_pT_option2(reference_T=923.15)`. The heat capacity is then taken there. The density keeps its line only if `beta_const` is changed as well: it is the fall of the density per kelvin over the density at `reference_T`, here 0.5878/1591.9 = 3.692 · 10⁻⁴ 1/K.
 - **Storage tanks:** the same mass of salt needs a larger tank when it is hot, as the example shows. The stored heat follows from one heat capacity; it is within 2 % of the source for solar salt.

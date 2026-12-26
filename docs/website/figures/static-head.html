@@ -6,9 +6,9 @@
 const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),lg=Math.log10;
 const R=[998.251,995.696,992.267,988.09,983.254,977.823,971.847,965.364],M=[1001.56,797.336,652.987,546.87,466.425,403.925,354.381,314.439].map(x=>x*1e-6),D=.02,A=Math.PI*D*D/4,L=1,G=9.80665,dl=1.25e-3;
 // dp_MFLOW: mass flow rate from the friction pressure loss (>= 0)
-const flow=(dp,r,m)=>{if(dp<=0)return 0;const R1=(745*Math.E)**.97,R2=4000,l=dp*2*D**3*r/(L*m*m);let q=l/64;if(q>R1){q=-2*Math.sqrt(l)*lg(2.51/Math.sqrt(l)+.27*dl);if(q<R2){const x1=lg(64*R1),y1=lg(R1),a=dl/3.7+5.74/R2**.9,L2=.25*(R2/lg(a))**2,b=2.51/Math.sqrt(L2)+.27*dl,c=-2*Math.sqrt(L2)*lg(b),x2=lg(L2),y2=lg(c),d2=.5+2.51/Math.LN10/(c*b),h=x2-x1,s=(y2-y1)/h,c2=(3*s-2-d2)/h,c3=(1+d2-2*s)/(h*h),z=lg(l/(64*R1));q=R1*(l/(64*R1))**(1+z*(c2+z*c3))}}return A/D*m*q};
+const flow=(dp,r,m)=>{if(dp<=0)return 0;const R1=(745*Math.E)**.97,R2=4000,l=dp*2*D**3*r/(L*m*m);let q=l/64;if(q>R1){q=-2*Math.sqrt(l)*lg(2.51/Math.sqrt(l)+.27*dl);const L2=.25*(R2/lg(dl/3.7+5.74/R2**.9))**2;if(l<L2){const x1=lg(64*R1),y1=lg(R1),b=2.51/Math.sqrt(L2)+.27*dl,c=-2*Math.sqrt(L2)*lg(b),x2=lg(L2),y2=lg(c),d2=.5+2.51/Math.LN10/(c*b),h=x2-x1,s=(y2-y1)/h,c2=(3*s-2-d2)/h,c3=(1+d2-2*s)/(h*h),z=lg(l/(64*R1));q=R1*(l/(64*R1))**(1+z*(c2+z*c3))}}return A/D*m*q};
 const fric=(w,r,m)=>{let a=0,b=400;const t=Math.abs(w);for(let k=0;k<60;k++){const c=(a+b)/2;flow(c,r,m)<t?a=c:b=c}return Math.sign(w)*(a+b)/2};
-const up=(w,i)=>w>=0?fric(w,R[0],M[0])+G*R[0]:fric(w,R[i],M[i])+G*R[i],show=(w,i)=>w?up(w,i):G*(R[0]+R[i])/2,mean=(w,i)=>{const r=(R[0]+R[i])/2,m=(M[0]+M[i])/2;return fric(w,r,m)+G*r};window.staticHead={up,mean};
+const up=(w,i)=>w>=0?fric(w,R[0],M[0])+G*R[0]:fric(w,R[i],M[i])+G*R[i],show=(w,i)=>w?up(w,i):G*(R[0]+R[i])/2,mean=(w,i)=>{const r=(R[0]+R[i])/2,m=(M[0]+M[i])/2;return fric(w,r,m)+G*r};window.staticHead={up,mean,flow};
 const nf=x=>x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
 function draw(){const s=small.matches,W=s?360:760,H=s?300:330,l=s?58:70,r=W-14,t=14,b=H-46,X=w=>l+(w+.1)/.2*(r-l),Y=p=>b-(p-9300)/(9950-9300)*(b-t),v=$('sh');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');
  const i=+$('shT').value,w=+$('shM').value/1000;let o='';

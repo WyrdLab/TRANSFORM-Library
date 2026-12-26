@@ -57,10 +57,16 @@ checks:
   unit: Hz
   page: generators
 - kind: code
-  what: "Frequency of a `Grid` with a droop of 4 %, and power of a generator with inertia on it, from a start at 49 Hz"
+  what: "Frequency of a `Grid` with a droop of 4 %, with a generator with inertia on it, from a start at 49 Hz"
   reference: "Balance of the inertia, integrated outside Modelica"
   test: TRANSFORMTest.Electrical.Generator_Inertia
-  vars: ["unitTests.x[3]", "unitTests.x[2]"]
+  vars: ["unitTests.x[3]"]
+  page: generators
+- kind: code
+  what: "Power of this generator"
+  reference: "Balance of the inertia, integrated outside Modelica"
+  test: TRANSFORMTest.Electrical.Generator_Inertia
+  vars: ["unitTests.x[2]"]
   page: generators
 not_covered: |
   - Several generators with inertia on one `Grid`.

@@ -28,7 +28,7 @@ algorithm
     Documentation(info="<html>
 <p>Power <code>sign(x)*abs(x)^z</code> with a cubic in place of the power between <code>-deltax</code> and <code>deltax</code>, so that the slope at zero has a value, for example for a flow from a pressure difference that changes its sign.</p>
 <h4>Equations</h4>
-<pre>y = (C1 + C3*x^2)*x   for abs(x) &lt;= deltax
+<pre>y = (C1 + C3*x^2)*x   for abs(x) &lt;= deltax and z &lt;= 3
 C1 = (3 - z)/2*deltax^(z - 1)
 C3 = (z - 1)/2*deltax^(z - 3)</pre>
 <p>The cubic has the value and the slope of the power at <code>deltax</code>. <code>C1</code> is the slope at zero.</p>

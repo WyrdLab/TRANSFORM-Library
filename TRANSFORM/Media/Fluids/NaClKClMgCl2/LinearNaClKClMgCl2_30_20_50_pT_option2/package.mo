@@ -1,5 +1,5 @@
 within TRANSFORM.Media.Fluids.NaClKClMgCl2;
-package LinearNaClKClMgCl2_30_20_50_pT_option2 "NaClKClMgCl2 | NaCl-KCl-MgCl2 30%-20%-50% | Linear compressibility"
+package LinearNaClKClMgCl2_30_20_50_pT_option2 "NaClKClMgCl2 | NaCl-KCl-MgCl2 21.6%-40.9%-37.5% | Linear compressibility"
   import elem = TRANSFORM.PeriodicTable.Elements;
 // beta_const adjusted till density matched. kappa left alone
 // references are based on 800K

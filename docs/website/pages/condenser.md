@@ -62,10 +62,12 @@ checks:
   what: "Pressure and level of a lying `Condenserold` whose water rises from the hotwell into the shell"
   reference: Balances of mass and energy, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Condenserold_HotwellFills
-  result: "Pressure within 0.01 %, level within 0.2 mm."
+  result: "Pressure within 0.03 %, level within 0.3 mm."
+  note: "Two vessels, compared after 200 s."
   page: volume-energy-balance
 not_covered: |
   - Heat transfer to the coolant in `Condenser` and `Condenser2`. The same equations as in `Condenser2` are checked in `Condenserold`.
+  - `Condenser2` with `use_VaporMass = true`.
   - The pressure at the drain of `Condenser2`: its test runs in Dymola only.
   - The coefficient outside the tubes, which you give.
   - Steam that flows back out of the condenser, and `steamSpaceOutflow`.
@@ -98,7 +100,7 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 - $R_w$ is the thermal resistance of the tube wall.
 - $\Delta T$ is the difference between wall and coolant. In `Condenser` it is $T_w - T_{out}$, with the outlet temperature $T_{out}$ of the coolant. In `Condenser2` and `Condenserold` it is the logarithmic mean of $T_w - T_{in}$ and $T_w - T_{out}$.
 
-{{figure condenser-pressure | Pressure in the condenser of the example: 10 kg/s of steam, 1800 tubes of 5 m, cooling water at 20 °C. The last bar lets the wall temperature change along the tubes.}}
+{{figure condenser-pressure | Pressure in the condenser of the example: 10 kg/s of steam, 1800 tubes of 5 m, cooling water at 20 °C. The last bar lets the wall temperature change along the tubes, with the heat flow rate and the inner coefficient of `Condenser2`.}}
 
 ## Assumptions and limits
 
@@ -107,7 +109,7 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 - **No subcooling:** the condensate leaves at the boiling point. When the vessel holds more vapor than liquid by mass, the drain takes some of the vapor too.
 - **Level:** the tubes are taken as above the liquid. A level that rises over the tubes does not reduce the heat transfer.
 - **Coolant flow:** in `Condenser2` and `Condenserold` it has to stay different from zero.
-- **Empty or full:** `Condenser` and `Condenser2` stop the run with a message. `Condenserold` stops when it is full and below 1000 Pa, but not when it is empty.
+- **Empty or full:** `Condenser` and `Condenser2` stop the run with a message. `Condenserold` stops at a level of 99 % of the shell height and at a pressure below 1000 Pa. It has no stop when it is empty.
 
 ## Use
 
@@ -120,9 +122,9 @@ $$Q = \frac{T_s - T_w}{\frac{1}{\alpha_o A_o} + \frac{R_w}{2}} = \frac{\Delta T}
 
 ### Start
 
-- `energyDynamics = FixedInitial` starts at `p_start` and at `level_start`, counted from the bottom. By default the start is only a guess.
+- `energyDynamics = FixedInitial` starts at `p_start` and at `level_start`, counted from the bottom. By default the start is only a guess, but `Condenserold` starts at these values. If a boundary at the steam port holds the pressure, set `massDynamics = DynamicFreeInitial` too.
 - `T_start_wall` is the start temperature of the tubes. It holds exactly with `energyDynamicsWall = FixedInitial`. The start value of the coolant is 5 K lower unless you set `T_start_coolant`.
-- `Condenserold` counts `level_start` from the top of the hotwell: it is negative while the liquid stays in the hotwell.
+- `Condenserold` counts `level` and `level_start` from the top of the hotwell: they are negative while the liquid stays in the hotwell.
 
 ## Example
 

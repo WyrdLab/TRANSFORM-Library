@@ -17,7 +17,7 @@ algorithm
 open-area ratio) in a straight pipe, per Idelchik:</p>
 <blockquote><code>K = [1 + 0.707&middot;&radic;(1 - a) - a]&sup2; / a&sup2;</code></blockquote>
 <p>where <code>a</code> is the free-area ratio (open area / full pipe area), and <code>K</code> is referenced to the
-velocity head in the <b>full pipe</b> cross-section, i.e. used as <code>dp = K&middot;m_flow&sup2;/(2&rho;A_pipe&sup2;)</code>.
+velocity head in the <b>full pipe</b> cross-section, i.e. used as <code>dp = K&middot;m_flow&middot;|m_flow|/(2&rho;A_pipe&sup2;)</code>.
 The form encodes the vena-contracta contraction followed by sudden expansion; e.g. <code>a=0.5 &rarr; K&asymp;4.0</code>,
 <code>a=0.2 &rarr; K&asymp;51</code> (orifices are very lossy at small openings). For a thick (long-bore) orifice an
 additional bore-friction term would apply; this function is the thin-plate limit.</p>

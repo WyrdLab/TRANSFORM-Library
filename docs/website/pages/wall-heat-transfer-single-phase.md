@@ -92,7 +92,7 @@ references:
 | Always turbulent, with a factor and exponents of your own | `Nus_DittusBoelter_Simple` |
 | The same for a gas at a much hotter wall | `Nus_McCartyWolf_Simple` |
 
-The first class also exists in `DistributedPipe_1D`, for `GenericPipe` with one wall surface, kept for existing models. If the fluid can boil or condense, use the [boiling models](Alphas_TwoPhase_4Region.html).
+The first class also exists in `DistributedPipe_1D`, for `GenericPipe` with one wall surface, kept for existing models. It has no `states_wall`, no added resistance and no radiation. If the fluid can boil or condense, use the [boiling models](Alphas_TwoPhase_4Region.html).
 
 ## Equations
 

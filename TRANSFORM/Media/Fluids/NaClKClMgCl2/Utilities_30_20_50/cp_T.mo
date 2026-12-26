@@ -12,7 +12,7 @@ algorithm
     assert(false, "cp_T: option must be 1 or 2");
   end if;
   annotation (Documentation(info="<html>
-<p>Specific heat capacity of the salt NaCl-KCl-MgCl2 (30-20-50 mol %), from two sources, in J/(kg.K):</p>
+<p>Specific heat capacity of two NaCl-KCl-MgCl2 salts, option 1 with 30-20-50 mol % and option 2 with 21.6-40.9-37.5 mol %, in J/(kg.K):</p>
 <pre>option 1: cp = 0.24 cal/(g.K) = 1005
 option 2: cp = 1000*(1.284e-6*t^2 - 1.843e-3*t + 1.661)</pre>
 <h4>Assumptions and limits</h4>
@@ -20,7 +20,7 @@ option 2: cp = 1000*(1.284e-6*t^2 - 1.843e-3*t + 1.661)</pre>
 <li><code>t</code> is the temperature in degrees Celsius.</li>
 <li>Option 1 is a constant that is taken from [Petroski2009]. It was not compared with that paper.</li>
 <li>Option 2 is for 450 to 700 &deg;C, measured from 475 to 625 &deg;C [Zhao2020, Table 12].</li>
-<li>Option 2 was measured with 21.6-40.9-37.5 mol %, which is not the composition of option 1 [Zhao2020, Table 9].</li>
+<li>The composition of option 2 is that of the measurements [Zhao2020, Table 9]. Only the name of the package says 30-20-50.</li>
 <li><code>option</code> selects the source, 1 or 2. Another number stops the run.</li>
 </ul>
 <h4>References</h4>

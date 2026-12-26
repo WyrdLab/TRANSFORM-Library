@@ -119,7 +119,7 @@ algorithm
     end for;
   end for;
   annotation (Documentation(info="<html>
-<p>Precursor amounts and decay heat energy at the end of a given power history, to start a run after changes of power instead of from a steady state. Between two points of the history the power is linear, and the result is the exact solution for it.</p>
+<p>Precursor amounts and decay heat energy at the end of a given power history, to start a run after changes of power instead of from a steady state. Between two points of the history the fission power is linear, and the result is the exact solution for it.</p>
 <h4>Equations</h4>
 <pre>der(Cs) = alphas*Beta/Lambda*P - lambdas*Cs
 der(Es) = efs*P - lambdas_dh*Es</pre>

@@ -14,7 +14,7 @@ const chart=(id,o)=>{const s=small.matches,n=o.C.filter(c=>c.n).length,K=s?1:(o.
  h+=`<text x="${(l+r)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`+(o.yl?`<text class="m" x="${l}" y="${t-7}">${o.yl}</text>`:'');v.innerHTML=h};
 const spl=(p,n,x,d)=>x>=d?p:x<=-d?n:n+(p-n)*(1+Math.tanh(Math.tan(Math.PI/2*x/d)))/2;
 const lam=(R,P,z)=>cb(3.66**3+.7**3+(1.077*cb(R*P/z)-.7)**3);
-const tur=(R,P,z,e,D)=>{R=Math.max(2300,R);const i=1+z**(-2/3)/3,f=(1.8*lg(R)-1.5)**-2/8,g=2*e/(7.54*D),h=(-2*lg(g-5.02/R*lg(g+13/R)))**-2/8,k=12.7*(P**(2/3)-1);return spl(h*(R-1000)*P/(1+k*Math.sqrt(h))*i,f*R*P/(1+k*Math.sqrt(f))*i,e-1e-4,1e-5)};
+const tur=(R,P,z,e,D)=>{R=Math.max(2300,R);const i=1+z**(-2/3)/3,f=(1.8*lg(R)-1.5)**-2/8,g=2*e/(7.54*D),h=(-2*lg(g-5.02/R*lg(g+13/R)))**-2/8,k=12.7*(P**(2/3)-1);return spl(h*(R-1000)*P/Math.max(.45,1+k*Math.sqrt(h))*i,f*R*P/(1+k*Math.sqrt(f))*i,e-1e-4,1e-5)};
 const nu=(R,P,z,e,D)=>spl(tur(R,P,z,e,D),lam(R,P,z),R-6150,3850);window.nusseltRegimes={lam,tur,nu};let e=1.5e-6;
 function draw(){const P=10**+$('nrP').value,z=10**+$('nrX').value,D=.02;$('nrPO').textContent=nf(P);$('nrXO').textContent=nf(z);const top=nu(1e6,P,z,e,D)>4000?10000:nu(1e6,P,z,e,D)>1000?5000:3000;
  chart('nrv',{x:[100,1e6,1],y:[3,top,1],xt:[100,1e3,1e4,1e5,1e6],yt:[3,10,30,100,300,1000,3000,10000],xl:'Reynolds number',yl:'Nusselt number',band:[[2300,1e4,3,top]],k:3,C:[{f:x=>nu(x,P,z,e,D),c:'var(--model)',n:'Nu_Overall_...'},{f:x=>x>2300?lam(x,P,z):NaN,c:'var(--mute)',d:1,w:1.5,n:'Laminar, continued'},{f:x=>x<1e4?tur(x,P,z,e,D):NaN,c:'#dc2626',d:1,w:1.5,n:'Turbulent, continued'}]});

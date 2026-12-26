@@ -117,7 +117,7 @@ The color is row $1 + \lfloor (n - 1)\, s \rfloor$ of a table with $n$ colors (`
 | `min` larger than `max` | Bar and `SpatialPlot`: the picture is upside down. Color: the table runs from its last color to its first. `DynamicGraph` and the maps stop the run with a message. |
 | Both ends equal | Bar, `SpatialPlot` and color count as at the low end. `DynamicGraph` and the maps stop the run with a message. |
 | Logarithmic axis, value too small for a logarithm | The dot is far to the left of the picture, or far below it |
-| Logarithmic y-axis that starts at 0 | No logarithm. Give a start above 0. |
+| Logarithmic y-axis that starts at 0, or x-axis that starts at -1 or below | The run stops |
 | Before the start of the graph | The curve is empty |
 
 No equation of the model reads a display, so the others do not change a result. Whether a picture moves during a run, or only shows a result at a chosen time, depends on the tool.

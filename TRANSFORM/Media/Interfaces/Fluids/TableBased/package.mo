@@ -103,8 +103,8 @@ package TableBased "Incompressible medium properties based on tables"
     MM = MM_const;
     annotation(Documentation(info="<html>
 <p>
-Note that the inner energy neglects the pressure dependence, which is only
-true for an incompressible medium with d = constant. The neglected term is
+With enthalpyOfT = true, the default, enthalpy and inner energy neglect the pressure dependence, which is only
+true for an incompressible medium with d = constant. The neglected term of the inner energy is
 (p-reference_p)/rho*(T/rho)*(&part;rho /&part;T). This is very small for
 liquids due to proportionality to 1/d^2, but can be problematic for gases that are
 modeled incompressible.
@@ -115,7 +115,7 @@ properties is small, therefore a Boolean flag enthalpyOfT exists. If it is true,
 enumeration Choices.IndependentVariables is set to Choices.IndependentVariables.T otherwise
 it is set to Choices.IndependentVariables.pT.</p>
 <p>
-Enthalpy is never a function of T only (h = h(T) + (p-reference_p)/d), but the
+Enthalpy is never a function of T only (h = h(T) + (p-reference_p)/d*(1 + T/d*&part;d/&part;T)), but the
 error is also small and non-linear systems can be avoided. In particular,
 non-linear systems are small and local as opposed to large and over all volumes.
 </p>

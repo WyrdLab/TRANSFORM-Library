@@ -30,7 +30,7 @@ checks:
   vars: ["unitTests.x[6]"]
   page: lumped-solids
 - kind: code
-  what: "Heat flow through the insulation of a pipe whose conductivity rises with temperature, hot side 450 to 750 K: `SimpleWall_Cylinder`, the class of both layers"
+  what: "Heat flow through the insulation of a pipe whose conductivity rises linearly with temperature, hot side 450 to 750 K: `SimpleWall_Cylinder`, the class of both layers"
   reference: Integral of the conductivity over the temperature
   test: TRANSFORMTest.HeatAndMassTransfer.LumpedWall_ExposedState
   vars: ["unitTests.x[1]"]
@@ -56,7 +56,7 @@ $C$ is mass times heat capacity and $T_a$ the ambient temperature. $T_w$ is also
 ## Assumptions and limits
 
 - **One temperature per layer.** The steady heat loss is that of round layers. While it warms up, the insulation counts as if all of it had the temperature of its hot side.
-- **The conductivity of the insulation** is that at the mean of its two face temperatures.
+- **The conductivity of each layer** is that at the mean of its two face temperatures.
 - **Round shell.** For another shape, only wall and insulation much thinner than the radius give a right result.
 - **No heat along the shell,** and none through its ends, flanges or supports.
 - **Ambient:** one coefficient and one temperature for each volume. It holds radiation only if you include it in the coefficient.
@@ -81,7 +81,7 @@ TRANSFORM.HeatExchangers.Components.WallAndInsulationHX wall(
 connect(wall.port, exchanger.heatPorts_addShell[:, 1]);
 ```
 
-- **Set the thicknesses,** `ths_wall` and `ths_insulation`. The defaults are 1 mm and 0.1 m, of stainless steel 316 and glass fiber. Both must be above zero. The heat capacity of the default glass fiber is low, 234 J/(kg·K), and its source is not known: check it if the time to warm up matters.
+- **Set the thicknesses,** `ths_wall` and `ths_insulation`. The defaults are 1 mm and 0.1 m, of stainless steel 316 and glass fiber. Both must be above zero. The default glass fiber has a heat capacity of 960 J/(kg·K), other products have 660 to 1256: check it if the time to warm up matters.
 - **Set the ambient,** `Ts_ambient` and `alphas_ambient`. The defaults are 293.15 K and 10 W/(m²·K).
 - **Start:** set `T_wall_start`; it does not follow the exchanger, its default is 298.15 K, and the insulation takes the same. With `FixedInitial` for both dynamics the values are held, otherwise they are a proposal to the solver.
 - **Several exchangers:** the wall is that of one exchanger. With `nParallel` above 1, connect it through a `ParallelFlow` for each volume:

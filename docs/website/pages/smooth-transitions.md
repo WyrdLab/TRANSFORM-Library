@@ -168,7 +168,7 @@ The minimum is $-\max(-x_1, -x_2)$, so it lies below by the same amount.
 
 ### Power with a finite slope at zero
 
-`regExponent_cinterp` is $\operatorname{sign}(x) \lvert x \rvert^z$ outside $\pm \Delta x$. Inside it is a cubic with the same value and slope at $\pm \Delta x$:
+`regExponent_cinterp` is $\operatorname{sign}(x) \lvert x \rvert^z$ outside $\pm \Delta x$. Inside, for $z \le 3$, it is a cubic with the same value and slope at $\pm \Delta x$:
 
 $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z - 3}\, x^2\right) x$$
 
@@ -182,11 +182,11 @@ $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z -
 
 - **Both laws are calculated everywhere.** `neg` and `pos` need a finite value for every `x`, also far outside their own range.
 - **Laws that are far apart** at the middle of the change can make the result fall and rise again, although each law alone only rises.
-- **Widths must be greater than zero.** The functions do not check it. Only `regStep`, `spliceTanh` and the ending `splice` take 0 and then jump.
+- **Widths must be greater than zero.** The functions do not check it. Only `regStep`, `spliceTanh` and the ending `splice` take 0. The first two then jump, the last is the plain maximum or minimum.
 - **Constant inputs.** Keep `deltax` of the two powers and `z` constant in time: their derivatives leave them out.
 - **`smoothMax_exponential` is never exact:** at a distance of `dx` it is still 0.5 % of `dx` too high. `smoothMax_splice` lies below the larger value beside the crossing. The minimum has the same errors with the opposite sign.
 - **`spliceCosN` and `smoothing_cosN`** take `n` from 1 to 4; another value stops the run with a message. The first `n` derivatives are continuous.
-- **`regFun3`** needs `x1 < x2` and an `x` between them. It stops the run with a message when the two slopes have opposite signs. With slopes that both point against the direction from the first point to the second the curve goes beyond the two values, without a message.
+- **`regFun3`** needs `x1 < x2` and an `x` between them. Two equal values give a constant, whatever the slopes. It stops the run with a message when the two slopes have opposite signs. With slopes that both point against the direction from the first point to the second the curve goes beyond the two values, without a message.
 
 ## Use
 

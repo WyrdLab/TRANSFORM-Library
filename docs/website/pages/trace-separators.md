@@ -42,7 +42,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
   page: trace-substances
 - kind: code
-  what: "`TraceSeparator` without `port_sepFluid`: concentrations in the fluid and in the carrier"
+  what: "`TraceSeparator` without `port_sepFluid`: concentration of one substance in the fluid, and of another in the carrier"
   reference: "Balance of each substance, by hand"
   test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
@@ -88,7 +88,7 @@ Enthalpy and composition of each fluid do not change, and neither does the press
 - **`TraceSeparator`:** `iSep` lists the numbers of the substances to remove, in the order of `extraPropertiesNames` of `Medium`, each only once. `eta` and `iCar` have one entry for each of them; `iCar` holds the number the substance has in `Medium_carrier`. Two entries of `iCar` may be equal: the amounts are added.
 - **Set `iSep`.** The default is `{2,3}`. By default all of the listed substances are removed (`eta` = 1).
 - **Both media count amounts the same way.** If one counts atoms and the other moles, the amounts in the carrier are wrong.
-- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Keep it between zero and the flow that enters, also while the flow stops; outside this range a warning comes. If nothing is drawn off, set `use_port_sepFluid = false`: the port then disappears. A port that is shown must be connected.
+- **Fluid drawn off:** `m_flow_sepFluid` leaves at `port_sepFluid`, with the concentrations after the separation. Keep it between zero and the flow that enters, also while the flow stops; outside this range a warning comes. If nothing is drawn off, set `use_port_sepFluid = false`: the port then disappears. Connect a port that is shown to a part that holds a pressure.
 
 ## Example
 

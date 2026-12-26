@@ -47,7 +47,7 @@ equation
 <p>Splits a total power over volumes by constant shares: volume <code>i</code> gets <code>Q_shape[i]*Q_total</code>.</p>
 <h4>Use</h4>
 <ul>
-<li>The shares must add up to 1. With another sum the volumes together make more or less than the total power, and a warning says so.</li>
+<li>The shares must add up to 1. With another sum the volumes together make more or less than the total power. A warning says so from a difference of 0.001 on.</li>
 </ul>
 </html>"));
 end GenericPowerProfile;

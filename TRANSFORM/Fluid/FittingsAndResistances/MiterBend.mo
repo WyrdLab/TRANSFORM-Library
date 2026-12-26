@@ -28,9 +28,9 @@ equation
           fillPattern=FillPattern.Solid)}),
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>Loss of a round pipe that turns at one sharp joint. At 90&deg; it is about five times the loss of a smooth-walled bend with a radius of 1.5 diameters, <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Elbow\">Elbow</a>.</p>
+<p>Loss of a round pipe that turns at one sharp joint. At 90&deg; and a Reynolds number of 100 000 it is about five times the loss of a smooth-walled bend with a radius of 1.5 diameters, at 5000 three times, <a href=\"modelica://TRANSFORM.Fluid.FittingsAndResistances.Elbow\">Elbow</a>.</p>
 <h4>Equations</h4>
-<p><code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe and <code>K = 0.42*sin(angle/2) + 2.56*sin(angle/2)^3</code> [Rennels2012], valid to about 150&deg;.</p>
+<p><code>dp = K*m_flow*abs(m_flow)/(2*rho*A^2)</code>, with the flow area <code>A</code> of the pipe and <code>K = 0.42*sin(angle/2) + 2.56*sin(angle/2)^3</code> [Rennels2012], valid to about 150&deg;. The sign of <code>angle</code> does not matter.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>For turbulent flow: <code>K</code> does not depend on the Reynolds number.</li>

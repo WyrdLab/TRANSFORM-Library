@@ -14,9 +14,9 @@ model TurboPump_homologouscurves "Shaft-driven four-quadrant pump model with hom
     "Rated shaft torque";
   parameter SI.Efficiency eta_nominal = 0.8 "Rated efficiency";
   SItf.NonDim eta_actual
-    "Efficiency from pressure rise and shaft power, 0 at zero power, negative where they differ in sign";
+    "Hydraulic power V_flow_a*dp over shaft power, 0 at zero shaft power, negative where the two differ in sign";
   SItf.NonDim eta_curve
-    "Efficiency from the curves, 0 at zero shaft power, negative as eta_actual";
+    "The same from the curves, 0 at zero shaft power";
   SI.Angle a_tan "Angle atan2(v, alpha)";
   Integer region "Octant of the operating point";
 

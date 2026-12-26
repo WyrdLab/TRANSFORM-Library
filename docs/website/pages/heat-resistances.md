@@ -44,7 +44,7 @@ checks:
 not_covered: |
   - `Cylinder` and `Sphere` without a hole.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 3 and 5."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapters 3 and 5."}
 ---
 ## Choosing
 
@@ -89,12 +89,12 @@ $\lambda$ is the thermal conductivity.
 ## Use
 
 - **Conductivity that depends on the temperature:** give `lambda` as an expression with the mean of the two port temperatures, for example `lambda = 10 + 0.015*0.5*(wall.port_a.T + wall.port_b.T)` in a component named `wall`. For a conductivity that changes in proportion to the temperature this is exact, in a plane, a tube and a ball. With other laws it is close as long as the change across the wall is small.
-- **All values are inputs.** They can change during the run, for example a layer that grows.
+- **Sizes and properties are inputs.** They can change during the run, for example a layer that grows.
 - **`Contact`** needs `Rc_pp` in m²K/W, for 1 m². `Specified_Resistance` needs `R_val` in K/W, for the whole area.
 - **`SemiInfinitePlane`** has the surface at one port. Keep the other port at the temperature that the solid had at the start. The model counts the time from the time 0 of the run. For a step at another time `t_step` set `t = max(0, time - t_step) + 1e-3`. The added millisecond (`t_0` in the default) keeps the first heat flow finite.
 - **Several equal walls** side by side: multiply the area, or the length of a `Cylinder`, by their number.
 
-{{figure insulation-loss | Pipe with an outer radius of 10 mm at 100 °C in air at 20 °C. A `Cylinder` for the insulation and a `Convection` outside, in a row. Insulation also makes the outer surface larger, so a thin layer of a poor insulator around a thin pipe raises the loss.}}
+{{figure insulation-loss | Pipe at 500 K in air at 293 K. A `Cylinder` for the insulation and a `Convection` outside, in a row. Insulation also makes the outer surface larger, so a thin layer of a poor insulator around a thin pipe raises the loss.}}
 
 ## Example
 

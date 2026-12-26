@@ -110,7 +110,7 @@ $$Q = \frac{\lambda_i + \lambda_{i+1}}{2}\, A\, \frac{T_i - T_{i+1}}{l}$$
 
 $\lambda$ is the thermal conductivity, $A$ the area of the face between the nodes and $l$ their distance. At the inner face the wall gives its heat to the fluid through the film of the chosen `HeatTransfer` model.
 
-The two walls of `GenericPipe_withWallx2` may have a contact resistance $R_c$ (`Rc_pps`) for each unit of area. $A_1$ is the outer face of the inner wall:
+The two walls of `GenericPipe_withWallx2` may have a contact resistance $R_c$ (`Rc_pps` plus its change `dRc_pps`) for each unit of area. $A_1$ is the outer face of the inner wall:
 
 $$T_{wall,1} - T_{wall,2} = \frac{R_c\, Q}{A_1}$$
 
@@ -154,7 +154,8 @@ $C_{fluid}$ and $C_{wall}$ are the concentrations on the two sides of the face i
 
 - The error is smaller where the film or the outside limits the heat flow, because the wall is then only a part of the whole resistance.
 - With `Ideal`, and always in `GenericPipe_wWall_wTraceMass`, the first node lies in the middle of its ring. The error is then smaller and has the other sign.
-- `GenericPipe_withWallAndInsulation` has no nodes to choose. Its conductivity is that at the mean of the two face temperatures. The steady heat flow is exact for any thickness if the conductivity is constant or changes linearly with the temperature.
+- The first node of the second wall of `GenericPipe_withWallx2` always lies on its inner face. With a contact resistance in every volume, the last node of the inner wall lies on its outer face; with `Ideal` this is also so for a single node.
+- `GenericPipe_withWallAndInsulation` has no nodes to choose. Its conductivity is that at the mean of the two face temperatures. The steady heat flow is exact for any thickness if the conductivity is constant or changes linearly with the temperature. The heat `Q_gen` enters at the inner face of the wall.
 
 ### Inside and outside
 
@@ -194,5 +195,5 @@ After 200 s the water leaves at 32.0 °C. At that end the inner face of the tube
 
 ## Implementation
 
-- **Place of the nodes.** The first node lies on the inner face, so its temperature is the one that the film sees. This causes most of the error shown under [Radial nodes](#radial-nodes).
+- **Place of the nodes.** With a film coefficient the first node lies on the inner face, so its temperature is the one that the film sees. This causes most of the error shown under [Radial nodes](#radial-nodes).
 - **Method.** The walls use `ForwardDifference_1O`. The pipe models do not pass on the choice of another `ConductionModel`.

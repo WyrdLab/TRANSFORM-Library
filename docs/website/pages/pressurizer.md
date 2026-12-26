@@ -43,13 +43,13 @@ checks:
   unit: "%"
   page: gravity
 - kind: code
-  what: "Pressure of a saturated vessel at 70 bar that gives off 150 kg of steam in 100 s, and of one that gives off 600 kg of water"
+  what: "Pressure of a saturated vessel at 70 bar that gives off 150 kg of steam in 100 s, and of one that gives off 600 kg of water, both with `allowFlowReversal = false`"
   reference: Balances of mass and energy, solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Pressurizer_NoFlowReversal
   result: "61.012 and 68.153 bar, 61.012 and 68.154 bar by the balances."
   page: pressurizer-spray
 - kind: code
-  what: "Trace substance in liquid and vapor of all three models, with water, spray or steam that flows in or out"
+  what: "Trace substance in liquid and vapor of `Pressurizer_withWall`, in the vapor of `Pressurizer` after 100 s of steam flowing out, and in `Pressurizer_Simple`"
   reference: Mixing by hand, and balances solved outside Modelica
   test: TRANSFORMTest.Fluid.Volumes.Pressurizer_Trace
   result: "Within 0.05 %."
@@ -157,8 +157,8 @@ Every closure model has to be chosen. They are in `Fluid.Volumes.BaseClasses.Bas
 - **Heaters:** connect a heat source to `liquidHeater`.
 - **Closed ports:** leave `sprayPort` or `steamPort` open when it carries no flow.
 - **Defaults of the start** come from `inner TRANSFORM.Fluid.System system`. Set `p_start` and `Vfrac_liquid_start`, and `energyDynamics` and `massDynamics` to `FixedInitial`. Both regions then start at the boiling point.
-- **`Pressurizer_withWall`:** the wall starts at `T_wall_start`, the boiling point unless you set it. The steam port is `reliefPort`, and `heatTransfer_wall` is the outside of the wall.
-- **Trace substances** start at 0. Set `C_liquid_start` and `C_vapor_start`, in `Pressurizer_Simple` `C_start`.
+- **`Pressurizer_withWall`:** the wall starts at `T_wall_start`, the boiling point unless you set it, if nothing connected to it fixes its temperature. The steam port is `reliefPort`, and `heatTransfer_wall` is the outside of the wall.
+- **Trace substances** start at 0. Set `C_liquid_start` and `C_vapor_start`, in `Pressurizer_Simple` `C_start`, per kg of fluid.
 - **`Pressurizer_Simple`** has no closure models. Set `V_total`, `p_start` and the share of vapor `alphaV_start`, and give the heaters with `Q_heaters`.
 
 ## Example

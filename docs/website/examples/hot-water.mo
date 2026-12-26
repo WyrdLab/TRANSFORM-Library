@@ -1,6 +1,6 @@
 model CoreHeatup "Water of a pressurized water reactor takes up 200 kJ/kg from 565 K"
   package Linear = TRANSFORM.Media.Fluids.Water.LinearWaterHot_pT;
-  package Shifted = Linear (reference_T=582, beta_const=3.2e-3)
+  package Shifted = Linear (reference_T=582, beta_const=3.2e-3, kappa_const=3.16e-9)
     "Values taken at the mean temperature";
   package Full = Modelica.Media.Water.StandardWater;
   parameter Modelica.Units.SI.Pressure p=15.5e6;

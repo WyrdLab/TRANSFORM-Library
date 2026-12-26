@@ -55,7 +55,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: fluid-properties
 - kind: code
-  what: "`PartialLinearFluid`: derivatives of the density by temperature, pressure and enthalpy, and internal energy, for FLiNaK at 200 bar"
+  what: "`PartialLinearFluid`: internal energy, and derivatives of the density by temperature, pressure and enthalpy, for FLiNaK at 200 bar"
   reference: "Differences of the density equation, and h − p/ρ, outside Modelica"
   test: TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
@@ -187,7 +187,7 @@ The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompress
 | Functions of lithium | 455 to 1500 K | They go on without a message |
 
 - **`BaseProperties2Phase` above the critical pressure** has no saturated states. `x_abs` is 1 there. Do not use `x_th` and the saturated values, and check that your medium runs at such a pressure.
-- **The message comes from the components.** A function of a package that you call alone gives a number outside the range, without a message.
+- **The message comes from the components.** A property function that you call alone gives a number outside the range, without a message. Only `T_ph` and `T_ps` of `TableBased`, which search between `T_min` and `T_max`, stop there.
 - **Mixture of liquid and vapor:** `mu` and `lambda` are what the medium returns for that state, which is not a property of a real mixture. Use the values of the saturated states.
 - **Slip:** when the vapor is faster than the liquid, `d` is larger than the density that the medium gives for the same state.
 - **`PartialSimpleMedium_other` and natural circulation:** the density follows the temperature, so there is a driving pressure. It does not follow the pressure.
@@ -199,7 +199,7 @@ The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompress
 1. Take `PartialLinearFluid` first. It has pressure and temperature as state variables, and it works in pipes and volumes.
 2. Give the constants of the reference state, in the middle of your range of temperature, and the functions `dynamicViscosity` and `thermalConductivity`. Without them a pipe does not translate; the message says that the function is partial.
 3. Take $\beta$ from your data: $\beta = -(d\rho/dT)/\rho_0$. It sets the driving pressure of natural circulation.
-4. Take $\kappa$ from the velocity of sound of your liquid: $\kappa = \left(1/a^2 + \beta^2 T_0/c_p\right)/\rho_0$. Too small a value makes $c_v$ too small, even negative, and then a volume that is full of liquid and closed gives a wrong pressure rise.
+4. Take $\kappa$ from the velocity of sound of your liquid at $T_0$: $\kappa = \left(1/a^2 + \beta^2 T_0/c_p\right)/\rho_0$. Too small a value makes $c_v$ too small, even negative, and then a volume that is full of liquid and closed gives a wrong pressure rise.
 5. Set `T_default` inside your range. It is the default of the start temperature of components.
 6. Compare the properties with your data, as in the example, before you use the liquid in a circuit.
 

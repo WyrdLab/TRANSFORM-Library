@@ -69,7 +69,7 @@ checks:
   vars: ["unitTests.x[2]"]
   page: pump-energy-balance
 - kind: code
-  what: "Flow past the ends of the spline and table curves while the speed falls to zero, 15 and 20 m of head against the pump, 8 m with it and none. Flows up to 50 l/s"
+  what: "Flow past the ends of the spline and table curves while the speed falls to zero, 15 and 20 m of head against the pump, 8 m with it and none. Flows up to 30 l/s"
   reference: Straight line and flow resistance, calculated outside the library
   test: TRANSFORMTest.Fluid.Machines.Pump_FlowPastCurve
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
@@ -132,7 +132,7 @@ $$W = \frac{|\dot m|\, (p_b - p_a)}{\rho_a\, \eta} \qquad \text{or} \qquad W = n
 
 With `Trimmed` the exponent 5 becomes 3. All shaft power goes into the fluid: $h_b = h_a + W/\dot m$ in steady forward flow.
 
-Below 5 % of the nominal speed $W$ falls with the square of the speed. A pump at rest takes no power. In reverse flow below about `m_flow_small`, 1 % of the nominal flow, the $W$ that follows from an efficiency is negative, so that a pump on a shaft can stay at zero flow after a trip.
+Below 5 % of the nominal speed these powers are multiplied by $(n/0.05)^2$: a pump at rest takes no power. The $W$ that follows from an efficiency changes its sign smoothly in a reverse flow below twice `m_flow_small`, and is 0 at `m_flow_small` (1 % of the nominal flow). So a pump on a shaft can stay at zero flow after a trip.
 
 `Pump_Mechanical` gives one pump the torque $\tau = W/\omega$. Below 5 % of the nominal speed it falls to 0 with the speed, so that a shaft can start from rest.
 

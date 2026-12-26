@@ -20,7 +20,7 @@ algorithm
      - 1))*(1 + (dimension/x)^(2/3)/3);
   Xi_rough := (-2.0*Modelica.Math.log10(2*roughness/(7.54*dimension) - 5.02/Re_int*
     Modelica.Math.log10(2*roughness/(7.54*dimension) + 13/Re_int)))^(-2);
-  // For Pr >= 0.5, the range of the equation, the denominator stays above 0.45; at a low Pr on a very rough wall it would reach zero
+  // For Pr >= 0.5, the range of the equation, the denominator stays above 0.45 up to a relative roughness of 0.1; at a low Pr on a very rough wall it would reach zero
   Nu_rough := 0.125*Xi_rough*(Re_int - 1000)*Pr/max(0.45, 1 + 12.7*(0.125*Xi_rough)^0.5*(Pr^
     (2/3) - 1))*(1 + (dimension/x)^(2/3)/3);
   Nu := TRANSFORM.Math.spliceTanh(

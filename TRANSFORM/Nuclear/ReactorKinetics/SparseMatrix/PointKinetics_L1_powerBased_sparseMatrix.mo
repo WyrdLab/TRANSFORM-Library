@@ -169,7 +169,7 @@ initial equation
     elseif energyDynamics == Dynamics.SteadyStateInitial then
       der(Q_fission) = 0;
       assert(noEvent(Q_fission > (if Q_external > 0 then 0 else 1e-6*Q_nominal)),
-        "The reactor starts without power (Q_fission = " + String(Q_fission) + " W). SteadyStateInitial searches a steady power: without a neutron source (Q_external) this is zero, and with a source it is positive only for a negative reactivity. To start at Q_fission_start set energyDynamics = FixedInitial.",
+        "The reactor starts without power (Q_fission = " + String(Q_fission) + " W). SteadyStateInitial searches a steady power: without a neutron source (Q_external) this is zero unless the total reactivity is exactly zero, and with a source it is positive only for a negative reactivity. To start at Q_fission_start set energyDynamics = FixedInitial.",
         AssertionLevel.warning);
     end if;
   end if;

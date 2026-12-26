@@ -92,7 +92,7 @@ not_covered: |
   - More than two tube passes in a shell. By calculation outside Modelica, eight passes transfer 0.04 % less heat than two in the example of one shell pass.
   - Several shell passes with one stream reversed.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11, Tables 11.3 and 11.4, pages 689-690."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11, Tables 11.3 and 11.4, pages 689-690."}
 - {key: Cengel, text: "Y. A. Cengel. *Heat and Mass Transfer: A Practical Approach.* Chapter 11."}
 ---
 ## Choosing

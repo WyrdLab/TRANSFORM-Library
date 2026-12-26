@@ -122,7 +122,7 @@ Between the volumes $i$ and $i+1$, with the default `ForwardDifference_1O`:
 
 $$Q = \frac{\lambda_i + \lambda_{i+1}}{2}\, A\, \frac{T_i - T_{i+1}}{l}$$
 
-$\lambda$ is the thermal conductivity, $A$ the area of the face between the volumes and $l$ the distance between their nodes. A node is at the center of its volume. The node of an end volume with an exposed state is at the face. The [geometry](../ClosureRelations/Geometry/Models/Cylinder_1D_r.html) gives volumes, areas and distances.
+$\lambda$ is the thermal conductivity, $A$ the area of the face between the volumes and $l$ the distance between their nodes. A node is at the center of its volume. The node of an end volume with an exposed state is at the face, except in a closed ring and at the poles of a sphere. The [geometry](../ClosureRelations/Geometry/Models/Cylinder_1D_r.html) gives volumes, areas and distances.
 
 `ParabolicFlux` lets the heat flow vary inside a volume, and $T_i$ is then the average of the volume. A volume with an exposed state has the temperature of its face instead. In the steady state and with constant conductivity, `ParabolicFlux` is exact for a wall, tube or shell without a source, and for a solid rod or ball with uniform heating and no exposed state.
 
@@ -169,14 +169,14 @@ For a uniformly heated rod take `VolumetricHeatGeneration`. `TotalHeatGeneration
 
 ### Start values
 
-- Set `T_a1_start`, 25 °C by default for most materials. `T_b1_start` takes the same value unless you set it, and the sides of dimensions 2 and 3 take the mean of the two. Or give all values in `Ts_start`.
+- Set `T_a1_start`, 25 °C by default for most materials. `T_b1_start` takes the same value unless you set it, and the sides of dimensions 2 and 3 take the mean of the two. A volume where sides meet takes the mean of these sides. For another profile give all values in `Ts_start`.
 - `energyDynamics` leaves the start to the solver by default (`DynamicFreeInitial`). Take `FixedInitial` when the start temperatures must hold.
 
 ### Connections
 
 - The ports carry the heat of all parallel solids. An open port passes no heat.
 - A fixed temperature at a port with an exposed state gives that state two start values. With `FixedInitial` the run then does not start. Set `exposeState` of that port to false, or put a film resistance between them.
-- `Conduction_2D` and `Conduction_3D` have arrays of ports on each side. `adiabaticDims = {false, true}` stops the heat between volumes along the second dimension. Then set `exposeState_a2 = true` and `exposeState_b2 = true` and leave these ports open. A port without a state has no temperature there, and the model does not translate.
+- `Conduction_2D` and `Conduction_3D` have arrays of ports on each side. `adiabaticDims = {false, true}` stops the heat between volumes along the second dimension. Then set `exposeState_a2 = true` and `exposeState_b2 = true` and leave these ports open. A port without a state has no temperature there, and the model does not translate. This needs at least two volumes in that dimension; with one, leave `adiabaticDims` as it is, because open ports pass no heat.
 - `port_external` heats each volume directly, for example with the power of a [reactor model](../../Nuclear/ReactorKinetics/PointKinetics_L1_powerBased.html). `Conduction_3D` does not have it.
 
 ## Example

@@ -34,7 +34,7 @@ not_covered: |
   - The course of a transient.
   - The formulas for `CF` below in a test of the library. The example shows them at work.
 references:
-- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
+- {key: Incropera2007, text: "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007. Chapter 11."}
 ---
 ## Choosing
 

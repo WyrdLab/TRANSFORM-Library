@@ -80,7 +80,7 @@ checks:
   what: "Pressure that an `ExpansionTank` with `massDynamics = SteadyState` gives a closed, heated loop, and the water content of humid air in the three tanks with a free start"
   reference: Static head and resistance, and mixing, by hand
   test: TRANSFORMTest.Fluid.Volumes.Tanks_SteadyAndSpeciesStart
-  result: "Pressure within 0.02 %, water content within 0.01 %."
+  result: "After 60 s: pressure within 0.02 %, water content within 0.01 %."
   page: volume-energy-balance
 not_covered: |
   - Layers of different temperature in the liquid.
@@ -134,7 +134,7 @@ $$p_b = p_s + \rho g L, \qquad p_{port} = p_s + \rho g (L + \Delta z)$$
 
 - For a start at exactly `level_start` and `T_start`, set `massDynamics = FixedInitial`, in `DumpTank` `energyDynamics = FixedInitial`, and `p_start` equal to the surface pressure at the start. The default takes level and temperature as guesses.
 - **Tank connected directly to a component that holds a pressure,** such as a volume or a pipe end that exposes its state: set `massDynamics = DynamicFreeInitial` there and start the tank fixed. Otherwise the tank may take over the start pressure of the other component as its level.
-- **`ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`** hold their level and temperature, and with them the pressure at the port. Use this to give a closed loop its pressure. Mass and heat that enter and do not leave are lost, with a warning.
+- **`ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`** hold the mass and the energy of the liquid. At a constant surface pressure, level, temperature and the pressure at the port then stay the same. Use this to give a closed loop its pressure. Mass and heat that enter and do not leave are lost, with a warning.
 - `DumpTank` with `massDynamics = SteadyState` lets the same mass flow in and out. The level, and with it the mass in the tank, then follows from the pressure at `port_b`.
 
 ## Example

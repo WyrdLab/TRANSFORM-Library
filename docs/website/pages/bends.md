@@ -59,7 +59,7 @@ Both components use the velocity in the pipe. $\dot m$ is the mass flow, $\rho$ 
 
 $$\Delta p = K\, \frac{\dot m\, |\dot m|}{2\, \rho\, A^2}$$
 
-**Smooth bend.** $\alpha$ is the angle by which the flow turns (`angle`), $R$ the radius of the center line (`radius`), $D$ the inner diameter (`dimension`) and $f$ the friction factor of the pipe [Rennels2012]:
+**Smooth bend.** $\alpha$ is the angle by which the flow turns (`angle` without its sign), $R$ the radius of the center line (`radius`), $D$ the inner diameter (`dimension`) and $f$ the friction factor of the pipe [Rennels2012]:
 
 $$K = f\, \alpha\, \frac{R}{D} + (0.10 + 2.4\, f)\, \sin\frac{\alpha}{2} + \frac{6.6\, f \left( \sqrt{\sin(\alpha/2)} + \sin(\alpha/2) \right)}{(R/D)^{4 \alpha/\pi}}$$
 

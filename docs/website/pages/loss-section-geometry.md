@@ -49,7 +49,7 @@ checks:
   vars: ["unitTests.x[1]"]
   page: fitting-losses
 - kind: code
-  what: "Laminar and turbulent factor of a ring gap with diameters of 12 and 30 mm, the inner wall 7 mm off center to either side and at the center"
+  what: "Laminar and turbulent factor of a ring gap with diameters of 12 and 30 mm, the inner wall 7 mm off center to either side and 3.5 mm to one side"
   reference: Exact laminar factor and the corrections of the source [Idelchik2007], by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Annulus_OffCenter
   vars: ["unitTests.x[1]", "unitTests.x[2]"]
@@ -59,6 +59,12 @@ checks:
   reference: Sides of the section, by hand
   test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
   vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: fitting-losses
+- kind: code
+  what: "Turbulent factor of a triangle and of a sector of a circle, half angles of 80° and 90°"
+  reference: "Value read from the curve of the source [Idelchik2007]"
+  test: TRANSFORMTest.Fluid.FittingsAndResistances.PipeSections_Factors
+  vars: ["unitTests.x[2]", "unitTests.x[3]"]
   page: fitting-losses
 - kind: code
   what: "Laminar factor of a ring gap with diameters of 10 and 20 mm, the inner wall halfway off center"
@@ -73,8 +79,8 @@ checks:
   vars: ["unitTests.x[6]"]
   page: fitting-losses
 not_covered: |
-  - The laminar factor of a ring gap whose thin inner wall, below one tenth of the outer diameter, lies off center.
-  - The turbulent factors against a second source. The check of the slot takes the factor from the same table.
+  - The laminar factor of a ring gap whose inner wall is below one tenth of the outer one in diameter and lies off center.
+  - The turbulent factors against a second source. Their checks use the same source.
   - Measurements of any of the shapes.
 references:
 - {key: Idelchik2007, text: "I. E. Idelchik, A. S. Ginevskii. *Handbook of Hydraulic Resistance.* Begell House, 2007. Diagrams 2.6 to 2.8."}
@@ -114,7 +120,7 @@ $\bar{e}$ is the distance between the centers of the two walls, divided by the m
 
 - **Trapezoid:** the flatter the sides, the more the laminar factor is too high: by 13 % for a section about twice as wide as high, and by half for sides that slope by 11°. Give a factor of your own with `Generic` there.
 - **Sector:** the table ends at the half circle. A larger sector takes the factors of the half circle, without a message.
-- **Ring gap off center, turbulent:** the correction for the distance of the centers does not depend on `d0/d1`. With a thin inner wall, which hardly disturbs the flow, it is too low by up to 30 %.
+- **Ring gap off center, turbulent:** the correction for the distance of the centers does not depend on `d0/d1`. With an inner wall of small diameter, such as a wire, which hardly disturbs the flow, it is too low by up to 30 %.
 - The flow is developed: no allowance is made for the entrance of the pipe.
 
 ## Use

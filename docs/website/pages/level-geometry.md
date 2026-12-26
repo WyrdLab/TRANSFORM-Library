@@ -84,7 +84,7 @@ $$level\_meas = level - level\_0$$
 ## Assumptions and limits
 
 - **Flat ends.** A vessel with dished ends holds more than the cylinder. A longer cylinder can have the right volume, but the level and the wetted wall are then wrong where the liquid stands in the ends.
-- **Empty or full:** the run stops with a message when the level reaches the bottom or the vessel is too full.
+- **Empty or full:** the run stops with a message when there is more liquid than the vessel holds, and when the level falls below the bottom, in a lying vessel as soon as it reaches it.
 - **Tubes inside** take room from the vapor: the run stops when liquid and tubes together fill the vessel. They do not change the level. It is right as long as the liquid stays below them. The space for the vapor is `V_vapor` less `V_internals`.
 - **Level of liquid without bubbles.** The volume of vapor bubbles below the surface is not part of the level.
 
@@ -94,8 +94,8 @@ $$level\_meas = level - level\_0$$
 
 - **Set `length`:** its default is 0. `r_inner` is 1 m by default. The length is the height of an upright vessel.
 - **`orientation`** is `"Vertical"` or `"Horizontal"`.
-- **`level_start` of the vessel model** is counted from the bottom, like `level`. The vessel begins there with `energyDynamics = FixedInitial`, in `BoilerDrum` with `massDynamics = FixedInitial`. `level_meas` is zero in a vessel that is half full, unless `level_0` is set.
-- **Signal for a controller:** `level_meas_percentage` runs from 0 % at `level_meas_min` to 100 % at `level_meas_max`. By default these are the bottom and the top of the vessel. Other limits change only this value, not where the run stops. In a lying vessel this is not the share of the volume: at a quarter of the height it reads 25 %, with 19.6 % of the volume filled.
+- **`level_start` of the vessel model** is counted from the bottom, like `level`. Its default is `level_0`: set it if you change `level_0`. The vessel begins there with `energyDynamics = FixedInitial`, in `BoilerDrum` with `massDynamics = FixedInitial`. `level_meas` is zero in a vessel that is half full, unless `level_0` is set.
+- **Signal for a controller:** `level_meas_percentage` runs from 0 % at `level_meas_min` to 100 % at `level_meas_max`. By default these are the bottom and the top of the vessel. Give other limits as values of `level_meas`, counted from `level_0`. They change only this value, not where the run stops, and beyond them it goes below 0 % or above 100 %. In a lying vessel this is not the share of the volume: at a quarter of the height it reads 25 %, with 19.6 % of the volume filled.
 - **Wall:** `th_wall` is 0 by default, so the wall stores no heat. The flat ends have the same thickness.
 - **Areas for heat transfer** follow from the level: in a lying vessel the surface of the liquid is largest at half height, and shrinks to nothing at the bottom and the top.
 

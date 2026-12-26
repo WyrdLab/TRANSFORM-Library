@@ -42,7 +42,7 @@ Corner: crossArea = gap_PW^2 - pi*r^2/4,        perimeter = 2*gap_PW + pi*r/2
 </pre>
 <h4>Use</h4>
 <ul>
-<li>The pitch must be larger than the pin diameter, and <code>gap_PW</code>, from the pin center to the wall, larger than the radius.</li>
+<li>The pitch must not be smaller than the pin diameter (not used by <code>Corner</code>), and <code>gap_PW</code>, from the pin center to the wall, not smaller than the radius (not used by <code>Center</code>).</li>
 <li><code>channelType</code> fixes <code>nPins</code>. For a core of pins without ducts take <code>Center</code>, with the number of heated pins as <code>nParallel</code> of the core model.</li>
 </ul>
 </html>"));

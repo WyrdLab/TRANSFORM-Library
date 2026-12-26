@@ -5,7 +5,7 @@ kind: correlation
 summary: Two functions for laminar flow. One calculates the local Nusselt number in a round pipe at a distance from the point where heating or cooling starts. The other gives the value of developed flow in a rectangular duct.
 limit: A hydraulic diameter does not correct for the shape in laminar flow. At constant wall temperature the value is 3.66 in a round pipe and 7.54 between parallel plates.
 scope:
-  code: Ducts with three ratios of the sides, round pipe at 30 and 400 diameters
+  code: Ducts with several ratios of the sides, round pipe in both directions of flow
   validation: No measurement compared yet
 not_applicable:
   calculation: The functions evaluate formulas. Nothing is divided in space or time.
@@ -69,7 +69,7 @@ references:
 
 ### Round pipe
 
-With the Reynolds number $Re$, the Prandtl number $Pr$, the diameter $D$ and the distance $x$ from the start of heating [VDI2010], for constant wall temperature (T) and constant heat flux (H):
+With the magnitude $Re$ of the Reynolds number, the Prandtl number $Pr$, the diameter $D$ and the distance $x$ from the start of heating [VDI2010], for constant wall temperature (T) and constant heat flux (H):
 
 $$Nu_T = \left[3.66^3 + 0.7^3 + \left(1.077\left(Re\, Pr\, \frac{D}{x}\right)^{1/3} - 0.7\right)^3\right]^{1/3}$$
 
@@ -106,7 +106,7 @@ The length in $Nu$ is the hydraulic diameter, four times the cross section over 
 {{figure laminar-inlet | Local Nusselt number in a round pipe. The figure uses the equations of the function.}}
 
 - **Wall condition:** the default is constant wall temperature. Set `constantTwall = false` for a wall with a given heat flux, such as an electric heater around a pipe.
-- **Local value:** `Nu_Laminar_Local_Developed_Circular` belongs to the place `x`. In a model with segments, use the middle of each segment.
+- **Local value:** `Nu_Laminar_Local_Developed_Circular` belongs to the place `x`. In a model with segments, use the middle of each segment, counted from the start of heating in the direction of the flow.
 - **Long inlets:** in oil the final value is often not reached at all. A pipe model with a constant laminar Nusselt number then gives too little heat transfer.
 
 {{figure duct-shape | Developed laminar flow in a rectangular duct, both Nusselt numbers with the hydraulic diameter. The figure uses the equations of the function.}}

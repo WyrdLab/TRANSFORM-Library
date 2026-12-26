@@ -95,7 +95,7 @@ not_covered: |
 
 ## Equations
 
-A node stands for the material up to halfway to its neighbors. With the volume $V$, its mass $m$, the heat capacity $c_p$ and the heat source $q'''$:
+A node stands for the material up to halfway to its neighbors, with the `AxVolCentered` methods for its axial volume. With the volume $V$, its mass $m$, the heat capacity $c_p$ and the heat source $q'''$:
 
 $$m\, c_p \frac{dT}{dt} = \sum_{neighbors} \lambda\, A\, \frac{T_n - T}{\Delta} + q''' V + Q_{port}$$
 
@@ -132,7 +132,7 @@ The mass is the volume at the start times the density at the reference temperatu
 
 ### Convection
 
-Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. Without `Areas` the run stops with a message. `Convection_constantArea_2DCyl` calculates the areas from `r_inner`, `r_outer` and `length`, which are 1 m by default: a value left out gives a wrong area without a message. Its switches select the outer surface with `NodeCentered` nodes; `isVolCentered`, `isInner` and `isAxial` select the others.
+Give `Convection_FD` the area of each node, for example `Areas = rod.solutionMethod.A_outer`. Without `Areas` the run stops with a message. `Convection_constantArea_2DCyl` calculates the areas from `r_inner`, `r_outer` and `length`, which are 1 m by default: a value left out can give a wrong area without a message. Its switches select the outer surface with `NodeCentered` nodes; `isVolCentered`, `isInner` and `isAxial` select the others.
 
 ## Example
 

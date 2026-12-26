@@ -57,19 +57,19 @@ checks:
   unit: "%"
   page: reynolds-relation
 - kind: code
-  what: "Friction and static head between cold and warm water, 0.2 kg/s up to 0.16 kg/s down, `continuousFlowReversal = true`: all models but `Nominal_Linear`"
-  reference: Swamee-Jain, fully rough flow and the weight of the water, by hand
+  what: "Friction and static head between cold and warm water, 0.2 kg/s up to 0.16 kg/s down, `continuousFlowReversal = true`; friction alone in `SinglePhase_Developed_2Region_Simple`. All models but `Nominal_Linear`"
+  reference: Swamee-Jain, fully rough flow, the given Reynolds relation and the weight of the water, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd
   result: "Within 0.01 %"
   page: pipe-flow-models
 - kind: code
   what: "The same with the flow from the pressure drop, without `SinglePhase_Developed_2Region_Simple`"
-  reference: Colebrook, fully rough flow and the weight of the water, by hand
+  reference: Colebrook, fully rough flow, the given Reynolds relation and the weight of the water, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure
   result: "Within 0.02 % outside the join of the two directions"
   page: pipe-flow-models
 - kind: code
-  what: "Change of velocity, `use_I_flows = true`: air heated on its way through a pipe, both directions"
+  what: "Pressure drop from the change of velocity and a given loss coefficient, `use_I_flows = true`: air heated on its way through a pipe, both directions"
   reference: Momentum and energy balance of the whole pipe, by hand
   test: TRANSFORMTest.Fluid.Pipes.OpenEnds_MomentumFlux
   result: "21.4 and 15.0 kPa, within 0.1 %"
@@ -99,7 +99,7 @@ checks:
 not_covered: |
   - Friction alone against a measurement. In the two loops, bends, heat losses and buoyancy count as well.
   - `Nominal_Linear` against a hand calculation.
-  - Friction of a gas.
+  - The laws of friction with a gas.
 references:
 - {key: Colebrook1939, text: "C. F. Colebrook. *Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws.* Journal of the Institution of Civil Engineers 11, 133-156, 1939."}
 - {key: Swamee1976, text: "P. K. Swamee, A. K. Jain. *Explicit equations for pipe-flow problems.* Journal of the Hydraulics Division, ASCE 102(5), 657-664, 1976."}
@@ -125,7 +125,7 @@ A pipe is a row of volumes with a flow segment between neighbors. For the segmen
 
 $$p_i - p_{i+1} = \Delta p_f + \rho\, g\, \Delta z + \Delta p_K$$
 
-$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). A dynamic `momentumDynamics` adds the inertia of the fluid. `use_I_flows = true` adds the change of its velocity; it is the default where `momentumDynamics` is not `SteadyState`. Set `momentumDynamics = FixedInitial` with it: with a steady momentum balance the run can stop at the start.
+$\Delta p_f$ is friction, $\rho$ the density, $g$ gravity and $\Delta z$ the rise in height. $\Delta p_K$ comes from the loss coefficients `Ks_ab` and `Ks_ba`, whose equation is on the [page of the pipe](../../../../Pipes/GenericPipe_MultiTransferSurface.html#pressure). A dynamic `momentumDynamics` adds the inertia of the fluid. `use_I_flows = true` adds the change of its velocity; it is the default where `momentumDynamics` is not `SteadyState`. Set `momentumDynamics = FixedInitial` with it, and the flow at the start in `m_flow_a_start`, 0 by default: with a steady momentum balance the run can stop at the start.
 
 ### Friction
 
@@ -153,7 +153,7 @@ $L$ is the length of the segment, $D$ the hydraulic diameter, $A$ the cross sect
 | Reynolds number, laminar to turbulent | About 2000 to 4000 | In between, a smooth curve joins the two. It is not a prediction. |
 | Reynolds number, `SinglePhase_Turbulent_MSL` | High enough that friction depends on the roughness alone | Friction too low: by 18 % at 100 000 and by 3 % at 1 000 000, for a relative roughness of 0.0005. No warning. |
 | Roughness, `SinglePhase_Turbulent_MSL` | Above 0.1 nm | The run stops with a message |
-| `A` and `B` | Not negative | Warning. The run stops with a message where the loss coefficient of the flow is negative, and always with `from_dp = true`, also with `A` and `B` both 0 |
+| `A` and `B` | Not negative | Warning. The run stops with a message at the latest where the loss coefficient of the flow is negative, and always with `from_dp = true`, also with `A` and `B` both 0 |
 | `C` | Below 2 | The run stops with a message |
 
 - **Inlet.** The higher friction of flow that is not developed is not included.

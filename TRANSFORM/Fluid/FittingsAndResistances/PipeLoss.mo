@@ -99,7 +99,7 @@ equation
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>With the lighter fluid on top, near zero flow, <code>d</code> goes over from one density to the other. This happens below 0.3 % of the flow whose losses are as large as the difference between the static heads of the two arriving fluids (<code>m_flow_blend</code>).</li>
+<li>With the lighter fluid on top, near zero flow, <code>d</code> goes over from one density to the other. This happens below <code>m_flow_blend</code>: about 0.3 % of the flow whose losses are as large as the difference between the static heads of the two arriving fluids, plus 0.001 kg/s for each m2 of flow area.</li>
 <li>With the denser fluid on top, a pressure difference between the two static heads can drive a flow in either direction.</li>
 </ul>
 </html>"), Icon(coordinateSystem(preserveAspectRatio=false), graphics={

@@ -47,7 +47,7 @@ not_covered: |
 ---
 ## Choosing
 
-**For a new model take [`DiscritizedModels.Conduction_1D`](../Conduction_1D.html), `Conduction_2D` or `Conduction_3D`.** They use the same geometry models and add a choice of methods, several kinds of heat sources, rings, and a solid that moves. The classes of this page are for existing models.
+**For a new model take [`DiscritizedModels.Conduction_1D`](../Conduction_1D.html), `Conduction_2D` or `Conduction_3D`.** They use the same geometry models and add a choice of methods, several kinds of heat sources, and a solid that moves. The classes of this page are for existing models.
 
 | Case | Class |
 | --- | --- |
@@ -55,13 +55,13 @@ not_covered: |
 | Two dimensions divided | `Conduction_12D` |
 | Three dimensions divided | `Conduction_123D` |
 
-To replace one of them, change these names. Set `Ts_start` in both, because the newer models spread the start temperatures differently. With constant properties the results are then the same; otherwise they differ a little.
+To replace one of them, change these names. Set `Ts_start` in both, because the newer models spread the start temperatures differently. With constant properties the results are then the same. They differ where the conductivity does not follow a straight line over the temperature: the older models take it at the mean temperature of two volumes, the newer ones take the mean of both conductivities.
 
 | Here | In `DiscritizedModels.Conduction_1D` to `Conduction_3D` |
 | --- | --- |
 | Input `Q_gen` | `InternalHeatModel = GenericHeatGeneration` with `Q_gens` |
 | `Material`, stainless steel 316 by default | `Material` has no usable default. Set `Media.Solids.SS316` or your own |
-| `use_dim2 = false` in 2-D | `adiabaticDims = {false, true}`, `exposeState_a2 = true` and `exposeState_b2 = true`. In 3-D the array has three values |
+| `use_dim2 = false` in 2-D | `adiabaticDims = {false, true}`, `exposeState_a2 = true` and `exposeState_b2 = true`. With one volume in that dimension change nothing: open ports pass no heat. In 3-D the array has three values |
 | `use_HeatTransfer = true` and `heatPort_external` | `port_external`, always there in 1-D and 2-D |
 | `d`, `cp` and `lambda` given | A material with constant values from `Media.Solids.CustomSolids` |
 | `unitCell[i].T` | `materials[i].T` |
@@ -87,9 +87,9 @@ $\lambda$ is the conductivity at the mean of the two temperatures.
 ## Use
 
 - Connect a signal to every element of `Q_gen`, with zeros if there is no source.
-- Set `use_dim1`, `use_dim2` and `use_dim3` for the directions that conduct. A direction that is off has no ports.
+- In `Conduction_12D` and `Conduction_123D` set `use_dim1`, `use_dim2` and `use_dim3` for the directions that conduct. A direction that is off has no ports.
 - `use_Density`, `use_HeatCapacity` and `use_Lambda` replace a property of the material by `d`, `cp` or `lambda`. Their default is 1: give all values you switch on.
-- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, and `T_b1_start` if the other end differs. The ends of the other dimensions take the mean of the two. Or give all values in `Ts_start`. `energyDynamics = FixedInitial` holds them.
+- Every volume starts at the mean of the start temperatures of all ends. Set `T_a1_start`, and `T_b1_start` if the other end differs. The ends of the other dimensions take the mean of the two. Or give all values in `Ts_start`. By default they are a first guess for the solver; `energyDynamics = FixedInitial` holds them.
 
 ## Example
 

@@ -6,7 +6,7 @@ model ConstantTimeDelay "Constant time | Vapor mass in the liquid over tau"
 equation
   m_flow = medium2.x_abs*m/tau;
   annotation (Documentation(info="<html>
-<p>Bubbles that rise out of a liquid region: its vapor mass leaves within the time constant <code>tau</code>.</p>
+<p>Bubbles that rise out of a liquid region: its vapor mass leaves at a rate given by the time constant <code>tau</code>.</p>
 <h4>Equations</h4>
 <pre>m_flow = x*m/tau</pre>
 <p>with the steam quality <code>x</code> and the mass <code>m</code> of the region.</p>

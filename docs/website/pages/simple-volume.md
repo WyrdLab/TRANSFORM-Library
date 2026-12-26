@@ -111,7 +111,7 @@ $$p_a = p + \tfrac{1}{2} \rho g \Delta z, \qquad p_b = p - \tfrac{1}{2} \rho g \
 
 ## Use
 
-- **Size:** always set `V` in `Geometry`, or choose a shape there such as `Cylinder`. Without it the volume is zero: the model then stores nothing, and a warning says so.
+- **Size:** always set `V` in `Geometry`, or choose a shape there and set its sizes, such as `crossArea` and `length` of `Cylinder`. Without them the volume is zero: the model then stores nothing, and a warning says so.
 - **Height:** `dheight` is the height of `port_b` above `port_a`. In `SimpleVolume_1Port` the port is half of `dheight` below the middle; a negative value puts it at the top.
 - **Connections:** a port gives the pressure of the volume. Connect it to a component that gives a flow, such as a valve, a pump, or the end of a pipe with `exposeState` off. If two volumes are joined without a resistance, the pressures at the joined ports are equal, and the start pressures cannot both hold. A pressure boundary connected directly sets the pressure at that port.
 - **`MixingVolume`:** each connection takes one element of `port_a` or `port_b`. A graphical editor sets `nPorts_a` and `nPorts_b` when you connect; in text, set them yourself.
@@ -123,7 +123,7 @@ $$p_a = p + \tfrac{1}{2} \rho g \Delta z, \qquad p_b = p - \tfrac{1}{2} \rho g \
 | --- | --- |
 | `DynamicFreeInitial` (default) | `p_start` and `T_start` are guesses. A connected component may change them. |
 | `FixedInitial` | Exactly `p_start` and `T_start`; only `T_start` for a liquid of constant density. Fails if a connected component also fixes the pressure: then choose `massDynamics = DynamicFreeInitial`. |
-| `SteadyStateInitial` | The run starts in a steady state. |
+| `SteadyStateInitial` | Pressure and temperature (or enthalpy) of the volume do not change at the start. |
 
 - To start from an enthalpy, for example from boiling water, set `use_T_start = false` and `h_start`.
 - With `energyDynamics = SteadyState` and another `massDynamics` the volume still stores energy, because its mass can change. Only if both are `SteadyState` does it store nothing. `massDynamics = SteadyState` alone stops the run with a message, except for a liquid of constant density.

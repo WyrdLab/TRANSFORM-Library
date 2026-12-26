@@ -158,7 +158,7 @@ equation
 <ul>
 <li>With <code>set_m_flow=false</code>, <code>port_b</code> is at the pressure <code>p</code> and what is connected to it sets the flow, for example a pump. With <code>true</code> the drain takes what enters, and what is connected to it has to hold a pressure.</li>
 <li>The height of the liquid does not add to the pressure at <code>port_b</code>.</li>
-<li>With <code>set_m_flow=true</code> what enters is drained and the amount of liquid stays. With <code>set_m_flow=false</code> it follows from the flows, also with <code>massDynamics=SteadyState</code>. <code>SteadyStateInitial</code> starts at <code>V_liquid_start</code>, as <code>FixedInitial</code> does. The run stops when the vessel is full or empty.</li>
+<li>With <code>set_m_flow=true</code> what enters is drained and the amount of liquid stays. With <code>set_m_flow=false</code> it follows from the flows, also with <code>massDynamics=SteadyState</code>. <code>SteadyStateInitial</code> starts at <code>V_liquid_start</code>, as <code>FixedInitial</code> does. The run stops when the vessel is full or more is drained than it holds.</li>
 <li>Trace substances are mixed evenly over the liquid and the vapor.</li>
 <li>The default of <code>massDynamics</code> comes from a <code>Modelica.Fluid.System</code> named <code>system</code>, not from <code>systemTF</code>.</li>
 </ul>

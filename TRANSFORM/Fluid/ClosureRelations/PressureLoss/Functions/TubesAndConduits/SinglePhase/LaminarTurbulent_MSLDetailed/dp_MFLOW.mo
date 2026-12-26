@@ -88,7 +88,7 @@ algorithm
 Re = lambda2/64                                                        laminar
 Re = -2*sqrt(lambda2)*log10(2.51/sqrt(lambda2) + 0.27*roughness/D)     turbulent [Colebrook1939]
 M_FLOW = A*mu/D*Re, with the sign of dp</pre>
-<p><code>rho</code> and <code>mu</code> are the density and viscosity at the port the fluid comes from. Below <code>Re_turbulent</code> a cubic polynomial in the logarithms joins the two.</p>
+<p><code>rho</code> and <code>mu</code> are the density and viscosity at the port the fluid comes from. Below the loss that <code>dp_DP</code> gives at <code>Re_turbulent</code> a cubic polynomial in the logarithms joins the two.</p>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>It inverts <code>dp_DP</code> exactly in laminar flow only. The two use different equations for turbulent flow and different joins, so the flow differs by about 1 to 2 % in turbulent flow and by several percent near the transition.</li>

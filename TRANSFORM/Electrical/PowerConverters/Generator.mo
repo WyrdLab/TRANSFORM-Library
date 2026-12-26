@@ -83,7 +83,7 @@ equation
     Documentation(info="<html>
 <p>Synchronous generator between a shaft and an electrical port, whose frequency is proportional to the shaft speed. Connected to a component that sets the frequency, such as <a href=\"modelica://TRANSFORM.Electrical.Grid\">Grid</a>, it holds the shaft at the matching speed. <a href=\"modelica://TRANSFORM.Electrical.PowerConverters.Generator_Basic\">Generator_Basic</a> holds a fixed speed and has no electrical port.</p>
 <p>The frequency is <code>nPoles*omega_m/(2*pi)</code>, with <code>nPoles</code> the number of pole pairs: at 60 Hz a machine with 2 poles (<code>nPoles = 1</code>) turns at 3600 rpm, one with 4 poles (<code>nPoles = 2</code>) at 1800 rpm.</p>
-<p>If the grid drives the shaft, both powers are negative and the grid gives more than the shaft takes: <code>Q_elec = Q_mech/eta</code>. An efficiency of 0 gives no electrical power and needs a grid without droop.</p>
+<p>If the grid drives the shaft at a constant speed, both powers are negative and the grid gives more than the shaft takes: <code>Q_elec = Q_mech/eta</code>. An efficiency of 0 gives no electrical power and needs a grid without droop.</p>
 <h4>Start and inertia</h4>
 <p><code>momentumDynamics</code> chooses how the speed starts:</p>
 <ul>
@@ -92,7 +92,7 @@ equation
 <li><code>SteadyStateInitial</code>: the speed does not change at the start.</li>
 <li><code>SteadyState</code>: the inertia <code>J</code> is neglected all the time. The speed is then the one at which the powers of shaft, grid and load balance: that of the grid, or with a load alone the speed at which the shaft gives its power. A shaft of constant power and a load of constant power have no such speed.</li>
 </ul>
-<p>Where the grid fixes the frequency, it gives the start speed too: do not fix a speed with <code>fixed=true</code> there, neither <code>omega_m</code> nor that of a rotor on the shaft. At a load or a grid with droop, <code>omega_m(fixed=true)</code> fixes the start speed.</p>
+<p>Where the grid fixes the frequency, it gives the start speed too: do not fix a speed with <code>fixed=true</code> there, neither <code>omega_m</code> nor that of a rotor on the shaft. At a load or a grid with droop, and with an inertia, <code>omega_m(fixed=true)</code> fixes the start speed.</p>
 <h4>Use</h4>
 <ul>
 <li>Without a grid, connected to a load such as <a href=\"modelica://TRANSFORM.Electrical.Sources.PowerSource\">PowerSource</a>, the generator sets the frequency. Give it or its shaft an inertia, and a speed above zero at the start: at rest the torque is not defined.</li>

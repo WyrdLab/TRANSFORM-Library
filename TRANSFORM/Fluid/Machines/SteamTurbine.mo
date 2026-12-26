@@ -79,7 +79,7 @@ equation
 <li><code>Kt</code> is sized with the inlet density at <code>T_a_start</code>, or with <code>use_T_start = false</code> at <code>h_a_start</code>. For another nominal point set <code>T_nominal</code>, or <code>d_nominal</code> with <code>use_T_nominal = false</code>. A <code>T_nominal</code> on the liquid side makes <code>Kt</code>, and so the flow, far too small. With <code>use_T_start = false</code>, a <code>T_nominal</code> within 0.05 K of the temperature at <code>h_a_start</code> counts as that point, and <code>h_a_start</code> sets the density.</li>
 <li><code>m_flow_nominal</code> is the flow at the nominal pressures and the admission <code>partialArc_nominal</code>.</li>
 <li>The nominal pressures are the start pressures by default, so set <code>p_b_start</code> below <code>p_a_start</code>.</li>
-<li>For a start from rest set <code>omega_small</code> (Advanced tab) to the rated speed: the torque then falls in a straight line from twice the rated torque at rest, as in an ideal impulse stage. The default only keeps the torque finite, and it is then very large near rest.</li>
+<li>For a start from rest set <code>omega_small</code> (Advanced tab) to the rated speed: at constant flow the torque then falls in a straight line from twice the rated torque at rest, as in an ideal impulse stage. The default only keeps the torque finite, and it is then very large near rest.</li>
 </ul>
 <h4>References</h4>
 <p>[Cooke1985] Cooke, D. H. <i>On Prediction of Off-Design Multistage Turbine Pressures by Stodola's Ellipse</i>. Journal of Engineering for Gas Turbines and Power, 107(3), 596-606, 1985. doi:10.1115/1.3239778</p>

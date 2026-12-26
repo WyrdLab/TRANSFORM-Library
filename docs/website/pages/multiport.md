@@ -31,8 +31,8 @@ checks:
   vars: ["unitTests.x[8]"]
   page: fitting-losses
 - kind: code
-  what: "Pressure of a volume whose outlet is closed by a `MultiPort` without connections"
-  reference: Mass balance by hand
+  what: "Pressure of a volume that gets no flow and whose outlet is closed by a `MultiPort` without connections"
+  reference: Its start pressure, which must stay
   test: TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Wye_Angles
   vars: ["unitTests.x[5]"]
   page: fitting-losses
@@ -54,7 +54,7 @@ $h_j$ is the specific enthalpy of the fluid that arrives there; $\dot m$ is in k
 
 ## Assumptions and limits
 
-- **Opposed flows.** While fluid enters through some connections and leaves through others, the leaving fluid takes the state of the volume, but `port_a` carries only the net flow. The balance has an error. For water of 20 °C that enters with 2 kg/s, a second connection that takes 1.5 kg/s, and a volume at 60 °C, 251 kW appear from nowhere. A warning comes when the largest flow in and the largest flow out both reach $10^{-4}$ kg/s. Smaller ones give the same error without a warning.
+- **Opposed flows.** While fluid enters through some connections and leaves through others, the leaving fluid takes the state of the volume, but `port_a` carries only the net flow. The balance has an error. For water of 20 °C that enters with 2 kg/s, a second connection that takes 1.5 kg/s, and a volume at 60 °C, 251 kW appear from nowhere. A warning comes when the largest flow in and the largest flow out both reach $10^{-4}$ kg/s. Smaller ones break the balance too, without a warning.
 - **One connection** for each element of `ports_b`. A second one stops the run with a message.
 - **No connection.** With `nPorts_b = 0` the component closes the port: nothing flows.
 
