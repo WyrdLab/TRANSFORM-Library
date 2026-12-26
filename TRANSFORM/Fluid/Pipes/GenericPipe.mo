@@ -12,13 +12,8 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
     T_effective=sum(mediums.T .* ms/sum(ms)),
     T_max=max(mediums.T),
     xpos_norm=summary.xpos/sum(geometry.dlengths),
-    xpos=cat(
-        1,
-        {if exposeState_a then 0 else 0.5*geometry.dlengths[1]},
-        {sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 2:
-          nV - 1},
-        {if exposeState_b then sum(geometry.dlengths) else sum(geometry.dlengths)
-           - 0.5*geometry.dlengths[nV]})) "Convenience quantities for analysis and visualization"
+    xpos={if i == 1 and exposeState_a then 0 elseif i == nV and exposeState_b then sum(geometry.dlengths)
+         else sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 1:nV}) "Convenience quantities for analysis and visualization"
     annotation (Placement(transformation(extent={{80,-100},{100,-80}})));
   parameter Boolean allowFlowReversal = true
     "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"

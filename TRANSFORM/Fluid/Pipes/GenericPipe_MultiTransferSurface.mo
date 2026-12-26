@@ -10,12 +10,7 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     T_effective=sum(mediums.T .* ms/sum(ms)),
     T_max=max(mediums.T),
     xpos_norm=summary.xpos/sum(geometry.dlengths),
-    xpos=cat(
-        1,
-        {0.5*geometry.dlengths[1]},
-        {sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 2:
-          nV - 1},
-        {sum(geometry.dlengths) - 0.5*geometry.dlengths[nV]}))
+    xpos={sum(geometry.dlengths[1:i - 1]) + 0.5*geometry.dlengths[i] for i in 1:nV})
     "Convenience quantities for analysis and visualization"
     annotation (Placement(transformation(extent={{80,-100},{100,-80}})));
   parameter Boolean allowFlowReversal = true
