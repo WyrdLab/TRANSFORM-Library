@@ -2,10 +2,10 @@ within TRANSFORM.Media.Solids;
 package Beryllium "Pure natural Beryllium"
 //cp from Chase, M.W., Jr., NIST-JANAF Themochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data, Monograph 9, 1998, 1-1951.
 //https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440417&Units=SI&Mask=2#Thermo-Condensed
-//lambda from my imagination
+//lambda from IAEA-THPH (2008), Eq. 4.9
   extends TRANSFORM.Media.Interfaces.Solids.PartialSimpleAlloy(
     mediumName="Beryllium",
-    T_min=Modelica.Units.Conversions.from_degC(-273),
+    T_min=250,
     T_max=1560,
     MM_const=0.009012182);
   constant Modelica.Units.SI.Temperature trans=1527;
@@ -38,7 +38,8 @@ package Beryllium "Pure natural Beryllium"
   redeclare function extends thermalConductivity
     "Thermal conductivity"
   algorithm
-    lambda := 120;
+    // max(state.T, 0): the value at 0 K is held below it (see SS316).
+    lambda := 202.5 - 0.1723*max(state.T, 0) + 5.467e-5*max(state.T, 0)^2;
   end thermalConductivity;
 
   redeclare function extends specificHeatCapacityCp
@@ -57,12 +58,12 @@ package Beryllium "Pure natural Beryllium"
 <li><code>d = 1850</code> kg/m3</li>
 <li><code>cp = (A + B*t + C*t^2 + D*t^3 + E/t^2)/MM</code> [NIST]</li>
 <li><code>h = 1000*(A*t + B*t^2/2 + C*t^3/3 + D*t^4/4 - E/t + F)/MM</code> J/kg [NIST]</li>
-<li><code>lambda = 120</code> W/(m.K)</li>
+<li><code>lambda = 202.5 - 0.1723*T + 5.467e-5*T^2</code> W/(m.K), <code>T</code> in K [IAEA2008, Eq. 4.9]</li>
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The conductivity is an estimate without a source. Measured values fall with temperature: 146 W/(m.K) at 100 &deg;C, 102 at 500 &deg;C and 72 at 1000 &deg;C [IAEA2008, Eq. 4.9].</li>
-<li>The heat capacity is stated from 298 K. Below about 165 K the formula is negative, although the package starts near 0 K.</li>
+<li>Valid from 250 K. The heat capacity is stated from 298 K; at 200 K the formula is 23 % low, and below 165 K it is negative.</li>
+<li>Conductivity: for hot-pressed beryllium after 1000 h at 1300 K. It depends on the grade: at 300 K the source gives 156 W/(m.K) for this one, 182 for hot-pressed beryllium without this treatment, 200 for annealed beryllium of high purity and 97 for cold-pressed beryllium [IAEA2008, Table 4.12].</li>
 <li>At 1527 K beryllium changes its crystal structure. The heat this takes, 760 kJ/kg, is spread over 100 K to both sides of it in the enthalpy; the heat capacity does not contain it.</li>
 <li>Enthalpy: zero at 298.15 K, below 1427 K the integral of the heat capacity.</li>
 </ul>
