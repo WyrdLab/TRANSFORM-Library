@@ -561,6 +561,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   - Upgrade: a tank between two components that both set the flow, or in a closed loop in which every volume is `SteadyState`, has nothing left that sets its level and no longer translates or starts. Give the tank a dynamic mass balance there, for example `massDynamics = FixedInitial`.
   - `ExpansionTank_1Port` still holds level and temperature with `SteadyState`, as nothing flows through a tank with one port. It now warns when a flow or heat enters or leaves all the same.
   - Test: `TRANSFORMTest.Fluid.Volumes.Tanks_SteadyAndSpeciesStart`.
+- `Fluid.Volumes.BoilerDrum`: a riser flow drier than the steam separated from it gave more steam to the vapor than the risers bring and took the difference from the liquid: 5 kg/s of dry steam at 70 bar gave 5.26 kg/s to the vapor. Such a flow now joins the vapor as a whole. With `eta_sep = 0` the drum no longer stops with a division by zero. Wetter riser flows give the same results. Test: `TRANSFORMTest.Fluid.Volumes.BoilerDrum_DryRiserSteam`.
 
 ## [1.3.0] - 2026-11-18
 

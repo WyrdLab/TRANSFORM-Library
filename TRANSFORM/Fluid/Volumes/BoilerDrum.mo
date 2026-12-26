@@ -208,7 +208,8 @@ equation
     mediaProps_vapor.sat.Tsat);
   h_riserSepVap = mediaProps_vapor.h_lsat + x_abs_riserSep*(mediaProps_vapor.h_vsat
      - mediaProps_vapor.h_lsat);
-  x_abs_riserSep = 1 - (medium_vapor.d/medium_liquid.d)^eta_sep;
+  // Not drier than the riser flow itself. The limit above 0 is for eta_sep = 0 with a riser flow without steam.
+  x_abs_riserSep = smooth(0, noEvent(max(1 - (medium_vapor.d/medium_liquid.d)^eta_sep, max(x_abs_riser, Modelica.Constants.eps))));
   h_riser = actualStream(riserPort.h_outflow);
   x_abs_riser = smooth(0, if m_flow_riser >= 0 then (if h_riser >
     mediaProps_vapor.h_lsat then (h_riser - mediaProps_vapor.h_lsat)/(
@@ -265,14 +266,14 @@ equation
 <p>Boiler drum with a liquid and a vapor region that share one pressure but not one temperature. Wet steam separated from the riser flow joins the vapor, and the rest of that flow joins the liquid. <code>Pressurizer</code> is the two-region vessel with a surge line and spray.</p>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>The riser flow has to be wetter than the steam separated from it. If it is drier, more steam joins the vapor than the risers bring, and the difference is taken from the liquid.</li>
+<li>The steam separated from the riser flow has the quality <code>1 - (d_vapor/d_liquid)^eta_sep</code>. A riser flow drier than that joins the vapor as a whole.</li>
 <li>Species carried through the ports are ignored, so the medium has to be a single species.</li>
 <li>Trace substances move with the mass between the regions, also by evaporation and with the steam separated from the riser flow: a substance that stays in the liquid, such as boron, is carried into the vapor too.</li>
 <li><code>feedwaterPort</code> and <code>blowdownPort</code> are at the vapor pressure: the liquid head is not added there.</li>
 </ul>
 <h4>Use</h4>
 <ul>
-<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none; the start then fails, unless <code>energyDynamics=SteadyState</code> with another <code>massDynamics</code> leaves only the wall without storage.</li>
+<li>Give the wall a heat capacity with <code>d_wall</code>, <code>cp_wall</code> and the wall thickness of the geometry. The defaults give none, and the run then stops at the start, unless <code>energyDynamics=SteadyState</code> with another <code>massDynamics</code> leaves only the wall without storage.</li>
 </ul>
 </html>"));
 end BoilerDrum;
