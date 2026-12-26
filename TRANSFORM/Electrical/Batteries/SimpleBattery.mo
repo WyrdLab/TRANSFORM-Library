@@ -76,6 +76,9 @@ public
   TRANSFORM.Electrical.Interfaces.ElectricalPowerPort_Flow port "Electrical port"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
+  assert(capacity_max > capacity_min, "The battery is full at capacity_max = " + String(capacity_max) + " W.h, which must be above the energy at which it is empty, capacity_min = " + String(capacity_min) + " W.h.");
+  assert(capacityFrac_start >= -1e-6 and capacityFrac_start <= 1 + 1e-6, "The start energy of the battery, capacityFrac_start = " + String(capacityFrac_start) + ", is outside its limits. Set it from 0 (empty) to 1 (full).");
+  assert(chargePower_max >= 0 and dischargePower_max >= 0, "chargePower_max = " + String(chargePower_max) + " W and dischargePower_max = " + String(dischargePower_max) + " W are the largest powers of the battery: give both as positive numbers.");
   E = E_total.y;
   der(E) = W;
   f = port.f;
