@@ -42,7 +42,8 @@ protected
       1))/V_flow_secant "Slope of the line through the head at zero flow and at V_flow_secant";
   // Past the ends of the curve
   final parameter Integer n=size(V_flow_curve, 1) "Number of points";
-  final parameter Real k_res(unit="s2/m5")=max(Modelica.Constants.eps, abs(head_curve[n] - head_curve[1]))/max(
+  // A single point is a constant head at any flow: no resistance
+  final parameter Real k_res(unit="s2/m5")=if n < 2 then Modelica.Constants.eps else max(Modelica.Constants.eps, abs(head_curve[n] - head_curve[1]))/max(
     Modelica.Constants.eps, abs(V_flow_curve[1]*abs(V_flow_curve[1]) - V_flow_curve[n]*abs(V_flow_curve[n])))
     "Flow resistance of the pump: head = head_shutoff - k_res*V_flow^2 has the ends of the curve";
   SI.Length dhead_ends=TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Functions.headPastEnds(

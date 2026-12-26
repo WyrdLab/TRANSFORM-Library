@@ -8,14 +8,15 @@ function headPastEnds
   input Real k_res(unit="s2/m5") "Flow resistance of the pump, head/V_flow^2";
   output SI.Length dhead "Head to add: positive below V_flows[1], negative above V_flows[2]";
 algorithm
-  // The square starts with slope 0 at the flow slope/(2*k_res) past the end, so the head stays smooth
-  dhead := k_res*(max(0, V_flows[1] - V_flow - slopes[1]/(2*k_res))^2
+  // The square starts with slope 0 at the flow slope/(2*k_res) past the end, so the head stays smooth. Below the
+  // first point it starts no earlier than at zero flow: it is the resistance to reverse flow
+  dhead := k_res*(max(0, min(0, V_flows[1] - slopes[1]/(2*k_res)) - V_flow)^2
      - max(0, V_flow - V_flows[2] - slopes[2]/(2*k_res))^2);
   annotation (smoothOrder=1, Documentation(info="<html>
 <p>Head of a pump at a flow outside its curve, on top of the straight line that continues the curve: below the flow of the first point, where the flow reverses, or above that of the last.</p>
 <h4>Equations</h4>
 <pre>dh = slope*dV                          while dV &lt; slope/(2*k_res)
 dh = k_res*dV^2 + slope^2/(4*k_res)    beyond</pre>
-<p>Here <code>dV</code> is the flow past the end of the curve and <code>dh</code> the head past it. The function gives the difference between the second line and the first, which is <code>k_res*(dV - slope/(2*k_res))^2</code>. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. <code>flowPastEnds</code> is the same law for a curve that gives the flow.</p>
+<p>Here <code>dV</code> is the flow past the end of the curve and <code>dh</code> the head past it. Below a first point above zero flow the straight line goes on at least to zero flow. The function gives the difference between the second line and the first, which is <code>k_res*(dV - slope/(2*k_res))^2</code>. Far from the curve the head is <code>k_res*dV^2</code>, that of a flow resistance, whatever the speed. <code>flowPastEnds</code> is the same law for a curve that gives the flow.</p>
 </html>"));
 end headPastEnds;
