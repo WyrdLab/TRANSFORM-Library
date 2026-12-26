@@ -25,6 +25,8 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
   parameter Real nParallel=1 "# of parallel components";
   //extends TRANSFORM.Fluid.Pipes.ClosureModels.Geometry.PipeIcons(final figure=geometry.figure);
   extends BaseClasses.PartialDistributedVolume(
+    final ds_slip=flowModel.ds_slip,
+    final us_slip=flowModel.us_slip,
     final Vs=geometry.Vs,
     final nV= geometry.nV,
     ps_start=linspace_1D(
@@ -122,6 +124,10 @@ model GenericPipe_MultiTransferSurface "Pipe model in nV volumes with any number
     final states=statesFM,
     final vs=vsFM,
     final ds_flux=dsFM_flux,
+    final nHeld=if use_slipMass then nV else 0,
+    final ps_held={mediums[i].p for i in 1:(if use_slipMass then nV else 0)},
+    final hs_held={mediums[i].h for i in 1:(if use_slipMass then nV else 0)},
+    final ds_held={mediums[i].d for i in 1:(if use_slipMass then nV else 0)},
     final Fs_side=Fs_sideFM,
     final dps_start=dps_start,
     final m_flows_start=m_flowsFM_start,
