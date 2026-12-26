@@ -130,7 +130,7 @@ $\bar{e}$ is the distance between the centers of the two walls, divided by the m
 - **Ellipse:** `a0` and `b0` are **half** the axes. Either may be the longer one. The sides of a rectangle, too, may be given in either order.
 - **Triangle:** `beta` is **half** the angle between the equal sides. In `CircleSector`, `theta` is the whole angle.
 - **Trapezoid:** `theta1` and `theta2` are the angles at the long side `a2`. Leave them out for a section with equal sides. With `theta1` alone, `theta2` follows from `a1`, `a2` and `h`. A warning says so if both are given and do not fit the other sizes.
-- **Annulus:** `d0` and `d1` are diameters. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`. The run stops with a message if `e_abs` is larger than the mean gap, $(d_1 - d_0)/2$, where the walls would cut each other.
+- **Annulus:** `d0` and `d1` are the diameters of the inner and the outer wall. The run stops with a message if `d0` is not smaller than `d1`. Give the distance of the centers as `e_abs`, or with `use_e_abs = false` as the share `e_rel`. It also stops if `e_abs` is larger than the mean gap, $(d_1 - d_0)/2$, where the walls would cut each other.
 - **Circle with an area and a perimeter:** set `use_Dimension = false`. Both factors stay 1 unless you give them.
 - **Generic:** give `dimension`, `crossArea` and `perimeter`. Calculate `dimension` as $4A/P$ yourself: it is 10 mm by default and goes into the friction. With `dimension` and `perimeter` alone the area is that of a circle, and a warning says so.
 - `dlength` is the length, `angle` or `dheight` the rise from `port_a` to `port_b`, and `roughness` 0.025 mm by default. The rise adds the weight of the fluid to the pressure difference.

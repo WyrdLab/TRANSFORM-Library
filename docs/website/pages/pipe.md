@@ -205,7 +205,7 @@ Set `use_HeatTransfer = true` and choose `HeatTransfer`:
 | Flow driven by heat, or flow that stops and turns around | the same models with `useUpstreamScheme = false` |
 | Bends, valves and other losses in the pipe | either, with the loss coefficients `Ks_ab` and `Ks_ba` |
 
-- **Slip ratio other than 1** in the two-phase model: also set `use_slipMass = true` (Advanced tab) in the pipe. The volumes then hold the mass and energy that go with the slip. Without it they hold those of a mixture at one velocity.
+- **Slip ratio other than 1** in the two-phase model: also set `use_slipMass = true` (Advanced tab) in the pipe. The volumes then hold the mass and energy that go with the slip. Without it they hold those of a mixture at one velocity, and a warning says so.
 - **`use_I_flows = true`:** set `momentumDynamics = FixedInitial`, or the run can stop in the first moments. The [two-phase flow models](../ClosureRelations/PressureLoss/Models/DistributedPipe_1D/TwoPhase_Developed_2Region_NumStable.html#heated-and-cooled-pipes) explain why.
 
 ### Start

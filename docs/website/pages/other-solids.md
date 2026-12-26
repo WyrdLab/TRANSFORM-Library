@@ -172,7 +172,7 @@ For fluids that flow take a package from `Media.Fluids` or `Media.IdealGases`.
 | Class | $c_p$ in J/(kg·K) |
 | --- | --- |
 | `Rhenium` | $126.6 + 24.33\,t$ |
-| `Beryllium` [NIST] | $(21.207 + 5.688\,t + 0.968\,t^2 - 0.00175\,t^3 - 0.5875/t^2)/0.009012$ below 1427 K |
+| `Beryllium` [NIST] | $(21.207 + 5.688\,t + 0.968\,t^2 - 0.00175\,t^3 - 0.5875/t^2)/0.009012$ below 1494 K; for the change of structure above, see below |
 | `OFHC_RRR200` | $324.7\,E(257.4/T) + 65.91\,E(118.4/T) + 55.75\,t$, with $E(y) = y^2 e^y/(e^y-1)^2$ |
 | `Graphite_0` to `Graphite_4` | $-144.0 + 3667.7\,t - 2200\,t^2 + 462.5\,t^3$ |
 | `Alumina` | $1117 + 0.14\,\vartheta - 411\, e^{-0.006\,\vartheta}$ |
@@ -193,7 +193,7 @@ For fluids that flow take a package from `Media.Fluids` or `Media.IdealGases`.
 | `FiberGlassGeneric` | $0.002866 + 0.1030\,t$ |
 | `Helium` | $0.0333 + 0.4356\,t - 0.1286\,t^2 + 0.01924\,t^3$, fitted to [IAEA2008] |
 
-The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is the integral of the heat capacity, zero at 25 °C. That of `Beryllium` also contains the heat of its change of structure.
+The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is the integral of the heat capacity, zero at 25 °C. For `Beryllium` both contain the heat of its change of structure.
 
 {{curves | Properties of the materials of this page, calculated with the library over the full range that each package accepts. The conductivities reach from insulation to cold metals, so read the values of the chosen material below the curves.}}
 
@@ -216,7 +216,7 @@ The density of `Helium` is $48.13/T$, the ideal gas at 1 bar. The enthalpy is th
 
 - **Outside the accepted range** the divided solids and the walls made of them stop with a message. `Cylinder_FD` and the fuel rods made of it go on with a warning. A function that you call alone does not check the range. Between the end of the data and the end of the accepted range no class gives a message. Melting is not included.
 - **Grade of beryllium.** The conductivity is that of hot-pressed beryllium after 1000 h at 1300 K, 156 W/(m·K) at 300 K. The source has 182 without this treatment, 200 for annealed beryllium of high purity and 97 for cold-pressed beryllium [IAEA2008].
-- **Change of structure of beryllium at 1527 K.** The enthalpy contains its heat, 760 kJ/kg, spread over 100 K to both sides. The heat capacity does not contain it.
+- **Change of structure of beryllium at 1527 K.** It takes up 760 kJ/kg. This heat is spread over 33 K to both sides, in the enthalpy and in the heat capacity, which rises to 21 500 J/(kg·K) at 1527 K. At 1560 K, where beryllium melts, all of it is taken up.
 - **Graphite.** Irradiation changes only the conductivity here. The temperature of the irradiation is not known.
 - **Insulation in a transient.** The heat capacity of glass fiber products lies between 660 and 1256 J/(kg·K) [NCEL1983] [IAEA2008]. It changes how fast the insulation warms up, not the steady heat loss.
 - **`Helium` in a gap** passes heat by conduction only: no radiation, no contact, no jump of temperature at the walls, no fission gas. Its conductivity depends little on pressure; the density belongs to 1 bar.

@@ -18,7 +18,7 @@ summary: This group holds vessels that store fluid and energy, from a mixed volu
 | Boiler with risers and downcomers | [`BoilerDrum`](../Fluid/Volumes/BoilerDrum.html) | Has a port for each of them |
 | Steam that heats feedwater in a vessel | [`Deaerator`](../Fluid/Volumes/Deaerator.html) | Water leaves at the boiling point |
 | Condenser, pressure known | [`IdealCondenser`](../Fluid/Volumes/IdealCondenser.html) | Condenses all steam at that pressure |
-| Condenser, pressure wanted | [`Condenser2`](../Fluid/Volumes/Condenser.html), `Condenser` | You give `alphaInt_WExt`, steam to tube. `Condenser` if the coolant can stop |
+| Condenser, pressure wanted | [`Condenser2`](../Fluid/Volumes/Condenser.html), `Condenser` | You give `alphaInt_WExt`, steam to tube. `Condenser` if the heat stored in the coolant matters |
 | Separator in a steam line | [`MoistureSeparator`](../Fluid/Volumes/Separator.html) | You give the efficiency; start with wet steam |
 | Storage with hot liquid above cold | [`Thermocline`](../Fluid/Volumes/Thermocline.html) | Two zones with a sharp boundary |
 

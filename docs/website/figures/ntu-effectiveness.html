@@ -6,8 +6,7 @@
 const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
 const E=Math.exp,one=(N,r)=>{const S=Math.sqrt(1+r*r),e=E(-N*S);return 2*(1-e)/((1+r)*(1-e)+S*(1+e))},shells=(N,r,n)=>{const e=one(N/n,r);return r<1-1e-6?((1-e*r)**n-(1-e)**n)/((1-e*r)**n-r*(1-e)**n):n*e/(1+(n-1)*e)};
 const form=[(N,r)=>r<1-1e-6?(1-E(-N*(1-r)))/(1-r*E(-N*(1-r))):N/(1+N),(N,r)=>(1-E(-N*(1+r)))/(1+r),one,(N,r)=>shells(N,r,2),(N,r)=>1-E(N**.22/r*(E(-r*N**.78)-1)),(N,r)=>(1-E(-r*(1-E(-N))))/r,(N,r)=>1-E(-(1-E(-r*N))/r)];
-// goes over to 1 - exp(-NTU) below a ratio of 0.01, as the class does
-const eff=(k,N,r)=>{const m=form[k](N,k>3?Math.max(r,1e-6):r),d=.01;if(r>=d)return m;const l=1-E(-N);return l+(m-l)*(1+Math.tanh(Math.tan(Math.PI/2*r/d)))/2};window.ntuEffectiveness=eff;
+const eff=(k,N,r)=>form[k](N,k>3?Math.max(r,1e-6):r); window.ntuEffectiveness=eff;
 function draw(){const k=+$('neA').value,N=+$('neN').value,r=+$('neR').value,s=box('nev',300,290),W=s?360:760,H=s?238:250,L=s?44:52,X=n=>(L+n/5*(W-L-14)).toFixed(1),Y=e=>(H-e*(H-26)).toFixed(1);
  let o='';for(const e of[0,.25,.5,.75,1])o+=`<path d="M${L} ${Y(e)}H${W-14}" stroke="var(--rule)"/><text x="${L-6}" y="${+Y(e)+5}" text-anchor="end">${e}</text>`;
  for(let n=0;n<=5;n++)o+=`<text x="${X(n)}" y="${H+20}" text-anchor="middle">${n}</text>`;

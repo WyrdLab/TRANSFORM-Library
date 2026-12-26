@@ -41,7 +41,7 @@ checks:
   vars: ["unitTests.x[12]", "unitTests.x[13]"]
   page: area-shares
 - kind: code
-  what: "Number of real roots while the roots grow from $10^{-5}$ to 794: one, two equal, three, three with two of them 0.0017 of their size apart, and one beside a complex pair with imaginary parts of $10^{-6}$ of its size (`nRoots`)"
+  what: "Number of real roots while the roots grow from $10^{-5}$ to 794: one, two equal, three, three with two of them $10^{-6}$ of their size apart, and one beside a complex pair with imaginary parts of $10^{-6}$ of its size (`nRoots`)"
   reference: "Factored equations, by hand"
   test: TRANSFORMTest.Math.Digamma_Roots
   vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]

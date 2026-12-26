@@ -70,6 +70,7 @@ $n_k$ is the number of atoms of element $k$ in the formula, $M_k$ its molar mass
 | --- | --- |
 | Elements without a standard atomic weight: Tc, Pm, Po to Ac, and Np to Cn | The functions stop with a message. In the table and in the records, `MM` is the placeholder 999 kg/mol. |
 | Parentheses, charges, or numbers that are not whole, as in `Ca(OH)2` or `UO2.02` | Stop with a message |
+| A number after a space, as in `CaSO4 2H2O` | Stop with a message. Spaces between elements are allowed, as in `Li2 BeF4`. |
 | Isotopes | `D` and `T` stop with a message. `U235` is read as 235 atoms of uranium, without a message. |
 | Mole fractions that do not add up to 1 within 10<sup>-10</sup> | Stop with a message. So does a negative fraction. |
 | An empty formula, or the number 0 after an element | Counts as no atom, without a message |
@@ -77,7 +78,7 @@ $n_k$ is the number of atoms of element $k$ in the formula, $M_k$ its molar mass
 
 ## Use
 
-- **Write the formula as in print,** with upper and lower case letters: `CO` is carbon monoxide, `Co` is cobalt. Write `CaO2H2` for calcium hydroxide.
+- **Write the formula as in print,** with upper and lower case letters: `CO` is carbon monoxide, `Co` is cobalt. Write `CaO2H2` for calcium hydroxide and `CaSO4H4O2` for gypsum, CaSO₄·2H₂O.
 - **Mole fractions:** write thirds as `{2/3, 1/3}`, or divide by the sum. Rounded values such as 0.667 and 0.333 add up to 1, but 0.67 and 0.34 do not.
 - **Mass fractions** do not belong into `x_i`. Convert them first: $x_i = (w_i/M_i)/\sum_j (w_j/M_j)$.
 - **A single element** needs no function call: `TRANSFORM.PeriodicTable.Elements.U.MM`.

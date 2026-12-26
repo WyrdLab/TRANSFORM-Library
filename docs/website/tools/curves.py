@@ -11,7 +11,7 @@ F={'DOWTHERM.LinearDOWTHERM_A_95C':(15+C,300+C,1e6),'EthyleneGlycol.LinearEthyle
  'FLiBe.ConstantPropertyLiquidFLiBe':(850,1050,1e5),'NaFNaBF4.ConstantPropertyLiquidNaFNaBF4':(658,1100,1e5),'PbLi.ConstantPropertyLiquidPbLi':(508,1000,1e5),'Sodium.ConstantPropertyLiquidSodium':(371,1150,1e5),
  'Sodium.Sodium_Incompressible':(371,1150,1e5),'Sodium.Sodium_simpleLinear':(371,1150,1e5),'Therminol_66.TableBasedTherminol66':(0+C,380+C,1e6),'Incompressible.EngineOilUnused':(260,400,1e5)}
 L=[c for c,(k,_) in plan.library().items() if k=='package']; S=[c for c in L if c.startswith('Media.Solids.')]
-T=tempfile.mkdtemp(dir=os.path.expanduser('~/.cache')); N=121; body=''; names={}
+T=tempfile.mkdtemp(dir=os.path.expanduser('~/.cache')); N=1201; body=''; names={}
 for i,c in enumerate(S+['Media.Fluids.'+f for f in F]):
     v=f'm{i}'; names[v]=c; M='TRANSFORM.'+c; solid=c in S; lo,hi,p=(f'{M}.T_min',f'{M}.T_max',0) if solid else F[c[13:]]
     if solid and re.search(r'T_max',open(plan.path(c)).read()) is None: lo,hi=273.15,1273.15
@@ -24,6 +24,16 @@ if not os.path.exists(T+'/A_res.csv'): raise SystemExit(o[-4000:])
 R=list(csv.reader(open(T+'/A_res.csv'))); h=R[0]; D={k:[float(r[i]) for r in R[1:]] for i,k in enumerate(h) if k}; out={}
 for v,c in names.items():
     n=len(D['time']); pick=[min(range(n),key=lambda k:abs(D['time'][k]-j/60)) for j in range(61)]
+    # up to 24 more points where a property bends sharply, as at a change of structure: there the chord is more than 1 % of the range off
+    for _ in range(24):
+        e=(0.01,None)
+        for q in 'dck':
+            Y=D[f'{v}_{q}']; X=D[f'{v}_T']; r=max(Y)-min(Y)
+            if not(math.isfinite(r) and r>1e-3*abs(max(Y))): continue
+            for a,b in zip(pick,pick[1:]):
+                for k in range(a+1,b): e=max(e,(abs(Y[k]-Y[a]-(Y[b]-Y[a])*(X[k]-X[a])/(X[b]-X[a]))/r,k),key=lambda t:t[0])
+        if e[1] is None: break
+        pick=sorted(pick+[e[1]])
     pick=[k for k in pick if all(math.isfinite(D[f'{v}_{q}'][k]) for q in ('T','d','c','k'))]      # a point where a property is not a number is left out
     g=lambda q:[float(f'{D[f"{v}_{q}"][k]:.5g}') for k in pick]
     out[c]=dict(name=c.split('.')[-1],T=g('T'),d=g('d'),c=g('c'),k=g('k'),**({} if c in S else {'v':g('v')}))

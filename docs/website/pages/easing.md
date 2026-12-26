@@ -24,8 +24,16 @@ checks:
   vars: ["unitTests.x[6]", "unitTests.x[8]", "unitTests.x[9]"]
   unit: " "
   page: mathematical-functions
+- kind: code
+  what: "Close to the steep end of Circ, `easeIn` and `easeOut`: distance from the end value at 5·10⁻¹⁰ of half the width from it"
+  reference: Equation of a circle, by hand
+  test: TRANSFORMTest.Math.Easing_CircleEnds
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  scale: 1.0e-5
+  unit: " "
+  page: mathematical-functions
 not_covered: |
-  - Derivatives of the functions, and the places exactly at the ends of a step.
+  - Derivatives of the functions. The ends of a step, except for Circ.
 references:
 - {key: Easings, text: "A. Sitnik, I. Solovev. *Easing Functions Cheat Sheet.* [easings.net](https://easings.net)"}
 ---

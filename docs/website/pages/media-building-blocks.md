@@ -73,7 +73,7 @@ checks:
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
   page: fluid-properties
 - kind: code
-  what: "`TableBased` with `enthalpyOfT = false` at 300 bar: enthalpy, internal energy, and temperature from the enthalpy"
+  what: "`TableBased` with `enthalpyOfT = false` at 300 bar: enthalpy, internal energy (that at `reference_p`), and temperature from the enthalpy"
   reference: "Integral of the straight lines, by hand"
   test: TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
@@ -155,7 +155,7 @@ $$s = s_0 + c_p \frac{T - T_0}{T} - \frac{\beta}{\rho_0}(p - p_0), \qquad c_v = 
 
 $a$ is the velocity of sound, and the internal energy is $h - p/\rho$. The temperature follows from enthalpy or entropy without iteration.
 
-**`TableBased`** fits one polynomial of degree `npol` to each table by least squares. $\ln \eta$ is fitted over $1/T$. Enthalpy and entropy are the integrals of $c_p$ and $c_p/T$. `enthalpyOfT = false` adds the effect of the pressure on the enthalpy.
+**`TableBased`** fits one polynomial of degree `npol` to each table by least squares. $\ln \eta$ is fitted over $1/T$. Enthalpy and entropy are the integrals of $c_p$ and $c_p/T$. `enthalpyOfT = false` adds the effect of the pressure on the enthalpy. The internal energy depends on the temperature alone: it is that at `reference_p`, unless you set `singleState = false`.
 
 **`PartialSimpleMedium_other`** gives density, heat capacity, viscosity, conductivity and velocity of sound as $a T + b$. The enthalpy is the integral of $c_p$, and the internal energy is equal to it.
 
@@ -199,7 +199,7 @@ The constant values are the mean of those at 455 and 1500 K. `Lithium_Incompress
 1. Take `PartialLinearFluid` first. It has pressure and temperature as state variables, and it works in pipes and volumes.
 2. Give the constants of the reference state, in the middle of your range of temperature, and the functions `dynamicViscosity` and `thermalConductivity`. Without them a pipe does not translate; the message says that the function is partial.
 3. Take $\beta$ from your data: $\beta = -(d\rho/dT)/\rho_0$. It sets the driving pressure of natural circulation.
-4. Take $\kappa$ from the velocity of sound of your liquid at $T_0$: $\kappa = \left(1/a^2 + \beta^2 T_0/c_p\right)/\rho_0$. Too small a value makes $c_v$ too small, even negative, and then a volume that is full of liquid and closed gives a wrong pressure rise.
+4. Take $\kappa$ from the velocity of sound of your liquid at $T_0$: $\kappa = \left(1/a^2 + \beta^2 T_0/c_p\right)/\rho_0$. Too small a value makes $c_v$ too small, even negative, and then a volume that is full of liquid and closed gives a wrong pressure rise. A warning appears if $c_v$ is not above zero at $T_0$.
 5. Set `T_default` inside your range. It is the default of the start temperature of components.
 6. Compare the properties with your data, as in the example, before you use the liquid in a circuit.
 

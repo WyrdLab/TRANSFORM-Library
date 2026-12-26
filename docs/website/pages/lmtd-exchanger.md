@@ -113,7 +113,7 @@ $$UA = \frac{A}{1/\alpha_1 + 1/\alpha_2}$$
 - **One phase, or phase change from inlet to outlet.** For anything between, use an exchanger [divided along its length](GenericDistributed_HX.html).
 - **Clean, thin wall in `LMTD_HX_A`:** the wall and fouling are not included. Reduce a coefficient to include them.
 - **End differences of opposite sign** have no log mean: the fluids would cross inside. In counter flow the cold fluid may leave hotter than the hot one leaves; that is no crossing. `UAdT_lm` stops with a message, `LMTD` gives zero with a warning. `LMTD_HX_Q` never crosses. `LMTD_HX_UA` and `LMTD_HX_A` warn when no exchanger can transfer the given heat flow; their conductance and area then have no meaning.
-- **An end difference below 0.01 K** and below 1 % of the other one: `logMean` is lower than the exact log mean and goes to zero with the difference. `LMTD_HX_Q` then gives up to 0.4 % too little heat if the inlet temperatures are less than 2 K apart, and less than 0.1 % from 5 K on.
+- **An end difference below 0.01 K** and below 1 % of the other one: `logMean` with its default `small_dT` is lower than the exact log mean and goes to zero with the difference. `LMTD_HX_Q` uses it and then gives up to 0.4 % too little heat if the inlet temperatures are less than 2 K apart, and less than 0.1 % from 5 K on. `LMTD_HX_UA` and `LMTD_HX_A` use the exact log mean down to 10⁻⁸ K.
 
 ## Use
 
