@@ -591,7 +591,7 @@ another port on that volume.
   // solves the pipe, and a sudden pressure step then failed even without loss coefficients.
   if calc_Wb then
    if nV == 1 or useLumpedPressure then
-     Wb_flows = geometry.dxs*((vs*geometry.dxs)*(geometry.crossAreas*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
+     Wb_flows = geometry.dxs*(((vs .* geometry.crossAreas)*geometry.dxs)*((port_b.p - port_a.p) + (sum(flowModel.dps_fg) + sum(flowModel.dps_K)) - g_n*(geometry.dheights*mediums.d)));
    else
      if exposeState_a and exposeState_b or exposeState_a and not exposeState_b then
        Wb_flows[2:nV - 1] = {vs[i]*geometry.crossAreas[i]*((mediums[i + 1].p - mediums[i - 1].p)/2 + ((flowModel.dps_fg[i - 1] + flowModel.dps_K[i - 1]) + (flowModel.dps_fg[i] + flowModel.dps_K[i]))/2 - g_n*geometry.dheights[i]*mediums[i].d) for i in 2:nV - 1};
