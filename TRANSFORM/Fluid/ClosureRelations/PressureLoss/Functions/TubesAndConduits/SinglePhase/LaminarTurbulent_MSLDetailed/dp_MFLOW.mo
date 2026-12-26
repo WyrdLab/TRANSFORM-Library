@@ -29,6 +29,8 @@ protected
     SI.Density rho "Upstream density";
     SI.ReynoldsNumber Re "Reynolds number";
     Real lambda2 "Modified friction coefficient (= lambda*Re^2)";
+    Real lambda2_2=0.25*(Re2/Math.log10(Delta/3.7 + 5.74/Re2^0.9))^2
+      "lambda2 where the transition ends, as in the interpolation";
     function interpolateInRegion2
        input Real Re_turbulent;
        input SI.ReynoldsNumber Re1;
@@ -73,7 +75,7 @@ algorithm
     // Modify Re, if turbulent flow
     if Re > Re1 then
        Re :=-2*sqrt(lambda2)*Math.log10(2.51/sqrt(lambda2) + 0.27*Delta);
-       if Re < Re2 then
+       if lambda2 < lambda2_2 then
           Re := interpolateInRegion2(Re, Re1, Re2, Delta, lambda2);
        end if;
     end if;
