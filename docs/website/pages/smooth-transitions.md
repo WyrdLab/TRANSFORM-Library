@@ -150,7 +150,7 @@ $$y = \left(\frac{3 - z}{2}\, \Delta x^{z - 1} + \frac{z - 1}{2}\, \Delta x^{z -
 - **Widths must be greater than zero,** except in `regStep`, which then jumps. The functions do not check it.
 - **`smoothMax_exponential` is never exact:** at a distance of `dx` it is still 0.5 % of `dx` too high. `smoothMax_splice` lies below the larger value beside the crossing. The minimum has the same errors with the opposite sign.
 - **`spliceCosN` and `smoothing_cosN`** take `n` from 1 to 4. The first `n` derivatives are continuous.
-- **`regFun3`** stops the run with a message when the two slopes have opposite signs. Slopes that both point against the direction from the first point to the second give a wrong curve without a message.
+- **`regFun3`** stops the run with a message when the two slopes have opposite signs. With slopes that both point against the direction from the first point to the second the curve goes beyond the two values, without a message.
 
 ## Use
 

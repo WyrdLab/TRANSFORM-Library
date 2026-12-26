@@ -1,0 +1,148 @@
+---
+title: Functions for arrays and test sequences
+class: TRANSFORM.Math.linspace_1D
+kind: function
+summary: These functions fill, compare and reduce arrays. They make start values and spacings for divided models, share areas between two divisions, and make sequences that excite a system in a test.
+limit: Most functions do not check their inputs. Look at the conditions below when a result looks strange.
+scope:
+  code: Spacing, sums, selections, shares of areas, test sequences
+not_applicable:
+  calculation: The functions calculate with given numbers. Nothing is divided in space or time.
+  validation: The functions are mathematics. There is nothing to measure.
+checks:
+- kind: code
+  what: "Evenly spaced values: one point, two columns, four lines (`linspace_1D`, `linspaceRepeat_1D`, `linspaceRepeat_1D_multi`)"
+  reference: By hand
+  test: TRANSFORMTest.Math.Arrays_Sequences
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
+  page: mathematical-functions
+- kind: code
+  what: "Integral over a table with uneven steps (`integral_TrapezoidalRule`)"
+  reference: By hand
+  test: TRANSFORMTest.Math.Arrays_Sequences
+  vars: ["unitTests.x[4]"]
+  page: mathematical-functions
+- kind: code
+  what: "Running sum, a point inside a matrix with given corners, and three points of an array with given faces (`cumulativeSum`, `linspace_2Dcorner`, `linspace_3Dface`)"
+  reference: By hand
+  test: TRANSFORMTest.Math.Arrays_Spacing
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: mathematical-functions
+- kind: code
+  what: "Spacing with a constant ratio, positive and negative, and radii of rings with equal areas (`logspace`, `logspace_dx`, `radialspace`)"
+  reference: Geometric sequence and ring areas, by hand
+  test: TRANSFORMTest.Math.Arrays_Spacing
+  vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]"]
+  page: mathematical-functions
+- kind: code
+  what: "Selected, compared and exchanged elements, partly written as the digits of one number (`indexFilter`, `xor`, `replaceArrayValues`)"
+  reference: By hand
+  test: TRANSFORMTest.Math.Tables_Selection
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]"]
+  unit: " "
+  page: mathematical-functions
+- kind: code
+  what: "Shares of three areas with moving borders in three fixed ones, areas of size 0 included (`variableFactor`, `meanFactor`)"
+  reference: Overlap of the areas, by hand
+  test: TRANSFORMTest.Math.AreaShares_CubicRoots
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
+  unit: " "
+  page: area-shares
+- kind: code
+  what: "Binary sequence of 15 values in a signal (`max_len_seq`)"
+  reference: Division of polynomials modulo 2, calculated outside Modelica
+  test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
+  vars: ["unitTests.x[1]"]
+  page: blocks
+- kind: code
+  what: "Binary sequences of 2, 3 and 5 to 11 digits: number of ones, and of ones followed by another one three steps later"
+  reference: Known numbers for a sequence of full length
+  test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: blocks
+- kind: code
+  what: "Ternary sequence of 26 values in a signal, and the values that are not zero in sequences of 4, 5 and 6 digits (`max_len_seq_ternary`)"
+  reference: Recurrence modulo 3, and known numbers for a sequence of full length
+  test: TRANSFORMTest.Blocks.Binary_Ternary_Sequences
+  vars: ["unitTests.x[2]", "unitTests.x[6]"]
+  page: blocks
+- kind: code
+  what: "Sum of 64 samples of a sequence from three cosines (`max_len_seq_sine`)"
+  reference: Sign of the sum of the cosines, calculated outside Modelica
+  test: TRANSFORMTest.Math.Arrays_Sequences
+  vars: ["unitTests.x[8]"]
+  page: mathematical-functions
+- kind: code
+  what: "Times of change of such a sequence and the lengths between them (`max_len_seq__sine_time`)"
+  reference: Roots of the sum of the cosines, calculated outside Modelica
+  test: TRANSFORMTest.Math.Arrays_Sequences
+  vars: ["unitTests.x[9]", "unitTests.x[12]"]
+  page: mathematical-functions
+not_covered: |
+  - `linspace_2Dedge`, `linspaceRepeat_2Dedge` and `linspaceRepeat_3Dface`.
+  - `mean`, `diff`, `exists` and the three functions `fillArray_...`.
+---
+## Choosing
+
+| Case | Function |
+| --- | --- |
+| Start values along a pipe or wall | `linspace_1D`; for several quantities `linspaceRepeat_1D`; for several quantities in several rows `linspaceRepeat_1D_multi` |
+| Start values in a body of two or three dimensions | From corners `linspace_2Dcorner`; from edges `linspace_2Dedge`; from faces `linspace_3Dface`; for several quantities `linspaceRepeat_2Dedge`, `linspaceRepeat_3Dface` |
+| The same vector in every volume or node | `fillArray_1D`, `fillArray_2D`, `fillArray_3D` |
+| Layers that grow by a constant ratio | `logspace`; only the thicknesses `logspace_dx` |
+| Rings of equal volume | `radialspace` |
+| Sum, difference, mean, integral | `cumulativeSum`, `diff`, `mean`, `integral_TrapezoidalRule` |
+| Find, select, compare or exchange elements | `exists`, `indexFilter`, `xor`, `replaceArrayValues` |
+| Heat between areas with moving borders and fixed areas | `variableFactor`, `meanFactor` |
+| Sequence for exciting a system | Two levels `max_len_seq`, three levels `max_len_seq_ternary`, chosen frequencies `max_len_seq_sine` or `max_len_seq__sine_time` |
+
+## Equations
+
+- **Constant ratio,** `logspace`. The inputs are the first and the last value themselves, not their exponents.
+
+$$x_i = x_1 \left(\frac{x_n}{x_1}\right)^{(i - 1)/(n - 1)}$$
+
+- **Equal ring areas,** `radialspace`:
+
+$$r_i^2 = r_1^2 + \frac{i - 1}{n - 1} \left(r_n^2 - r_1^2\right)$$
+
+- **Shares of areas.** $O_{ij}$ is the overlap of the variable area $A_i$ and the fixed area $B_j$, when both divisions start at the same end:
+
+$$f_{ij} = \frac{O_{ij}}{B_j}, \qquad f^A_{ij} = \frac{O_{ij}}{A_i}$$
+
+`variableFactor` returns $f$, `meanFactor` returns $f^A$ and $f$. Heat of the fixed areas is shared out with $Q_i = \sum_j f_{ij} Q_j$, and the mean temperature of a variable area is $T_i = \sum_j f^A_{ij} T_j$.
+
+- **Ternary sequence,** with -1 in place of 2 and the factors $g_j$ (`generator`):
+
+$$y_i = \sum_j g_j\, y_{i - j} \bmod 3$$
+
+## Assumptions and limits
+
+| Function | Condition | Otherwise |
+| --- | --- | --- |
+| `logspace`, `logspace_dx` | Both ends above 0, or both below | The run stops with a message |
+| `variableFactor`, `meanFactor` | Same total on both sides, within $10^{-6}$ | The run stops with a message |
+| `indexFilter` | Every element of `target` once in `source`, and `source` longer than `target` | The run stops with a message |
+| `xor` | Zeros and ones only | The run stops with a message |
+| `max_len_seq`, `max_len_seq_ternary` | A generator of full length | The sequence repeats too soon, without a message |
+| `max_len_seq_sine`, `max_len_seq__sine_time` | Weights that do not add up to zero | The run stops |
+
+- **One element:** `linspace_1D` and its relatives return the mean of the two ends, `logspace` the last value.
+- **Corners and edges:** where two given edges or faces meet, `linspace_2Dedge` and `linspace_3Dface` take their mean.
+
+## Use
+
+- **Number of points:** `n` counts the points in all functions for spacing. For four rings, `radialspace` needs `n = 5`.
+- **`linspace_2Dedge`:** set `exposeState = false` for an edge whose value should not be held. Its elements are then the mean of its value and the straight line between the two edges beside it.
+- **`mean`** counts all elements the same. For volumes or areas of different size, weight them yourself.
+- **`exists`** compares exactly by default. Give `eps` when the numbers were calculated.
+- **Test signals:** the blocks [`PRBS`](../Blocks/Noise/PRBS.html), `PRTS` and `MFBS` make signals of these sequences and have generators of full length ready. Use the functions only if you need the numbers themselves.
+- **`max_len_seq__sine_time`:** the last element of the result is the first level, not a time.
+
+## Example
+
+A rod with a radius of 10 mm is divided into four rings of equal volume, so the mean temperature needs no weights.
+
+{{code array-functions.mo}}
+
+The borders lie at 5, 7.07, 8.66 and 10 mm, and each ring has 78.5 mm². The mean temperature is 750 K, and all rings together give 36.1 kW per meter.
