@@ -8,7 +8,10 @@ model Plane "Plane wall diffusion resistance model"
   input SI.DiffusionCoefficient D_ab[nC] "Diffusion coefficient"
     annotation (Dialog(group="Inputs"));
 equation
-  R = L./(D_ab*max(Modelica.Constants.eps, crossArea));
+  // eps^2, not eps: diffusion coefficients in solids go down to about 1e-20 m2/s
+  for i in 1:nC loop
+    R[i] = L/max(Modelica.Constants.eps^2, D_ab[i]*crossArea);
+  end for;
   annotation (
     defaultComponentName="plane",
     Icon(coordinateSystem(preserveAspectRatio=false), graphics={Bitmap(extent={{

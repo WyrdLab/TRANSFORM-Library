@@ -10,7 +10,8 @@ partial model PartialResistance "Base thermal resistance model"
         iconTransformation(extent={{60,-10},{80,10}})));
 equation
   port_a.Q_flow + port_b.Q_flow = 0;
-  port_a.Q_flow = (port_a.T - port_b.T)/R;
+  // Not divided by R, which may be 0
+  port_a.Q_flow*R = port_a.T - port_b.T;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                                Bitmap(extent={{-70,-70},{70,70}},
             fileName="modelica://TRANSFORM/Resources/Images/Icons/resistanceHeat.png"),

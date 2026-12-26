@@ -14,6 +14,8 @@ model AxVolCentered_2D
 equation
   assert(min(dz) > 0,
     "zs must be the centers of the axial volumes, the first at half a volume height above the bottom. The default of zs, nodes from 0 to length, does not fit this method.");
+  assert(abs(sum(dz) - length) <= 1e-2*length,
+    "The axial volumes around the centers zs must add up to length");
   /* 
 
   Energy Equations with Boundary Conditions specified externally.
@@ -330,7 +332,7 @@ end if;
 </ul>
 <h4>Use</h4>
 <ul>
-<li>Set <code>zs</code> to the centers of the axial volumes, the first at half a volume height above the bottom. The default of <code>zs</code>, nodes from 0 to <code>length</code>, does not fit and stops the run with a message.</li>
+<li>Set <code>zs</code> to the centers of the axial volumes, the first at half a volume height above the bottom; the volumes have to add up to <code>length</code>. The default of <code>zs</code>, nodes from 0 to <code>length</code>, does not fit and stops the run with a message.</li>
 </ul>
 </html>"));
 end AxVolCentered_2D;

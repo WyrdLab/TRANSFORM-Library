@@ -32,9 +32,9 @@ partial model PartialMassTransfer "Base mass transfer model"
     "Diffusion coefficient in fluid"
     annotation (Dialog(group="Inputs"));
    parameter SI.ReynoldsNumber Re_lam(max=Re_turb) = 2300
-     "Laminar transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Laminar transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
    parameter SI.ReynoldsNumber Re_turb(min=Re_lam) = 4000
-     "Turbulent transition Reynolds number" annotation (Dialog(tab="Advanced"));
+     "Turbulent transition Reynolds number, for models with a transition" annotation (Dialog(tab="Advanced"));
   SI.MassFlowRate m_flows[nMT] "Fluid mass flow rate";
   SI.ReynoldsNumber Res[nMT] "Reynolds number";
   SI.SchmidtNumber Scs[nMT,nC] "Schmidt number";

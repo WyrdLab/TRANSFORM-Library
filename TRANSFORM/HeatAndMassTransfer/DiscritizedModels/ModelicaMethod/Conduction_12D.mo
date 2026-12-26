@@ -146,7 +146,12 @@ equation
       for i in 1:nFM_1 loop
         crossAreas_1FM[i, j] = geometry.crossAreas_1[i + 1, j];
       end for;
-      if nFM_1 == 1 then
+      if geometry.hasPoles_1 and geometry.closedDim_1[j] then
+        // No heat passes a pole: the end volumes count from their centers
+        for i in 1:nFM_1 loop
+          lengths_1FM[i, j] = 0.5*(geometry.dlengths_1[i, j] + geometry.dlengths_1[i + 1, j]);
+        end for;
+      elseif nFM_1 == 1 then
         lengths_1FM[1, j] = geometry.dlengths_1[1, j] + geometry.dlengths_1
           [2, j];
       else
@@ -176,6 +181,12 @@ equation
       end for;
       if nFM_1 == 1 then
         lengths_1FM[1, j] = geometry.dlengths_1[1, j];
+      elseif geometry.closedDim_1[j] then
+        // A ring: the step across the seam is as long as the others
+        for i in 1:nFM_1 - 1 loop
+          lengths_1FM[i, j] = 0.5*(geometry.dlengths_1[i, j] + geometry.dlengths_1[i + 1, j]);
+        end for;
+        lengths_1FM[nFM_1, j] = 0.5*(geometry.dlengths_1[nFM_1, j] + geometry.dlengths_1[1, j]);
       else
         lengths_1FM[1, j] = geometry.dlengths_1[1, j] + 0.5*geometry.dlengths_1
           [2, j];
@@ -202,6 +213,12 @@ equation
       end for;
       if nFM_1 == 1 then
         lengths_1FM[1, j] = geometry.dlengths_1[1, j];
+      elseif geometry.closedDim_1[j] then
+        // A ring: the step across the seam is as long as the others
+        lengths_1FM[1, j] = 0.5*(geometry.dlengths_1[nFM_1, j] + geometry.dlengths_1[1, j]);
+        for i in 2:nFM_1 loop
+          lengths_1FM[i, j] = 0.5*(geometry.dlengths_1[i - 1, j] + geometry.dlengths_1[i, j]);
+        end for;
       else
         lengths_1FM[1, j] = 0.5*geometry.dlengths_1[1, j];
         for i in 2:nFM_1 - 1 loop
@@ -256,7 +273,12 @@ equation
       for j in 1:nFM_2 loop
         crossAreas_2FM[i, j] = geometry.crossAreas_2[i, j + 1];
       end for;
-      if nFM_2 == 1 then
+      if geometry.hasPoles_2 and geometry.closedDim_2[i] then
+        // No heat passes a pole: the end volumes count from their centers
+        for j in 1:nFM_2 loop
+          lengths_2FM[i, j] = 0.5*(geometry.dlengths_2[i, j] + geometry.dlengths_2[i, j + 1]);
+        end for;
+      elseif nFM_2 == 1 then
         lengths_2FM[i, 1] = geometry.dlengths_2[i, 1] + geometry.dlengths_2
           [i, 2];
       else
@@ -286,6 +308,12 @@ equation
       end for;
       if nFM_2 == 1 then
         lengths_2FM[i, 1] = geometry.dlengths_2[i, 1];
+      elseif geometry.closedDim_2[i] then
+        // A ring: the step across the seam is as long as the others
+        for j in 1:nFM_2 - 1 loop
+          lengths_2FM[i, j] = 0.5*(geometry.dlengths_2[i, j] + geometry.dlengths_2[i, j + 1]);
+        end for;
+        lengths_2FM[i, nFM_2] = 0.5*(geometry.dlengths_2[i, nFM_2] + geometry.dlengths_2[i, 1]);
       else
         lengths_2FM[i, 1] = geometry.dlengths_2[i, 1] + 0.5*geometry.dlengths_2
           [i, 2];
@@ -312,6 +340,12 @@ equation
       end for;
       if nFM_2 == 1 then
         lengths_2FM[i, 1] = geometry.dlengths_2[i, 1];
+      elseif geometry.closedDim_2[i] then
+        // A ring: the step across the seam is as long as the others
+        lengths_2FM[i, 1] = 0.5*(geometry.dlengths_2[i, nFM_2] + geometry.dlengths_2[i, 1]);
+        for j in 2:nFM_2 loop
+          lengths_2FM[i, j] = 0.5*(geometry.dlengths_2[i, j - 1] + geometry.dlengths_2[i, j]);
+        end for;
       else
         lengths_2FM[i, 1] = 0.5*geometry.dlengths_2[i, 1];
         for j in 2:nFM_2 - 1 loop
