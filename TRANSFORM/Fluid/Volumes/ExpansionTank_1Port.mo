@@ -130,6 +130,7 @@ equation
   end if;
   // Set liquid properties
   state_liquid = Medium.setState_phX(p_surface, h, Xi);
+  assert(V >= 0, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*Medium.density(state_liquid);
   U = m*Medium.specificInternalEnergy(state_liquid);

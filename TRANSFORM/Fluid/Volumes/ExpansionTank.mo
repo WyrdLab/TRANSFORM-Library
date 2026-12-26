@@ -129,6 +129,7 @@ equation
   end if;
   // Set liquid properties
   state_liquid = Medium.setState_phX(p_surface, h, Xi);
+  assert(V >= 0, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*Medium.density(state_liquid);
   U = m*Medium.specificInternalEnergy(state_liquid);
@@ -206,7 +207,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The cover gas is not modeled: a rising level does not compress it, and <code>p_surface</code> keeps the value it is given.</li>
-<li>The tank has no height and no check for an empty tank: the level can rise without end. With <code>V0</code> above zero it can also fall below zero, with no message; with <code>V0=0</code> the solver fails when the tank runs empty.</li>
+<li>The tank has no height: the level can rise without end. A tank that runs empty stops the run with a message. With <code>V0</code> above zero that is at a level below zero.</li>
 <li>The balance of the trace substances is steady only when both <code>traceDynamics</code> and <code>massDynamics</code> are <code>SteadyState</code>. A tank whose mass can change stores them also with <code>traceDynamics=SteadyState</code>.</li>
 </ul>
 <h4>Use</h4>

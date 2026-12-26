@@ -151,6 +151,7 @@ equation
     mC_flow_internal = zeros(Medium.nC);
   end if;
   // Total Quantities
+  assert(V >= 0, "The tank is empty: more liquid has left it than it held. Stop the outflow before, or start with more liquid.");
   V = V0 + A*level;
   m = V*d;
   U = m*Medium.specificInternalEnergy(state);
