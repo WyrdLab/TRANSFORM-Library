@@ -108,7 +108,7 @@ equation
   if use_VaporMass then
     V = (1 - mediaProps.x_abs)*m/mediaProps.rho_lsat;
   else
-    // The same as the equation above: with m = V*medium.d the amount cancels out of it, and only saturated liquid is left.
+    // The same as the equation above: with m = V*medium.d the amount cancels out of it.
     // Written this way, a tool that is given the pressure does not look for m in it.
     medium.d = mediaProps.rho_lsat;
   end if;
