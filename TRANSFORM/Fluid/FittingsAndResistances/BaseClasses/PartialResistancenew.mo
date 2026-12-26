@@ -14,9 +14,8 @@ partial model PartialResistancenew "Base class for flow resistances with the ups
 
   parameter SI.MassFlowRate m_flow_start=0 "Initial mass flow rate"
     annotation (Dialog(tab="Initialization"));
-  parameter SI.MassFlowRate m_flow_smooth=1e-6
-    "Mass flow rate below which the two port states are blended, where the flow and not dp chooses the state"
-    annotation (Dialog(tab="Advanced"));
+  parameter SI.MassFlowRate m_flow_smooth=0.001
+    "Deprecated: not used" annotation (Dialog(tab="Advanced", group="Deprecated"));
   parameter SI.PressureDifference dp_smooth=0.001
     "Pressure difference below which the two port states are blended"
     annotation (Dialog(tab="Advanced"));
@@ -32,7 +31,7 @@ partial model PartialResistancenew "Base class for flow resistances with the ups
 protected
   // A class whose flow does not follow dp, such as one with a static head, modifies these two
   Real x_flow=dp "Quantity with the sign of the flow, chooses between state_a and state_b";
-  parameter Real x_flow_smooth=dp_smooth "Value of x_flow below which the two port states are blended";
+  Real x_flow_smooth=dp_smooth "Value of x_flow below which the two port states are blended";
   final parameter SI.ReynoldsNumber Re_center=0.5*(Re_lam + Re_turb)
     "Re smoothing transition center";
   final parameter SI.ReynoldsNumber Re_width=Re_turb - Re_center
