@@ -113,6 +113,9 @@ model FissionProducts_externalBalance_withTritium
   parameter Real[nTR,nTR] parents_TR=data_TR.parents
     "# of atoms of the row substance per decay of the column one"
     annotation (Dialog(tab="Tritium Balance"));
+  parameter Real[nTR,nTR] parentsA_TR=data_TR.parentsA
+    "# of atoms of the row substance per absorption in the column one"
+    annotation (Dialog(tab="Tritium Balance"));
   parameter SI.Area sigmasA_TR_start[nTR]=data_TR.sigmasA
     "Microscopic absorption cross-section"
     annotation (Dialog(tab="Tritium Balance"));
@@ -166,7 +169,8 @@ equation
   for i in 1:nV loop
     for j in 1:nTR loop
        mC_gens_TR[i, j] =-lambdas_TR[j]*mCs_TR[i, j] + sum(lambdas_TR .* mCs_TR[
-        i, :] .* parents_TR[j, :]) - (sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i,
+        i, :] .* parents_TR[j, :]) + sum(sigmasA_TR .* mCs_TR[i, :] .*
+        parentsA_TR[j, :])*phi[i] - (sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i,
         j]*Q_fission*SF_Q_fission[i]/(w_f*SigmaF)/Vs[i];
       rhos_TR[i,j] =-(sigmasA_TR[j] + sigmasT_TR[j])*mCs_TR[i, j]/(nu_bar*
         SigmaF)/Vs[i]*SF_Q_fission[i];

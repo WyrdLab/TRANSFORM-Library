@@ -11,6 +11,7 @@ partial record PartialTritium "Base class for records of substances that form tr
   parameter SI.Area sigmasT[nC]=fill(0, nC)
     "Cross-section for tritium generation";
   constant Real[nC,nC] parents = fill(0,nC,nC) "# of atoms of the row substance per decay of the column one";
+  constant Real[nC,nC] parentsA = fill(0,nC,nC) "# of atoms of the row substance per absorption (sigmasA) in the column one";
   parameter SI.Energy w_near_decay[nC]=fill(0, nC)
     "Near-field energy released per decay (e.g., beta)";
   parameter SI.Energy w_far_decay[nC]=fill(0, nC)
@@ -19,6 +20,6 @@ partial record PartialTritium "Base class for records of substances that form tr
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>Base class for the substances in a coolant from which neutrons make tritium: names, decay constants, and two cross-sections of each, <code>sigmasT</code> for reactions that make tritium and <code>sigmasA</code> for all other absorption. The loss of a substance follows from their sum.</p>
-<p><code>parents</code> and the energies per decay have the same meaning as in <a href=\"modelica://TRANSFORM.Nuclear.ReactorKinetics.Data.FissionProducts.PartialFissionProduct\">PartialFissionProduct</a>; <code>C_nominal</code> is described in <a href=\"modelica://TRANSFORM.Nuclear.ReactorKinetics.Data\">Data</a>.</p>
+<p><code>parentsA[i,j]</code> is the number of atoms of substance <code>i</code> that one absorption (<code>sigmasA</code>) in substance <code>j</code> makes. <code>parents</code> and the energies per decay have the same meaning as in <a href=\"modelica://TRANSFORM.Nuclear.ReactorKinetics.Data.FissionProducts.PartialFissionProduct\">PartialFissionProduct</a>; <code>C_nominal</code> is described in <a href=\"modelica://TRANSFORM.Nuclear.ReactorKinetics.Data\">Data</a>.</p>
 </html>"));
 end PartialTritium;
