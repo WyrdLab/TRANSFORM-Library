@@ -14,6 +14,8 @@ model LyingVessel "A lying vessel fills with saturated water"
         r_inner=1,
         th_wall=0.01),
     level_start=0.5,
+    use_T_start=false,
+    h_start=504.7e3,
     p_start=2e5,
     d_wall=7800, cp_wall=500, alpha_internal=0,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial);

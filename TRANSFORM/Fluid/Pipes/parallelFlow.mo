@@ -11,7 +11,7 @@ model parallelFlow
         Medium) "Port with the flow of one of the parallel streams" annotation (Placement(
         transformation(extent={{110,-10},{90,10}}, rotation=0),
         iconTransformation(extent={{110,-10},{90,10}})));
-  parameter Real nParallel = 1 "# of parallel streams, port_1.m_flow/port_n.m_flow";
+  parameter Real nParallel = 1 "# of parallel streams, total flow over the flow of one";
 equation
   // mass balance
   0 =port_1.m_flow + port_n.m_flow*nParallel;

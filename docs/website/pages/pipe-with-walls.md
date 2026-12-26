@@ -3,7 +3,7 @@ title: Pipe with walls and insulation
 class: TRANSFORM.Fluid.Pipes.GenericPipe_withWall
 kind: component
 summary: These models put one or two round walls around the pipe with heat transfer. They calculate how heat passes through the walls and is stored in them. One model also calculates trace substances that diffuse into the wall, such as tritium into a metal.
-limit: The default is one radial node in the wall. The heat flow through a wall half as thick as its inner radius is then 22 % too high. Set `nR` for thick walls.
+limit: One radial node is the default. With a film coefficient, a wall half as thick as its inner radius then conducts 22 % too much heat between given face temperatures. Set `nR` for thick walls.
 scope:
   code: Size of the walls, heat through them, static head, parallel pipes
   calculation: No refinement recorded
@@ -31,21 +31,21 @@ checks:
   vars: ["unitTests.x[3]", "unitTests.x[5]"]
   page: pipe-wall-geometry
 - kind: code
-  what: "Outlet enthalpy of water with 100 kW on the outside of a wall without heat storage"
+  what: "Steady outlet enthalpy of water, 1 kg/s, with 100 kW on the outside of a wall without heat storage"
   reference: Energy balance, inlet enthalpy plus heat over mass flow
   test: TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyWall_States
   vars: ["unitTests.x[2]"]
   unit: J/kg
   page: steady-conduction-volumes
 - kind: code
-  what: "Outlet temperature of four insulated pipes in parallel, `GenericPipe_withWallAndInsulation`"
+  what: "Steady outlet temperature of four insulated pipes in parallel, `GenericPipe_withWallAndInsulation`"
   reference: The same model with one pipe
   test: TRANSFORMTest.Fluid.Pipes.nParallel_SourcesAndWalls
   vars: ["unitTests.x[3]"]
   unit: K
   page: parallel-components
 - kind: code
-  what: "Temperature step at the contact between two walls, four pipes in parallel, `GenericPipe_withWallx2`"
+  what: "Steady temperature step at the contact between two walls, four pipes in parallel, `GenericPipe_withWallx2`"
   reference: The same model with one pipe
   test: TRANSFORMTest.Fluid.Pipes.nParallel_SourcesAndWalls
   vars: ["unitTests.x[4]"]
@@ -105,11 +105,11 @@ $r_o$ and $T_o$ are radius and temperature of the outside of the insulation, and
 
 ### Trace substances in the wall
 
-In `GenericPipe_wWall_wTraceMass` the substances diffuse through the wall by Fick's law. The equations are those of the heat, with the concentration $C$ in place of $T$ and the diffusion coefficient in place of $\lambda$. At the inner face the concentration jumps:
+In `GenericPipe_wWall_wTraceMass` the substances diffuse through the wall by Fick's law. The flow between two nodes has the form of the heat flow, with the concentration $C$ in place of $T$ and the diffusion coefficient in place of $\lambda$. A node of volume $V$ stores the amount $C V$. At the inner face the concentration jumps:
 
 $$\frac{C_{fluid}}{K_a} = \left(\frac{C_{wall}}{K_b}\right)^{n_b}$$
 
-$K_a$, $K_b$ and $n_b$ are `Ka`, `Kb` and `nb`. With $n_b = 2$ the wall follows Sieverts' law, as for hydrogen in metals.
+$C_{fluid}$ and $C_{wall}$ are the concentrations on the two sides of the face in mol/m³. $K_a$, $K_b$ and $n_b$ are `Ka`, `Kb` and `nb`. With $n_b = 2$ the wall follows Sieverts' law, as for hydrogen in metals.
 
 ## Assumptions and limits
 
@@ -126,42 +126,42 @@ $K_a$, $K_b$ and $n_b$ are `Ka`, `Kb` and `nb`. With $n_b = 2$ the wall follows 
 
 {{figure pipe-wall-nodes | Steady heat flow through a wall with constant conductivity, 100 °C inside and 20 °C outside. The figure solves the equations of the wall in the browser.}}
 
-`nR` is a parameter of `Geometry`; the second wall has `nR_2`. The first node lies on the inner face, unless `HeatTransfer` is `Ideal`. In steady state:
+`nR` is a parameter of `Geometry`; the second wall has `nR_2`. With a film coefficient the first node lies on the inner face. The error of the steady heat flow is then:
 
 | Wall thickness over inner radius | 0.1 | 0.2 | 0.5 | 1 | 2 |
 | --- | --- | --- | --- | --- | --- |
-| Heat flow too high, `nR = 1` | 5 % | 9 % | 22 % | 39 % | 65 % |
-| Heat flow too high, `nR = 5` | 0.2 % | 0.4 % | 1 % | 2 % | 4 % |
+| Too much heat, `nR = 1` | 5 % | 9 % | 22 % | 39 % | 65 % |
+| Too much heat, `nR = 5` | 0.2 % | 0.4 % | 1 % | 2 % | 4 % |
 
 - The error is smaller where the film or the outside limits the heat flow, because the wall is then only a part of the whole resistance.
 - With `Ideal`, and always in `GenericPipe_wWall_wTraceMass`, the first node lies in the middle of its ring. The error is then smaller and has the other sign.
-- `GenericPipe_withWallAndInsulation` has no nodes to choose. Its steady heat flow is exact for any thickness.
+- `GenericPipe_withWallAndInsulation` has no nodes to choose. With constant conductivity its steady heat flow is exact for any thickness.
 
 ### Inside and outside
 
 - **Film inside:** the default of `HeatTransfer` is `Ideal`, with the wall as hot as the fluid. Choose another model if the temperature of the wall matters. The [page of the pipe](GenericPipe_MultiTransferSurface.html#heat-transfer) names the choices.
-- **Outside:** the wall is insulated by default. Set `use_HeatTransferOuter = true` to get `heatPorts`, one for each volume. For a heat loss, connect a `Convection` resistance to them, with the outer area of all parallel pipes.
+- **Outside,** in the three classes with nodes: the wall is insulated by default. Set `use_HeatTransferOuter = true` to get `heatPorts`, one for each volume. For a heat loss, connect a `Convection` resistance to them, with the outer area of all parallel pipes.
 - **Two pipes in counterflow:** set `counterCurrent = true` in one of them, or the volumes meet in the wrong order.
 - **Parallel pipes:** the heat flow at `heatPorts`, and all heat made in the walls, is that of all `nParallel` pipes together.
-- **Tube heated by a current:** choose a model for `InternalHeatModel_wall`. The heat `Q_gen` of the default model is that of one node, so the total grows with the number of nodes. `TotalHeatGeneration` takes the total.
+- **Tube heated by a current:** choose a model for `InternalHeatModel_wall`. The heat `Q_gen` of the default model is that of one node, so the total grows with the number of nodes. `TotalHeatGeneration` takes the total. `GenericPipe_withWallAndInsulation` has the input `Q_gen` for each volume instead.
 
 ### Thickness
 
-- In `GenericPipe_withWall` and `GenericPipe_wWall_wTraceMass` the thickness belongs to `Geometry`: `th_wall`, or `dr` for nodes of unequal thickness. The second wall of `GenericPipe_withWallx2` has `th_wall_2` and `dr_2`.
+- In `GenericPipe_withWall` and `GenericPipe_wWall_wTraceMass` the thickness belongs to `Geometry`. In `StraightPipe` it is `th_wall`, or `dr` for nodes of unequal thickness. The second wall of `GenericPipe_withWallx2` has `th_wall_2` and `dr_2`.
 - `GenericPipe_withWallAndInsulation` takes `ths_wall` and `ths_insulation` itself, one value for each volume.
-- `Rc_pps` must be above zero from the start if a gap opens during the run (`dRc_pps`). With zero, the two walls are joined and `dRc_pps` has no effect.
+- `Rc_pps` must be above zero from the start if a gap opens during the run (`dRc_pps`). With zero, the two walls are joined and `dRc_pps` has no effect. A contact resistance together with a film coefficient needs `nR` of at least 2.
 
 ### Start
 
 The walls do not take over the start temperature of the fluid. A hot pipe with a wall at 25 °C first cools the fluid, without a message.
 
-- In the three classes with nodes, set **both** `T_a1_start` (inner face) and `T_a2_start` (end at `port_a`). With only one of them, part of the wall starts from the default, 25 °C for steel.
+- In the three classes with nodes, set **both** `T_a1_start` (inner face) and `T_a2_start` (end at `port_a`). With only one of them, part or all of the wall starts from the default, 25 °C for steel. The values are exact with `energyDynamics_wall = FixedInitial`, and otherwise a guess that the tool may replace.
 - In `GenericPipe_withWallAndInsulation`, set `T_wall_start`. The insulation follows it.
-- If the heat stored in the wall does not matter, `energyDynamics_wall = SteadyState` leaves it out, and the start temperatures are only guesses.
+- If the heat stored in the wall does not matter, `energyDynamics_wall = SteadyState` leaves it out. The insulation has its own `energyDynamics_insulation`, and the substances in a wall have `traceDynamics_wall`, which follows the setting for heat unless you set it.
 
 ### Trace substances
 
-- Set `DiffusionCoeff_wall`. With its default, practically nothing enters the wall.
+- Name the substances in the medium (`extraPropertiesNames`), and set `DiffusionCoeff_wall`. With its default, practically nothing enters the wall.
 - The fluid counts a substance per mass of fluid, the wall in mol/m³. Set `MMs` in `TraceMassTransfer` to the molar mass; its default is 1 kg/mol.
 - `use_TraceMassTransferOuter = true` adds `massPorts` on the outside. Without it the outer face is tight.
 

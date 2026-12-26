@@ -7,7 +7,7 @@ partial model PartialTwoPhase "Base pipe flow model for two-phase media"
   replaceable model VoidFraction =
       TRANSFORM.Fluid.ClosureRelations.VoidFraction.Homogeneous_wSlipVelocity constrainedby
     TRANSFORM.Fluid.ClosureRelations.VoidFraction.PartialVoidFraction
-    annotation (choicesAllMatching=true);
+    "Void fraction, for the density of the mixture" annotation (choicesAllMatching=true);
   TRANSFORM.Media.BaseProperties2Phase mediaProps[nFM + 1](redeclare package Medium =
                Medium, state=states,
     redeclare model VoidFraction = VoidFraction)

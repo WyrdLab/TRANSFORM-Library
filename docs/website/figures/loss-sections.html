@@ -1,0 +1,32 @@
+<div class="seg" role="group" aria-label="Shape of the section"><button type="button" id="lsR" aria-pressed="true">Rectangle</button><button type="button" id="lsZ" aria-pressed="false">Trapezoid</button><button type="button" id="lsE" aria-pressed="false">Ellipse</button><button type="button" id="lsA" aria-pressed="false">Annulus</button><button type="button" id="lsT" aria-pressed="false">Triangle</button><button type="button" id="lsC" aria-pressed="false">Sector</button></div>
+<svg id="lsV" viewBox="0 0 760 250" role="img" aria-label="Section of the pipe with the names of its sizes"></svg>
+<div class="ctl"><label for="lsP"><span id="lsN"></span>: <b id="lsPO"></b><input id="lsP" type="range" min="0" max="1" step="0.01" value="0.2"></label></div>
+<p class="read" id="lsO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const lin=(X,Y,x)=>{const n=X.length;if(x<=X[0])return Y[0];if(x>=X[n-1])return Y[n-1];let i=0;while(x>X[i+1])i++;return Y[i]+(Y[i+1]-Y[i])*(x-X[i])/(X[i+1]-X[i])},Q=[0,.1,.2,.4,.6,.8,1],D=[0,10,20,30,40,60,80,90],RL=[1.5,1.34,1.2,1.02,.94,.9,.89],RT=[1.1,1.08,1.06,1.04,1.02,1.01,1],TT=[.75,.84,.89,.93,.96,.98,.9,1],pi=Math.PI,rad=pi/180;
+const sec={R:(a,b)=>({A:a*b,P:2*a+2*b,l:lin(Q,RL,Math.min(a/b,b/a)),t:lin(Q,RT,Math.min(a/b,b/a))}),
+Z:(a1,a2,h,q)=>{const r=.5*(a1+a2)/h,m=Math.min(r,1/r);return{A:.5*h*(a1+a2),P:a1+a2+2*h/Math.sin(q),l:lin(Q,RL,m),t:lin(Q,RT,m)}},
+E:(a,b)=>{const h=((a-b)/(a+b))**2,A=pi*a*b,P=pi*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h))),d=4*A/P;return{A,P,l:d*d/8*(1/a**2+1/b**2),t:1}},
+A:(d0,d1,e)=>{const r=d0/d1,X=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],B=lin(X,[0,.65,.9,1.1,1.22,1.3,1.39,1.43,1.45,1.47,1.48],r);return{A:pi/4*(d1*d1-d0*d0),P:pi*(d1+d0),l:lin(X,[1,1.4,1.44,1.47,1.48,1.488,1.495,1.5,1.5,1.5,1.5],r)/(1+B*e*e),t:(1-.9*(1-2/3*e)*e*e)*(1.065943-.057142*(r-1)**2)}},
+T:(h,b)=>({A:h*h*Math.tan(b),P:2*h*Math.tan(b)+2*h/Math.cos(b),l:lin(D,[.75,.81,.82,.83,.82,.8,.76,.75],b/rad),t:lin(D,TT,b/rad)}),
+C:(r,q)=>({A:.5*r*r*q,P:2*r+r*q,l:lin(D,[.75,.82,.86,.89,.92,.95,.98,1],q/2/rad),t:lin(D,TT,q/2/rad)})};window.lossSection=sec;
+const U={R:['b0 / a0',.05,1,.05,.2,x=>x.toFixed(2)],Z:['a1 / a2',0.1,1,.05,.5,x=>x.toFixed(2)],E:['b0 / a0',.1,1,.05,.4,x=>x.toFixed(2)],A:['d0 / d1',.1,.95,.05,.5,x=>x.toFixed(2)],T:['beta',5,80,1,30,x=>x+'°'],C:['theta',20,180,2,60,x=>x+'°']};let k='R';
+function draw(){const u=U[k],v=+$('lsP').value,sm=box('lsV',250,250),cx=sm?165:360,cy=130,flow='fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"';let s='',r;
+ if(k==='R'){const a=150,b=a*v;r=sec.R(a,b);s=`<rect x="${cx-75}" y="${f(cy-b/2)}" width="150" height="${f(b)}" ${flow}/>`+ar(cx-75,cy-b/2-12,cx+75,cy-b/2-12)+tx(cx,cy-b/2-19,'a0')+ar(cx+89,cy-b/2,cx+89,cy+b/2)+tx(cx+99,cy+5,'b0','start')}
+ if(k==='Z'){const a2=220,a1=a2*v,h=100,q=Math.atan2(h,(a2-a1)/2);r=sec.Z(a1,a2,h,q);s=`<path d="M${cx-110} ${cy+50}h220L${f(cx+a1/2)} ${cy-50}H${f(cx-a1/2)}z" ${flow}/>`+ar(cx-110,cy+66,cx+110,cy+66)+tx(cx,cy+84,'a2')+ar(cx-a1/2,cy-62,cx+a1/2,cy-62)+tx(cx,cy-70,'a1')+ar(cx,cy-48,cx,cy+48)+tx(cx+8,cy+4,'h','start')+tx(cx-(sm?70:75),cy+42,'theta1','start')+tx(cx+(sm?80:75),cy+42,'theta2','end')}
+ if(k==='E'){const a=85,b=a*v;r=sec.E(a,b);s=`<ellipse cx="${cx}" cy="${cy}" rx="85" ry="${f(b)}" ${flow}/>`+ar(cx,cy,cx+83,cy)+ln(cx+42,cy,cx+70,cy+(b+22),'var(--mute)','')+tx(cx+74,cy+b+34>240?234:cy+b+34,'a0')+ar(cx,cy,cx,cy-b)+tx(cx,cy-b-8,'b0')}
+ if(k==='A'){const R=95,q=R*v;r=sec.A(2*q,2*R,0);s=`<path fill-rule="evenodd" d="M${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0zM${f(cx-q)} ${cy}a${f(q)} ${f(q)} 0 1 0 ${f(2*q)} 0a${f(q)} ${f(q)} 0 1 0 ${f(-2*q)} 0z" ${flow}/>`+ar(cx-q,cy,cx+q,cy)+ln(cx,cy,cx+112,cy-60,'var(--mute)','')+tx(cx+116,cy-60,'d0','start')+ar(cx-R,cy+107,cx+R,cy+107)+tx(cx+R+10,cy+112,'d1','start')}
+ if(k==='T'){const b=v*rad,h=Math.min(170,120/Math.tan(b)),w=h*Math.tan(b);r=sec.T(h,b);const y0=cy+85,y1=y0-h;s=`<path d="M${f(cx)} ${f(y1)}L${f(cx+w)} ${y0}H${f(cx-w)}z" ${flow}/>`+ln(cx,y1,cx,y0)+ar(cx+w+14,y1,cx+w+14,y0)+tx(cx+w+22,(y1+y0)/2+5,'h','start')+(()=>{const m=Math.min(46,h*.55);return `<path d="M${f(cx)} ${f(y1+m)}A${f(m)} ${f(m)} 0 0 0 ${f(cx+m*Math.sin(b))} ${f(y1+m*Math.cos(b))}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+ln(cx+m*Math.sin(b/2),y1+m*Math.cos(b/2),cx-50,y1-4>20?y1-4:20,'var(--mute)','')+tx(cx-54,(y1-4>20?y1-4:20)+4,'beta','end')})()}
+ if(k==='C'){const R=105,q=v*rad,x0=sm?120:310,y0=cy,a=q/2;r=sec.C(R,q);s=`<path d="M${x0} ${y0}L${f(x0+R*Math.cos(a))} ${f(y0-R*Math.sin(a))}A${R} ${R} 0 0 1 ${f(x0+R*Math.cos(a))} ${f(y0+R*Math.sin(a))}z" ${flow}/>`+ar(x0-9*Math.sin(a),y0-9*Math.cos(a),x0+R*Math.cos(a)-9*Math.sin(a),y0-R*Math.sin(a)-9*Math.cos(a))+tx(x0+R/2*Math.cos(a)-20*Math.sin(a),y0-R/2*Math.sin(a)-20*Math.cos(a),'r0','end')+`<path d="M${f(x0+30*Math.cos(a))} ${f(y0-30*Math.sin(a))}A30 30 0 0 1 ${f(x0+30*Math.cos(a))} ${f(y0+30*Math.sin(a))}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x0+36,y0+5,'theta','start')}
+ $('lsV').innerHTML=s;$('lsN').textContent=u[0];$('lsPO').textContent=u[5](v);
+ $('lsO').innerHTML=`Friction factor over that of a round pipe with the same hydraulic diameter: laminar <b>${r.l.toFixed(2)}</b>, turbulent <b>${r.t.toFixed(2)}</b>.`}
+const pick=i=>{k=i;for(const j of 'RZEATC')$('ls'+j).setAttribute('aria-pressed',i===j);const e=$('lsP'),u=U[i];e.min=u[1];e.max=u[2];e.step=u[3];e.value=u[4];e.defaultValue=u[4];draw()};
+for(const i of 'RZEATC')$('ls'+i).onclick=()=>pick(i);$('lsP').oninput=draw;small.addEventListener('change',draw);pick('R');
+}
+</script>

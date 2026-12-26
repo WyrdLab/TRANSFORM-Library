@@ -1,0 +1,21 @@
+<div class="seg" role="group" aria-label="Event"><button type="button" data-pe="0" aria-pressed="true">Water in</button><button type="button" data-pe="1" aria-pressed="false">Water out</button><button type="button" data-pe="2" aria-pressed="false">Spray</button><button type="button" data-pe="3" aria-pressed="false">Heaters</button></div>
+<svg id="pe" viewBox="0 0 760 300" role="img" aria-label="Pressurizer with the flows that act in the chosen event"></svg>
+<div class="read" id="peO" aria-live="polite"></div>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)'),B=[...document.querySelectorAll('[data-pe]')];let ev=0;
+const E=[
+ {a:['in','lev','wv','drop'],p:'rises',t:['Water enters at <code>surgePort</code>.','The level rises and compresses the vapor.','The vapor gives heat to the wall (<code>HeatTransfer_WV</code>). This limits the rise of the pressure.','Droplets that form in the vapor fall into the liquid (<code>BulkCondensation</code>).']},
+ {a:['out','levd','bub','drop'],p:'falls',t:['Water leaves at <code>surgePort</code>.','The level falls and the vapor expands.','The liquid boils, and its bubbles join the vapor (<code>BulkEvaporation</code>). This limits the fall of the pressure.','Droplets that form in the expanding vapor fall into the liquid (<code>BulkCondensation</code>).']},
+ {a:['spr','spl'],p:'falls, when the spray is well below the boiling point',t:['Subcooled spray enters at <code>sprayPort</code>.','Vapor condenses on it until it boils. Both join the liquid. No closure model is needed for this.']},
+ {a:['heat','bub'],p:'rises',t:['Heat enters the liquid at <code>liquidHeater</code>.','When the liquid boils, its bubbles join the vapor (<code>BulkEvaporation</code>).']}];
+function draw(){const s=small.matches,W=s?360:760,H=300,c=W/2,l=c-85,r=c+85,t=30,b=262,y=150,e=E[ev];$('pe').setAttribute('viewBox',`0 0 ${W} ${H}`);$('pe').style.setProperty('--fs',s?'15px':'14px');
+ const M='var(--model)',R='#dc2626',arr=(x1,y1,x2,y2,k)=>{const a=Math.atan2(y2-y1,x2-x1),q=(d)=>`${(x2-11*Math.cos(a+d)).toFixed(1)} ${(y2-11*Math.sin(a+d)).toFixed(1)}`;return `<path d="M${x1} ${y1}L${x2} ${y2}M${q(.5)}L${x2} ${y2}L${q(-.5)}" fill="none" stroke="${k}" stroke-width="3"/>`},num=(x,y,i,k)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="${k}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle">${i+1}</text>`;
+ let o=`<rect x="${l}" y="${y}" width="170" height="${b-y}" fill="var(--model)" opacity=".18"/><path d="M${l} ${y}H${r}" stroke="var(--model)" stroke-width="2"/><rect x="${l}" y="${t}" width="170" height="${b-t}" rx="10" fill="none" stroke="var(--mute)" stroke-width="4"/>`;
+ o+=`<text class="m" x="${l+10}" y="${t+22}">Vapor</text><text class="m" x="${l+10}" y="${b-10}">Liquid</text>`;
+ const D={in:i=>arr(c,298,c,238,M)+num(c+20,284,i,M),out:i=>arr(c,238,c,298,M)+num(c+20,284,i,M),lev:i=>arr(l+34,y+26,l+34,y-22,M)+num(l+34,y+42,i,M),levd:i=>arr(l+34,y-26,l+34,y+22,M)+num(l+34,y-42,i,M),wv:i=>arr(r-42,82,r+34,82,R)+num(r+50,82,i,R),drop:i=>arr(c+18,112,c+18,176,M)+num(c+38,116,i,M),bub:i=>arr(c-4,212,c-4,128,M)+num(c-4,114,i,M),spr:i=>arr(c-50,4,c-50,64,M)+num(c-72,14,i,M),spl:i=>arr(c+18,78,c+18,176,M)+num(c+38,90,i,M),heat:i=>arr(l-50,228,l+34,228,R)+num(l-66,228,i,R)};
+ e.a.forEach((k,i)=>o+=D[k](i));$('pe').innerHTML=o;
+ $('peO').innerHTML=`<p>The pressure <b>${e.p}</b>.</p><ol>${e.t.map(x=>`<li>${x}</li>`).join('')}</ol>`;B.forEach((q,i)=>q.setAttribute('aria-pressed',i===ev))}
+B.forEach((q,i)=>q.onclick=()=>{ev=i;draw()});small.addEventListener('change',draw);draw();
+}
+</script>

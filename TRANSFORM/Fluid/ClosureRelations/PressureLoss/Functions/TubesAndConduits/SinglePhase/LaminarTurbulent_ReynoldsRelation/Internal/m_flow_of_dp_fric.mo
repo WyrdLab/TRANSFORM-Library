@@ -10,7 +10,7 @@ function m_flow_of_dp_fric
   input SI.Pressure dp_fric
     "Pressure loss due to friction (dp = port_a.p - port_b.p)";
   //Outputs
-  output SI.MassFlowRate m_flow;
+  output SI.MassFlowRate m_flow "Mass flow rate from port_a to port_b";
   output Real dm_flow_ddp_fric "Derivative of mass flow rate with dp_fric";
 protected
   Real diameter = 0.5*(IN_con.diameter_a+IN_con.diameter_b) "Average diameter";

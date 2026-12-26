@@ -24,6 +24,12 @@ checks:
   vars: ["unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: wall-heat-transfer-models
 - kind: code
+  what: "Heat flow with an added resistance of 0.3 K/W, coefficient from a turbulent correlation, forward, at rest and backward"
+  reference: Two resistances in series, by hand
+  test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow
+  vars: ["unitTests.x[1]"]
+  page: wall-heat-transfer-models
+- kind: code
   what: "Heat flow through a plate between fluid and a fixed temperature, wall surface at the fluid temperature, pipe and volume"
   reference: Heat conduction through the plate, by hand
   test: TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface

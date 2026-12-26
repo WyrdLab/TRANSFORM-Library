@@ -1,0 +1,23 @@
+<div class="seg" role="group" aria-label="Orientation"><button type="button" id="vlU" aria-pressed="true">Vertical</button><button type="button" id="vlH" aria-pressed="false">Horizontal</button></div>
+<svg id="vlV" viewBox="0 0 760 330" role="img" aria-label="Closed cylinder with a liquid level and the names of its sizes"></svg>
+<div class="ctl"><label for="vlF">Share of the vessel filled with liquid: <b id="vlFO"></b><input id="vlF" type="range" min="2" max="98" value="30"></label></div>
+<p class="read" id="vlO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+let up=true;const pi=Math.PI;
+const vessel=(r,L,V,u)=>{if(u){const z=V/(pi*r*r);return{z,wl:2*pi*r*z+pi*r*r,vl:pi*r*r}}let a=0,b=2*r;const A=z=>r*r*Math.acos((r-z)/r)-(r-z)*Math.sqrt(z*(2*r-z));for(let i=0;i<60;i++){const m=(a+b)/2;A(m)*L<V?a=m:b=m}const z=(a+b)/2;return{z,wl:2*V/L+2*r*L*Math.acos((r-z)/r),vl:2*L*Math.sqrt(z*(2*r-z))}};window.vesselLevel=vessel;
+function draw(){const F=+$('vlF').value/100,r=1,L=up?3:4,v=vessel(r,L,F*pi*r*r*L,up),H=up?L:2*r,l0=H/2,sm=box('vlV',330,330),z=up?78:(sm?46:66),W=(up?2*r:L)*z,h=H*z,x=up?(sm?90:300):(sm?70:230),y=165+h/2,t=6,fl='fill="var(--model)" fill-opacity=".25"',ly=y-v.z*z;
+ let s=`<rect x="${x-t}" y="${f(y-h-t)}" width="${f(W+2*t)}" height="${f(h+2*t)}" fill="var(--mute)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x}" y="${f(y-h)}" width="${f(W)}" height="${f(h)}" fill="var(--bg)"/><rect x="${x}" y="${f(ly)}" width="${f(W)}" height="${f(y-ly)}" ${fl}/>`+ln(x,ly,x+W,ly,'var(--model)','',3);
+ const XL=x-26;s+=ln(XL-8,y,x,y)+ln(XL-8,ly,x,ly)+(y-ly>14?ar(XL,y,XL,ly):'')+tx(XL-(sm?-4:8),sm?(y+20):(y+ly)/2+5,'level',sm?'middle':'end');
+ const X0=x+W+22,m=y-l0*z;s+=ln(x,m,X0+34,m,'var(--port)','6 4',2)+tx(X0+(sm?0:38),sm?(ly<=m+1?m+18:m-8):m+5,'level_0','start');if(Math.abs(m-ly)>14)s+=ar(X0-6,m,X0-6,ly);s+=ln(x+W,ly,X0+4,ly)+tx(X0+4,ly<=m+1?Math.max(Math.min(ly-8,m-(sm?0:12)),20):Math.max(ly+18,m+(sm?0:24)),'level_meas','start');
+ s+=up?ar(x+W/2,y-h+22,x+W,y-h+22)+tx(x+W*.75,y-h+16,'r_inner')+ln(x+W/2,y-h,x+W/2,y,'var(--mute)','2 5'):ar(x,y+22,x+W,y+22)+tx(x+W/2,y+40,'length')+ar(x+W*.25,m,x+W*.25,y-h)+tx(x+W*.25+7,m-(l0*z)/2+5,'r_inner','start');
+ $('vlV').innerHTML=s;$('vlFO').textContent=Math.round(100*F)+' %';const lm=v.z-l0;
+ $('vlO').innerHTML=`Vessel with <code>r_inner</code> = 1 m and <code>length</code> = ${L} m: <code>level</code> <b>${v.z.toFixed(2)} m</b>, <code>level_meas</code> <b>${(Math.abs(lm)<5e-3?0:lm).toFixed(2).replace('-','\u2212')} m</b>, liquid surface <b>${v.vl.toFixed(1)} m²</b>, wetted wall <b>${v.wl.toFixed(1)} m²</b>.`}
+const set=q=>{up=q;$('vlU').setAttribute('aria-pressed',q);$('vlH').setAttribute('aria-pressed',!q);draw()};$('vlU').onclick=()=>set(true);$('vlH').onclick=()=>set(false);$('vlF').oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

@@ -1,0 +1,26 @@
+<div class="seg" role="group" aria-label="Flow path"><button type="button" id="prR" aria-pressed="true">Round bore</button><button type="button" id="prS" aria-pressed="false">Slot</button><button type="button" id="prA" aria-pressed="false">Annulus</button></div>
+<svg id="prV" viewBox="0 0 760 300" role="img" aria-label="Section of the flow path beside the round walls that the geometry puts around it"></svg>
+<p class="read" id="prO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');const box=(id,h,hs)=>{const s=small.matches;$(id).setAttribute('viewBox',s?`0 0 360 ${hs}`:`0 0 760 ${h}`);$(id).style.setProperty('--fs',s?'15px':'13px');return s};
+const f=x=>(+x).toFixed(1),tx=(x,y,t,an='middle',c='')=>`<text${c?` class="${c}"`:''} x="${f(x)}" y="${f(y)}" text-anchor="${an}">${t}</text>`;
+const hd=(x,y,b)=>`M${f(x)} ${f(y)}l${f(-8*Math.cos(b-.4))} ${f(-8*Math.sin(b-.4))}M${f(x)} ${f(y)}l${f(-8*Math.cos(b+.4))} ${f(-8*Math.sin(b+.4))}`;
+const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}${hd(x2,y2,a)}${hd(x1,y1,a+Math.PI)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`};
+const ln=(x1,y1,x2,y2,c='var(--mute)',d='4 4',w=1.5)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+let k='R';const flow='fill="var(--model)" fill-opacity=".18" stroke="var(--model)" stroke-width="3"';
+const radius=P=>P/(2*Math.PI);window.wallRadius=radius;
+const S={R:{P:Math.PI*50,t:'Bore of 50 mm: the wall starts at the bore, <code>r_inner</code> = <b>25.0 mm</b>.'},
+S:{P:160,t:'Slot of 20 x 60 mm: the wall is that of a round pipe with the same wetted perimeter, 160 mm, so <code>r_inner</code> = <b>25.5 mm</b>.'},
+A:{P:2*Math.PI*(10+20),t:'Annulus with radii of 10 and 20 mm: the perimeter counts both walls, so <code>r_inner</code> would be <b>30.0 mm</b>. <b>Set</b> <code>r_inner</code> <b>to 20 mm</b>, the radius of the outer wall.'}};
+function draw(){const sm=box('prV',300,350),z=sm?1.85:2.6,x1=sm?72:170,cy=sm?125:145,x2=sm?250:480,r=radius(S[k].P)*z,t1=5*z,t2=9*z;let s=tx(x1,18,'Flow path','middle','m')+tx(x2,18,'Walls in the model','middle','m');
+ if(k==='R')s+=`<circle cx="${x1}" cy="${cy}" r="${25*z}" ${flow}/>`;if(k==='S')s+=`<rect x="${x1-10*z}" y="${cy-30*z}" width="${20*z}" height="${60*z}" ${flow}/>`;
+ if(k==='A')s+=`<path fill-rule="evenodd" d="M${x1-20*z} ${cy}a${20*z} ${20*z} 0 1 0 ${40*z} 0a${20*z} ${20*z} 0 1 0 ${-40*z} 0zM${x1-10*z} ${cy}a${10*z} ${10*z} 0 1 0 ${20*z} 0a${10*z} ${10*z} 0 1 0 ${-20*z} 0z" ${flow}/>`;
+ const c=(q,o)=>`<circle cx="${x2}" cy="${cy}" r="${f(q)}" ${o}/>`;s+=c(r+t1+t2,'fill="var(--mute)" fill-opacity=".18" stroke="var(--mute)" stroke-width="2"')+c(r+t1+t2/3,'fill="none" stroke="var(--mute)" stroke-dasharray="3 4"')+c(r+t1+2*t2/3,'fill="none" stroke="var(--mute)" stroke-dasharray="3 4"')+c(r+t1,'fill="var(--mute)" fill-opacity=".45" stroke="var(--ink)" stroke-width="2"')+c(r+t1/2,'fill="none" stroke="var(--ink)" stroke-dasharray="3 4"')+c(r,'fill="var(--bg)" stroke="var(--ink)" stroke-width="2"');
+ s+=`<circle cx="${x2}" cy="${cy}" r="2.5" fill="var(--ink)"/>`+ar(x2,cy,x2-r,cy)+tx(x2-r/2+(sm?3:0),cy-8,'r_inner');
+ const g=(q,a,X,Y,t)=>{const x=x2+q*Math.cos(a),y=cy+q*Math.sin(a);return `<circle cx="${f(x)}" cy="${f(y)}" r="3" fill="var(--ink)"/>`+ln(x,y,X,Y,'var(--ink)','')+(sm?tx(X,Y+16,t):tx(X+5,Y+4,t,'start'))};
+ s+=sm?g(r+t1/2,2.2,118,cy+122,'th_wall')+tx(118,cy+156,'nR = 2')+g(r+t1+t2/2,1.1,290,cy+122,'th_wall_2')+tx(290,cy+156,'nR_2 = 3'):g(r+t1/2,-.5,620,cy-60,'th_wall, nR = 2')+g(r+t1+t2/2,.5,620,cy+60,'th_wall_2, nR_2 = 3');
+ $('prV').innerHTML=s;$('prO').innerHTML=S[k].t}
+for(const i of 'RSA')$('pr'+i).onclick=()=>{k=i;for(const j of 'RSA')$('pr'+j).setAttribute('aria-pressed',i===j);draw()};small.addEventListener('change',draw);draw();
+}
+</script>

@@ -48,7 +48,7 @@ Specific enthalpy, composition and trace substances pass without a change, in bo
 - Turn `port_1` to the side of the total flow at both ends, and give both links the same `nParallel`.
 - **Data of one:** the component between the links gets the size, the nominal flow and the heat of **one** stream.
 - **Components with their own `nParallel`,** such as the [pipe](GenericPipe_MultiTransferSurface.html), need no links. Their ports carry the total flow. Do not set `nParallel` twice for the same streams.
-- **Heat:** the heat flow at a component between the links is that of one stream. To join it to a body that sees all streams, use the heat link `HeatAndMassTransfer.BoundaryConditions.Heat.ParallelFlow` with the same `nParallel`.
+- **Heat:** the heat flow at a component between the links is that of one stream. To join it to a body that sees all streams, use the heat link `HeatAndMassTransfer.BoundaryConditions.Heat.ParallelFlow` with the same `nParallel`, its `port_1` at that body.
 - **Fluid volume:** the volume between the links counts once in the model. The total mass of fluid is `nParallel` times the one shown.
 
 ## Example

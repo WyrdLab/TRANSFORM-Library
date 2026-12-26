@@ -1,12 +1,12 @@
 within TRANSFORM.Fluid;
-model TemporaryBlock_Fluid
+model TemporaryBlock_Fluid "Placeholder for a fluid component that is not chosen yet"
   replaceable package Medium = Modelica.Media.Interfaces.PartialMedium
     "Medium in the component" annotation (choicesAllMatching=true);
 
-  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium)
+  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium) "Fluid port a, joined to port_b"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}}),
         iconTransformation(extent={{-80,-10},{-60,10}})));
-  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium)
+  TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b, joined to port_a"
     annotation (Placement(transformation(extent={{60,-10},{80,10}}),
         iconTransformation(extent={{60,-10},{80,10}})));
 

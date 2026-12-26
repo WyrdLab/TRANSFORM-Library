@@ -11,7 +11,8 @@ if miss: print('\nPARAMETERS OR PORTS WITHOUT A DESCRIPTION\n'+'\n'.join(f'- {c}
 pack=lambda c:c.rsplit('.',1)[0]
 def names(t):
     """classes a Modelica text uses, by full name or relative to TRANSFORM"""
-    return {c for c in C if re.search(r'(?<![\w])'+re.escape(c)+r'(?![\w])',t)}
+    t=re.sub(r'"(?:[^"\\]|\\.)*"|//.*','',t); hit=lambda c:any(re.search(r'(?<![\w.])(?:[\w.]+\.)?'+re.escape(c if k is None else '.'.join(c.split('.')[-k:]))+r'(?!\w)',t) for k in((None,2,1) if len(c.split('.')[-1])>7 else (None,2)))
+    return {c for c in C if hit(c)}
 print('\nTESTS THAT NAME A CLASS OF THIS PAGE (own limits; largest error of all tools / limit)')
 n=0
 for m in sorted(EV):

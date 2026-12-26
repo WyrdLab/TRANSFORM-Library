@@ -45,10 +45,12 @@ def one(d):
     for e in E:
         p=e.get('prefixes') or {}; t=e.get('type'); n=e.get('name')
         if (n in MOD and MOD[n][1]) or n in seen or p.get('public') is False or p.get('final') or e['$kind'] not in('component','class'): continue
-        an=e.get('annotation') or {}; dl=an.get('Dialog') or {}; dims=(e.get('dims') or {}).get('absyn') or []
+        rp=p.get('replaceable'); rp=rp if isinstance(rp,dict) else {}; cc=rp.get('comment'); an={**(rp.get('annotation') or {}),**(e.get('annotation') or {})}; dl=an.get('Dialog') or {}
+        if n in('BaseProperties','ThermodynamicState'): continue
+        dims=(e.get('dims') or {}).get('absyn') or []
         nm=n+('['+', '.join(re.sub(r'\s','',str(x)) for x in dims)+']' if dims else '')
         raw=e.get('modifiers'); b=(e.get('value') or {}).get('binding'); src=raw if isinstance(raw,str) else (raw or {}).get('$value') if isinstance(raw,dict) else None
-        dv=(src if src and (b is None or over(n,b,src)) else expr(b) if b is not None else ''); dv=MOD[n][0] if n in MOD else dv or ''; r=dict(name=nm,comment=e.get('comment') or WHAT.get(n,''),unit=unit(t) or (raw.get('unit','').strip('"') if isinstance(raw,dict) and isinstance(raw.get('unit'),str) else ''),default=re.sub(r'\s+',' ',str(dv)))
+        dv=(src if src and (b is None or over(n,b,src)) else expr(b) if b is not None else ''); dv=MOD[n][0] if n in MOD else dv or ''; r=dict(name=nm,comment=e.get('comment') or cc or WHAT.get(n,''),unit=unit(t) or (raw.get('unit','').strip('"') if isinstance(raw,dict) and isinstance(raw.get('unit'),str) else ''),default=re.sub(r'\s+',' ',str(dv)))
         res=t.get('restriction') if isinstance(t,dict) else ''; seen.add(n)
         if 'connector' in str(res): ports.append(r)
         elif d['restriction']=='function' and p.get('direction')=='input': ins.append(r)

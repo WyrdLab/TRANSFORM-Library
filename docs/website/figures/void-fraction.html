@@ -1,0 +1,17 @@
+<div class="seg" role="group" aria-label="Pressure"><button type="button" id="vf0" aria-pressed="false">10 bar</button><button type="button" id="vf1" aria-pressed="false">30 bar</button><button type="button" id="vf2" aria-pressed="true">70 bar</button><button type="button" id="vf3" aria-pressed="false">150 bar</button></div>
+<svg id="vf" viewBox="0 0 760 320" role="img" aria-label="Void fraction over the steam quality"></svg>
+<div class="ctl"><label for="vfX">Steam quality: <b id="vfXO"></b><input id="vfX" type="range" min="0" max="1" step="0.01" value="0.1"></label><label for="vfS">Slip ratio S: <b id="vfSO"></b><input id="vfS" type="range" min="1" max="6" step="0.1" value="2"></label></div>
+<p class="read" id="vfO" aria-live="polite"></p>
+<script>
+{
+const $=i=>document.getElementById(i),small=matchMedia('(max-width:600px)');
+const P=[[887.127,5.14539],[821.895,15.0006],[739.724,36.5236],[603.514,96.7109]],al=(x,S,k)=>{const[p,s]=P[k];return p*x/(S*s*(1-x)+p*x)};window.voidFraction=al;let k=2;
+function draw(){const s=small.matches,W=s?360:760,H=s?290:320,l=s?44:56,r=W-14,t=14,b=H-46,x=+$('vfX').value,S=+$('vfS').value,X=q=>l+q*(r-l),Y=a=>b-a*(b-t),v=$('vf');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.setProperty('--fs',s?'15px':'13px');let o='';
+ for(const a of[0,.2,.4,.6,.8,1])o+=`<path d="M${l} ${Y(a)}H${r}" stroke="var(--rule)"/><text x="${l-6}" y="${Y(a)+5}" text-anchor="end">${a}</text><text x="${X(a)-(a===1?6:0)}" y="${b+18}" text-anchor="middle">${a}</text>`;
+ const line=S=>{let p='';for(let i=0;i<=100;i++){const q=(i/100)**2;p+=(i?'L':'M')+X(q).toFixed(1)+' '+Y(al(q,S,k)).toFixed(1)}return p},a=al(x,S,k),a1=al(x,1,k);
+ o+=`<path d="${line(1)}" fill="none" stroke="var(--port)" stroke-width="3" stroke-dasharray="8 5"/><path d="${line(S)}" fill="none" stroke="var(--model)" stroke-width="3"/><circle cx="${X(x)}" cy="${Y(a)}" r="6" fill="var(--model)" stroke="var(--bg)" stroke-width="2"/>`;
+ o+=`<text x="${(l+r)/2}" y="${H-6}" text-anchor="middle">Steam quality</text><text x="${r-6}" y="${b-48}" text-anchor="end">Void fraction</text><text x="${r-6}" y="${b-29}" text-anchor="end">solid: slip ratio ${S.toFixed(1)}</text><text x="${r-6}" y="${b-10}" text-anchor="end">dashed: equal velocities</text>`;v.innerHTML=o;
+ const d=a=>a*P[k][1]+(1-a)*P[k][0];$('vfXO').textContent=x.toFixed(2);$('vfSO').textContent=S.toFixed(1);$('vfO').innerHTML=`Steam fills <b>${(100*a).toFixed(0)}\u00a0%</b> of the cross section; at equal velocities ${(100*a1).toFixed(0)}\u00a0%. The mixture weighs <b>${d(a).toFixed(0)}\u00a0kg/m\u00b3</b>, against ${d(a1).toFixed(0)} at equal velocities.`;for(let i=0;i<4;i++)$('vf'+i).setAttribute('aria-pressed',i===k)}
+for(let i=0;i<4;i++)$('vf'+i).onclick=()=>{k=i;draw()};for(const i of['vfX','vfS'])$(i).oninput=draw;small.addEventListener('change',draw);draw();
+}
+</script>

@@ -12,7 +12,7 @@ package Sensors "Ideal sensors of fluid properties and flow rates"
 <tr><td>Relative, such as <a href=\"modelica://TRANSFORM.Fluid.Sensors.RelativePressure\">RelativePressure</a></td><td>In parallel with a component. It shows the difference between two connections; no fluid passes through it</td></tr>
 </table>
 <ul>
-<li>With <code>allowFlowReversal = false</code> a two port sensor always shows the fluid that comes from <code>port_a</code>.</li>
+<li>With <code>allowFlowReversal = false</code> a two port sensor always shows the fluid that comes from <code>port_a</code>. The setting does not stop a flow from <code>port_b</code>; use it only if the flow never reverses.</li>
 <li>The icon may show another unit than the output: <code>iconUnit</code> changes only the number on the icon. The output is in SI units.</li>
 </ul>
 </html>", revisions="<html>

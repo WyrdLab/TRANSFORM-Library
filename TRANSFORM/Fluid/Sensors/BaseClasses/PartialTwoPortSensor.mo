@@ -2,7 +2,7 @@ within TRANSFORM.Fluid.Sensors.BaseClasses;
 partial model PartialTwoPortSensor "Base model of a two port sensor"
   extends TRANSFORM.Fluid.Interfaces.Records.Medium_fluid;
   parameter Boolean allowFlowReversal=true
-    "= true to allow flow reversal, false restricts to design direction (port_a -> port_b)"
+    "= false only if the flow never reverses: the sensor then always shows the fluid from port_a"
     annotation (Dialog(tab="Assumptions"), Evaluate=true);
   parameter Boolean showName=true "= true to show the component name on the icon"
     annotation (Dialog(tab="Visualization"));

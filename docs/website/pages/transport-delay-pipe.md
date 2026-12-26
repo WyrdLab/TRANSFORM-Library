@@ -9,7 +9,7 @@ scope:
   calculation: No refinement of the time step recorded
   validation: No measurement compared yet
 none:
-  code: No automatic comparison with a hand calculation is in the run record. The example below agrees with the hand calculation given there. To check your own case, compare the arrival time with the mass of fluid in the pipe over the mass flow rate.
+  code: No automatic comparison with a hand calculation is in the run record. A test of the static head exists, but only for Dymola, and it is not in this record. The example below agrees with the hand calculation given there. To check your own case, compare the arrival time with the mass of fluid in the pipe over the mass flow rate.
   calculation: No refinement of the time step has been recorded. The pipe is not divided in space. To check a run, repeat it with a tenfold smaller solver tolerance and shorter output steps.
   validation: No measurement of a traveling change has been compared yet. A real front is smeared by mixing and by the heat stored in the wall. This model leaves out both.
 not_covered: |
@@ -27,9 +27,9 @@ The fluid moves as a plug through the pipe of length $L$ and cross section $A$. 
 
 $$\frac{dx}{dt} = \frac{\dot m}{\rho\, A\, L}$$
 
-$\rho$ is the density of the entering fluid. What enters at time $t_0$ leaves at the time $t$ for which $x(t) - x(t_0) = 1$. For a constant flow the delay is
+$\rho$ is the density of the entering fluid. What enters at time $t_0$ leaves at the time $t$ for which $x$ has changed by 1. For a constant flow of constant density the delay is
 
-$$t - t_0 = \frac{\rho\, A\, L}{\dot m}$$
+$$t - t_0 = \frac{\rho\, A\, L}{\lvert\dot m\rvert}$$
 
 The specific enthalpy, the composition and the trace substances are transported in this way. If the flow turns around, fluid that is still in the pipe leaves again where it came in.
 
@@ -37,15 +37,15 @@ The specific enthalpy, the composition and the trace substances are transported 
 
 $$p_a - p_b = f\,\frac{L}{D}\,\frac{\rho\, v \lvert v\rvert}{2} + K\,\frac{\rho\, v \lvert v\rvert}{2} + \rho\, g\, \Delta z$$
 
-$v$ is the velocity, $D$ the diameter of a circle with the area $A$ and $\Delta z$ the height `dheight` of `port_b` above `port_a`. $K$ is `K_ab` or `K_ba`, for the two directions of flow. The friction factor $f$ is that of laminar flow below a Reynolds number of 2300 and the Swamee-Jain formula [Swamee1976] above 4000, with a smooth change between them. $\rho$ and the viscosity are those of the entering fluid.
+$v$ is the velocity, $D$ the diameter of a circle with the area $A$ and $\Delta z$ the height `dheight` of `port_b` above `port_a`. $K$ is `K_ab` or `K_ba`, for the two directions of flow. `dp_add_ab` and `dp_add_ba` add a loss of your own. The friction factor $f$ is that of laminar flow below a Reynolds number of 2300 and the Swamee-Jain formula [Swamee1976] above 4000, with a smooth change between them. $\rho$ and the viscosity are those of the entering fluid.
 
 ## Assumptions and limits
 
 - **No heat exchange and no mixing.** A step at the inlet is a step at the outlet.
 - **Friction and height use the entering fluid.** When hot water enters a cold pipe, the static head changes at once as if the whole pipe were hot. Do not use this model for the vertical legs of a loop that is driven by density differences.
-- **The same mass flow rate at both ends,** at any time. If hot fluid of density $\rho_1$ is pushed out by cold fluid of density $\rho_2$, the heat that leaves is wrong by the factor $\rho_2/\rho_1$. This is 1.03 for water of 20 °C behind water of 80 °C, and much more for gases.
+- **The same mass flow rate at both ends,** at any time. If hot fluid of density $\rho_1$ is pushed out by cold fluid of density $\rho_2$, the enthalpy flow at the outlet is wrong by the factor $\rho_2/\rho_1$. This is 1.03 for water of 20 °C behind water of 80 °C, and much more for gases.
 - **No pressure waves** and no inertia of the fluid.
-- **Round pipes.** For another cross section the friction is wrong. Set `fRe2_lam` and `fRe2_turb` for it.
+- **Round pipes.** For another cross section the friction is wrong, because the model takes the diameter of a circle of the same area.
 
 ## Use
 
@@ -58,13 +58,13 @@ $v$ is the velocity, $D$ the diameter of a circle with the area $A$ and $\Delta 
 
 ### Connections
 
-Both ends give the flow. Connect them to something that gives the pressure: a volume, a tank, a pressure boundary or a pipe end with `exposeState = true`. A flow source also works at one end.
+Set `Medium` first, because the default is not a complete medium. Both ends give the flow. Connect them to something that gives the pressure: a volume, a tank, a pressure boundary or a pipe end with `exposeState = true`. A flow source also works at one end.
 
 ### Start
 
-{{figure delay-start | Water in a pipe of 10 m and 20 mm. The inlet is at 20 °C and steps to 40 °C at 10 s. The figure solves the equations of the model with a constant density.}}
+{{figure delay-start | Water in a pipe of 10 m and 20 mm. The inlet is at 20 °C and steps to 40 °C at 10 s. The figure solves the equations of the model with constant density and heat capacity.}}
 
-The pipe has no start values. At the start, its contents change linearly from what arrives at `port_a` to what the component at `port_b` would send back. The outlet therefore begins with the temperature **behind** the pipe and reaches that of the inlet only after one delay. For a pipe that starts at one temperature, give the components at both ends this temperature.
+The pipe has no start values. At the start, its specific enthalpy and composition change linearly from what arrives at `port_a` to what the component at `port_b` would send back. The outlet therefore begins with the temperature **behind** the pipe and reaches that of the inlet only after one delay. For a pipe that starts at one temperature, give the components at both ends this temperature.
 
 ### Reading the result
 

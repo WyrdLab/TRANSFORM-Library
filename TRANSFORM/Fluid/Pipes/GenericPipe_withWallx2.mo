@@ -405,7 +405,7 @@ another port on that volume.
 <h4>Use</h4>
 <ul>
 <li>Give a thick second wall, such as insulation, several radial nodes: <code>nR_2</code> of <code>Geometry</code>.</li>
-<li>The walls touch without resistance unless <code>Rc_pps</code> is above zero. Its change during a run, <code>dRc_pps</code>, has an effect only then, so give <code>Rc_pps</code> a small value for a gap that opens later.</li>
+<li>The walls touch without resistance unless <code>Rc_pps</code> is above zero. Its change during a run, <code>dRc_pps</code>, has an effect only then, so give <code>Rc_pps</code> a small value for a gap that opens later. With a film coefficient at the inner face, it needs at least two radial nodes in the inner wall.</li>
 <li><code>heatPorts_addWall</code> are on the outer face of the inner wall, inside the contact resistance.</li>
 </ul>
 </html>"));

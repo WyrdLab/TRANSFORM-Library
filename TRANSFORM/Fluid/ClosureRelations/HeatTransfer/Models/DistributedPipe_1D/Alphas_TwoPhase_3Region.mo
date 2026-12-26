@@ -87,6 +87,13 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
-<p>As <code>DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_3Region</code>, for one surface.</p>
+<p>Heat transfer for a fluid that boils along a pipe with one wall surface: a liquid, a boiling and a vapor coefficient, with a smooth change from one to the next.</p>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Boiling ends at the steam quality <code>x_CHF</code>, within <code>dx_CHF</code>. The default is for water in tubes at a heat flux of <code>q_CHF</code>; the heat flux of the segment does not act on it.</li>
+<li>After dryout the vapor coefficient is too high, so the wall comes out too cold.</li>
+<li>The liquid and the vapor coefficient are turbulent at every Reynolds number and go to zero with the flow.</li>
+<li>The other limits are those of <a href=\"modelica://TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface.Alphas_TwoPhase_3Region\">the model of the same kind for several surfaces</a>.</li>
+</ul>
 </html>"));
 end Alphas_TwoPhase_3Region;
