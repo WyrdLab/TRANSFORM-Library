@@ -187,7 +187,9 @@ equation
   // Energy Balance
   if energyDynamics == Dynamics.SteadyState then
     for i in 1:nV loop
-      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i];
+      // The flow is filled up to m_flow_small with gas of the start temperature: without flow the balance is 0 = 0
+      0 = H_flows[i] - H_flows[i + 1] + Qs[i] + Q_flows_internal[i]
+        + noEvent(max(m_flow_small - abs(m_flow), 0))*(Medium.specificEnthalpy_pTX(ps[i], Ts_start[i], Xi) - hs[i]);
     end for;
   else
     for i in 1:nV loop
@@ -218,7 +220,7 @@ equation
 <p>In each volume the trace substances that enter decay for <code>1/nV</code> of their residence time <code>taus</code> in the bed.
 The daughters that form in a volume leave it with the flow and decay in the volumes after it. Use several volumes where
 the decay of daughters matters: with <code>nV = 1</code> the daughters that form in the bed do not decay there.</p>
-<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once. The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow.</p>
+<p>The bed stores no trace substances: a change at the inlet reaches the outlet at once. The trace substances are only calculated for flow from <code>port_a</code> to <code>port_b</code>; a reversed flow gives a warning. The flow may stop: below <code>m_flow_small</code> the residence times no longer grow, and with <code>energyDynamics=SteadyState</code> a bed without heat from its port goes over to its start temperature.</p>
 <p>The decay heat stays in the bed. By default <code>Qs_decay</code> is the near and the far energy per decay of <code>Data_PG</code> and
 <code>Data_ISO</code>. If part of the gamma rays leaves the bed, give a smaller <code>Qs_decay</code>.</p>
 </html>"), 
