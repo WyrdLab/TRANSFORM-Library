@@ -17,7 +17,7 @@ model PID_Control2 "PID controller from blocks, without output limits"
     annotation (Evaluate=true, Dialog(group="Initialization"));
   parameter Real xi_start=0 "Start or guess value of integral(e)/Ti, not used with initType = InitialOutput"
     annotation (Dialog(group="Initialization"));
-  parameter Real xd_start=0 "Start or guess value of the state of the derivative part, not used with initType = InitialOutput"
+  parameter Real xd_start=0 "Start value of the state of the derivative part; with NoInit, 0 = start without a derivative part"
     annotation (Dialog(group="Initialization"));
   parameter Real y_start=0 "Start value of the output with initType = InitialOutput" annotation (Dialog(enable=
           initType == Init.InitialOutput, group=
@@ -59,6 +59,9 @@ model PID_Control2 "PID controller from blocks, without output limits"
 initial equation
   if initType==Init.InitialOutput then
      y = y_start;
+  elseif initType==Init.NoInit then
+     // Starts at its input, with an output of 0, as in LimPID
+     D.x = if abs(xd_start) > 0 then xd_start else D.u;
   end if;
 equation
   if derMeas then
@@ -96,6 +99,7 @@ equation
 on user selection")}),
     Documentation(info="<html>
 <p>PID controller built from blocks, without limits on the output and without anti-windup compensation; <a href=\"modelica://TRANSFORM.Controls.LimPID\">LimPID</a> has both.</p>
-<p>With <code>initType = InitialOutput</code> the output starts at <code>y_start</code>, 0 by default, the derivative part starts at 0 and the integral part follows from both: <code>xi_start</code> and <code>xd_start</code> are not used. With <code>NoInit</code> and <code>xd_start = 0</code> the output starts with a jump, because the derivative part takes the whole measurement for a sudden change.</p>
+<p>With <code>initType = InitialOutput</code> the output starts at <code>y_start</code>, 0 by default, the derivative part starts at 0 and the integral part follows from both: <code>xi_start</code> and <code>xd_start</code> are not used. With <code>NoInit</code> the derivative part is 0 at the start, unless <code>xd_start</code> is given.</p>
+<p>Equations, use, example and checks: <a href=\"https://wyrdlab.github.io/TRANSFORM-Library/Controls/PID_Control2.html\">PID controller</a> (web page).</p>
 </html>"));
 end PID_Control2;
