@@ -11,8 +11,8 @@ summary: This group holds the pipes, the boundaries that end a fluid system, sen
 
 | Case | Take | Reason |
 | --- | --- | --- |
-| Pipe or channel, also heated or boiling | [`GenericPipe_MultiTransferSurface`](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html) | Takes every shape and heat transfer model |
-| Wall that stores heat, heaters outside | [`GenericPipe_withWall`](../Fluid/Pipes/GenericPipe_withWall.html) | The same pipe with a wall |
+| Pipe or channel, also heated or boiling | [`GenericPipe_MultiTransferSurface`](../Fluid/Pipes/GenericPipe_MultiTransferSurface.html) | You choose shape and heat transfer |
+| Wall that stores heat, heaters outside | [`GenericPipe_withWall`](../Fluid/Pipes/GenericPipe_withWall.html) | Heaters need `use_HeatTransferOuter = true` |
 | Insulated pipe that loses heat | [`GenericPipe_withWallAndInsulation`](../Fluid/Pipes/GenericPipe_withWall.html) | Contains wall and insulation |
 | Steam generator tube, both fluids | [`GenericDistributed_HX`](../HeatExchangers/GenericDistributed_HX.html) | Contains tube, wall and shell |
 | The same tube, outside given | [`GenericPipe_withWall`](../Fluid/Pipes/GenericPipe_withWall.html) | Calculates only the fluid inside |

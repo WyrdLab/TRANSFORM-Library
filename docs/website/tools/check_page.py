@@ -15,7 +15,7 @@ with sync_playwright() as p:
         for c in g.query_selector_all('main input[type=range]'):
             for z in('min','max','value'):
                 c.evaluate("(e,z)=>{e.value=z==='value'?e.defaultValue:e[z];e.dispatchEvent(new Event('input'))}",z)
-                if g.evaluate("()=>/NaN|undefined|Infinity/.test([...document.querySelectorAll('main .fig')].map(x=>x.innerHTML).join())"): e.append(f"NaN with {c.get_attribute('id')} at {z}")
+                if g.evaluate("()=>/NaN(?!O3)|undefined|Infinity/.test([...document.querySelectorAll('main .fig')].map(x=>x.innerHTML).join())"): e.append(f"NaN with {c.get_attribute('id')} at {z}")
         for c in g.query_selector_all('main .fig button'): c.click(); g.wait_for_timeout(30)
         g.set_viewport_size({'width':390,'height':844}); g.wait_for_timeout(80); g.evaluate("()=>document.querySelectorAll('main details').forEach(d=>d.open=true)"); w=g.evaluate('document.documentElement.scrollWidth')
         if w>390: e.append(f'too wide on a phone: {w}')
