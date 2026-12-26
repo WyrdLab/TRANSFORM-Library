@@ -58,6 +58,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Utilities.ErrorAnalysis.UnitTests`: the parameter `t_check` (by default the whole run counts), the time from which the error counts for `allPassed`. Set it later than a start transient. Test: `TRANSFORMTest.Utilities.UnitTests_PlotMap_Grashof`.
 - `Controls.LimPID_Hysteresis` and `LimPID_HysteresisTimer`: the parameter `directActing` (default `true`, results unchanged), with the meaning it has in `PI_Control`. With `false`, a positive `k` and positive limits, the controller drives a device that lowers the measurement, such as a cooler: it is on while the measurement is above the set point, and `eOn` and `eOff` are values of `u_m - u_s`. A negative `k` does not do this, because the controller then still switches on only below the set point; the description of `k`, which said so, is now "Gain". Tests: `TRANSFORMTest.Controls.LimPID_Hysteresis_Direction`, `LimPID_Hysteresis_NegativeOutput`.
 - `Math.csplineIntegral` (with its derivative `csplineIntegral_der`), the integral of the curve of `Math.cspline`. Test: `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy`.
+- `HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD`, with it the fuel rods `Nuclear.FuelModels.Regions_1_FD2DCyl`, `Regions_2_FD2DCyl` and `Regions_3_FD2DCyl`: a warning when a temperature leaves the range of the material, `Material.T_min` to `Material.T_max`. OpenModelica gives it once in a run, Dymola each time the range is left. No result changes. Upgrade: nothing to change.
 
 ### Changed
 
