@@ -137,7 +137,9 @@ algorithm
          +y1d;
     end if;
   end if;
-  annotation (smoothOrder=1, Documentation(revisions="<html>
+  // Inline=false: with constant points OpenModelica 1.27 otherwise evaluates the output c alone and then builds a
+  // time derivative of y that does not compile (test: TRANSFORMTest.Math.RegFun3_PerformanceCurve in TRANSFORM-UnitTests)
+  annotation (Inline=false, smoothOrder=1, Documentation(revisions="<html>
 <ul>
 <li><i>May 2008</i> by Michael Sielemann:<br/>Designed and implemented.</li>
 <li><i>February 2011</i> by Michael Sielemann:<br/>If the inflection point of the cubic S0 was at +/- infinity, the test criteria of <i>[Gasparo and Morandi, 1991]</i> result in division by zero. This case is handled properly now.</li>
