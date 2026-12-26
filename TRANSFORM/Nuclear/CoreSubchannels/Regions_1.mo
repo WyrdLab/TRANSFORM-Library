@@ -182,7 +182,7 @@ model Regions_1
   parameter SI.Temperature Ts_start[geometry.nV]=linspace_1D(
       T_a_start,
       T_b_start,
-      geometry.nV) "Temperature in each volume" annotation (Evaluate=true, Dialog(
+      geometry.nV) "Temperature in each volume" annotation (Dialog(
       tab="Coolant Initialization",
       group="Start Value: Temperature",
       enable=use_Ts_start));
@@ -253,7 +253,7 @@ model Regions_1
   parameter SI.MassFlowRate[geometry.nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      geometry.nV + 1) "Mass flow rate at each volume boundary" annotation (Evaluate=true, Dialog(tab="Coolant Initialization",
+      geometry.nV + 1) "Mass flow rate at each volume boundary" annotation (Dialog(tab="Coolant Initialization",
         group="Start Value: Mass Flow Rate"));
   parameter SI.MassFlowRate m_flow_a_start=0 "Mass flow rate at port_a"
     annotation (Dialog(tab="Coolant Initialization", group="Start Value: Mass Flow Rate"));

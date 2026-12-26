@@ -100,7 +100,7 @@ model GenericPipe "Superseded pipe model with one heat transfer surface"
   parameter SI.MassFlowRate[nV + 1] m_flows_start=linspace(
       m_flow_a_start,
       -m_flow_b_start,
-      nV + 1) "Mass flow rates" annotation (Evaluate=true, Dialog(tab="Initialization", group=
+      nV + 1) "Mass flow rates" annotation (Dialog(tab="Initialization", group=
          "Start Value: Mass Flow Rate"));
   // Geometry Model
   replaceable model Geometry =

@@ -10,7 +10,7 @@ record Ts2D "Start temperatures of a 2-D discretized solid"
   parameter SI.Temperature T_b2_start=T_a2_start "Start temperature at port_b2, averaged into Ts_start"
     annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   parameter SI.Temperature Ts_start[ns[1],ns[2]]= fill((T_a1_start+T_b1_start+T_a2_start+T_b2_start)/4,ns[1],ns[2]) "Start temperature of each volume"
-    annotation(Evaluate=true, Dialog(tab = "Initialization",group="Start Value: Temperature"));
+    annotation(Dialog(tab = "Initialization",group="Start Value: Temperature"));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
