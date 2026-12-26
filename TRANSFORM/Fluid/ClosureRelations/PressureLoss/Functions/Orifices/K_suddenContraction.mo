@@ -33,7 +33,7 @@ algorithm
       Re_center - Re_width,
       CFs[1])*(Re_center - Re_width)^2/(K*Re^2))^0.95);
   end if;
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Loss coefficient of a sudden contraction for laminar to turbulent flow [Idelchik2007, Diagrams 4.9 and 4.10]: <code>K = 0.5*(1 - A0/A1)^0.75</code> in turbulent flow, with the smaller area <code>A0</code> and the larger area <code>A1</code>; a table over the area ratio and the Reynolds number below. The loss of total pressure is <code>K*rho*v^2/2</code> with the velocity <code>v</code> in the smaller area.</p>
 <h4>Assumptions and limits</h4>
 <ul>

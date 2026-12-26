@@ -32,7 +32,7 @@ algorithm
   //               + 6.6*f*(sqrt(sin(angle/2)) + sin(angle/2))/(rc/D)^(4*angle/pi) [secondary-flow loss]
   K := f*abs(angle)*rcd + (0.10 + 2.4*f)*sin(a_half) + 6.6*f*(sqrt(sin(a_half)) +
     sin(a_half))/rcd^(4*abs(angle)/Modelica.Constants.pi);
-  annotation (smoothOrder=1, Documentation(info="<html>
+  annotation (smoothOrder=0, Documentation(info="<html>
 <p>Resistance coefficient <code>K</code> for a smooth circular pipe bend (elbow) per Rennels &amp; Hudson (2012).
 The coefficient is referenced to the velocity head in the pipe cross-section (constant diameter through the bend),
 i.e. it is used as <code>dp = K*m_flow^2/(2*rho*A^2)</code> with <code>A</code> the pipe cross-sectional area.</p>
