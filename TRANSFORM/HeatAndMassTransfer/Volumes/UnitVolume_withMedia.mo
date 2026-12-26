@@ -32,6 +32,7 @@ initial equation
     material.T = T_start;
   end if;
 equation
+  assert(V >= 0, "Negative volume: the inner radius is larger than the outer one, or a size is negative.");
   // Total Quantities
   delta_m = m - V*material.d;
   U = m*material.u;
