@@ -561,6 +561,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - `Fluid.Machines.SteamTurbine` and `Turbine_SinglePhase_Stodola` with Stodola's law and `use_NominalInlet = true` (both default): with a nominal outlet pressure equal to the inlet pressure, as when `p_b_start` is not set, the run stopped with a division by zero, and with one above the inlet pressure the turbine ran backwards. Both now stop with a message that names `p_b_start` and `p_outlet_nominal`. With `use_Stodola = false` the nominal outlet pressure is not needed, and the turbine now runs without it. Upgrade: set `p_b_start`, or `p_outlet_nominal`, below the inlet pressure.
 - `Fluid.Machines.SteamTurbine` and `MultiStageTurbine`: a warning when the shares `Q_fracs` of the units do not add up to 1. The shaft then gets only this share of the power that the steam gives up. No result changes.
 - `Fluid.Machines.Turbine_SinglePhase_Stodola` with a gas thinner than 0.01 kg/m3 at the inlet: the flow was calculated with 0.01 kg/m3. Helium at 58 mbar and 850 degC (0.0025 kg/m3) flowed at twice the nominal flow. The limit is removed. Test: `TRANSFORMTest.Fluid.Machines.StodolaTurbines_LowDensity`.
+- `Fluid.Machines.TurboPump` and `TurboPump_homologouscurves`: with both the shaft and the fluid at rest at the start, the run did not start in Dymola. The curves were divisions by the squares of speed and flow; they are now multiplications. Other results are the same.
 
 ## [1.3.0] - 2026-11-18
 

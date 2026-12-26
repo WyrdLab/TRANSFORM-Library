@@ -53,11 +53,11 @@ alpha = omega/omega_nominal;
 
 h = head/head_nominal;
 
-h/alpha2v2 = h_table.y[1]/nonDimCurve.hCCF;
+h = alpha2v2*h_table.y[1]/nonDimCurve.hCCF;
 
 beta = tau/tau_nominal;
 
-beta/alpha2v2 = gamma*beta_table.y[1]/nonDimCurve.tCCF;
+beta = alpha2v2*gamma*beta_table.y[1]/nonDimCurve.tCCF;
 
 gamma = d_a/d_nominal;
 

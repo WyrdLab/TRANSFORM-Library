@@ -73,36 +73,36 @@ equation
   beta = tau/tau_nominal;
 
   if alpha >= 0 and v >= 0 and v < alpha then
-    h/alpha^2 = HAN.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAN.y[1]/homoSet.tCCF;
+    h = alpha^2*HAN.y[1]/homoSet.hCCF;
+    beta = alpha^2*gamma*BAN.y[1]/homoSet.tCCF;
     region = 1;
   elseif alpha >= 0 and v >= 0 and v >= alpha then
-    h/v^2 = HVN.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVN.y[1]/homoSet.tCCF;
+    h = v^2*HVN.y[1]/homoSet.hCCF;
+    beta = v^2*gamma*BVN.y[1]/homoSet.tCCF;
     region = 2;
   elseif alpha >= 0 and v < 0 and abs(v) < alpha then
-    h/alpha^2 = HAD.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAD.y[1]/homoSet.tCCF;
+    h = alpha^2*HAD.y[1]/homoSet.hCCF;
+    beta = alpha^2*gamma*BAD.y[1]/homoSet.tCCF;
     region = 8;
   elseif alpha >= 0 and v < 0 and abs(v) >= alpha then
-    h/v^2 = HVD.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVD.y[1]/homoSet.tCCF;
+    h = v^2*HVD.y[1]/homoSet.hCCF;
+    beta = v^2*gamma*BVD.y[1]/homoSet.tCCF;
     region = 7;
   elseif alpha < 0 and v < 0 and abs(v) < abs(alpha) then
-    h/alpha^2 = HAT.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAT.y[1]/homoSet.tCCF;
+    h = alpha^2*HAT.y[1]/homoSet.hCCF;
+    beta = alpha^2*gamma*BAT.y[1]/homoSet.tCCF;
     region = 5;
   elseif alpha < 0 and v < 0 and abs(v) >= abs(alpha) then
-    h/v^2 = HVT.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVT.y[1]/homoSet.tCCF;
+    h = v^2*HVT.y[1]/homoSet.hCCF;
+    beta = v^2*gamma*BVT.y[1]/homoSet.tCCF;
     region = 6;
   elseif alpha < 0 and v >= 0 and v < abs(alpha) then
-    h/alpha^2 = HAR.y[1]/homoSet.hCCF;
-    beta/alpha^2 = gamma*BAR.y[1]/homoSet.tCCF;
+    h = alpha^2*HAR.y[1]/homoSet.hCCF;
+    beta = alpha^2*gamma*BAR.y[1]/homoSet.tCCF;
     region = 4;
   elseif alpha < 0 and v >= 0 and v >= abs(alpha) then
-    h/v^2 = HVR.y[1]/homoSet.hCCF;
-    beta/v^2 = gamma*BVR.y[1]/homoSet.tCCF;
+    h = v^2*HVR.y[1]/homoSet.hCCF;
+    beta = v^2*gamma*BVR.y[1]/homoSet.tCCF;
     region = 3;
   else
     h = 0; //Dummy
