@@ -12,9 +12,14 @@ protected
                -176.61502916214059, 12.507343278686905, -0.13857109526572012,
                9.9843695780195716e-6, 1.5056327351493116e-7};
 algorithm
-  if z < -200 then
-    // Smaller than the smallest number of a computer, also next to the poles. gamma(1 - z) would overflow
-    gamma :=0;
+  if z < -140 then
+    // As below, with the reciprocal of gamma(1 - z), which itself would overflow
+    x :=0.99999999999980993;
+    for i in 1:plen loop
+      x :=x + p[i]/(i - z);
+    end for;
+    t :=plen - 0.5 - z;
+    gamma := sqrt(0.5*pi)/(sin(pi*z)*x) * exp(t - (0.5 - z)*log(t));
   elseif z < 0.5 then
     gamma :=pi/(sin(pi*z)*gamma_Lanczos(1.0 - z));
   else
@@ -27,7 +32,7 @@ algorithm
       gamma := sqrt(2.0*pi) * t^(z-0.5) * exp(-t) * x;
     else
       // t^(z-0.5) alone overflows from about z = 142
-      gamma := sqrt(2.0*pi) * t^(0.5*z-0.25) * exp(-t) * t^(0.5*z-0.25) * x;
+      gamma := sqrt(2.0*pi) * exp((z-0.5)*log(t) - t) * x;
     end if;
   end if;
   annotation (Documentation(info="<html>
