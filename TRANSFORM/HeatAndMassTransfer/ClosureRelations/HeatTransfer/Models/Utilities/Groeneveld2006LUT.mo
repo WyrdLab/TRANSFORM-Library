@@ -91,9 +91,11 @@ protected
     annotation (Placement(transformation(extent={{-10,50},{10,70}})));
   Modelica.Blocks.Sources.Constant zero(k=0) if use_Ks[8]
     annotation (Placement(transformation(extent={{-60,70},{-40,90}})));
+  SI.HeatFlux q_table "Critical heat flux of the table, not below 0 outside its range";
   constant SItf.MassFlux G_low=400 "Downward mass flux below which factor 8 acts";
   Modelica.Blocks.Interfaces.RealInput q_pool_y(unit="W/m2") "Value of q_pool, 0 without factor 8";
 equation
+  q_table = noEvent(max(0, q.y));
   Ks[1] = if not use_Ks[1] then 1.0 else
     Internal.GroeneveldCorrectionFactors.K_1(D_hyd);
   Ks[2] = if not use_Ks[2] then 1.0 else
@@ -140,8 +142,8 @@ equation
     rho_vsat,
     x_abs);
   // The heat flux is interpolated, not a factor on the table: the table is 0 at a quality of 1
-  q_lowFlow = if not use_Ks[8] then q.y else
-    noEvent(if G > -G_low and G < 0 and x_th >= 0 then (-G*q.y + (G_low + G)*q_pool_y*Ks[8])/G_low else q.y);
+  q_lowFlow = if not use_Ks[8] then q_table else
+    noEvent(if G > -G_low and G < 0 and x_th >= 0 then (-G*q_table + (G_low + G)*q_pool_y*Ks[8])/G_low else q_table);
   if not use_Ks[8] then
     q_pool_y = 0;
   end if;
@@ -199,7 +201,7 @@ equation
 <li>Element 4 has no effect when element 3 is on, because the spacer factor includes the effect of the heated length.</li>
 <li>Element 8 acts only on downward flow of less than 400 kg/(m2.s), which needs a negative <code>G</code>.</li>
 <li>With element 8 on, the critical heat flux has steps: at a quality of 0, because the source leaves the table unchanged for subcooled water but does not say where that begins (24 % at 7 MPa and -100 kg/(m2.s)), and where the flow turns from downward to upward.</li>
-<li>The table covers 0.1 to 21 MPa, 0 to 8000 kg/(m2.s) and thermodynamic qualities of -0.5 to 1. Outside, it is extrapolated linearly.</li>
+<li>The table covers 0.1 to 21 MPa, 0 to 8000 kg/(m2.s) and thermodynamic qualities of -0.5 to 1. Outside, it is extrapolated linearly, but not below 0.</li>
 </ul>
 <h4>References</h4>
 <p>[IAEA-TECDOC-1203] International Atomic Energy Agency. <i>Thermohydraulic Relationships for Advanced Water Cooled Reactors</i>. IAEA-TECDOC-1203, 2001. https://www-pub.iaea.org/MTCD/publications/PDF/te_1203_prn.pdf</p>
