@@ -13,7 +13,7 @@ model LMTD_HX_Q
 protected
   function dT_search "Log mean, continued beyond crossed temperatures"
     extends Modelica.Icons.Function;
-    // While the solver searches, the temperatures can cross, where the log mean is 0 for any Q_flow. A steep line leads it back.
+    // While the solver searches, the temperatures can cross, where the log mean is 0 for any Q_flow. A line below 0 leads it back.
     // The solution never lies on the line: the heat would flow from the colder to the hotter of the arriving fluids there.
     input SI.TemperatureDifference dT_a "Temperature difference at port_a1";
     input SI.TemperatureDifference dT_b "Temperature difference at port_b1";
@@ -21,7 +21,7 @@ protected
     input SI.TemperatureDifference dT_LM "Log mean of dT_a and dT_b";
     output SI.TemperatureDifference dT "dT_LM, or a value on the line if the temperatures cross";
   protected
-    constant Real slope=2e4 "Slope of the line, above that of logMean at 0 K for end differences up to 1000 K";
+    constant Real slope=30 "Slope of the line; below 1 it leads back too weakly, above 100 it is too steep for some start values";
   algorithm
     dT := if dT_in >= 0 and min(dT_a, dT_b) < 0 then slope*min(dT_a, dT_b)
       elseif dT_in < 0 and max(dT_a, dT_b) > 0 then slope*max(dT_a, dT_b) else dT_LM;
