@@ -5,11 +5,10 @@ extends TRANSFORM.Icons.UnderConstruction;
   import TRANSFORM.Units.Conversions.Functions.Time_s.from_hr;
   import TRANSFORM.Math.linspace_1D;
   import Modelica.Fluid.Types.Dynamics;
-  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium,
-  m_flow(min=0)) "Fluid port a (design inlet)"
+  // No limits of m_flow: Dymola takes them as a fact and would drop the enthalpy of a reversed flow
+  Interfaces.FluidPort_Flow  port_a(redeclare package Medium = Medium) "Fluid port a (design inlet)"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium,
-  m_flow(max=0)) "Fluid port b (design outlet)"
+  Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium) "Fluid port b (design outlet)"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
   replaceable package Medium = Modelica.Media.IdealGases.SingleGases.He (
         extraPropertiesNames=cat(1,data_PG.extraPropertiesNames,data_ISO.extraPropertiesNames)) constrainedby
