@@ -15,6 +15,20 @@ package Inconel690 "IN690: Inconel 690"
         28.5; 1273.15,30.1; 1373.15,30.1]);
 
   annotation (Documentation(info="<html>
-<p>Source: http://www.specialmetals.com/assets/smc/documents/alloys/inconel/inconel-alloy-690.pdf</p>
+<p>Inconel 690, a nickel alloy. The density is constant; heat capacity and conductivity are polynomials of degree 2 through a table of the supplier [SpecialMetals]. <code>T</code> in K:</p>
+<ul>
+<li><code>d = 8190</code> kg/m3</li>
+<li><code>cp = 370.25 + 0.26940*T - 1.3411e-6*T^2</code> J/(kg.K)</li>
+<li><code>lambda = 6.8153 + 0.019669*T - 1.4376e-6*T^2</code> W/(m.K)</li>
+</ul>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Heat capacity: within 0.1 % of the table from 25 to 1100 &deg;C.</li>
+<li>Conductivity: within 4 % of the table from 100 to 1000 &deg;C.</li>
+<li>Up to 1500 &deg;C, <code>T_max</code>, both are extrapolated. Melting is not included.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
+</ul>
+<h4>References</h4>
+<p>[SpecialMetals] Special Metals. <i>INCONEL alloy 690</i>. Product bulletin.</p>
 </html>"));
 end Inconel690;

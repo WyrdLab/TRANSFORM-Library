@@ -63,6 +63,7 @@ equation
 <h4>Use</h4>
 <ul>
 <li>Let the steam enter at <code>port_a</code> and leave at <code>port_b</code>: fluid that flows out of <code>port_a</code> is not dried.</li>
+<li>Start from wet or dry steam: set <code>p_start</code>, <code>use_T_start=false</code> and <code>h_start</code>. The default start is cold liquid, which stops the run.</li>
 </ul>
 </html>", revisions="<html>
 <p>2020-04 | Daniel Mikkelson</p>

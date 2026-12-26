@@ -48,5 +48,9 @@ equation
     Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p><code>Separator</code> for a volume that always holds some vapor, with the same limits. The run stops when the volume is all liquid, where <code>Separator</code> goes on.</p>
+<h4>Use</h4>
+<ul>
+<li>Start from wet or dry steam: set <code>p_start</code>, <code>use_T_start=false</code> and <code>h_start</code>. The default start is cold liquid, which stops the run.</li>
+</ul>
 </html>"));
 end Separator_2phaseOnly;

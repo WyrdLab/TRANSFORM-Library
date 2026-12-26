@@ -31,8 +31,20 @@ package Cr225Mo1 "Chrome-Moly Steel: 2-1/4 Cr - 1 Mo steel"
   end thermalConductivity;
 
 annotation (Documentation(info="<html>
-<p>Source: http://www.osti.gov/scitech/servlets/purl/455553/</p>
-<p><br>Metals design handbook.</p>
-<p><br>Important density and specific heat capacity are taken from SS316 as no data was yet found.</p>
+<p>Steel with 2.25 % chromium and 1 % molybdenum. <code>T</code> in K:</p>
+<ul>
+<li><code>d = 7990</code> kg/m3</li>
+<li><code>cp = 500</code> J/(kg.K)</li>
+<li><code>lambda = 32.058 + 0.022743*T - 2.6083e-5*T^2</code> W/(m.K), a fit to a table [Betts], held at its last value above 1088.71 K</li>
+</ul>
+<h4>Assumptions and limits</h4>
+<ul>
+<li>Conductivity: within 3 % of the table from 21 to 816 &deg;C.</li>
+<li>Density and heat capacity are those of <a href=\"modelica://TRANSFORM.Media.Solids.SS316\">SS316</a>, not of this steel. The heat capacity of a steel with 2 % chromium rises from 474 J/(kg.K) at 100 &deg;C to 786 at 600 &deg;C [IAEA2008, Table 6.13]: a wall warms up too fast here. Steady temperatures do not depend on it.</li>
+<li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
+</ul>
+<h4>References</h4>
+<p>[Betts] Betts, W. S. <i>Metals Design Handbook</i>. DOE/HTGR-88106, General Atomics. https://www.osti.gov/biblio/455553</p>
+<p>[IAEA2008] <i>Thermophysical Properties of Materials for Nuclear Engineering: A Tutorial and Collection of Data</i>. IAEA-THPH, 2008.</p>
 </html>"));
 end Cr225Mo1;
