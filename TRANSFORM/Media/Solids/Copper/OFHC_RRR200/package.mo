@@ -76,8 +76,9 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
     input ThermodynamicState state "Thermodynamic state record";
     output SpecificEnthalpy h "Specific enthalpy";
   algorithm
+    // Below 1 K the straight line that belongs to the held heat capacity
     h := h_reference + sum(a_cp[i]*theta_cp[i]*(1/(exp(theta_cp[i]/max(state.T, 1)) - 1) - 1/(
-      exp(theta_cp[i]/T_reference) - 1)) for i in 1:2) + b_cp/2*(state.T^2 - T_reference^2);
+      exp(theta_cp[i]/T_reference) - 1)) for i in 1:2) + b_cp/2*(max(state.T, 1)^2 - T_reference^2) + b_cp*min(state.T - 1, 0);
     annotation (Inline=true, smoothOrder=2);
   end specificEnthalpy;
 
@@ -110,7 +111,7 @@ package OFHC_RRR200 "Oxygen-free, high conductivity copper (OFHC) of Residual Re
 </ul>
 <h4>Assumptions and limits</h4>
 <ul>
-<li>Heat capacity: within 1.3 % of [NIST] from 30 to 300 K and of [NIST-JANAF] from 298 to 800 K.</li>
+<li>Heat capacity: within 1.3 % of [NIST] from 30 to 300 K and of [NIST-JANAF] from 298 to 800 K. Below 1 K it is held at the value for 1 K.</li>
 <li>Enthalpy: integral of the heat capacity, zero at <code>T_reference</code>, 25 &deg;C.</li>
 <li>Conductivity: from 60 to 300 K within 3 % of the values for ratios of 150 and 300 [NIST], from 400 K the recommended values for pure copper [Ho1972].</li>
 <li>Below 50 K the conductivity is held, whereas that of copper still rises.</li>
