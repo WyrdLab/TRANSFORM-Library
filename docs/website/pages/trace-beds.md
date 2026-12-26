@@ -46,6 +46,19 @@ checks:
   test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]"]
   page: adsorber-beds
+- kind: code
+  what: "Temperature behind both beds with `energyDynamics = SteadyState`, humid air that is heated, forward and backward"
+  reference: "Heat balance with the enthalpies of dry air and of steam from IAPWS formulations"
+  test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy
+  vars: ["unitTests.x[1]", "unitTests.x[2]"]
+  unit: K
+  page: adsorber-beds
+- kind: code
+  what: "The same: rise of the enthalpy, and the start temperature that a bed keeps while nothing flows"
+  reference: "Heat divided by the flow, and the start temperature given"
+  test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy
+  vars: ["unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
+  page: adsorber-beds
 not_covered: |
   - The warming of the bed over time (`energyDynamics` other than `SteadyState`).
   - Trace substances in reverse flow, for which the models are not made.

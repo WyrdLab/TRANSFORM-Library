@@ -8,10 +8,10 @@ class Mat:
     def __init__(s,f):
         m=loadmat(f,chars_as_strings=False); A=''.join(m['Aclass'][3]).strip() if 'Aclass' in m else 'binTrans'
         tr=A.startswith('binTrans'); n=m['name'] if not tr else m['name'].T
-        s.i={''.join(r).rstrip(' \0'):k for k,r in enumerate(n)}; s.d=m['dataInfo'] if not tr else m['dataInfo'].T
+        s.i={''.join(r).rstrip(' \0').replace(' ',''):k for k,r in enumerate(n)}; s.d=m['dataInfo'] if not tr else m['dataInfo'].T
         s.b={k:(m[k] if tr else m[k].T) for k in('data_1','data_2')}
     def get(s,v):
-        k=s.i[v]; b,c=int(s.d[k,0]),int(s.d[k,1]); b=2 if b==0 else b; y=s.b[f'data_{b}'][abs(c)-1]*(1 if c>0 else -1)
+        k=s.i[v.replace(' ','')]; b,c=int(s.d[k,0]),int(s.d[k,1]); b=2 if b==0 else b; y=s.b[f'data_{b}'][abs(c)-1]*(1 if c>0 else -1)
         t=s.b['data_2'][0]; return t,(y if len(y)==len(t) else np.full(len(t),y[0]))
 def at(t,y,x,ref):
     """value at time x; at an event the sample before or after it that is closer to the reference, as the test tool reads it"""

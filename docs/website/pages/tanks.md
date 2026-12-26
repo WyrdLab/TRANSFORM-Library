@@ -82,6 +82,25 @@ checks:
   test: TRANSFORMTest.Fluid.Volumes.Tanks_SteadyAndSpeciesStart
   result: "After 60 s: pressure within 0.02 %, water content within 0.01 %."
   page: volume-energy-balance
+- kind: code
+  what: "Water content and concentration in `ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`: flow that rests, that reverses, and that only leaves"
+  reference: "Balances of the substances and mixing, by hand"
+  test: TRANSFORMTest.Fluid.Volumes.Tanks_SteadyContent
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: volume-energy-balance
+- kind: code
+  what: "`ExpansionTank` with `massDynamics = SteadyState` and unequal flows: concentration, amount in a closed loop that is warmed and cooled, and water content"
+  reference: "Balance of the substances, density of water by IAPWS-IF97"
+  test: TRANSFORMTest.Fluid.Volumes.Tanks_SteadyUnequalFlows
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: volume-energy-balance
+- kind: code
+  what: "The same: temperature of the humid air that leaves"
+  reference: "Temperature of the inflow and of the start"
+  test: TRANSFORMTest.Fluid.Volumes.Tanks_SteadyUnequalFlows
+  vars: ["unitTests.x[6]"]
+  unit: K
+  page: volume-energy-balance
 not_covered: |
   - Layers of different temperature in the liquid.
   - `heatPort` and `traceMassPort` as a boundary of the tank. The checks give the heat with `Q_gen`.

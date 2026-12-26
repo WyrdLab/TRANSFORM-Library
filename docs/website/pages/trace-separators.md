@@ -47,6 +47,12 @@ checks:
   test: TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow
   vars: ["unitTests.x[5]", "unitTests.x[6]"]
   page: adsorber-beds
+- kind: code
+  what: "Both separators with a reversed flow, which they pass on without separating: temperature where it meets a second flow, and concentrations"
+  reference: "Mixing of the two flows, by hand"
+  test: TRANSFORMTest.Fluid.TraceSubstances.Separators_ReversedFlow
+  vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]", "unitTests.x[4]", "unitTests.x[5]"]
+  page: trace-substances
 not_covered: |
   - Fluid and carrier of `TraceSeparator` that flow backward at the same time.
 ---

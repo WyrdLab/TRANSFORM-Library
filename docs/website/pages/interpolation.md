@@ -83,12 +83,14 @@ checks:
   page: mathematical-functions
 - kind: code
   what: "The same function: derivative in time beyond both ends. In OpenModelica only: Dymola does not differentiate the function."
+  only: OpenModelica
   reference: "Derivative of the parabola and of its tangents, calculated outside Modelica"
   test: TRANSFORMTest.Math.Parabola_Derivative
   vars: ["unitTests.x[1]", "unitTests.x[2]", "unitTests.x[3]"]
   page: mathematical-functions
 - kind: code
-  what: "The same where the value is kept at 0"
+  what: "The same where the value is kept at 0, in OpenModelica"
+  only: OpenModelica
   reference: "Zero"
   test: TRANSFORMTest.Math.Parabola_Derivative
   vars: ["unitTests.x[4]"]

@@ -46,7 +46,9 @@ def check(p,c):
     """one row: limit, result and state from the recorded runs; a result written by hand has no limit"""
     c['tests']=c.get('tests') or [c.get('test') or stop(p,f"check without a test: {c['what']}")]
     T={(n,k):r for n in c['tests'] for k,r in (EV['tests'].get(n) or stop(p,f'no recorded run of {n}')).items()}
-    if len(T)!=len(c['tests'])*len(EV['runs']): stop(p,f"not run in every tool: {c['tests']}")
+    want=[k for k,r in enumerate(EV['runs']) if r['tool'].startswith(c.get('only',''))]       # only: a test that is marked for one tool; the row says so
+    if c.get('only') and c['only'] not in c['what']: stop(p,f"the row does not name the only tool: {c['tests']}")
+    if not want or set(T)!={(n,str(k)) for n in c['tests'] for k in want}: stop(p,f"not run in every tool: {c['tests']}")
     for r in T.values():
         if r['status']!='PASS': c['failed']=True
     if 'result' in c: c.update(state='none',limit_h='',result_h=mdi(c['result']));  return c

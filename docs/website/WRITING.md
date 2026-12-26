@@ -34,6 +34,7 @@ checks:
   # result: "..." instead of vars, for a comparison without a limit; numbers from the analysis page
   # show: value and unit, for a quantity whose value matters, such as an observed order
   # level: system, for a whole circuit
+  # only: OpenModelica, for a test that is marked for one tool; say it in `what`
 not_covered: |
   - What nobody has checked, and what a reader could think is checked.
 references:
