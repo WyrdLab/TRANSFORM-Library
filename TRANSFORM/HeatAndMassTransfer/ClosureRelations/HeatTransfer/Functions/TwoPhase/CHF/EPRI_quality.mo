@@ -12,7 +12,7 @@ function EPRI_quality "EPRI | Critical quality | Rod bundles"
 protected
   Real P[8]={0.5328,0.1212,1.6151,1.4066,-0.3040,0.4843,-0.3285,-2.0749} "EPRI Regressed Constants";
   // Convert from SI to English Units
-  Real G_en=abs(G)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
+  Real G_en=max(abs(G), 1)*7.3733812*10^(-4) "[kg/m^2-s] to [Mlbm/ft^2-hr]";
   // EPRI Defined Variables, for heat flux in MBtu/(ft^2.hr): 1 W/m^2 = 3.169983306e-7 MBtu/(ft^2.hr)
   Real A=P[1]*P_red^(P[2])*G_en^(P[5] + P[7]*P_red);
   Real C=P[3]*P_red^(P[4])*G_en^(P[6] + P[8]*P_red);

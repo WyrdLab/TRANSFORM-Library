@@ -10,15 +10,16 @@ function Biasi_quality "Biasi | Critical quality | Round tubes"
   input SItf.NonDim R_f = 1 "Radial peaking factor";
   output SI.HeatFlux x_CHF "Critical quality prediction";
 protected
+  SItf.MassFlux G_abs = max(abs(G), 1) "Mass flux, not zero";
   Real D_n = if D_htd < 0.01 then (100*D_htd)^0.2 else 1 "Exponent 0.6 in place of 0.4 for tubes below 10 mm";
   Real p_bar = p/100000 "[Pa] to [bar]";
   Real fp = 0.7249 + 0.099*p_bar*exp(-0.032*p_bar);
   Real hp = -1.159 + 0.149*p_bar*exp(-0.019*p_bar) + 8.99*p_bar/(10 + p_bar^2);
  //CISE-GE correlation
   Real A1 = 1.0;
-  Real B1 = (1.048*10^(-8)*G^(1.6)*D_htd^(1.4)*D_n*h_lv)/hp;
-  Real A2 = 1.468*fp/G^(1/6);
-  Real B2 = 5.707*10^(-8)*G^(7/6)*D_htd^(1.4)*D_n*h_lv;
+  Real B1 = (1.048*10^(-8)*G_abs^(1.6)*D_htd^(1.4)*D_n*h_lv)/hp;
+  Real A2 = 1.468*fp/G_abs^(1/6);
+  Real B2 = 5.707*10^(-8)*G_abs^(7/6)*D_htd^(1.4)*D_n*h_lv;
   Real x_CHF_1;
   Real x_CHF_2;
 algorithm
@@ -30,7 +31,7 @@ algorithm
       x_CHF_2 :=0.75;
   end if;
   // The larger of the two, but below 300 kg/(m2.s) the relation for high quality alone
-  x_CHF :=if G < 300 then x_CHF_1 else max(x_CHF_1, x_CHF_2);
+  x_CHF :=if G_abs < 300 then x_CHF_1 else max(x_CHF_1, x_CHF_2);
   annotation (Documentation(info="<html>
 <p>Quality at which the heat flux becomes critical at the end of the boiling length <code>L_B</code>, from the correlation of Biasi for uniformly heated round tubes [Jauregui2022].</p>
 <h4>Assumptions and limits</h4>
@@ -47,6 +48,7 @@ algorithm
 </table>
 <ul>
 <li>The critical heat flux falls with the diameter to the power 0.4, for tubes below 10 mm to the power 0.6 [Jauregui2022, Eq. 7].</li>
+<li>The direction of the flow does not matter. Below 1 kg/(m2.s) the result stays constant.</li>
 <li>Below 300 kg/(m2.s) the relation for high quality is used alone [Jauregui2017, Eq. 1], above it the larger of the two results. The result can jump at this mass flux.</li>
 <li>A result above 1 means that no critical quality is reached in this length.</li>
 <li>For <code>L_B</code> of zero or less, the result is 0.75. This is a fixed number, not a value of the correlation.</li>
