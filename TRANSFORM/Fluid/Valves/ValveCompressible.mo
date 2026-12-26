@@ -47,6 +47,8 @@ initial equation
     xs_nominal = 0;
     Y_nominal = 0;
   end if;
+  assert(not use_Re or CvData <> CvTypes.OpPoint or dp_turbulent*Y*max(valveCharacteristic(opening_actual), 0.001) <= 0.2*p_nominal*xs_nominal*Y_nominal*valveCharacteristic(opening_nominal), "The flow at the nominal operating point is not turbulent (use_Re = true), so the valve passes less than m_flow_nominal there. Give Av, Kv or Cv instead, or set use_Re = false.",
+    AssertionLevel.warning);
 equation
   p = max(port_a.p, port_b.p);
   Fxt = Fxt_full*max(xtCharacteristic(opening_actual), 0.001);

@@ -35,6 +35,8 @@ initial equation
   assert(abs(Av) > Modelica.Constants.small, "The flow coefficient of the vaporizing valve is not given: set Av, or Kv or Cv with CvData set to it");
   assert(not CvData == CvTypes.OpPoint, "OpPoint option not supported for vaporizing valve");
 equation
+  assert(dp <= 0 or p_sat <= 1.01*p_in, "The fluid at port_a of the vaporizing valve is not liquid: the flow is wrong and can even go against the pressure. Use ValveCompressible",
+    AssertionLevel.warning);
   p_in = port_a.p;
   p_out = port_b.p;
   T_in = Medium.temperature(state_a);
@@ -84,6 +86,7 @@ equation
 <p>The liquid pressure recovery coefficient is <code>Fl_nominal</code>; <code>FlCharacteristic</code> makes it depend on the opening.</p>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>The fluid at <code>port_a</code> must be liquid. For steam the flow is wrong, and a warning is given.</li>
 <li>Choking is calculated for flow from <code>port_a</code> to <code>port_b</code> only.</li>
 </ul>
 <h4>Use</h4>
