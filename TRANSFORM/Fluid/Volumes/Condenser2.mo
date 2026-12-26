@@ -122,6 +122,11 @@ model Condenser2 "Condenser model with a log mean coolant temperature"
       state=medium.state) "Two-phase properties of the shell fluid"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  SI.Temperature Tcool_inlet "Temperature of the coolant that flows in";
+  SI.SpecificHeatCapacity cp_cool "Specific heat capacity midway between the coolant inlet and the wall temperature";
+  Real NTU_cool(unit="1") "Number of transfer units between the middle of the wall and the coolant";
+  SI.SpecificEnthalpy dh_cool "Enthalpy rise of the coolant on its way through the tubes";
 equation
   mb =portSteamFeed.m_flow + portFluidDrain.m_flow;
   Ub =portSteamFeed.m_flow*actualStream(portSteamFeed.h_outflow) +
@@ -157,24 +162,33 @@ equation
   portFluidDrain.Xi_outflow = medium.Xi;
   portFluidDrain.C_outflow = C;
   /* Coolant Equations */
+  // The wall has one temperature, so the log mean equation has a solution in closed form: the coolant comes nearer to it
+  // by the factor 1 - exp(-NTU). The outlet temperature then needs no iteration, and a coolant that stands is no special case.
+  Tcool_inlet = Medium_coolant.temperature(Medium_coolant.setState_phX(
+    portCoolant_a.p,
+    if portCoolant_a.m_flow >= 0 then inStream(portCoolant_a.h_outflow) else inStream(portCoolant_b.h_outflow),
+    if portCoolant_a.m_flow >= 0 then inStream(portCoolant_a.Xi_outflow) else inStream(portCoolant_b.Xi_outflow)));
+  cp_cool = Medium_coolant.specificHeatCapacityCp(Medium_coolant.setState_pTX(
+    portCoolant_a.p,
+    (Tcool_inlet + tubeWall.material.T)/2,
+    if portCoolant_a.m_flow >= 0 then inStream(portCoolant_a.Xi_outflow) else inStream(portCoolant_b.Xi_outflow)));
+  NTU_cool = 1/((heatRes_inner.R[1] + tubeWall.R/2)*cp_cool*noEvent(max(abs(portCoolant_a.m_flow), Modelica.Constants.eps)));
+  dT_lm = (tubeWall.material.T - Tcool_inlet)*noEvent(if NTU_cool > 1e-4 then (1 - exp(-NTU_cool))/NTU_cool else 1 - NTU_cool/2);
+  dh_cool = cp_cool*(tubeWall.material.T - Tcool_inlet)*(1 - exp(-NTU_cool));
   state_coolant = Medium_coolant.setState_phX(
     portCoolant_b.p,
-    actualStream(portCoolant_b.h_outflow),
-    actualStream(portCoolant_b.Xi_outflow));
+    if portCoolant_a.m_flow >= 0 then portCoolant_b.h_outflow else inStream(portCoolant_b.h_outflow),
+    if portCoolant_a.m_flow >= 0 then portCoolant_b.Xi_outflow else inStream(portCoolant_b.Xi_outflow));
   // Boundary Conditions
   portCoolant_a.p = portCoolant_b.p;
-  Tcool_in =Medium_coolant.temperature(Medium_coolant.setState_phX(
+  Tcool_in = Medium_coolant.temperature(Medium_coolant.setState_phX(
     portCoolant_a.p,
-    actualStream(portCoolant_a.h_outflow),
-    actualStream(portCoolant_a.Xi_outflow)));
+    if portCoolant_a.m_flow >= 0 then inStream(portCoolant_a.h_outflow) else portCoolant_a.h_outflow,
+    if portCoolant_a.m_flow >= 0 then inStream(portCoolant_a.Xi_outflow) else portCoolant_a.Xi_outflow));
   Tcool_out =Medium_coolant.temperature(state_coolant);
-  dT_lm = TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
-     - Tcool_in, tubeWall.material.T - Tcool_out);
   Q_cool = heatRes_inner.Q_flows[1];
-  portCoolant_b.h_outflow = inStream(portCoolant_a.h_outflow) + Q_cool/
-    portCoolant_a.m_flow;
-  portCoolant_a.h_outflow = inStream(portCoolant_b.h_outflow) - Q_cool/
-    portCoolant_a.m_flow;
+  portCoolant_b.h_outflow = inStream(portCoolant_a.h_outflow) + dh_cool;
+  portCoolant_a.h_outflow = inStream(portCoolant_b.h_outflow) + dh_cool;
   portCoolant_a.m_flow + portCoolant_b.m_flow = 0;
   portCoolant_b.Xi_outflow = inStream(portCoolant_a.Xi_outflow);
   portCoolant_a.Xi_outflow = inStream(portCoolant_b.Xi_outflow);
@@ -208,7 +222,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The vapor above the liquid holds no mass or energy unless <code>use_VaporMass=true</code>, as in <code>Condenser</code>.</li>
-<li>The coolant flow has to stay above zero: the coolant's enthalpy rise is the heat flow rate divided by that flow.</li>
+<li>The coolant may flow in either direction. When it stands it takes up no heat.</li>
 </ul>
 <h4>Use</h4>
 <ul>

@@ -123,6 +123,11 @@ model Condenserold "Condenser model with a hotwell and built-in dimensions"
       state=medium.state) "Two-phase properties of the shell fluid"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   parameter Boolean showName=true "= true to show the component name on the icon" annotation (Dialog(tab="Visualization"));
+protected
+  SI.Temperature Tcool_inlet "Temperature of the coolant that flows in";
+  SI.SpecificHeatCapacity cp_cool "Specific heat capacity midway between the coolant inlet and the wall temperature";
+  Real NTU_cool(unit="1") "Number of transfer units between the middle of the wall and the coolant";
+  SI.SpecificEnthalpy dh_cool "Enthalpy rise of the coolant on its way through the tubes";
 equation
   assert(medium.p > 1000, "Condenser pressure is too low, check liquid level.");
   assert(level < 0.99*level_max, "Condenser is full of liquid, invalid condition.");
@@ -157,22 +162,33 @@ equation
   drain.Xi_outflow = medium.Xi;
   drain.C_outflow = C;
   /* Coolant Equations */
+  // The wall has one temperature, so the log mean equation has a solution in closed form: the coolant comes nearer to it
+  // by the factor 1 - exp(-NTU). The outlet temperature then needs no iteration, and a coolant that stands is no special case.
+  Tcool_inlet = CoolMedium.temperature(CoolMedium.setState_phX(
+    feed_cool.p,
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.h_outflow) else inStream(drain_cool.h_outflow),
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  cp_cool = CoolMedium.specificHeatCapacityCp(CoolMedium.setState_pTX(
+    feed_cool.p,
+    (Tcool_inlet + tubeWall.material.T)/2,
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else inStream(drain_cool.Xi_outflow)));
+  NTU_cool = 1/((heatRes_inner.R[1] + tubeWall.R/2)*cp_cool*noEvent(max(abs(feed_cool.m_flow), Modelica.Constants.eps)));
+  dT_lm = (tubeWall.material.T - Tcool_inlet)*noEvent(if NTU_cool > 1e-4 then (1 - exp(-NTU_cool))/NTU_cool else 1 - NTU_cool/2);
+  dh_cool = cp_cool*(tubeWall.material.T - Tcool_inlet)*(1 - exp(-NTU_cool));
   state_coolingwater = CoolMedium.setState_phX(
     drain_cool.p,
-    actualStream(drain_cool.h_outflow),
-    actualStream(drain_cool.Xi_outflow));
+    if feed_cool.m_flow >= 0 then drain_cool.h_outflow else inStream(drain_cool.h_outflow),
+    if feed_cool.m_flow >= 0 then drain_cool.Xi_outflow else inStream(drain_cool.Xi_outflow));
   // Boundary Conditions
   feed_cool.p = drain_cool.p;
   Tcool_in = CoolMedium.temperature(CoolMedium.setState_phX(
     feed_cool.p,
-    actualStream(feed_cool.h_outflow),
-    actualStream(feed_cool.Xi_outflow)));
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.h_outflow) else feed_cool.h_outflow,
+    if feed_cool.m_flow >= 0 then inStream(feed_cool.Xi_outflow) else feed_cool.Xi_outflow));
   Tcool_out = CoolMedium.temperature(state_coolingwater);
-  dT_lm =TRANSFORM.HeatExchangers.Utilities.Functions.logMean(tubeWall.material.T
-     - Tcool_in, tubeWall.material.T - Tcool_out);
   Q_cool = heatRes_inner.Q_flows[1];
-  drain_cool.h_outflow = inStream(feed_cool.h_outflow) + Q_cool/feed_cool.m_flow;
-  feed_cool.h_outflow = inStream(drain_cool.h_outflow) - Q_cool/feed_cool.m_flow;
+  drain_cool.h_outflow = inStream(feed_cool.h_outflow) + dh_cool;
+  feed_cool.h_outflow = inStream(drain_cool.h_outflow) + dh_cool;
   feed_cool.m_flow + drain_cool.m_flow = 0;
   drain_cool.Xi_outflow = inStream(feed_cool.Xi_outflow);
   feed_cool.Xi_outflow = inStream(drain_cool.Xi_outflow);
@@ -208,7 +224,7 @@ equation
 <h4>Assumptions and limits</h4>
 <ul>
 <li>The state fills the whole vessel: the vapor above the liquid holds mass and energy. The volume of the tubes is not subtracted.</li>
-<li>The coolant stores nothing and drives the heat transfer with its logarithmic mean temperature difference to the tube wall. The model needs a coolant flow at all times, in either direction.</li>
+<li>The coolant stores nothing and drives the heat transfer with its logarithmic mean temperature difference to the tube wall. It may flow in either direction. When it stands it takes up no heat.</li>
 <li>As the liquid level goes to zero, the drain enthalpy will approach the mixed volume enthalpy. This will most often result in too low pressure, and is protected with an assert(p&GT;1000 Pa).</li>
 <li>The drum liquid level should not be too large, an assert is triggered when the condenser gets full.</li>
 </ul>
