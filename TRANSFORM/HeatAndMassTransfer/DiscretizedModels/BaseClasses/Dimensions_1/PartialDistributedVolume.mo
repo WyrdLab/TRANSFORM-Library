@@ -28,7 +28,9 @@ partial model PartialDistributedVolume
   final parameter SI.Mass ms[nVs[1]](each fixed=false)
     "Mass, that of the size at the start";
   SI.Mass delta_ms[nVs[1]](each min=-Modelica.Constants.inf) "Mass ms minus mass of the current volume at the current density";
-  SI.InternalEnergy Us[nVs[1]] "Internal energy";
+  // Start value for a tool that takes Us as state: a material may have no derivative of its energy. The enthalpy is the
+  // energy of a solid, and a material need not have the function specificInternalEnergy
+  SI.InternalEnergy Us[nVs[1]](start={ms[i]*Material.specificEnthalpy(Material.setState_T(Ts_start[i])) for i in 1:nVs[1]}) "Internal energy";
   // Energy Balance
   SI.HeatFlowRate Ubs[nVs[1]]
     "Net energy flow rates into volumes";
