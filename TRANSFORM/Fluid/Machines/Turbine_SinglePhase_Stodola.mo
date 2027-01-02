@@ -1,6 +1,7 @@
 within TRANSFORM.Fluid.Machines;
 model Turbine_SinglePhase_Stodola "Single-phase turbine model with Stodola's law"
-  extends BaseClasses.PartialTurbine(eta_is=1.0,eta_mech=1.0);
+  extends BaseClasses.PartialTurbine(eta_is=1.0,eta_mech=1.0,SF_eta_is=if use_etaCurve then etaCurve.y[1]/(
+      perSpeed*noEvent(max(omega, omega_small))) else 1);
 
   parameter Real partialArc_nominal=1 "Nominal partial arc admission fraction";
   parameter SI.MassFlowRate m_flow_nominal=m_flow_start "Nominal mass flow rate";
@@ -30,11 +31,24 @@ model Turbine_SinglePhase_Stodola "Single-phase turbine model with Stodola's law
            else false));
   final parameter SI.Area Kt(fixed=false) "Flow area coefficient";
 
+  parameter Boolean use_etaCurve=false
+    "= true to change the isentropic efficiency with the speed, eta_is is then its nominal value"
+    annotation (Evaluate=true, Dialog(group="Efficiency at Other Speeds"));
+  parameter Modelica.Units.NonSI.AngularVelocity_rpm N_nominal=0 "Nominal shaft speed"
+    annotation (Dialog(group="Efficiency at Other Speeds", enable=use_etaCurve));
+  parameter Real table_eta[:,2]=[0, 0; 0.2, 0.36; 0.4, 0.64; 0.6, 0.84; 0.8, 0.96; 1, 1; 1.2, 0.96; 1.4, 0.84;
+      1.6, 0.64; 1.8, 0.36; 2, 0]
+    "Efficiency over its nominal value, against speed over the root of the ideal enthalpy drop, relative to the nominal point"
+    annotation (Dialog(group="Efficiency at Other Speeds", enable=use_etaCurve));
+
   Modelica.Blocks.Interfaces.RealInput partialArc "Partial arc admission fraction, 1 if not connected" annotation (Placement(
         transformation(extent={{-60,-50},{-40,-30}}, rotation=0),
         iconTransformation(extent={{-60,-50},{-40,-30}})));
 
 Real p_ratio "Outlet to inlet pressure ratio";
+
+  Modelica.Blocks.Tables.CombiTable1Ds etaCurve(table=table_eta, smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative,
+    extrapolation=Modelica.Blocks.Types.Extrapolation.HoldLastPoint) "Efficiency against speed";
 
 protected
   // An enthalpy also fixes the density of wet steam, a temperature does not. So h_a_start sets the
@@ -44,6 +58,10 @@ protected
       Medium.density(Medium.setState_phX(p_inlet_nominal, Medium.specificEnthalpy_pTX(p_inlet_nominal,
       T_nominal, X_start), X_start)) else Medium.density_phX(
       p_inlet_nominal, h_a_start, X_start) "Inlet density at T_nominal, or at h_a_start";
+  final parameter SI.SpecificEnthalpy dh_ideal_nominal(fixed=false) "Nominal ideal enthalpy drop";
+  final parameter Medium.SpecificEnthalpy h_inlet_nominal=if use_T_start or abs(T_nominal - Medium.temperature_phX(
+      p_inlet_nominal, h_a_start, X_start)) > 0.05 then Medium.specificEnthalpy_pTX(p_inlet_nominal, T_nominal,
+      X_start) else h_a_start "Nominal inlet enthalpy";
   // 0 where it is not below 1, so that the message below comes and not a division by zero
   final parameter Real p_ratio_nominal=if p_outlet_nominal < p_inlet_nominal then p_outlet_nominal/
       p_inlet_nominal else 0 "Nominal outlet to inlet pressure ratio";
@@ -64,8 +82,20 @@ initial equation
     Kt = Kt_constant;
   end if;
 
+  if use_etaCurve then
+    assert(N_nominal > 0, "The efficiency curve needs the nominal shaft speed: set N_nominal.");
+    assert(table_eta[1, 1] == 0 and table_eta[1, 2] == 0,
+      "The first row of table_eta must be 0, 0: with any efficiency at rest the torque at rest would be infinite.");
+    dh_ideal_nominal = h_inlet_nominal - Medium.isentropicEnthalpy(p_outlet_nominal, Medium.setState_phX(
+      p_inlet_nominal, h_inlet_nominal, X_start));
+  else
+    dh_ideal_nominal = 1;
+  end if;
+
 equation
   p_ratio = port_b.p/port_a.p;
+  etaCurve.u = if use_etaCurve then noEvent(max(omega, omega_small))*60/(2*Modelica.Constants.pi*N_nominal)/sqrt(
+    noEvent(max(dh_ideal/dh_ideal_nominal, 1e-3))) else 1;
   if cardinality(partialArc) == 0 then
     partialArc = 1.0 "Default value if not connected";
   end if;
@@ -88,8 +118,12 @@ equation
 <h4>Equations</h4>
 <pre>m_flow = Kt*partialArc*sqrt(p_in*d_in)*sqrt(1 - (p_out/p_in)^2)</pre>
 <p>For an ideal gas this is <code>m_flow*sqrt(T_in)/p_in = k*sqrt(1 - (p_out/p_in)^2)</code> [Dixon1998, Eq. 4.32] with <code>k = Kt*partialArc/sqrt(R)</code>.</p>
+<p>With <code>use_etaCurve = true</code> the isentropic efficiency is <code>eta_is</code> times <code>table_eta</code>, a curve over</p>
+<pre>N/N_nominal*sqrt(dh_ideal_nominal/dh_ideal)</pre>
+<p>Its default is the parabola of an ideal impulse stage, which has its best efficiency at the nominal point and twice the nominal torque at rest [Dixon1998].</p>
 <h4>Assumptions and limits</h4>
 <ul>
+<li>The flow does not depend on the speed.</li>
 <li><code>partialArc</code> reduces the flow without a loss of efficiency. For throttling, put a valve before the turbine.</li>
 </ul>
 <h4>Use</h4>

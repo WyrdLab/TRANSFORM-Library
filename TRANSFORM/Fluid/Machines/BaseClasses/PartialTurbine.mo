@@ -89,6 +89,8 @@ partial model PartialTurbine "Base model for turbines"
     annotation (Dialog(group="Inputs"));
   input SI.Efficiency eta_is "Isentropic or aerodynamic efficiency"
     annotation (Dialog(group="Inputs"));
+  input Real SF_eta_is=1 "Factor on the isentropic efficiency"
+    annotation (Dialog(group="Inputs"));
 
   Medium.ThermodynamicState state_a "Inlet state";
   //   Medium.ThermodynamicState state_b;
@@ -130,10 +132,10 @@ equation
   // Enthalpy relations
   h_is = Medium.isentropicEnthalpy(port_b.p, state_a);
   dh_ideal = (h_in - h_is);
-  dh = eta_is*dh_ideal*omega*perSpeed;
+  dh = eta_is*SF_eta_is*dh_ideal*omega*perSpeed;
   dh = h_in - h_out;
   // Mechanical shaft power output: Q_mech = -omega*tau, without a division by the speed
-  tau = -eta_mech*m_flow*eta_is*dh_ideal*perSpeed;
+  tau = -eta_mech*m_flow*eta_is*SF_eta_is*dh_ideal*perSpeed;
   // Energy balace
   Ub = eta_mech*(port_a.m_flow*actualStream(port_a.h_outflow) + port_b.m_flow*actualStream(
     port_b.h_outflow)) - Q_mech;

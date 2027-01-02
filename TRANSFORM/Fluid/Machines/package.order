@@ -6,6 +6,7 @@ Pump_Mechanical
 Pump
 Pump_wShaft
 Pump_FourQuadrant
+Compressor
 SteamTurbine
 BaseClasses
 Turbine_SinglePhase

@@ -59,6 +59,7 @@ pump-characteristics | correlation | FC.PumpCharacteristics.Models.Head.Performa
 turbo-pump | component | F.Machines.TurboPump_homologouscurves | F.Machines.TurboPump
 steam-turbine | component | F.Machines.SteamTurbine | F.Machines.MultiStageTurbine F.Machines.ReverseVapourEnthalpy
 single-phase-turbine | component | F.Machines.Turbine_SinglePhase_Stodola |
+compressor | component | F.Machines.Compressor |
 ## E Volumes
 simple-volume | component | V.SimpleVolume | V.SimpleVolume_1Port V.MixingVolume
 pressurizer | component | V.Pressurizer | V.Pressurizer_withWall V.Pressurizer_Simple

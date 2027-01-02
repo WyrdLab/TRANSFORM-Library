@@ -1,9 +1,9 @@
 ---
-title: Choosing a pump or a turbine
+title: Choosing a pump, a turbine or a compressor
 class: TRANSFORM.Fluid.Machines
 kind: package
 group: Machines
-summary: This group holds pumps for liquids and turbines for steam and gas. The models differ in the data they need and in the flows for which they hold.
+summary: This group holds pumps for liquids, turbines for steam and gas, and a compressor. The models differ in the data they need and in the flows for which they hold.
 ---
 ## Choosing
 
@@ -20,6 +20,7 @@ summary: This group holds pumps for liquids and turbines for steam and gas. The 
 | Steam turbine without extraction | [`SteamTurbine`](../Fluid/Machines/SteamTurbine.html) | One group of stages |
 | Steam turbine with extraction | [`MultiStageTurbine`](../Fluid/Machines/SteamTurbine.html) | Stages on one shaft with a port at each tap |
 | Turbine for a gas | [`Turbine_SinglePhase_Stodola`](../Fluid/Machines/Turbine_SinglePhase_Stodola.html) | Any medium that does not condense |
+| Compressor or fan | [`Compressor`](../Fluid/Machines/Compressor.html) | Performance map, scaled to your nominal point |
 
 ### What fits together
 
@@ -31,4 +32,4 @@ summary: This group holds pumps for liquids and turbines for steam and gas. The 
 
 ### Not in this group
 
-There is no compressor or fan with a map. Where the circuit is cut open, a [mass flow source](../Fluid/BoundaryConditions/MassFlowSource_T.html) can stand for the pump. Speed for a wanted flow: [feed forward](../Controls/FeedForward/getRPM_centrifugalPump.html).
+Where the circuit is cut open, a [mass flow source](../Fluid/BoundaryConditions/MassFlowSource_T.html) can stand for the pump. Speed for a wanted flow: [feed forward](../Controls/FeedForward/getRPM_centrifugalPump.html).
