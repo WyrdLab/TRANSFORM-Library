@@ -9,4 +9,5 @@ SteamTurbineBaseold
 PartialTurbine
 PartialCompressor
 TurbineCharacteristics
+CompressorCharacteristics
 PartialTurboPump

@@ -78,7 +78,8 @@ partial model PartialCompressor "Base model for compressors"
 
   input SI.Efficiency eta_mech "Compressor mechanical efficiency"
     annotation (Dialog(group="Inputs"));
-  SI.Efficiency eta_is "Isentropic or aerodynamic efficiency";
+  SI.Efficiency eta_is(min=-Modelica.Constants.inf)
+    "Isentropic or aerodynamic efficiency, below 0 when the outlet pressure is below the inlet pressure";
 
   Medium.ThermodynamicState state_a "Inlet state";
   //   Medium.ThermodynamicState state_b;
@@ -91,6 +92,7 @@ partial model PartialCompressor "Base model for compressors"
   Medium.SpecificEnthalpy h_out "Outlet enthalpy";
   Medium.SpecificEnthalpy h_is "Isentropic outlet enthalpy";
   Medium.SpecificEnthalpy dh_ideal "Ideal enthalpy change";
+  Medium.SpecificEnthalpy dh_full "Actual enthalpy change above omega_small";
   Medium.SpecificEnthalpy dh "Actual enthalpy change";
   SI.Power Q_mech "Mechanical power added to system";
   SI.Power Ub "Energy balance";
@@ -117,11 +119,12 @@ equation
   // Enthalpy relations
   h_is = Medium.isentropicEnthalpy(port_b.p, state_a);
   dh_ideal = h_is - h_in;
-  dh = dh_ideal/eta_is*omega*perSpeed;
+  dh_ideal = eta_is*dh_full;
+  dh = dh_full*omega*perSpeed;
   dh = h_out - h_in;
 
   // Mechanical shaft power: tau is abs(m_flow)*dh/(eta_mech*omega), without a division by the speed
-  tau = noEvent(abs(m_flow))*dh_ideal/eta_is*perSpeed/eta_mech;
+  tau = noEvent(abs(m_flow))*dh_full*perSpeed/eta_mech;
   Q_mech = eta_mech*omega*tau;
 
   // Energy balance, 0
