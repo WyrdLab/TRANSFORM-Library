@@ -34,7 +34,7 @@ checks:
   what: "Mass flow rate and isentropic efficiency at a nominal point of another pressure ratio and efficiency than those of the map"
   reference: The nominal point
   test: TRANSFORMTest.Fluid.Machines.Compressor_BesideTheMap
-  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  vars: ["unitTests.x[4]", "unitTests.x[5]", "unitTests.x[6]"]
   page: compressor-energy-balance
 - kind: validation
   what: "Pressure ratio of a fan stage at 90 % speed, four flows from near stall on, with the map of 80 and 100 % speed"
@@ -79,8 +79,8 @@ $$h_{out} = h_{in} + \frac{\Delta h_{is}}{\eta_{is}}, \qquad \eta_m\, W = \dot m
 
 ## Assumptions and limits
 
-- **Surge.** Beyond the surge line ($x < 0$) the pressure rises by about 2 % while the flow falls to 0. The efficiency keeps nearly its value of the surge line. A real compressor can oscillate there. `surgeMargin` is the flow over that of the surge line at the same speed, minus 1. There is no message.
-- **Falling pressure toward surge.** Where the pressure of a speed line falls toward the surge line, the model holds it nearly constant, so that each pressure belongs to one flow.
+- **Surge.** Beyond the surge line ($x < 0$) the pressure rises by about 2 % while the flow falls to 0. The efficiency keeps nearly its value of the surge line. A real compressor can oscillate there. `surgeMargin` is the flow over that of the surge line at the same speed, minus 1, and 0 at rest without flow. There is no message.
+- **Falling pressure toward surge.** Where the pressure of a speed line falls toward the surge line, the model holds it nearly constant, so that each pressure belongs to one flow. Choose the nominal point at the highest pressure of its speed line or to the right of it: further left, this lowers the pressure of the whole map a little.
 - **Choke.** Beyond the last point of a speed line ($x > 1$) the pressure falls fast with little more flow, and the work per mass of gas keeps its value. The machine never takes power from the gas.
 - **Speeds outside the map.** Below the lowest and above the highest speed line the flow changes with the speed and the enthalpy rise with its square.
 - **At rest and in reverse flow** the machine is a resistance. `K_rest` (tab Advanced) is the ideal enthalpy drop at rest at the nominal mass flow rate, over the nominal enthalpy rise. A real machine needs a value from its maker.

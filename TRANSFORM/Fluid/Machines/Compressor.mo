@@ -24,7 +24,7 @@ model Compressor "Compressor with a performance map"
 
   Real n "Speed over sound speed, relative to the nominal point";
   Real x(start=x_nominal) "Position on the speed line: 0 at surge, 1 at choke; outside 0 to 1 beyond the map";
-  Real surgeMargin "Mass flow rate over that of the surge line at the same speed, minus 1";
+  Real surgeMargin "Mass flow rate over that of the surge line at the same speed, minus 1; 0 at rest without flow";
 
 protected
   final parameter Integer nN=size(map.N, 1) "Number of speed lines";
@@ -92,7 +92,7 @@ equation
     n_flow^2*(1 - 0.5*(x - x_nominal)));
   // Beyond the map the work on the gas keeps its value: the machine never takes power from the gas
   dh_full = (n^2 + 1e-6)*(weights*lines.y[2*nN + 1:3*nN])*dh_ideal_nominal/eta_is_nominal/a_ratio^2;
-  surgeMargin = flow_n/(n_flow*(weights*flows[:, 1])) - 1;
+  surgeMargin = (flow_n - n_pos*(weights*flows[:, 1]))/(n_flow*(weights*flows[:, 1]));
 
   lines.u = noEvent(min(max(x, 0), 1));
 
@@ -109,7 +109,7 @@ dh_ideal/a_in^2    = dh_ideal_nominal/a_nominal^2*n^2*rise(n, x)</pre>
 <h4>Assumptions and limits</h4>
 <ul>
 <li>Beyond the surge line the pressure rises by about 2 % while the flow falls to 0. The oscillation of a real compressor in surge is not modeled: check that <code>surgeMargin</code> stays above 0.</li>
-<li>Where the pressure of the map falls toward the surge line, it is held nearly constant instead.</li>
+<li>Where the pressure of the map falls toward the surge line, it is held nearly constant instead. Choose the nominal point at the highest pressure of its speed line or to the right of it: further left, this lowers the pressure of the whole map a little.</li>
 <li>At rest, and for flow from the outlet to the inlet, the machine is a resistance: <code>K_rest</code> (Advanced tab) sets its loss.</li>
 <li>Below the lowest and above the highest speed line, the flow changes with the speed and the enthalpy rise with its square.</li>
 <li>With another gas, or a nominal pressure ratio far from that of the map, the curves are an estimate.</li>
