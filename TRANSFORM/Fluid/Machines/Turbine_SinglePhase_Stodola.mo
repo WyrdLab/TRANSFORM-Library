@@ -1,7 +1,7 @@
 within TRANSFORM.Fluid.Machines;
 model Turbine_SinglePhase_Stodola "Single-phase turbine model with Stodola's law"
   extends BaseClasses.PartialTurbine(eta_is=1.0,eta_mech=1.0,SF_eta_is=if use_etaCurve then etaCurve.y[1]/(
-      perSpeed*noEvent(max(omega, omega_small))) else 1);
+      perSpeed*noEvent(max(omega, omega_curve))) else 1);
 
   parameter Real partialArc_nominal=1 "Nominal partial arc admission fraction";
   parameter SI.MassFlowRate m_flow_nominal=m_flow_start "Nominal mass flow rate";
@@ -17,15 +17,15 @@ model Turbine_SinglePhase_Stodola "Single-phase turbine model with Stodola's law
     annotation (Dialog(group="Stodola's Law Coefficient", enable=use_Stodola));
   parameter SI.Pressure p_inlet_nominal=p_a_start "Nominal inlet pressure";
   parameter SI.Pressure p_outlet_nominal=p_b_start "Nominal outlet pressure"
-    annotation (Dialog(group="Stodola's Law Coefficient", enable=if
-          use_NominalInlet and use_Stodola then true else false));
+    annotation (Dialog(group="Stodola's Law Coefficient", enable=(
+          use_NominalInlet and use_Stodola) or use_etaCurve));
   parameter Boolean use_T_nominal=true
     "= true to size Kt from T_nominal, false from d_nominal" annotation (Dialog(group="Stodola's Law Coefficient",
         enable=if use_NominalInlet and use_Stodola then true else false));
   parameter SI.Temperature T_nominal=if use_T_start then T_a_start else
       Medium.temperature_phX(p_inlet_nominal, h_a_start, X_start) "Nominal inlet temperature"
-    annotation (Dialog(group="Stodola's Law Coefficient", enable=if
-          use_NominalInlet and use_T_nominal and use_Stodola then true else false));
+    annotation (Dialog(group="Stodola's Law Coefficient", enable=(
+          use_NominalInlet and use_T_nominal and use_Stodola) or use_etaCurve));
   parameter SI.Density d_nominal=d_inlet_T_nominal "Nominal inlet density" annotation (Dialog(group="Stodola's Law Coefficient",
         enable=if use_NominalInlet and not use_T_nominal and use_Stodola then true
            else false));
@@ -59,6 +59,11 @@ protected
       T_nominal, X_start), X_start)) else Medium.density_phX(
       p_inlet_nominal, h_a_start, X_start) "Inlet density at T_nominal, or at h_a_start";
   final parameter SI.SpecificEnthalpy dh_ideal_nominal(fixed=false) "Nominal ideal enthalpy drop";
+  // 1 for a speed that is not set, so that the message below comes and not a division by zero
+  final parameter SI.AngularVelocity omega_nominal=if N_nominal > 0 then N_nominal*2*Modelica.Constants.pi/60 else 1
+    "Nominal shaft speed";
+  // Below it the torque keeps its value down to rest. The curve ends in 0, 0 and needs no larger omega_small
+  final parameter SI.AngularVelocity omega_curve=min(omega_small, 0.001*omega_nominal) "Lowest speed for the efficiency curve";
   final parameter Medium.SpecificEnthalpy h_inlet_nominal=if use_T_start or abs(T_nominal - Medium.temperature_phX(
       p_inlet_nominal, h_a_start, X_start)) > 0.05 then Medium.specificEnthalpy_pTX(p_inlet_nominal, T_nominal,
       X_start) else h_a_start "Nominal inlet enthalpy";
@@ -66,7 +71,7 @@ protected
   final parameter Real p_ratio_nominal=if p_outlet_nominal < p_inlet_nominal then p_outlet_nominal/
       p_inlet_nominal else 0 "Nominal outlet to inlet pressure ratio";
 initial equation
-  assert(p_outlet_nominal < p_inlet_nominal or not (use_Stodola and use_NominalInlet),
+  assert(p_outlet_nominal < p_inlet_nominal or not (use_Stodola and use_NominalInlet or use_etaCurve),
     "The nominal outlet pressure p_outlet_nominal = " + String(p_outlet_nominal) + " Pa must be below the nominal inlet "
       + "pressure p_inlet_nominal = " + String(p_inlet_nominal) + " Pa. By default they are the start pressures "
       + "p_b_start and p_a_start: set p_b_start, or p_outlet_nominal.");
@@ -86,16 +91,18 @@ initial equation
     assert(N_nominal > 0, "The efficiency curve needs the nominal shaft speed: set N_nominal.");
     assert(table_eta[1, 1] == 0 and table_eta[1, 2] == 0,
       "The first row of table_eta must be 0, 0: with any efficiency at rest the torque at rest would be infinite.");
-    dh_ideal_nominal = h_inlet_nominal - Medium.isentropicEnthalpy(p_outlet_nominal, Medium.setState_phX(
-      p_inlet_nominal, h_inlet_nominal, X_start));
+    assert(use_T_nominal or not (use_Stodola and use_NominalInlet) or abs(d_inlet_T_nominal/d_nominal - 1) < 0.05,
+      "The efficiency curve needs the nominal inlet temperature too: set T_nominal to the temperature that belongs to d_nominal.");
+    dh_ideal_nominal = if p_outlet_nominal < p_inlet_nominal then h_inlet_nominal - Medium.isentropicEnthalpy(
+      p_outlet_nominal, Medium.setState_phX(p_inlet_nominal, h_inlet_nominal, X_start)) else 1;
   else
     dh_ideal_nominal = 1;
   end if;
 
 equation
   p_ratio = port_b.p/port_a.p;
-  etaCurve.u = if use_etaCurve then noEvent(max(omega, omega_small))*60/(2*Modelica.Constants.pi*N_nominal)/sqrt(
-    noEvent(max(dh_ideal/dh_ideal_nominal, 1e-3))) else 1;
+  etaCurve.u = if use_etaCurve then noEvent(max(omega, omega_curve))/omega_nominal/sqrt(
+    noEvent(max(abs(dh_ideal/dh_ideal_nominal), 1e-3))) else 1;
   if cardinality(partialArc) == 0 then
     partialArc = 1.0 "Default value if not connected";
   end if;
@@ -131,7 +138,8 @@ equation
 <li><code>Kt</code> is sized with the inlet density at <code>T_a_start</code>, or with <code>use_T_start = false</code> at <code>h_a_start</code>. For another nominal point set <code>T_nominal</code>, or <code>d_nominal</code> with <code>use_T_nominal = false</code>. With <code>use_T_start = false</code>, a <code>T_nominal</code> within 0.05 K of the temperature at <code>h_a_start</code> counts as that point, and <code>h_a_start</code> sets the density.</li>
 <li><code>m_flow_nominal</code> is the flow at the nominal pressures and the admission <code>partialArc_nominal</code>.</li>
 <li>The nominal pressures are the start pressures by default, so set <code>p_b_start</code> below <code>p_a_start</code>.</li>
-<li>For a start from rest set <code>omega_small</code> (Advanced tab) to the rated speed: the torque then falls in a straight line from twice the rated torque at rest, as in an ideal impulse stage. The default only keeps the torque finite, and it is then very large near rest.</li>
+<li>For a start from rest use <code>use_etaCurve = true</code>. Without it set <code>omega_small</code> (Advanced tab) to the rated speed. In both cases the torque falls in a straight line from twice the rated torque at rest, as in an ideal impulse stage. The default only keeps the torque finite, and it is then very large near rest.</li>
+<li>The curve uses <code>p_outlet_nominal</code> and <code>T_nominal</code> in every case, also where <code>Kt</code> does not.</li>
 </ul>
 <h4>References</h4>
 <p>[Dixon1998] Dixon, S. L. <i>Fluid Mechanics and Thermodynamics of Turbomachinery</i>. 4th ed., Butterworth-Heinemann, 1998.</p>

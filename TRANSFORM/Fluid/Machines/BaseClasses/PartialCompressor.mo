@@ -78,7 +78,8 @@ partial model PartialCompressor "Base model for compressors"
 
   input SI.Efficiency eta_mech "Compressor mechanical efficiency"
     annotation (Dialog(group="Inputs"));
-  SI.Efficiency eta_is "Isentropic or aerodynamic efficiency";
+  SI.Efficiency eta_is(min=-Modelica.Constants.inf)
+    "Isentropic or aerodynamic efficiency, below 0 when the outlet pressure is below the inlet pressure";
 
   Medium.ThermodynamicState state_a "Inlet state";
   //   Medium.ThermodynamicState state_b;

@@ -12,7 +12,7 @@ partial record PartialMap "Base of performance maps of compressors"
 <p>The performance map of a compressor as it is published: corrected mass flow rate, pressure ratio and isentropic efficiency along lines of constant corrected speed. <code>Compressor</code> uses it relative to its nominal point, so the units do not matter and one map serves machines of other sizes.</p>
 <h4>Use</h4>
 <ul>
-<li>For a map of your own, extend this record and give the three tables. Each row is a speed line, with the same number of points from surge (first column) to choke (last column). Points of the same column lie on a line beside the surge line.</li>
+<li>For a map of your own, extend this record and give the three tables. Each row is a speed line, with the same number of points from surge (first column) to choke (last column). Points of the same column lie on a line beside the surge line. End each line where its pressure ratio is still above 1.</li>
 <li><code>i_nominal</code> and <code>j_nominal</code> name the point of the tables that is the nominal point of the compressor.</li>
 </ul>
 </html>"));

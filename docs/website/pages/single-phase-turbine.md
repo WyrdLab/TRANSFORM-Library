@@ -120,7 +120,7 @@ The default curve is $c = 2\nu - \nu^2$, that of an ideal impulse stage with its
 - **Outlet pressure above the inlet pressure.** By Stodola's law the flow turns backward, and the results are not those of a real turbine. Near equal pressures the root is replaced by a smooth curve of finite slope.
 - **Choked flow** has no equation of its own. When the outlet pressure is small against the inlet pressure, it hardly changes the flow.
 - **No inertia.** Connect an inertia to a shaft.
-- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. A shaft that turns backward is braked, and its power heats the gas. The default only keeps the torque finite, and near rest it is far too large. For a start use `use_etaCurve = true`, or set `omega_small` to the rated speed: at the nominal point the torque then falls in a straight line from twice the rated torque at rest.
+- **Low speed.** Below `omega_small`, 1 rad/s by default, the efficiency falls to 0 with the speed. At rest the turbine gives a torque and no power, so that a shaft starts from rest. A shaft that turns backward is braked, and its power heats the gas. The default only keeps the torque finite, and near rest it is far too large. For a start use `use_etaCurve = true`. Without it set `omega_small` to the rated speed: at the nominal point the torque then falls in a straight line from twice the rated torque at rest.
 - **Medium.** Any medium with the function `isentropicEnthalpy`, such as the ideal gases of `Modelica.Media`. For steam use the [steam turbine](SteamTurbine.html).
 
 ## Use
@@ -134,13 +134,13 @@ The default curve is $c = 2\nu - \nu^2$, that of an ideal impulse stage with its
 - Set `m_flow_nominal`, `p_inlet_nominal`, `p_outlet_nominal` and `T_nominal`. By default they are the start values, and the start value of the flow is 0. If $K_t$ is calculated from them, the run stops with a message when the nominal outlet pressure is not below the nominal inlet pressure.
 - With `use_T_nominal = false` the inlet density `d_nominal` takes the place of `T_nominal`. With `use_NominalInlet = false` you give $K_t$ yourself in `Kt_constant`.
 - `partialArc` is 1 when nothing is connected.
-- For an efficiency that follows the speed, set `use_etaCurve = true` and `N_nominal`. `eta_is` is then the nominal efficiency. With data of your turbine give your own curve in `table_eta`; its first row must be `0, 0`, so that the torque at rest stays finite. The run stops with a message if it is not.
+- For an efficiency that follows the speed, set `use_etaCurve = true` and `N_nominal`. `eta_is` is then the nominal efficiency. With data of your turbine give your own curve in `table_eta`; its first row must be `0, 0`, so that the torque at rest stays finite. The run stops with a message if it is not. Set `p_outlet_nominal` and `T_nominal` too: the curve uses them in every case.
 - For an efficiency that follows the load in another way, give `eta_is` an expression of your own.
 
 ### Connections
 
 - The turbine holds no fluid. The pressures at both fluid ports come from the parts next to it, such as volumes or boundaries.
-- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change the flow. It changes the efficiency below `omega_small` and with `use_etaCurve = true`.
+- `shaft_a` and `shaft_b` are the two ends of one shaft. Something on the shaft must fix the speed or hold an inertia. The speed does not change the flow. It changes the efficiency with `use_etaCurve = true`, and below `omega_small` without it.
 
 ## Example
 

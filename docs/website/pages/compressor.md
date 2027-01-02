@@ -23,6 +23,19 @@ checks:
   test: TRANSFORMTest.Fluid.Machines.Compressor_MapPoints
   vars: ["unitTests.x[6]", "unitTests.x[7]", "unitTests.x[8]", "unitTests.x[9]", "unitTests.x[10]"]
   page: compressor-energy-balance
+- kind: code
+  what: "Mass flow rate through the standing machine, outlet pressure from 5 % below to 5 % above the inlet pressure"
+  reference: Quadratic loss by hand
+  test: TRANSFORMTest.Fluid.Machines.Compressor_BesideTheMap
+  vars: ["unitTests.x[1]"]
+  unit: kg/s
+  page: compressor-energy-balance
+- kind: code
+  what: "Mass flow rate and isentropic efficiency at a nominal point of another pressure ratio and efficiency than those of the map"
+  reference: The nominal point
+  test: TRANSFORMTest.Fluid.Machines.Compressor_BesideTheMap
+  vars: ["unitTests.x[4]", "unitTests.x[5]"]
+  page: compressor-energy-balance
 - kind: validation
   what: "Pressure ratio of a fan stage at 90 % speed, four flows from near stall on, with the map of 80 and 100 % speed"
   reference: Measured speed line [NASA1976]
@@ -46,11 +59,11 @@ checks:
   page: compressor-energy-balance
 not_covered: |
   - Measurements of a compressor with many stages, or with a gas other than air.
-  - Flow below the surge line and reverse flow.
+  - Flow below the surge line, and the loss of a real machine at rest or in reverse flow.
   - Speeds below 40 % of the nominal speed, and coasting down.
 references:
 - {key: NASA1976, text: "NASA TM X-3342. *Overall and Blade Element Performance of a 1.20 Pressure Ratio Fan Stage with Rotor Blades Reset -7°.* March 1976. Table VI, stage 55B-55."}
-- {key: Dixon1998, text: "S. L. Dixon. *Fluid Mechanics and Thermodynamics of Turbomachinery*, 4th edition. Butterworth-Heinemann, 1998."}
+- {key: Dixon1998, text: "S. L. Dixon. *Fluid Mechanics and Thermodynamics of Turbomachinery*, 4th edition. Butterworth-Heinemann, 1998. Chapter 1."}
 ---
 ## Equations
 
@@ -66,11 +79,11 @@ $$h_{out} = h_{in} + \frac{\Delta h_{is}}{\eta_{is}}, \qquad \eta_m\, W = \dot m
 
 ## Assumptions and limits
 
-- **Surge.** Beyond the surge line ($x < 0$) the pressure stays nearly the same and the flow falls. A real compressor can oscillate there. `surgeMargin` is the flow over that of the surge line at the same speed, minus 1. There is no message.
+- **Surge.** Beyond the surge line ($x < 0$) the pressure rises by about 2 % while the flow falls to 0. The efficiency keeps nearly its value of the surge line. A real compressor can oscillate there. `surgeMargin` is the flow over that of the surge line at the same speed, minus 1. There is no message.
 - **Falling pressure toward surge.** Where the pressure of a speed line falls toward the surge line, the model holds it nearly constant, so that each pressure belongs to one flow.
 - **Choke.** Beyond the last point of a speed line ($x > 1$) the pressure falls fast with little more flow, and the work per mass of gas keeps its value. The machine never takes power from the gas.
 - **Speeds outside the map.** Below the lowest and above the highest speed line the flow changes with the speed and the enthalpy rise with its square.
-- **At rest** a pressure difference drives a flow through the machine, without work. The loss is set with `K_rest` (tab Advanced).
+- **At rest and in reverse flow** the machine is a resistance. `K_rest` (tab Advanced) is the ideal enthalpy drop at rest at the nominal mass flow rate, over the nominal enthalpy rise. A real machine needs a value from its maker.
 - **Another gas.** With a gas other than that of the map, or a nominal pressure ratio far from it, the map is an estimate.
 - **No inertia and no volume.** Connect an inertia to a shaft. The pressures come from the parts at both ports.
 
@@ -80,7 +93,7 @@ $$h_{out} = h_{in} + \frac{\Delta h_{is}}{\eta_{is}}, \qquad \eta_m\, W = \dot m
 
 - Give the nominal point: `p_inlet_nominal`, `T_inlet_nominal`, `p_outlet_nominal`, `m_flow_nominal`, `N_nominal` and `eta_is_nominal`. The inlet takes the start values by default, and pressure ratio and efficiency come from the map.
 - The default map, `AxialFiveStage`, is that of an axial compressor with five stages and a pressure ratio of 5.2.
-- For a map of your own, extend `PartialMap` in `BaseClasses.CompressorCharacteristics` with three tables: mass flow rate, pressure ratio and efficiency. Each row is a speed line, with the same number of points from surge to choke. Name the row and the column of the nominal point. The units of speed and flow do not matter.
+- For a map of your own, extend `PartialMap` in `BaseClasses.CompressorCharacteristics` with three tables: mass flow rate, pressure ratio and efficiency. Each row is a speed line, with the same number of points from surge to choke. Name the row and the column of the nominal point. The units of speed and flow do not matter. The run stops with a message when the speeds do not rise from row to row, or when a pressure ratio is not above 1.
 
 ### Connections
 
