@@ -7,9 +7,7 @@ model Pressurizer_withWall_Test "Pressurizer on a reactor coolant loop"
   // Start from p_start and Vfrac_liquid_start instead, as
   // Modelica.Fluid.Examples.DrumBoiler.DrumBoiler starts its drum. The start is not
   // balanced with the surge line, so a start-up surge follows (2500 kg/s out of the
-  // pressurizer at t = 0). The later filling of the pressurizer is sensitive to solver
-  // details (in OpenModelica, a 0.01 s output step gives no filling at all), and a
-  // p_start tuned to the exact balance makes this worse.
+  // pressurizer at t = 0).
   TRANSFORM.Fluid.Volumes.Pressurizer_withWall pressurizer(
     redeclare model BulkCondensation =
         TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.Condensation.ConstantTimeDelay (
