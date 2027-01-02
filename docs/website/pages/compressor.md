@@ -98,7 +98,7 @@ $$h_{out} = h_{in} + \frac{\Delta h_{is}}{\eta_{is}}, \qquad \eta_m\, W = \dot m
 ### Connections
 
 - A speed source, or an inertia and a drive, on `shaft_a` or `shaft_b`.
-- When the drive stops, the gas behind the compressor flows back or out. Put a [check valve](../Fluid/Valves/CheckValve.html) behind it where the plant has one.
+- When the drive stops, the gas behind the compressor flows back or out. Put a [check valve](../Valves/CheckValve.html) behind it where the plant has one.
 - `TRANSFORM.Fluid.Machines.Examples.GasTurbine_Test` has a compressor and a [turbine](Turbine_SinglePhase_Stodola.html) on one shaft.
 
 ## Example
